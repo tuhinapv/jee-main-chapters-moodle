@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complex Numbers — JEE Main Mathematics Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --ink: #1E293B;
+      --muted: #475569;
+      --primary: #2563EB;
+      --primary-soft: #EFF6FF;
+      --teal: #0D9488;
+      --teal-soft: #F0FDFA;
+      --amber: #B45309;
+      --amber-soft: #FFFBEB;
+      --surface: #F8FAFC;
+      --border: #CBD5E1;
+      --white: #FFFFFF;
+    }
+
+    html {
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink);
+      background-color: var(--white);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header.hero {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #BFDBFE;
+    }
+
+    .badge.teal {
+      background-color: var(--teal-soft);
+      color: var(--teal);
+      border-color: #99F6E4;
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      margin: 0 0 0.75rem;
+      color: var(--ink);
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      margin: 2.25rem 0 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--border);
+      color: var(--ink);
+    }
+
+    h3 {
+      font-size: 1.18rem;
+      line-height: 1.35;
+      margin: 1.25rem 0 0.6rem;
+      color: var(--primary);
+    }
+
+    h4 {
+      font-size: 1.02rem;
+      line-height: 1.35;
+      margin: 1rem 0 0.4rem;
+      color: var(--ink);
+    }
+
+    p {
+      margin: 0 0 0.9rem;
+    }
+
+    ul, ol {
+      margin: 0 0 1rem;
+      padding-left: 1.4rem;
+    }
+
+    li {
+      margin-bottom: 0.45rem;
+    }
+
+    .objectives-box {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .concept-card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.4rem 1.6rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .formula-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: 6px;
+      padding: 0.9rem 1.15rem;
+      margin: 1rem 0;
+      max-width: 100%;
+    }
+
+    .note-box {
+      background-color: var(--amber-soft);
+      border: 1px solid #FDE68A;
+      border-left: 4px solid var(--amber);
+      border-radius: 6px;
+      padding: 0.9rem 1.15rem;
+      margin: 1rem 0;
+    }
+
+    .example-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .question-card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .q-title {
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 1.05rem;
+    }
+
+    .q-meta {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      background-color: var(--surface);
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 0.75rem 0 1rem;
+    }
+
+    .options-list li {
+      padding: 0.35rem 0.6rem;
+      margin-bottom: 0.35rem;
+      background-color: var(--surface);
+      border: 1px solid #E2E8F0;
+      border-radius: 4px;
+    }
+
+    .answer-box {
+      background-color: var(--teal-soft);
+      border: 1px solid #99F6E4;
+      border-radius: 6px;
+      padding: 0.55rem 0.9rem;
+      margin: 0.75rem 0;
+      font-weight: 600;
+      color: #115E59;
+    }
+
+    .solution-box {
+      background-color: var(--surface);
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      padding: 0.85rem 1.05rem;
+      margin-top: 0.6rem;
+    }
+
+    .diagram-wrap {
+      margin: 1.25rem auto;
+      padding: 0.75rem;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      max-width: 560px;
+      text-align: center;
+    }
+
+    .diagram-caption {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+      margin-bottom: 0;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.7rem;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+
+    th {
+      background-color: var(--surface);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    mjx-container {
+      max-width: 100%;
+      white-space: normal;
+    }
+
+    svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    @page {
+      size: A4;
+      margin: 16mm 14mm;
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        font-size: 10.5pt;
+        line-height: 1.5;
+      }
+
+      .container {
+        max-width: 100%;
+      }
+
+      header.hero,
+      .concept-card,
+      .example-card,
+      .question-card,
+      .diagram-wrap,
+      .formula-box,
+      .note-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badge-row">
+        <span class="badge">JEE Main Mathematics</span>
+        <span class="badge teal">Algebra &amp; Coordinate Geometry Bridge</span>
+      </div>
+      <h1>Complex Numbers</h1>
+      <p>
+        Real numbers suffice for measuring lengths and solving equations such as \(x^2 - 4 = 0\), yet they fail to provide any solution to \(x^2 + 1 = 0\). Extending the real number system \(\mathbb{R}\) to the complex number system \(\mathbb{C}\) resolves this limitation and unifies algebraic manipulation with two-dimensional planar geometry.
+      </p>
+      <div class="objectives-box">
+        <h4>Learning Objectives</h4>
+        <ul>
+          <li>Construct complex numbers rigorously as ordered pairs of real numbers and express them in the standard form \(a + ib\).</li>
+          <li>Represent complex numbers as points and position vectors in the complex plane (Argand diagram) and interpret basic geometric transformations.</li>
+          <li>Perform algebraic operations (addition, subtraction, multiplication, division), compute conjugates, and solve algebraic equations in \(\mathbb{C}\).</li>
+          <li>Calculate and apply the modulus and argument (amplitude) of complex numbers, including modulus inequalities and principal argument conventions.</li>
+        </ul>
+      </div>
+    </header>
+
+    <main>
+      <h2>Core Theory and Concepts</h2>
+
+      <!-- CONCEPT 1 -->
+      <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="concept-1" data-tutorial-language="english" data-syllabus-items="1">
+        <h3>1. Complex Numbers as Ordered Pairs and the Form \(a + ib\)</h3>
+        <p>
+          <strong>Prerequisites:</strong> Familiarity with the set of real numbers \(\mathbb{R}\), real arithmetic, and the fact that \(x^2 \ge 0\) for every \(x \in \mathbb{R}\).
+        </p>
+        <p>
+          Because no real number has a negative square, the equation \(x^2 + 1 = 0\) has no real root. To build a number system where such equations are solvable without logical contradiction, mathematicians define a complex number formally as an <strong>ordered pair of real numbers</strong> \((a, b) \in \mathbb{R} \times \mathbb{R}\), where the order of the two entries matters: \((2, 3) \neq (3, 2)\).
+        </p>
+
+        <div class="formula-box">
+          <h4>Formal Ordered-Pair Definition</h4>
+          <p>Let \(z_1 = (a, b)\) and \(z_2 = (c, d)\) with \(a, b, c, d \in \mathbb{R}\). We define:</p>
+          <ul>
+            <li><strong>Equality:</strong> \((a, b) = (c, d) \iff a = c\) and \(b = d\).</li>
+            <li><strong>Addition:</strong> \((a, b) + (c, d) = (a + c, b + d)\).</li>
+            <li><strong>Multiplication:</strong> \((a, b) \cdot (c, d) = (ac - bd, ad + bc)\).</li>
+          </ul>
+        </div>
+
+        <p>
+          <strong>Embedding \(\mathbb{R}\) inside \(\mathbb{C}\) and the Imaginary Unit \(i\):</strong><br>
+          Consider ordered pairs whose second entry is zero: \((a, 0)\). Under the rules above, \((a, 0) + (c, 0) = (a + c, 0)\) and \((a, 0) \cdot (c, 0) = (ac, 0)\). Thus, the subset \(\{(a, 0) : a \in \mathbb{R}\}\) behaves identically to \(\mathbb{R}\), allowing us to identify \((a, 0)\) with the real number \(a\).
+        </p>
+        <p>
+          Now define the <strong>imaginary unit</strong> \(i = (0, 1)\). Computing its square using ordered-pair multiplication gives:
+          \[
+            i^2 = (0, 1) \cdot (0, 1) = (0 \cdot 0 - 1 \cdot 1, \; 0 \cdot 1 + 1 \cdot 0) = (-1, 0) = -1.
+          \]
+          Furthermore, any ordered pair \((a, b)\) can be decomposed as:
+          \[
+            (a, b) = (a, 0) + (0, b) = (a, 0) + (b, 0) \cdot (0, 1) = a + ib.
+          \]
+          This gives the familiar <strong>standard (Cartesian) form</strong> \(z = a + ib\), where \(a, b \in \mathbb{R}\).
+        </p>
+
+        <h4>Real Part, Imaginary Part, and Classification</h4>
+        <ul>
+          <li><strong>Real part:</strong> \(\mathrm{Re}(z) = a\).</li>
+          <li><strong>Imaginary part:</strong> \(\mathrm{Im}(z) = b\).</li>
+          <li><strong>Purely real number:</strong> \(\mathrm{Im}(z) = 0\) (i.e., \(z = a + i0 = a\)).</li>
+          <li><strong>Purely imaginary number:</strong> \(\mathrm{Re}(z) = 0\) and \(\mathrm{Im}(z) \neq 0\) (i.e., \(z = ib\) with \(b \neq 0\)). Note that \(0 = 0 + i0\) has both real and imaginary parts equal to zero.</li>
+        </ul>
+
+        <div class="note-box">
+          <strong>Common Misconceptions:</strong>
+          <ul>
+            <li>For \(z = 3 - 5i\), the imaginary part is \(\mathrm{Im}(z) = -5\) (a real number), <em>not</em> \(-5i\).</li>
+            <li><strong>No Order Relation on \(\mathbb{C}\):</strong> Unlike \(\mathbb{R}\), the set \(\mathbb{C}\) cannot be ordered compatibly with arithmetic. Inequalities such as \(2 + 3i &gt; 1 + 2i\) or \(i &gt; 0\) are meaningless. You may only compare real quantities such as \(\mathrm{Re}(z_1) &gt; \mathrm{Re}(z_2)\) or \(|z_1| &gt; |z_2|\).</li>
+          </ul>
+        </div>
+
+        <h4>Integral Powers of \(i\)</h4>
+        <p>
+          Since \(i^2 = -1\), we obtain a repeating cycle of period \(4\):
+          \[
+            i^1 = i, \qquad i^2 = -1, \qquad i^3 = -i, \qquad i^4 = 1.
+          \]
+          For any integer \(n \in \mathbb{Z}\), write \(n = 4k + r\) where \(k \in \mathbb{Z}\) and \(r \in \{0, 1, 2, 3\}\); then \(i^n = i^r\). Consequently, the sum of any four consecutive integer powers of \(i\) vanishes:
+          \[
+            i^n + i^{n+1} + i^{n+2} + i^{n+3} = i^n(1 + i - 1 - i) = 0.
+          \]
+          Also, \(i^{-1} = \frac{1}{i} = \frac{i}{i^2} = -i\).
+        </p>
+      </section>
+
+      <!-- CONCEPT 2 -->
+      <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="concept-2" data-tutorial-language="english" data-syllabus-items="2">
+        <h3>2. Representation in the Complex Plane and the Argand Diagram</h3>
+        <p>
+          Because each complex number \(z = x + iy\) corresponds uniquely to an ordered pair \((x, y) \in \mathbb{R}^2\), we can represent \(z\) geometrically as the point \(P(x, y)\) in a two-dimensional rectangular coordinate plane. This plane is called the <strong>complex plane</strong> (or <strong>Argand plane</strong>), and a plot of complex numbers in this plane is called an <strong>Argand diagram</strong>.
+        </p>
+        <ul>
+          <li>The horizontal axis (\(x\)-axis) is the <strong>real axis</strong>, containing all purely real numbers \((x, 0)\).</li>
+          <li>The vertical axis (\(y\)-axis) is the <strong>imaginary axis</strong>, containing all purely imaginary numbers \((0, y)\).</li>
+          <li>The origin \(O(0, 0)\) represents \(z = 0\).</li>
+          <li>Equivalently, \(z = x + iy\) is represented by the <strong>position vector</strong> \(\overrightarrow{OP}\) from the origin \(O\) to \(P(x, y)\).</li>
+        </ul>
+
+        <div class="diagram-wrap">
+          <svg viewBox="0 0 440 340" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Argand diagram showing z, conjugate of z, -z, and iz">
+            <defs>
+              <marker id="arrow-ink" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,1 L7,4 L0,7 Z" fill="#1E293B"/>
+              </marker>
+              <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,1 L7,4 L0,7 Z" fill="#2563EB"/>
+              </marker>
+              <marker id="arrow-teal" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,1 L7,4 L0,7 Z" fill="#0D9488"/>
+              </marker>
+              <marker id="arrow-amber" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,1 L7,4 L0,7 Z" fill="#B45309"/>
+              </marker>
+            </defs>
+            <!-- Grid / Background -->
+            <rect x="10" y="10" width="420" height="320" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+            <!-- Axes -->
+            <line x1="30" y1="170" x2="410" y2="170" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arrow-ink)"/>
+            <line x1="220" y1="315" x2="220" y2="25" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arrow-ink)"/>
+            <text x="396" y="160" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Re</text>
+            <text x="228" y="34" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Im</text>
+            <text x="206" y="185" font-family="sans-serif" font-size="11" fill="#475569">O</text>
+
+            <!-- Dashed projection lines for z (320, 100) -> dx=100, dy=-70 -->
+            <line x1="320" y1="100" x2="320" y2="240" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4,3"/>
+            <line x1="320" y1="100" x2="220" y2="100" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4,3"/>
+            <line x1="320" y1="240" x2="220" y2="240" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4,3"/>
+            <!-- Dashed projection for -z (120, 240) -->
+            <line x1="120" y1="240" x2="120" y2="170" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4,3"/>
+            <line x1="120" y1="240" x2="220" y2="240" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4,3"/>
+            <!-- Dashed projection for iz (150, 70) -> dx=-70, dy=-100 -->
+            <line x1="150" y1="70" x2="150" y2="170" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4,3"/>
+            <line x1="150" y1="70" x2="220" y2="70" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4,3"/>
+
+            <!-- Right angle arc between z and iz -->
+            <path d="M 244 153 A 30 30 0 0 0 203 146" fill="none" stroke="#B45309" stroke-width="1.5"/>
+            <text x="234" y="138" font-family="sans-serif" font-size="11" font-weight="bold" fill="#B45309">90°</text>
+
+            <!-- Vectors -->
+            <line x1="220" y1="170" x2="318" y2="102" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+            <line x1="220" y1="170" x2="318" y2="238" stroke="#0D9488" stroke-width="2.2" marker-end="url(#arrow-teal)"/>
+            <line x1="220" y1="170" x2="122" y2="238" stroke="#475569" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-ink)"/>
+            <line x1="220" y1="170" x2="152" y2="72" stroke="#B45309" stroke-width="2.2" marker-end="url(#arrow-amber)"/>
+
+            <!-- Points -->
+            <circle cx="320" cy="100" r="4" fill="#2563EB"/>
+            <circle cx="320" cy="240" r="4" fill="#0D9488"/>
+            <circle cx="120" cy="240" r="4" fill="#1E293B"/>
+            <circle cx="150" cy="70" r="4" fill="#B45309"/>
+
+            <!-- Labels -->
+            <text x="328" y="98" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">z = x + iy</text>
+            <text x="328" y="246" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488">z̄ = x − iy</text>
+            <text x="48" y="258" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">−z = −x − iy</text>
+            <text x="82" y="60" font-family="sans-serif" font-size="12" font-weight="bold" fill="#B45309">iz = −y + ix</text>
+          </svg>
+          <p class="diagram-caption">Figure 1: Geometric transformations of \(z = x + iy\) in the Argand plane.</p>
+        </div>
+
+        <h4>Geometric Meaning of Basic Operations</h4>
+        <ul>
+          <li><strong>Conjugate \(\bar{z} = x - iy\):</strong> Reflection of \(z\) across the real axis.</li>
+          <li><strong>Negation \(-z = -x - iy\):</strong> Reflection of \(z\) through the origin \(O\) (a \(180^\circ\) rotation).</li>
+          <li><strong>Multiplication by \(i\):</strong> Since \(i(x + iy) = -y + ix\), multiplying \(z\) by \(i\) rotates its position vector counterclockwise by \(90^\circ\) about the origin without changing its length. Similarly, multiplying by \(-i\) rotates it clockwise by \(90^\circ\).</li>
+          <li><strong>Addition \(z_1 + z_2\):</strong> Follows the <strong>parallelogram law</strong> of vector addition; the sum corresponds to the fourth vertex of the parallelogram formed by \(O\), \(z_1\), and \(z_2\).</li>
+          <li><strong>Subtraction and Distance:</strong> The vector \(z_1 - z_2\) goes from \(z_2\) to \(z_1\). Hence, the Euclidean distance between \(P(z_1)\) and \(Q(z_2)\) is:
+            \[
+              PQ = |z_1 - z_2| = \sqrt{(x_1 - x_2)^2 + (y_1 - y_2)^2}.
+            \]
+          </li>
+        </ul>
+
+        <div class="diagram-wrap">
+          <svg viewBox="0 0 420 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vector addition and subtraction in the Argand plane">
+            <defs>
+              <marker id="arr-k2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,1 L7,4 L0,7 Z" fill="#1E293B"/>
+              </marker>
+              <marker id="arr-b2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,1 L7,4 L0,7 Z" fill="#2563EB"/>
+              </marker>
+              <marker id="arr-t2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,1 L7,4 L0,7 Z" fill="#0D9488"/>
+              </marker>
+            </defs>
+            <rect x="10" y="10" width="400" height="240" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+            <!-- Axes -->
+            <line x1="30" y1="210" x2="390" y2="210" stroke="#1E293B" stroke-width="1.4" marker-end="url(#arr-k2)"/>
+            <line x1="60" y1="235" x2="60" y2="25" stroke="#1E293B" stroke-width="1.4" marker-end="url(#arr-k2)"/>
+            <text x="378" y="200" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1E293B">Re</text>
+            <text x="68" y="34" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1E293B">Im</text>
+            <text x="45" y="224" font-family="sans-serif" font-size="11" fill="#475569">O</text>
+
+            <!-- Points: O(60,210), z1(210,160), z2(130,90), z1+z2(280,40) -->
+            <line x1="210" y1="160" x2="280" y2="40" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="4,3"/>
+            <line x1="130" y1="90" x2="280" y2="40" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="4,3"/>
+
+            <!-- Vectors -->
+            <line x1="60" y1="210" x2="208" y2="161" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arr-b2)"/>
+            <line x1="60" y1="210" x2="129" y2="92" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arr-b2)"/>
+            <line x1="60" y1="210" x2="278" y2="42" stroke="#0D9488" stroke-width="2.4" marker-end="url(#arr-t2)"/>
+            <!-- Difference vector z1 - z2 from z2 to z1 -->
+            <line x1="130" y1="90" x2="208" y2="158" stroke="#B45309" stroke-width="2" marker-end="url(#arr-k2)"/>
+
+            <circle cx="210" cy="160" r="3.5" fill="#2563EB"/>
+            <circle cx="130" cy="90" r="3.5" fill="#2563EB"/>
+            <circle cx="280" cy="40" r="4" fill="#0D9488"/>
+
+            <text x="216" y="168" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">z₁</text>
+            <text x="108" y="84" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">z₂</text>
+            <text x="286" y="42" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488">z₁ + z₂</text>
+            <text x="168" y="116" font-family="sans-serif" font-size="11" font-weight="bold" fill="#B45309">z₁ − z₂</text>
+          </svg>
+          <p class="diagram-caption">Figure 2: Parallelogram law for \(z_1 + z_2\) and distance vector \(z_1 - z_2\).</p>
+        </div>
+      </section>
+
+      <!-- CONCEPT 3 -->
+      <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="concept-3" data-tutorial-language="english" data-syllabus-items="3">
+        <h3>3. Algebraic Operations and the Complex Conjugate</h3>
+        <p>
+          In the standard form \(z_1 = a + ib\) and \(z_2 = c + id\) (with \(a, b, c, d \in \mathbb{R}\)), arithmetic operations follow ordinary real algebra together with the single substitution \(i^2 = -1\).
+        </p>
+
+        <div class="formula-box">
+          <h4>Core Algebraic Operations</h4>
+          <ul>
+            <li><strong>Addition &amp; Subtraction:</strong> \((a + ib) \pm (c + id) = (a \pm c) + i(b \pm d)\).</li>
+            <li><strong>Multiplication:</strong> \((a + ib)(c + id) = (ac - bd) + i(ad + bc)\).</li>
+            <li><strong>Division (for \(z_2 \neq 0\)):</strong> Multiply numerator and denominator by the conjugate \(\bar{z}_2 = c - id\) to make the denominator real:
+              \[
+                \frac{a + ib}{c + id} = \frac{(a + ib)(c - id)}{(c + id)(c - id)} = \frac{(ac + bd) + i(bc - ad)}{c^2 + d^2} = \frac{ac + bd}{c^2 + d^2} + i\frac{bc - ad}{c^2 + d^2}.
+              \]
+            </li>
+          </ul>
+        </div>
+
+        <h4>Field Properties of \(\mathbb{C}\)</h4>
+        <p>
+          Under addition and multiplication, \(\mathbb{C}\) satisfies closure, commutativity, associativity, and distributivity of multiplication over addition:
+        </p>
+        <ul>
+          <li><strong>Additive Identity:</strong> \(0 = 0 + i0\).</li>
+          <li><strong>Additive Inverse:</strong> For \(z = a + ib\), \(-z = -a - ib\).</li>
+          <li><strong>Multiplicative Identity:</strong> \(1 = 1 + i0\).</li>
+          <li><strong>Multiplicative Inverse:</strong> For every \(z = a + ib \neq 0\) (so \(a^2 + b^2 &gt; 0\)),
+            \[
+              z^{-1} = \frac{1}{a + ib} = \frac{a - ib}{a^2 + b^2} = \frac{\bar{z}}{|z|^2}.
+            \]
+          </li>
+        </ul>
+
+        <h4>Complex Conjugate and Its Properties</h4>
+        <p>
+          For \(z = a + ib\), its <strong>complex conjugate</strong> is \(\bar{z} = a - ib\). Conjugation is fundamental for simplifying quotients and solving equations involving both \(z\) and \(\bar{z}\):
+        </p>
+        <ol>
+          <li>\(\overline{(\bar{z})} = z\).</li>
+          <li>\(z + \bar{z} = 2\mathrm{Re}(z)\) and \(z - \bar{z} = 2i\,\mathrm{Im}(z)\).</li>
+          <li>\(z = \bar{z} \iff z\) is purely real; and \(z = -\bar{z}\) (\(z \neq 0\)) \(\iff z\) is purely imaginary.</li>
+          <li>\(z\bar{z} = (a + ib)(a - ib) = a^2 + b^2 \ge 0\).</li>
+          <li>\(\overline{z_1 \pm z_2} = \bar{z}_1 \pm \bar{z}_2\), \(\quad \overline{z_1 z_2} = \bar{z}_1 \bar{z}_2\), \(\quad \overline{\left(\frac{z_1}{z_2}\right)} = \frac{\bar{z}_1}{\bar{z}_2}\) (\(z_2 \neq 0\)), and \(\overline{(z^n)} = (\bar{z})^n\) for \(n \in \mathbb{Z}\).</li>
+        </ol>
+
+        <h4>Square Root of a Complex Number</h4>
+        <p>
+          Every non-zero complex number \(a + ib\) (\(b \neq 0\)) has two opposite complex square roots. To find \(\sqrt{a + ib}\), set \(\sqrt{a + ib} = x + iy\) with \(x, y \in \mathbb{R}\). Squaring both sides gives:
+          \[
+            (x^2 - y^2) + i(2xy) = a + ib.
+          \]
+          Equating real and imaginary parts yields \(x^2 - y^2 = a\) and \(2xy = b\). Using the identity \((x^2 + y^2)^2 = (x^2 - y^2)^2 + (2xy)^2\), we obtain:
+          \[
+            x^2 + y^2 = \sqrt{a^2 + b^2}.
+          \]
+          Adding and subtracting \(x^2 - y^2 = a\) gives \(x^2 = \frac{\sqrt{a^2 + b^2} + a}{2}\) and \(y^2 = \frac{\sqrt{a^2 + b^2} - a}{2}\). Finally, choose the relative signs of \(x\) and \(y\) using \(2xy = b\): if \(b &gt; 0\), \(x\) and \(y\) have the <strong>same sign</strong>; if \(b &lt; 0\), \(x\) and \(y\) have <strong>opposite signs</strong>.
+        </p>
+
+        <div class="note-box">
+          <strong>Algebraic Pitfall:</strong> The real-number rule \(\sqrt{u}\sqrt{v} = \sqrt{uv}\) fails when both \(u\) and \(v\) are negative! For example, \(\sqrt{-4}\sqrt{-9} = (2i)(3i) = 6i^2 = -6\), whereas \(\sqrt{(-4)(-9)} = \sqrt{36} = +6\). Always convert \(\sqrt{-k}\) to \(i\sqrt{k}\) (\(k &gt; 0\)) before multiplying.
+        </div>
+      </section>
+
+      <!-- CONCEPT 4 -->
+      <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="concept-4" data-tutorial-language="english" data-syllabus-items="4">
+        <h3>4. Modulus of a Complex Number and Its Inequalities</h3>
+        <p>
+          The <strong>modulus</strong> (or absolute value) of \(z = a + ib\) is the non-negative real number:
+          \[
+            |z| = \sqrt{a^2 + b^2}.
+          \]
+          Geometrically, \(|z|\) is the Euclidean distance from the origin \(O(0, 0)\) to the point \(P(a, b)\) in the Argand plane.
+        </p>
+
+        <div class="formula-box">
+          <h4>Essential Properties of Modulus</h4>
+          <ul>
+            <li><strong>Non-negativity:</strong> \(|z| \ge 0\), and \(|z| = 0 \iff z = 0\).</li>
+            <li><strong>Component bounds:</strong> \(-|z| \le \mathrm{Re}(z) \le |z|\) and \(-|z| \le \mathrm{Im}(z) \le |z|\).</li>
+            <li><strong>Symmetry:</strong> \(|z| = |\bar{z}| = |-z| = |-\bar{z}|\).</li>
+            <li><strong>Fundamental bridge to conjugate:</strong> \(|z|^2 = z\bar{z}\).</li>
+            <li><strong>Multiplicative &amp; Quotient rules:</strong> \(|z_1 z_2| = |z_1||z_2|\), \(\quad \left|\frac{z_1}{z_2}\right| = \frac{|z_1|}{|z_2|}\) (\(z_2 \neq 0\)), and \(|z^n| = |z|^n\) (\(n \in \mathbb{Z}\), \(z \neq 0\) for \(n &lt; 0\)).</li>
+          </ul>
+        </div>
+
+        <h4>Parallelogram Law</h4>
+        <p>
+          Expanding \(|z_1 + z_2|^2 = (z_1 + z_2)(\bar{z}_1 + \bar{z}_2) = |z_1|^2 + |z_2|^2 + 2\mathrm{Re}(z_1 \bar{z}_2)\) and \(|z_1 - z_2|^2 = |z_1|^2 + |z_2|^2 - 2\mathrm{Re}(z_1 \bar{z}_2)\), and adding the two equations eliminates the cross-term:
+          \[
+            |z_1 + z_2|^2 + |z_1 - z_2|^2 = 2\bigl(|z_1|^2 + |z_2|^2\bigr).
+          \]
+          Geometrically, the sum of the squares of the diagonals of a parallelogram equals the sum of the squares of its four sides.
+        </p>
+
+        <h4>Triangle Inequalities</h4>
+        <p>
+          For any two complex numbers \(z_1, z_2 \in \mathbb{C}\):
+          \[
+            \bigl||z_1| - |z_2|\bigr| \le |z_1 + z_2| \le |z_1| + |z_2|,
+          \]
+          \[
+            \bigl||z_1| - |z_2|\bigr| \le |z_1 - z_2| \le |z_1| + |z_2|.
+          \]
+        </p>
+        <ul>
+          <li><strong>Equality in \(|z_1 + z_2| = |z_1| + |z_2|\):</strong> Holds if and only if \(z_1 = 0\), \(z_2 = 0\), or \(z_1\) and \(z_2\) lie on the same ray from the origin (same direction, i.e., \(\mathrm{Arg}(z_1) = \mathrm{Arg}(z_2)\)).</li>
+          <li><strong>Equality in \(|z_1 + z_2| = ||z_1| - |z_2||\):</strong> Holds if and only if \(z_1 = 0\), \(z_2 = 0\), or \(z_1\) and \(z_2\) point in opposite directions from the origin.</li>
+        </ul>
+      </section>
+
+      <!-- CONCEPT 5 -->
+      <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="concept-5" data-tutorial-language="english" data-syllabus-items="4,2">
+        <h3>5. Argument (Amplitude) and Polar Representation</h3>
+        <p>
+          While the modulus \(r = |z|\) fixes the distance of \(P(x, y)\) from the origin, we also need an angle to specify its direction. For any non-zero complex number \(z = x + iy \neq 0\), the <strong>argument</strong> (or <strong>amplitude</strong>) of \(z\), denoted \(\arg(z)\), is the angle \(\theta\) (in radians) that the position vector \(\overrightarrow{OP}\) makes with the positive real axis, measured counterclockwise as positive and clockwise as negative.
+        </p>
+        <p>
+          <strong>Important:</strong> The argument of \(z = 0\) is <strong>undefined</strong>, because the zero vector has no direction.
+        </p>
+
+        <h4>General Argument vs. Principal Argument</h4>
+        <p>
+          Adding any integer multiple of \(2\pi\) returns to the same ray, so \(\arg(z)\) is multi-valued: if \(\theta_0\) is one argument of \(z\), then \(\arg(z) = \theta_0 + 2k\pi\) (\(k \in \mathbb{Z}\)). To make the argument unique, we define the <strong>Principal Argument</strong>, denoted \(\mathrm{Arg}(z)\), as the unique value lying in the half-open interval \((-\pi, \pi]\):
+          \[
+            -\pi &lt; \mathrm{Arg}(z) \le \pi.
+          \]
+        </p>
+
+        <div class="diagram-wrap">
+          <svg viewBox="0 0 440 310" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Principal argument across all four quadrants">
+            <defs>
+              <marker id="arr-k3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,1 L7,4 L0,7 Z" fill="#1E293B"/>
+              </marker>
+            </defs>
+            <rect x="10" y="10" width="420" height="290" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+            <!-- Axes -->
+            <line x1="30" y1="155" x2="410" y2="155" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-k3)"/>
+            <line x1="220" y1="285" x2="220" y2="25" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-k3)"/>
+            <text x="396" y="145" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Re</text>
+            <text x="228" y="34" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Im</text>
+
+            <!-- Quadrant I -->
+            <line x1="220" y1="155" x2="325" y2="85" stroke="#2563EB" stroke-width="2"/>
+            <circle cx="325" cy="85" r="3.5" fill="#2563EB"/>
+            <path d="M 255 155 A 35 35 0 0 0 249 135" fill="none" stroke="#2563EB" stroke-width="1.6"/>
+            <text x="280" y="68" font-family="sans-serif" font-size="11" font-weight="bold" fill="#2563EB">Q I: θ = α</text>
+
+            <!-- Quadrant II -->
+            <line x1="220" y1="155" x2="115" y2="85" stroke="#0D9488" stroke-width="2"/>
+            <circle cx="115" cy="85" r="3.5" fill="#0D9488"/>
+            <path d="M 265 155 A 45 45 0 0 0 183 130" fill="none" stroke="#0D9488" stroke-width="1.6"/>
+            <text x="48" y="68" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0D9488">Q II: θ = π − α</text>
+
+            <!-- Quadrant III -->
+            <line x1="220" y1="155" x2="115" y2="225" stroke="#B45309" stroke-width="2"/>
+            <circle cx="115" cy="225" r="3.5" fill="#B45309"/>
+            <path d="M 265 155 A 45 45 0 0 1 183 180" fill="none" stroke="#B45309" stroke-width="1.6"/>
+            <text x="36" y="246" font-family="sans-serif" font-size="11" font-weight="bold" fill="#B45309">Q III: θ = −(π − α)</text>
+
+            <!-- Quadrant IV -->
+            <line x1="220" y1="155" x2="325" y2="225" stroke="#475569" stroke-width="2"/>
+            <circle cx="325" cy="225" r="3.5" fill="#475569"/>
+            <path d="M 255 155 A 35 35 0 0 1 249 175" fill="none" stroke="#475569" stroke-width="1.6"/>
+            <text x="280" y="246" font-family="sans-serif" font-size="11" font-weight="bold" fill="#475569">Q IV: θ = −α</text>
+
+            <!-- Axis labels -->
+            <text x="350" y="172" font-family="sans-serif" font-size="10" fill="#475569">θ = 0</text>
+            <text x="228" y="55" font-family="sans-serif" font-size="10" fill="#475569">θ = π/2</text>
+            <text x="38" y="145" font-family="sans-serif" font-size="10" fill="#475569">θ = π (y=0, x&lt;0)</text>
+            <text x="228" y="275" font-family="sans-serif" font-size="10" fill="#475569">θ = −π/2</text>
+          </svg>
+          <p class="diagram-caption">Figure 3: Principal argument \(\mathrm{Arg}(z) \in (-\pi, \pi]\) using the acute reference angle \(\alpha = \tan^{-1}(|y/x|)\).</p>
+        </div>
+
+        <h4>Step-by-Step Formula for Principal Argument</h4>
+        <p>For \(z = x + iy \neq 0\):</p>
+        <ol>
+          <li><strong>Axis cases:</strong>
+            <ul>
+              <li>\(x &gt; 0, \, y = 0 \implies \mathrm{Arg}(z) = 0\).</li>
+              <li>\(x &lt; 0, \, y = 0 \implies \mathrm{Arg}(z) = \pi\) (note: \(+\pi\), not \(-\pi\), because \(-\pi \notin (-\pi, \pi]\)).</li>
+              <li>\(x = 0, \, y &gt; 0 \implies \mathrm{Arg}(z) = \frac{\pi}{2}\).</li>
+              <li>\(x = 0, \, y &lt; 0 \implies \mathrm{Arg}(z) = -\frac{\pi}{2}\).</li>
+            </ul>
+          </li>
+          <li><strong>Quadrant cases (\(x \neq 0, y \neq 0\)):</strong> First compute the acute reference angle \(\alpha = \tan^{-1}\!\left(\left|\frac{y}{x}\right|\right) \in \left(0, \frac{\pi}{2}\right)\), then assign the quadrant formula:
+            <table>
+              <thead>
+                <tr>
+                  <th>Quadrant</th>
+                  <th>Signs of \(x, y\)</th>
+                  <th>Principal Argument \(\mathrm{Arg}(z)\)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Quadrant I</td>
+                  <td>\(x &gt; 0, \; y &gt; 0\)</td>
+                  <td>\(\alpha\)</td>
+                </tr>
+                <tr>
+                  <td>Quadrant II</td>
+                  <td>\(x &lt; 0, \; y &gt; 0\)</td>
+                  <td>\(\pi - \alpha\)</td>
+                </tr>
+                <tr>
+                  <td>Quadrant III</td>
+                  <td>\(x &lt; 0, \; y &lt; 0\)</td>
+                  <td>\(-(\pi - \alpha) = \alpha - \pi\)</td>
+                </tr>
+                <tr>
+                  <td>Quadrant IV</td>
+                  <td>\(x &gt; 0, \; y &lt; 0\)</td>
+                  <td>\(-\alpha\)</td>
+                </tr>
+              </tbody>
+            </table>
+          </li>
+        </ol>
+
+        <div class="note-box">
+          <strong>Critical Pitfall:</strong> Never write \(\mathrm{Arg}(x + iy) = \tan^{-1}(y/x)\) blindly! Since \(\tan^{-1}\) outputs values only in \((-\pi/2, \pi/2)\), that formula fails whenever \(x &lt; 0\) (Quadrants II and III). Always check the quadrant first using the signs of \(x\) and \(y\).
+        </div>
+
+        <h4>Polar Form and Properties of Argument</h4>
+        <p>
+          With \(r = |z|\) and \(\theta = \arg(z)\), the coordinates satisfy \(x = r\cos\theta\) and \(y = r\sin\theta\), giving the <strong>polar form</strong>:
+          \[
+            z = r(\cos\theta + i\sin\theta).
+          \]
+          For non-zero complex numbers \(z, z_1, z_2\), arguments behave like logarithms up to integer multiples of \(2\pi\):
+          \[
+            \arg(z_1 z_2) = \arg(z_1) + \arg(z_2) + 2k\pi, \qquad \arg\!\left(\frac{z_1}{z_2}\right) = \arg(z_1) - \arg(z_2) + 2k\pi,
+          \]
+          \[
+            \arg(\bar{z}) = -\arg(z) + 2k\pi, \qquad \arg(z^n) = n\arg(z) + 2k\pi \quad (n \in \mathbb{Z}),
+          \]
+          where \(k \in \mathbb{Z}\) is chosen so that the final result falls in \((-\pi, \pi]\) when computing the principal argument.
+        </p>
+      </section>
+
+      <h2>Worked Examples</h2>
+
+      <!-- EXAMPLE 1 -->
+      <div class="example-card" data-tutorial-kind="example" data-tutorial-id="example-1" data-tutorial-language="english">
+        <h3>Example 1: Ordered-Pair Multiplication and Simplifying Powers of \(i\)</h3>
+        <p>
+          Express \(z = (3, -2) \cdot (1, 4) + i^{23} - i^{18}\) in the standard form \(a + ib\), and state \(\mathrm{Re}(z)\) and \(\mathrm{Im}(z)\).
+        </p>
+        <p><strong>Solution:</strong></p>
+        <p>
+          First, apply ordered-pair multiplication \((a, b)\cdot(c, d) = (ac - bd, ad + bc)\):
+          \[
+            (3, -2) \cdot (1, 4) = \bigl(3(1) - (-2)(4), \; 3(4) + (-2)(1)\bigr) = (3 + 8, \; 12 - 2) = (11, 10) = 11 + 10i.
+          \]
+          Next, reduce the powers of \(i\) modulo \(4\):
+          \[
+            i^{23} = i^{4(5) + 3} = i^3 = -i, \qquad i^{18} = i^{4(4) + 2} = i^2 = -1.
+          \]
+          Substitute these back into \(z\):
+          \[
+            z = (11 + 10i) + (-i) - (-1) = 12 + 9i.
+          \]
+          Therefore, \(z = 12 + 9i\), with \(\mathrm{Re}(z) = 12\) and \(\mathrm{Im}(z) = 9\).
+        </p>
+      </div>
+
+      <!-- EXAMPLE 2 -->
+      <div class="example-card" data-tutorial-kind="example" data-tutorial-id="example-2" data-tutorial-language="english">
+        <h3>Example 2: Geometric Transformations and Distance in the Argand Plane</h3>
+        <p>
+          In the Argand plane, point \(A\) represents \(z_1 = 2 + 3i\). Point \(B\) is obtained by reflecting \(A\) across the real axis and then rotating the resulting position vector \(90^\circ\) counterclockwise about the origin. Find the complex number \(z_2\) represented by \(B\) and the distance \(AB\).
+        </p>
+        <p><strong>Solution:</strong></p>
+        <p>
+          Reflecting \(z_1 = 2 + 3i\) across the real axis yields its conjugate:
+          \[
+            \bar{z}_1 = 2 - 3i.
+          \]
+          Rotating a position vector \(90^\circ\) counterclockwise about the origin corresponds to multiplying by \(i\):
+          \[
+            z_2 = i\bar{z}_1 = i(2 - 3i) = 2i - 3i^2 = 3 + 2i.
+          \]
+          The distance \(AB\) is \(|z_1 - z_2|\):
+          \[
+            z_1 - z_2 = (2 + 3i) - (3 + 2i) = -1 + i \implies AB = |-1 + i| = \sqrt{(-1)^2 + 1^2} = \sqrt{2}.
+          \]
+        </p>
+      </div>
+
+      <!-- EXAMPLE 3 -->
+      <div class="example-card" data-tutorial-kind="example" data-tutorial-id="example-3" data-tutorial-language="english">
+        <h3>Example 3: Division and Solving a Linear Conjugate Equation</h3>
+        <p>
+          (a) Express \(\frac{4 - 3i}{1 + 2i}\) in the form \(a + ib\).<br>
+          (b) Find the complex number \(z\) satisfying \(z + 2\bar{z} = 6 + 5i\).
+        </p>
+        <p><strong>Solution:</strong></p>
+        <p>
+          <strong>(a)</strong> Multiply numerator and denominator by the conjugate \(1 - 2i\):
+          \[
+            \frac{4 - 3i}{1 + 2i} = \frac{(4 - 3i)(1 - 2i)}{(1 + 2i)(1 - 2i)} = \frac{4 - 8i - 3i + 6i^2}{1^2 + 2^2} = \frac{-2 - 11i}{5} = -\frac{2}{5} - \frac{11}{5}i.
+          \]
+          <strong>(b)</strong> Let \(z = x + iy\) with \(x, y \in \mathbb{R}\), so \(\bar{z} = x - iy\). Substituting into the equation:
+          \[
+            (x + iy) + 2(x - iy) = 6 + 5i \implies 3x - iy = 6 + 5i.
+          \]
+          Equating real and imaginary parts gives \(3x = 6 \implies x = 2\) and \(-y = 5 \implies y = -5\). Thus, \(z = 2 - 5i\).
+        </p>
+      </div>
+
+      <!-- EXAMPLE 4 -->
+      <div class="example-card" data-tutorial-kind="example" data-tutorial-id="example-4" data-tutorial-language="english">
+        <h3>Example 4: Finding the Square Root of a Complex Number</h3>
+        <p>
+          Find all complex numbers \(w\) such that \(w^2 = 5 - 12i\).
+        </p>
+        <p><strong>Solution:</strong></p>
+        <p>
+          Let \(w = x + iy\) with \(x, y \in \mathbb{R}\). Squaring gives:
+          \[
+            (x^2 - y^2) + i(2xy) = 5 - 12i.
+          \]
+          Thus, \(x^2 - y^2 = 5\) and \(2xy = -12\). Using \((x^2 + y^2)^2 = (x^2 - y^2)^2 + (2xy)^2\):
+          \[
+            x^2 + y^2 = \sqrt{5^2 + (-12)^2} = \sqrt{25 + 144} = 13.
+          \]
+          Solving \(x^2 - y^2 = 5\) and \(x^2 + y^2 = 13\) simultaneously gives \(2x^2 = 18 \implies x^2 = 9\) (\(x = \pm 3\)) and \(2y^2 = 8 \implies y^2 = 4\) (\(y = \pm 2\)).
+          Since \(2xy = -12 &lt; 0\), \(x\) and \(y\) must have opposite signs. Hence, the two square roots are \(w = 3 - 2i\) and \(w = -3 + 2i\), i.e., \(\pm(3 - 2i)\).
+        </p>
+      </div>
+
+      <!-- EXAMPLE 5 -->
+      <div class="example-card" data-tutorial-kind="example" data-tutorial-id="example-5" data-tutorial-language="english">
+        <h3>Example 5: Parallelogram Law and Triangle Inequality</h3>
+        <p>
+          (a) If \(|z_1| = 3\), \(|z_2| = 4\), and \(|z_1 - z_2| = 5\), find \(|z_1 + z_2|\).<br>
+          (b) If \(|z| = 2\), find the maximum and minimum values of \(|z - (3 + 4i)|\).
+        </p>
+        <p><strong>Solution:</strong></p>
+        <p>
+          <strong>(a)</strong> By the parallelogram law:
+          \[
+            |z_1 + z_2|^2 + |z_1 - z_2|^2 = 2\bigl(|z_1|^2 + |z_2|^2\bigr) \implies |z_1 + z_2|^2 + 5^2 = 2(3^2 + 4^2) = 50.
+          \]
+          Therefore, \(|z_1 + z_2|^2 = 25 \implies |z_1 + z_2| = 5\).
+        </p>
+        <p>
+          <strong>(b)</strong> Applying the triangle inequality \(\bigl||z| - |3 + 4i|\bigr| \le |z - (3 + 4i)| \le |z| + |3 + 4i|\), where \(|3 + 4i| = \sqrt{3^2 + 4^2} = 5\) and \(|z| = 2\):
+          \[
+            |2 - 5| \le |z - (3 + 4i)| \le 2 + 5 \implies 3 \le |z - (3 + 4i)| \le 7.
+          \]
+          Thus, the minimum value is \(3\) and the maximum value is \(7\).
+        </p>
+      </div>
+
+      <!-- EXAMPLE 6 -->
+      <div class="example-card" data-tutorial-kind="example" data-tutorial-id="example-6" data-tutorial-language="english">
+        <h3>Example 6: Computing Principal Argument Across Quadrants</h3>
+        <p>
+          Find the principal argument \(\mathrm{Arg}(z)\) for:<br>
+          (a) \(z = -1 - i\sqrt{3}\) <br>
+          (b) \(w = (1 + i)(-\sqrt{3} + i)\)
+        </p>
+        <p><strong>Solution:</strong></p>
+        <p>
+          <strong>(a)</strong> Here \(x = -1 &lt; 0\) and \(y = -\sqrt{3} &lt; 0\), so \(z\) lies in <strong>Quadrant III</strong>. The acute reference angle is:
+          \[
+            \alpha = \tan^{-1}\!\left(\left|\frac{-\sqrt{3}}{-1}\right|\right) = \tan^{-1}(\sqrt{3}) = \frac{\pi}{3}.
+          \]
+          In Quadrant III, \(\mathrm{Arg}(z) = -(\pi - \alpha) = -\left(\pi - \frac{\pi}{3}\right) = -\frac{2\pi}{3}\).
+        </p>
+        <p>
+          <strong>(b)</strong> Let \(z_1 = 1 + i\) (Quadrant I) and \(z_2 = -\sqrt{3} + i\) (Quadrant II).
+          \[
+            \mathrm{Arg}(z_1) = \tan^{-1}(1) = \frac{\pi}{4}, \qquad \mathrm{Arg}(z_2) = \pi - \tan^{-1}\!\left(\frac{1}{\sqrt{3}}\right) = \pi - \frac{\pi}{6} = \frac{5\pi}{6}.
+          \]
+          Adding their arguments gives \(\frac{\pi}{4} + \frac{5\pi}{6} = \frac{13\pi}{12}\). Since \(\frac{13\pi}{12} &gt; \pi\), subtract \(2\pi\) to bring it into \((-\pi, \pi]\):
+          \[
+            \mathrm{Arg}(w) = \frac{13\pi}{12} - 2\pi = -\frac{11\pi}{12}.
+          \]
+        </p>
+      </div>
+
+      <h2>Practice Questions</h2>
+
+      <!-- QUESTION 1 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-1" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="q-header">
+          <span class="q-title">Question 1</span>
+          <span class="q-meta">Single-Correct MCQ • Easy</span>
+        </div>
+        <p>Using the ordered-pair definition of complex numbers, the product \((2, -5) \cdot (-3, 4)\) in the standard form \(a + ib\) is:</p>
+        <ul class="options-list">
+          <li>(A) \(-26 + 23i\)</li>          <li>(B) \(14 + 23i\)</li>
+          <li>(C) \(14 - 7i\)</li>
+          <li>(D) \(-6 - 20i\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(14 + 23i\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> By ordered-pair multiplication, \((a, b) \cdot (c, d) = (ac - bd, ad + bc)\):
+          \[
+            (2, -5) \cdot (-3, 4) = \bigl(2(-3) - (-5)(4), \; 2(4) + (-5)(-3)\bigr) = (-6 + 20, \; 8 + 15) = (14, 23) = 14 + 23i.
+          \]
+        </div>
+      </article>
+
+      <!-- QUESTION 2 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-2" data-tutorial-language="english" data-syllabus-items="1,3">
+        <div class="q-header">
+          <span class="q-title">Question 2</span>
+          <span class="q-meta">Numerical Value • Medium</span>
+        </div>
+        <p>Let \(z = \sum_{k=1}^{25} i^k + (1 - i)^4\). Find the exact integer value of \(\mathrm{Re}(z) + \mathrm{Im}(z)\).</p>
+        <div class="answer-box" data-tutorial-part="answer">Answer: \(-3\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Since the sum of any four consecutive powers of \(i\) is zero, the first \(24\) terms of \(\sum_{k=1}^{25} i^k\) (six complete groups of \(4\)) sum to \(0\), leaving only \(i^{25} = i^{4(6)+1} = i\). Next, compute \((1 - i)^2 = 1 - 2i + i^2 = -2i\), so:
+          \[
+            (1 - i)^4 = (-2i)^2 = 4i^2 = -4.
+          \]
+          Thus, \(z = -4 + i\), giving \(\mathrm{Re}(z) = -4\) and \(\mathrm{Im}(z) = 1\). Hence, \(\mathrm{Re}(z) + \mathrm{Im}(z) = -4 + 1 = -3\).
+        </div>
+      </article>
+
+      <!-- QUESTION 3 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-3" data-tutorial-language="english" data-syllabus-items="2">
+        <div class="q-header">
+          <span class="q-title">Question 3</span>
+          <span class="q-meta">Single-Correct MCQ • Easy</span>
+        </div>
+        <p>In the Argand plane, point \(P\) represents \(z = 4 - 3i\). Point \(Q\) represents \(-i\bar{z}\). The coordinates of \(Q\) are:</p>
+        <ul class="options-list">
+          <li>(A) \((-3, 4)\)</li>
+          <li>(B) \((3, -4)\)</li>
+          <li>(C) \((-4, -3)\)</li>
+          <li>(D) \((3, 4)\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (B) \((3, -4)\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> First, \(\bar{z} = 4 + 3i\) (reflection across the real axis). Multiplying by \(-i\) rotates \(\bar{z}\) clockwise by \(90^\circ\):
+          \[
+            -i\bar{z} = -i(4 + 3i) = -4i - 3i^2 = 3 - 4i.
+          \]
+          Hence, \(Q\) corresponds to the ordered pair \((3, -4)\).
+        </div>
+      </article>
+
+      <!-- QUESTION 4 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-4" data-tutorial-language="english" data-syllabus-items="2,4">
+        <div class="q-header">
+          <span class="q-title">Question 4</span>
+          <span class="q-meta">Single-Correct MCQ • Medium</span>
+        </div>
+        <p>The locus of a point \(P(x, y)\) representing \(z = x + iy\) in the Argand plane and satisfying \(|z - (2 + 3i)| = |z - (4 - i)|\) is:</p>
+        <ul class="options-list">
+          <li>(A) \(x - 2y = 1\)</li>
+          <li>(B) \(2x + y = 7\)</li>
+          <li>(C) \(x + 2y = 5\)</li>
+          <li>(D) \(x - 2y = -1\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(x - 2y = 1\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Geometrically, \(|z - (2 + 3i)| = |z - (4 - i)|\) represents the perpendicular bisector of the segment joining \((2, 3)\) and \((4, -1)\). Algebraically, squaring both moduli:
+          \[
+            (x - 2)^2 + (y - 3)^2 = (x - 4)^2 + (y + 1)^2
+          \]
+          \[
+            x^2 - 4x + 4 + y^2 - 6y + 9 = x^2 - 8x + 16 + y^2 + 2y + 1
+          \]
+          Simplifying gives \(4x - 8y = 4\), which reduces to \(x - 2y = 1\).
+        </div>
+      </article>
+
+      <!-- QUESTION 5 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-5" data-tutorial-language="english" data-syllabus-items="3,4">
+        <div class="q-header">
+          <span class="q-title">Question 5</span>
+          <span class="q-meta">Single-Correct MCQ • Medium</span>
+        </div>
+        <p>If \(z\) is a complex number satisfying \(2z + 3\bar{z} = 15 - 4i\), then \(|z|\) equals:</p>
+        <ul class="options-list">
+          <li>(A) \(3\)</li>
+          <li>(B) \(4\)</li>
+          <li>(C) \(5\)</li>
+          <li>(D) \(\sqrt{13}\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(5\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Let \(z = x + iy\) (\(x, y \in \mathbb{R}\)). Then \(\bar{z} = x - iy\), and the equation becomes:
+          \[
+            2(x + iy) + 3(x - iy) = 15 - 4i \implies 5x - iy = 15 - 4i.
+          \]
+          Equating real and imaginary parts yields \(5x = 15 \implies x = 3\) and \(-y = -4 \implies y = 4\). Thus \(z = 3 + 4i\), and:
+          \[
+            |z| = \sqrt{3^2 + 4^2} = 5.
+          \]
+        </div>
+      </article>
+
+      <!-- QUESTION 6 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-6" data-tutorial-language="english" data-syllabus-items="1,3">
+        <div class="q-header">
+          <span class="q-title">Question 6</span>
+          <span class="q-meta">Single-Correct MCQ • Medium</span>
+        </div>
+        <p>For what real value of \(k\) is the complex number \(w = \frac{2 + ik}{3 - 4i}\) purely real?</p>
+        <ul class="options-list">
+          <li>(A) \(\frac{3}{2}\)</li>
+          <li>(B) \(-\frac{8}{3}\)</li>
+          <li>(C) \(\frac{8}{3}\)</li>
+          <li>(D) \(-\frac{3}{2}\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(-\frac{8}{3}\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Rationalize the denominator by multiplying numerator and denominator by \(3 + 4i\):
+          \[
+            w = \frac{(2 + ik)(3 + 4i)}{3^2 + 4^2} = \frac{(6 - 4k) + i(8 + 3k)}{25}.
+          \]
+          For \(w\) to be purely real, its imaginary part must vanish: \(\frac{8 + 3k}{25} = 0 \implies 8 + 3k = 0 \implies k = -\frac{8}{3}\).
+        </div>
+      </article>
+
+      <!-- QUESTION 7 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-7" data-tutorial-language="english" data-syllabus-items="3">
+        <div class="q-header">
+          <span class="q-title">Question 7</span>
+          <span class="q-meta">Numerical Value • Hard</span>
+        </div>
+        <p>If \(z = 2 - 3i\), find the exact integer value of \(\mathrm{Re}(z^3 - 4z^2 + 15z + 10)\).</p>
+        <div class="answer-box" data-tutorial-part="answer">Answer: \(14\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Instead of cubing \(2 - 3i\) directly, rewrite \(z - 2 = -3i\) and square both sides:
+          \[
+            (z - 2)^2 = (-3i)^2 \implies z^2 - 4z + 4 = -9 \implies z^2 - 4z + 13 = 0.
+          \]
+          Now express the polynomial in terms of \(z^2 - 4z + 13\):
+          \[
+            z^3 - 4z^2 + 15z + 10 = z(z^2 - 4z + 13) + 2z + 10 = z(0) + 2z + 10 = 2(2 - 3i) + 10 = 14 - 6i.
+          \]
+          Therefore, \(\mathrm{Re}(z^3 - 4z^2 + 15z + 10) = 14\).
+        </div>
+      </article>
+
+      <!-- QUESTION 8 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-8" data-tutorial-language="english" data-syllabus-items="4">
+        <div class="q-header">
+          <span class="q-title">Question 8</span>
+          <span class="q-meta">Single-Correct MCQ • Easy</span>
+        </div>
+        <p>The modulus of the complex number \(z = \frac{(1 + i\sqrt{3})^3 (3 - 4i)}{(1 - i)^4}\) is:</p>
+        <ul class="options-list">
+          <li>(A) \(5\)</li>
+          <li>(B) \(10\)</li>
+          <li>(C) \(20\)</li>
+          <li>(D) \(40\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(10\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Using the multiplicative and quotient properties of the modulus:
+          \[
+            |z| = \frac{|1 + i\sqrt{3}|^3 \, |3 - 4i|}{|1 - i|^4}.
+          \]
+          Compute each modulus separately:
+          \[
+            |1 + i\sqrt{3}| = \sqrt{1^2 + (\sqrt{3})^2} = 2, \qquad |3 - 4i| = \sqrt{3^2 + (-4)^2} = 5, \qquad |1 - i| = \sqrt{1^2 + (-1)^2} = \sqrt{2}.
+          \]
+          Substitute these values:
+          \[
+            |z| = \frac{2^3 \cdot 5}{(\sqrt{2})^4} = \frac{8 \cdot 5}{4} = 10.
+          \]
+        </div>
+      </article>
+
+      <!-- QUESTION 9 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-9" data-tutorial-language="english" data-syllabus-items="4">
+        <div class="q-header">
+          <span class="q-title">Question 9</span>
+          <span class="q-meta">Single-Correct MCQ • Medium</span>
+        </div>
+        <p>Let \(z_1, z_2 \in \mathbb{C}\) satisfy \(|z_1| = 5\), \(|z_2| = 12\), and \(|z_1 - z_2| = 13\). Then \(|z_1 + z_2|\) is equal to:</p>
+        <ul class="options-list">
+          <li>(A) \(12\)</li>
+          <li>(B) \(13\)</li>
+          <li>(C) \(17\)</li>
+          <li>(D) \(\sqrt{194}\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(13\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> By the parallelogram law:
+          \[
+            |z_1 + z_2|^2 + |z_1 - z_2|^2 = 2\bigl(|z_1|^2 + |z_2|^2\bigr).
+          \]
+          Substituting the given values:
+          \[
+            |z_1 + z_2|^2 + 13^2 = 2(5^2 + 12^2) = 2(25 + 144) = 338.
+          \]
+          Thus, \(|z_1 + z_2|^2 = 338 - 169 = 169\), so \(|z_1 + z_2| = 13\).
+        </div>
+      </article>
+
+      <!-- QUESTION 10 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-10" data-tutorial-language="english" data-syllabus-items="4">
+        <div class="q-header">
+          <span class="q-title">Question 10</span>
+          <span class="q-meta">Single-Correct MCQ • Hard</span>
+        </div>
+        <p>If \(z\) is a complex number satisfying \(|z - (1 + 2i)| = 4\), then the maximum value of \(|z - (4 + 6i)|\) is:</p>
+        <ul class="options-list">
+          <li>(A) \(1\)</li>
+          <li>(B) \(5\)</li>
+          <li>(C) \(9\)</li>
+          <li>(D) \(11\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(9\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Rewrite \(z - (4 + 6i) = \bigl(z - (1 + 2i)\bigr) - (3 + 4i)\). Applying the triangle inequality:
+          \[
+            |z - (4 + 6i)| \le |z - (1 + 2i)| + |3 + 4i|.
+          \]
+          Given \(|z - (1 + 2i)| = 4\) and \(|3 + 4i| = \sqrt{3^2 + 4^2} = 5\), we obtain:
+          \[
+            |z - (4 + 6i)| \le 4 + 5 = 9.
+          \]
+          Equality holds when \(z - (1 + 2i)\) and \(-(3 + 4i)\) point in the same direction, i.e., \(z - (1 + 2i) = -\frac{4}{5}(3 + 4i)\), so the maximum value \(9\) is attained.
+        </div>
+      </article>
+
+      <!-- QUESTION 11 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-11" data-tutorial-language="english" data-syllabus-items="4">
+        <div class="q-header">
+          <span class="q-title">Question 11</span>
+          <span class="q-meta">Single-Correct MCQ • Easy</span>
+        </div>
+        <p>The principal argument \(\mathrm{Arg}(z)\) of \(z = -2\sqrt{3} - 2i\) is:</p>
+        <ul class="options-list">
+          <li>(A) \(\frac{\pi}{6}\)</li>
+          <li>(B) \(\frac{5\pi}{6}\)</li>
+          <li>(C) \(-\frac{5\pi}{6}\)</li>
+          <li>(D) \(-\frac{2\pi}{3}\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(-\frac{5\pi}{6}\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Since \(x = -2\sqrt{3} &lt; 0\) and \(y = -2 &lt; 0\), \(z\) lies in Quadrant III. The acute reference angle is:
+          \[
+            \alpha = \tan^{-1}\!\left(\left|\frac{-2}{-2\sqrt{3}}\right|\right) = \tan^{-1}\!\left(\frac{1}{\sqrt{3}}\right) = \frac{\pi}{6}.
+          \]
+          In Quadrant III, \(\mathrm{Arg}(z) = -(\pi - \alpha) = -\left(\pi - \frac{\pi}{6}\right) = -\frac{5\pi}{6}\).
+        </div>
+      </article>
+
+      <!-- QUESTION 12 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-12" data-tutorial-language="english" data-syllabus-items="4">
+        <div class="q-header">
+          <span class="q-title">Question 12</span>
+          <span class="q-meta">Single-Correct MCQ • Medium</span>
+        </div>
+        <p>The principal argument of \(z = \frac{-1 + i\sqrt{3}}{1 + i}\) is:</p>
+        <ul class="options-list">
+          <li>(A) \(\frac{5\pi}{12}\)</li>
+          <li>(B) \(\frac{7\pi}{12}\)</li>
+          <li>(C) \(-\frac{5\pi}{12}\)</li>
+          <li>(D) \(\frac{11\pi}{12}\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(\frac{5\pi}{12}\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Let \(z_1 = -1 + i\sqrt{3}\) (Quadrant II) and \(z_2 = 1 + i\) (Quadrant I).
+          \[
+            \mathrm{Arg}(z_1) = \pi - \tan^{-1}(\sqrt{3}) = \pi - \frac{\pi}{3} = \frac{2\pi}{3}, \qquad \mathrm{Arg}(z_2) = \tan^{-1}(1) = \frac{\pi}{4}.
+          \]
+          Using the quotient rule for arguments:
+          \[
+            \mathrm{Arg}(z) = \mathrm{Arg}(z_1) - \mathrm{Arg}(z_2) = \frac{2\pi}{3} - \frac{\pi}{4} = \frac{5\pi}{12}.
+          \]
+          Since \(\frac{5\pi}{12} \in (-\pi, \pi]\), no \(2\pi\) adjustment is needed.
+        </div>
+      </article>
+
+      <!-- QUESTION 13 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-13" data-tutorial-language="english" data-syllabus-items="2,4">
+        <div class="q-header">
+          <span class="q-title">Question 13</span>
+          <span class="q-meta">Single-Correct MCQ • Hard</span>
+        </div>
+        <p>Let \(z_1\) and \(z_2\) be two non-zero complex numbers represented by points \(P\) and \(Q\) in the Argand plane (with origin \(O\)) such that \(|z_1 + z_2| = |z_1 - z_2|\). Then \(\angle POQ\) is:</p>
+        <ul class="options-list">
+          <li>(A) \(0\)</li>
+          <li>(B) \(\frac{\pi}{4}\)</li>
+          <li>(C) \(\frac{\pi}{2}\)</li>
+          <li>(D) \(\pi\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(\frac{\pi}{2}\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Squaring both sides of \(|z_1 + z_2| = |z_1 - z_2|\):
+          \[
+            (z_1 + z_2)(\bar{z}_1 + \bar{z}_2) = (z_1 - z_2)(\bar{z}_1 - \bar{z}_2)
+          \]
+          \[
+            |z_1|^2 + |z_2|^2 + z_1\bar{z}_2 + \bar{z}_1 z_2 = |z_1|^2 + |z_2|^2 - z_1\bar{z}_2 - \bar{z}_1 z_2.
+          \]
+          Cancelling \(|z_1|^2 + |z_2|^2\) gives \(2(z_1\bar{z}_2 + \bar{z}_1 z_2) = 0\), so \(\mathrm{Re}(z_1\bar{z}_2) = 0\). Since \(z_1, z_2 \neq 0\), this means \(z_1\bar{z}_2\) is purely imaginary, so \(\mathrm{Arg}(z_1\bar{z}_2) = \pm\frac{\pi}{2}\). Geometrically, the diagonals of the parallelogram formed by \(\overrightarrow{OP}\) and \(\overrightarrow{OQ}\) are equal in length, so the parallelogram is a rectangle and \(\angle POQ = \frac{\pi}{2}\).
+        </div>
+      </article>
+
+      <!-- QUESTION 14 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-14" data-tutorial-language="english" data-syllabus-items="3,4">
+        <div class="q-header">
+          <span class="q-title">Question 14</span>
+          <span class="q-meta">Numerical Value • Hard</span>
+        </div>
+        <p>If \(z\) is a non-zero complex number satisfying \(\left|z - \frac{3}{z}\right| = 2\), find the maximum possible value of \(|z|\) (exact integer).</p>
+        <div class="answer-box" data-tutorial-part="answer">Answer: \(3\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Let \(r = |z| &gt; 0\). By the reverse triangle inequality \(\bigl||u| - |v|\bigr| \le |u - v|\):
+          \[
+            \left||z| - \left|\frac{3}{z}\right|\right| \le \left|z - \frac{3}{z}\right| = 2 \implies r - \frac{3}{r} \le 2.
+          \]
+          Multiplying by \(r &gt; 0\) gives \(r^2 - 2r - 3 \le 0\), which factors as \((r - 3)(r + 1) \le 0\). Since \(r &gt; 0\), we have \(r \le 3\). Checking \(z = 3\) gives \(\left|3 - \frac{3}{3}\right| = 2\), so the maximum value \(|z| = 3\) is attained.
+        </div>
+      </article>
+
+      <!-- QUESTION 15 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-15" data-tutorial-language="english" data-syllabus-items="1,3,4">
+        <div class="q-header">
+          <span class="q-title">Question 15</span>
+          <span class="q-meta">Single-Correct MCQ • Hard</span>
+        </div>
+        <p>Let \(z\) be a complex number with \(|z| = 1\) and \(\mathrm{Arg}(z) = \frac{\pi}{3}\). If \(w = \frac{z - 1}{z + 1}\), then \(w\) is:</p>
+        <ul class="options-list">
+          <li>(A) purely real with \(\mathrm{Re}(w) &gt; 0\)</li>
+          <li>(B) purely real with \(\mathrm{Re}(w) &lt; 0\)</li>
+          <li>(C) purely imaginary with \(\mathrm{Im}(w) &gt; 0\)</li>
+          <li>(D) purely imaginary with \(\mathrm{Im}(w) &lt; 0\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (C) purely imaginary with \(\mathrm{Im}(w) &gt; 0\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Since \(|z| = 1\), we have \(z\bar{z} = 1\), so \(\bar{z} = \frac{1}{z}\). Taking the conjugate of \(w\):
+          \[
+            \bar{w} = \frac{\bar{z} - 1}{\bar{z} + 1} = \frac{\frac{1}{z} - 1}{\frac{1}{z} + 1} = \frac{1 - z}{1 + z} = -w.
+          \]
+          Thus, \(w\) is purely imaginary (or zero, which is excluded since \(z \neq 1\)). To determine the sign of \(\mathrm{Im}(w)\), use \(|z| = 1\) and \(\mathrm{Arg}(z) = \frac{\pi}{3}\), so \(z = \frac{1}{2} + i\frac{\sqrt{3}}{2}\):
+          \[
+            w = \frac{-\frac{1}{2} + i\frac{\sqrt{3}}{2}}{\frac{3}{2} + i\frac{\sqrt{3}}{2}} = \frac{-1 + i\sqrt{3}}{3 + i\sqrt{3}} = \frac{(-1 + i\sqrt{3})(3 - i\sqrt{3})}{9 + 3} = \frac{(-3 + 3) + i(\sqrt{3} + 3\sqrt{3})}{12} = i\frac{\sqrt{3}}{3}.
+          \]
+          Hence, \(w\) is purely imaginary with \(\mathrm{Im}(w) = \frac{\sqrt{3}}{3} &gt; 0\).
+        </div>
+      </article>
+
+      <h2>Common Pitfalls and Revision Recap</h2>
+      <section class="concept-card">
+        <h3>Key Pitfalls to Avoid in JEE Main</h3>
+        <ul>
+          <li><strong>Imaginary part vs. imaginary term:</strong> For \(z = a + ib\), \(\mathrm{Im}(z) = b \in \mathbb{R}\), never \(ib\).</li>
+          <li><strong>No ordering in \(\mathbb{C}\):</strong> Never write \(z_1 &gt; z_2\) for non-real complex numbers; only moduli, real parts, or imaginary parts can be ordered.</li>
+          <li><strong>Square roots of negative real numbers:</strong> \(\sqrt{-a}\sqrt{-b} = -\sqrt{ab}\) for \(a, b &gt; 0\), not \(+\sqrt{ab}\).</li>
+          <li><strong>Principal argument formula:</strong> Always determine the quadrant of \((x, y)\) first. Using \(\tan^{-1}(y/x)\) without quadrant correction fails in Quadrants II and III. Also remember \(\mathrm{Arg}(-1) = \pi\), not \(-\pi\), and \(\arg(0)\) is undefined.</li>
+          <li><strong>Adjusting products/quotients of arguments:</strong> \(\mathrm{Arg}(z_1 z_2)\) is not always equal to \(\mathrm{Arg}(z_1) + \mathrm{Arg}(z_2)\); add or subtract \(2\pi\) whenever the sum or difference leaves \((-\pi, \pi]\).</li>
+        </ul>
+
+        <h3>Quick Revision Recap</h3>
+        <ul>
+          <li><strong>Ordered Pair &amp; Form:</strong> \((a, b) \leftrightarrow a + ib\), \(i^2 = -1\), period of \(i^n\) is \(4\).</li>
+          <li><strong>Argand Plane:</strong> \(z = x + iy \leftrightarrow P(x, y)\); \(\bar{z}\) reflects across real axis; \(iz\) rotates \(+90^\circ\); \(|z_1 - z_2|\) is distance.</li>
+          <li><strong>Algebra &amp; Conjugate:</strong> Rationalize denominators via \(\bar{z}\); \(z\bar{z} = |z|^2\); \(z + \bar{z} = 2\mathrm{Re}(z)\); \(z - \bar{z} = 2i\,\mathrm{Im}(z)\).</li>
+          <li><strong>Modulus &amp; Argument:</strong> \(|z| = \sqrt{x^2 + y^2}\); \(||z_1| - |z_2|| \le |z_1 \pm z_2| \le |z_1| + |z_2|\); \(|z_1 + z_2|^2 + |z_1 - z_2|^2 = 2(|z_1|^2 + |z_2|^2)\); \(\mathrm{Arg}(z) \in (-\pi, \pi]\).</li>
+        </ul>
+      </section>
+
+      <h2>Syllabus Coverage Checklist</h2>
+      <section class="concept-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Syllabus Item &amp; Concept</th>
+              <th>Teaching Section</th>
+              <th>Worked Examples</th>
+              <th>Practice Questions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1a.</strong> Complex numbers as ordered pairs of real numbers \((a, b)\)</td>
+              <td>Section 1</td>
+              <td>Example 1</td>
+              <td>Q1</td>
+            </tr>
+            <tr>
+              <td><strong>1b.</strong> Standard form \(a + ib\), \(\mathrm{Re}(z)\), \(\mathrm{Im}(z)\), and powers of \(i\)</td>
+              <td>Section 1</td>
+              <td>Example 1</td>
+              <td>Q1, Q2, Q6, Q15</td>
+            </tr>
+            <tr>
+              <td><strong>2a.</strong> Representation in the complex plane (axes, point, position vector)</td>
+              <td>Section 2</td>
+              <td>Example 2</td>
+              <td>Q3, Q4, Q13</td>
+            </tr>
+            <tr>
+              <td><strong>2b.</strong> Argand diagram transformations (\(\bar{z}, -z, iz\)), vector sum &amp; distance</td>
+              <td>Section 2, Section 5</td>
+              <td>Example 2</td>
+              <td>Q3, Q4, Q13</td>
+            </tr>
+            <tr>
+              <td><strong>3a.</strong> Algebraic operations (addition, subtraction, multiplication, division)</td>
+              <td>Section 3</td>
+              <td>Example 3</td>
+              <td>Q2, Q5, Q6, Q7</td>
+            </tr>
+            <tr>
+              <td><strong>3b.</strong> Complex conjugate, multiplicative inverse, and square roots in \(\mathbb{C}\)</td>
+              <td>Section 3</td>
+              <td>Example 3, Example 4</td>
+              <td>Q5, Q6, Q14, Q15</td>
+            </tr>
+            <tr>
+              <td><strong>4a.</strong> Modulus of a complex number, properties, parallelogram law &amp; triangle inequality</td>
+              <td>Section 4</td>
+              <td>Example 5</td>
+              <td>Q4, Q5, Q8, Q9, Q10, Q13, Q14, Q15</td>
+            </tr>
+            <tr>
+              <td><strong>4b.</strong> Argument (amplitude), principal argument \(\mathrm{Arg}(z) \in (-\pi, \pi]\), and properties</td>
+              <td>Section 5</td>
+              <td>Example 6</td>
+              <td>Q11, Q12, Q13, Q15</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

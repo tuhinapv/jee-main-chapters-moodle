@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Applications of Derivatives | अवकलज के अनुप्रयोग — JEE Main Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #F8FAFC;
+      color: #1E293B;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Kohinoor Devanagari", "Mangal", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 20px 48px 20px;
+      background-color: #FFFFFF;
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 16px;
+      margin-bottom: 28px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 4px;
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+    }
+
+    .badge-teal {
+      background-color: #F0FDFA;
+      color: #0F766E;
+      border-color: #99F6E4;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      line-height: 1.25;
+      margin: 8px 0 6px 0;
+      color: #0F172A;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      margin: 32px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #E2E8F0;
+      color: #0F172A;
+    }
+
+    h3 {
+      font-size: 1.18rem;
+      line-height: 1.35;
+      margin: 20px 0 10px 0;
+      color: #1E3A8A;
+    }
+
+    h4 {
+      font-size: 1.05rem;
+      line-height: 1.35;
+      margin: 14px 0 8px 0;
+      color: #0F766E;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .lang-block {
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      border-radius: 6px;
+      border: 1px solid #E2E8F0;
+      background-color: #FFFFFF;
+      max-width: 100%;
+    }
+
+    .lang-en {
+      border-left: 4px solid #2563EB;
+    }
+
+    .lang-hi {
+      border-left: 4px solid #0D9488;
+      background-color: #FAFFFE;
+    }
+
+    .lang-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 3px;
+      margin-bottom: 8px;
+    }
+
+    .lang-en .lang-label {
+      background-color: #DBEAFE;
+      color: #1E40AF;
+    }
+
+    .lang-hi .lang-label {
+      background-color: #CCFBF1;
+      color: #115E59;
+    }
+
+    .formula-box {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #2563EB;
+      padding: 12px 16px;
+      margin: 14px 0;
+      border-radius: 4px;
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+
+    .note-box {
+      background-color: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid #D97706;
+      padding: 12px 16px;
+      margin: 14px 0;
+      border-radius: 4px;
+    }
+
+    .example-card {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-top: 3px solid #0D9488;
+      padding: 16px 18px;
+      margin: 18px 0;
+      border-radius: 6px;
+      max-width: 100%;
+    }
+
+    .question-card {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-top: 3px solid #2563EB;
+      padding: 16px 18px;
+      margin: 18px 0;
+      border-radius: 6px;
+      max-width: 100%;
+    }
+
+    .q-meta {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 8px;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 10px 0 12px 0;
+    }
+
+    .options-list li {
+      padding: 5px 10px;
+      margin-bottom: 6px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 4px;
+    }
+
+    .answer-box {
+      background-color: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      padding: 8px 12px;
+      border-radius: 4px;
+      margin: 10px 0;
+      font-weight: 600;
+      color: #065F46;
+    }
+
+    .solution-box {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      padding: 12px 14px;
+      border-radius: 4px;
+      margin-top: 8px;
+    }
+
+    .diagram-wrap {
+      margin: 16px 0;
+      padding: 12px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .diagram-wrap svg {
+      max-width: 560px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      font-size: 0.88rem;
+      color: #475569;
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+
+    th {
+      background-color: #EFF6FF;
+      color: #1E3A8A;
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #F8FAFC;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 14mm;
+      }
+
+      html, body {
+        background-color: #FFFFFF;
+        font-size: 11pt;
+        line-height: 1.45;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .lang-block, .example-card, .question-card, .diagram-wrap, .formula-box, .note-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      h2, h3, h4 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      table {
+        break-inside: auto;
+      }
+
+      tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="container">
+
+    <!-- HEADER & OVERVIEW -->
+    <header class="doc-header">
+      <div class="badge-row">
+        <span class="badge">JEE Main</span>
+        <span class="badge badge-teal">Differential Calculus | अवकलन गणित</span>
+        <span class="badge">English &amp; हिन्दी</span>
+      </div>
+      <h1>Applications of Derivatives | अवकलज के अनुप्रयोग</h1>
+    </header>
+
+    <div class="lang-block lang-en">
+      <span class="lang-label">English — Overview &amp; Exam Context</span>
+      <p><strong>Exam Context (JEE Main):</strong> Applications of Derivatives (AOD) is one of the highest-weightage chapters in JEE Main Differential Calculus. Questions test both conceptual understanding (interpreting the sign of \(f'(x)\) and \(f''(x)\), identifying critical points, handling non-differentiable points) and modeling skills (setting up related-rate equations or single-variable optimization models from geometric and physical descriptions).</p>
+      <p><strong>Learning Objectives:</strong> After completing this tutorial, you will be able to:</p>
+      <ul>
+        <li>Compute average and instantaneous rates of change and solve coupled related-rate problems using the chain rule.</li>
+        <li>Determine intervals of monotonicity (strictly increasing, strictly decreasing, non-decreasing, non-increasing) using \(f'(x)\) and handle boundary or non-differentiable points accurately.</li>
+        <li>Identify critical points, distinguish local extrema from global (absolute) extrema, apply the First and Second Derivative Tests, and solve optimization problems on open and closed intervals.</li>
+      </ul>
+      <p><strong>Prerequisites:</strong> Standard differentiation formulas (power, trigonometric, exponential, logarithmic), product/quotient/chain rules, solving polynomial and trigonometric inequalities, and basic mensuration formulas.</p>
+    </div>
+
+    <div class="lang-block lang-hi">
+      <span class="lang-label">हिन्दी — परिचय एवं परीक्षा संदर्भ</span>
+      <p><strong>परीक्षा संदर्भ (JEE Main):</strong> अवकलज के अनुप्रयोग (AOD) JEE Main अवकलन गणित के सबसे अधिक अंक-भार वाले अध्यायों में से एक है। इसमें अवधारणात्मक समझ (\(f'(x)\) तथा \(f''(x)\) के चिह्नों की व्याख्या, क्रांतिक बिंदुओं की पहचान, अनवकलनीय बिंदुओं का विश्लेषण) और गणितीय मॉडलिंग (ज्यामितीय व भौतिक स्थितियों से संबंधित दर समीकरण या एक-चर इष्टतमीकरण समीकरण बनाना) दोनों का परीक्षण किया जाता है।</p>
+      <p><strong>अधिगम उद्देश्य:</strong> इस ट्यूटोरियल को पूरा करने के बाद आप सक्षम होंगे:</p>
+      <ul>
+        <li>औसत तथा तात्क्षणिक परिवर्तन की दर की गणना करने और शृंखला नियम की सहायता से संबंधित दरों की समस्याएँ हल करने में।</li>
+        <li>\(f'(x)\) का उपयोग करके एकदिष्टता के अंतराल (निरंतर वर्धमान, निरंतर ह्रासमान, अवर्धमान, अह्रासमान) ज्ञात करने तथा सीमांत या अनवकलनीय बिंदुओं को सही ढंग से सँभालने में।</li>
+        <li>क्रांतिक बिंदुओं की पहचान करने, स्थानीय चरम मानों और निरपेक्ष चरम मानों में अंतर करने, प्रथम एवं द्वितीय अवकलज परीक्षण लागू करने और खुले तथा बंद अंतरालों पर इष्टतमीकरण समस्याएँ हल करने में।</li>
+      </ul>
+      <p><strong>पूर्व-आवश्यकताएँ:</strong> मानक अवकलन सूत्र (घात, त्रिकोणमितीय, चरघातांकी, लघुगणकीय), गुणन/भागफल/शृंखला नियम, बहुपद व त्रिकोणमितीय असमिकाओं का हल, तथा क्षेत्रमिति के मूल सूत्र।</p>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1: RATE OF CHANGE OF QUANTITIES (ITEM 1)          -->
+    <!-- ========================================================= -->
+    <h2>1. Rate of Change of Quantities | राशियों के परिवर्तन की दर</h2>
+
+    <article class="lang-block lang-en" data-tutorial-kind="concept" data-tutorial-id="concept-1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-label">English — Concept 1</span>
+      <h3>Average vs. Instantaneous Rate of Change and Related Rates</h3>
+      <p><strong>Intuition and Definition:</strong> Whenever one quantity \(y\) depends on another quantity \(x\) through a differentiable relation \(y = f(x)\), changing \(x\) causes \(y\) to change. Over a finite interval \([x_1, x_2]\), the <em>average rate of change</em> of \(y\) with respect to \(x\) is the ratio \(\frac{f(x_2) - f(x_1)}{x_2 - x_1}\). As the interval shrinks (\(\Delta x \to 0\)), this ratio approaches the <em>instantaneous rate of change</em> at \(x\):</p>
+      <div class="formula-box">
+        \[\text{Instantaneous rate of change of } y \text{ with respect to } x = \lim_{\Delta x \to 0} \frac{\Delta y}{\Delta x} = \frac{dy}{dx}\]
+        <p style="margin-top:8px; margin-bottom:0;">Wait—let us write this purely symbolically without prose inside math: if \(r_{y/x}\) denotes the instantaneous rate of change of \(y\) with respect to \(x\), then \(r_{y/x} = \frac{dy}{dx}\).</p>
+      </div>
+      <p><strong>Sign Convention:</strong></p>
+      <ul>
+        <li>If \(\frac{dy}{dx} &gt; 0\), then \(y\) increases as \(x\) increases.</li>
+        <li>If \(\frac{dy}{dx} &lt; 0\), then \(y\) decreases as \(x\) increases. In JEE Main problems, if a question asks for the <em>rate of decrease</em>, report the positive magnitude \(\left|\frac{dy}{dx}\right|\).</li>
+      </ul>
+      <p><strong>Related Rates via the Chain Rule:</strong> In physical and geometric systems, multiple variables (such as radius \(r\), height \(h\), volume \(V\), or angle \(\theta\)) evolve simultaneously with time \(t\). Even if \(y\) is given as a function of \(x\) rather than \(t\) directly, differentiating both sides with respect to \(t\) connects their time rates:</p>
+      <div class="formula-box">
+        \[\frac{dy}{dt} = \frac{dy}{dx} \cdot \frac{dx}{dt}\]
+      </div>
+      <p><strong>Systematic Method for Related-Rate Problems:</strong></p>
+      <ol>
+        <li>Draw a clean sketch and label all varying quantities with variables (\(x, y, r, h, \theta\)) and fixed quantities with constants.</li>
+        <li>Write a geometric or physical equation connecting the variables (for example, Pythagoras' theorem, similar triangles, or volume formulas).</li>
+        <li>If two variables are coupled by a geometric constraint (such as \(r = h \tan\alpha\) in a fixed-angle cone), eliminate the unwanted variable <em>before</em> differentiating.</li>
+        <li>Differentiate implicitly with respect to \(t\) using the chain rule.</li>
+        <li>Substitute the instantaneous values <em>only after</em> differentiation is complete, and check units carefully.</li>
+      </ol>
+      <div class="note-box">
+        <strong>Common Misconception:</strong> Never substitute the given numerical value of a varying quantity (such as \(r = 6\,\mathrm{cm}\)) <em>before</em> differentiating. Doing so turns a variable into a constant and falsely yields a zero derivative!
+      </div>
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 500 240" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <!-- Cone outline -->
+          <polygon points="80,30 220,30 150,200" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.5"/>
+          <!-- Water level -->
+          <polygon points="108,98 192,98 150,200" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+          <ellipse cx="150" cy="98" rx="42" ry="7" fill="#BFDBFE" stroke="#2563EB" stroke-width="1.5"/>
+          <!-- Axis -->
+          <line x1="150" y1="30" x2="150" y2="200" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="5,4"/>
+          <!-- Radius labels -->
+          <line x1="150" y1="30" x2="220" y2="30" stroke="#DC2626" stroke-width="1.5"/>
+          <text x="182" y="24" font-family="sans-serif" font-size="13" fill="#DC2626" font-weight="bold">R (fixed)</text>
+          <line x1="150" y1="98" x2="192" y2="98" stroke="#2563EB" stroke-width="1.8"/>
+          <text x="166" y="92" font-family="sans-serif" font-size="13" fill="#2563EB" font-weight="bold">r(t)</text>
+          <!-- Height H and h(t) -->
+          <line x1="250" y1="30" x2="250" y2="200" stroke="#1E293B" stroke-width="1.2"/>
+          <line x1="245" y1="30" x2="255" y2="30" stroke="#1E293B" stroke-width="1.2"/>
+          <line x1="245" y1="200" x2="255" y2="200" stroke="#1E293B" stroke-width="1.2"/>
+          <text x="258" y="120" font-family="sans-serif" font-size="13" fill="#1E293B">H (fixed)</text>
+          <line x1="215" y1="98" x2="215" y2="200" stroke="#0D9488" stroke-width="1.5"/>
+          <text x="220" y="155" font-family="sans-serif" font-size="13" fill="#0D9488" font-weight="bold">h(t)</text>
+          <!-- Similar triangles note -->
+          <rect x="330" y="55" width="155" height="95" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+          <text x="342" y="80" font-family="sans-serif" font-size="13" fill="#0F766E" font-weight="bold">Similar Triangles:</text>
+          <text x="342" y="104" font-family="sans-serif" font-size="13" fill="#1E293B">r(t) / h(t) = R / H</text>
+          <text x="342" y="128" font-family="sans-serif" font-size="12" fill="#475569">Eliminate r before</text>
+          <text x="342" y="143" font-family="sans-serif" font-size="12" fill="#475569">differentiating.</text>
+        </svg>
+        <div class="diagram-caption">Conical tank geometry: fixed dimensions \(R, H\) vs. time-varying dimensions \(r(t), h(t)\).</div>
+      </div>
+    </article>
+
+    <article class="lang-block lang-hi" data-tutorial-kind="concept" data-tutorial-id="concept-1" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-label">हिन्दी — अवधारणा 1</span>
+      <h3>औसत बनाम तात्क्षणिक परिवर्तन की दर तथा संबंधित दरें</h3>
+      <p><strong>अंतर्ज्ञान एवं परिभाषा:</strong> जब कोई राशि \(y\) किसी अन्य राशि \(x\) पर अवकलनीय संबंध \(y = f(x)\) द्वारा निर्भर करती है, तो \(x\) में परिवर्तन होने पर \(y\) में भी परिवर्तन होता है। किसी परिमित अंतराल \([x_1, x_2]\) में \(x\) के सापेक्ष \(y\) की <em>औसत परिवर्तन की दर</em> \(\frac{f(x_2) - f(x_1)}{x_2 - x_1}\) होती है। जैसे-जैसे अंतराल शून्य की ओर अग्रसर होता है (\(\Delta x \to 0\)), यह अनुपात बिंदु \(x\) पर <em>तात्क्षणिक परिवर्तन की दर</em> बन जाता है। यदि \(r_{y/x}\), \(x\) के सापेक्ष \(y\) की तात्क्षणिक परिवर्तन की दर को दर्शाता है, तो:</p>
+      <div class="formula-box">
+        \[r_{y/x} = \lim_{\Delta x \to 0} \frac{\Delta y}{\Delta x} = \frac{dy}{dx}\]
+      </div>
+      <p><strong>चिह्न परिपाटी:</strong></p>
+      <ul>
+        <li>यदि \(\frac{dy}{dx} &gt; 0\), तो \(x\) बढ़ने पर \(y\) बढ़ता है।</li>
+        <li>यदि \(\frac{dy}{dx} &lt; 0\), तो \(x\) बढ़ने पर \(y\) घटता है। JEE Main के प्रश्नों में यदि <em>घटने की दर</em> पूछी जाए, तो धनात्मक परिमाण \(\left|\frac{dy}{dx}\right|\) उत्तर के रूप में लिखें।</li>
+      </ul>
+      <p><strong>शृंखला नियम द्वारा संबंधित दरें:</strong> भौतिक और ज्यामितीय निकायों में कई चर (जैसे त्रिज्या \(r\), ऊँचाई \(h\), आयतन \(V\), या कोण \(\theta\)) समय \(t\) के साथ एक साथ बदलते हैं। यदि \(y\) को सीधे \(t\) के बजाय \(x\) के फलन के रूप में दिया गया हो, तो दोनों पक्षों का \(t\) के सापेक्ष अवकलन करने पर उनकी समय-दरें जुड़ जाती हैं:</p>
+      <div class="formula-box">
+        \[\frac{dy}{dt} = \frac{dy}{dx} \cdot \frac{dx}{dt}\]
+      </div>
+      <p><strong>संबंधित दरों के प्रश्नों को हल करने की क्रमबद्ध विधि:</strong></p>
+      <ol>
+        <li>एक स्पष्ट आकृति बनाएँ और सभी परिवर्ती राशियों को चरों (\(x, y, r, h, \theta\)) तथा नियत राशियों को अचरों से अंकित करें।</li>
+        <li>चरों को जोड़ने वाला ज्यामितीय या भौतिक समीकरण लिखें (जैसे पाइथागोरस प्रमेय, समरूप त्रिभुज, या आयतन सूत्र)।</li>
+        <li>यदि दो चर किसी ज्यामितीय प्रतिबंध से जुड़े हों (जैसे नियत अर्ध-शीर्ष कोण वाले शंकु में \(r = h \tan\alpha\)), तो अवकलन करने से <em>पहले</em> अनावश्यक चर को विलुप्त कर लें।</li>
+        <li>शृंखला नियम का उपयोग करते हुए समय \(t\) के सापेक्ष अस्पष्ट अवकलन करें।</li>
+        <li>तात्क्षणिक मानों को अवकलन पूरा होने के <em>बाद ही</em> प्रतिस्थापित करें और मात्रकों की जाँच करें।</li>
+      </ol>
+      <div class="note-box">
+        <strong>सामान्य भ्रांति:</strong> अवकलन करने से <em>पहले</em> किसी परिवर्ती राशि का दिया गया संख्यात्मक मान (जैसे \(r = 6\,\mathrm{cm}\)) कभी प्रतिस्थापित न करें। ऐसा करने से चर एक अचर बन जाता है और अवकलज गलत रूप से शून्य आ जाता है!
+      </div>
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 500 240" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="80,30 220,30 150,200" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.5"/>
+          <polygon points="108,98 192,98 150,200" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+          <ellipse cx="150" cy="98" rx="42" ry="7" fill="#BFDBFE" stroke="#2563EB" stroke-width="1.5"/>
+          <line x1="150" y1="30" x2="150" y2="200" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="5,4"/>
+          <line x1="150" y1="30" x2="220" y2="30" stroke="#DC2626" stroke-width="1.5"/>
+          <text x="178" y="24" font-family="sans-serif" font-size="13" fill="#DC2626" font-weight="bold">R (नियत)</text>
+          <line x1="150" y1="98" x2="192" y2="98" stroke="#2563EB" stroke-width="1.8"/>
+          <text x="166" y="92" font-family="sans-serif" font-size="13" fill="#2563EB" font-weight="bold">r(t)</text>
+          <line x1="250" y1="30" x2="250" y2="200" stroke="#1E293B" stroke-width="1.2"/>
+          <line x1="245" y1="30" x2="255" y2="30" stroke="#1E293B" stroke-width="1.2"/>
+          <line x1="245" y1="200" x2="255" y2="200" stroke="#1E293B" stroke-width="1.2"/>
+          <text x="258" y="120" font-family="sans-serif" font-size="13" fill="#1E293B">H (नियत)</text>
+          <line x1="215" y1="98" x2="215" y2="200" stroke="#0D9488" stroke-width="1.5"/>
+          <text x="220" y="155" font-family="sans-serif" font-size="13" fill="#0D9488" font-weight="bold">h(t)</text>
+          <rect x="330" y="55" width="158" height="95" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+          <text x="340" y="80" font-family="sans-serif" font-size="13" fill="#0F766E" font-weight="bold">समरूप त्रिभुज:</text>
+          <text x="340" y="104" font-family="sans-serif" font-size="13" fill="#1E293B">r(t) / h(t) = R / H</text>
+          <text x="340" y="128" font-family="sans-serif" font-size="12" fill="#475569">अवकलन से पहले</text>
+          <text x="340" y="143" font-family="sans-serif" font-size="12" fill="#475569">r को विलुप्त करें।</text>
+        </svg>
+        <div class="diagram-caption">शंक्वाकार टंकी की ज्यामिति: नियत विमाएँ \(R, H\) बनाम समय-परिवर्ती विमाएँ \(r(t), h(t)\)।</div>
+      </div>
+    </article>
+
+    <!-- Worked Examples for Section 1 -->
+    <h3>Worked Examples | हल किए गए उदाहरण</h3>
+
+    <article class="example-card lang-en" data-tutorial-kind="example" data-tutorial-id="example-1" data-tutorial-language="english">
+      <span class="lang-label">English — Worked Example 1</span>
+      <h4>Calculating the Rate of Change of Depth in a Conical Tank</h4>
+      <p><strong>Problem:</strong> Water is poured into an inverted right circular conical tank of top radius \(R = 5\,\mathrm{m}\) and height \(H = 10\,\mathrm{m}\) at a constant rate of \(4\,\mathrm{m}^3/\mathrm{min}\). Find the rate at which the water level is rising when the depth of water is \(h = 4\,\mathrm{m}\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Let \(r\) be the radius of the water surface and \(h\) be the depth of water at time \(t\) (in minutes). Assume the cone's axis is vertical and the water surface remains horizontal.</p>
+      <p>By similar triangles: \(\frac{r}{h} = \frac{R}{H} = \frac{5}{10} = \frac{1}{2}\), so \(r = \frac{h}{2}\).</p>
+      <p>Express the volume \(V\) of water solely in terms of \(h\):</p>
+      \[V = \frac{1}{3}\pi r^2 h = \frac{1}{3}\pi \left(\frac{h}{2}\right)^2 h = \frac{\pi h^3}{12}\]
+      <p>Differentiate both sides with respect to \(t\):</p>
+      \[\frac{dV}{dt} = \frac{\pi}{12} \cdot 3h^2 \frac{dh}{dt} = \frac{\pi h^2}{4} \frac{dh}{dt}\]
+      <p>Substitute \(\frac{dV}{dt} = 4\,\mathrm{m}^3/\mathrm{min}\) and \(h = 4\,\mathrm{m}\):</p>
+      \[4 = \frac{\pi (4)^2}{4} \frac{dh}{dt} = 4\pi \frac{dh}{dt} \implies \frac{dh}{dt} = \frac{1}{\pi}\,\mathrm{m}/\mathrm{min}\]
+      <p><strong>Answer:</strong> The water level is rising at \(\frac{1}{\pi}\,\mathrm{m}/\mathrm{min}\).</p>
+    </article>
+
+    <article class="example-card lang-hi" data-tutorial-kind="example" data-tutorial-id="example-1" data-tutorial-language="hindi">
+      <span class="lang-label">हिन्दी — हल किया गया उदाहरण 1</span>
+      <h4>शंक्वाकार टंकी में गहराई के परिवर्तन की दर की गणना</h4>
+      <p><strong>प्रश्न:</strong> एक उल्टे लंब वृत्तीय शंक्वाकार टैंक, जिसके ऊपरी सिरे की त्रिज्या \(R = 5\,\mathrm{m}\) तथा ऊँचाई \(H = 10\,\mathrm{m}\) है, में \(4\,\mathrm{m}^3/\mathrm{min}\) की नियत दर से पानी भरा जा रहा है। जब पानी की गहराई \(h = 4\,\mathrm{m}\) हो, तब पानी का स्तर किस दर से ऊपर उठ रहा है?</p>
+      <p><strong>हल:</strong></p>
+      <p>माना समय \(t\) (मिनट में) पर पानी की सतह की त्रिज्या \(r\) तथा गहराई \(h\) है। मान लें कि शंकु का अक्ष ऊर्ध्वाधर है और पानी की सतह क्षैतिज रहती है।</p>
+      <p>समरूप त्रिभुजों से: \(\frac{r}{h} = \frac{R}{H} = \frac{5}{10} = \frac{1}{2}\), अतः \(r = \frac{h}{2}\)।</p>
+      <p>पानी के आयतन \(V\) को केवल \(h\) के पदों में व्यक्त करें:</p>
+      \[V = \frac{1}{3}\pi r^2 h = \frac{1}{3}\pi \left(\frac{h}{2}\right)^2 h = \frac{\pi h^3}{12}\]
+      <p>दोनों पक्षों का \(t\) के सापेक्ष अवकलन करने पर:</p>
+      \[\frac{dV}{dt} = \frac{\pi}{12} \cdot 3h^2 \frac{dh}{dt} = \frac{\pi h^2}{4} \frac{dh}{dt}\]
+      <p>\(\frac{dV}{dt} = 4\,\mathrm{m}^3/\mathrm{min}\) तथा \(h = 4\,\mathrm{m}\) प्रतिस्थापित करने पर:</p>
+      \[4 = \frac{\pi (4)^2}{4} \frac{dh}{dt} = 4\pi \frac{dh}{dt} \implies \frac{dh}{dt} = \frac{1}{\pi}\,\mathrm{m}/\mathrm{min}\]
+      <p><strong>उत्तर:</strong> पानी का स्तर \(\frac{1}{\pi}\,\mathrm{m}/\mathrm{min}\) की दर से ऊपर उठ रहा है।</p>
+    </article>
+
+    <article class="example-card lang-en" data-tutorial-kind="example" data-tutorial-id="example-2" data-tutorial-language="english">
+      <span class="lang-label">English — Worked Example 2</span>
+      <h4>Determining the Rate of Change of Shadow Length</h4>
+      <p><strong>Problem:</strong> A streetlamp is mounted at the top of a \(6\,\mathrm{m}\) tall vertical pole. A person of height \(1.5\,\mathrm{m}\) walks directly away from the pole along level ground at \(1.2\,\mathrm{m}/\mathrm{s}\). Find the rate at which the length of the person's shadow is increasing.</p>
+      <p><strong>Solution:</strong></p>
+      <p>At time \(t\), let \(x\) be the person's distance from the base of the pole and \(s\) be the length of the shadow. Assume light travels in straight lines and the person walks upright.</p>
+      <p>The tip of the shadow is at distance \(x + s\) from the pole. By similar right triangles formed by the lamp-pole and the person:</p>
+      \[\frac{x + s}{6} = \frac{s}{1.5} = \frac{2s}{3}\]
+      <p>Cross-multiplying gives \(3(x + s) = 12s \implies 3x = 9s \implies s = \frac{x}{3}\).</p>
+      <p>Differentiating with respect to \(t\):</p>
+      \[\frac{ds}{dt} = \frac{1}{3}\frac{dx}{dt}\]
+      <p>Given \(\frac{dx}{dt} = 1.2\,\mathrm{m}/\mathrm{s}\), we obtain:</p>
+      \[\frac{ds}{dt} = \frac{1}{3}(1.2) = 0.4\,\mathrm{m}/\mathrm{s}\]
+      <p><strong>Answer:</strong> The length of the shadow increases at a constant rate of \(0.4\,\mathrm{m}/\mathrm{s}\) (independent of \(x\)).</p>
+    </article>
+
+    <article class="example-card lang-hi" data-tutorial-kind="example" data-tutorial-id="example-2" data-tutorial-language="hindi">
+      <span class="lang-label">हिन्दी — हल किया गया उदाहरण 2</span>
+      <h4>छाया की लंबाई में परिवर्तन की दर ज्ञात करना</h4>
+      <p><strong>प्रश्न:</strong> एक सड़क की बत्ती \(6\,\mathrm{m}\) ऊँचे ऊर्ध्वाधर खंभे के शीर्ष पर लगी है। \(1.5\,\mathrm{m}\) ऊँचा एक व्यक्ति समतल जमीन पर खंभे से सीधे दूर \(1.2\,\mathrm{m}/\mathrm{s}\) की चाल से चल रहा है। व्यक्ति की छाया की लंबाई किस दर से बढ़ रही है?</p>
+      <p><strong>हल:</strong></p>
+      <p>समय \(t\) पर, माना खंभे के आधार से व्यक्ति की दूरी \(x\) है तथा छाया की लंबाई \(s\) है। मान लें कि प्रकाश सीधी रेखा में चलता है और व्यक्ति सीधा खड़ा होकर चलता है।</p>
+      <p>छाया का सिरा खंभे से \(x + s\) दूरी पर है। खंभे तथा व्यक्ति द्वारा बने समरूप समकोण त्रिभुजों से:</p>
+      \[\frac{x + s}{6} = \frac{s}{1.5} = \frac{2s}{3}\]
+      <p>वज्र-गुणन करने पर \(3(x + s) = 12s \implies 3x = 9s \implies s = \frac{x}{3}\)।</p>
+      <p>\(t\) के सापेक्ष अवकलन करने पर:</p>
+      \[\frac{ds}{dt} = \frac{1}{3}\frac{dx}{dt}\]
+      <p>दिया है \(\frac{dx}{dt} = 1.2\,\mathrm{m}/\mathrm{s}\), अतः:</p>
+      \[\frac{ds}{dt} = \frac{1}{3}(1.2) = 0.4\,\mathrm{m}/\mathrm{s}\]
+      <p><strong>उत्तर:</strong> छाया की लंबाई \(0.4\,\mathrm{m}/\mathrm{s}\) की नियत दर से बढ़ रही है (जो \(x\) से स्वतंत्र है)।</p>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2: MONOTONIC FUNCTIONS (ITEM 2)                   -->
+    <!-- ========================================================= -->
+    <h2>2. Monotonic Increasing and Decreasing Functions | एकदिष्ट वर्धमान तथा ह्रासमान फलन</h2>
+
+    <article class="lang-block lang-en" data-tutorial-kind="concept" data-tutorial-id="concept-2" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-label">English — Concept 2</span>
+      <h3>Definitions, First Derivative Test for Monotonicity, and Exceptions</h3>
+      <p><strong>Formal Definitions on an Interval \(I\):</strong> Let \(f\) be a real-valued function defined on an interval \(I\). For any \(x_1, x_2 \in I\) with \(x_1 &lt; x_2\):</p>
+      <ul>
+        <li><strong>Strictly Increasing:</strong> \(f(x_1) &lt; f(x_2)\) (the graph moves strictly upward from left to right).</li>
+        <li><strong>Increasing (Non-decreasing):</strong> \(f(x_1) \le f(x_2)\) (may stay flat on subintervals).</li>
+        <li><strong>Strictly Decreasing:</strong> \(f(x_1) &gt; f(x_2)\) (the graph moves strictly downward from left to right).</li>
+        <li><strong>Decreasing (Non-increasing):</strong> \(f(x_1) \ge f(x_2)\).</li>
+      </ul>
+      <p>A function is called <em>monotonic</em> on \(I\) if it belongs to one of these categories throughout \(I\).</p>
+
+      <p><strong>First Derivative Test for Monotonicity:</strong> Suppose \(f\) is continuous on \([a, b]\) and differentiable on \((a, b)\):</p>
+      <div class="formula-box">
+        <ul>
+          <li>If \(f'(x) &gt; 0\) for all \(x \in (a, b)\), then \(f\) is strictly increasing on \([a, b]\).</li>
+          <li>If \(f'(x) &lt; 0\) for all \(x \in (a, b)\), then \(f\) is strictly decreasing on \([a, b]\).</li>
+          <li>If \(f'(x) \ge 0\) on \((a, b)\) and \(f'(x) = 0\) at most at <em>isolated points</em> (not on any whole subinterval), then \(f\) is still <strong>strictly increasing</strong> on \([a, b]\). Example: \(f(x) = x^3\) has \(f'(0) = 0\), yet it is strictly increasing on \(\mathbb{R}\).</li>
+        </ul>
+      </div>
+      <p><strong>Why does this work?</strong> By Lagrange's Mean Value Theorem, for \(a \le x_1 &lt; x_2 \le b\), there exists \(c \in (x_1, x_2)\) such that \(f(x_2) - f(x_1) = f'(c)(x_2 - x_1)\). Since \(x_2 - x_1 &gt; 0\), the sign of \(f(x_2) - f(x_1)\) matches the sign of \(f'(c)\).</p>
+
+      <p><strong>Exceptions and Subtle Cases in JEE Main:</strong></p>
+      <ul>
+        <li><strong>Non-differentiable Points (Corners/Cusps):</strong> A function can be strictly increasing or decreasing without being differentiable everywhere (e.g., \(f(x) = x + |x|\) is increasing on \(\mathbb{R}\) even though \(f'(0)\) does not exist). Always include points where \(f'(x)\) is undefined when partitioning the domain!</li>
+        <li><strong>Discontinuities:</strong> Monotonicity rules using \(f'(x)\) apply on intervals of continuity. A function like \(f(x) = -1/x\) has \(f'(x) = 1/x^2 &gt; 0\) on \((-\infty, 0)\) and \((0, \infty)\) separately, so it is strictly increasing on each interval individually, <em>not</em> on \((-\infty, 0) \cup (0, \infty)\) (since \(-1 &lt; 1\) but \(f(-1) = 1 &gt; f(1) = -1\)).</li>
+        <li><strong>Monotonicity at a Point:</strong> \(f\) is strictly increasing at \(x = c\) if there is a neighborhood \((c - \delta, c + \delta)\) where \(f(x) &lt; f(c)\) for \(x &lt; c\) and \(f(x) &gt; f(c)\) for \(x &gt; c\). Notice \(f'(c) &gt; 0\) guarantees this, whereas \(f'(c) = 0\) requires checking the sign change of \(f'\) or higher derivatives.</li>
+      </ul>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 540 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <!-- Axes -->
+          <line x1="30" y1="190" x2="510" y2="190" stroke="#64748B" stroke-width="1.5"/>
+          <line x1="50" y1="20" x2="50" y2="210" stroke="#64748B" stroke-width="1.5"/>
+          <text x="514" y="194" font-family="sans-serif" font-size="13" fill="#475569">x</text>
+          <text x="45" y="16" font-family="sans-serif" font-size="13" fill="#475569">y</text>
+
+          <!-- Curve: strictly increasing with flat inflection at x=160, peak at x=280, corner at x=390, then increasing -->
+          <path d="M 70,170 Q 115,120 160,120 Q 205,120 280,50 Q 335,85 390,145 L 480,65" fill="none" stroke="#2563EB" stroke-width="3"/>
+
+          <!-- Points -->
+          <circle cx="160" cy="120" r="4.5" fill="#0D9488"/>
+          <line x1="125" y1="120" x2="195" y2="120" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <text x="122" y="108" font-family="sans-serif" font-size="12" fill="#0F766E" font-weight="bold">f'(c₁) = 0 (inflection)</text>
+
+          <circle cx="280" cy="50" r="4.5" fill="#DC2626"/>
+          <line x1="245" y1="50" x2="315" y2="50" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <text x="242" y="38" font-family="sans-serif" font-size="12" fill="#DC2626" font-weight="bold">f'(c₂) = 0 (peak)</text>
+
+          <circle cx="390" cy="145" r="4.5" fill="#D97706"/>
+          <text x="355" y="168" font-family="sans-serif" font-size="12" fill="#B45309" font-weight="bold">Corner: f'(c₃) DNE</text>
+
+          <!-- Interval signs -->
+          <text x="115" y="210" font-family="sans-serif" font-size="12" fill="#0F766E" font-weight="bold">f' &gt; 0</text>
+          <text x="210" y="210" font-family="sans-serif" font-size="12" fill="#0F766E" font-weight="bold">f' &gt; 0</text>
+          <text x="325" y="210" font-family="sans-serif" font-size="12" fill="#DC2626" font-weight="bold">f' &lt; 0</text>
+          <text x="425" y="210" font-family="sans-serif" font-size="12" fill="#0F766E" font-weight="bold">f' &gt; 0</text>
+        </svg>
+        <div class="diagram-caption">Sign of \(f'(x)\) vs. graph behavior: isolated stationary point (\(c_1\)) still permits strict increase; corner (\(c_3\)) can also change monotonicity.</div>
+      </div>
+    </article>
+
+    <article class="lang-block lang-hi" data-tutorial-kind="concept" data-tutorial-id="concept-2" data-tutorial-language="hindi" data-syllabus-items="2">
+      <span class="lang-label">हिन्दी — अवधारणा 2</span>
+      <h3>परिभाषाएँ, एकदिष्टता के लिए प्रथम अवकलज परीक्षण तथा अपवाद</h3>
+      <p><strong>अंतराल \(I\) पर औपचारिक परिभाषाएँ:</strong> माना \(f\) एक अंतराल \(I\) पर परिभाषित वास्तविक-मान फलन है। किसी भी \(x_1, x_2 \in I\) (जहाँ \(x_1 &lt; x_2\)) के लिए:</p>
+      <ul>
+        <li><strong>निरंतर वर्धमान (Strictly Increasing):</strong> \(f(x_1) &lt; f(x_2)\) (बाएँ से दाएँ जाने पर आलेख लगातार ऊपर उठता है)।</li>
+        <li><strong>वर्धमान / अह्रासमान (Increasing / Non-decreasing):</strong> \(f(x_1) \le f(x_2)\) (कुछ उप-अंतरालों पर क्षैतिज हो सकता है)।</li>
+        <li><strong>निरंतर ह्रासमान (Strictly Decreasing):</strong> \(f(x_1) &gt; f(x_2)\) (बाएँ से दाएँ जाने पर आलेख लगातार नीचे गिरता है)।</li>
+        <li><strong>ह्रासमान / अवर्धमान (Decreasing / Non-increasing):</strong> \(f(x_1) \ge f(x_2)\)।</li>
+      </ul>
+      <p>यदि कोई फलन पूरे अंतराल \(I\) में इनमें से किसी एक श्रेणी का पालन करता है, तो वह \(I\) पर <em>एकदिष्ट (monotonic)</em> कहलाता है।</p>
+
+      <p><strong>एकदिष्टता के लिए प्रथम अवकलज परीक्षण:</strong> मान लें कि \(f\) अंतराल \([a, b]\) पर संतत तथा \((a, b)\) पर अवकलनीय है:</p>
+      <div class="formula-box">
+        <ul>
+          <li>यदि सभी \(x \in (a, b)\) के लिए \(f'(x) &gt; 0\), तो \(f\), \([a, b]\) पर निरंतर वर्धमान है।</li>
+          <li>यदि सभी \(x \in (a, b)\) के लिए \(f'(x) &lt; 0\), तो \(f\), \([a, b]\) पर निरंतर ह्रासमान है।</li>
+          <li>यदि \((a, b)\) पर \(f'(x) \ge 0\) हो और \(f'(x) = 0\) केवल <em>विलग बिंदुओं (isolated points)</em> पर ही हो (किसी पूरे उप-अंतराल पर नहीं), तब भी \(f\), \([a, b]\) पर <strong>निरंतर वर्धमान</strong> रहता है। उदाहरण: \(f(x) = x^3\) के लिए \(f'(0) = 0\) है, फिर भी यह \(\mathbb{R}\) पर निरंतर वर्धमान है।</li>
+        </ul>
+      </div>
+      <p><strong>यह क्यों कार्य करता है?</strong> लग्रांज के मध्यमान प्रमेय के अनुसार, \(a \le x_1 &lt; x_2 \le b\) के लिए एक बिंदु \(c \in (x_1, x_2)\) ऐसा होता है कि \(f(x_2) - f(x_1) = f'(c)(x_2 - x_1)\)। चूँकि \(x_2 - x_1 &gt; 0\) है, इसलिए \(f(x_2) - f(x_1)\) का चिह्न \(f'(c)\) के चिह्न के समान होता है।</p>
+
+      <p><strong>JEE Main में अपवाद और सूक्ष्म स्थितियाँ:</strong></p>
+      <ul>
+        <li><strong>अनवकलनीय बिंदु (कोने/तीक्ष्ण मोड़):</strong> कोई फलन सर्वत्र अवकलनीय हुए बिना भी निरंतर वर्धमान या ह्रासमान हो सकता है (उदाहरण: \(f(x) = x + |x|\) पूरे \(\mathbb{R}\) पर वर्धमान है यद्यपि \(f'(0)\) का अस्तित्व नहीं है)। प्रांत के विभाजन में वे बिंदु भी शामिल करें जहाँ \(f'(x)\) अपरिभाषित है।</li>
+        <li><strong>असंततता:</strong> \(f'(x)\) के नियम सांतत्य के अंतरालों पर लागू होते हैं। \(f(x) = -1/x\) के लिए \((-\infty, 0)\) और \((0, \infty)\) दोनों पर अलग-अलग \(f'(x) = 1/x^2 &gt; 0\) है, अतः यह प्रत्येक अंतराल पर अलग-अलग निरंतर वर्धमान है, न कि \((-\infty, 0) \cup (0, \infty)\) पर (क्योंकि \(-1 &lt; 1\) परंतु \(f(-1) = 1 &gt; f(1) = -1\))।</li>
+        <li><strong>किसी बिंदु पर एकदिष्टता:</strong> \(f\) बिंदु \(x = c\) पर निरंतर वर्धमान कहलाता है यदि एक ऐसे सामीप्य \((c - \delta, c + \delta)\) का अस्तित्व हो जहाँ \(x &lt; c\) के लिए \(f(x) &lt; f(c)\) और \(x &gt; c\) के लिए \(f(x) &gt; f(c)\) हो। ध्यान दें कि \(f'(c) &gt; 0\) इसकी गारंटी देता है, जबकि \(f'(c) = 0\) होने पर \(f'\) के चिह्न-परिवर्तन या उच्चतर अवकलजों की जाँच करनी होती है।</li>
+      </ul>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 540 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <line x1="30" y1="190" x2="510" y2="190" stroke="#64748B" stroke-width="1.5"/>
+          <line x1="50" y1="20" x2="50" y2="210" stroke="#64748B" stroke-width="1.5"/>
+          <text x="514" y="194" font-family="sans-serif" font-size="13" fill="#475569">x</text>
+          <text x="45" y="16" font-family="sans-serif" font-size="13" fill="#475569">y</text>
+
+          <path d="M 70,170 Q 115,120 160,120 Q 205,120 280,50 Q 335,85 390,145 L 480,65" fill="none" stroke="#2563EB" stroke-width="3"/>
+
+          <circle cx="160" cy="120" r="4.5" fill="#0D9488"/>
+          <line x1="125" y1="120" x2="195" y2="120" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <text x="115" y="108" font-family="sans-serif" font-size="12" fill="#0F766E" font-weight="bold">f'(c₁) = 0 (नति-परिवर्तन)</text>
+
+          <circle cx="280" cy="50" r="4.5" fill="#DC2626"/>
+          <line x1="245" y1="50" x2="315" y2="50" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <text x="242" y="38" font-family="sans-serif" font-size="12" fill="#DC2626" font-weight="bold">f'(c₂) = 0 (शिखर)</text>
+
+          <circle cx="390" cy="145" r="4.5" fill="#D97706"/>
+          <text x="345" y="168" font-family="sans-serif" font-size="12" fill="#B45309" font-weight="bold">कोना: f'(c₃) अपरिभाषित</text>
+
+          <text x="115" y="210" font-family="sans-serif" font-size="12" fill="#0F766E" font-weight="bold">f' &gt; 0</text>
+          <text x="210" y="210" font-family="sans-serif" font-size="12" fill="#0F766E" font-weight="bold">f' &gt; 0</text>
+          <text x="325" y="210" font-family="sans-serif" font-size="12" fill="#DC2626" font-weight="bold">f' &lt; 0</text>
+          <text x="425" y="210" font-family="sans-serif" font-size="12" fill="#0F766E" font-weight="bold">f' &gt; 0</text>
+        </svg>
+        <div class="diagram-caption">\(f'(x)\) का चिह्न बनाम आलेख का व्यवहार: विलग स्थिर बिंदु (\(c_1\)) पर भी फलन निरंतर वर्धमान रह सकता है; कोने (\(c_3\)) पर भी एकदिष्टता बदल सकती है।</div>
+      </div>
+    </article>
+
+    <!-- Worked Examples for Section 2 -->
+    <article class="example-card lang-en" data-tutorial-kind="example" data-tutorial-id="example-3" data-tutorial-language="english">
+      <span class="lang-label">English — Worked Example 3</span>
+      <h4>Finding Intervals of Monotonicity for a Cubic Polynomial</h4>
+      <p><strong>Problem:</strong> Find the intervals on which \(f(x) = x^3 - 6x^2 + 9x + 15\) is strictly increasing and strictly decreasing.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Differentiate \(f(x)\) with respect to \(x\):</p>
+      \[f'(x) = 3x^2 - 12x + 9 = 3(x^2 - 4x + 3) = 3(x - 1)(x - 3)\]
+      <p>Setting \(f'(x) = 0\) gives \(x = 1\) and \(x = 3\). Using the sign scheme on the intervals \((-\infty, 1)\), \((1, 3)\), and \((3, \infty)\):</p>
+      <ul>
+        <li>For \(x \in (-\infty, 1)\): \((x - 1) &lt; 0\) and \((x - 3) &lt; 0\), so \(f'(x) &gt; 0\).</li>
+        <li>For \(x \in (1, 3)\): \((x - 1) &gt; 0\) and \((x - 3) &lt; 0\), so \(f'(x) &lt; 0\).</li>
+        <li>For \(x \in (3, \infty)\): \((x - 1) &gt; 0\) and \((x - 3) &gt; 0\), so \(f'(x) &gt; 0\).</li>
+      </ul>
+      <p><strong>Answer:</strong> \(f(x)\) is strictly increasing on \((-\infty, 1] \cup [3, \infty)\) (more precisely, on each of \((-\infty, 1]\) and \([3, \infty)\) individually) and strictly decreasing on \([1, 3]\).</p>
+    </article>
+
+    <article class="example-card lang-hi" data-tutorial-kind="example" data-tutorial-id="example-3" data-tutorial-language="hindi">
+      <span class="lang-label">हिन्दी — हल किया गया उदाहरण 3</span>
+      <h4>त्रिघात बहुपद के लिए एकदिष्टता के अंतराल ज्ञात करना</h4>
+      <p><strong>प्रश्न:</strong> वे अंतराल ज्ञात कीजिए जिन पर \(f(x) = x^3 - 6x^2 + 9x + 15\) निरंतर वर्धमान तथा निरंतर ह्रासमान है।</p>
+      <p><strong>हल:</strong></p>
+      <p>\(f(x)\) का \(x\) के सापेक्ष अवकलन करने पर:</p>
+      \[f'(x) = 3x^2 - 12x + 9 = 3(x^2 - 4x + 3) = 3(x - 1)(x - 3)\]
+      <p>\(f'(x) = 0\) रखने पर \(x = 1\) और \(x = 3\) प्राप्त होते हैं। अंतरालों \((-\infty, 1)\), \((1, 3)\), और \((3, \infty)\) पर चिह्न-योजना की जाँच करने पर:</p>
+      <ul>
+        <li>\(x \in (-\infty, 1)\) के लिए: \((x - 1) &lt; 0\) और \((x - 3) &lt; 0\), अतः \(f'(x) &gt; 0\)।</li>
+        <li>\(x \in (1, 3)\) के लिए: \((x - 1) &gt; 0\) और \((x - 3) &lt; 0\), अतः \(f'(x) &lt; 0\)।</li>
+        <li>\(x \in (3, \infty)\) के लिए: \((x - 1) &gt; 0\) और \((x - 3) &gt; 0\), अतः \(f'(x) &gt; 0\)।</li>
+      </ul>
+      <p><strong>उत्तर:</strong> \(f(x)\) अंतरालों \((-\infty, 1]\) तथा \([3, \infty)\) (प्रत्येक पर अलग-अलग) में निरंतर वर्धमान है, और \([1, 3]\) पर निरंतर ह्रासमान है।</p>
+    </article>
+
+    <article class="example-card lang-en" data-tutorial-kind="example" data-tutorial-id="example-4" data-tutorial-language="english">
+      <span class="lang-label">English — Worked Example 4</span>
+      <h4>Analyzing Monotonicity of a Trigonometric Function on a Restricted Interval</h4>
+      <p><strong>Problem:</strong> Determine the intervals in \([0, \pi]\) where \(f(x) = \sin 2x - x\) is strictly increasing and strictly decreasing.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Differentiate with respect to \(x\):</p>
+      \[f'(x) = 2\cos 2x - 1\]
+      <p>Since \(x \in [0, \pi]\), we have \(2x \in [0, 2\pi]\). Now \(f'(x) &gt; 0 \iff \cos 2x &gt; \frac{1}{2}\).</p>
+      <p>In \([0, 2\pi]\), \(\cos 2x &gt; \frac{1}{2}\) holds when \(2x \in \left[0, \frac{\pi}{3}\right) \cup \left(\frac{5\pi}{3}, 2\pi\right]\), which gives:</p>
+      \[x \in \left[0, \frac{\pi}{6}\right) \cup \left(\frac{5\pi}{6}, \pi\right]\]
+      <p>Similarly, \(f'(x) &lt; 0 \iff \cos 2x &lt; \frac{1}{2}\), which holds for \(2x \in \left(\frac{\pi}{3}, \frac{5\pi}{3}\right)\), i.e., \(x \in \left(\frac{\pi}{6}, \frac{5\pi}{6}\right)\).</p>
+      <p><strong>Answer:</strong> Strictly increasing on \(\left[0, \frac{\pi}{6}\right]\) and \(\left[\frac{5\pi}{6}, \pi\right]\); strictly decreasing on \(\left[\frac{\pi}{6}, \frac{5\pi}{6}\right]\).</p>
+    </article>
+
+    <article class="example-card lang-hi" data-tutorial-kind="example" data-tutorial-id="example-4" data-tutorial-language="hindi">
+      <span class="lang-label">हिन्दी — हल किया गया उदाहरण 4</span>
+      <h4>सीमित अंतराल पर त्रिकोणमितीय फलन की एकदिष्टता का विश्लेषण</h4>
+      <p><strong>प्रश्न:</strong> अंतराल \([0, \pi]\) में वे उप-अंतराल ज्ञात कीजिए जहाँ \(f(x) = \sin 2x - x\) निरंतर वर्धमान तथा निरंतर ह्रासमान है।</p>
+      <p><strong>हल:</strong></p>
+      <p>\(x\) के सापेक्ष अवकलन करने पर:</p>
+      \[f'(x) = 2\cos 2x - 1\]
+      <p>चूँकि \(x \in [0, \pi]\), इसलिए \(2x \in [0, 2\pi]\)। अब \(f'(x) &gt; 0 \iff \cos 2x &gt; \frac{1}{2}\)।</p>
+      <p>\([0, 2\pi]\) में \(\cos 2x &gt; \frac{1}{2}\) तब होता है जब \(2x \in \left[0, \frac{\pi}{3}\right) \cup \left(\frac{5\pi}{3}, 2\pi\right]\), जिससे प्राप्त होता है:</p>
+      \[x \in \left[0, \frac{\pi}{6}\right) \cup \left(\frac{5\pi}{6}, \pi\right]\]
+      <p>इसी प्रकार, \(f'(x) &lt; 0 \iff \cos 2x &lt; \frac{1}{2}\), जो \(2x \in \left(\frac{\pi}{3}, \frac{5\pi}{3}\right)\), अर्थात् \(x \in \left(\frac{\pi}{6}, \frac{5\pi}{6}\right)\) के लिए सत्य है।</p>
+      <p><strong>उत्तर:</strong> \(\left[0, \frac{\pi}{6}\right]\) तथा \(\left[\frac{5\pi}{6}, \pi\right]\) पर निरंतर वर्धमान; \(\left[\frac{\pi}{6}, \frac{5\pi}{6}\right]\) पर निरंतर ह्रासमान।</p>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3: MAXIMA AND MINIMA (ITEM 3)                     -->
+    <!-- ========================================================= -->
+    <h2>3. Maxima and Minima of a Function of One Variable | एक चर वाले फलन का उच्चिष्ठ और निम्निष्ठ</h2>
+
+    <article class="lang-block lang-en" data-tutorial-kind="concept" data-tutorial-id="concept-3" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="lang-label">English — Concept 3</span>
+      <h3>Local vs. Global Extrema, Derivative Tests, and Optimization</h3>
+      <p><strong>Local (Relative) vs. Global (Absolute) Extrema:</strong></p>
+      <ul>
+        <li>\(f\) has a <strong>local maximum</strong> at \(c\) if there exists \(\delta &gt; 0\) such that \(f(c) \ge f(x)\) for all \(x \in (c - \delta, c + \delta)\) in the domain. Similarly, \(f(c) \le f(x)\) defines a <strong>local minimum</strong>.</li>
+        <li>\(f\) has a <strong>global (absolute) maximum</strong> on domain \(D\) at \(c\) if \(f(c) \ge f(x)\) for <em>all</em> \(x \in D\). Similarly, \(f(c) \le f(x)\) for all \(x \in D\) defines a <strong>global minimum</strong>.</li>
+      </ul>
+      <p><strong>Critical Points and Fermat's Theorem:</strong> An interior point \(c\) of the domain of \(f\) is a <strong>critical point</strong> if either \(f'(c) = 0\) (a <em>stationary point</em>) or \(f'(c)\) does not exist. By Fermat's theorem, every interior local extremum occurs at a critical point—though not every critical point is an extremum (e.g., \(f(x) = x^3\) at \(x = 0\)).</p>
+
+      <p><strong>First Derivative Test (General &amp; Always Valid for Continuous Functions):</strong> Let \(f\) be continuous at a critical point \(c\). As \(x\) increases through \(c\):</p>
+      <ul>
+        <li>If \(f'(x)\) changes sign from <strong>positive to negative</strong>, \(c\) is a <strong>local maximum</strong>.</li>
+        <li>If \(f'(x)\) changes sign from <strong>negative to positive</strong>, \(c\) is a <strong>local minimum</strong>.</li>
+        <li>If \(f'(x)\) does <strong>not</strong> change sign, \(c\) is neither a local maximum nor a local minimum.</li>
+      </ul>
+
+      <p><strong>Second Derivative Test (Quick Check When \(f''(c)\) Exists):</strong> Suppose \(f'(c) = 0\) and \(f''(c)\) exists:</p>
+      <div class="formula-box">
+        <ul>
+          <li>\(f''(c) &lt; 0 \implies\) local maximum at \(x = c\).</li>
+          <li>\(f''(c) &gt; 0 \implies\) local minimum at \(x = c\).</li>
+          <li>\(f''(c) = 0 \implies\) <strong>test is inconclusive!</strong> Do not conclude "no extremum"; revert to the First Derivative Test (or Higher Derivative Test).</li>
+        </ul>
+      </div>
+
+      <p><strong>Absolute Extrema on a Closed Interval \([a, b]\):</strong> By the Extreme Value Theorem, a continuous function on \([a, b]\) attains both its global maximum and global minimum. To find them:</p>
+      <ol>
+        <li>Find all critical points \(c_1, c_2, \dots, c_k \in (a, b)\).</li>
+        <li>Evaluate \(f(a), f(b), f(c_1), \dots, f(c_k)\).</li>
+        <li>The largest of these values is the global maximum, and the smallest is the global minimum.</li>
+      </ol>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 540 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <!-- Axes -->
+          <line x1="40" y1="195" x2="500" y2="195" stroke="#64748B" stroke-width="1.5"/>
+          <line x1="55" y1="20" x2="55" y2="210" stroke="#64748B" stroke-width="1.5"/>
+          <!-- Endpoints vertical dashed -->
+          <line x1="85" y1="150" x2="85" y2="195" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <line x1="465" y1="35" x2="465" y2="195" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <text x="81" y="210" font-family="sans-serif" font-size="13" fill="#1E293B">a</text>
+          <text x="461" y="210" font-family="sans-serif" font-size="13" fill="#1E293B">b</text>
+
+          <!-- Smooth curve on [a,b] -->
+          <path d="M 85,150 Q 140,65 190,65 Q 245,65 295,165 Q 355,165 400,110 Q 435,70 465,35" fill="none" stroke="#2563EB" stroke-width="3"/>
+
+          <!-- Points -->
+          <circle cx="85" cy="150" r="4.5" fill="#1E293B"/>
+          <circle cx="190" cy="65" r="5" fill="#0D9488"/>
+          <text x="150" y="50" font-family="sans-serif" font-size="12" fill="#0F766E" font-weight="bold">Local Max</text>
+
+          <circle cx="295" cy="165" r="5" fill="#DC2626"/>
+          <text x="245" y="185" font-family="sans-serif" font-size="12" fill="#DC2626" font-weight="bold">Local &amp; Global Min</text>
+
+          <circle cx="465" cy="35" r="5" fill="#2563EB"/>
+          <text x="385" y="28" font-family="sans-serif" font-size="12" fill="#1D4ED8" font-weight="bold">Global Max (at x=b)</text>
+        </svg>
+        <div class="diagram-caption">On \([a, b]\), the global maximum can occur at an endpoint (\(x = b\)) rather than at an interior stationary point.</div>
+      </div>
+    </article>
+
+    <article class="lang-block lang-hi" data-tutorial-kind="concept" data-tutorial-id="concept-3" data-tutorial-language="hindi" data-syllabus-items="3">
+      <span class="lang-label">हिन्दी — अवधारणा 3</span>
+      <h3>स्थानीय बनाम निरपेक्ष चरम मान, अवकलज परीक्षण तथा इष्टतमीकरण</h3>
+      <p><strong>स्थानीय (सापेक्ष) बनाम निरपेक्ष (सार्वत्रिक) चरम मान:</strong></p>
+      <ul>
+        <li>\(f\) का बिंदु \(c\) पर <strong>स्थानीय उच्चिष्ठ</strong> होता है यदि एक ऐसी संख्या \(\delta &gt; 0\) का अस्तित्व हो कि प्रांत में स्थित सभी \(x \in (c - \delta, c + \delta)\) के लिए \(f(c) \ge f(x)\) हो। इसी प्रकार \(f(c) \le f(x)\) होने पर <strong>स्थानीय निम्निष्ठ</strong> होता है।</li>
+        <li>\(f\) का प्रांत \(D\) पर बिंदु \(c\) पर <strong>निरपेक्ष उच्चिष्ठ</strong> होता है यदि <em>सभी</em> \(x \in D\) के लिए \(f(c) \ge f(x)\) हो। इसी प्रकार सभी \(x \in D\) के लिए \(f(c) \le f(x)\) होने पर <strong>निरपेक्ष निम्निष्ठ</strong> होता है।</li>
+      </ul>
+      <p><strong>क्रांतिक बिंदु और फर्मेट का प्रमेय:</strong> फलन \(f\) के प्रांत का कोई आंतरिक बिंदु \(c\) एक <strong>क्रांतिक बिंदु (critical point)</strong> कहलाता है यदि या तो \(f'(c) = 0\) हो (<em>स्थिर बिंदु</em>) या \(f'(c)\) का अस्तित्व न हो। फर्मेट के प्रमेय के अनुसार, प्रत्येक आंतरिक स्थानीय चरम मान किसी क्रांतिक बिंदु पर ही होता है—परंतु हर क्रांतिक बिंदु चरम मान हो, यह आवश्यक नहीं (जैसे \(x = 0\) पर \(f(x) = x^3\))।</p>
+
+      <p><strong>प्रथम अवकलज परीक्षण (संतत फलनों के लिए सर्वदा मान्य):</strong> माना \(f\) किसी क्रांतिक बिंदु \(c\) पर संतत है। जैसे-जैसे \(x\) बढ़ते हुए \(c\) से गुजरता है:</p>
+      <ul>
+        <li>यदि \(f'(x)\) का चिह्न <strong>धनात्मक से ऋणात्मक</strong> होता है, तो \(c\) एक <strong>स्थानीय उच्चिष्ठ</strong> है।</li>
+        <li>यदि \(f'(x)\) का चिह्न <strong>ऋणात्मक से धनात्मक</strong> होता है, तो \(c\) एक <strong>स्थानीय निम्निष्ठ</strong> है।</li>
+        <li>यदि \(f'(x)\) का चिह्न <strong>नहीं</strong> बदलता है, तो \(c\) न तो स्थानीय उच्चिष्ठ है और न ही स्थानीय निम्निष्ठ।</li>
+      </ul>
+
+      <p><strong>द्वितीय अवकलज परीक्षण (जब \(f''(c)\) का अस्तित्व हो):</strong> मान लें कि \(f'(c) = 0\) और \(f''(c)\) का अस्तित्व है:</p>
+      <div class="formula-box">
+        <ul>
+          <li>\(f''(c) &lt; 0 \implies x = c\) पर स्थानीय उच्चिष्ठ।</li>
+          <li>\(f''(c) &gt; 0 \implies x = c\) पर स्थानीय निम्निष्ठ।</li>
+          <li>\(f''(c) = 0 \implies\) <strong>परीक्षण अनिर्णायात्मक (inconclusive) है!</strong> यह निष्कर्ष न निकालें कि "कोई चरम मान नहीं है"; प्रथम अवकलज परीक्षण का उपयोग करें।</li>
+        </ul>
+      </div>
+
+      <p><strong>बंद अंतराल \([a, b]\) पर निरपेक्ष चरम मान:</strong> चरम मान प्रमेय के अनुसार, \([a, b]\) पर संतत फलन अपना निरपेक्ष उच्चिष्ठ और निरपेक्ष निम्निष्ठ दोनों प्राप्त करता है। इन्हें ज्ञात करने के लिए:</p>
+      <ol>
+        <li>\((a, b)\) में सभी क्रांतिक बिंदु \(c_1, c_2, \dots, c_k\) ज्ञात करें।</li>
+        <li>\(f(a), f(b), f(c_1), \dots, f(c_k)\) के मान निकालें।</li>
+        <li>इनमें सबसे बड़ा मान निरपेक्ष उच्चिष्ठ और सबसे छोटा मान निरपेक्ष निम्निष्ठ होता है।</li>
+      </ol>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 540 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <line x1="40" y1="195" x2="500" y2="195" stroke="#64748B" stroke-width="1.5"/>
+          <line x1="55" y1="20" x2="55" y2="210" stroke="#64748B" stroke-width="1.5"/>
+          <line x1="85" y1="150" x2="85" y2="195" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <line x1="465" y1="35" x2="465" y2="195" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <text x="81" y="210" font-family="sans-serif" font-size="13" fill="#1E293B">a</text>
+          <text x="461" y="210" font-family="sans-serif" font-size="13" fill="#1E293B">b</text>
+
+          <path d="M 85,150 Q 140,65 190,65 Q 245,65 295,165 Q 355,165 400,110 Q 435,70 465,35" fill="none" stroke="#2563EB" stroke-width="3"/>
+
+          <circle cx="85" cy="150" r="4.5" fill="#1E293B"/>
+          <circle cx="190" cy="65" r="5" fill="#0D9488"/>
+          <text x="145" y="50" font-family="sans-serif" font-size="12" fill="#0F766E" font-weight="bold">स्थानीय उच्चिष्ठ</text>
+
+          <circle cx="295" cy="165" r="5" fill="#DC2626"/>
+          <text x="235" y="185" font-family="sans-serif" font-size="12" fill="#DC2626" font-weight="bold">स्थानीय एवं निरपेक्ष निम्निष्ठ</text>
+
+          <circle cx="465" cy="35" r="5" fill="#2563EB"/>
+          <text x="360" y="28" font-family="sans-serif" font-size="12" fill="#1D4ED8" font-weight="bold">निरपेक्ष उच्चिष्ठ (x=b पर)</text>
+        </svg>
+        <div class="diagram-caption">\([a, b]\) पर निरपेक्ष उच्चिष्ठ किसी आंतरिक स्थिर बिंदु के बजाय अंत्य-बिंदु (\(x = b\)) पर भी प्राप्त हो सकता है।</div>
+      </div>
+    </article>
+
+    <!-- Worked Examples for Section 3 -->
+    <article class="example-card lang-en" data-tutorial-kind="example" data-tutorial-id="example-5" data-tutorial-language="english">
+      <span class="lang-label">English — Worked Example 5</span>
+      <h4>Finding Absolute Extrema on a Closed Interval</h4>
+      <p><strong>Problem:</strong> Find the absolute maximum and absolute minimum values of \(f(x) = 3x^4 - 8x^3 + 12x^2 - 48x + 25\) on \([0, 3]\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Differentiate \(f(x)\):</p>
+      \[f'(x) = 12x^3 - 24x^2 + 24x - 48 = 12(x^3 - 2x^2 + 2x - 4) = 12(x^2 + 2)(x - 2)\]
+      <p>Since \(x^2 + 2 &gt; 0\) for all \(x \in \mathbb{R}\), the only critical point is \(x = 2 \in (0, 3)\).</p>
+      <p>Evaluate \(f(x)\) at the critical point and at the endpoints \(x = 0, 3\):</p>
+      <ul>
+        <li>\(f(0) = 25\)</li>
+        <li>\(f(2) = 3(16) - 8(8) + 12(4) - 48(2) + 25 = 48 - 64 + 48 - 96 + 25 = -39\)</li>
+        <li>\(f(3) = 3(81) - 8(27) + 12(9) - 48(3) + 25 = 243 - 216 + 108 - 144 + 25 = 16\)</li>
+      </ul>
+      <p><strong>Answer:</strong> Absolute maximum value is \(25\) (at \(x = 0\)) and absolute minimum value is \(-39\) (at \(x = 2\)).</p>
+    </article>
+
+    <article class="example-card lang-hi" data-tutorial-kind="example" data-tutorial-id="example-5" data-tutorial-language="hindi">
+      <span class="lang-label">हिन्दी — हल किया गया उदाहरण 5</span>
+      <h4>बंद अंतराल पर निरपेक्ष चरम मान ज्ञात करना</h4>
+      <p><strong>प्रश्न:</strong> अंतराल \([0, 3]\) पर \(f(x) = 3x^4 - 8x^3 + 12x^2 - 48x + 25\) के निरपेक्ष उच्चिष्ठ और निरपेक्ष निम्निष्ठ मान ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>\(f(x)\) का अवकलन करने पर:</p>
+      \[f'(x) = 12x^3 - 24x^2 + 24x - 48 = 12(x^3 - 2x^2 + 2x - 4) = 12(x^2 + 2)(x - 2)\]
+      <p>चूँकि सभी \(x \in \mathbb{R}\) के लिए \(x^2 + 2 &gt; 0\) है, अतः एकमात्र क्रांतिक बिंदु \(x = 2 \in (0, 3)\) है।</p>
+      <p>क्रांतिक बिंदु तथा अंत्य-बिंदुओं \(x = 0, 3\) पर \(f(x)\) का मान निकालें:</p>
+      <ul>
+        <li>\(f(0) = 25\)</li>
+        <li>\(f(2) = 3(16) - 8(8) + 12(4) - 48(2) + 25 = 48 - 64 + 48 - 96 + 25 = -39\)</li>
+        <li>\(f(3) = 3(81) - 8(27) + 12(9) - 48(3) + 25 = 243 - 216 + 108 - 144 + 25 = 16\)</li>
+      </ul>
+      <p><strong>उत्तर:</strong> निरपेक्ष उच्चिष्ठ मान \(25\) (\(x = 0\) पर) तथा निरपेक्ष निम्निष्ठ मान \(-39\) (\(x = 2\) पर) है।</p>
+    </article>
+
+    <article class="example-card lang-en" data-tutorial-kind="example" data-tutorial-id="example-6" data-tutorial-language="english">
+      <span class="lang-label">English — Worked Example 6</span>
+      <h4>Optimizing the Volume of an Inscribed Cylinder in a Sphere</h4>
+      <p><strong>Problem:</strong> Show that the volume of the largest right circular cylinder that can be inscribed in a sphere of fixed radius \(R\) is \(\frac{4\pi R^3}{3\sqrt{3}}\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Let the inscribed cylinder have radius \(r\) and height \(2h\) (so its center coincides with the sphere's center). By Pythagoras' theorem on the right triangle formed by the sphere's radius \(R\), cylinder radius \(r\), and half-height \(h\):</p>
+      \[r^2 + h^2 = R^2 \implies r^2 = R^2 - h^2, \quad 0 &lt; h &lt; R\]
+      <p>The volume \(V\) of the cylinder as a function of \(h\) is:</p>
+      \[V(h) = \pi r^2 (2h) = 2\pi (R^2 - h^2)h = 2\pi (R^2 h - h^3)\]
+      <p>Differentiate with respect to \(h\):</p>
+      \[V'(h) = 2\pi (R^2 - 3h^2) = 0 \implies h = \frac{R}{\sqrt{3}} \quad (\text{since } h &gt; 0)\]
+      <p>Actually, keeping math free of text: since \(h &gt; 0\), \(V'(h) = 0 \implies h = \frac{R}{\sqrt{3}}\).</p>
+      <p>Check the second derivative: \(V''(h) = -12\pi h &lt; 0\) at \(h = \frac{R}{\sqrt{3}}\), confirming a maximum.</p>
+      <p>Substitute \(h = \frac{R}{\sqrt{3}}\) into \(V(h)\):</p>
+      \[V_{\max} = 2\pi \left(R^2 - \frac{R^2}{3}\right)\frac{R}{\sqrt{3}} = 2\pi \left(\frac{2R^2}{3}\right)\frac{R}{\sqrt{3}} = \frac{4\pi R^3}{3\sqrt{3}}\]
+      <p><strong>Answer:</strong> The maximum volume is \(\frac{4\pi R^3}{3\sqrt{3}}\), attained at height \(2h = \frac{2R}{\sqrt{3}}\).</p>
+    </article>
+
+    <article class="example-card lang-hi" data-tutorial-kind="example" data-tutorial-id="example-6" data-tutorial-language="hindi">
+      <span class="lang-label">हिन्दी — हल किया गया उदाहरण 6</span>
+      <h4>गोले के अंतर्गत अधिकतम आयतन वाले बेलन का इष्टतमीकरण</h4>
+      <p><strong>प्रश्न:</strong> दर्शाइए कि नियत त्रिज्या \(R\) के एक गोले के अंतर्गत खींचे जा सकने वाले सबसे बड़े लंब वृत्तीय बेलन का आयतन \(\frac{4\pi R^3}{3\sqrt{3}}\) होता है।</p>
+      <p><strong>हल:</strong></p>
+      <p>माना अंतर्गत बेलन की त्रिज्या \(r\) और ऊँचाई \(2h\) है (जिससे उसका केंद्र गोले के केंद्र से संपाती हो)। गोले की त्रिज्या \(R\), बेलन की त्रिज्या \(r\), और आधी ऊँचाई \(h\) से बने समकोण त्रिभुज में पाइथागोरस प्रमेय से:</p>
+      \[r^2 + h^2 = R^2 \implies r^2 = R^2 - h^2, \quad 0 &lt; h &lt; R\]
+      <p>\(h\) के फलन के रूप में बेलन का आयतन \(V\) है:</p>
+      \[V(h) = \pi r^2 (2h) = 2\pi (R^2 - h^2)h = 2\pi (R^2 h - h^3)\]
+      <p>\(h\) के सापेक्ष अवकलन करने पर (\(h &gt; 0\) के लिए):</p>
+      \[V'(h) = 2\pi (R^2 - 3h^2) = 0 \implies h = \frac{R}{\sqrt{3}}\]
+      <p>द्वितीय अवकलज की जाँच: \(h = \frac{R}{\sqrt{3}}\) पर \(V''(h) = -12\pi h &lt; 0\), जो उच्चिष्ठ की पुष्टि करता है।</p>
+      <p>\(V(h)\) में \(h = \frac{R}{\sqrt{3}}\) रखने पर:</p>
+      \[V_{\max} = 2\pi \left(R^2 - \frac{R^2}{3}\right)\frac{R}{\sqrt{3}} = 2\pi \left(\frac{2R^2}{3}\right)\frac{R}{\sqrt{3}} = \frac{4\pi R^3}{3\sqrt{3}}\]
+      <p><strong>उत्तर:</strong> अधिकतम आयतन \(\frac{4\pi R^3}{3\sqrt{3}}\) है, जो ऊँचाई \(2h = \frac{2R}{\sqrt{3}}\) पर प्राप्त होता है।</p>
+    </article>
+
+    <article class="example-card lang-en" data-tutorial-kind="example" data-tutorial-id="example-7" data-tutorial-language="english">
+      <span class="lang-label">English — Worked Example 7</span>
+      <h4>Applying the First Derivative Test When the Second Derivative Vanishes</h4>
+      <p><strong>Problem:</strong> Find all points of local maxima and local minima of \(f(x) = (x - 1)^3(x + 2)^2\) for \(x \in \mathbb{R}\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Differentiate using the product rule:</p>
+      \[f'(x) = 3(x - 1)^2(x + 2)^2 + 2(x - 1)^3(x + 2) = (x - 1)^2(x + 2)\bigl[3(x + 2) + 2(x - 1)\bigr]\]
+      \[f'(x) = (x - 1)^2(x + 2)(5x + 4)\]
+      <p>Setting \(f'(x) = 0\) yields \(x = -2\), \(x = -\frac{4}{5}\), and \(x = 1\). Note that at \(x = 1\), \(f''(1) = 0\), so the Second Derivative Test is inconclusive at \(x = 1\).</p>
+      <p>Apply the First Derivative Test using the sign of \(f'(x)\) (noting \((x - 1)^2 \ge 0\) always):</p>
+      <ul>
+        <li>For \(x &lt; -2\): \((x + 2) &lt; 0\) and \((5x + 4) &lt; 0\), so \(f'(x) &gt; 0\).</li>
+        <li>For \(-2 &lt; x &lt; -\frac{4}{5}\): \((x + 2) &gt; 0\) and \((5x + 4) &lt; 0\), so \(f'(x) &lt; 0\). Thus \(x = -2\) is a <strong>local maximum</strong>.</li>
+        <li>For \(-\frac{4}{5} &lt; x &lt; 1\): \((x + 2) &gt; 0\) and \((5x + 4) &gt; 0\), so \(f'(x) &gt; 0\). Thus \(x = -\frac{4}{5}\) is a <strong>local minimum</strong>.</li>
+        <li>For \(x &gt; 1\): \((x + 2) &gt; 0\) and \((5x + 4) &gt; 0\), so \(f'(x) &gt; 0\). Since \(f'(x)\) does not change sign across \(x = 1\), \(x = 1\) is <strong>neither a local maximum nor a local minimum</strong> (it is an inflection point).</li>
+      </ul>
+      <p><strong>Answer:</strong> Local maximum at \(x = -2\); local minimum at \(x = -\frac{4}{5}\); neither at \(x = 1\).</p>
+    </article>
+
+    <article class="example-card lang-hi" data-tutorial-kind="example" data-tutorial-id="example-7" data-tutorial-language="hindi">
+      <span class="lang-label">हिन्दी — हल किया गया उदाहरण 7</span>
+      <h4>द्वितीय अवकलज शून्य होने पर प्रथम अवकलज परीक्षण का अनुप्रयोग</h4>
+      <p><strong>प्रश्न:</strong> \(x \in \mathbb{R}\) के लिए \(f(x) = (x - 1)^3(x + 2)^2\) के सभी स्थानीय उच्चिष्ठ और स्थानीय निम्निष्ठ बिंदु ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>गुणन नियम से अवकलन करने पर:</p>
+      \[f'(x) = 3(x - 1)^2(x + 2)^2 + 2(x - 1)^3(x + 2) = (x - 1)^2(x + 2)\bigl[3(x + 2) + 2(x - 1)\bigr]\]
+      \[f'(x) = (x - 1)^2(x + 2)(5x + 4)\]
+      <p>\(f'(x) = 0\) रखने पर \(x = -2\), \(x = -\frac{4}{5}\), और \(x = 1\) प्राप्त होते हैं। ध्यान दें कि \(x = 1\) पर \(f''(1) = 0\) है, इसलिए \(x = 1\) पर द्वितीय अवकलज परीक्षण अनिर्णायात्मक है।</p>
+      <p>\(f'(x)\) के चिह्न द्वारा प्रथम अवकलज परीक्षण लागू करें (ध्यान रहे \((x - 1)^2 \ge 0\) सदैव सत्य है):</p>
+      <ul>
+        <li>\(x &lt; -2\) के लिए: \((x + 2) &lt; 0\) और \((5x + 4) &lt; 0\), अतः \(f'(x) &gt; 0\)।</li>
+        <li>\(-2 &lt; x &lt; -\frac{4}{5}\) के लिए: \((x + 2) &gt; 0\) और \((5x + 4) &lt; 0\), अतः \(f'(x) &lt; 0\)। इसलिए \(x = -2\) एक <strong>स्थानीय उच्चिष्ठ</strong> है।</li>
+        <li>\(-\frac{4}{5} &lt; x &lt; 1\) के लिए: \((x + 2) &gt; 0\) और \((5x + 4) &gt; 0\), अतः \(f'(x) &gt; 0\)। इसलिए \(x = -\frac{4}{5}\) एक <strong>स्थानीय निम्निष्ठ</strong> है।</li>
+        <li>\(x &gt; 1\) के लिए: \((x + 2) &gt; 0\) और \((5x + 4) &gt; 0\), अतः \(f'(x) &gt; 0\)। चूँकि \(x = 1\) के आर-पार \(f'(x)\) का चिह्न नहीं बदलता, अतः \(x = 1\) <strong>न तो स्थानीय उच्चिष्ठ है और न ही स्थानीय निम्निष्ठ</strong> (यह एक नति-परिवर्तन बिंदु है)।</li>
+      </ul>
+      <p><strong>उत्तर:</strong> \(x = -2\) पर स्थानीय उच्चिष्ठ; \(x = -\frac{4}{5}\) पर स्थानीय निम्निष्ठ; \(x = 1\) पर कोई चरम मान नहीं।</p>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 4: PRACTICE QUESTIONS (15 PER LANGUAGE)           -->
+    <!-- ========================================================= -->
+    <h2>4. Practice Questions (JEE Main Standard) | अभ्यास प्रश्न (JEE Main स्तर)</h2>
+
+    <!-- QUESTION 1 -->
+    <article class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="question-1" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">English — Question 1 | Single-Correct MCQ | Difficulty: Easy</div>
+      <p>A spherical balloon is inflated so that its volume increases at a constant rate of \(36\pi\,\mathrm{cm}^3/\mathrm{s}\). Find the rate at which its surface area is increasing when the radius is \(6\,\mathrm{cm}\).</p>
+      <ul class="options-list">
+        <li>(A) \(6\pi\,\mathrm{cm}^2/\mathrm{s}\)</li>
+        <li>(B) \(12\pi\,\mathrm{cm}^2/\mathrm{s}\)</li>
+        <li>(C) \(18\pi\,\mathrm{cm}^2/\mathrm{s}\)</li>
+        <li>(D) \(24\pi\,\mathrm{cm}^2/\mathrm{s}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(12\pi\,\mathrm{cm}^2/\mathrm{s}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(r\) be the radius at time \(t\). Volume \(V = \frac{4}{3}\pi r^3 \implies \frac{dV}{dt} = 4\pi r^2 \frac{dr}{dt}\). Given \(\frac{dV}{dt} = 36\pi\) and \(r = 6\):
+        \[36\pi = 4\pi (6)^2 \frac{dr}{dt} \implies \frac{dr}{dt} = \frac{36\pi}{144\pi} = \frac{1}{4}\,\mathrm{cm}/\mathrm{s}\]
+        Surface area \(S = 4\pi r^2 \implies \frac{dS}{dt} = 8\pi r \frac{dr}{dt} = 8\pi(6)\left(\frac{1}{4}\right) = 12\pi\,\mathrm{cm}^2/\mathrm{s}\).
+      </div>
+    </article>
+
+    <article class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="question-1" data-tutorial-language="hindi" data-syllabus-items="1">
+      <div class="q-meta">हिन्दी — प्रश्न 1 | एकल-विकल्प सही MCQ | कठिनाई: सरल</div>
+      <p>एक गोलाकार गुब्बारे में हवा इस प्रकार भरी जाती है कि उसका आयतन \(36\pi\,\mathrm{cm}^3/\mathrm{s}\) की नियत दर से बढ़ता है। जब त्रिज्या \(6\,\mathrm{cm}\) हो, तब उसके पृष्ठीय क्षेत्रफल के बढ़ने की दर ज्ञात कीजिए।</p>
+      <ul class="options-list">
+        <li>(A) \(6\pi\,\mathrm{cm}^2/\mathrm{s}\)</li>
+        <li>(B) \(12\pi\,\mathrm{cm}^2/\mathrm{s}\)</li>
+        <li>(C) \(18\pi\,\mathrm{cm}^2/\mathrm{s}\)</li>
+        <li>(D) \(24\pi\,\mathrm{cm}^2/\mathrm{s}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(12\pi\,\mathrm{cm}^2/\mathrm{s}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> माना समय \(t\) पर त्रिज्या \(r\) है। आयतन \(V = \frac{4}{3}\pi r^3 \implies \frac{dV}{dt} = 4\pi r^2 \frac{dr}{dt}\)। \(\frac{dV}{dt} = 36\pi\) और \(r = 6\) रखने पर:
+        \[36\pi = 4\pi (6)^2 \frac{dr}{dt} \implies \frac{dr}{dt} = \frac{36\pi}{144\pi} = \frac{1}{4}\,\mathrm{cm}/\mathrm{s}\]
+        पृष्ठीय क्षेत्रफल \(S = 4\pi r^2 \implies \frac{dS}{dt} = 8\pi r \frac{dr}{dt} = 8\pi(6)\left(\frac{1}{4}\right) = 12\pi\,\mathrm{cm}^2/\mathrm{s}\)।
+      </div>
+    </article>
+
+    <!-- QUESTION 2 -->
+    <article class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="question-2" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">English — Question 2 | Single-Correct MCQ | Difficulty: Medium</div>
+      <p>A \(5\,\mathrm{m}\) long ladder leans against a vertical wall. The foot of the ladder is pulled away from the wall along horizontal ground at \(2\,\mathrm{m}/\mathrm{s}\). How fast is the angle \(\theta\) between the ladder and the ground decreasing when the foot is \(3\,\mathrm{m}\) from the wall?</p>
+      <ul class="options-list">
+        <li>(A) \(0.4\,\mathrm{rad}/\mathrm{s}\)</li>
+        <li>(B) \(0.5\,\mathrm{rad}/\mathrm{s}\)</li>
+        <li>(C) \(0.6\,\mathrm{rad}/\mathrm{s}\)</li>
+        <li>(D) \(0.8\,\mathrm{rad}/\mathrm{s}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(0.5\,\mathrm{rad}/\mathrm{s}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(x\) be the distance of the foot from the wall. Then \(x = 5\cos\theta\). Differentiating with respect to \(t\):
+        \[\frac{dx}{dt} = -5\sin\theta \frac{d\theta}{dt}\]
+        When \(x = 3\,\mathrm{m}\), \(\cos\theta = \frac{3}{5}\) and \(\sin\theta = \frac{4}{5}\) (since \(0 &lt; \theta &lt; \frac{\pi}{2}\)). Substituting \(\frac{dx}{dt} = 2\):
+        \[2 = -5\left(\frac{4}{5}\right)\frac{d\theta}{dt} = -4\frac{d\theta}{dt} \implies \frac{d\theta}{dt} = -0.5\,\mathrm{rad}/\mathrm{s}\]
+        Hence, \(\theta\) is decreasing at \(0.5\,\mathrm{rad}/\mathrm{s}\).
+      </div>
+    </article>
+
+    <article class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="question-2" data-tutorial-language="hindi" data-syllabus-items="1">
+      <div class="q-meta">हिन्दी — प्रश्न 2 | एकल-विकल्प सही MCQ | कठिनाई: मध्यम</div>
+      <p>\(5\,\mathrm{m}\) लंबी एक सीढ़ी ऊर्ध्वाधर दीवार के सहारे टिकी है। सीढ़ी के निचले सिरे को क्षैतिज जमीन के अनुदिश दीवार से दूर \(2\,\mathrm{m}/\mathrm{s}\) की चाल से खींचा जाता है। जब निचला सिरा दीवार से \(3\,\mathrm{m}\) दूर हो, तब सीढ़ी और जमीन के बीच का कोण \(\theta\) किस दर से घट रहा है?</p>
+      <ul class="options-list">
+        <li>(A) \(0.4\,\mathrm{rad}/\mathrm{s}\)</li>
+        <li>(B) \(0.5\,\mathrm{rad}/\mathrm{s}\)</li>
+        <li>(C) \(0.6\,\mathrm{rad}/\mathrm{s}\)</li>
+        <li>(D) \(0.8\,\mathrm{rad}/\mathrm{s}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(0.5\,\mathrm{rad}/\mathrm{s}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> माना दीवार से निचले सिरे की दूरी \(x\) है। तब \(x = 5\cos\theta\)। \(t\) के सापेक्ष अवकलन करने पर:
+        \[\frac{dx}{dt} = -5\sin\theta \frac{d\theta}{dt}\]
+        जब \(x = 3\,\mathrm{m}\), तब \(\cos\theta = \frac{3}{5}\) और \(\sin\theta = \frac{4}{5}\) (क्योंकि \(0 &lt; \theta &lt; \frac{\pi}{2}\))। \(\frac{dx}{dt} = 2\) रखने पर:
+        \[2 = -5\left(\frac{4}{5}\right)\frac{d\theta}{dt} = -4\frac{d\theta}{dt} \implies \frac{d\theta}{dt} = -0.5\,\mathrm{rad}/\mathrm{s}\]
+        अतः \(\theta\), \(0.5\,\mathrm{rad}/\mathrm{s}\) की दर से घट रहा है।
+      </div>
+    </article>
+
+    <!-- QUESTION 3 -->
+    <article class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="question-3" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">English — Question 3 | Numerical Value | Difficulty: Medium</div>
+      <p>A particle moves along the curve \(y = \frac{2}{3}x^3 + 1\). Find the positive \(x\)-coordinate (as an exact integer) of the point on the curve at which the \(y\)-coordinate is changing twice as fast as the \(x\)-coordinate (assuming \(\frac{dx}{dt} \neq 0\)).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 1</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Differentiating \(y = \frac{2}{3}x^3 + 1\) with respect to \(t\):
+        \[\frac{dy}{dt} = 2x^2 \frac{dx}{dt}\]
+        Given \(\frac{dy}{dt} = 2\frac{dx}{dt}\) with \(\frac{dx}{dt} \neq 0\):
+        \[2x^2 \frac{dx}{dt} = 2 \frac{dx}{dt} \implies x^2 = 1 \implies x = \pm 1\]
+        Since the positive \(x\)-coordinate is required, \(x = 1\).
+      </div>
+    </article>
+
+    <article class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="question-3" data-tutorial-language="hindi" data-syllabus-items="1">
+      <div class="q-meta">हिन्दी — प्रश्न 3 | संख्यात्मक मान | कठिनाई: मध्यम</div>
+      <p>एक कण वक्र \(y = \frac{2}{3}x^3 + 1\) के अनुदिश गति करता है। वक्र पर उस बिंदु का धनात्मक \(x\)-निर्देशांक (पूर्णांक के रूप में) ज्ञात कीजिए जिस पर \(y\)-निर्देशांक, \(x\)-निर्देशांक की तुलना में दोगुनी तेजी से बदल रहा है (मान लें \(\frac{dx}{dt} \neq 0\))।</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: 1</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(y = \frac{2}{3}x^3 + 1\) का \(t\) के सापेक्ष अवकलन करने पर:
+        \[\frac{dy}{dt} = 2x^2 \frac{dx}{dt}\]
+        दिया है \(\frac{dy}{dt} = 2\frac{dx}{dt}\) तथा \(\frac{dx}{dt} \neq 0\):
+        \[2x^2 \frac{dx}{dt} = 2 \frac{dx}{dt} \implies x^2 = 1 \implies x = \pm 1\]
+        चूँकि धनात्मक \(x\)-निर्देशांक पूछा गया है, अतः \(x = 1\)।
+      </div>
+    </article>
+
+    <!-- QUESTION 4 -->
+    <article class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="question-4" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">English — Question 4 | Single-Correct MCQ | Difficulty: Hard</div>
+      <p>Water is leaking from an inverted right circular cone of semi-vertical angle \(45^\circ\) at a rate of \(2\,\mathrm{cm}^3/\mathrm{s}\). When the slant height of the water in the cone is \(4\sqrt{2}\,\mathrm{cm}\), find the rate at which the slant height of the water is decreasing.</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{1}{2\sqrt{2}\pi}\,\mathrm{cm}/\mathrm{s}\)</li>
+        <li>(B) \(\frac{1}{4\sqrt{2}\pi}\,\mathrm{cm}/\mathrm{s}\)</li>
+        <li>(C) \(\frac{1}{8\pi}\,\mathrm{cm}/\mathrm{s}\)</li>
+        <li>(D) \(\frac{\sqrt{2}}{4\pi}\,\mathrm{cm}/\mathrm{s}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\frac{1}{4\sqrt{2}\pi}\,\mathrm{cm}/\mathrm{s}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since the semi-vertical angle is \(45^\circ\), \(r = h\), and the slant height is \(l = \sqrt{r^2 + h^2} = h\sqrt{2}\), so \(h = \frac{l}{\sqrt{2}}\). Thus:
+        \[V = \frac{1}{3}\pi r^2 h = \frac{1}{3}\pi h^3 = \frac{\pi l^3}{6\sqrt{2}}\]
+        Differentiating with respect to \(t\):
+        \[\frac{dV}{dt} = \frac{\pi l^2}{2\sqrt{2}} \frac{dl}{dt}\]
+        Given \(\frac{dV}{dt} = -2\,\mathrm{cm}^3/\mathrm{s}\) and \(l = 4\sqrt{2}\,\mathrm{cm}\) (so \(l^2 = 32\)):
+        \[-2 = \frac{32\pi}{2\sqrt{2}} \frac{dl}{dt} = 8\sqrt{2}\pi \frac{dl}{dt} \implies \frac{dl}{dt} = -\frac{1}{4\sqrt{2}\pi}\,\mathrm{cm}/\mathrm{s}\]
+        Therefore, the slant height is decreasing at \(\frac{1}{4\sqrt{2}\pi}\,\mathrm{cm}/\mathrm{s}\).
+      </div>
+    </article>
+
+    <article class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="question-4" data-tutorial-language="hindi" data-syllabus-items="1">
+      <div class="q-meta">हिन्दी — प्रश्न 4 | एकल-विकल्प सही MCQ | कठिनाई: कठिन</div>
+      <p>\(45^\circ\) अर्ध-शीर्ष कोण वाले एक उल्टे लंब वृत्तीय शंकु से पानी \(2\,\mathrm{cm}^3/\mathrm{s}\) की दर से रिस रहा है। जब शंकु में पानी की तिर्यक ऊँचाई \(4\sqrt{2}\,\mathrm{cm}\) हो, तब पानी की तिर्यक ऊँचाई के घटने की दर ज्ञात कीजिए।</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{1}{2\sqrt{2}\pi}\,\mathrm{cm}/\mathrm{s}\)</li>
+        <li>(B) \(\frac{1}{4\sqrt{2}\pi}\,\mathrm{cm}/\mathrm{s}\)</li>
+        <li>(C) \(\frac{1}{8\pi}\,\mathrm{cm}/\mathrm{s}\)</li>
+        <li>(D) \(\frac{\sqrt{2}}{4\pi}\,\mathrm{cm}/\mathrm{s}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(\frac{1}{4\sqrt{2}\pi}\,\mathrm{cm}/\mathrm{s}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> चूँकि अर्ध-शीर्ष कोण \(45^\circ\) है, इसलिए \(r = h\), और तिर्यक ऊँचाई \(l = \sqrt{r^2 + h^2} = h\sqrt{2}\), अर्थात् \(h = \frac{l}{\sqrt{2}}\)। अतः:
+        \[V = \frac{1}{3}\pi r^2 h = \frac{1}{3}\pi h^3 = \frac{\pi l^3}{6\sqrt{2}}\]
+        \(t\) के सापेक्ष अवकलन करने पर:
+        \[\frac{dV}{dt} = \frac{\pi l^2}{2\sqrt{2}} \frac{dl}{dt}\]
+        \(\frac{dV}{dt} = -2\,\mathrm{cm}^3/\mathrm{s}\) और \(l = 4\sqrt{2}\,\mathrm{cm}\) (अर्थात् \(l^2 = 32\)) रखने पर:
+        \[-2 = \frac{32\pi}{2\sqrt{2}} \frac{dl}{dt} = 8\sqrt{2}\pi \frac{dl}{dt} \implies \frac{dl}{dt} = -\frac{1}{4\sqrt{2}\pi}\,\mathrm{cm}/\mathrm{s}\]
+        अतः तिर्यक ऊँचाई \(\frac{1}{4\sqrt{2}\pi}\,\mathrm{cm}/\mathrm{s}\) की दर से घट रही है।
+      </div>
+    </article>
+
+    <!-- QUESTION 5 -->
+    <article class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="question-5" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-meta">English — Question 5 | Single-Correct MCQ | Difficulty: Easy</div>
+      <p>Find the set of all real values of \(x\) for which the function \(f(x) = 2x^3 - 9x^2 + 12x - 5\) is strictly decreasing.</p>
+      <ul class="options-list">
+        <li>(A) \((-\infty, 1)\)</li>
+        <li>(B) \((2, \infty)\)</li>
+        <li>(C) \((1, 2)\)</li>
+        <li>(D) \((-\infty, 1) \cup (2, \infty)\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \((1, 2)\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> \(f'(x) = 6x^2 - 18x + 12 = 6(x - 1)(x - 2)\). For \(f(x)\) to be strictly decreasing, \(f'(x) &lt; 0 \implies (x - 1)(x - 2) &lt; 0 \implies x \in (1, 2)\).
+      </div>
+    </article>
+
+    <article class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="question-5" data-tutorial-language="hindi" data-syllabus-items="2">
+      <div class="q-meta">हिन्दी — प्रश्न 5 | एकल-विकल्प सही MCQ | कठिनाई: सरल</div>
+      <p>\(x\) के उन सभी वास्तविक मानों का समुच्चय ज्ञात कीजिए जिनके लिए फलन \(f(x) = 2x^3 - 9x^2 + 12x - 5\) निरंतर ह्रासमान है।</p>
+      <ul class="options-list">
+        <li>(A) \((-\infty, 1)\)</li>
+        <li>(B) \((2, \infty)\)</li>
+        <li>(C) \((1, 2)\)</li>
+        <li>(D) \((-\infty, 1) \cup (2, \infty)\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (C) \((1, 2)\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(f'(x) = 6x^2 - 18x + 12 = 6(x - 1)(x - 2)\)। \(f(x)\) के निरंतर ह्रासमान होने के लिए \(f'(x) &lt; 0 \implies (x - 1)(x - 2) &lt; 0 \implies x \in (1, 2)\)।
+      </div>
+    </article>
+
+    <!-- QUESTION 6 -->
+    <article class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="question-6" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-meta">English — Question 6 | Single-Correct MCQ | Difficulty: Medium</div>
+      <p>Find the complete set of real values of \(a\) for which \(f(x) = x^3 + ax^2 + 3x + 10\) is strictly increasing on \(\mathbb{R}\).</p>
+      <ul class="options-list">
+        <li>(A) \((-3, 3)\)</li>
+        <li>(B) \([-3, 3]\)</li>
+        <li>(C) \((-\infty, -3] \cup [3, \infty)\)</li>
+        <li>(D) \([0, 3]\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \([-3, 3]\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> \(f'(x) = 3x^2 + 2ax + 3\). For \(f\) to be strictly increasing on \(\mathbb{R}\), we need \(f'(x) \ge 0\) for all \(x \in \mathbb{R}\) with equality at most at isolated points. Since the leading coefficient \(3 &gt; 0\), the discriminant must satisfy:
+        \[\Delta = (2a)^2 - 4(3)(3) \le 0 \implies 4a^2 - 36 \le 0 \implies a^2 \le 9 \implies a \in [-3, 3]\]
+        At \(a = \pm 3\), \(f'(x) = 3(x \pm 1)^2 = 0\) at a single point only, so \(f\) remains strictly increasing on \(\mathbb{R}\).
+      </div>
+    </article>
+
+    <article class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="question-6" data-tutorial-language="hindi" data-syllabus-items="2">
+      <div class="q-meta">हिन्दी — प्रश्न 6 | एकल-विकल्प सही MCQ | कठिनाई: मध्यम</div>
+      <p>\(a\) के उन सभी वास्तविक मानों का पूर्ण समुच्चय ज्ञात कीजिए जिनके लिए \(f(x) = x^3 + ax^2 + 3x + 10\) पूरे \(\mathbb{R}\) पर निरंतर वर्धमान है।</p>
+      <ul class="options-list">
+        <li>(A) \((-3, 3)\)</li>
+        <li>(B) \([-3, 3]\)</li>
+        <li>(C) \((-\infty, -3] \cup [3, \infty)\)</li>
+        <li>(D) \([0, 3]\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \([-3, 3]\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(f'(x) = 3x^2 + 2ax + 3\)। \(\mathbb{R}\) पर \(f\) के निरंतर वर्धमान होने के लिए सभी \(x \in \mathbb{R}\) हेतु \(f'(x) \ge 0\) होना चाहिए, जहाँ समता केवल विलग बिंदुओं पर हो सकती है। चूँकि अग्र गुणांक \(3 &gt; 0\) है, विविक्तकर के लिए:
+        \[\Delta = (2a)^2 - 4(3)(3) \le 0 \implies 4a^2 - 36 \le 0 \implies a^2 \le 9 \implies a \in [-3, 3]\]
+        \(a = \pm 3\) पर \(f'(x) = 3(x \pm 1)^2 = 0\) केवल एक बिंदु पर होता है, अतः \(f\) तब भी \(\mathbb{R}\) पर निरंतर वर्धमान रहता है।
+      </div>
+    </article>
+
+    <!-- QUESTION 7 -->
+    <article class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="question-7" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-meta">English — Question 7 | Single-Correct MCQ | Difficulty: Medium</div>
+      <p>On which of the following intervals is the function \(f(x) = \frac{x}{\ln x}\) (defined for \(x &gt; 0, x \neq 1\)) strictly increasing?</p>
+      <ul class="options-list">
+        <li>(A) \((0, 1)\)</li>
+        <li>(B) \((1, e)\)</li>
+        <li>(C) \((e, \infty)\)</li>
+        <li>(D) \((0, e)\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \((e, \infty)\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Using the quotient rule for \(x &gt; 0, x \neq 1\):
+        \[f'(x) = \frac{\ln x \cdot 1 - x \cdot \frac{1}{x}}{(\ln x)^2} = \frac{\ln x - 1}{(\ln x)^2}\]
+        Since \((\ln x)^2 &gt; 0\), \(f'(x) &gt; 0 \iff \ln x - 1 &gt; 0 \iff \ln x &gt; 1 \iff x &gt; e\). Thus \(f\) is strictly increasing on \((e, \infty)\).
+      </div>
+    </article>
+
+    <article class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="question-7" data-tutorial-language="hindi" data-syllabus-items="2">
+      <div class="q-meta">हिन्दी — प्रश्न 7 | एकल-विकल्प सही MCQ | कठिनाई: मध्यम</div>
+      <p>निम्नलिखित में से किस अंतराल पर फलन \(f(x) = \frac{x}{\ln x}\) (\(x &gt; 0, x \neq 1\) के लिए परिभाषित) निरंतर वर्धमान है?</p>
+      <ul class="options-list">
+        <li>(A) \((0, 1)\)</li>
+        <li>(B) \((1, e)\)</li>
+        <li>(C) \((e, \infty)\)</li>
+        <li>(D) \((0, e)\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (C) \((e, \infty)\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(x &gt; 0, x \neq 1\) के लिए भागफल नियम से:
+        \[f'(x) = \frac{\ln x \cdot 1 - x \cdot \frac{1}{x}}{(\ln x)^2} = \frac{\ln x - 1}{(\ln x)^2}\]
+        चूँकि \((\ln x)^2 &gt; 0\), अतः \(f'(x) &gt; 0 \iff \ln x - 1 &gt; 0 \iff \ln x &gt; 1 \iff x &gt; e\)। इसलिए \(f\) अंतराल \((e, \infty)\) पर निरंतर वर्धमान है।
+      </div>
+    </article>
+
+    <!-- QUESTION 8 -->
+    <article class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="question-8" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-meta">English — Question 8 | Single-Correct MCQ | Difficulty: Hard</div>
+      <p>Let \(f(x) = \sin x - \cos x - kx + 5\) for \(x \in \mathbb{R}\). Find the least integer value of \(k\) for which \(f(x)\) is decreasing for all \(x \in \mathbb{R}\).</p>
+      <ul class="options-list">
+        <li>(A) \(1\)</li>
+        <li>(B) \(2\)</li>
+        <li>(C) \(3\)</li>
+        <li>(D) \(0\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(2\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> \(f'(x) = \cos x + \sin x - k\). For \(f(x)\) to be decreasing on \(\mathbb{R}\), we require \(f'(x) \le 0\) for all \(x \in \mathbb{R}\), i.e., \(k \ge \sin x + \cos x\) for all \(x \in \mathbb{R}\). Since the maximum value of \(\sin x + \cos x = \sqrt{2} \approx 1.414\), we need \(k \ge \sqrt{2}\). The least integer satisfying this is \(k = 2\).
+      </div>
+    </article>
+
+    <article class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="question-8" data-tutorial-language="hindi" data-syllabus-items="2">
+      <div class="q-meta">हिन्दी — प्रश्न 8 | एकल-विकल्प सही MCQ | कठिनाई: कठिन</div>
+      <p>माना \(x \in \mathbb{R}\) के लिए \(f(x) = \sin x - \cos x - kx + 5\) है। \(k\) का वह न्यूनतम पूर्णांक मान ज्ञात कीजिए जिसके लिए \(f(x)\) सभी \(x \in \mathbb{R}\) हेतु ह्रासमान है।</p>
+      <ul class="options-list">
+        <li>(A) \(1\)</li>
+        <li>(B) \(2\)</li>
+        <li>(C) \(3\)</li>
+        <li>(D) \(0\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(2\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(f'(x) = \cos x + \sin x - k\)। \(\mathbb{R}\) पर \(f(x)\) के ह्रासमान होने के लिए सभी \(x \in \mathbb{R}\) हेतु \(f'(x) \le 0\) होना चाहिए, अर्थात् \(k \ge \sin x + \cos x\)। चूँकि \(\sin x + \cos x\) का अधिकतम मान \(\sqrt{2} \approx 1.414\) है, अतः \(k \ge \sqrt{2}\) आवश्यक है। इसे संतुष्ट करने वाला न्यूनतम पूर्णांक \(k = 2\) है।
+      </div>
+    </article>
+
+    <!-- QUESTION 9 -->
+    <article class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="question-9" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-meta">English — Question 9 | Numerical Value | Difficulty: Medium</div>
+      <p>Let \(f(x) = x^2 e^{-x}\) for \(x \in \mathbb{R}\). If the open interval on which \(f(x)\) is strictly increasing is \((a, b)\), find the integer value of \(a + b\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 2</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Differentiating \(f(x) = x^2 e^{-x}\):
+        \[f'(x) = 2xe^{-x} - x^2 e^{-x} = x(2 - x)e^{-x}\]
+        Since \(e^{-x} &gt; 0\) for all \(x \in \mathbb{R}\), \(f'(x) &gt; 0 \iff x(2 - x) &gt; 0 \iff x \in (0, 2)\). Thus \(a = 0\) and \(b = 2\), giving \(a + b = 2\).
+      </div>
+    </article>
+
+    <article class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="question-9" data-tutorial-language="hindi" data-syllabus-items="2">
+      <div class="q-meta">हिन्दी — प्रश्न 9 | संख्यात्मक मान | कठिनाई: मध्यम</div>
+      <p>माना \(x \in \mathbb{R}\) के लिए \(f(x) = x^2 e^{-x}\) है। यदि वह खुला अंतराल जिस पर \(f(x)\) निरंतर वर्धमान है, \((a, b)\) है, तो \(a + b\) का पूर्णांक मान ज्ञात कीजिए।</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: 2</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(f(x) = x^2 e^{-x}\) का अवकलन करने पर:
+        \[f'(x) = 2xe^{-x} - x^2 e^{-x} = x(2 - x)e^{-x}\]
+        चूँकि सभी \(x \in \mathbb{R}\) के लिए \(e^{-x} &gt; 0\) है, अतः \(f'(x) &gt; 0 \iff x(2 - x) &gt; 0 \iff x \in (0, 2)\)। इस प्रकार \(a = 0\) और \(b = 2\), जिससे \(a + b = 2\) प्राप्त होता है।
+      </div>
+    </article>
+
+    <!-- QUESTION 10 -->
+    <article class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="question-10" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="q-meta">English — Question 10 | Single-Correct MCQ | Difficulty: Easy</div>
+      <p>Find the local minimum value of \(f(x) = x + \frac{9}{x}\) for \(x &gt; 0\).</p>
+      <ul class="options-list">
+        <li>(A) \(3\)</li>
+        <li>(B) \(6\)</li>
+        <li>(C) \(9\)</li>
+        <li>(D) \(12\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(6\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> \(f'(x) = 1 - \frac{9}{x^2} = 0 \implies x^2 = 9 \implies x = 3\) (for \(x &gt; 0\)). Next, \(f''(x) = \frac{18}{x^3}\), so \(f''(3) = \frac{18}{27} &gt; 0\), confirming a local minimum at \(x = 3\). Thus \(f(3) = 3 + \frac{9}{3} = 6\).
+      </div>
+    </article>
+
+    <article class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="question-10" data-tutorial-language="hindi" data-syllabus-items="3">
+      <div class="q-meta">हिन्दी — प्रश्न 10 | एकल-विकल्प सही MCQ | कठिनाई: सरल</div>
+      <p>\(x &gt; 0\) के लिए \(f(x) = x + \frac{9}{x}\) का स्थानीय निम्निष्ठ मान ज्ञात कीजिए।</p>
+      <ul class="options-list">
+        <li>(A) \(3\)</li>
+        <li>(B) \(6\)</li>
+        <li>(C) \(9\)</li>
+        <li>(D) \(12\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(6\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(f'(x) = 1 - \frac{9}{x^2} = 0 \implies x^2 = 9 \implies x = 3\) (\(x &gt; 0\) के लिए)। पुनः \(f''(x) = \frac{18}{x^3}\), अतः \(f''(3) = \frac{18}{27} &gt; 0\), जो \(x = 3\) पर स्थानीय निम्निष्ठ की पुष्टि करता है। इसलिए \(f(3) = 3 + \frac{9}{3} = 6\)।
+      </div>
+    </article>
+
+    <!-- QUESTION 11 -->
+    <article class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="question-11" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="q-meta">English — Question 11 | Single-Correct MCQ | Difficulty: Medium</div>
+      <p>Find the absolute maximum and absolute minimum values, respectively, of \(f(x) = x^3 - 3x^2 - 9x + 5\) on the closed interval \([-2, 4]\).</p>
+      <ul class="options-list">
+        <li>(A) \(10, -22\)</li>
+        <li>(B) \(10, -15\)</li>
+        <li>(C) \(3, -22\)</li>
+        <li>(D) \(5, -22\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(10, -22\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> \(f'(x) = 3x^2 - 6x - 9 = 3(x - 3)(x + 1) = 0 \implies x = -1, 3\), both in \((-2, 4)\). Evaluating \(f\) at critical points and endpoints:
+        \(f(-2) = -8 - 12 + 18 + 5 = 3\); \(f(-1) = -1 - 3 + 9 + 5 = 10\); \(f(3) = 27 - 27 - 27 + 5 = -22\); \(f(4) = 64 - 48 - 36 + 5 = -15\).
+        Hence, absolute maximum = \(10\) and absolute minimum = \(-22\).
+      </div>
+    </article>
+
+    <article class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="question-11" data-tutorial-language="hindi" data-syllabus-items="3">
+      <div class="q-meta">हिन्दी — प्रश्न 11 | एकल-विकल्प सही MCQ | कठिनाई: मध्यम</div>
+      <p>बंद अंतराल \([-2, 4]\) पर \(f(x) = x^3 - 3x^2 - 9x + 5\) के क्रमशः निरपेक्ष उच्चिष्ठ और निरपेक्ष निम्निष्ठ मान ज्ञात कीजिए।</p>
+      <ul class="options-list">
+        <li>(A) \(10, -22\)</li>
+        <li>(B) \(10, -15\)</li>
+        <li>(C) \(3, -22\)</li>
+        <li>(D) \(5, -22\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A) \(10, -22\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(f'(x) = 3x^2 - 6x - 9 = 3(x - 3)(x + 1) = 0 \implies x = -1, 3\), दोनों \((-2, 4)\) में हैं। क्रांतिक बिंदुओं तथा अंत्य-बिंदुओं पर \(f\) के मान:
+        \(f(-2) = -8 - 12 + 18 + 5 = 3\); \(f(-1) = -1 - 3 + 9 + 5 = 10\); \(f(3) = 27 - 27 - 27 + 5 = -22\); \(f(4) = 64 - 48 - 36 + 5 = -15\)।
+        अतः निरपेक्ष उच्चिष्ठ = \(10\) तथा निरपेक्ष निम्निष्ठ = \(-22\)।
+      </div>
+    </article>
+
+    <!-- QUESTION 12 -->
+    <article class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="question-12" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="q-meta">English — Question 12 | Single-Correct MCQ | Difficulty: Medium</div>
+      <p>How many critical points does the function \(f(x) = |x - 2| + x^2 - 4x\) have in \(\mathbb{R}\)?</p>
+      <ul class="options-list">
+        <li>(A) \(0\)</li>
+        <li>(B) \(1\)</li>
+        <li>(C) \(2\)</li>
+        <li>(D) \(3\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(1\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Split around \(x = 2\):
+        For \(x &gt; 2\): \(f(x) = x^2 - 3x - 2 \implies f'(x) = 2x - 3 &gt; 1 &gt; 0\) (no root in \((2, \infty)\)).
+        For \(x &lt; 2\): \(f(x) = x^2 - 5x + 2 \implies f'(x) = 2x - 5\). Setting \(2x - 5 = 0\) gives \(x = 2.5 \notin (-\infty, 2)\).
+        At \(x = 2\): \(f'(2^+) = 1\) and \(f'(2^-) = -1\), so \(f'(2)\) does not exist.
+        Therefore, \(x = 2\) is the only critical point (1 critical point).
+      </div>
+    </article>
+
+    <article class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="question-12" data-tutorial-language="hindi" data-syllabus-items="3">
+      <div class="q-meta">हिन्दी — प्रश्न 12 | एकल-विकल्प सही MCQ | कठिनाई: मध्यम</div>
+      <p>\(\mathbb{R}\) में फलन \(f(x) = |x - 2| + x^2 - 4x\) के कितने क्रांतिक बिंदु हैं?</p>
+      <ul class="options-list">
+        <li>(A) \(0\)</li>
+        <li>(B) \(1\)</li>
+        <li>(C) \(2\)</li>
+        <li>(D) \(3\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(1\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(x = 2\) के सापेक्ष फलन को विभाजित करने पर:
+        \(x &gt; 2\) के लिए: \(f(x) = x^2 - 3x - 2 \implies f'(x) = 2x - 3 &gt; 1 &gt; 0\) (\((2, \infty)\) में कोई मूल नहीं)।
+        \(x &lt; 2\) के लिए: \(f(x) = x^2 - 5x + 2 \implies f'(x) = 2x - 5\)। \(2x - 5 = 0\) से \(x = 2.5 \notin (-\infty, 2)\) प्राप्त होता है।
+        \(x = 2\) पर: \(f'(2^+) = 1\) और \(f'(2^-) = -1\), अतः \(f'(2)\) का अस्तित्व नहीं है।
+        इसलिए केवल \(x = 2\) ही क्रांतिक बिंदु है (कुल 1 क्रांतिक बिंदु)।
+      </div>
+    </article>
+
+    <!-- QUESTION 13 -->
+    <article class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="question-13" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="q-meta">English — Question 13 | Single-Correct MCQ | Difficulty: Hard</div>
+      <p>A square sheet of metal of side \(12\,\mathrm{cm}\) is made into an open-top box by cutting equal squares of side \(x\,\mathrm{cm}\) from each corner and folding up the sides. Find the maximum possible volume of the box.</p>
+      <ul class="options-list">
+        <li>(A) \(64\,\mathrm{cm}^3\)</li>
+        <li>(B) \(108\,\mathrm{cm}^3\)</li>
+        <li>(C) \(128\,\mathrm{cm}^3\)</li>
+        <li>(D) \(144\,\mathrm{cm}^3\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(128\,\mathrm{cm}^3\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The base is a square of side \((12 - 2x)\,\mathrm{cm}\) and height is \(x\,\mathrm{cm}\), where \(0 &lt; x &lt; 6\). Volume:
+        \[V(x) = x(12 - 2x)^2 = 4x(6 - x)^2\]
+        Differentiating:
+        \[V'(x) = 4\bigl[(6 - x)^2 - 2x(6 - x)\bigr] = 4(6 - x)(6 - 3x) = 12(6 - x)(2 - x)\]
+        Setting \(V'(x) = 0\) with \(0 &lt; x &lt; 6\) gives \(x = 2\). Since \(V''(x) = 12(2x - 8)\), \(V''(2) = -48 &lt; 0\), confirming a maximum.
+        Thus \(V_{\max} = V(2) = 2(12 - 4)^2 = 2 \times 64 = 128\,\mathrm{cm}^3\).
+      </div>
+    </article>
+
+    <article class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="question-13" data-tutorial-language="hindi" data-syllabus-items="3">
+      <div class="q-meta">हिन्दी — प्रश्न 13 | एकल-विकल्प सही MCQ | कठिनाई: कठिन</div>
+      <p>\(12\,\mathrm{cm}\) भुजा वाली धातु की एक वर्गाकार चादर के प्रत्येक कोने से \(x\,\mathrm{cm}\) भुजा के बराबर वर्ग काटकर और किनारों को ऊपर मोड़कर एक खुला संदूक बनाया जाता है। संदूक का अधिकतम संभव आयतन ज्ञात कीजिए।</p>
+      <ul class="options-list">
+        <li>(A) \(64\,\mathrm{cm}^3\)</li>
+        <li>(B) \(108\,\mathrm{cm}^3\)</li>
+        <li>(C) \(128\,\mathrm{cm}^3\)</li>
+        <li>(D) \(144\,\mathrm{cm}^3\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (C) \(128\,\mathrm{cm}^3\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> संदूक का आधार \((12 - 2x)\,\mathrm{cm}\) भुजा का वर्ग तथा ऊँचाई \(x\,\mathrm{cm}\) है, जहाँ \(0 &lt; x &lt; 6\)। आयतन:
+        \[V(x) = x(12 - 2x)^2 = 4x(6 - x)^2\]
+        अवकलन करने पर:
+        \[V'(x) = 4\bigl[(6 - x)^2 - 2x(6 - x)\bigr] = 4(6 - x)(6 - 3x) = 12(6 - x)(2 - x)\]
+        \(0 &lt; x &lt; 6\) के लिए \(V'(x) = 0\) से \(x = 2\) प्राप्त होता है। चूँकि \(V''(x) = 12(2x - 8)\), अतः \(V''(2) = -48 &lt; 0\), जो उच्चिष्ठ की पुष्टि करता है।
+        इस प्रकार \(V_{\max} = V(2) = 2(12 - 4)^2 = 2 \times 64 = 128\,\mathrm{cm}^3\)।
+      </div>
+    </article>
+
+    <!-- QUESTION 14 -->
+    <article class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="question-14" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="q-meta">English — Question 14 | Numerical Value | Difficulty: Hard</div>
+      <p>Find the square of the minimum distance from the point \((4, 0)\) to the parabola \(y^2 = 4x\) (report as an exact integer).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 12</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Any point on \(y^2 = 4x\) satisfies \(x \ge 0\). The squared distance \(S(x)\) from \((4, 0)\) to \((x, y)\) is:
+        \[S(x) = (x - 4)^2 + y^2 = (x - 4)^2 + 4x = x^2 - 4x + 16\]
+        Differentiating with respect to \(x\): \(S'(x) = 2x - 4 = 0 \implies x = 2 \ge 0\). Since \(S''(x) = 2 &gt; 0\), \(S(x)\) attains its minimum at \(x = 2\).
+        Thus \(S_{\min} = (2)^2 - 4(2) + 16 = 4 - 8 + 16 = 12\).
+      </div>
+    </article>
+
+    <article class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="question-14" data-tutorial-language="hindi" data-syllabus-items="3">
+      <div class="q-meta">हिन्दी — प्रश्न 14 | संख्यात्मक मान | कठिनाई: कठिन</div>
+      <p>बिंदु \((4, 0)\) से परवलय \(y^2 = 4x\) की न्यूनतम दूरी का वर्ग ज्ञात कीजिए (सटीक पूर्णांक के रूप में उत्तर दें)।</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: 12</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(y^2 = 4x\) पर स्थित कोई भी बिंदु \(x \ge 0\) को संतुष्ट करता है। \((4, 0)\) से \((x, y)\) की दूरी का वर्ग \(S(x)\) है:
+        \[S(x) = (x - 4)^2 + y^2 = (x - 4)^2 + 4x = x^2 - 4x + 16\]
+        \(x\) के सापेक्ष अवकलन करने पर: \(S'(x) = 2x - 4 = 0 \implies x = 2 \ge 0\)। चूँकि \(S''(x) = 2 &gt; 0\), अतः \(S(x)\) का न्यूनतम मान \(x = 2\) पर प्राप्त होता है।
+        इस प्रकार \(S_{\min} = (2)^2 - 4(2) + 16 = 4 - 8 + 16 = 12\)।
+      </div>
+    </article>
+
+    <!-- QUESTION 15 -->
+    <article class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="question-15" data-tutorial-language="english" data-syllabus-items="2,3">
+      <div class="q-meta">English — Question 15 | Single-Correct MCQ | Difficulty: Hard</div>
+      <p>Let \(f(x) = x^4 - 4x^3 + 10\) for \(x \in \mathbb{R}\). Which of the following statements is true?</p>
+      <ul class="options-list">
+        <li>(A) \(f\) has a local maximum at \(x = 0\) and a local minimum at \(x = 3\).</li>
+        <li>(B) \(f\) has a local minimum at \(x = 0\) and a local maximum at \(x = 3\).</li>
+        <li>(C) \(f\) has neither a local maximum nor a local minimum at \(x = 0\), and has a global minimum at \(x = 3\).</li>
+        <li>(D) \(f\) is strictly increasing on \((0, \infty)\).</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(f\) has neither a local maximum nor a local minimum at \(x = 0\), and has a global minimum at \(x = 3\).</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> \(f'(x) = 4x^3 - 12x^2 = 4x^2(x - 3)\).
+        Critical points are \(x = 0\) and \(x = 3\). Since \(4x^2 \ge 0\):
+        - For \(x &lt; 0\) and \(0 &lt; x &lt; 3\), \(f'(x) &lt; 0\), so \(f\) is strictly decreasing on \((-\infty, 3]\).
+        - For \(x &gt; 3\), \(f'(x) &gt; 0\), so \(f\) is strictly increasing on \([3, \infty)\).
+        Thus \(f'(x)\) does not change sign at \(x = 0\) (neither max nor min), while \(f\) changes from decreasing to increasing at \(x = 3\), giving a global minimum at \(x = 3\).
+      </div>
+    </article>
+
+    <article class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="question-15" data-tutorial-language="hindi" data-syllabus-items="2,3">
+      <div class="q-meta">हिन्दी — प्रश्न 15 | एकल-विकल्प सही MCQ | कठिनाई: कठिन</div>
+      <p>माना \(x \in \mathbb{R}\) के लिए \(f(x) = x^4 - 4x^3 + 10\) है। निम्नलिखित में से कौन-सा कथन सत्य है?</p>
+      <ul class="options-list">
+        <li>(A) \(f\) का \(x = 0\) पर स्थानीय उच्चिष्ठ तथा \(x = 3\) पर स्थानीय निम्निष्ठ है।</li>
+        <li>(B) \(f\) का \(x = 0\) पर स्थानीय निम्निष्ठ तथा \(x = 3\) पर स्थानीय उच्चिष्ठ है।</li>
+        <li>(C) \(f\) का \(x = 0\) पर न तो स्थानीय उच्चिष्ठ है और न ही स्थानीय निम्निष्ठ, तथा \(x = 3\) पर निरपेक्ष निम्निष्ठ है।</li>
+        <li>(D) \(f\) अंतराल \((0, \infty)\) पर निरंतर वर्धमान है।</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (C) \(f\) का \(x = 0\) पर न तो स्थानीय उच्चिष्ठ है और न ही स्थानीय निम्निष्ठ, तथा \(x = 3\) पर निरपेक्ष निम्निष्ठ है।</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(f'(x) = 4x^3 - 12x^2 = 4x^2(x - 3)\)।
+        क्रांतिक बिंदु \(x = 0\) और \(x = 3\) हैं। चूँकि \(4x^2 \ge 0\) है:
+        - \(x &lt; 0\) तथा \(0 &lt; x &lt; 3\) के लिए \(f'(x) &lt; 0\), अतः \(f\) अंतराल \((-\infty, 3]\) पर निरंतर ह्रासमान है।
+        - \(x &gt; 3\) के लिए \(f'(x) &gt; 0\), अतः \(f\) अंतराल \([3, \infty)\) पर निरंतर वर्धमान है।
+        इस प्रकार \(x = 0\) पर \(f'(x)\) का चिह्न नहीं बदलता (न उच्चिष्ठ, न निम्निष्ठ), जबकि \(x = 3\) पर फलन ह्रासमान से वर्धमान होता है, जिससे \(x = 3\) पर निरपेक्ष निम्निष्ठ प्राप्त होता है।
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 5: COMMON PITFALLS & REVISION RECAP               -->
+    <!-- ========================================================= -->
+    <h2>5. Common Pitfalls &amp; Revision Recap | सामान्य त्रुटियाँ एवं संक्षिप्त पुनरावृत्ति</h2>
+
+    <div class="lang-block lang-en">
+      <span class="lang-label">English — Pitfalls &amp; Recap</span>
+      <ul>
+        <li><strong>Plugging in instantaneous values too early:</strong> In related rates, differentiate first with respect to \(t\), then substitute numerical values.</li>
+        <li><strong>Forgetting non-differentiable points:</strong> Always check where \(f'(x)\) does not exist (e.g., \(|x - a|\) or fractional powers like \(x^{2/3}\)) when finding critical points or monotonicity intervals.</li>
+        <li><strong>Union of disconnected intervals:</strong> Never claim a function like \(-1/x\) is increasing on \((-\infty, 0) \cup (0, \infty)\); state each interval separately.</li>
+        <li><strong>Concluding "no extremum" when \(f''(c) = 0\):</strong> A zero second derivative is inconclusive; always check the sign change of \(f'(x)\) around \(c\).</li>
+        <li><strong>Ignoring endpoints on \([a, b]\):</strong> Global extrema on a closed interval can occur at endpoints \(a\) or \(b\), not just where \(f'(x) = 0\).</li>
+      </ul>
+    </div>
+
+    <div class="lang-block lang-hi">
+      <span class="lang-label">हिन्दी — सामान्य त्रुटियाँ एवं पुनरावृत्ति</span>
+      <ul>
+        <li><strong>तात्क्षणिक मान बहुत पहले रखना:</strong> संबंधित दरों में पहले \(t\) के सापेक्ष अवकलन करें, उसके बाद ही संख्यात्मक मान रखें।</li>
+        <li><strong>अनवकलनीय बिंदुओं को भूलना:</strong> क्रांतिक बिंदु या एकदिष्टता अंतराल ज्ञात करते समय वे बिंदु भी जाँचें जहाँ \(f'(x)\) अपरिभाषित है (जैसे \(|x - a|\) या \(x^{2/3}\))।</li>
+        <li><strong>असंबंधित अंतरालों का संघ:</strong> \(-1/x\) जैसे फलन को \((-\infty, 0) \cup (0, \infty)\) पर वर्धमान न लिखें; प्रत्येक अंतराल को अलग-अलग लिखें।</li>
+        <li><strong>\(f''(c) = 0\) होने पर "कोई चरम मान नहीं" मान लेना:</strong> शून्य द्वितीय अवकलज अनिर्णायात्मक होता है; सदैव \(c\) के आसपास \(f'(x)\) के चिह्न-परिवर्तन की जाँच करें।</li>
+        <li><strong>\([a, b]\) पर अंत्य-बिंदुओं की अनदेखी:</strong> बंद अंतराल पर निरपेक्ष चरम मान अंत्य-बिंदुओं \(a\) या \(b\) पर भी हो सकते हैं, केवल \(f'(x) = 0\) पर नहीं।</li>
+      </ul>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 6: COVERAGE CHECKLIST                             -->
+    <!-- ========================================================= -->
+    <h2>6. Syllabus Coverage Checklist | पाठ्यक्रम आच्छादन जाँच-सूची</h2>
+
+    <div class="lang-block lang-en">
+      <span class="lang-label">English — Coverage Mapping</span>
+      <table>
+        <thead>
+          <tr>
+            <th>Syllabus Item</th>
+            <th>Sub-Concept</th>
+            <th>Teaching &amp; Worked Examples</th>
+            <th>Practice Questions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1. Rate of change of quantities</td>
+            <td>Average vs. instantaneous rate, chain rule for related rates, geometric constraints</td>
+            <td>Concept 1; Worked Examples 1, 2</td>
+            <td>Questions 1, 2, 3, 4</td>
+          </tr>
+          <tr>
+            <td>2. Monotonic increasing and decreasing functions</td>
+            <td>Definitions (strict vs. non-strict), First Derivative Test for monotonicity, sign scheme, corners &amp; discontinuities</td>
+            <td>Concept 2; Worked Examples 3, 4</td>
+            <td>Questions 5, 6, 7, 8, 9, 15</td>
+          </tr>
+          <tr>
+            <td>3. Maxima and minima of a function of one variable</td>
+            <td>Local vs. global extrema, critical points, First &amp; Second Derivative Tests, closed-interval extrema, optimization</td>
+            <td>Concept 3; Worked Examples 5, 6, 7</td>
+            <td>Questions 10, 11, 12, 13, 14, 15</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="lang-block lang-hi">
+      <span class="lang-label">हिन्दी — पाठ्यक्रम आच्छादन मानचित्रण</span>
+      <table>
+        <thead>
+          <tr>
+            <th>पाठ्यक्रम विषय</th>
+            <th>उप-अवधारणा</th>
+            <th>शिक्षण एवं हल किए गए उदाहरण</th>
+            <th>अभ्यास प्रश्न</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1. राशियों के परिवर्तन की दर</td>
+            <td>औसत बनाम तात्क्षणिक दर, संबंधित दरों हेतु शृंखला नियम, ज्यामितीय प्रतिबंध</td>
+            <td>अवधारणा 1; उदाहरण 1, 2</td>
+            <td>प्रश्न 1, 2, 3, 4</td>
+          </tr>
+          <tr>
+            <td>2. एकदिष्ट वर्धमान तथा ह्रासमान फलन</td>
+            <td>परिभाषाएँ (निरंतर बनाम सामान्य), एकदिष्टता हेतु प्रथम अवकलज परीक्षण, चिह्न-योजना, कोने व असंततता</td>
+            <td>अवधारणा 2; उदाहरण 3, 4</td>
+            <td>प्रश्न 5, 6, 7, 8, 9, 15</td>
+          </tr>
+          <tr>
+            <td>3. एक चर वाले फलन का उच्चिष्ठ और निम्निष्ठ</td>
+            <td>स्थानीय बनाम निरपेक्ष चरम मान, क्रांतिक बिंदु, प्रथम व द्वितीय अवकलज परीक्षण, बंद अंतराल पर चरम मान, इष्टतमीकरण</td>
+            <td>अवधारणा 3; उदाहरण 5, 6, 7</td>
+            <td>प्रश्न 10, 11, 12, 13, 14, 15</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Permutations and Combinations — JEE Main Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: #1E293B;
+      background-color: #F8FAFC;
+    }
+
+    .page-wrapper {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 20px 48px 20px;
+      background-color: #FFFFFF;
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 18px;
+      margin-bottom: 28px;
+    }
+
+    .exam-badge {
+      display: inline-block;
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 2rem;
+      line-height: 1.25;
+      color: #0F172A;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: #475569;
+      font-size: 1.02rem;
+    }
+
+    h2 {
+      margin-top: 34px;
+      margin-bottom: 14px;
+      font-size: 1.45rem;
+      color: #0F172A;
+      border-left: 4px solid #2563EB;
+      padding-left: 12px;
+      line-height: 1.3;
+    }
+
+    h3 {
+      margin-top: 22px;
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+      color: #1E293B;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .objectives-box {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #0D9488;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin-bottom: 26px;
+    }
+
+    .objectives-box h2 {
+      margin-top: 0;
+      border-left: none;
+      padding-left: 0;
+      font-size: 1.18rem;
+      color: #0F766E;
+    }
+
+    .concept-block {
+      margin-bottom: 28px;
+      padding-bottom: 8px;
+    }
+
+    .formula-box {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #2563EB;
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 16px 0;
+      max-width: 100%;
+    }
+
+    .formula-title {
+      font-weight: 700;
+      color: #1D4ED8;
+      margin-bottom: 6px;
+      font-size: 0.96rem;
+    }
+
+    .note-box {
+      background-color: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid #D97706;
+      border-radius: 6px;
+      padding: 13px 16px;
+      margin: 16px 0;
+    }
+
+    .note-title {
+      font-weight: 700;
+      color: #B45309;
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+    }
+
+    .diagram-card {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 14px;
+      margin: 18px 0;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .diagram-caption {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .example-card {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-top: 3px solid #0D9488;
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin: 18px 0 24px 0;
+    }
+
+    .example-header {
+      font-weight: 700;
+      color: #0F766E;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .solution-label {
+      font-weight: 700;
+      color: #1E293B;
+      margin-top: 10px;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .question-card {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+    }
+
+    .question-meta {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #2563EB;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 6px;
+    }
+
+    .question-stem {
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 8px 0 12px 0;
+    }
+
+    .options-list li {
+      margin-bottom: 5px;
+      padding: 3px 6px;
+    }
+
+    .answer-box {
+      background-color: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin-top: 10px;
+      margin-bottom: 8px;
+      font-weight: 700;
+      color: #166534;
+    }
+
+    .solution-box {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 4px;
+      padding: 10px 14px;
+      margin-top: 6px;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+
+    th {
+      background-color: #EFF6FF;
+      color: #1E3A8A;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #F8FAFC;
+    }
+
+    .code-word {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      background-color: #F1F5F9;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 0.92em;
+      letter-spacing: 0.04em;
+    }
+
+    @page {
+      size: A4;
+      margin: 16mm;
+    }
+
+    @media print {
+      body {
+        background-color: #FFFFFF;
+        font-size: 10.5pt;
+        line-height: 1.5;
+      }
+
+      .page-wrapper {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+
+      .example-card,
+      .question-card,
+      .formula-box,
+      .note-box,
+      .diagram-card,
+      .objectives-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      table {
+        font-size: 9.5pt;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="page-wrapper">
+    <header class="doc-header">
+      <div class="exam-badge">JEE Main Mathematics Tutorial</div>
+      <h1>Permutations and Combinations</h1>
+      <p class="subtitle">Systematic counting principles, ordered arrangements, unordered selections, and exam-oriented problem solving</p>
+    </header>
+
+    <section class="objectives-box">
+      <h2>Learning Objectives and Scope</h2>
+      <p>Permutations and Combinations (combinatorics) form the mathematical foundation for counting outcomes systematically without listing them one by one. In JEE Main, this chapter tests logical decomposition of a counting task, distinguishing between order-sensitive arrangements and order-independent selections, and handling constraints cleanly.</p>
+      <ul>
+        <li>Apply the <strong>Fundamental Principle of Counting</strong> (Addition and Multiplication rules) to multi-step and mutually exclusive tasks.</li>
+        <li>Understand factorial notation, the meaning and formula of \(P(n, r)\) for permutations, and \(C(n, r)\) for combinations, along with their boundary values and algebraic identities.</li>
+        <li>Solve constrained arrangement problems using the <strong>String (Block) Method</strong>, <strong>Gap Method</strong>, complementary counting, and dictionary-rank analysis.</li>
+        <li>Solve selection, geometric counting, and basic distribution problems using combinations and integer-solution models.</li>
+      </ul>
+    </section>
+
+    <!-- CONCEPT 1 -->
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+      <h2>1. Fundamental Principle of Counting</h2>
+      <p>Before using any specialized formula, every counting problem rests on two basic rules that tell us when to <strong>multiply</strong> and when to <strong>add</strong> the number of choices.</p>
+
+      <h3>1.1 Multiplication Principle (Sequential / "AND" Rule)</h3>
+      <p>Suppose a task consists of a sequence of \(k\) independent stages. If the first stage can be performed in \(m_1\) ways, and for each choice in the first stage the second stage can be performed in \(m_2\) ways, and so on up to \(m_k\) ways for the \(k\)-th stage, then the entire task can be performed in:</p>
+      <div class="formula-box">
+        <div class="formula-title">Multiplication Principle</div>
+        \[ N = m_1 \times m_2 \times \cdots \times m_k \]
+        <p><strong>Condition:</strong> Every stage must be completed to finish the task, and the <em>number</em> of choices at each subsequent stage must remain constant regardless of which specific option was chosen earlier.</p>
+      </div>
+
+      <h3>1.2 Addition Principle (Mutually Exclusive / "OR" Rule)</h3>
+      <p>Suppose a task can be completed by choosing <em>either</em> Method A (in \(m\) ways) <em>or</em> Method B (in \(n\) ways), where Method A and Method B cannot occur simultaneously (they are mutually exclusive). Then the total number of ways to complete the task is:</p>
+      <div class="formula-box">
+        <div class="formula-title">Addition Principle</div>
+        \[ N = m + n \]
+        <p><strong>Condition:</strong> The cases must be <strong>disjoint</strong> (no overlap) and <strong>exhaustive</strong> (cover all valid outcomes). If two cases overlap, simple addition double-counts the shared outcomes.</p>
+      </div>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 680 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparison of Multiplication and Addition Principles">
+          <!-- Left panel: Multiplication -->
+          <rect x="12" y="12" width="318" height="206" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+          <text x="171" y="36" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1D4ED8">Multiplication (A AND B)</text>
+          <circle cx="52" cy="115" r="18" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" />
+          <text x="52" y="120" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Start</text>
+
+          <line x1="70" y1="108" x2="150" y2="75" stroke="#2563EB" stroke-width="2" />
+          <line x1="70" y1="122" x2="150" y2="155" stroke="#2563EB" stroke-width="2" />
+          <circle cx="168" cy="75" r="16" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5" />
+          <text x="168" y="80" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#1E293B">A1</text>
+          <circle cx="168" cy="155" r="16" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5" />
+          <text x="168" y="160" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#1E293B">A2</text>
+
+          <line x1="184" y1="70" x2="262" y2="55" stroke="#0D9488" stroke-width="1.8" />
+          <line x1="184" y1="75" x2="262" y2="75" stroke="#0D9488" stroke-width="1.8" />
+          <line x1="184" y1="80" x2="262" y2="95" stroke="#0D9488" stroke-width="1.8" />
+
+          <line x1="184" y1="150" x2="262" y2="135" stroke="#0D9488" stroke-width="1.8" />
+          <line x1="184" y1="155" x2="262" y2="155" stroke="#0D9488" stroke-width="1.8" />
+          <line x1="184" y1="160" x2="262" y2="175" stroke="#0D9488" stroke-width="1.8" />
+
+          <text x="285" y="59" font-family="sans-serif" font-size="11" fill="#0F766E">B1</text>
+          <text x="285" y="79" font-family="sans-serif" font-size="11" fill="#0F766E">B2</text>
+          <text x="285" y="99" font-family="sans-serif" font-size="11" fill="#0F766E">B3</text>
+          <text x="285" y="139" font-family="sans-serif" font-size="11" fill="#0F766E">B1</text>
+          <text x="285" y="159" font-family="sans-serif" font-size="11" fill="#0F766E">B2</text>
+          <text x="285" y="179" font-family="sans-serif" font-size="11" fill="#0F766E">B3</text>
+
+          <text x="171" y="205" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">2 × 3 = 6 sequential paths</text>
+
+          <!-- Right panel: Addition -->
+          <rect x="350" y="12" width="318" height="206" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+          <text x="509" y="36" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0F766E">Addition (Case 1 OR Case 2)</text>
+
+          <rect x="380" y="65" width="110" height="44" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+          <text x="435" y="85" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1D4ED8">Case 1</text>
+          <text x="435" y="101" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#1E293B">2 ways</text>
+
+          <rect x="528" y="65" width="110" height="44" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5" />
+          <text x="583" y="85" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F766E">Case 2</text>
+          <text x="583" y="101" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#1E293B">3 ways</text>
+
+          <line x1="435" y1="109" x2="495" y2="150" stroke="#64748B" stroke-width="1.8" />
+          <line x1="583" y1="109" x2="523" y2="150" stroke="#64748B" stroke-width="1.8" />
+
+          <rect x="444" y="150" width="130" height="32" rx="6" fill="#F8FAFC" stroke="#1E293B" stroke-width="1.5" />
+          <text x="509" y="171" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">2 + 3 = 5 ways</text>
+          <text x="509" y="205" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">Disjoint alternatives</text>
+        </svg>
+        <div class="diagram-caption">Figure 1: Multiplication combines sequential stages; addition combines mutually exclusive cases.</div>
+      </div>
+
+      <div class="note-box">
+        <div class="note-title">Key Strategy: Fill the Most Restricted Slot First</div>
+        <p>When forming numbers or arrangements with constraints (such as "must be even" or "cannot start with \(0\)"), always fill the <strong>most constrained position first</strong>. If two constraints interact (for instance, forming even numbers without repetition using \(0\)), split into disjoint cases so the number of choices at every subsequent slot stays fixed.</p>
+      </div>
+    </section>
+
+    <!-- EXAMPLE 1 -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="english">
+      <div class="example-header">Worked Example 1: Forming Even Numbers With and Without Repetition</div>
+      <p>How many 4-digit even numbers can be formed using the digits \(0, 1, 2, 3, 4, 5\) if:</p>
+      <ol type="a">
+        <li>repetition of digits is allowed?</li>
+        <li>repetition of digits is not allowed?</li>
+      </ol>
+      <span class="solution-label">Solution:</span>
+      <p>A 4-digit number cannot start with \(0\) (thousands place \(\neq 0\)), and to be even, its units digit must be \(0, 2,\) or \(4\).</p>
+      <p><strong>Part (a): Repetition allowed</strong></p>
+      <ul>
+        <li>Thousands place: any of \(\{1, 2, 3, 4, 5\}\) → \(5\) choices.</li>
+        <li>Hundreds place: any of the \(6\) digits → \(6\) choices.</li>
+        <li>Tens place: any of the \(6\) digits → \(6\) choices.</li>
+        <li>Units place: any of \(\{0, 2, 4\}\) → \(3\) choices.</li>
+      </ul>
+      <p>By the Multiplication Principle, total numbers = \(5 \times 6 \times 6 \times 3 = 540\).</p>
+
+      <p><strong>Part (b): Repetition not allowed</strong></p>
+      <p>Here, the choice at the units place affects whether \(0\) is still available for the thousands place. We split into two mutually exclusive cases:</p>
+      <ul>
+        <li><strong>Case 1 (Units digit is \(0\)):</strong> Units place has \(1\) choice (\(0\)). Thousands place has \(5\) choices (any of \(1, 2, 3, 4, 5\)). Hundreds place has \(4\) remaining digits, and tens place has \(3\). Ways = \(5 \times 4 \times 3 \times 1 = 60\).</li>
+        <li><strong>Case 2 (Units digit is \(2\) or \(4\)):</strong> Units place has \(2\) choices. Thousands place cannot be \(0\) and cannot be the digit used at the units place, leaving \(4\) choices. Hundreds place has \(4\) remaining digits (since \(0\) is now available), and tens place has \(3\). Ways = \(4 \times 4 \times 3 \times 2 = 96\).</li>
+      </ul>
+      <p>By the Addition Principle, total numbers = \(60 + 96 = 156\).</p>
+    </article>
+
+    <!-- CONCEPT 2 -->
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="2">
+      <h2>2. Permutations and the Meaning of \(P(n, r)\)</h2>
+
+      <h3>2.1 Factorial Notation</h3>
+      <p>For any positive integer \(n\), the factorial \(n!\) denotes the product of the first \(n\) positive integers:</p>
+      \[ n! = n \times (n-1) \times (n-2) \times \cdots \times 2 \times 1 = n \cdot (n-1)! \]
+      <p>By definition, \(0! = 1\). This convention represents the "empty product" (there is exactly \(1\) way to arrange \(0\) objects) and ensures algebraic consistency in permutation and combination formulas when \(r = n\) or \(r = 0\).</p>
+
+      <h3>2.2 Meaning and Formula of \(P(n, r)\)</h3>
+      <p>A <strong>permutation</strong> is an <em>ordered arrangement</em> of objects. Specifically, \(P(n, r)\) (also written \({}^nP_r\)) is the number of ways to arrange \(r\) distinct objects chosen from \(n\) distinct objects in a line, where order matters and repetition is not allowed.</p>
+      <p>Imagine \(r\) vacant slots to be filled using \(n\) distinct objects:</p>
+      <ul>
+        <li>Slot 1 can be filled in \(n\) ways.</li>
+        <li>Slot 2 can be filled in \(n - 1\) ways.</li>
+        <li>...</li>
+        <li>Slot \(r\) can be filled in \(n - r + 1\) ways.</li>
+      </ul>
+      <div class="formula-box">
+        <div class="formula-title">Permutations of \(n\) Distinct Objects Taken \(r\) at a Time</div>
+        \[ P(n, r) = n(n-1)(n-2)\cdots(n-r+1) = \frac{n!}{(n-r)!}, \quad 0 \le r \le n \]
+        <p><strong>Special cases:</strong> \(P(n, 0) = 1\), \(P(n, 1) = n\), and \(P(n, n) = n!\).</p>
+      </div>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 600 130" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Slot model for P(5, 3)">
+          <rect x="40" y="25" width="130" height="54" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" />
+          <text x="105" y="48" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1D4ED8">Slot 1</text>
+          <text x="105" y="67" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">5 choices</text>
+
+          <text x="195" y="57" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#475569">×</text>
+
+          <rect x="220" y="25" width="130" height="54" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" />
+          <text x="285" y="48" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1D4ED8">Slot 2</text>
+          <text x="285" y="67" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">4 choices</text>
+
+          <text x="375" y="57" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#475569">×</text>
+
+          <rect x="400" y="25" width="130" height="54" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" />
+          <text x="465" y="48" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1D4ED8">Slot 3</text>
+          <text x="465" y="67" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">3 choices</text>
+
+          <text x="300" y="110" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F766E">P(5, 3) = 5 × 4 × 3 = 60 ordered arrangements</text>
+        </svg>
+        <div class="diagram-caption">Figure 2: Filling \(r = 3\) ordered slots from \(n = 5\) distinct objects without repetition.</div>
+      </div>
+
+      <h3>2.3 Variations: Repetition Allowed and Identical Objects</h3>
+      <ul>
+        <li><strong>Permutations with repetition allowed:</strong> When each of the \(r\) slots can be filled by any of the \(n\) distinct objects independently, the number of arrangements is \(n^r\).</li>
+        <li><strong>Permutations of objects not all distinct:</strong> Suppose we have \(n\) objects in total, where \(p_1\) are identical of kind 1, \(p_2\) are identical of kind 2, \(\dots\), and \(p_k\) are identical of kind \(k\) (with \(p_1 + p_2 + \cdots + p_k \le n\)). Swapping identical objects among themselves does not create a new arrangement, so we divide out their internal \(p_i!\) permutations:
+        \[ N = \frac{n!}{p_1!\, p_2!\, \cdots \, p_k!} \]</li>
+      </ul>
+    </section>
+
+    <!-- EXAMPLE 2 -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="english">
+      <div class="example-header">Worked Example 2: Permutations with Identical Letters</div>
+      <p>Find the number of distinct arrangements of all the letters of the word <span class="code-word">ASSASSINATION</span>. In how many of these arrangements do all four <span class="code-word">S</span>'s appear at the very end?</p>
+      <span class="solution-label">Solution:</span>
+      <p>Count the total letters and their frequencies in <span class="code-word">ASSASSINATION</span>:</p>
+      <ul>
+        <li>Total letters: \(n = 13\).</li>
+        <li>Frequencies: <span class="code-word">A</span> appears \(3\) times, <span class="code-word">S</span> appears \(4\) times, <span class="code-word">I</span> appears \(2\) times, <span class="code-word">N</span> appears \(2\) times, <span class="code-word">T</span> appears \(1\) time, and <span class="code-word">O</span> appears \(1\) time.</li>
+      </ul>
+      <p><strong>1. Total distinct arrangements:</strong></p>
+      \[ N_1 = \frac{13!}{3!\, 4!\, 2!\, 2!} = \frac{6227020800}{6 \times 24 \times 2 \times 2} = \frac{6227020800}{576} = 10810800 \]
+      <p><strong>2. All four <span class="code-word">S</span>'s at the end:</strong></p>
+      <p>Fix the last \(4\) positions as <span class="code-word">SSSS</span> (there is only \(1\) way to arrange four identical letters). The remaining \(9\) positions are filled by the other \(9\) letters (<span class="code-word">A</span>: \(3\), <span class="code-word">I</span>: \(2\), <span class="code-word">N</span>: \(2\), <span class="code-word">T</span>: \(1\), <span class="code-word">O</span>: \(1\)):</p>
+      \[ N_2 = \frac{9!}{3!\, 2!\, 2!} = \frac{362880}{6 \times 2 \times 2} = \frac{362880}{24} = 15120 \]
+    </article>
+
+    <!-- CONCEPT 3 -->
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="2">
+      <h2>3. Combinations and the Meaning of \(C(n, r)\)</h2>
+
+      <h3>3.1 Meaning and Derivation from \(P(n, r)\)</h3>
+      <p>A <strong>combination</strong> is an <em>unordered selection</em> (or subset) of objects. The symbol \(C(n, r)\), also written \({}^nC_r\) or \(\binom{n}{r}\), represents the number of ways to choose \(r\) distinct objects from \(n\) distinct objects when the order of selection does not matter.</p>
+      <p>To relate \(C(n, r)\) and \(P(n, r)\), observe that forming an ordered arrangement of \(r\) objects from \(n\) objects can be broken into two steps:</p>
+      <ol>
+        <li><strong>Select</strong> \(r\) objects out of \(n\) (without caring about order): \(C(n, r)\) ways.</li>
+        <li><strong>Arrange</strong> those \(r\) chosen objects in \(r\) positions: \(r!\) ways.</li>
+      </ol>
+      <p>By the Multiplication Principle, \(P(n, r) = C(n, r) \times r!\). Solving for \(C(n, r)\) gives:</p>
+      <div class="formula-box">
+        <div class="formula-title">Combinations of \(n\) Distinct Objects Taken \(r\) at a Time</div>
+        \[ C(n, r) = \binom{n}{r} = \frac{P(n, r)}{r!} = \frac{n!}{r!\,(n-r)!}, \quad 0 \le r \le n \]
+        <p><strong>Boundary values:</strong> \(C(n, 0) = 1\) and \(C(n, n) = 1\); \(C(n, 1) = n\).</p>
+      </div>
+
+      <h3>3.2 Essential Properties of \(C(n, r)\)</h3>
+      <ul>
+        <li><strong>Complementary Symmetry:</strong> \(C(n, r) = C(n, n - r)\). Choosing \(r\) objects to include is equivalent to choosing \(n - r\) objects to leave behind.</li>
+        <li><strong>Equality Property:</strong> If \(C(n, x) = C(n, y)\), then either \(x = y\) or \(x + y = n\).</li>
+        <li><strong>Pascal's Identity:</strong> \(C(n, r) + C(n, r - 1) = C(n + 1, r)\). This identity is frequently used in JEE Main to collapse sums of binomial coefficients.</li>
+        <li><strong>Maximum Value:</strong> \(C(n, r)\) increases until the middle and then decreases. It attains its maximum at \(r = \frac{n}{2}\) when \(n\) is even, and at \(r = \frac{n-1}{2}\) or \(r = \frac{n+1}{2}\) when \(n\) is odd.</li>
+      </ul>
+
+      <div class="note-box">
+        <div class="note-title">Common Misconception: "Select First, Then Arrange" vs Double-Counting</div>
+        <p>Never use \(C(n, r)\) when order matters, and never multiply multiple \(C(\cdot, \cdot)\) terms when selecting identical roles from the same pool without adjusting for symmetry. A safe rule of thumb for mixed problems is: <strong>Select all required objects first using \(C(n, r)\), and then arrange them in a separate step.</strong></p>
+      </div>
+    </section>
+
+    <!-- EXAMPLE 3 -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="english">
+      <div class="example-header">Worked Example 3: Applying Combination Identities and Selection-Then-Arrangement</div>
+      <p><strong>(a)</strong> If \(C(n, 8) = C(n, 6)\), find \(C(n, 2)\).</p>
+      <p><strong>(b)</strong> How many 5-letter words containing \(3\) distinct consonants and \(2\) distinct vowels can be formed from \(7\) consonants and \(4\) vowels?</p>
+      <span class="solution-label">Solution:</span>
+      <p><strong>Part (a):</strong> Since \(8 \neq 6\), by the equality property \(n = 8 + 6 = 14\). Therefore:</p>
+      \[ C(14, 2) = \frac{14 \times 13}{2} = 91 \]
+      <p><strong>Part (b):</strong> Follow the two-step "Select first, then arrange" strategy:</p>
+      <ul>
+        <li>Select \(3\) consonants from \(7\): \(C(7, 3) = \frac{7 \times 6 \times 5}{6} = 35\) ways.</li>
+        <li>Select \(2\) vowels from \(4\): \(C(4, 2) = \frac{4 \times 3}{2} = 6\) ways.</li>
+        <li>Arrange the \(5\) selected distinct letters in a row: \(5! = 120\) ways.</li>
+      </ul>
+      <p>Total words = \(35 \times 6 \times 120 = 25200\).</p>
+    </article>
+
+    <!-- CONCEPT 4 -->
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="1,2,3">
+      <h2>4. Applications of Permutations: Constrained Arrangements</h2>
+      <p>Many JEE Main problems impose structural restrictions on arrangements. Knowing which method fits which constraint prevents overcounting.</p>
+
+      <h3>4.1 String (Block) Method: Objects Always Together</h3>
+      <p>When \(k\) specific objects must always stay together in a row of \(n\) distinct objects, tie those \(k\) objects into a single super-object (a "block").</p>
+      <ul>
+        <li>Now there are \((n - k + 1)\) objects to arrange: \((n - k + 1)!\) ways.</li>
+        <li>Inside the block, the \(k\) objects can be arranged among themselves in \(k!\) ways.</li>
+        <li>Total arrangements = \((n - k + 1)! \times k!\).</li>
+      </ul>
+
+      <h3>4.2 Gap Method: No Two Restricted Objects Together</h3>
+      <p>Suppose \(m\) objects of Type A and \(k\) objects of Type B are to be arranged such that <strong>no two objects of Type B are adjacent</strong>.</p>
+      <ol>
+        <li>First, arrange the \(m\) unrestricted objects (Type A) in \(m!\) ways.</li>
+        <li>These \(m\) objects create \(m + 1\) gaps (including the two ends).</li>
+        <li>Choose \(k\) gaps out of \(m + 1\) and arrange the \(k\) objects of Type B in them: \(P(m + 1, k)\) ways (valid when \(k \le m + 1\)).</li>
+      </ol>
+      <p>Total arrangements = \(m! \times P(m + 1, k) = m! \times C(m + 1, k) \times k!\).</p>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 640 135" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gap Method showing 4 consonants creating 5 gaps">
+          <!-- Gaps -->
+          <rect x="45" y="42" width="38" height="38" rx="4" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="4 3" />
+          <text x="64" y="66" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F766E">G1</text>
+
+          <rect x="103" y="37" width="48" height="48" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" />
+          <text x="127" y="66" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1D4ED8">C1</text>
+
+          <rect x="171" y="42" width="38" height="38" rx="4" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="4 3" />
+          <text x="190" y="66" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F766E">G2</text>
+
+          <rect x="229" y="37" width="48" height="48" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" />
+          <text x="253" y="66" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1D4ED8">C2</text>
+
+          <rect x="297" y="42" width="38" height="38" rx="4" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="4 3" />
+          <text x="316" y="66" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F766E">G3</text>
+
+          <rect x="355" y="37" width="48" height="48" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" />
+          <text x="379" y="66" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1D4ED8">C3</text>
+
+          <rect x="423" y="42" width="38" height="38" rx="4" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="4 3" />
+          <text x="442" y="66" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F766E">G4</text>
+
+          <rect x="481" y="37" width="48" height="48" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" />
+          <text x="505" y="66" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1D4ED8">C4</text>
+
+          <rect x="549" y="42" width="38" height="38" rx="4" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="4 3" />
+          <text x="568" y="66" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F766E">G5</text>
+
+          <text x="320" y="116" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="bold" fill="#1E293B">4 consonants (C1–C4) create 5 separated gaps (G1–G5) for restricted items</text>
+        </svg>
+        <div class="diagram-caption">Figure 3: The Gap Method places \(m = 4\) unrestricted items first, creating \(m + 1 = 5\) non-adjacent gaps.</div>
+      </div>
+
+      <div class="note-box">
+        <div class="note-title">Warning: "Total − Together" Fails for 3 or More Restricted Objects</div>
+        <p>For <strong>exactly 2</strong> restricted objects, "no two together" equals \(\text{Total} - \text{Both together}\). However, for \(k \ge 3\) restricted objects, subtracting "all \(k\) together" still leaves arrangements where 2 of them are adjacent! Always use the <strong>Gap Method</strong> when \(k \ge 3\).</p>
+      </div>
+
+      <h3>4.3 Dictionary Rank and Circular Permutations</h3>
+      <ul>
+        <li><strong>Dictionary Rank:</strong> To find the position of a word in alphabetical order, sort its letters alphabetically, then count how many words start with alphabetically earlier letters at each position from left to right, adding \(1\) for the target word itself.</li>
+        <li><strong>Circular Permutations:</strong> When \(n\) distinct objects are arranged around a circle without fixed seat numbers (only relative order matters), one object can be fixed as a reference, leaving \((n - 1)!\) arrangements. If clockwise and anticlockwise orders are indistinguishable (such as beads on a necklace), the count becomes \(\frac{(n-1)!}{2}\) for \(n \ge 3\).</li>
+      </ul>
+    </section>
+
+    <!-- EXAMPLE 4 -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="english">
+      <div class="example-header">Worked Example 4: String Method vs Gap Method</div>
+      <p>Consider all permutations of the letters of the word <span class="code-word">DRAUGHT</span>. Find the number of arrangements in which:</p>
+      <ol type="a">
+        <li>the vowels always come together.</li>
+        <li>no two vowels come together.</li>
+      </ol>
+      <span class="solution-label">Solution:</span>
+      <p>The word <span class="code-word">DRAUGHT</span> has \(7\) distinct letters: \(2\) vowels (<span class="code-word">A, U</span>) and \(5\) consonants (<span class="code-word">D, R, G, H, T</span>).</p>
+      <p><strong>Part (a): Vowels together (String Method)</strong></p>
+      <p>Treat <span class="code-word">(AU)</span> as \(1\) block. Together with the \(5\) consonants, we arrange \(6\) units in \(6!\) ways. The \(2\) vowels inside the block can be arranged in \(2!\) ways. Total = \(6! \times 2! = 720 \times 2 = 1440\).</p>
+      <p><strong>Part (b): No two vowels together (Gap Method)</strong></p>
+      <p>Arrange the \(5\) consonants first in \(5! = 120\) ways. This creates \(6\) gaps. Place the \(2\) vowels into \(2\) of these \(6\) gaps in \(P(6, 2) = 6 \times 5 = 30\) ways. Total = \(120 \times 30 = 3600\).</p>
+      <p><em>Check:</em> Because there are only \(2\) vowels, \(\text{Total} - \text{Together} = 7! - 1440 = 5040 - 1440 = 3600\), which agrees!</p>
+    </article>
+
+    <!-- EXAMPLE 5 -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="english">
+      <div class="example-header">Worked Example 5: Finding the Dictionary Rank of a Word</div>
+      <p>If all permutations of the letters of the word <span class="code-word">MOTHER</span> are arranged in alphabetical (dictionary) order, what is the rank of <span class="code-word">MOTHER</span>?</p>
+      <span class="solution-label">Solution:</span>
+      <p>List the \(6\) distinct letters in alphabetical order: <span class="code-word">E, H, M, O, R, T</span>.</p>
+      <ul>
+        <li>Words starting with <span class="code-word">E</span> or <span class="code-word">H</span> (before <span class="code-word">M</span>): \(2 \times 5! = 240\).</li>
+        <li>Fix <span class="code-word">M</span>. Remaining letters: <span class="code-word">E, H, O, R, T</span>. Words starting with <span class="code-word">ME</span> or <span class="code-word">MH</span> (before <span class="code-word">MO</span>): \(2 \times 4! = 48\).</li>
+        <li>Fix <span class="code-word">MO</span>. Remaining letters: <span class="code-word">E, H, R, T</span>. Words starting with <span class="code-word">MOE</span>, <span class="code-word">MOH</span>, or <span class="code-word">MOR</span> (before <span class="code-word">MOT</span>): \(3 \times 3! = 18\).</li>
+        <li>Fix <span class="code-word">MOT</span>. Remaining letters: <span class="code-word">E, H, R</span>. Words starting with <span class="code-word">MOTE</span> (before <span class="code-word">MOTH</span>): \(1 \times 2! = 2\).</li>
+        <li>Fix <span class="code-word">MOTH</span>. Remaining letters: <span class="code-word">E, R</span>. The first word is <span class="code-word">MOTHER</span> itself! So add \(1\).</li>
+      </ul>
+      <p>Rank = \(240 + 48 + 18 + 2 + 1 = 309\).</p>
+    </article>
+
+    <!-- CONCEPT 5 -->
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="2,3">
+      <h2>5. Applications of Combinations: Selections, Geometry, and Distribution</h2>
+
+      <h3>5.1 Constrained Selections (Committees and Teams)</h3>
+      <ul>
+        <li><strong>Particular object always included:</strong> If \(k\) specific objects must be in a selection of \(r\) objects from \(n\), select the remaining \(r - k\) objects from the remaining \(n - k\) objects in \(C(n - k, r - k)\) ways.</li>
+        <li><strong>Particular object always excluded:</strong> Remove the \(k\) excluded objects from the pool and select \(r\) from \(n - k\) in \(C(n - k, r)\) ways.</li>
+        <li><strong>"At least" / "At most" conditions:</strong> Break into disjoint cases by exact counts and sum them, or subtract the complementary cases from the unconstrained total \(C(n, r)\).</li>
+      </ul>
+
+      <h3>5.2 Geometrical Counting</h3>
+      <p>Suppose there are \(n\) points in a plane, of which \(m\) are collinear (and no other three are collinear):</p>
+      <ul>
+        <li><strong>Straight lines:</strong> Choosing any \(2\) points gives a line, except that the \(m\) collinear points produce only \(1\) line instead of \(C(m, 2)\) lines:
+        \[ \text{Lines} = C(n, 2) - C(m, 2) + 1 \]</li>
+        <li><strong>Triangles:</strong> Choosing any \(3\) non-collinear points gives a triangle:
+        \[ \text{Triangles} = C(n, 3) - C(m, 3) \]</li>
+        <li><strong>Diagonals of a convex \(n\)-gon:</strong> Out of \(C(n, 2)\) segments joining \(n\) vertices, \(n\) are sides of the polygon:
+        \[ \text{Diagonals} = C(n, 2) - n = \frac{n(n - 3)}{2} \]</li>
+      </ul>
+
+      <h3>5.3 Grouping and Integer Solutions (Stars and Bars)</h3>
+      <p>When dividing \(m + n\) distinct objects into two groups of sizes \(m\) and \(n\):</p>
+      <ul>
+        <li>If \(m \neq n\), the groups are distinguishable by size: \(\frac{(m + n)!}{m!\, n!}\) ways.</li>
+        <li>If \(m = n\) (equal-sized unlabeled groups), swapping the two groups produces the same partition, so divide by \(2!\): \(\frac{(2m)!}{(m!)^2 \, 2!}\). If those equal groups are then assigned to \(2\) distinct recipients, multiply back by \(2!\).</li>
+      </ul>
+      <p>For distributing \(n\) <strong>identical</strong> objects into \(k\) <strong>distinct</strong> boxes (equivalently, finding integer solutions to \(x_1 + x_2 + \cdots + x_k = n\)):</p>
+      <div class="formula-box">
+        <div class="formula-title">Integer Solutions (Stars and Bars)</div>
+        <ul>
+          <li><strong>Non-negative integers (\(x_i \ge 0\)):</strong> \(C(n + k - 1, k - 1)\)</li>
+          <li><strong>Positive integers (\(x_i \ge 1\)):</strong> \(C(n - 1, k - 1)\)</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- EXAMPLE 6 -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="english">
+      <div class="example-header">Worked Example 6: Committee Selection with Mutual Exclusion</div>
+      <p>A committee of \(4\) people is to be selected from \(5\) men and \(4\) women. In how many ways can this be done if the committee must contain at least \(1\) woman, and two particular men refuse to serve together on the same committee?</p>
+      <span class="solution-label">Solution:</span>
+      <p>Let the two particular men be \(M_1\) and \(M_2\). First, count all committees with at least \(1\) woman (ignoring the feud):</p>
+      \[ \text{Total with } \ge 1 \text{ woman} = C(9, 4) - C(5, 4) = 126 - 5 = 121 \]
+      <p>Now subtract the invalid committees that contain <strong>both</strong> \(M_1\) and \(M_2\) as well as at least \(1\) woman. If \(M_1\) and \(M_2\) are both in the committee, we need \(2\) more members from the remaining \(3\) men and \(4\) women (\(7\) people), with at least \(1\) woman:</p>
+      <ul>
+        <li>All \(2\) from \(7\) people: \(C(7, 2) = 21\).</li>
+        <li>Subtract the case where both remaining members are men: \(C(3, 2) = 3\).</li>
+        <li>Invalid committees with \(M_1, M_2\) and \(\ge 1\) woman = \(21 - 3 = 18\).</li>
+      </ul>
+      <p>Valid committees = \(121 - 18 = 103\).</p>
+    </article>
+
+    <!-- EXAMPLE 7 -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e7" data-tutorial-language="english">
+      <div class="example-header">Worked Example 7: Counting Lines and Triangles with Collinear Points</div>
+      <p>There are \(10\) points in a plane, of which \(4\) lie on a straight line and no other \(3\) points are collinear. Find the number of:</p>
+      <ol type="a">
+        <li>distinct straight lines formed by joining these points.</li>
+        <li>distinct triangles formed by joining these points.</li>
+      </ol>
+      <span class="solution-label">Solution:</span>
+      <p><strong>Part (a):</strong> \(C(10, 2) - C(4, 2) + 1 = 45 - 6 + 1 = 40\) straight lines.</p>
+      <p><strong>Part (b):</strong> \(C(10, 3) - C(4, 3) = 120 - 4 = 116\) triangles.</p>
+    </article>
+
+    <!-- EXAMPLE 8 -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e8" data-tutorial-language="english">
+      <div class="example-header">Worked Example 8: Distributing Identical Objects with Lower Bounds</div>
+      <p>Find the number of ways to distribute \(12\) identical chocolates among \(3\) children such that each child receives at least \(2\) chocolates.</p>
+      <span class="solution-label">Solution:</span>
+      <p>Let \(x_1, x_2, x_3\) be the chocolates received by the three children, where \(x_1 + x_2 + x_3 = 12\) and \(x_i \ge 2\). Give \(2\) chocolates to each child first (leaving \(12 - 6 = 6\) chocolates). Setting \(y_i = x_i - 2 \ge 0\):</p>
+      \[ y_1 + y_2 + y_3 = 6, \quad y_i \ge 0 \]
+      <p>Number of non-negative integer solutions = \(C(6 + 3 - 1, 3 - 1) = C(8, 2) = \frac{8 \times 7}{2} = 28\).</p>
+    </article>
+
+    <!-- PRACTICE QUESTIONS -->
+    <h2>Practice Questions (JEE Main Standard)</h2>
+    <p>Attempt all questions independently before checking the answers and solutions. Numerical-answer questions require an exact integer.</p>
+
+    <!-- Q1 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="question-meta">Question 1 • Single-Correct MCQ • Easy</div>
+      <p class="question-stem">A student has \(4\) different shirts, \(3\) different trousers, and \(2\) different pairs of shoes. In how many ways can the student choose an outfit consisting of one shirt, one pair of trousers, and one pair of shoes?</p>
+      <ul class="options-list">
+        <li>(A) \(9\)</li>
+        <li>(B) \(14\)</li>
+        <li>(C) \(24\)</li>
+        <li>(D) \(48\)</li>
+      </ul>
+      <div data-tutorial-part="answer" class="answer-box">Answer: (C) \(24\)</div>
+      <div data-tutorial-part="solution" class="solution-box">
+        <strong>Solution:</strong> Choosing an outfit requires three sequential decisions: selecting a shirt (\(4\) ways), selecting trousers (\(3\) ways), and selecting shoes (\(2\) ways). By the Multiplication Principle, total outfits = \(4 \times 3 \times 2 = 24\).
+      </div>
+    </article>
+
+    <!-- Q2 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="question-meta">Question 2 • Numerical Value • Easy</div>
+      <p class="question-stem">How many \(3\)-digit odd numbers can be formed using the digits \(1, 2, 3, 4, 5, 6\) if repetition of digits is not allowed?</p>
+      <div data-tutorial-part="answer" class="answer-box">Answer: \(60\)</div>
+      <div data-tutorial-part="solution" class="solution-box">
+        <strong>Solution:</strong> For the number to be odd, the units digit must be chosen from \(\{1, 3, 5\}\) (\(3\) choices). After fixing the units digit, \(5\) digits remain for the hundreds place (\(5\) choices), and then \(4\) digits remain for the tens place (\(4\) choices). Total = \(3 \times 5 \times 4 = 60\).
+      </div>
+    </article>
+
+    <!-- Q3 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="question-meta">Question 3 • Single-Correct MCQ • Easy</div>
+      <p class="question-stem">If \(P(n, 4) = 20 \cdot P(n, 2)\), where \(n \ge 4\) is a positive integer, then the value of \(n\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(5\)</li>
+        <li>(B) \(6\)</li>
+        <li>(C) \(7\)</li>
+        <li>(D) \(8\)</li>
+      </ul>
+      <div data-tutorial-part="answer" class="answer-box">Answer: (C) \(7\)</div>
+      <div data-tutorial-part="solution" class="solution-box">
+        <strong>Solution:</strong> Expanding both sides: \(n(n-1)(n-2)(n-3) = 20 \cdot n(n-1)\). Since \(n \ge 4\), \(n(n-1) \neq 0\), so we divide by \(n(n-1)\) to obtain \((n-2)(n-3) = 20\). Since \(5 \times 4 = 20\) and \(n - 2 &gt; 0\), we get \(n - 2 = 5 \implies n = 7\).
+      </div>
+    </article>
+
+    <!-- Q4 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="question-meta">Question 4 • Single-Correct MCQ • Easy</div>
+      <p class="question-stem">If \(C(18, r) = C(18, r + 4)\), then the value of \(C(r, 3)\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(21\)</li>
+        <li>(B) \(35\)</li>
+        <li>(C) \(56\)</li>
+        <li>(D) \(84\)</li>
+      </ul>
+      <div data-tutorial-part="answer" class="answer-box">Answer: (B) \(35\)</div>
+      <div data-tutorial-part="solution" class="solution-box">
+        <strong>Solution:</strong> Using the equality property of combinations, since \(r \neq r + 4\), we must have \(r + (r + 4) = 18 \implies 2r = 14 \implies r = 7\). Therefore, \(C(7, 3) = \frac{7 \times 6 \times 5}{3 \times 2 \times 1} = 35\).
+      </div>
+    </article>
+
+    <!-- Q5 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="question-meta">Question 5 • Numerical Value • Easy</div>
+      <p class="question-stem">Find the numerical value of \(C(10, 4) + C(10, 5) + C(11, 6)\).</p>
+      <div data-tutorial-part="answer" class="answer-box">Answer: \(924\)</div>
+      <div data-tutorial-part="solution" class="solution-box">
+        <strong>Solution:</strong> Apply Pascal's Identity \(C(n, r) + C(n, r-1) = C(n+1, r)\) twice:
+        \[ C(10, 4) + C(10, 5) = C(11, 5) \]
+        \[ C(11, 5) + C(11, 6) = C(12, 6) = \frac{12 \times 11 \times 10 \times 9 \times 8 \times 7}{720} = 12 \times 11 \times 7 = 924 \]
+      </div>
+    </article>
+
+    <!-- Q6 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="1,3">
+      <div class="question-meta">Question 6 • Numerical Value • Medium</div>
+      <p class="question-stem">How many \(4\)-digit numbers greater than \(3000\) can be formed using the digits \(0, 1, 2, 3, 4, 5\) without repetition?</p>
+      <div data-tutorial-part="answer" class="answer-box">Answer: \(180\)</div>
+      <div data-tutorial-part="solution" class="solution-box">
+        <strong>Solution:</strong> For a \(4\)-digit number to be greater than \(3000\), its thousands digit must be \(3, 4,\) or \(5\) (\(3\) choices). The remaining \(3\) positions can be filled using any \(3\) of the remaining \(5\) digits in \(P(5, 3) = 5 \times 4 \times 3 = 60\) ways. (Note that the smallest possible number formed this way is \(3012 &gt; 3000\).) Total = \(3 \times 60 = 180\).
+      </div>
+    </article>
+
+    <!-- Q7 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="2,3">
+      <div class="question-meta">Question 7 • Single-Correct MCQ • Medium</div>
+      <p class="question-stem">In how many ways can the letters of the word <span class="code-word">MATHEMATICS</span> be arranged such that all the vowels always come together?</p>
+      <ul class="options-list">
+        <li>(A) \(10080\)</li>
+        <li>(B) \(40320\)</li>
+        <li>(C) \(120960\)</li>
+        <li>(D) \(241920\)</li>
+      </ul>
+      <div data-tutorial-part="answer" class="answer-box">Answer: (C) \(120960\)</div>
+      <div data-tutorial-part="solution" class="solution-box">
+        <strong>Solution:</strong> <span class="code-word">MATHEMATICS</span> has \(11\) letters: \(4\) vowels (<span class="code-word">A, A, E, I</span>) and \(7\) consonants (<span class="code-word">M, M, T, T, H, C, S</span>). Treating the \(4\) vowels as \(1\) block, we arrange \(8\) units (<span class="code-word">Block, M, M, T, T, H, C, S</span>) in \(\frac{8!}{2!\,2!}\) ways. Inside the block, the \(4\) vowels can be arranged in \(\frac{4!}{2!} = 12\) ways. Total = \(\frac{8!}{4} \times 12 = 3 \times 40320 = 120960\).
+      </div>
+    </article>
+
+    <!-- Q8 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="2,3">
+      <div class="question-meta">Question 8 • Single-Correct MCQ • Medium</div>
+      <p class="question-stem">In how many ways can \(5\) boys and \(4\) girls be seated in a row such that no two girls sit next to each other?</p>
+      <ul class="options-list">
+        <li>(A) \(14400\)</li>
+        <li>(B) \(28800\)</li>
+        <li>(C) \(43200\)</li>
+        <li>(D) \(86400\)</li>
+      </ul>
+      <div data-tutorial-part="answer" class="answer-box">Answer: (C) \(43200\)</div>
+      <div data-tutorial-part="solution" class="solution-box">
+        <strong>Solution:</strong> Use the Gap Method. Arrange the \(5\) boys first in \(5! = 120\) ways, creating \(6\) gaps (including the two ends). Seat the \(4\) girls in \(4\) of these \(6\) gaps in \(P(6, 4) = 6 \times 5 \times 4 \times 3 = 360\) ways. Total arrangements = \(120 \times 360 = 43200\).
+      </div>
+    </article>
+
+    <!-- Q9 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="question-meta">Question 9 • Numerical Value • Medium</div>
+      <p class="question-stem">A committee of \(5\) members is to be formed from \(6\) men and \(4\) women. In how many ways can this be done if the committee must include at least \(2\) women?</p>
+      <div data-tutorial-part="answer" class="answer-box">Answer: \(186\)</div>
+      <div data-tutorial-part="solution" class="solution-box">
+        <strong>Solution:</strong> Split into disjoint cases by the number of women:
+        <ul>
+          <li>\(2\) women, \(3\) men: \(C(4, 2) \times C(6, 3) = 6 \times 20 = 120\).</li>
+          <li>\(3\) women, \(2\) men: \(C(4, 3) \times C(6, 2) = 4 \times 15 = 60\).</li>
+          <li>\(4\) women, \(1\) man: \(C(4, 4) \times C(6, 1) = 1 \times 6 = 6\).</li>
+        </ul>
+        Total ways = \(120 + 60 + 6 = 186\).
+      </div>
+    </article>
+
+    <!-- Q10 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="question-meta">Question 10 • Numerical Value • Medium</div>
+      <p class="question-stem">There are \(12\) points in a plane, of which \(5\) are collinear, and no other three points are collinear. How many distinct triangles can be formed by joining these points?</p>
+      <div data-tutorial-part="answer" class="answer-box">Answer: \(210\)</div>
+      <div data-tutorial-part="solution" class="solution-box">
+        <strong>Solution:</strong> Any \(3\) non-collinear points form a triangle. Subtract the collinear triples from all possible \(3\)-point selections:
+        \[ C(12, 3) - C(5, 3) = \frac{12 \times 11 \times 10}{6} - \frac{5 \times 4 \times 3}{6} = 220 - 10 = 210 \]
+      </div>
+    </article>
+
+    <!-- Q11 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="2,3">
+      <div class="question-meta">Question 11 • Single-Correct MCQ • Medium</div>
+      <p class="question-stem">If all permutations of the letters of the word <span class="code-word">ZENITH</span> are arranged in alphabetical (dictionary) order, find the rank of <span class="code-word">ZENITH</span>.</p>
+      <ul class="options-list">
+        <li>(A) \(614\)</li>
+        <li>(B) \(615\)</li>
+        <li>(C) \(616\)</li>
+        <li>(D) \(618\)</li>
+      </ul>
+      <div data-tutorial-part="answer" class="answer-box">Answer: (C) \(616\)</div>
+      <div data-tutorial-part="solution" class="solution-box">
+        <strong>Solution:</strong> Letters in alphabetical order: <span class="code-word">E, H, I, N, T, Z</span>.
+        <ul>
+          <li>Words starting with <span class="code-word">E, H, I, N, T</span>: \(5 \times 5! = 600\).</li>
+          <li>Fix <span class="code-word">ZE</span>. Words starting with <span class="code-word">ZEH</span> or <span class="code-word">ZEI</span>: \(2 \times 3! = 12\).</li>
+          <li>Fix <span class="code-word">ZEN</span>. Words starting with <span class="code-word">ZENH</span>: \(1 \times 2! = 2\).</li>
+          <li>Fix <span class="code-word">ZENI</span>. Remaining letters: <span class="code-word">H, T</span>. <span class="code-word">ZENIHT</span> comes first (\(1\) word), followed by <span class="code-word">ZENITH</span> (\(1\) word).</li>
+        </ul>
+        Rank = \(600 + 12 + 2 + 1 + 1 = 616\).
+      </div>
+    </article>
+
+    <!-- Q12 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="1,3">
+      <div class="question-meta">Question 12 • Numerical Value • Medium</div>
+      <p class="question-stem">How many \(5\)-digit numbers divisible by \(4\) can be formed using the digits \(1, 2, 3, 4, 5\) if repetition of digits is allowed?</p>
+      <div data-tutorial-part="answer" class="answer-box">Answer: \(625\)</div>
+      <div data-tutorial-part="solution" class="solution-box">
+        <strong>Solution:</strong> A number is divisible by \(4\) if its last two digits form a number divisible by \(4\). From \(\{1, 2, 3, 4, 5\}\) with repetition allowed, the valid two-digit endings divisible by \(4\) are \(12, 24, 32, 44,\) and \(52\) (\(5\) choices). Each of the first three digits can be chosen independently in \(5\) ways. Total = \(5 \times 5 \times 5 \times 5 = 625\).
+      </div>
+    </article>
+
+    <!-- Q13 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="2,3">
+      <div class="question-meta">Question 13 • Single-Correct MCQ • Hard</div>
+      <p class="question-stem">Find the number of \(4\)-letter words (with or without meaning) that can be formed using the letters of the word <span class="code-word">EXAMINATION</span>.</p>
+      <ul class="options-list">
+        <li>(A) \(2436\)</li>
+        <li>(B) \(2454\)</li>
+        <li>(C) \(2520\)</li>
+        <li>(D) \(2640\)</li>
+      </ul>
+      <div data-tutorial-part="answer" class="answer-box">Answer: (B) \(2454\)</div>
+      <div data-tutorial-part="solution" class="solution-box">
+        <strong>Solution:</strong> Letter frequencies in <span class="code-word">EXAMINATION</span> (\(11\) letters, \(8\) distinct): <span class="code-word">A</span>(\(2\)), <span class="code-word">I</span>(\(2\)), <span class="code-word">N</span>(\(2\)), <span class="code-word">E</span>(\(1\)), <span class="code-word">X</span>(\(1\)), <span class="code-word">M</span>(\(1\)), <span class="code-word">T</span>(\(1\)), <span class="code-word">O</span>(\(1\)).
+        <ul>
+          <li><strong>Case 1 (All \(4\) distinct):</strong> \(C(8, 4) \times 4! = 70 \times 24 = 1680\).</li>
+          <li><strong>Case 2 (\(2\) alike, \(2\) distinct):</strong> Choose \(1\) repeated letter from \(\{\text{A, I, N}\}\) in \(C(3, 1) = 3\) ways; choose \(2\) distinct from the remaining \(7\) letters in \(C(7, 2) = 21\) ways; arrange in \(\frac{4!}{2!} = 12\) ways. Ways = \(3 \times 21 \times 12 = 756\).</li>
+          <li><strong>Case 3 (\(2\) alike of one kind, \(2\) alike of another):</strong> Choose \(2\) repeated letters from \(\{\text{A, I, N}\}\) in \(C(3, 2) = 3\) ways; arrange in \(\frac{4!}{2!\,2!} = 6\) ways. Ways = \(3 \times 6 = 18\).</li>
+        </ul>
+        Total = \(1680 + 756 + 18 = 2454\).
+      </div>
+    </article>
+
+    <!-- Q14 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="question-meta">Question 14 • Numerical Value • Hard</div>
+      <p class="question-stem">Find the number of integer solutions to the equation \(x + y + z + w = 15\) such that \(x \ge 1, y \ge 2, z \ge 1,\) and \(w \ge 3\).</p>
+      <div data-tutorial-part="answer" class="answer-box">Answer: \(165\)</div>
+      <div data-tutorial-part="solution" class="solution-box">
+        <strong>Solution:</strong> Introduce non-negative variables \(x' = x - 1 \ge 0\), \(y' = y - 2 \ge 0\), \(z' = z - 1 \ge 0\), and \(w' = w - 3 \ge 0\). Substituting into the equation gives:
+        \[ x' + y' + z' + w' = 15 - (1 + 2 + 1 + 3) = 8 \]
+        The number of non-negative integer solutions is \(C(8 + 4 - 1, 4 - 1) = C(11, 3) = \frac{11 \times 10 \times 9}{6} = 165\).
+      </div>
+    </article>
+
+    <!-- Q15 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="2,3">
+      <div class="question-meta">Question 15 • Single-Correct MCQ • Hard</div>
+      <p class="question-stem">In how many ways can \(8\) distinct books be distributed among \(3\) students such that each student receives at least \(2\) books?</p>
+      <ul class="options-list">
+        <li>(A) \(1260\)</li>
+        <li>(B) \(1680\)</li>
+        <li>(C) \(2940\)</li>
+        <li>(D) \(3360\)</li>
+      </ul>
+      <div data-tutorial-part="answer" class="answer-box">Answer: (C) \(2940\)</div>
+      <div data-tutorial-part="solution" class="solution-box">
+        <strong>Solution:</strong> The only ways to partition \(8\) into \(3\) parts each \(\ge 2\) are \((4, 2, 2)\) and \((3, 3, 2)\):
+        <ul>
+          <li><strong>Pattern \((4, 2, 2)\):</strong> Choose which student gets \(4\) books (\(3\) ways), then distribute \(\binom{8}{4}\binom{4}{2}\binom{2}{2} = 70 \times 6 \times 1 = 420\) ways. Subtotal = \(3 \times 420 = 1260\).</li>
+          <li><strong>Pattern \((3, 3, 2)\):</strong> Choose which student gets \(2\) books (\(3\) ways), then distribute \(\binom{8}{2}\binom{6}{3}\binom{3}{3} = 28 \times 20 \times 1 = 560\) ways. Subtotal = \(3 \times 560 = 1680\).</li>
+        </ul>
+        Total ways = \(1260 + 1680 = 2940\).
+      </div>
+    </article>
+
+    <!-- Q16 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="question-meta">Question 16 • Numerical Value • Hard</div>
+      <p class="question-stem">A convex polygon has \(44\) diagonals. Find the number of triangles that can be formed using the vertices of this polygon such that no side of the triangle is a side of the polygon.</p>
+      <div data-tutorial-part="answer" class="answer-box">Answer: \(77\)</div>
+      <div data-tutorial-part="solution" class="solution-box">
+        <strong>Solution:</strong> Let the polygon have \(n\) sides. Since \(\frac{n(n-3)}{2} = 44\), we have \(n(n-3) = 88 \implies n = 11\).
+        <ul>
+          <li>Total triangles from \(11\) vertices = \(C(11, 3) = 165\).</li>
+          <li>Triangles sharing \(2\) sides with the polygon (formed by \(3\) consecutive vertices) = \(11\).</li>
+          <li>Triangles sharing \(1\) side with the polygon: choose \(1\) side in \(11\) ways, then choose the third vertex not adjacent to either endpoint of that side in \(11 - 4 = 7\) ways, giving \(11 \times 7 = 77\).</li>
+        </ul>
+        Triangles with no side common = \(165 - 11 - 77 = 77\).
+      </div>
+    </article>
+
+    <!-- COMMON PITFALLS & RECAP -->
+    <section>
+      <h2>Common Pitfalls and Concise Revision Recap</h2>
+      <ul>
+        <li><strong>Mixing up \(P(n, r)\) and \(C(n, r)\):</strong> Always ask whether swapping two chosen items creates a new outcome. If yes, order matters (permutation); if no, order does not matter (combination).</li>
+        <li><strong>Overusing Complementary Counting:</strong> Subtracting "all together" from "total" only gives "no two together" when there are \(2\) restricted items. For \(3\) or more restricted items, use the Gap Method.</li>
+        <li><strong>Leading Zero in Digit Problems:</strong> Never forget that a \(k\)-digit number cannot start with \(0\). If \(0\) is in the digit set and repetition is disallowed, split into cases when \(0\) also affects another constrained position (such as the units digit).</li>
+        <li><strong>Forgetting Identical-Group Symmetry:</strong> Dividing \(2m\) distinct objects into two unlabeled groups of size \(m\) requires dividing by \(2!\), whereas assigning them to two distinct recipients does not.</li>
+      </ul>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Concept / Model</th>
+            <th>Key Formula</th>
+            <th>Validity / Condition</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Permutations (no repetition)</td>
+            <td>\(P(n, r) = \dfrac{n!}{(n-r)!}\)</td>
+            <td>\(n\) distinct objects, order matters, \(0 \le r \le n\)</td>
+          </tr>
+          <tr>
+            <td>Permutations (with repetition)</td>
+            <td>\(n^r\)</td>
+            <td>\(n\) distinct objects, \(r\) slots, repetition allowed</td>
+          </tr>
+          <tr>
+            <td>Permutations (alike objects)</td>
+            <td>\(\dfrac{n!}{p_1!\,p_2!\cdots p_k!}\)</td>
+            <td>\(p_i\) identical objects of kind \(i\)</td>
+          </tr>
+          <tr>
+            <td>Combinations</td>
+            <td>\(C(n, r) = \dfrac{n!}{r!(n-r)!}\)</td>
+            <td>\(n\) distinct objects, order irrelevant, \(0 \le r \le n\)</td>
+          </tr>
+          <tr>
+            <td>Pascal's Identity</td>
+            <td>\(C(n, r) + C(n, r-1) = C(n+1, r)\)</td>
+            <td>\(1 \le r \le n\)</td>
+          </tr>
+          <tr>
+            <td>Non-negative integer solutions</td>
+            <td>\(C(n + k - 1, k - 1)\)</td>
+            <td>\(x_1 + \cdots + x_k = n\), \(x_i \ge 0\)</td>
+          </tr>
+          <tr>
+            <td>Positive integer solutions</td>
+            <td>\(C(n - 1, k - 1)\)</td>
+            <td>\(x_1 + \cdots + x_k = n\), \(x_i \ge 1\), \(n \ge k\)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- COVERAGE CHECKLIST -->
+    <section>
+      <h2>Syllabus Coverage Checklist</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Syllabus Item</th>
+            <th>Individual Concept</th>
+            <th>Teaching Section</th>
+            <th>Practice Questions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Multiplication Principle (sequential stages)</td>
+            <td>Section 1 (c1), Worked Example 1</td>
+            <td>Q1, Q2, Q6, Q12</td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>Addition Principle (mutually exclusive cases)</td>
+            <td>Section 1 (c1), Worked Example 1</td>
+            <td>Q6, Q9, Q13</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Factorial notation and boundary cases (\(0! = 1\))</td>
+            <td>Section 2 (c2)</td>
+            <td>Q3, Q7, Q8, Q11</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Meaning and formula of \(P(n, r)\), repetition &amp; alike objects</td>
+            <td>Section 2 (c2), Worked Example 2</td>
+            <td>Q3, Q7, Q8, Q11, Q13</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Meaning, formula, and identities of \(C(n, r)\)</td>
+            <td>Section 3 (c3), Worked Example 3</td>
+            <td>Q4, Q5, Q9, Q10, Q15</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Constrained permutations (String, Gap, Dictionary Rank)</td>
+            <td>Section 4 (c4), Worked Examples 4, 5</td>
+            <td>Q6, Q7, Q8, Q11, Q12, Q13</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Constrained selections, geometry, grouping &amp; integer solutions</td>
+            <td>Section 5 (c5), Worked Examples 6, 7, 8</td>
+            <td>Q9, Q10, Q14, Q15, Q16</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</body>
+</html>

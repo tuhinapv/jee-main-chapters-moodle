@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relations and Functions — JEE Main Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      line-height: 1.65;
+      color: #1E293B;
+      background-color: #F8FAFC;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #1E293B;
+      background-color: #F8FAFC;
+    }
+
+    .page-container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 20px 48px 20px;
+      background-color: #FFFFFF;
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 18px;
+      margin-bottom: 28px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .badge-exam {
+      background-color: #DBEAFE;
+      color: #1E40AF;
+      border: 1px solid #93C5FD;
+    }
+
+    .badge-topic {
+      background-color: #CCFBF1;
+      color: #0F766E;
+      border: 1px solid #5EEAD4;
+    }
+
+    h1 {
+      margin: 6px 0 10px 0;
+      font-size: 2rem;
+      line-height: 1.25;
+      color: #0F172A;
+    }
+
+    h2 {
+      margin: 34px 0 14px 0;
+      padding-bottom: 6px;
+      font-size: 1.45rem;
+      line-height: 1.3;
+      color: #1E293B;
+      border-bottom: 2px solid #E2E8F0;
+    }
+
+    h3 {
+      margin: 22px 0 10px 0;
+      font-size: 1.15rem;
+      line-height: 1.35;
+      color: #0F172A;
+    }
+
+    h4 {
+      margin: 16px 0 8px 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1E293B;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .overview-box, .prereq-box, .pitfall-box, .recap-box {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #2563EB;
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      max-width: 100%;
+    }
+
+    .prereq-box {
+      border-left-color: #0D9488;
+    }
+
+    .pitfall-box {
+      border-left-color: #DC2626;
+      background-color: #FEF2F2;
+      border-color: #FECACA;
+    }
+
+    .recap-box {
+      border-left-color: #0D9488;
+      background-color: #F0FDFA;
+      border-color: #99F6E4;
+    }
+
+    .concept-block {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 20px 22px;
+      margin-bottom: 26px;
+      max-width: 100%;
+    }
+
+    .formula-card {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      max-width: 100%;
+    }
+
+    .example-card {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #0D9488;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      max-width: 100%;
+      break-inside: avoid;
+    }
+
+    .example-header {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #0F766E;
+      margin-bottom: 8px;
+    }
+
+    .question-card {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      max-width: 100%;
+      break-inside: avoid;
+    }
+
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #E2E8F0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .q-tag {
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid #BFDBFE;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 10px 0 14px 0;
+    }
+
+    .options-list li {
+      padding: 4px 8px;
+      margin-bottom: 4px;
+      background-color: #F8FAFC;
+      border-radius: 4px;
+    }
+
+    .answer-box {
+      background-color: #EFF6FF;
+      border-left: 3px solid #2563EB;
+      padding: 8px 12px;
+      margin: 10px 0;
+      font-weight: 600;
+      color: #1E3A8A;
+    }
+
+    .solution-box {
+      background-color: #F8FAFC;
+      border-left: 3px solid #64748B;
+      padding: 10px 14px;
+      margin-top: 8px;
+    }
+
+    .svg-figure {
+      margin: 18px auto;
+      padding: 12px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      text-align: center;
+      max-width: 100%;
+      break-inside: avoid;
+    }
+
+    .svg-caption {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: #475569;
+      font-style: italic;
+    }
+
+    svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+
+    th {
+      background-color: #EFF6FF;
+      color: #1E3A8A;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #F8FAFC;
+    }
+
+    mjx-container {
+      max-width: 100%;
+      white-space: normal;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 15mm;
+      }
+
+      html, body {
+        background-color: #FFFFFF;
+        font-size: 11pt;
+      }
+
+      .page-container {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+
+      .concept-block, .example-card, .question-card, .svg-figure, .formula-card {
+        break-inside: avoid;
+      }
+
+      h2, h3 {
+        break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="page-container">
+    <header class="doc-header">
+      <div class="badge-row">
+        <span class="badge badge-exam">JEE Main Standard</span>
+        <span class="badge badge-topic">Mathematics — Functions</span>
+      </div>
+      <h1>Relations and Functions</h1>
+      <p><strong>Focus Areas:</strong> Classification of Functions (One-One, Many-One, Into, Onto, Bijective), Counting Mappings, Composition of Functions, and Inverse Functions.</p>
+    </header>
+
+    <section class="overview-box">
+      <h2>1. Exam Context and Learning Objectives</h2>
+      <p>In JEE Main Mathematics, questions on functions test both conceptual precision and algebraic/calculus execution. Examiners frequently combine function classification with calculus (monotonicity, extrema), algebra (quadratic range, rational expressions), and combinatorics (counting onto or one-one mappings).</p>
+      <p>After studying this tutorial, you will be able to:</p>
+      <ul>
+        <li>Determine whether a function is one-one (injective) or many-one using algebraic, calculus, and graphical tests.</li>
+        <li>Determine whether a function is onto (surjective) or into by computing its exact range and comparing it with the codomain.</li>
+        <li>Count the number of one-one, onto, and bijective functions between finite sets.</li>
+        <li>Compute compositions \(g \circ f\) (including piecewise functions) while respecting domain restrictions, and apply injectivity/surjectivity propagation rules.</li>
+        <li>Determine invertibility, compute \(f^{-1}(x)\) with correct branch selection, and solve equations involving \(f(x) = f^{-1}(x)\) without falling into monotonicity traps.</li>
+      </ul>
+    </section>
+
+    <section class="prereq-box">
+      <h3>Brief Prerequisite Recap (Background Only)</h3>
+      <p>A <strong>function</strong> \(f: A \to B\) is a rule that assigns to each element \(x \in A\) a <em>unique</em> element \(f(x) \in B\). Here:</p>
+      <ul>
+        <li><strong>Domain (\(A\)):</strong> The set of all valid inputs \(x\) for which \(f\) is defined.</li>
+        <li><strong>Codomain (\(B\)):</strong> The target set specified in the definition of \(f\).</li>
+        <li><strong>Range (\(f(A)\)):</strong> The set of all actual outputs \(\{f(x) : x \in A\}\), always satisfying \(f(A) \subseteq B\).</li>
+        <li><strong>Vertical Line Test:</strong> A curve in the \(xy\)-plane represents the graph of a function \(y = f(x)\) if and only if every vertical line \(x = c\) intersects the curve at most once.</li>
+      </ul>
+    </section>
+
+    <main>
+      <h2>2. Core Theory and Concepts</h2>
+
+      <!-- CONCEPT 1 -->
+      <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+        <h3>2.1 One-One (Injective) and Many-One Functions</h3>
+        <p><strong>Intuition:</strong> A function is <em>one-one</em> if distinct inputs never collide at the same output. Every output in the range has a unique pre-image in the domain.</p>
+        <div class="formula-card">
+          <p><strong>Formal Definition:</strong> A function \(f: A \to B\) is <strong>one-one (injective)</strong> if for all \(x_1, x_2 \in A\):</p>
+          \[ f(x_1) = f(x_2) \implies x_1 = x_2 \qquad \text{or equivalently,} \qquad x_1 \neq x_2 \implies f(x_1) \neq f(x_2). \]
+          <p>If there exist at least two distinct elements \(x_1 \neq x_2\) in \(A\) such that \(f(x_1) = f(x_2)\), then \(f\) is <strong>many-one</strong>.</p>
+        </div>
+
+        <div class="svg-figure">
+          <svg viewBox="0 0 640 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-label="Arrow diagrams comparing one-one and many-one functions">
+            <!-- Left Panel: One-One -->
+            <rect x="15" y="10" width="290" height="190" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+            <text x="160" y="32" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#1E293B">One-One (Injective)</text>
+            <ellipse cx="80" cy="115" rx="38" ry="62" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+            <ellipse cx="240" cy="115" rx="38" ry="62" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+            <text x="80" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#2563EB">A</text>
+            <text x="240" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#0D9488">B</text>
+            <circle cx="80" cy="92" r="4" fill="#1E293B"/><text x="64" y="96" font-family="system-ui, sans-serif" font-size="12" fill="#1E293B">1</text>
+            <circle cx="80" cy="122" r="4" fill="#1E293B"/><text x="64" y="126" font-family="system-ui, sans-serif" font-size="12" fill="#1E293B">2</text>
+            <circle cx="80" cy="152" r="4" fill="#1E293B"/><text x="64" y="156" font-family="system-ui, sans-serif" font-size="12" fill="#1E293B">3</text>
+            <circle cx="240" cy="85" r="4" fill="#1E293B"/><text x="254" y="89" font-family="system-ui, sans-serif" font-size="12" fill="#1E293B">a</text>
+            <circle cx="240" cy="110" r="4" fill="#1E293B"/><text x="254" y="114" font-family="system-ui, sans-serif" font-size="12" fill="#1E293B">b</text>
+            <circle cx="240" cy="135" r="4" fill="#1E293B"/><text x="254" y="139" font-family="system-ui, sans-serif" font-size="12" fill="#1E293B">c</text>
+            <circle cx="240" cy="160" r="4" fill="#1E293B"/><text x="254" y="164" font-family="system-ui, sans-serif" font-size="12" fill="#1E293B">d</text>
+            <line x1="85" y1="92" x2="233" y2="85" stroke="#2563EB" stroke-width="1.8"/>
+            <line x1="85" y1="122" x2="233" y2="110" stroke="#2563EB" stroke-width="1.8"/>
+            <line x1="85" y1="152" x2="233" y2="160" stroke="#2563EB" stroke-width="1.8"/>
+
+            <!-- Right Panel: Many-One -->
+            <rect x="335" y="10" width="290" height="190" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+            <text x="480" y="32" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#1E293B">Many-One (Not Injective)</text>
+            <ellipse cx="400" cy="115" rx="38" ry="62" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+            <ellipse cx="560" cy="115" rx="38" ry="62" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+            <text x="400" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#2563EB">A</text>
+            <text x="560" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#0D9488">B</text>
+            <circle cx="400" cy="92" r="4" fill="#1E293B"/><text x="384" y="96" font-family="system-ui, sans-serif" font-size="12" fill="#1E293B">1</text>
+            <circle cx="400" cy="122" r="4" fill="#1E293B"/><text x="384" y="126" font-family="system-ui, sans-serif" font-size="12" fill="#1E293B">2</text>
+            <circle cx="400" cy="152" r="4" fill="#1E293B"/><text x="384" y="156" font-family="system-ui, sans-serif" font-size="12" fill="#1E293B">3</text>
+            <circle cx="560" cy="95" r="4" fill="#1E293B"/><text x="574" y="99" font-family="system-ui, sans-serif" font-size="12" fill="#1E293B">a</text>
+            <circle cx="560" cy="125" r="4" fill="#1E293B"/><text x="574" y="129" font-family="system-ui, sans-serif" font-size="12" fill="#1E293B">b</text>
+            <circle cx="560" cy="155" r="4" fill="#1E293B"/><text x="574" y="159" font-family="system-ui, sans-serif" font-size="12" fill="#1E293B">c</text>
+            <line x1="405" y1="92" x2="553" y2="95" stroke="#DC2626" stroke-width="1.8"/>
+            <line x1="405" y1="122" x2="553" y2="95" stroke="#DC2626" stroke-width="1.8"/>
+            <line x1="405" y1="152" x2="553" y2="155" stroke="#0D9488" stroke-width="1.8"/>
+          </svg>
+          <div class="svg-caption">Figure 1: In a one-one function (left), each element of B receives at most one arrow. In a many-one function (right), 1 and 2 both map to a.</div>
+        </div>
+
+        <h4>Four Practical Methods to Test Injectivity</h4>
+        <ol>
+          <li><strong>Algebraic Method:</strong> Set \(f(x_1) = f(x_2)\) and simplify. If the only possible solution in \(A\) is \(x_1 = x_2\), then \(f\) is one-one. If another relation between \(x_1\) and \(x_2\) emerges (for example, \(x_1 + x_2 = 0\) or \(x_1 x_2 = 1\)), \(f\) is many-one.</li>
+          <li><strong>Calculus / Monotonicity Method (Most Useful in JEE Main):</strong> If \(f\) is continuous on an interval \(I\) and differentiable on the interior of \(I\), then \(f\) is one-one on \(I\) if and only if \(f\) is <em>strictly monotonic</em> on \(I\). Specifically, if \(f'(x) \ge 0\) (or \(f'(x) \le 0\)) for all \(x\) in the interior of \(I\), and \(f'(x) = 0\) at most at isolated points (not on any sub-interval), then \(f\) is strictly monotonic and therefore one-one.
+            <br><em>Caution:</em> This equivalence holds on a single interval. A function that is piecewise or defined on a disconnected domain (such as \(\mathbb{R} \setminus \{0\}\)) can be one-one without being monotonic everywhere (e.g., \(f(x) = 1/x\) decreases on \((-\infty, 0)\) and on \((0, \infty)\), yet \(f(-1) = -1 < 1 = f(1)\)).</li>
+          <li><strong>Horizontal Line Test (Graphical):</strong> A function is one-one if and only if every horizontal line \(y = c\) intersects its graph at most once.</li>
+          <li><strong>Even/Periodic Symmetry Check:</strong> Any even function (\(f(-x) = f(x)\)) defined on a symmetric domain containing non-zero points is automatically many-one. Any periodic function with period \(T > 0\) defined on \(\mathbb{R}\) is many-one because \(f(x + T) = f(x)\).</li>
+        </ol>
+
+        <div class="formula-card">
+          <p><strong>Counting One-One Functions (Finite Sets):</strong> Let \(|A| = m\) and \(|B| = n\). Each element of \(A\) must pick a distinct image in \(B\):</p>
+          \[ \text{Number of one-one functions from } A \text{ to } B = \begin{cases} \dfrac{n!}{(n - m)!}, & m \le n, \\ 0, & m > n. \end{cases} \]
+        </div>
+      </section>
+
+      <!-- CONCEPT 2 -->
+      <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="1">
+        <h3>2.2 Onto (Surjective), Into, and Bijective Functions</h3>
+        <p><strong>Intuition:</strong> A function is <em>onto</em> if it covers its entire target set (codomain) with no leftover elements. If even one element of the codomain has no pre-image, the function is <em>into</em>.</p>
+        <div class="formula-card">
+          <p><strong>Formal Definitions for \(f: A \to B\):</strong></p>
+          <ul>
+            <li><strong>Onto (Surjective):</strong> For every \(y \in B\), there exists at least one \(x \in A\) such that \(f(x) = y\). Equivalently, \(\mathrm{Range}(f) = \mathrm{Codomain}(f) = B\).</li>
+            <li><strong>Into:</strong> \(\mathrm{Range}(f)\) is a proper subset of \(B\), i.e., \(\mathrm{Range}(f) \subsetneq B\).</li>
+            <li><strong>Bijective (One-One and Onto):</strong> \(f\) is both injective and surjective. Every element of \(B\) has a <em>unique</em> pre-image in \(A\).</li>
+          </ul>
+        </div>
+
+        <p><strong>Crucial JEE Main Insight:</strong> Whether a function is onto or into depends directly on the stated codomain \(B\). For instance, \(f(x) = x^2\) with domain \(\mathbb{R}\) is <em>into</em> if written as \(f: \mathbb{R} \to \mathbb{R}\), but <em>onto</em> if written as \(f: \mathbb{R} \to [0, \infty)\).</p>
+
+        <div class="svg-figure">
+          <svg viewBox="0 0 640 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-label="Arrow diagrams comparing onto into and bijective functions">
+            <!-- Panel 1: Onto (Many-One) -->
+            <rect x="10" y="10" width="195" height="190" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+            <text x="107" y="32" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#1E293B">Onto (Many-One)</text>
+            <ellipse cx="55" cy="115" rx="28" ry="60" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+            <ellipse cx="158" cy="115" rx="28" ry="60" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+            <circle cx="55" cy="85" r="3.5" fill="#1E293B"/>
+            <circle cx="55" cy="115" r="3.5" fill="#1E293B"/>
+            <circle cx="55" cy="145" r="3.5" fill="#1E293B"/>
+            <circle cx="158" cy="95" r="3.5" fill="#1E293B"/>
+            <circle cx="158" cy="135" r="3.5" fill="#1E293B"/>
+            <line x1="59" y1="85" x2="153" y2="95" stroke="#0D9488" stroke-width="1.6"/>
+            <line x1="59" y1="115" x2="153" y2="95" stroke="#0D9488" stroke-width="1.6"/>
+            <line x1="59" y1="145" x2="153" y2="135" stroke="#0D9488" stroke-width="1.6"/>
+            <text x="107" y="188" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Range = Codomain</text>
+
+            <!-- Panel 2: Into (One-One) -->
+            <rect x="222" y="10" width="195" height="190" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+            <text x="319" y="32" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#1E293B">Into (One-One)</text>
+            <ellipse cx="267" cy="115" rx="28" ry="60" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+            <ellipse cx="370" cy="115" rx="28" ry="60" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+            <circle cx="267" cy="95" r="3.5" fill="#1E293B"/>
+            <circle cx="267" cy="135" r="3.5" fill="#1E293B"/>
+            <circle cx="370" cy="85" r="3.5" fill="#1E293B"/>
+            <circle cx="370" cy="115" r="3.5" fill="#1E293B"/>
+            <circle cx="370" cy="145" r="3.5" fill="#DC2626"/>
+            <line x1="271" y1="95" x2="365" y2="85" stroke="#2563EB" stroke-width="1.6"/>
+            <line x1="271" y1="135" x2="365" y2="115" stroke="#2563EB" stroke-width="1.6"/>
+            <text x="319" y="188" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#DC2626">Leftover element in B</text>
+
+            <!-- Panel 3: Bijective -->
+            <rect x="434" y="10" width="195" height="190" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+            <text x="531" y="32" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#1E293B">Bijective (1-1 &amp; Onto)</text>
+            <ellipse cx="479" cy="115" rx="28" ry="60" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+            <ellipse cx="582" cy="115" rx="28" ry="60" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+            <circle cx="479" cy="85" r="3.5" fill="#1E293B"/>
+            <circle cx="479" cy="115" r="3.5" fill="#1E293B"/>
+            <circle cx="479" cy="145" r="3.5" fill="#1E293B"/>
+            <circle cx="582" cy="85" r="3.5" fill="#1E293B"/>
+            <circle cx="582" cy="115" r="3.5" fill="#1E293B"/>
+            <circle cx="582" cy="145" r="3.5" fill="#1E293B"/>
+            <line x1="483" y1="85" x2="577" y2="85" stroke="#2563EB" stroke-width="1.6"/>
+            <line x1="483" y1="115" x2="577" y2="115" stroke="#2563EB" stroke-width="1.6"/>
+            <line x1="483" y1="145" x2="577" y2="145" stroke="#2563EB" stroke-width="1.6"/>
+            <text x="531" y="188" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#0D9488">Exact 1-to-1 pairing</text>
+          </svg>
+          <div class="svg-caption">Figure 2: Onto, into, and bijective mappings. Every bijective function is both one-one and onto.</div>
+        </div>
+
+        <h4>How to Test Surjectivity</h4>
+        <ol>
+          <li><strong>Range Computation:</strong> Find the exact range \(f(A)\) using calculus (global maxima/minima), quadratic discriminant (\(\Delta \ge 0\)), AM-GM inequality, or trigonometric bounds. Check whether \(f(A) = B\).</li>
+          <li><strong>Solving \(y = f(x)\):</strong> Express \(x\) in terms of \(y\) and verify that for <em>every</em> \(y \in B\), at least one resulting \(x\) belongs to the domain \(A\).</li>
+          <li><strong>Odd-Degree Polynomials:</strong> Every odd-degree polynomial \(P: \mathbb{R} \to \mathbb{R}\) satisfies \(\lim_{x \to \infty} P(x) = \pm \infty\) and \(\lim_{x \to -\infty} P(x) = \mp \infty\). Since polynomials are continuous, by the Intermediate Value Theorem their range is \(\mathbb{R}\), so every odd-degree polynomial from \(\mathbb{R}\) to \(\mathbb{R}\) is onto.</li>
+        </ol>
+
+        <div class="formula-card">
+          <p><strong>Counting Onto and Bijective Functions (Finite Sets):</strong> Let \(|A| = m\) and \(|B| = n\).</p>
+          <ul>
+            <li>By the Inclusion-Exclusion Principle, the number of <strong>onto</strong> functions from \(A\) to \(B\) is:
+              \[ \text{Onto}(m, n) = \begin{cases} \displaystyle\sum_{k=0}^{n} (-1)^k \binom{n}{k} (n - k)^m, & m \ge n, \\ 0, & m < n. \end{cases} \]
+              For small \(n\), this expands cleanly: for \(n=2\), \(2^m - 2\); for \(n=3\), \(3^m - 3 \cdot 2^m + 3\).
+            </li>
+            <li>A <strong>bijection</strong> between finite sets \(A\) and \(B\) exists if and only if \(m = n\), and the number of bijections is \(n!\).</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- CONCEPT 3 -->
+      <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="2">
+        <h3>2.3 Composition of Functions</h3>
+        <p><strong>Intuition:</strong> Function composition chains two machines in series: the output of the inner function \(f\) becomes the input to the outer function \(g\).</p>
+        <div class="formula-card">
+          <p><strong>Definition:</strong> Given \(f: A \to B\) and \(g: B \to C\), the composite function \(g \circ f: A \to C\) is defined by:</p>
+          \[ (g \circ f)(x) = g(f(x)) \qquad \text{for all } x \in A. \]
+          <p><strong>Existence and Domain Rule:</strong> For \((g \circ f)(x)\) to be defined at \(x\), we need \(x \in \mathrm{Domain}(f)\) <em>and</em> \(f(x) \in \mathrm{Domain}(g)\). Thus:</p>
+          \[ \mathrm{Domain}(g \circ f) = \{ x \in \mathrm{Domain}(f) : f(x) \in \mathrm{Domain}(g) \}. \]
+          <p>In particular, \(g \circ f\) is defined on the entire domain of \(f\) if and only if \(\mathrm{Range}(f) \subseteq \mathrm{Domain}(g)\).</p>
+        </div>
+
+        <div class="svg-figure">
+          <svg viewBox="0 0 600 150" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-label="Function composition pipeline A to B to C">
+            <rect x="25" y="35" width="120" height="80" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+            <text x="85" y="65" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#1E40AF">Domain A</text>
+            <text x="85" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1E293B">x</text>
+
+            <rect x="240" y="35" width="120" height="80" rx="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.8"/>
+            <text x="300" y="65" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0F766E">Set B</text>
+            <text x="300" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1E293B">f(x)</text>
+
+            <rect x="455" y="35" width="120" height="80" rx="8" fill="#F8FAFC" stroke="#1E293B" stroke-width="1.8"/>
+            <text x="515" y="65" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#1E293B">Codomain C</text>
+            <text x="515" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1E293B">g(f(x))</text>
+
+            <line x1="148" y1="75" x2="232" y2="75" stroke="#2563EB" stroke-width="2"/>
+            <polygon points="237,75 227,70 227,80" fill="#2563EB"/>
+            <text x="192" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#2563EB">f</text>
+
+            <line x1="363" y1="75" x2="447" y2="75" stroke="#0D9488" stroke-width="2"/>
+            <polygon points="452,75 442,70 442,80" fill="#0D9488"/>
+            <text x="407" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0D9488">g</text>
+
+            <path d="M 85 118 Q 300 148 515 118" fill="none" stroke="#1E293B" stroke-width="1.6" stroke-dasharray="5,4"/>
+            <text x="300" y="143" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1E293B">g ∘ f</text>
+          </svg>
+          <div class="svg-caption">Figure 3: Composition g ∘ f requires the output f(x) to lie in the domain of g.</div>
+        </div>
+
+        <h4>Key Properties of Composition</h4>
+        <ul>
+          <li><strong>Not Commutative in General:</strong> \(g \circ f \neq f \circ g\). Even if both exist, their formulas and domains usually differ.</li>
+          <li><strong>Associative:</strong> \((h \circ g) \circ f = h \circ (g \circ f)\) whenever the compositions are defined.</li>
+          <li><strong>Forward Preservation:</strong>
+            <ul>
+              <li>If \(f\) and \(g\) are both one-one, then \(g \circ f\) is one-one.</li>
+              <li>If \(f\) and \(g\) are both onto, then \(g \circ f\) is onto.</li>
+              <li>If \(f\) and \(g\) are both bijective, then \(g \circ f\) is bijective.</li>
+            </ul>
+          </li>
+          <li><strong>Reverse Deduction (Frequently Tested in JEE Main):</strong>
+            <ul>
+              <li>If \(g \circ f\) is one-one, then \(f\) (the inner function) <strong>must</strong> be one-one, but \(g\) need not be one-one.
+                <br><em>Proof:</em> \(f(x_1) = f(x_2) \implies g(f(x_1)) = g(f(x_2)) \implies x_1 = x_2\) (since \(g \circ f\) is one-one).</li>
+              <li>If \(g \circ f\) is onto, then \(g\) (the outer function) <strong>must</strong> be onto, but \(f\) need not be onto.
+                <br><em>Proof:</em> Every \(z \in C\) has some \(x \in A\) with \(g(f(x)) = z\), so \(y = f(x) \in B\) is a pre-image of \(z\) under \(g\).</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <!-- CONCEPT 4 -->
+      <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="2">
+        <h3>2.4 Inverse of a Function</h3>
+        <p><strong>Intuition:</strong> An inverse function \(f^{-1}\) reverses the action of \(f\): if \(f\) sends \(x\) to \(y\), then \(f^{-1}\) sends \(y\) back to \(x\). For this reversal to be a well-defined function on the entire codomain \(B\), every \(y \in B\) must have a pre-image (onto) and that pre-image must be unique (one-one).</p>
+        <div class="formula-card">
+          <p><strong>Invertibility Theorem:</strong> A function \(f: A \to B\) is invertible if and only if \(f\) is <strong>bijective</strong> (both one-one and onto). Its inverse \(f^{-1}: B \to A\) is uniquely defined by:</p>
+          \[ f^{-1}(y) = x \iff f(x) = y \qquad \text{for all } x \in A, \, y \in B. \]
+          <p><strong>Cancellation Identities:</strong></p>
+          \[ (f^{-1} \circ f)(x) = x \quad \forall x \in A, \qquad (f \circ f^{-1})(y) = y \quad \forall y \in B. \]
+          <p><strong>Reversal Law:</strong> If \(f: A \to B\) and \(g: B \to C\) are bijective, then \(g \circ f: A \to C\) is bijective and:</p>
+          \[ (g \circ f)^{-1} = f^{-1} \circ g^{-1}. \]
+        </div>
+
+        <h4>Step-by-Step Procedure to Find \(f^{-1}(x)\)</h4>
+        <ol>
+          <li>Verify that \(f: A \to B\) is one-one and onto (so \(B\) is the exact range of \(f\)).</li>
+          <li>Write \(y = f(x)\) and solve algebraically for \(x\) in terms of \(y\).</li>
+          <li>If solving yields multiple branches (such as \(\pm \sqrt{\cdots}\) from a quadratic), use the domain \(A\) to select the unique valid branch.</li>
+          <li>Replace \(y\) with \(x\) to write \(f^{-1}(x)\), and explicitly state its domain \(B\) and codomain \(A\).</li>
+        </ol>
+
+        <div class="svg-figure">
+          <svg viewBox="0 0 360 280" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-label="Graph of f and f-inverse reflected across y equals x">
+            <!-- Grid & Axes -->
+            <line x1="40" y1="240" x2="330" y2="240" stroke="#64748B" stroke-width="1.5"/>
+            <line x1="60" y1="260" x2="60" y2="20" stroke="#64748B" stroke-width="1.5"/>
+            <text x="335" y="244" font-family="system-ui, sans-serif" font-size="12" fill="#475569">x</text>
+            <text x="56" y="14" font-family="system-ui, sans-serif" font-size="12" fill="#475569">y</text>
+
+            <!-- Line y = x -->
+            <line x1="45" y1="255" x2="300" y2="25" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6,4"/>
+            <text x="285" y="22" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#64748B">y = x</text>
+
+            <!-- Curve y = f(x) (concave up, e.g., x^2/4 + 1 shifted) -->
+            <path d="M 60 210 Q 150 195 235 55" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+            <text x="235" y="47" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#2563EB">y = f(x)</text>
+
+            <!-- Curve y = f^-1(x) (reflection across y=x) -->
+            <path d="M 90 240 Q 105 150 245 65" fill="none" stroke="#0D9488" stroke-width="2.5"/>
+            <text x="252" y="75" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#0D9488">y = f⁻¹(x)</text>
+
+            <!-- Symmetric points (a, b) and (b, a) -->
+            <circle cx="135" cy="175" r="4" fill="#2563EB"/>
+            <text x="112" y="168" font-family="system-ui, sans-serif" font-size="11" fill="#1E293B">(a, b)</text>
+            <circle cx="125" cy="185" r="4" fill="#0D9488"/>
+            <text x="133" y="198" font-family="system-ui, sans-serif" font-size="11" fill="#1E293B">(b, a)</text>
+          </svg>
+          <div class="svg-caption">Figure 4: The graph of y = f⁻¹(x) is the mirror image of y = f(x) across the line y = x.</div>
+        </div>
+
+        <h4>Graphical Property and Solving \(f(x) = f^{-1}(x)\)</h4>
+        <ul>
+          <li><strong>Reflection Symmetry:</strong> A point \((a, b)\) lies on \(y = f(x)\) if and only if \((b, a)\) lies on \(y = f^{-1}(x)\).</li>
+          <li><strong>Case 1 — Strictly Increasing \(f\):</strong> If \(f\) is strictly increasing and bijective, then \(f(x) = f^{-1}(x)\) if and only if \(f(x) = x\). All intersection points of \(y = f(x)\) and \(y = f^{-1}(x)\) must lie on the line \(y = x\).
+            <br><em>Why?</em> Suppose \(f(a) = b\) with \(a < b\). Because \(f\) is strictly increasing, \(f(a) < f(b)\), so \(b < f(b)\). On the other hand, \(f^{-1}(a)\) cannot equal \(b\) because \(f(b) > b > a\). Thus no off-diagonal intersections can exist.</li>
+          <li><strong>Case 2 — Strictly Decreasing \(f\) (Common Trap):</strong> If \(f\) is strictly decreasing, \(f(x) = f^{-1}(x)\) can have solutions <strong>off</strong> the line \(y = x\)! Whenever \(f(a) = b\) and \(f(b) = a\) with \(a \neq b\), both \((a, b)\) and \((b, a)\) lie on both \(y = f(x)\) and \(y = f^{-1}(x)\).</li>
+        </ul>
+      </section>
+
+      <!-- WORKED EXAMPLES -->
+      <h2>3. Worked Examples</h2>
+
+      <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="english">
+        <div class="example-header">Example 1: Testing Injectivity via Calculus and Domain Restriction</div>
+        <p><strong>Problem:</strong> (a) Show that \(f: \mathbb{R} \to \mathbb{R}\) defined by \(f(x) = x^3 + 3x^2 + 6x + 5\) is bijective. (b) Find the smallest value of \(a\) such that \(g: [a, \infty) \to \mathbb{R}\) defined by \(g(x) = x^3 - 3x + 2\) is one-one.</p>
+        <p><strong>Solution:</strong></p>
+        <p>(a) Differentiating \(f(x)\) gives:</p>
+        \[ f'(x) = 3x^2 + 6x + 6 = 3(x + 1)^2 + 3 \ge 3 > 0 \quad \forall x \in \mathbb{R}. \]
+        <p>Since \(f'(x) > 0\) everywhere, \(f\) is strictly increasing on \(\mathbb{R}\), hence <strong>one-one</strong>. Moreover, \(f\) is an odd-degree polynomial (continuous with \(\lim_{x \to -\infty} f(x) = -\infty\) and \(\lim_{x \to \infty} f(x) = \infty\)), so its range is \(\mathbb{R}\), matching the codomain. Hence \(f\) is <strong>onto</strong>, and therefore bijective.</p>
+        <p>(b) Differentiating \(g(x)\) gives:</p>
+        \[ g'(x) = 3x^2 - 3 = 3(x - 1)(x + 1). \]
+        <p>The derivative changes sign at \(x = -1\) and \(x = 1\): \(g'(x) < 0\) on \((-1, 1)\) and \(g'(x) > 0\) on \((1, \infty)\). For \(g\) to be one-one on \([a, \infty)\), \(g\) must be monotonic on \([a, \infty)\), meaning \(g'(x)\) cannot change sign on \((a, \infty)\). This requires \(a \ge 1\). Thus, the smallest possible value of \(a\) is \(1\).</p>
+      </article>
+
+      <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="english">
+        <div class="example-header">Example 2: Classifying a Rational Function as One-One and Onto</div>
+        <p><strong>Problem:</strong> Determine whether \(f: \mathbb{R} \setminus \{2\} \to \mathbb{R} \setminus \{3\}\) defined by \(f(x) = \dfrac{3x + 1}{x - 2}\) is one-one and onto.</p>
+        <p><strong>Solution:</strong></p>
+        <p><strong>Testing One-One:</strong> Let \(f(x_1) = f(x_2)\) for \(x_1, x_2 \in \mathbb{R} \setminus \{2\}\):</p>
+        \[ \frac{3x_1 + 1}{x_1 - 2} = \frac{3x_2 + 1}{x_2 - 2} \implies (3x_1 + 1)(x_2 - 2) = (3x_2 + 1)(x_1 - 2). \]
+        <p>Expanding both sides:</p>
+        \[ 3x_1 x_2 - 6x_1 + x_2 - 2 = 3x_1 x_2 - 6x_2 + x_1 - 2 \implies -7x_1 = -7x_2 \implies x_1 = x_2. \]
+        <p>Thus, \(f\) is <strong>one-one</strong>.</p>
+        <p><strong>Testing Onto:</strong> Let \(y \in \mathbb{R} \setminus \{3\}\). Solve \(y = \dfrac{3x + 1}{x - 2}\) for \(x\):</p>
+        \[ xy - 2y = 3x + 1 \implies x(y - 3) = 2y + 1 \implies x = \frac{2y + 1}{y - 3}. \]
+        <p>Since \(y \neq 3\), \(x\) is a well-defined real number. We must also check that \(x \neq 2\) (to ensure \(x\) is in the domain): if \(\dfrac{2y + 1}{y - 3} = 2\), then \(2y + 1 = 2y - 6 \implies 1 = -6\), which is impossible. Therefore, every \(y \in \mathbb{R} \setminus \{3\}\) has a valid pre-image in \(\mathbb{R} \setminus \{2\}\), so \(f\) is <strong>onto</strong> (and hence bijective).</p>
+      </article>
+
+      <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="english">
+        <div class="example-header">Example 3: Counting Onto and One-One Functions Between Finite Sets</div>
+        <p><strong>Problem:</strong> Let \(A = \{1, 2, 3, 4, 5\}\) and \(B = \{p, q, r\}\). Find: (a) the number of onto functions from \(A\) to \(B\), (b) the number of one-one functions from \(A\) to \(B\), and (c) the number of one-one functions from \(B\) to \(A\).</p>
+        <p><strong>Solution:</strong></p>
+        <p>(a) Here \(|A| = 5\) and \(|B| = 3\). Using the Inclusion-Exclusion formula for onto functions:</p>
+        \[ \text{Onto}(5, 3) = 3^5 - \binom{3}{1} 2^5 + \binom{3}{2} 1^5 = 243 - 3(32) + 3(1) = 243 - 96 + 3 = 150. \]
+        <p>(b) Since \(|A| = 5 > 3 = |B|\), by the Pigeonhole Principle at least two elements of \(A\) must share an image in \(B\). Thus, the number of one-one functions from \(A\) to \(B\) is \(0\).</p>
+        <p>(c) From \(B\) (\(|B| = 3\)) to \(A\) (\(|A| = 5\)), we can choose distinct images in \(5 \times 4 \times 3 = \dfrac{5!}{(5-3)!} = 60\) ways.</p>
+      </article>
+
+      <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="english">
+        <div class="example-header">Example 4: Composing Piecewise Functions</div>
+        <p><strong>Problem:</strong> Let \(f: \mathbb{R} \to \mathbb{R}\) and \(g: \mathbb{R} \to \mathbb{R}\) be defined by:</p>
+        \[ f(x) = \begin{cases} x + 1, & x < 0, \\ x^2, & x \ge 0, \end{cases} \qquad g(x) = \begin{cases} 2x, & x \le 1, \\ x + 2, & x > 1. \end{cases} \]
+        <p>Find the explicit piecewise formula for \((g \circ f)(x)\).</p>
+        <p><strong>Solution:</strong></p>
+        <p>We need to evaluate \(g(f(x))\). The branch of \(g\) depends on whether \(f(x) \le 1\) or \(f(x) > 1\):</p>
+        <ul>
+          <li><strong>Case 1 (\(x < 0\)):</strong> Here \(f(x) = x + 1\). Since \(x < 0\), we have \(f(x) < 1\), so \(f(x) \le 1\) always holds. Thus:
+            \[ g(f(x)) = 2(x + 1) = 2x + 2. \]</li>
+          <li><strong>Case 2 (\(x \ge 0\)):</strong> Here \(f(x) = x^2\).
+            <ul>
+              <li>If \(0 \le x \le 1\), then \(0 \le x^2 \le 1\), so \(f(x) \le 1\) and \(g(f(x)) = 2x^2\).</li>
+              <li>If \(x > 1\), then \(x^2 > 1\), so \(f(x) > 1\) and \(g(f(x)) = x^2 + 2\).</li>
+            </ul>
+          </li>
+        </ul>
+        <p>Combining all cases:</p>
+        \[ (g \circ f)(x) = \begin{cases} 2x + 2, & x < 0, \\ 2x^2, & 0 \le x \le 1, \\ x^2 + 2, & x > 1. \end{cases} \]
+      </article>
+
+      <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="english">
+        <div class="example-header">Example 5: Finding the Inverse of a Quadratic on a Restricted Domain</div>
+        <p><strong>Problem:</strong> Consider \(f: [2, \infty) \to [3, \infty)\) defined by \(f(x) = x^2 - 4x + 7\). Show that \(f\) is invertible and find \(f^{-1}(x)\).</p>
+        <p><strong>Solution:</strong></p>
+        <p>Completing the square gives \(f(x) = (x - 2)^2 + 3\). On the domain \([2, \infty)\), \(x - 2 \ge 0\), so \(f'(x) = 2(x - 2) > 0\) for \(x > 2\). Thus \(f\) is strictly increasing (one-one) and continuous, with minimum value \(f(2) = 3\) and \(\lim_{x \to \infty} f(x) = \infty\). Hence \(\mathrm{Range}(f) = [3, \infty)\), matching the codomain, so \(f\) is bijective and invertible.</p>
+        <p>To find \(f^{-1}\), set \(y = (x - 2)^2 + 3\) with \(y \ge 3\):</p>
+        \[ (x - 2)^2 = y - 3 \implies x - 2 = \pm \sqrt{y - 3}. \]
+        <p>Since the domain of \(f\) is \(x \ge 2\), we have \(x - 2 \ge 0\), which forces the \(+\) sign:</p>
+        \[ x = 2 + \sqrt{y - 3}. \]
+        <p>Swapping \(x\) and \(y\), the inverse is \(f^{-1}: [3, \infty) \to [2, \infty)\) given by \(f^{-1}(x) = 2 + \sqrt{x - 3}\).</p>
+      </article>
+
+      <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="english">
+        <div class="example-header">Example 6: Solving \(f(x) = f^{-1}(x)\) for a Strictly Decreasing Function</div>
+        <p><strong>Problem:</strong> Let \(f: (1, \infty) \to (1, \infty)\) be defined by \(f(x) = 1 + \dfrac{2}{x - 1}\). Compare the solution sets of \(f(x) = x\) and \(f(x) = f^{-1}(x)\).</p>
+        <p><strong>Solution:</strong></p>
+        <p>First, \(f'(x) = -\dfrac{2}{(x - 1)^2} < 0\) for all \(x > 1\), so \(f\) is strictly decreasing and one-one, with range \((1, \infty)\). Thus \(f\) is bijective.</p>
+        <p>Finding \(f^{-1}\): let \(y = 1 + \dfrac{2}{x - 1}\). Then \(y - 1 = \dfrac{2}{x - 1} \implies x - 1 = \dfrac{2}{y - 1} \implies x = 1 + \dfrac{2}{y - 1}\). Hence:</p>
+        \[ f^{-1}(x) = 1 + \frac{2}{x - 1} = f(x) \quad \forall x \in (1, \infty). \]
+        <p>Therefore, \(f(x) = f^{-1}(x)\) holds for <strong>every</strong> \(x \in (1, \infty)\) (infinitely many solutions). In contrast, solving \(f(x) = x\) gives:</p>
+        \[ 1 + \frac{2}{x - 1} = x \implies (x - 1)^2 = 2 \implies x = 1 + \sqrt{2} \quad (\text{since } x > 1). \]
+        <p>This demonstrates a critical pitfall: for a strictly decreasing function, \(f(x) = f^{-1}(x)\) is <em>not</em> equivalent to \(f(x) = x\).</p>
+      </article>
+
+      <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e7" data-tutorial-language="english">
+        <div class="example-header">Example 7: Applying the Reversal Law for Composite Inverses</div>
+        <p><strong>Problem:</strong> Let \(f: \mathbb{R} \to \mathbb{R}\) be \(f(x) = 2x + 3\) and \(g: \mathbb{R} \to \mathbb{R}\) be \(g(x) = x^3 - 1\). Find \((g \circ f)^{-1}(7)\) without expanding \((g \circ f)(x)\).</p>
+        <p><strong>Solution:</strong></p>
+        <p>Both \(f\) (linear with non-zero slope) and \(g\) (strictly increasing cubic) are bijections on \(\mathbb{R}\). By the reversal law:</p>
+        \[ (g \circ f)^{-1}(7) = (f^{-1} \circ g^{-1})(7) = f^{-1}\big(g^{-1}(7)\big). \]
+        <p>First find \(u = g^{-1}(7)\) by solving \(g(u) = 7\):</p>
+        \[ u^3 - 1 = 7 \implies u^3 = 8 \implies u = 2. \]
+        <p>Next find \(v = f^{-1}(2)\) by solving \(f(v) = 2\):</p>
+        \[ 2v + 3 = 2 \implies v = -\frac{1}{2}. \]
+        <p>Thus, \((g \circ f)^{-1}(7) = -\dfrac{1}{2}\).</p>
+      </article>
+
+      <!-- PRACTICE QUESTIONS -->
+      <h2>4. Practice Questions (JEE Main Level)</h2>
+
+      <!-- Q1 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-meta">
+          <span>Question 1</span>
+          <span class="q-tag">Single-Correct MCQ · Easy</span>
+        </div>
+        <p>Let \(f: \mathbb{R} \to \mathbb{R}\) be defined by \(f(x) = x^3 + x + \sin x\). Then \(f\) is:</p>
+        <ul class="options-list">
+          <li>(A) One-one and onto</li>
+          <li>(B) One-one and into</li>
+          <li>(C) Many-one and onto</li>
+          <li>(D) Many-one and into</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (A) One-one and onto</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> Differentiating gives \(f'(x) = 3x^2 + 1 + \cos x\). Since \(\cos x \ge -1\), we have \(1 + \cos x \ge 0\) and \(3x^2 \ge 0\). Moreover, \(3x^2 = 0\) only at \(x = 0\), where \(1 + \cos(0) = 2 > 0\). Hence \(f'(x) > 0\) for all \(x \in \mathbb{R}\), so \(f\) is strictly increasing and therefore one-one. Since \(f\) is continuous on \(\mathbb{R}\) with \(\lim_{x \to -\infty} f(x) = -\infty\) and \(\lim_{x \to \infty} f(x) = \infty\), its range is \(\mathbb{R}\), so \(f\) is onto.</p>
+        </div>
+      </article>
+
+      <!-- Q2 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-meta">
+          <span>Question 2</span>
+          <span class="q-tag">Single-Correct MCQ · Easy</span>
+        </div>
+        <p>The function \(f: \mathbb{R} \to \mathbb{R}\) defined by \(f(x) = \dfrac{x}{1 + x^2}\) is:</p>
+        <ul class="options-list">
+          <li>(A) One-one and onto</li>
+          <li>(B) One-one and into</li>
+          <li>(C) Many-one and onto</li>
+          <li>(D) Many-one and into</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (D) Many-one and into</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> Notice that \(f(2) = \dfrac{2}{5}\) and \(f\!\left(\dfrac{1}{2}\right) = \dfrac{1/2}{1 + 1/4} = \dfrac{2}{5}\), so \(f\) is many-one. By AM-GM, \(1 + x^2 \ge 2|x|\), which implies \(|f(x)| = \dfrac{|x|}{1 + x^2} \le \dfrac{1}{2}\). Thus \(\mathrm{Range}(f) = \left[-\dfrac{1}{2}, \dfrac{1}{2}\right] \subsetneq \mathbb{R}\), so \(f\) is into.</p>
+        </div>
+      </article>
+
+      <!-- Q3 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-meta">
+          <span>Question 3</span>
+          <span class="q-tag">Single-Correct MCQ · Medium</span>
+        </div>
+        <p>If the function \(f: \mathbb{R} \to [a, \infty)\) defined by \(f(x) = x^2 - 6x + 14\) is an onto function, then the value of \(a\) is:</p>
+        <ul class="options-list">
+          <li>(A) \(3\)</li>
+          <li>(B) \(5\)</li>
+          <li>(C) \(6\)</li>
+          <li>(D) \(14\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(5\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> Completing the square gives \(f(x) = (x - 3)^2 + 5\). Since \((x - 3)^2 \ge 0\) for all \(x \in \mathbb{R}\), the minimum value of \(f(x)\) is \(5\) (at \(x = 3\)), and \(f(x) \to \infty\) as \(x \to \infty\). Thus \(\mathrm{Range}(f) = [5, \infty)\). For \(f\) to be onto, the codomain \([a, \infty)\) must equal \([5, \infty)\), so \(a = 5\).</p>
+        </div>
+      </article>
+
+      <!-- Q4 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-meta">
+          <span>Question 4</span>
+          <span class="q-tag">Numerical Answer · Medium</span>
+        </div>
+        <p>Let \(A = \{1, 2, 3, 4\}\) and \(B = \{a, b, c\}\). Find the total number of onto functions from \(A\) to \(B\). (Enter an exact integer.)</p>
+        <div class="answer-box" data-tutorial-part="answer">Answer: \(36\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> Here \(|A| = 4\) and \(|B| = 3\). Using the Inclusion-Exclusion formula for onto functions:</p>
+          \[ \text{Onto}(4, 3) = 3^4 - \binom{3}{1} 2^4 + \binom{3}{2} 1^4 = 81 - 3(16) + 3(1) = 81 - 48 + 3 = 36. \]
+        </div>
+      </article>
+
+      <!-- Q5 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-meta">
+          <span>Question 5</span>
+          <span class="q-tag">Single-Correct MCQ · Medium</span>
+        </div>
+        <p>The largest interval of the form \([k, \infty)\) on which the function \(f(x) = 2x^3 - 9x^2 + 12x + 1\) is one-one corresponds to \(k\) equal to:</p>
+        <ul class="options-list">
+          <li>(A) \(0\)</li>
+          <li>(B) \(1\)</li>
+          <li>(C) \(2\)</li>
+          <li>(D) \(3\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(2\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> Differentiating \(f(x)\) gives \(f'(x) = 6x^2 - 18x + 12 = 6(x - 1)(x - 2)\). On \([1, 2]\), \(f'(x) \le 0\) (decreasing), while on \([2, \infty)\), \(f'(x) \ge 0\) (increasing). For \(f\) to be one-one on \([k, \infty)\), \(f\) must be monotonic on \([k, \infty)\), which requires \(k \ge 2\). The largest such interval is \([2, \infty)\), so \(k = 2\).</p>
+        </div>
+      </article>
+
+      <!-- Q6 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-meta">
+          <span>Question 6</span>
+          <span class="q-tag">Single-Correct MCQ · Hard</span>
+        </div>
+        <p>Let \(f: \mathbb{R} \to \mathbb{R}\) be defined by:</p>
+        \[ f(x) = \begin{cases} 2x + 3, & x \le 1, \\ x^2 + a, & x > 1. \end{cases} \]
+        <p>The set of all real values of \(a\) for which \(f\) is one-one is:</p>
+        <ul class="options-list">
+          <li>(A) \((-\infty, 4]\)</li>
+          <li>(B) \([4, \infty)\)</li>
+          <li>(C) \((4, \infty)\)</li>
+          <li>(D) \(\{4\}\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (B) \([4, \infty)\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> On \((-\infty, 1]\), \(f(x) = 2x + 3\) is strictly increasing with range \((-\infty, 5]\). On \((1, \infty)\), \(f(x) = x^2 + a\) is strictly increasing with range \((1 + a, \infty)\). For \(f\) to be one-one on \(\mathbb{R}\), the two ranges must not overlap, which requires \(1 + a \ge 5 \implies a \ge 4\). At \(a = 4\), the first branch takes values in \((-\infty, 5]\) and the second branch takes values in \((5, \infty)\), which are disjoint. Hence \(a \in [4, \infty)\).</p>
+        </div>
+      </article>
+
+      <!-- Q7 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-meta">
+          <span>Question 7</span>
+          <span class="q-tag">Numerical Answer · Medium</span>
+        </div>
+        <p>Find the number of one-one functions \(f: \{1, 2, 3, 4\} \to \{1, 2, 3, 4, 5, 6\}\) that satisfy \(f(1) < f(2) < f(3) < f(4)\). (Enter an exact integer.)</p>
+        <div class="answer-box" data-tutorial-part="answer">Answer: \(15\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> Every strictly increasing function is automatically one-one. To define \(f\) satisfying \(f(1) < f(2) < f(3) < f(4)\), we simply choose any \(4\) distinct elements from the \(6\)-element codomain; once chosen, there is a unique way to assign them in increasing order to \(1, 2, 3, 4\). Thus the number of such functions is \(\binom{6}{4} = \dfrac{6 \times 5}{2} = 15\).</p>
+        </div>
+      </article>
+
+      <!-- Q8 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="2">
+        <div class="question-meta">
+          <span>Question 8</span>
+          <span class="q-tag">Single-Correct MCQ · Easy</span>
+        </div>
+        <p>If \(f: \mathbb{R} \to \mathbb{R}\) is defined by \(f(x) = \dfrac{x}{\sqrt{1 + x^2}}\), then \((f \circ f \circ f)(x)\) is equal to:</p>
+        <ul class="options-list">
+          <li>(A) \(\dfrac{x}{\sqrt{1 + 2x^2}}\)</li>
+          <li>(B) \(\dfrac{x}{\sqrt{1 + 3x^2}}\)</li>
+          <li>(C) \(\dfrac{3x}{\sqrt{1 + x^2}}\)</li>
+          <li>(D) \(\dfrac{x}{\sqrt{3 + x^2}}\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\dfrac{x}{\sqrt{1 + 3x^2}}\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> First compute \((f \circ f)(x)\):</p>
+          \[ f(f(x)) = \frac{\frac{x}{\sqrt{1 + x^2}}}{\sqrt{1 + \frac{x^2}{1 + x^2}}} = \frac{\frac{x}{\sqrt{1 + x^2}}}{\frac{\sqrt{1 + 2x^2}}{\sqrt{1 + x^2}}} = \frac{x}{\sqrt{1 + 2x^2}}. \]
+          <p>Applying \(f\) once more:</p>
+          \[ f(f(f(x))) = \frac{\frac{x}{\sqrt{1 + 2x^2}}}{\sqrt{1 + \frac{x^2}{1 + 2x^2}}} = \frac{x}{\sqrt{1 + 3x^2}}. \]
+        </div>
+      </article>
+
+      <!-- Q9 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="2">
+        <div class="question-meta">
+          <span>Question 9</span>
+          <span class="q-tag">Single-Correct MCQ · Medium</span>
+        </div>
+        <p>Let \(f: [0, \infty) \to [0, 1)\) be defined by \(f(x) = \dfrac{x}{1 + x}\). Then \(f^{-1}(x)\) is:</p>
+        <ul class="options-list">
+          <li>(A) \(\dfrac{x}{1 - x}\) for \(x \in [0, 1)\)</li>
+          <li>(B) \(\dfrac{1 - x}{x}\) for \(x \in (0, 1)\)</li>
+          <li>(C) \(\dfrac{x}{x - 1}\) for \(x \in [0, 1)\)</li>
+          <li>(D) \(\dfrac{1 + x}{x}\) for \(x \in (0, 1)\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(\dfrac{x}{1 - x}\) for \(x \in [0, 1)\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> Note that \(f'(x) = \dfrac{1}{(1 + x)^2} > 0\), \(f(0) = 0\), and \(\lim_{x \to \infty} f(x) = 1\), so \(f\) is a bijection from \([0, \infty)\) to \([0, 1)\). Setting \(y = \dfrac{x}{1 + x}\) gives \(y + xy = x \implies x(1 - y) = y \implies x = \dfrac{y}{1 - y}\). Swapping \(x\) and \(y\), we get \(f^{-1}(x) = \dfrac{x}{1 - x}\) for \(x \in [0, 1)\).</p>
+        </div>
+      </article>
+
+      <!-- Q10 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="2">
+        <div class="question-meta">
+          <span>Question 10</span>
+          <span class="q-tag">Single-Correct MCQ · Medium</span>
+        </div>
+        <p>Let \(f, g: \mathbb{R} \to \mathbb{R}\) be defined by:</p>
+        \[ f(x) = \begin{cases} x^2, & x < 0, \\ x + 1, & x \ge 0, \end{cases} \qquad g(x) = \begin{cases} 3x - 1, & x \le 1, \\ 2 - x, & x > 1. \end{cases} \]
+        <p>The value of \((g \circ f)(-2) + (f \circ g)(2)\) is:</p>
+        <ul class="options-list">
+          <li>(A) \(-3\)</li>
+          <li>(B) \(-1\)</li>
+          <li>(C) \(1\)</li>
+          <li>(D) \(3\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(-1\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> For \((g \circ f)(-2)\): since \(-2 < 0\), \(f(-2) = (-2)^2 = 4\). Since \(4 > 1\), \(g(4) = 2 - 4 = -2\).
+          For \((f \circ g)(2)\): since \(2 > 1\), \(g(2) = 2 - 2 = 0\). Since \(0 \ge 0\), \(f(0) = 0 + 1 = 1\).
+          Therefore, \((g \circ f)(-2) + (f \circ g)(2) = -2 + 1 = -1\).</p>
+        </div>
+      </article>
+
+      <!-- Q11 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="2">
+        <div class="question-meta">
+          <span>Question 11</span>
+          <span class="q-tag">Numerical Answer · Medium</span>
+        </div>
+        <p>Let \(f: \mathbb{R} \to \mathbb{R}\) be defined by \(f(x) = 4x + \sin(\pi x)\). Find the value of \(f^{-1}(4)\). (Enter an exact integer.)</p>
+        <div class="answer-box" data-tutorial-part="answer">Answer: \(1\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> Since \(f'(x) = 4 + \pi \cos(\pi x) \ge 4 - \pi > 0\) for all \(x \in \mathbb{R}\), \(f\) is strictly increasing and onto \(\mathbb{R}\), hence invertible. To find \(f^{-1}(4)\), we solve \(f(x) = 4\), i.e., \(4x + \sin(\pi x) = 4\). By inspection, \(x = 1\) gives \(4(1) + \sin(\pi) = 4\). Because \(f\) is one-one, \(x = 1\) is the unique solution, so \(f^{-1}(4) = 1\).</p>
+        </div>
+      </article>
+
+      <!-- Q12 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="2">
+        <div class="question-meta">
+          <span>Question 12</span>
+          <span class="q-tag">Single-Correct MCQ · Hard</span>
+        </div>
+        <p>Let \(f: [1, \infty) \to [2, \infty)\) be defined by \(f(x) = x + \dfrac{1}{x}\). Then \(f^{-1}(x)\) is:</p>
+        <ul class="options-list">
+          <li>(A) \(\dfrac{x - \sqrt{x^2 - 4}}{2}\)</li>
+          <li>(B) \(\dfrac{x + \sqrt{x^2 - 4}}{2}\)</li>
+          <li>(C) \(\dfrac{x + \sqrt{x^2 + 4}}{2}\)</li>
+          <li>(D) \(x + \sqrt{x^2 - 4}\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\dfrac{x + \sqrt{x^2 - 4}}{2}\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> On \([1, \infty)\), \(f'(x) = 1 - \dfrac{1}{x^2} > 0\) for \(x > 1\), and \(\mathrm{Range}(f) = [2, \infty)\), so \(f\) is bijective. Setting \(y = x + \dfrac{1}{x}\) gives \(x^2 - yx + 1 = 0\), whose roots are \(x = \dfrac{y \pm \sqrt{y^2 - 4}}{2}\). Since \(x \ge 1\) and the product of the two roots is \(1\), the larger root \(\dfrac{y + \sqrt{y^2 - 4}}{2} \ge 1\) must be selected. Thus \(f^{-1}(x) = \dfrac{x + \sqrt{x^2 - 4}}{2}\).</p>
+        </div>
+      </article>
+
+      <!-- Q13 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="2">
+        <div class="question-meta">
+          <span>Question 13</span>
+          <span class="q-tag">Single-Correct MCQ · Hard</span>
+        </div>
+        <p>The inverse of the function \(f: \mathbb{R} \to \mathbb{R}\) defined by \(f(x) = \dfrac{e^x - e^{-x}}{2}\) is:</p>
+        <ul class="options-list">
+          <li>(A) \(\ln\!\left(x - \sqrt{x^2 + 1}\right)\)</li>
+          <li>(B) \(\ln\!\left(x + \sqrt{x^2 - 1}\right)\)</li>
+          <li>(C) \(\ln\!\left(x + \sqrt{x^2 + 1}\right)\)</li>
+          <li>(D) \(\dfrac{1}{2}\ln\!\left(\dfrac{1 + x}{1 - x}\right)\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(\ln\!\left(x + \sqrt{x^2 + 1}\right)\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> Since \(f'(x) = \dfrac{e^x + e^{-x}}{2} > 0\) and \(\lim_{x \to \pm \infty} f(x) = \pm \infty\), \(f\) is bijective. Set \(y = \dfrac{e^x - e^{-x}}{2}\), which rearranges to \(e^{2x} - 2y e^x - 1 = 0\). By the quadratic formula, \(e^x = y \pm \sqrt{y^2 + 1}\). Because \(e^x > 0\) and \(y - \sqrt{y^2 + 1} < 0\) for all \(y \in \mathbb{R}\), we must take the \(+\) sign: \(e^x = y + \sqrt{y^2 + 1}\). Taking logarithms and swapping \(x\) and \(y\) gives \(f^{-1}(x) = \ln\!\left(x + \sqrt{x^2 + 1}\right)\).</p>
+        </div>
+      </article>
+
+      <!-- Q14 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="1,2">
+        <div class="question-meta">
+          <span>Question 14</span>
+          <span class="q-tag">Single-Correct MCQ · Medium</span>
+        </div>
+        <p>Let \(f: A \to B\) and \(g: B \to C\) be two functions. Which of the following statements is <strong>always</strong> true?</p>
+        <ul class="options-list">
+          <li>(A) If \(g \circ f\) is one-one, then \(g\) is one-one.</li>
+          <li>(B) If \(g \circ f\) is onto, then \(f\) is onto.</li>
+          <li>(C) If \(g \circ f\) is one-one, then \(f\) is one-one.</li>
+          <li>(D) If \(g \circ f\) is bijective, then both \(f\) and \(g\) are bijective.</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (C) If \(g \circ f\) is one-one, then \(f\) is one-one.</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> Suppose \(g \circ f\) is one-one and \(f(x_1) = f(x_2)\). Applying \(g\) gives \(g(f(x_1)) = g(f(x_2))\), so \((g \circ f)(x_1) = (g \circ f)(x_2)\), which forces \(x_1 = x_2\). Thus \(f\) must be one-one, making (C) always true. Statements (A), (B), and (D) can fail when \(B\) is strictly larger than \(\mathrm{Range}(f)\) (for instance, \(A = C = \{1\}\), \(B = \{1, 2\}\), \(f(1) = 1\), \(g(1) = g(2) = 1\), where \(g \circ f\) is bijective yet \(f\) is not onto and \(g\) is not one-one).</p>
+        </div>
+      </article>
+
+      <!-- Q15 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="1,2">
+        <div class="question-meta">
+          <span>Question 15</span>
+          <span class="q-tag">Numerical Answer · Hard</span>
+        </div>
+        <p>Let \(f: \mathbb{R} \to \mathbb{R}\) be defined by \(f(x) = \dfrac{x^3 - 3x^2 + 4x}{2}\). Find the sum of all real solutions to the equation \(f(x) = f^{-1}(x)\). (Enter an exact integer.)</p>
+        <div class="answer-box" data-tutorial-part="answer">Answer: \(3\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> Differentiating gives:</p>
+          \[ f'(x) = \frac{3x^2 - 6x + 4}{2} = \frac{3(x - 1)^2 + 1}{2} \ge \frac{1}{2} > 0 \quad \forall x \in \mathbb{R}. \]
+          <p>Hence \(f\) is strictly increasing and onto \(\mathbb{R}\), so \(f^{-1}\) exists. Because \(f\) is strictly increasing, \(f(x) = f^{-1}(x) \iff f(x) = x\):</p>
+          \[ \frac{x^3 - 3x^2 + 4x}{2} = x \implies x^3 - 3x^2 + 2x = 0 \implies x(x - 1)(x - 2) = 0. \]
+          <p>The real solutions are \(x = 0, 1, 2\), whose sum is \(0 + 1 + 2 = 3\).</p>
+        </div>
+      </article>
+
+      <!-- Q16 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="english" data-syllabus-items="1,2">
+        <div class="question-meta">
+          <span>Question 16</span>
+          <span class="q-tag">Numerical Answer · Hard</span>
+        </div>
+        <p>Let \(f: \mathbb{R} \setminus \{3\} \to \mathbb{R} \setminus \{a\}\) be a bijective function defined by \(f(x) = \dfrac{2x + 5}{x - 3}\). If \(f^{-1}(x) = \dfrac{bx + 5}{x - 2}\), find the value of \(a + b\). (Enter an exact integer.)</p>
+        <div class="answer-box" data-tutorial-part="answer">Answer: \(5\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> Setting \(y = \dfrac{2x + 5}{x - 3}\) and solving for \(x\):</p>
+          \[ xy - 3y = 2x + 5 \implies x(y - 2) = 3y + 5 \implies x = \frac{3y + 5}{y - 2}. \]
+          <p>Thus \(\mathrm{Range}(f) = \mathbb{R} \setminus \{2\}\). For \(f\) to be onto (bijective), we must have \(a = 2\). Furthermore, \(f^{-1}(x) = \dfrac{3x + 5}{x - 2}\), so comparing coefficients gives \(b = 3\). Therefore, \(a + b = 2 + 3 = 5\).</p>
+        </div>
+      </article>
+
+      <!-- PITFALLS AND RECAP -->
+      <h2>5. Common Pitfalls and Concise Revision Recap</h2>
+
+      <div class="pitfall-box">
+        <h3>Common Pitfalls to Avoid</h3>
+        <ul>
+          <li><strong>Ignoring the Codomain:</strong> Never judge surjectivity from the formula \(f(x)\) alone; always compare \(\mathrm{Range}(f)\) with the given codomain \(B\).</li>
+          <li><strong>Misapplying the Derivative Test:</strong> \(f'(x) > 0\) guarantees injectivity only on a single <em>interval</em>. On a disconnected domain or a piecewise function, check that the ranges of separate pieces do not overlap.</li>
+          <li><strong>Assuming \(f(x) = f^{-1}(x) \iff f(x) = x\) Always:</strong> This equivalence holds for <em>strictly increasing</em> functions, not for strictly decreasing functions, which can have symmetric off-diagonal solutions \((a, b)\) and \((b, a)\).</li>
+          <li><strong>Wrong Sign Choice in Quadratic Inverses:</strong> When inverting a quadratic on a restricted domain (such as \([h, \infty)\) or \((-\infty, h]\)), use the domain inequality to pick \(+\) or \(-\) in the square root.</li>
+          <li><strong>Reversing Composition Order:</strong> \((g \circ f)^{-1} = f^{-1} \circ g^{-1}\), not \(g^{-1} \circ f^{-1}\).</li>
+        </ul>
+      </div>
+
+      <div class="recap-box">
+        <h3>Concise Revision Recap</h3>
+        <ul>
+          <li><strong>One-One:</strong> \(f(x_1) = f(x_2) \implies x_1 = x_2\); strictly monotonic on an interval; Horizontal Line Test; count from \(m\) to \(n\) elements is \(P(n, m)\) for \(m \le n\).</li>
+          <li><strong>Onto:</strong> \(\mathrm{Range}(f) = \mathrm{Codomain}(f)\); count from \(m\) to \(n\) elements is \(\sum_{k=0}^{n} (-1)^k \binom{n}{k} (n - k)^m\) for \(m \ge n\).</li>
+          <li><strong>Composition:</strong> \(\mathrm{Domain}(g \circ f) = \{x \in \mathrm{Domain}(f) : f(x) \in \mathrm{Domain}(g)\}\); \(g \circ f\) one-one \(\implies f\) one-one; \(g \circ f\) onto \(\implies g\) onto.</li>
+          <li><strong>Inverse:</strong> Exists iff \(f\) is bijective; graph of \(f^{-1}\) reflects \(f\) across \(y = x\); \((g \circ f)^{-1} = f^{-1} \circ g^{-1}\).</li>
+        </ul>
+      </div>
+
+      <!-- COVERAGE CHECKLIST -->
+      <h2>6. Syllabus Coverage Checklist</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Syllabus Item</th>
+            <th>Specific Concept</th>
+            <th>Teaching Section &amp; Examples</th>
+            <th>Practice Questions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1. One-one, into and onto functions</td>
+            <td>One-one (injective) &amp; many-one functions; algebraic, calculus, and horizontal line tests</td>
+            <td>Section 2.1; Examples 1, 2</td>
+            <td>Questions 1, 2, 5, 6, 7</td>
+          </tr>
+          <tr>
+            <td>1. One-one, into and onto functions</td>
+            <td>Onto (surjective), into, and bijective functions; range vs codomain</td>
+            <td>Section 2.2; Examples 1, 2</td>
+            <td>Questions 1, 2, 3, 16</td>
+          </tr>
+          <tr>
+            <td>1. One-one, into and onto functions</td>
+            <td>Counting one-one, onto, and bijective functions on finite sets</td>
+            <td>Sections 2.1, 2.2; Example 3</td>
+            <td>Questions 4, 7</td>
+          </tr>
+          <tr>
+            <td>2. Composition and inverse of functions</td>
+            <td>Composition of functions, domain restrictions, piecewise composition</td>
+            <td>Section 2.3; Example 4</td>
+            <td>Questions 8, 10</td>
+          </tr>
+          <tr>
+            <td>2. Composition and inverse of functions</td>
+            <td>Properties of composition (injectivity/surjectivity propagation)</td>
+            <td>Section 2.3</td>
+            <td>Question 14</td>
+          </tr>
+          <tr>
+            <td>2. Composition and inverse of functions</td>
+            <td>Invertibility condition, computing \(f^{-1}(x)\), reversal law</td>
+            <td>Section 2.4; Examples 5, 7</td>
+            <td>Questions 9, 11, 12, 13, 16</td>
+          </tr>
+          <tr>
+            <td>2. Composition and inverse of functions</td>
+            <td>Graphical symmetry across \(y = x\) and solving \(f(x) = f^{-1}(x)\)</td>
+            <td>Section 2.4; Example 6</td>
+            <td>Question 15</td>
+          </tr>
+        </tbody>
+      </table>
+    </main>
+  </div>
+</body>
+</html>

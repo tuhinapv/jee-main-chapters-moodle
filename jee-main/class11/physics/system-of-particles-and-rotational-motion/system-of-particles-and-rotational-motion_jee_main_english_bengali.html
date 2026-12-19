@@ -1,0 +1,2092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System of Particles and Rotational Motion — JEE Main Tutorial</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']]
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    padding: 20px;
+    font-family: 'Noto Sans Bengali', 'Hind Siliguri', 'Bangla Sangam MN', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    color: #1E293B;
+    background-color: #FFFFFF;
+  }
+  .container {
+    max-width: 920px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  header.doc-header {
+    border-bottom: 3px solid #2563EB;
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+  }
+  h1 {
+    font-size: 1.85rem;
+    line-height: 1.3;
+    color: #0F172A;
+    margin: 0 0 8px 0;
+  }
+  .subtitle-bn {
+    font-size: 1.35rem;
+    color: #2563EB;
+    font-weight: 700;
+    margin: 0 0 10px 0;
+  }
+  .badge-row {
+    margin-top: 8px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    margin-right: 6px;
+    margin-bottom: 4px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    border-radius: 4px;
+    background-color: #EFF6FF;
+    color: #1D4ED8;
+    border: 1px solid #BFDBFE;
+  }
+  h2 {
+    font-size: 1.4rem;
+    color: #0F172A;
+    border-left: 4px solid #2563EB;
+    padding-left: 12px;
+    margin: 28px 0 14px 0;
+  }
+  h3 {
+    font-size: 1.15rem;
+    color: #1E293B;
+    margin: 18px 0 8px 0;
+  }
+  h4 {
+    font-size: 1.02rem;
+    color: #0D9488;
+    margin: 14px 0 6px 0;
+  }
+  p {
+    margin: 0 0 10px 0;
+  }
+  ul, ol {
+    margin: 6px 0 12px 0;
+    padding-left: 22px;
+  }
+  li {
+    margin-bottom: 5px;
+  }
+  .lang-block {
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    border-radius: 6px;
+    border: 1px solid #E2E8F0;
+    background-color: #F8FAFC;
+    max-width: 100%;
+  }
+  .lang-block.bn-block {
+    background-color: #F0FDFA;
+    border-color: #CCFBF1;
+  }
+  .lang-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-bottom: 8px;
+    background-color: #1E293B;
+    color: #FFFFFF;
+  }
+  .bn-block .lang-tag {
+    background-color: #0D9488;
+  }
+  .formula-box {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-left: 4px solid #0D9488;
+    padding: 10px 14px;
+    margin: 12px 0;
+    border-radius: 4px;
+    max-width: 100%;
+    word-wrap: break-word;
+  }
+  .note-box {
+    background-color: #FFFBEB;
+    border: 1px solid #FDE68A;
+    border-left: 4px solid #D97706;
+    padding: 10px 14px;
+    margin: 12px 0;
+    border-radius: 4px;
+  }
+  .diagram-box {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    padding: 12px;
+    margin: 14px 0;
+    text-align: center;
+    max-width: 100%;
+    break-inside: avoid;
+  }
+  .diagram-box svg {
+    max-width: 560px;
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+  .diagram-caption {
+    font-size: 0.88rem;
+    color: #475569;
+    margin-top: 8px;
+  }
+  table {
+    width: 100%;
+    max-width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 0.92rem;
+    background-color: #FFFFFF;
+  }
+  th, td {
+    border: 1px solid #CBD5E1;
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+    word-wrap: break-word;
+  }
+  th {
+    background-color: #E2E8F0;
+    color: #0F172A;
+    font-weight: 700;
+  }
+  .example-card, .question-card {
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    border-radius: 6px;
+    border: 1px solid #CBD5E1;
+    background-color: #FFFFFF;
+    break-inside: avoid;
+  }
+  .question-card.bn-block, .example-card.bn-block {
+    background-color: #F8FAFC;
+    border-color: #99F6E4;
+  }
+  .options-list {
+    list-style-type: none;
+    padding-left: 0;
+    margin: 10px 0;
+  }
+  .options-list li {
+    padding: 4px 8px;
+    margin-bottom: 4px;
+    background-color: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 4px;
+  }
+  .answer-box {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background-color: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    border-radius: 4px;
+    font-weight: 600;
+    color: #065F46;
+  }
+  .solution-box {
+    margin-top: 8px;
+    padding: 10px 12px;
+    background-color: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 4px;
+  }
+  .q-meta {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 6px;
+  }
+  @media print {
+    @page {
+      size: A4;
+      margin: 14mm 14mm 16mm 14mm;
+    }
+    body {
+      padding: 0;
+      font-size: 11pt;
+      line-height: 1.5;
+      color: #000000;
+      background-color: #FFFFFF;
+    }
+    .container {
+      max-width: 100%;
+    }
+    .lang-block, .example-card, .question-card, .diagram-box, .formula-box, .note-box {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    h2, h3, h4 {
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    table {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+  }
+
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+<div class="container">
+
+<header class="doc-header">
+  <h1>System of Particles and Rotational Motion</h1>
+  <div class="subtitle-bn">কণাসমূহ ও ঘূর্ণন গতি</div>
+  <div class="badge-row">
+    <span class="badge">JEE Main Standard</span>
+    <span class="badge">English &amp; Bengali (বাংলা)</span>
+    <span class="badge">4 Syllabus Units · 7 Worked Examples · 16 Practice Questions</span>
+  </div>
+</header>
+
+<!-- OVERVIEW SECTION -->
+<section id="overview">
+  <h2>1. Exam Context, Learning Objectives, and Chapter Overview / পরীক্ষার প্রেক্ষাপট, শিখন উদ্দেশ্য ও অধ্যায়ের সারসংক্ষেপ</h2>
+
+  <div class="lang-block">
+    <span class="lang-tag">English</span>
+    <p><strong>Exam Context:</strong> System of Particles and Rotational Motion is a high-weightage mechanics unit in JEE Main. Questions frequently test conceptual clarity on the centre of mass, vector computation of torque and angular momentum, conservation laws in collisions or variable-inertia systems, moments of inertia using parallel and perpendicular axes theorems, static equilibrium, and fixed-axis or rolling dynamics.</p>
+    <p><strong>Learning Objectives:</strong> After completing this tutorial, you will be able to:</p>
+    <ul>
+      <li>Locate the centre of mass (COM) of discrete two-particle systems and continuous rigid bodies, and analyse COM motion under external forces.</li>
+      <li>Compute torque (moment of force) and angular momentum as vector cross products, and apply conservation of angular momentum to rotating systems.</li>
+      <li>Calculate moments of inertia and radii of gyration for standard geometrical bodies using the parallel and perpendicular axes theorems.</li>
+      <li>Apply conditions of translational and rotational equilibrium, solve rigid body rotation problems using rotational kinematics and dynamics, and map linear quantities to their rotational analogues.</li>
+    </ul>
+    <p><strong>Prerequisites:</strong> Basic vector algebra (dot and cross products), Newton's laws of motion, work-energy theorem, and elementary integration.</p>
+  </div>
+
+  <div class="lang-block bn-block">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <p><strong>পরীক্ষার প্রেক্ষাপট:</strong> কণাসমূহ ও ঘূর্ণন গতি (System of Particles and Rotational Motion) JEE Main পরীক্ষার বলবিজ্ঞানের একটি অত্যন্ত গুরুত্বপূর্ণ অধ্যায়। এই অধ্যায় থেকে প্রায়ই ভরকেন্দ্রের অবস্থান নির্ণয়, ভেক্টর পদ্ধতিতে টর্ক ও কৌণিক ভরবেগ গণনা, জড়তা ভ্রামক পরিবর্তনের ক্ষেত্রে কৌণিক ভরবেগের সংরক্ষণ সূত্র, সমান্তরাল ও লম্ব অক্ষ উপপাদ্যের প্রয়োগ, দৃঢ় বস্তুর সাম্যাবস্থা এবং ঘূর্ণন গতির সমীকরণ সংক্রান্ত প্রশ্ন আসে।</p>
+    <p><strong>শিখন উদ্দেশ্য:</strong> এই টিউটোরিয়ালটি সম্পূর্ণ করার পর আপনি সক্ষম হবেন:</p>
+    <ul>
+      <li>দুটি কণার সংস্থা এবং নিরবচ্ছিন্ন দৃঢ় বস্তুর ভরকেন্দ্র (COM) নির্ণয় করতে এবং বাহ্যিক বলের প্রভাবে ভরকেন্দ্রের গতি বিশ্লেষণ করতে।</li>
+      <li>ভেক্টরের ক্রস গুণফলের সাহায্যে টর্ক (বলের ভ্রামক) ও কৌণিক ভরবেগ নির্ণয় করতে এবং ঘূর্ণায়মান সংস্থায় কৌণিক ভরবেগের সংরক্ষণ সূত্র প্রয়োগ করতে।</li>
+      <li>সমান্তরাল অক্ষ ও লম্ব অক্ষ উপপাদ্যের সাহায্যে বিভিন্ন সুষম জ্যামিতিক বস্তুর জড়তা ভ্রামক ও চক্রগতির ব্যাসার্ধ নির্ণয় করতে।</li>
+      <li>রৈখিক ও ঘূর্ণন সাম্যাবস্থার শর্তাবলি প্রয়োগ করতে, ঘূর্ণন গতির সমীকরণ ব্যবহার করে দৃঢ় বস্তুর গতি বিশ্লেষণ করতে এবং রৈখিক ও ঘূর্ণন গতির রাশিগুলোর তুলনা করতে।</li>
+    </ul>
+    <p><strong>পূর্বজ্ঞান:</strong> প্রাথমিক ভেক্টর বীজগণিত (ডট ও ক্রস গুণফল), নিউটনের গতিসূত্র, কার্য-শক্তি উপপাদ্য এবং প্রাথমিক সমাকলন।</p>
+  </div>
+</section>
+
+<!-- CONCEPT 1 -->
+<section id="sec-c1">
+  <h2>2. Centre of Mass of a Two-Particle System and Rigid Bodies / দ্বি-কণা সংস্থা ও দৃঢ় বস্তুর ভরকেন্দ্র</h2>
+
+  <div class="lang-block" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-tag">English</span>
+    <h3>2.1 Intuition and Definition of Centre of Mass</h3>
+    <p>For an extended body or a collection of particles, different parts may move along different paths during rotation or deformation. However, there exists a unique geometric point whose translational motion represents the overall motion of the entire system as if all its mass were concentrated at that point and all external forces acted there. This point is the <strong>centre of mass (COM)</strong>.</p>
+
+    <h3>2.2 Two-Particle System</h3>
+    <p>Consider two particles of masses \(m_1\) and \(m_2\) located at position vectors \(\vec{r}_1\) and \(\vec{r}_2\) relative to an origin \(O\). The position vector \(\vec{r}_c\) of their centre of mass \(C\) is the mass-weighted average:</p>
+    <div class="formula-box">
+      \[\vec{r}_c = \frac{m_1\vec{r}_1 + m_2\vec{r}_2}{m_1 + m_2}\]
+    </div>
+    <p>In one dimension along the line joining the two particles, if \(C\) lies between them at distances \(d_1\) from \(m_1\) and \(d_2\) from \(m_2\) (with total separation \(d = d_1 + d_2\)), taking \(C\) as the origin gives \(m_1 d_1 = m_2 d_2\). Therefore:</p>
+    <div class="formula-box">
+      \[d_1 = \frac{m_2\,d}{m_1 + m_2}, \qquad d_2 = \frac{m_1\,d}{m_1 + m_2}\]
+    </div>
+    <p><strong>Key insight:</strong> The centre of mass always lies on the straight line joining the two particles and is closer to the heavier particle (\(d_1 / d_2 = m_2 / m_1\)).</p>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 540 160" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Centre of mass of a two-particle system">
+        <line x1="60" y1="75" x2="480" y2="75" stroke="#1E293B" stroke-width="2.5"/>
+        <circle cx="90" cy="75" r="14" fill="#2563EB"/>
+        <text x="90" y="79" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="13" font-weight="bold">m₁</text>
+        <circle cx="440" cy="75" r="22" fill="#0D9488"/>
+        <text x="440" y="80" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="14" font-weight="bold">m₂</text>
+        <polygon points="323,67 331,75 323,83 315,75" fill="#DC2626"/>
+        <text x="323" y="54" text-anchor="middle" fill="#DC2626" font-family="sans-serif" font-size="13" font-weight="bold">COM (C)</text>
+        <line x1="90" y1="108" x2="320" y2="108" stroke="#475569" stroke-width="1.5"/>
+        <line x1="90" y1="102" x2="90" y2="114" stroke="#475569" stroke-width="1.5"/>
+        <line x1="323" y1="102" x2="323" y2="114" stroke="#475569" stroke-width="1.5"/>
+        <text x="206" y="125" text-anchor="middle" fill="#1E293B" font-family="sans-serif" font-size="13">d₁</text>
+        <line x1="326" y1="108" x2="440" y2="108" stroke="#475569" stroke-width="1.5"/>
+        <line x1="440" y1="102" x2="440" y2="114" stroke="#475569" stroke-width="1.5"/>
+        <text x="383" y="125" text-anchor="middle" fill="#1E293B" font-family="sans-serif" font-size="13">d₂</text>
+        <text x="270" y="148" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="12">m₁d₁ = m₂d₂ (COM lies closer to the heavier mass m₂)</text>
+      </svg>
+      <div class="diagram-caption">Figure 1: Centre of mass \(C\) of a two-particle system dividing the separation in the inverse ratio of masses.</div>
+    </div>
+
+    <h3>2.3 Many-Particle System and Continuous Rigid Bodies</h3>
+    <p>For a system of \(n\) discrete particles of total mass \(M = \sum_{i=1}^n m_i\):</p>
+    <div class="formula-box">
+      \[\vec{r}_c = \frac{1}{M}\sum_{i=1}^{n} m_i \vec{r}_i, \qquad x_c = \frac{1}{M}\sum_{i=1}^{n} m_i x_i, \qquad y_c = \frac{1}{M}\sum_{i=1}^{n} m_i y_i, \qquad z_c = \frac{1}{M}\sum_{i=1}^{n} m_i z_i\]
+    </div>
+    <p>For a continuous rigid body of total mass \(M = \int dm\), the summation becomes an integral over the body volume, area, or length:</p>
+    <div class="formula-box">
+      \[\vec{r}_c = \frac{1}{M}\int \vec{r}\,dm\]
+    </div>
+    <p><strong>Symmetry Principle:</strong> If a homogeneous body has a point, axis, or plane of symmetry, its COM must lie on that point, axis, or plane. For example, the COM of a uniform rod is at its midpoint, and that of a uniform disc, ring, or sphere is at its geometric centre.</p>
+
+    <h4>Standard Centre of Mass Locations (Uniform Bodies)</h4>
+    <table>
+      <thead>
+        <tr>
+          <th>Rigid Body (Uniform Mass Distribution)</th>
+          <th>Location of Centre of Mass</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Semicircular wire (ring) of radius \(R\)</td>
+          <td>On the axis of symmetry at distance \(\frac{2R}{\pi}\) from centre</td>
+        </tr>
+        <tr>
+          <td>Semicircular disc of radius \(R\)</td>
+          <td>On the axis of symmetry at distance \(\frac{4R}{3\pi}\) from centre</td>
+        </tr>
+        <tr>
+          <td>Hollow hemisphere of radius \(R\)</td>
+          <td>On the axis of symmetry at distance \(\frac{R}{2}\) from base centre</td>
+        </tr>
+        <tr>
+          <td>Solid hemisphere of radius \(R\)</td>
+          <td>On the axis of symmetry at distance \(\frac{3R}{8}\) from base centre</td>
+        </tr>
+        <tr>
+          <td>Hollow cone of height \(h\)</td>
+          <td>On the symmetry axis at distance \(\frac{h}{3}\) from base (\(\frac{2h}{3}\) from apex)</td>
+        </tr>
+        <tr>
+          <td>Solid cone of height \(h\)</td>
+          <td>On the symmetry axis at distance \(\frac{h}{4}\) from base (\(\frac{3h}{4}\) from apex)</td>
+        </tr>
+        <tr>
+          <td>Triangular lamina of altitude \(h\)</td>
+          <td>At the centroid (intersection of medians), \(\frac{h}{3}\) from base</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>2.4 Motion of Centre of Mass and Cavity Method</h3>
+    <p>Differentiating \(M\vec{r}_c = \sum m_i \vec{r}_i\) twice with respect to time gives the velocity and acceleration of the COM. Since internal forces occur in equal and opposite action-reaction pairs, their vector sum vanishes:</p>
+    <div class="formula-box">
+      \[M\vec{v}_c = \sum m_i \vec{v}_i = \vec{P}, \qquad M\vec{a}_c = \vec{F}_e\]
+    </div>
+    <p>where \(\vec{P}\) is the total linear momentum and \(\vec{F}_e\) is the net external force. If \(\vec{F}_e = \vec{0}\) and the system starts from rest, \(\vec{v}_c = \vec{0}\) at all times, so the COM remains stationary (\(\Delta \vec{r}_c = \vec{0} \implies \sum m_i \Delta \vec{r}_i = \vec{0}\)).</p>
+    <p><strong>Cavity (Negative Mass) Principle:</strong> If a portion of mass \(m_2\) is removed from a body of original mass \(m_1\) (with COM at \(\vec{r}_1\) and removed part COM at \(\vec{r}_2\)), the COM of the remaining part is:</p>
+    <div class="formula-box">
+      \[\vec{r}_c = \frac{m_1\vec{r}_1 - m_2\vec{r}_2}{m_1 - m_2}\]
+    </div>
+    <div class="note-box">
+      <strong>Common Misconception:</strong> The COM does not have to lie inside the physical material of the body (for instance, the COM of a uniform circular ring is at its empty geometric centre). Also, COM and centre of gravity coincide only when the gravitational field is uniform across the body.
+    </div>
+  </div>
+
+  <div class="lang-block bn-block" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="bengali" data-syllabus-items="1">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <h3>২.১ ভরকেন্দ্রের ধারণা ও সংজ্ঞা</h3>
+    <p>কোনো বিস্তৃত বস্তু বা কণার সংস্থার ঘূর্ণন বা আকৃতি পরিবর্তনের সময় বিভিন্ন অংশ ভিন্ন ভিন্ন পথে চলতে পারে। তবুও সংস্থাটিতে এমন একটি নির্দিষ্ট জ্যামিতিক বিন্দু থাকে, যার রৈখিক গতি সমগ্র সংস্থাটির সামগ্রিক গতিকে এমনভাবে প্রতিনিধিত্ব করে যেন সংস্থাটির সমগ্র ভর ওই বিন্দুতে কেন্দ্রীভূত আছে এবং সমস্ত বাহ্যিক বল ওই বিন্দুতে ক্রিয়া করছে। এই বিন্দুটিকেই <strong>ভরকেন্দ্র (Centre of Mass বা COM)</strong> বলে।</p>
+
+    <h3>২.২ দ্বি-কণা সংস্থা</h3>
+    <p>মনে করি একটি মূলবিন্দু \(O\)-এর সাপেক্ষে \(m_1\) ও \(m_2\) ভরের দুটি কণার অবস্থান ভেক্টর যথাক্রমে \(\vec{r}_1\) ও \(\vec{r}_2\)। এদের ভরকেন্দ্র \(C\)-এর অবস্থান ভেক্টর \(\vec{r}_c\) হলো ভর-সাপেক্ষ গড় অবস্থান:</p>
+    <div class="formula-box">
+      \[\vec{r}_c = \frac{m_1\vec{r}_1 + m_2\vec{r}_2}{m_1 + m_2}\]
+    </div>
+    <p>কণা দুটির সংযোজক সরলরেখা বরাবর ভরকেন্দ্র \(C\) যদি \(m_1\) থেকে \(d_1\) দূরত্বে এবং \(m_2\) থেকে \(d_2\) দূরত্বে অবস্থান করে (মোট দূরত্ব \(d = d_1 + d_2\)), তবে \(C\)-কে মূলবিন্দু ধরলে পাই \(m_1 d_1 = m_2 d_2\)। সুতরাং:</p>
+    <div class="formula-box">
+      \[d_1 = \frac{m_2\,d}{m_1 + m_2}, \qquad d_2 = \frac{m_1\,d}{m_1 + m_2}\]
+    </div>
+    <p><strong>মূল সূত্র:</strong> ভরকেন্দ্র সর্বদা কণা দুটির সংযোজক সরলরেখার ওপর অবস্থিত এবং অপেক্ষাকৃত ভারী কণাটির কাছাকাছি থাকে (\(d_1 / d_2 = m_2 / m_1\))।</p>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 540 160" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="দ্বি-কণা সংস্থার ভরকেন্দ্র">
+        <line x1="60" y1="75" x2="480" y2="75" stroke="#1E293B" stroke-width="2.5"/>
+        <circle cx="90" cy="75" r="14" fill="#2563EB"/>
+        <text x="90" y="79" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="13" font-weight="bold">m₁</text>
+        <circle cx="440" cy="75" r="22" fill="#0D9488"/>
+        <text x="440" y="80" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="14" font-weight="bold">m₂</text>
+        <polygon points="323,67 331,75 323,83 315,75" fill="#DC2626"/>
+        <text x="323" y="54" text-anchor="middle" fill="#DC2626" font-family="sans-serif" font-size="13" font-weight="bold">ভরকেন্দ্র (C)</text>
+        <line x1="90" y1="108" x2="320" y2="108" stroke="#475569" stroke-width="1.5"/>
+        <line x1="90" y1="102" x2="90" y2="114" stroke="#475569" stroke-width="1.5"/>
+        <line x1="323" y1="102" x2="323" y2="114" stroke="#475569" stroke-width="1.5"/>
+        <text x="206" y="125" text-anchor="middle" fill="#1E293B" font-family="sans-serif" font-size="13">d₁</text>
+        <line x1="326" y1="108" x2="440" y2="108" stroke="#475569" stroke-width="1.5"/>
+        <line x1="440" y1="102" x2="440" y2="114" stroke="#475569" stroke-width="1.5"/>
+        <text x="383" y="125" text-anchor="middle" fill="#1E293B" font-family="sans-serif" font-size="13">d₂</text>
+        <text x="270" y="148" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="12">m₁d₁ = m₂d₂ (ভরকেন্দ্র ভারী ভর m₂-এর নিকটবর্তী)</text>
+      </svg>
+      <div class="diagram-caption">চিত্র ১: দ্বি-কণা সংস্থার ভরকেন্দ্র \(C\), যা দূরত্বকে ভরের ব্যস্তানুপাতে বিভক্ত করে।</div>
+    </div>
+
+    <h3>২.৩ বহু-কণা সংস্থা ও নিরবচ্ছিন্ন দৃঢ় বস্তু</h3>
+    <p>\(M = \sum_{i=1}^n m_i\) মোট ভরবিশিষ্ট \(n\)-সংখ্যক বিচ্ছিন্ন কণার সংস্থার ক্ষেত্রে:</p>
+    <div class="formula-box">
+      \[\vec{r}_c = \frac{1}{M}\sum_{i=1}^{n} m_i \vec{r}_i, \qquad x_c = \frac{1}{M}\sum_{i=1}^{n} m_i x_i, \qquad y_c = \frac{1}{M}\sum_{i=1}^{n} m_i y_i, \qquad z_c = \frac{1}{M}\sum_{i=1}^{n} m_i z_i\]
+    </div>
+    <p>\(M = \int dm\) ভরের একটি নিরবচ্ছিন্ন দৃঢ় বস্তুর ক্ষেত্রে সমষ্টিটি সমাকলনে পরিণত হয়:</p>
+    <div class="formula-box">
+      \[\vec{r}_c = \frac{1}{M}\int \vec{r}\,dm\]
+    </div>
+    <p><strong>প্রতিসাম্য নীতি:</strong> কোনো সুষম বস্তুর যদি প্রতিসাম্য বিন্দু, অক্ষ বা তল থাকে, তবে তার ভরকেন্দ্র অবশ্যই সেই বিন্দু, অক্ষ বা তলের ওপর অবস্থান করবে। যেমন, একটি সুষম দণ্ডের ভরকেন্দ্র তার মধ্যবিন্দুতে এবং সুষম চাকতি, বলয় বা গোলকের ভরকেন্দ্র তাদের জ্যামিতিক কেন্দ্রে থাকে।</p>
+
+    <h4>কয়েকটি সুষম দৃঢ় বস্তুর ভরকেন্দ্রের অবস্থান</h4>
+    <table>
+      <thead>
+        <tr>
+          <th>দৃঢ় বস্তু (সুষম ভর বণ্টন)</th>
+          <th>ভরকেন্দ্রের অবস্থান</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>\(R\) ব্যাসার্ধের অর্ধবৃত্তাকার তার (বলয়)</td>
+          <td>প্রতিসাম্য অক্ষের ওপর কেন্দ্র থেকে \(\frac{2R}{\pi}\) দূরত্বে</td>
+        </tr>
+        <tr>
+          <td>\(R\) ব্যাসার্ধের অর্ধবৃত্তাকার চাকতি</td>
+          <td>প্রতিসাম্য অক্ষের ওপর কেন্দ্র থেকে \(\frac{4R}{3\pi}\) দূরত্বে</td>
+        </tr>
+        <tr>
+          <td>\(R\) ব্যাসার্ধের ফাঁপা অর্ধগোলক</td>
+          <td>প্রতিসাম্য অক্ষের ওপর ভূমি-কেন্দ্র থেকে \(\frac{R}{2}\) দূরত্বে</td>
+        </tr>
+        <tr>
+          <td>\(R\) ব্যাসার্ধের নিরেট অর্ধগোলক</td>
+          <td>প্রতিসাম্য অক্ষের ওপর ভূমি-কেন্দ্র থেকে \(\frac{3R}{8}\) দূরত্বে</td>
+        </tr>
+        <tr>
+          <td>\(h\) উচ্চতার ফাঁপা শঙ্কু</td>
+          <td>প্রতিসাম্য অক্ষের ওপর ভূমি থেকে \(\frac{h}{3}\) দূরত্বে (শীর্ষ থেকে \(\frac{2h}{3}\))</td>
+        </tr>
+        <tr>
+          <td>\(h\) উচ্চতার নিরেট শঙ্কু</td>
+          <td>প্রতিসাম্য অক্ষের ওপর ভূমি থেকে \(\frac{h}{4}\) দূরত্বে (শীর্ষ থেকে \(\frac{3h}{4}\))</td>
+        </tr>
+        <tr>
+          <td>\(h\) উচ্চতার ত্রিভুজাকার পাত</td>
+          <td>ভরকেন্দ্রে (মধ্যমাত্রয়ের ছেদবিন্দু), ভূমি থেকে \(\frac{h}{3}\) দূরত্বে</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>২.৪ ভরকেন্দ্রের গতি ও গহ্বর (ঋণাত্মক ভর) পদ্ধতি</h3>
+    <p>\(M\vec{r}_c = \sum m_i \vec{r}_i\) সমীকরণটিকে সময়ের সাপেক্ষে দুবার অবকলন করলে ভরকেন্দ্রের বেগ ও ত্বরণ পাওয়া যায়। অভ্যন্তরীণ বলগুলো সমান ও বিপরীতমুখী ক্রিয়া-প্রতিক্রিয়া জোড়ায় থাকে বলে তাদের ভেক্টর যোগফল শূন্য হয়:</p>
+    <div class="formula-box">
+      \[M\vec{v}_c = \sum m_i \vec{v}_i = \vec{P}, \qquad M\vec{a}_c = \vec{F}_e\]
+    </div>
+    <p>এখানে \(\vec{P}\) হলো মোট রৈখিক ভরবেগ এবং \(\vec{F}_e\) হলো লব্ধি বাহ্যিক বল। যদি \(\vec{F}_e = \vec{0}\) হয় এবং সংস্থাটি স্থিরাবস্থা থেকে যাত্রা শুরু করে, তবে সর্বদা \(\vec{v}_c = \vec{0}\), অর্থাৎ ভরকেন্দ্র স্থির থাকে (\(\Delta \vec{r}_c = \vec{0} \implies \sum m_i \Delta \vec{r}_i = \vec{0}\))।</p>
+    <p><strong>গহ্বর (ঋণাত্মক ভর) নীতি:</strong> যদি \(m_1\) ভরের একটি বস্তু (ভরকেন্দ্র \(\vec{r}_1\)) থেকে \(m_2\) ভরের একটি অংশ (ভরকেন্দ্র \(\vec{r}_2\)) কেটে নেওয়া হয়, তবে অবশিষ্ট অংশের ভরকেন্দ্র হবে:</p>
+    <div class="formula-box">
+      \[\vec{r}_c = \frac{m_1\vec{r}_1 - m_2\vec{r}_2}{m_1 - m_2}\]
+    </div>
+    <div class="note-box">
+      <strong>সাধারণ ভ্রান্ত ধারণা:</strong> ভরকেন্দ্র সবসময় বস্তুর ভৌত পদার্থের ভেতরেই থাকবে এমন কোনো কথা নেই (যেমন, একটি সুষম বৃত্তাকার বলয়ের ভরকেন্দ্র তার শূন্য জ্যামিতিক কেন্দ্রে অবস্থিত)। এছাড়া, কেবল সুষম অভিকর্ষজ ক্ষেত্রেই ভরকেন্দ্র ও ভারকেন্দ্র (Centre of Gravity) একই বিন্দুতে অবস্থান করে।
+    </div>
+  </div>
+</section>
+
+<!-- CONCEPT 2 -->
+<section id="sec-c2">
+  <h2>3. Rotational Motion, Torque, and Angular Momentum / ঘূর্ণন গতি, টর্ক ও কৌণিক ভরবেগ</h2>
+
+  <div class="lang-block" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-tag">English</span>
+    <h3>3.1 Basic Concepts of Rotational Motion</h3>
+    <p>A <strong>rigid body</strong> is an idealised solid in which the distance between any two constituent particles remains strictly constant under external forces. In <strong>pure rotational motion</strong> about a fixed axis, every particle of the body moves in a circle whose centre lies on the axis of rotation and whose plane is perpendicular to the axis. In a given time interval \(\Delta t\), every particle rotates through the same angular displacement \(\Delta\theta\).</p>
+    <p>For a particle at perpendicular distance \(r\) from the fixed axis, the angular velocity \(\omega = \frac{d\theta}{dt}\) and angular acceleration \(\alpha = \frac{d\omega}{dt}\) relate to the linear speed \(v\), tangential acceleration \(a_t\), and centripetal acceleration \(a_r\) as:</p>
+    <div class="formula-box">
+      \[v = \omega r, \qquad a_t = \alpha r, \qquad a_r = \omega^2 r = \frac{v^2}{r}, \qquad \vec{v} = \vec{\omega} \times \vec{r}\]
+    </div>
+    <p>The direction of \(\vec{\omega}\) is along the axis of rotation given by the right-hand thumb rule (curl fingers in the sense of rotation; the thumb points along \(\vec{\omega}\)).</p>
+
+    <h3>3.2 Moment of a Force (Torque)</h3>
+    <p>Torque is the rotational analogue of force—it measures the turning effect of a force about a reference point \(O\) or an axis. If a force \(\vec{F}\) acts at a point with position vector \(\vec{r}\) relative to \(O\), the <strong>torque</strong> \(\vec{\tau}\) about \(O\) is:</p>
+    <div class="formula-box">
+      \[\vec{\tau} = \vec{r} \times \vec{F}, \qquad |\vec{\tau}| = r F \sin\theta = F r_{\perp}\]
+    </div>
+    <p>Here \(\theta\) is the angle between \(\vec{r}\) and \(\vec{F}\), and \(r_{\perp} = r \sin\theta\) is the perpendicular distance from \(O\) to the line of action of \(\vec{F}\), known as the <strong>lever arm</strong> (or moment arm). Its SI unit is \(\mathrm{N\,m}\).</p>
+    <p><strong>Couple:</strong> A pair of equal and opposite forces with different lines of action separated by perpendicular distance \(d\) forms a couple. Its net force is zero, and its torque magnitude \(\tau = F d\) is independent of the choice of reference point.</p>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 540 190" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Torque vector and lever arm">
+        <line x1="200" y1="150" x2="460" y2="40" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,5"/>
+        <circle cx="110" cy="130" r="5" fill="#1E293B"/>
+        <text x="95" y="146" fill="#1E293B" font-family="sans-serif" font-size="14" font-weight="bold">O</text>
+        <line x1="110" y1="130" x2="310" y2="103" stroke="#2563EB" stroke-width="2.5"/>
+        <polygon points="310,103 298,99 300,109" fill="#2563EB"/>
+        <text x="205" y="132" fill="#2563EB" font-family="sans-serif" font-size="14" font-weight="bold">r</text>
+        <circle cx="310" cy="103" r="4.5" fill="#1E293B"/>
+        <text x="318" y="118" fill="#1E293B" font-family="sans-serif" font-size="13" font-weight="bold">P</text>
+        <line x1="310" y1="103" x2="430" y2="52" stroke="#DC2626" stroke-width="2.5"/>
+        <polygon points="430,52 417,52 422,61" fill="#DC2626"/>
+        <text x="385" y="54" fill="#DC2626" font-family="sans-serif" font-size="14" font-weight="bold">F</text>
+        <line x1="310" y1="103" x2="380" y2="94" stroke="#475569" stroke-width="1" stroke-dasharray="3,3"/>
+        <path d="M 355 97 A 45 45 0 0 0 347 87" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+        <text x="364" y="88" fill="#1E293B" font-family="sans-serif" font-size="13">θ</text>
+        <line x1="110" y1="130" x2="141" y2="175" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="4,3"/>
+        <line x1="141" y1="175" x2="200" y2="150" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,5"/>
+        <text x="108" y="172" fill="#0D9488" font-family="sans-serif" font-size="13" font-weight="bold">r⊥ = r sin θ</text>
+        <text x="315" y="172" fill="#475569" font-family="sans-serif" font-size="12">Line of action of F</text>
+      </svg>
+      <div class="diagram-caption">Figure 2: Torque about \(O\) equals \(F\,r_{\perp}\), where \(r_{\perp} = r\sin\theta\) is the lever arm.</div>
+    </div>
+
+    <h3>3.3 Angular Momentum and Its Conservation</h3>
+    <p>The <strong>angular momentum</strong> \(\vec{L}\) of a particle of linear momentum \(\vec{p} = m\vec{v}\) at position \(\vec{r}\) from \(O\) is:</p>
+    <div class="formula-box">
+      \[\vec{L} = \vec{r} \times \vec{p} = m(\vec{r} \times \vec{v}), \qquad |\vec{L}| = m v r \sin\theta = m v r_{\perp}\]
+    </div>
+    <p>Its SI unit is \(\mathrm{kg\,m^2\,s^{-1}}\). Differentiating \(\vec{L} = \vec{r} \times \vec{p}\) with respect to time gives \(\frac{d\vec{L}}{dt} = \vec{v} \times m\vec{v} + \vec{r} \times \frac{d\vec{p}}{dt} = \vec{r} \times \vec{F} = \vec{\tau}\). For a system of particles, internal torques cancel in pairs (assuming central internal forces), yielding the rotational analogue of Newton's second law:</p>
+    <div class="formula-box">
+      \[\vec{\tau}_e = \frac{d\vec{L}}{dt}\]
+    </div>
+    <p>For a rigid body rotating with angular velocity \(\omega\) about a fixed axis (or symmetry axis) with moment of inertia \(I\):</p>
+    <div class="formula-box">
+      \[L = I\omega\]
+    </div>
+    <p><strong>Conservation of Angular Momentum:</strong> If the net external torque about an axis or point is zero (\(\vec{\tau}_e = \vec{0}\)), then the total angular momentum \(\vec{L}\) remains constant:</p>
+    <div class="formula-box">
+      \[\vec{\tau}_e = \vec{0} \implies I_1 \omega_1 = I_2 \omega_2\]
+      <p>Here \(\vec{L}\) remains constant about that axis.</p>
+    </div>
+    <p><strong>Key Applications:</strong></p>
+    <ul>
+      <li><strong>Ice skater / diver:</strong> Drawing arms inward decreases moment of inertia \(I\), causing angular speed \(\omega\) to increase so that \(I\omega\) stays constant (while rotational kinetic energy \(K_r = \frac{L^2}{2I}\) increases due to internal muscular work).</li>
+      <li><strong>Planetary motion (Kepler's Second Law):</strong> Gravitational force from the Sun passes through the Sun (origin), so \(\vec{\tau} = \vec{0}\) and angular momentum is conserved, leading to constant areal velocity \(\frac{dA}{dt} = \frac{L}{2m}\).</li>
+      <li><strong>Inelastic rotational collisions:</strong> When a mass drops onto a rotating turntable or a bullet strikes a hinged rod, internal impulsive forces do not change angular momentum about the pivot, so \(L_i = L_f\).</li>
+    </ul>
+  </div>
+
+  <div class="lang-block bn-block" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="bengali" data-syllabus-items="2">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <h3>৩.১ ঘূর্ণন গতির মৌলিক ধারণা</h3>
+    <p><strong>দৃঢ় বস্তু (Rigid Body)</strong> হলো এমন একটি আদর্শ কঠিন বস্তু যার ওপর বাহ্যিক বল প্রয়োগ করলেও এর যেকোনো দুটি কণার মধ্যবর্তী দূরত্ব সর্বদা ধ্রুবক থাকে। একটি স্থির অক্ষের সাপেক্ষে <strong>বিশুদ্ধ ঘূর্ণন গতিতে</strong> বস্তুর প্রতিটি কণা এমন একটি বৃত্তাকার পথে ঘোরে যার কেন্দ্র ঘূর্ণন অক্ষের ওপর অবস্থিত এবং তলটি অক্ষের সাথে লম্বভাবে থাকে। যেকোনো সময় ব্যবধানে \(\Delta t\) বস্তুর প্রতিটি কণা একই কৌণিক সরণ \(\Delta\theta\) অতিক্রম করে।</p>
+    <p>স্থির অক্ষ থেকে \(r\) লম্ব দূরত্বে থাকা একটি কণার কৌণিক বেগ \(\omega = \frac{d\theta}{dt}\) এবং কৌণিক ত্বরণ \(\alpha = \frac{d\omega}{dt}\)-এর সাথে রৈখিক দ্রুতি \(v\), স্পর্শকীয় ত্বরণ \(a_t\) ও অভিকেন্দ্র ত্বরণ \(a_r\)-এর সম্পর্ক:</p>
+    <div class="formula-box">
+      \[v = \omega r, \qquad a_t = \alpha r, \qquad a_r = \omega^2 r = \frac{v^2}{r}, \qquad \vec{v} = \vec{\omega} \times \vec{r}\]
+    </div>
+    <p>\(\vec{\omega}\)-এর অভিমুখ ঘূর্ণন অক্ষ বরাবর ডান-হাতের বৃদ্ধাঙ্গুলি নিয়ম দ্বারা নির্ধারিত হয় (ডান হাতের আঙুলগুলো ঘূর্ণনের দিকে বাঁকালে বৃদ্ধাঙ্গুলি \(\vec{\omega}\)-এর অভিমুখ নির্দেশ করে)।</p>
+
+    <h3>৩.২ বলের ভ্রামক (টর্ক)</h3>
+    <p>টর্ক হলো বলের ঘূর্ণন সাদৃশ্য—এটি কোনো নির্দিষ্ট বিন্দু \(O\) বা অক্ষের সাপেক্ষে বলের ঘূর্ণন প্রবণতা পরিমাপ করে। \(O\) বিন্দুর সাপেক্ষে \(\vec{r}\) অবস্থান ভেক্টরে \(\vec{F}\) বল ক্রিয়া করলে \(O\) বিন্দুর সাপেক্ষে <strong>টর্ক</strong> \(\vec{\tau}\) হলো:</p>
+    <div class="formula-box">
+      \[\vec{\tau} = \vec{r} \times \vec{F}, \qquad |\vec{\tau}| = r F \sin\theta = F r_{\perp}\]
+    </div>
+    <p>এখানে \(\theta\) হলো \(\vec{r}\) ও \(\vec{F}\)-এর মধ্যবর্তী কোণ এবং \(r_{\perp} = r \sin\theta\) হলো \(O\) বিন্দু থেকে \(\vec{F}\) বলের ক্রিয়ারেখার লম্ব দূরত্ব, যাকে <strong>বলের বাহু (Lever arm)</strong> বলে। এর SI একক \(\mathrm{N\,m}\)।</p>
+    <p><strong>দ্বন্দ্ব (Couple):</strong> \(d\) লম্ব দূরত্বে অবস্থিত দুটি সমান ও বিপরীতমুখী সমান্তরাল বল (যাদের ক্রিয়ারেখা ভিন্ন) একটি দ্বন্দ্ব গঠন করে। এর লব্ধি বল শূন্য এবং টর্কের মান \(\tau = F d\) নির্দেশ বিন্দুর অবস্থানের ওপর নির্ভর করে না।</p>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 540 190" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="টর্ক ভেক্টর ও বলের বাহু">
+        <line x1="200" y1="150" x2="460" y2="40" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,5"/>
+        <circle cx="110" cy="130" r="5" fill="#1E293B"/>
+        <text x="95" y="146" fill="#1E293B" font-family="sans-serif" font-size="14" font-weight="bold">O</text>
+        <line x1="110" y1="130" x2="310" y2="103" stroke="#2563EB" stroke-width="2.5"/>
+        <polygon points="310,103 298,99 300,109" fill="#2563EB"/>
+        <text x="205" y="132" fill="#2563EB" font-family="sans-serif" font-size="14" font-weight="bold">r</text>
+        <circle cx="310" cy="103" r="4.5" fill="#1E293B"/>
+        <text x="318" y="118" fill="#1E293B" font-family="sans-serif" font-size="13" font-weight="bold">P</text>
+        <line x1="310" y1="103" x2="430" y2="52" stroke="#DC2626" stroke-width="2.5"/>
+        <polygon points="430,52 417,52 422,61" fill="#DC2626"/>
+        <text x="385" y="54" fill="#DC2626" font-family="sans-serif" font-size="14" font-weight="bold">F</text>
+        <line x1="310" y1="103" x2="380" y2="94" stroke="#475569" stroke-width="1" stroke-dasharray="3,3"/>
+        <path d="M 355 97 A 45 45 0 0 0 347 87" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+        <text x="364" y="88" fill="#1E293B" font-family="sans-serif" font-size="13">θ</text>
+        <line x1="110" y1="130" x2="141" y2="175" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="4,3"/>
+        <line x1="141" y1="175" x2="200" y2="150" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,5"/>
+        <text x="108" y="172" fill="#0D9488" font-family="sans-serif" font-size="13" font-weight="bold">r⊥ = r sin θ</text>
+        <text x="315" y="172" fill="#475569" font-family="sans-serif" font-size="12">F বলের ক্রিয়ারেখা</text>
+      </svg>
+      <div class="diagram-caption">চিত্র ২: \(O\) বিন্দুর সাপেক্ষে টর্ক \(F\,r_{\perp}\)-এর সমান, যেখানে \(r_{\perp} = r\sin\theta\) হলো বলের বাহু।</div>
+    </div>
+
+    <h3>৩.৩ কৌণিক ভরবেগ ও এর সংরক্ষণ সূত্র</h3>
+    <p>\(O\) বিন্দুর সাপেক্ষে \(\vec{r}\) অবস্থানে থাকা \(\vec{p} = m\vec{v}\) রৈখিক ভরবেগবিশিষ্ট একটি কণার <strong>কৌণিক ভরবেগ</strong> \(\vec{L}\) হলো:</p>
+    <div class="formula-box">
+      \[\vec{L} = \vec{r} \times \vec{p} = m(\vec{r} \times \vec{v}), \qquad |\vec{L}| = m v r \sin\theta = m v r_{\perp}\]
+    </div>
+    <p>এর SI একক \(\mathrm{kg\,m^2\,s^{-1}}\)। \(\vec{L} = \vec{r} \times \vec{p}\)-কে সময়ের সাপেক্ষে অবকলন করলে পাওয়া যায় \(\frac{d\vec{L}}{dt} = \vec{\tau}\)। বহু-কণা সংস্থার ক্ষেত্রে অভ্যন্তরীণ টর্কগুলো জোড়ায় জোড়ায় পরস্পরকে প্রশমিত করে, ফলে নিউটনের দ্বিতীয় গতিসূত্রের ঘূর্ণন রূপ পাওয়া যায়:</p>
+    <div class="formula-box">
+      \[\vec{\tau}_e = \frac{d\vec{L}}{dt}\]
+    </div>
+    <p>একটি স্থির অক্ষ (বা প্রতিসাম্য অক্ষ) সাপেক্ষে \(I\) জড়তা ভ্রামকবিশিষ্ট দৃঢ় বস্তু \(\omega\) কৌণিক বেগে ঘুরলে:</p>
+    <div class="formula-box">
+      \[L = I\omega\]
+    </div>
+    <p><strong>কৌণিক ভরবেগের সংরক্ষণ সূত্র:</strong> কোনো অক্ষ বা বিন্দুর সাপেক্ষে লব্ধি বাহ্যিক টর্ক শূন্য হলে (\(\vec{\tau}_e = \vec{0}\)), মোট কৌণিক ভরবেগ \(\vec{L}\) ধ্রুবক থাকে:</p>
+    <div class="formula-box">
+      \[\vec{\tau}_e = \vec{0} \implies I_1 \omega_1 = I_2 \omega_2\]
+      <p>(ওই অক্ষের সাপেক্ষে \(\vec{L}\) ধ্রুবক থাকে)</p>
+    </div>
+    <p><strong>গুরুত্বপূর্ণ প্রয়োগসমূহ:</strong></p>
+    <ul>
+      <li><strong>আইস স্কেটার বা ডাইভার:</strong> হাত ভেতরের দিকে গুটিয়ে নিলে জড়তা ভ্রামক \(I\) কমে যায়, ফলে \(I\omega\) ধ্রুবক রাখতে কৌণিক বেগ \(\omega\) বৃদ্ধি পায় (এক্ষেত্রে অভ্যন্তরীণ পেশিজ কার্যের ফলে ঘূর্ণন গতিশক্তি \(K_r = \frac{L^2}{2I}\) বৃদ্ধি পায়)।</li>
+      <li><strong>গ্রহের গতি (কেপলারের দ্বিতীয় সূত্র):</strong> সূর্যের মহাকর্ষীয় বল সূর্যের মধ্য দিয়ে যায়, তাই \(\vec{\tau} = \vec{0}\) এবং কৌণিক ভরবেগ সংরক্ষিত থাকে, যার ফলে ক্ষেত্রফল বেগ \(\frac{dA}{dt} = \frac{L}{2m}\) ধ্রুবক হয়।</li>
+      <li><strong>অস্থিতিস্থাপক ঘূর্ণন সংঘর্ষ:</strong> ঘূর্ণায়মান চাকতির ওপর কোনো ভর ফেলা হলে বা কব্জাবদ্ধ দণ্ডে গুলি আঘাত করলে কব্জার সাপেক্ষে কৌণিক ভরবেগ সংরক্ষিত থাকে (\(L_i = L_f\))।</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CONCEPT 3 -->
+<section id="sec-c3">
+  <h2>4. Moment of Inertia, Radius of Gyration, and Axes Theorems / জড়তা ভ্রামক, চক্রগতির ব্যাসার্ধ ও অক্ষ উপপাদ্যসমূহ</h2>
+
+  <div class="lang-block" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-tag">English</span>
+    <h3>4.1 Moment of Inertia and Radius of Gyration</h3>
+    <p>In linear motion, mass \(m\) measures inertia (resistance to linear acceleration). In rotational motion about a given axis, the resistance to angular acceleration is measured by the <strong>moment of inertia</strong> \(I\):</p>
+    <div class="formula-box">
+      <p>Discrete system: \[I = \sum_{i=1}^{n} m_i r_i^2\]</p>
+      <p>Continuous system: \[I = \int r^2\,dm\]</p>
+    </div>
+    <p>where \(r_i\) is the perpendicular distance of mass \(m_i\) from the axis of rotation. Its SI unit is \(\mathrm{kg\,m^2}\). Unlike mass, \(I\) is a scalar that depends on both the total mass and how that mass is distributed relative to the chosen axis.</p>
+    <p>The <strong>radius of gyration</strong> \(k\) of a body of mass \(M\) about a given axis is the perpendicular distance from the axis at which the entire mass could be concentrated without changing the moment of inertia:</p>
+    <div class="formula-box">
+      \[I = M k^2 \implies k = \sqrt{\frac{I}{M}}\]
+    </div>
+
+    <h3>4.2 Moments of Inertia of Simple Geometrical Objects</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Uniform Object (Mass \(M\))</th>
+          <th>Axis of Rotation</th>
+          <th>Moment of Inertia (\(I\))</th>
+          <th>Radius of Gyration (\(k\))</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Thin rod of length \(L\)</td>
+          <td>Through COM, \(\perp\) to length</td>
+          <td>\(\frac{1}{12}ML^2\)</td>
+          <td>\(\frac{L}{\sqrt{12}}\)</td>
+        </tr>
+        <tr>
+          <td>Thin rod of length \(L\)</td>
+          <td>Through one end, \(\perp\) to length</td>
+          <td>\(\frac{1}{3}ML^2\)</td>
+          <td>\(\frac{L}{\sqrt{3}}\)</td>
+        </tr>
+        <tr>
+          <td>Circular ring of radius \(R\)</td>
+          <td>Through centre, \(\perp\) to plane</td>
+          <td>\(MR^2\)</td>
+          <td>\(R\)</td>
+        </tr>
+        <tr>
+          <td>Circular ring of radius \(R\)</td>
+          <td>Along any diameter</td>
+          <td>\(\frac{1}{2}MR^2\)</td>
+          <td>\(\frac{R}{\sqrt{2}}\)</td>
+        </tr>
+        <tr>
+          <td>Circular disc of radius \(R\)</td>
+          <td>Through centre, \(\perp\) to plane</td>
+          <td>\(\frac{1}{2}MR^2\)</td>
+          <td>\(\frac{R}{\sqrt{2}}\)</td>
+        </tr>
+        <tr>
+          <td>Circular disc of radius \(R\)</td>
+          <td>Along any diameter</td>
+          <td>\(\frac{1}{4}MR^2\)</td>
+          <td>\(\frac{R}{2}\)</td>
+        </tr>
+        <tr>
+          <td>Hollow cylinder of radius \(R\)</td>
+          <td>Own geometric symmetry axis</td>
+          <td>\(MR^2\)</td>
+          <td>\(R\)</td>
+        </tr>
+        <tr>
+          <td>Solid cylinder of radius \(R\)</td>
+          <td>Own geometric symmetry axis</td>
+          <td>\(\frac{1}{2}MR^2\)</td>
+          <td>\(\frac{R}{\sqrt{2}}\)</td>
+        </tr>
+        <tr>
+          <td>Hollow sphere (thin shell) of radius \(R\)</td>
+          <td>Along any diameter</td>
+          <td>\(\frac{2}{3}MR^2\)</td>
+          <td>\(\sqrt{\frac{2}{3}}\,R\)</td>
+        </tr>
+        <tr>
+          <td>Solid sphere of radius \(R\)</td>
+          <td>Along any diameter</td>
+          <td>\(\frac{2}{5}MR^2\)</td>
+          <td>\(\sqrt{\frac{2}{5}}\,R\)</td>
+        </tr>
+        <tr>
+          <td>Rectangular lamina (\(a \times b\))</td>
+          <td>Through COM, \(\perp\) to plane</td>
+          <td>\(\frac{1}{12}M(a^2 + b^2)\)</td>
+          <td>\(\sqrt{\frac{a^2 + b^2}{12}}\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>4.3 Parallel and Perpendicular Axes Theorems</h3>
+    <p><strong>1. Parallel Axes Theorem (valid for any 2D or 3D body):</strong> If \(I_c\) is the moment of inertia about an axis passing through the centre of mass, then the moment of inertia \(I\) about any parallel axis at a perpendicular distance \(d\) is:</p>
+    <div class="formula-box">
+      \[I = I_c + M d^2\]
+    </div>
+    <p><em>Critical condition:</em> One of the two parallel axes <strong>must pass through the COM</strong>. Thus, \(I_c\) is always the minimum moment of inertia among all parallel axes.</p>
+
+    <p><strong>2. Perpendicular Axes Theorem (valid ONLY for planar/lamina bodies):</strong> For a flat lamina lying in the \(x\)-\(y\) plane, if \(I_x\) and \(I_y\) are moments of inertia about two mutually perpendicular axes in the plane of the lamina intersecting at \(O\), then the moment of inertia \(I_z\) about the axis through \(O\) perpendicular to the plane is:</p>
+    <div class="formula-box">
+      \[I_z = I_x + I_y\]
+    </div>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 540 180" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Parallel and Perpendicular Axes Theorems">
+        <rect x="25" y="15" width="230" height="150" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <text x="140" y="34" text-anchor="middle" fill="#0F172A" font-family="sans-serif" font-size="12" font-weight="bold">Parallel Axes Theorem (3D/2D)</text>
+        <ellipse cx="140" cy="95" rx="70" ry="38" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+        <line x1="140" y1="45" x2="140" y2="145" stroke="#DC2626" stroke-width="2"/>
+        <circle cx="140" cy="95" r="3.5" fill="#DC2626"/>
+        <text x="148" y="60" fill="#DC2626" font-family="sans-serif" font-size="12" font-weight="bold">I_c (COM)</text>
+        <line x1="190" y1="45" x2="190" y2="145" stroke="#0D9488" stroke-width="2"/>
+        <text x="196" y="60" fill="#0D9488" font-family="sans-serif" font-size="12" font-weight="bold">I</text>
+        <line x1="140" y1="115" x2="190" y2="115" stroke="#1E293B" stroke-width="1.5"/>
+        <text x="165" y="129" text-anchor="middle" fill="#1E293B" font-family="sans-serif" font-size="12">d</text>
+
+        <rect x="285" y="15" width="230" height="150" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <text x="400" y="34" text-anchor="middle" fill="#0F172A" font-family="sans-serif" font-size="12" font-weight="bold">Perpendicular Axes (Planar Only)</text>
+        <polygon points="335,120 435,120 475,80 375,80" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+        <circle cx="405" cy="100" r="3.5" fill="#1E293B"/>
+        <line x1="405" y1="100" x2="480" y2="100" stroke="#2563EB" stroke-width="2"/>
+        <text x="485" y="104" fill="#2563EB" font-family="sans-serif" font-size="12" font-weight="bold">x</text>
+        <line x1="405" y1="100" x2="445" y2="62" stroke="#2563EB" stroke-width="2"/>
+        <text x="450" y="62" fill="#2563EB" font-family="sans-serif" font-size="12" font-weight="bold">y</text>
+        <line x1="405" y1="100" x2="405" y2="45" stroke="#DC2626" stroke-width="2"/>
+        <text x="412" y="52" fill="#DC2626" font-family="sans-serif" font-size="12" font-weight="bold">z</text>
+      </svg>
+      <div class="diagram-caption">Figure 3: Parallel axes theorem (\(I = I_c + Md^2\)) and perpendicular axes theorem (\(I_z = I_x + I_y\)).</div>
+    </div>
+    <div class="note-box">
+      <strong>Common Trap:</strong> Never apply the perpendicular axes theorem to a 3D body like a sphere or solid cylinder! For instance, for a solid sphere, \(I_x = I_y = I_z = \frac{2}{5}MR^2\), so \(I_z \neq I_x + I_y\).
+    </div>
+  </div>
+
+  <div class="lang-block bn-block" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="bengali" data-syllabus-items="3">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <h3>৪.১ জড়তা ভ্রামক ও চক্রগতির ব্যাসার্ধ</h3>
+    <p>রৈখিক গতিতে ভর \(m\) যেমন রৈখিক ত্বরণের বিরুদ্ধে জাড্য পরিমাপ করে, তেমনি একটি নির্দিষ্ট অক্ষের সাপেক্ষে ঘূর্ণন গতিতে কৌণিক ত্বরণের বিরুদ্ধে জাড্য পরিমাপ করে <strong>জড়তা ভ্রামক (Moment of Inertia)</strong> \(I\):</p>
+    <div class="formula-box">
+      <p>বিচ্ছিন্ন সংস্থার ক্ষেত্রে: \[I = \sum_{i=1}^{n} m_i r_i^2\]</p>
+      <p>নিরবচ্ছিন্ন বস্তুর ক্ষেত্রে: \[I = \int r^2\,dm\]</p>
+    </div>
+    <p>এখানে \(r_i\) হলো ঘূর্ণন অক্ষ থেকে \(m_i\) ভরের লম্ব দূরত্ব। এর SI একক \(\mathrm{kg\,m^2}\)। ভরের মতো কেবল মোট ভরের ওপর নয়, ঘূর্ণন অক্ষের সাপেক্ষে ভরের বণ্টনের ওপরও \(I\) নির্ভর করে।</p>
+    <p>কোনো অক্ষের সাপেক্ষে \(M\) ভরের একটি বস্তুর <strong>চক্রগতির ব্যাসার্ধ (Radius of Gyration)</strong> \(k\) হলো অক্ষ থেকে সেই লম্ব দূরত্ব যেখানে বস্তুটির সমগ্র ভর কেন্দ্রীভূত কল্পনা করলে জড়তা ভ্রামকের মান অপরিবর্তিত থাকে:</p>
+    <div class="formula-box">
+      \[I = M k^2 \implies k = \sqrt{\frac{I}{M}}\]
+    </div>
+
+    <h3>৪.২ কয়েকটি সুষম জ্যামিতিক বস্তুর জড়তা ভ্রামক</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>সুষম বস্তু (মোট ভর \(M\))</th>
+          <th>ঘূর্ণন অক্ষ</th>
+          <th>জড়তা ভ্রামক (\(I\))</th>
+          <th>চক্রগতির ব্যাসার্ধ (\(k\))</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>\(L\) দৈর্ঘ্যের সরু দণ্ড</td>
+          <td>ভরকেন্দ্রগামী ও দৈর্ঘ্যের লম্ব</td>
+          <td>\(\frac{1}{12}ML^2\)</td>
+          <td>\(\frac{L}{\sqrt{12}}\)</td>
+        </tr>
+        <tr>
+          <td>\(L\) দৈর্ঘ্যের সরু দণ্ড</td>
+          <td>এক প্রান্তগামী ও দৈর্ঘ্যের লম্ব</td>
+          <td>\(\frac{1}{3}ML^2\)</td>
+          <td>\(\frac{L}{\sqrt{3}}\)</td>
+        </tr>
+        <tr>
+          <td>\(R\) ব্যাসার্ধের বৃত্তাকার বলয়</td>
+          <td>কেন্দ্রগামী ও তলের লম্ব</td>
+          <td>\(MR^2\)</td>
+          <td>\(R\)</td>
+        </tr>
+        <tr>
+          <td>\(R\) ব্যাসার্ধের বৃত্তাকার বলয়</td>
+          <td>যেকোনো ব্যাস বরাবর</td>
+          <td>\(\frac{1}{2}MR^2\)</td>
+          <td>\(\frac{R}{\sqrt{2}}\)</td>
+        </tr>
+        <tr>
+          <td>\(R\) ব্যাসার্ধের বৃত্তাকার চাকতি</td>
+          <td>কেন্দ্রগামী ও তলের লম্ব</td>
+          <td>\(\frac{1}{2}MR^2\)</td>
+          <td>\(\frac{R}{\sqrt{2}}\)</td>
+        </tr>
+        <tr>
+          <td>\(R\) ব্যাসার্ধের বৃত্তাকার চাকতি</td>
+          <td>যেকোনো ব্যাস বরাবর</td>
+          <td>\(\frac{1}{4}MR^2\)</td>
+          <td>\(\frac{R}{2}\)</td>
+        </tr>
+        <tr>
+          <td>\(R\) ব্যাসার্ধের ফাঁপা চোঙ</td>
+          <td>নিজস্ব জ্যামিতিক প্রতিসাম্য অক্ষ</td>
+          <td>\(MR^2\)</td>
+          <td>\(R\)</td>
+        </tr>
+        <tr>
+          <td>\(R\) ব্যাসার্ধের নিরেট চোঙ</td>
+          <td>নিজস্ব জ্যামিতিক প্রতিসাম্য অক্ষ</td>
+          <td>\(\frac{1}{2}MR^2\)</td>
+          <td>\(\frac{R}{\sqrt{2}}\)</td>
+        </tr>
+        <tr>
+          <td>\(R\) ব্যাসার্ধের ফাঁপা গোলক</td>
+          <td>যেকোনো ব্যাস বরাবর</td>
+          <td>\(\frac{2}{3}MR^2\)</td>
+          <td>\(\sqrt{\frac{2}{3}}\,R\)</td>
+        </tr>
+        <tr>
+          <td>\(R\) ব্যাসার্ধের নিরেট গোলক</td>
+          <td>যেকোনো ব্যাস বরাবর</td>
+          <td>\(\frac{2}{5}MR^2\)</td>
+          <td>\(\sqrt{\frac{2}{5}}\,R\)</td>
+        </tr>
+        <tr>
+          <td>আয়তাকার পাত (\(a \times b\))</td>
+          <td>ভরকেন্দ্রগামী ও তলের লম্ব</td>
+          <td>\(\frac{1}{12}M(a^2 + b^2)\)</td>
+          <td>\(\sqrt{\frac{a^2 + b^2}{12}}\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>৪.৩ সমান্তরাল ও লম্ব অক্ষ উপপাদ্য</h3>
+    <p><strong>১. সমান্তরাল অক্ষ উপপাদ্য (যেকোনো 2D বা 3D বস্তুর জন্য প্রযোজ্য):</strong> ভরকেন্দ্রগামী অক্ষের সাপেক্ষে জড়তা ভ্রামক \(I_c\) হলে, তার থেকে \(d\) লম্ব দূরত্বে অবস্থিত যেকোনো সমান্তরাল অক্ষের সাপেক্ষে জড়তা ভ্রামক \(I\) হবে:</p>
+    <div class="formula-box">
+      \[I = I_c + M d^2\]
+    </div>
+    <p><em>আবশ্যিক শর্ত:</em> সমান্তরাল অক্ষ দুটির একটিকে <strong>অবশ্যই ভরকেন্দ্রগামী হতে হবে</strong>। তাই সমস্ত সমান্তরাল অক্ষের মধ্যে \(I_c\)-এর মান সর্বনিম্ন হয়।</p>
+
+    <p><strong>২. লম্ব অক্ষ উপপাদ্য (শুধুমাত্র সমতল পাতের জন্য প্রযোজ্য):</strong> \(x\)-\(y\) সমতলে অবস্থিত কোনো পাতলা পাতের তলে পরস্পর লম্ব দুটি অক্ষ (\(x\) ও \(y\), যারা \(O\) বিন্দুতে ছেদ করে) সাপেক্ষে জড়তা ভ্রামক \(I_x\) ও \(I_y\) হলে, \(O\) বিন্দুগামী ও তলের সাথে লম্ব \(z\)-অক্ষের সাপেক্ষে জড়তা ভ্রামক \(I_z\) হবে:</p>
+    <div class="formula-box">
+      \[I_z = I_x + I_y\]
+    </div>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 540 180" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="সমান্তরাল ও লম্ব অক্ষ উপপাদ্য">
+        <rect x="25" y="15" width="230" height="150" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <text x="140" y="34" text-anchor="middle" fill="#0F172A" font-family="sans-serif" font-size="12" font-weight="bold">সমান্তরাল অক্ষ উপপাদ্য (3D/2D)</text>
+        <ellipse cx="140" cy="95" rx="70" ry="38" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+        <line x1="140" y1="45" x2="140" y2="145" stroke="#DC2626" stroke-width="2"/>
+        <circle cx="140" cy="95" r="3.5" fill="#DC2626"/>
+        <text x="148" y="60" fill="#DC2626" font-family="sans-serif" font-size="11" font-weight="bold">I_c (ভরকেন্দ্র)</text>
+        <line x1="190" y1="45" x2="190" y2="145" stroke="#0D9488" stroke-width="2"/>
+        <text x="196" y="60" fill="#0D9488" font-family="sans-serif" font-size="12" font-weight="bold">I</text>
+        <line x1="140" y1="115" x2="190" y2="115" stroke="#1E293B" stroke-width="1.5"/>
+        <text x="165" y="129" text-anchor="middle" fill="#1E293B" font-family="sans-serif" font-size="12">d</text>
+
+        <rect x="285" y="15" width="230" height="150" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <text x="400" y="34" text-anchor="middle" fill="#0F172A" font-family="sans-serif" font-size="12" font-weight="bold">লম্ব অক্ষ উপপাদ্য (কেবল সমতল পাত)</text>
+        <polygon points="335,120 435,120 475,80 375,80" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+        <circle cx="405" cy="100" r="3.5" fill="#1E293B"/>
+        <line x1="405" y1="100" x2="480" y2="100" stroke="#2563EB" stroke-width="2"/>
+        <text x="485" y="104" fill="#2563EB" font-family="sans-serif" font-size="12" font-weight="bold">x</text>
+        <line x1="405" y1="100" x2="445" y2="62" stroke="#2563EB" stroke-width="2"/>
+        <text x="450" y="62" fill="#2563EB" font-family="sans-serif" font-size="12" font-weight="bold">y</text>
+        <line x1="405" y1="100" x2="405" y2="45" stroke="#DC2626" stroke-width="2"/>
+        <text x="412" y="52" fill="#DC2626" font-family="sans-serif" font-size="12" font-weight="bold">z</text>
+      </svg>
+      <div class="diagram-caption">চিত্র ৩: সমান্তরাল অক্ষ উপপাদ্য (\(I = I_c + Md^2\)) এবং লম্ব অক্ষ উপপাদ্য (\(I_z = I_x + I_y\))।</div>
+    </div>
+    <div class="note-box">
+      <strong>সতর্কতা:</strong> গোলক বা নিরেট চোঙের মতো ত্রিমাত্রিক (3D) বস্তুতে কখনোই লম্ব অক্ষ উপপাদ্য প্রয়োগ করবেন না! যেমন, নিরেট গোলকের ক্ষেত্রে \(I_x = I_y = I_z = \frac{2}{5}MR^2\), তাই \(I_z \neq I_x + I_y\)।
+    </div>
+  </div>
+</section>
+
+<!-- CONCEPT 4 -->
+<section id="sec-c4">
+  <h2>5. Equilibrium of Rigid Bodies, Rotational Equations, and Linear–Rotational Analogy / দৃঢ় বস্তুর সাম্যাবস্থা, ঘূর্ণন সমীকরণ ও রৈখিক-ঘূর্ণন তুলনা</h2>
+
+  <div class="lang-block" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="4">
+    <span class="lang-tag">English</span>
+    <h3>5.1 Equilibrium of Rigid Bodies</h3>
+    <p>A rigid body is in <strong>mechanical equilibrium</strong> when both its linear momentum and angular momentum remain constant in time. For static equilibrium (body at rest), two independent vector conditions must hold:</p>
+    <div class="formula-box">
+      <p>Translational equilibrium: \[\sum \vec{F}_e = \vec{0}\]</p>
+      <p>Rotational equilibrium: \[\sum \vec{\tau}_e = \vec{0}\]</p>
+    </div>
+    <p>If \(\sum \vec{F}_e = \vec{0}\), then the net external torque is independent of the choice of origin. Therefore, choosing a pivot where unknown reaction forces pass reduces algebra significantly.</p>
+
+    <h3>5.2 Equations of Rotational Motion and Rolling Dynamics</h3>
+    <p>For rotation about a fixed axis with constant angular acceleration \(\alpha\) (initial angular velocity \(\omega_0\)):</p>
+    <div class="formula-box">
+      \[\omega = \omega_0 + \alpha t, \qquad \theta = \omega_0 t + \frac{1}{2}\alpha t^2, \qquad \omega^2 = \omega_0^2 + 2\alpha\theta\]
+    </div>
+    <p>The dynamical equation, rotational kinetic energy \(K_r\), work \(W\), and instantaneous power \(P\) are:</p>
+    <div class="formula-box">
+      \[\tau_e = I\alpha, \qquad K_r = \frac{1}{2}I\omega^2 = \frac{L^2}{2I}, \qquad dW = \tau\,d\theta, \qquad P = \tau\omega\]
+    </div>
+    <p><strong>Combined Translation and Pure Rolling:</strong> For a symmetric round body (radius \(R\), radius of gyration \(k\) about COM) rolling without slipping on a stationary surface, \(v_c = \omega R\) and \(a_c = \alpha R\). Total kinetic energy is:</p>
+    <div class="formula-box">
+      \[K = \frac{1}{2}M v_c^2 + \frac{1}{2}I_c \omega^2 = \frac{1}{2}M v_c^2\left(1 + \frac{k^2}{R^2}\right)\]
+    </div>
+    <p>Rolling without slipping from rest down an incline of angle \(\theta\) and vertical height \(h\) gives acceleration \(a_c\) and bottom speed \(v_c\):</p>
+    <div class="formula-box">
+      \[a_c = \frac{g\sin\theta}{1 + k^2/R^2}, \qquad v_c = \sqrt{\frac{2gh}{1 + k^2/R^2}}\]
+    </div>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 540 175" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rigid body rolling on an incline">
+        <polygon points="80,150 450,150 450,40" fill="#F1F5F9" stroke="#1E293B" stroke-width="2"/>
+        <path d="M 135 150 A 55 55 0 0 0 132 134" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+        <text x="148" y="143" fill="#1E293B" font-family="sans-serif" font-size="13">θ</text>
+        <circle cx="300" cy="68" r="24" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.5"/>
+        <circle cx="300" cy="68" r="3" fill="#1E293B"/>
+        <line x1="300" y1="68" x2="300" y2="128" stroke="#DC2626" stroke-width="2"/>
+        <polygon points="300,128 296,120 304,120" fill="#DC2626"/>
+        <text x="312" y="126" fill="#DC2626" font-family="sans-serif" font-size="12" font-weight="bold">Mg</text>
+        <line x1="307" y1="91" x2="293" y2="45" stroke="#0D9488" stroke-width="2"/>
+        <polygon points="293,45 291,54 299,51" fill="#0D9488"/>
+        <text x="276" y="42" fill="#0D9488" font-family="sans-serif" font-size="12" font-weight="bold">N</text>
+        <line x1="307" y1="91" x2="345" y2="79" stroke="#D97706" stroke-width="2"/>
+        <polygon points="345,79 336,78 339,86" fill="#D97706"/>
+        <text x="350" y="80" fill="#D97706" font-family="sans-serif" font-size="12" font-weight="bold">f_s</text>
+      </svg>
+      <div class="diagram-caption">Figure 4: Forces acting on a round rigid body rolling without slipping down an inclined plane.</div>
+    </div>
+
+    <h3>5.3 Comparison of Linear and Rotational Motions</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Linear Motion Quantity</th>
+          <th>Rotational Motion Analogue (Fixed Axis)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Displacement \(x\)</td>
+          <td>Angular displacement \(\theta\)</td>
+        </tr>
+        <tr>
+          <td>Velocity \(v = \frac{dx}{dt}\)</td>
+          <td>Angular velocity \(\omega = \frac{d\theta}{dt}\)</td>
+        </tr>
+        <tr>
+          <td>Acceleration \(a = \frac{dv}{dt}\)</td>
+          <td>Angular acceleration \(\alpha = \frac{d\omega}{dt}\)</td>
+        </tr>
+        <tr>
+          <td>Mass \(m\)</td>
+          <td>Moment of inertia \(I\)</td>
+        </tr>
+        <tr>
+          <td>Linear momentum \(p = mv\)</td>
+          <td>Angular momentum \(L = I\omega\)</td>
+        </tr>
+        <tr>
+          <td>Force \(F = ma = \frac{dp}{dt}\)</td>
+          <td>Torque \(\tau = I\alpha = \frac{dL}{dt}\)</td>
+        </tr>
+        <tr>
+          <td>Kinetic energy \(K = \frac{1}{2}mv^2\)</td>
+          <td>Rotational kinetic energy \(K_r = \frac{1}{2}I\omega^2\)</td>
+        </tr>
+        <tr>
+          <td>Work \(W = \int F\,dx\), Power \(P = Fv\)</td>
+          <td>Work \(W = \int \tau\,d\theta\), Power \(P = \tau\omega\)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="lang-block bn-block" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="bengali" data-syllabus-items="4">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <h3>৫.১ দৃঢ় বস্তুর সাম্যাবস্থা</h3>
+    <p>কোনো দৃঢ় বস্তুর রৈখিক ভরবেগ ও কৌণিক ভরবেগ উভয়ই সময়ের সাথে ধ্রুবক থাকলে বস্তুটি <strong>যান্ত্রিক সাম্যাবস্থায়</strong> আছে বলা হয়। স্থিতিসাম্যের (বস্তু স্থির অবস্থায় থাকলে) জন্য দুটি স্বতন্ত্র ভেক্টর শর্ত পূরণ হওয়া আবশ্যক:</p>
+    <div class="formula-box">
+      <p>রৈখিক সাম্যাবস্থা: \[\sum \vec{F}_e = \vec{0}\]</p>
+      <p>ঘূর্ণন সাম্যাবস্থা: \[\sum \vec{\tau}_e = \vec{0}\]</p>
+    </div>
+    <p>যদি \(\sum \vec{F}_e = \vec{0}\) হয়, তবে লব্ধি বাহ্যিক টর্ক মূলবিন্দুর অবস্থানের ওপর নির্ভর করে না। তাই অজানা প্রতিক্রিয়া বল যে বিন্দু দিয়ে যায়, সেই বিন্দুকে অক্ষ হিসেবে ধরলে গণনা অনেক সহজ হয়।</p>
+
+    <h3>৫.২ ঘূর্ণন গতির সমীকরণ ও গড়ানো গতি</h3>
+    <p>প্রাথমিক কৌণিক বেগ \(\omega_0\) এবং সুষম কৌণিক ত্বরণ \(\alpha\) নিয়ে স্থির অক্ষের সাপেক্ষে ঘূর্ণনের সমীকরণসমূহ:</p>
+    <div class="formula-box">
+      \[\omega = \omega_0 + \alpha t, \qquad \theta = \omega_0 t + \frac{1}{2}\alpha t^2, \qquad \omega^2 = \omega_0^2 + 2\alpha\theta\]
+    </div>
+    <p>গতিশীল সমীকরণ, ঘূর্ণন গতিশক্তি \(K_r\), কার্য \(W\) এবং তাৎক্ষণিক ক্ষমতা \(P\) হলো:</p>
+    <div class="formula-box">
+      \[\tau_e = I\alpha, \qquad K_r = \frac{1}{2}I\omega^2 = \frac{L^2}{2I}, \qquad dW = \tau\,d\theta, \qquad P = \tau\omega\]
+    </div>
+    <p><strong>চলন ও বিশুদ্ধ গড়ানোর (Pure Rolling) সমন্বয়:</strong> একটি স্থির তলের ওপর \(R\) ব্যাসার্ধের প্রতিসম গোলাকার বস্তু (ভরকেন্দ্রের সাপেক্ষে চক্রগতির ব্যাসার্ধ \(k\)) পিছলে না গিয়ে গড়ালে \(v_c = \omega R\) এবং \(a_c = \alpha R\) হয়। মোট গতিশক্তি:</p>
+    <div class="formula-box">
+      \[K = \frac{1}{2}M v_c^2 + \frac{1}{2}I_c \omega^2 = \frac{1}{2}M v_c^2\left(1 + \frac{k^2}{R^2}\right)\]
+    </div>
+    <p>\(\theta\) নতিকোণের ও \(h\) উল্লম্ব উচ্চতার নততল বেয়ে স্থিরাবস্থা থেকে পিছলে না গিয়ে গড়ালে ত্বরণ \(a_c\) ও পাদদেশে বেগ \(v_c\) হয়:</p>
+    <div class="formula-box">
+      \[a_c = \frac{g\sin\theta}{1 + k^2/R^2}, \qquad v_c = \sqrt{\frac{2gh}{1 + k^2/R^2}}\]
+    </div>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 540 175" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="নততলে গড়ানো দৃঢ় বস্তু">
+        <polygon points="80,150 450,150 450,40" fill="#F1F5F9" stroke="#1E293B" stroke-width="2"/>
+        <path d="M 135 150 A 55 55 0 0 0 132 134" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+        <text x="148" y="143" fill="#1E293B" font-family="sans-serif" font-size="13">θ</text>
+        <circle cx="300" cy="68" r="24" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.5"/>
+        <circle cx="300" cy="68" r="3" fill="#1E293B"/>
+        <line x1="300" y1="68" x2="300" y2="128" stroke="#DC2626" stroke-width="2"/>
+        <polygon points="300,128 296,120 304,120" fill="#DC2626"/>
+        <text x="312" y="126" fill="#DC2626" font-family="sans-serif" font-size="12" font-weight="bold">Mg</text>
+        <line x1="307" y1="91" x2="293" y2="45" stroke="#0D9488" stroke-width="2"/>
+        <polygon points="293,45 291,54 299,51" fill="#0D9488"/>
+        <text x="276" y="42" fill="#0D9488" font-family="sans-serif" font-size="12" font-weight="bold">N</text>
+        <line x1="307" y1="91" x2="345" y2="79" stroke="#D97706" stroke-width="2"/>
+        <polygon points="345,79 336,78 339,86" fill="#D97706"/>
+        <text x="350" y="80" fill="#D97706" font-family="sans-serif" font-size="12" font-weight="bold">f_s</text>
+      </svg>
+      <div class="diagram-caption">চিত্র ৪: নততল বেয়ে পিছলে না গিয়ে গড়ানো গোলাকার দৃঢ় বস্তুর ওপর ক্রিয়াশীল বলসমূহ।</div>
+    </div>
+
+    <h3>৫.৩ রৈখিক ও ঘূর্ণন গতির তুলনা</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>রৈখিক গতির রাশি</th>
+          <th>ঘূর্ণন গতির অনুরূপ রাশি (স্থির অক্ষ)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>সরণ \(x\)</td>
+          <td>কৌণিক সরণ \(\theta\)</td>
+        </tr>
+        <tr>
+          <td>বেগ \(v = \frac{dx}{dt}\)</td>
+          <td>কৌণিক বেগ \(\omega = \frac{d\theta}{dt}\)</td>
+        </tr>
+        <tr>
+          <td>ত্বরণ \(a = \frac{dv}{dt}\)</td>
+          <td>কৌণিক ত্বরণ \(\alpha = \frac{d\omega}{dt}\)</td>
+        </tr>
+        <tr>
+          <td>ভর \(m\)</td>
+          <td>জড়তা ভ্রামক \(I\)</td>
+        </tr>
+        <tr>
+          <td>রৈখিক ভরবেগ \(p = mv\)</td>
+          <td>কৌণিক ভরবেগ \(L = I\omega\)</td>
+        </tr>
+        <tr>
+          <td>বল \(F = ma = \frac{dp}{dt}\)</td>
+          <td>টর্ক \(\tau = I\alpha = \frac{dL}{dt}\)</td>
+        </tr>
+        <tr>
+          <td>গতিশক্তি \(K = \frac{1}{2}mv^2\)</td>
+          <td>ঘূর্ণন গতিশক্তি \(K_r = \frac{1}{2}I\omega^2\)</td>
+        </tr>
+        <tr>
+          <td>কার্য \(W = \int F\,dx\), ক্ষমতা \(P = Fv\)</td>
+          <td>কার্য \(W = \int \tau\,d\theta\), ক্ষমতা \(P = \tau\omega\)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- WORKED EXAMPLES SECTION -->
+<section id="sec-examples">
+  <h2>6. Worked Examples / সমাধানসহ উদাহরণ</h2>
+
+  <!-- Example 1 -->
+  <div class="example-card" data-tutorial-kind="example" data-tutorial-id="ex1" data-tutorial-language="english">
+    <span class="lang-tag">English</span>
+    <h3>Example 1: Locating the Centre of Mass of a Two-Particle System and an L-Shaped Lamina</h3>
+    <p><strong>Problem:</strong> (a) Two particles of masses \(2\,\mathrm{kg}\) and \(4\,\mathrm{kg}\) lie on the \(x\)-axis at \(x_1 = 1\,\mathrm{m}\) and \(x_2 = 7\,\mathrm{m}\). Find their COM. (b) An L-shaped uniform lamina is formed by joining three identical squares of side \(2\,\mathrm{m}\) each, with one corner at the origin \((0,0)\) and sides along the \(+x\) and \(+y\) axes (two squares along \(x\) from \(0\) to \(4\,\mathrm{m}\), and one above the first square along \(y\) from \(2\) to \(4\,\mathrm{m}\)). Find the COM coordinates.</p>
+    <p><strong>Solution:</strong></p>
+    <p>(a) Using the two-particle COM formula:</p>
+    \[x_c = \frac{m_1 x_1 + m_2 x_2}{m_1 + m_2} = \frac{2(1) + 4(7)}{2 + 4} = \frac{30}{6} = 5\,\mathrm{m}\]
+    <p>(b) Let each uniform square have mass \(m\). By symmetry, the COM of each square is at its geometric centre: \((1, 1)\,\mathrm{m}\), \((3, 1)\,\mathrm{m}\), and \((1, 3)\,\mathrm{m}\).</p>
+    \[x_c = \frac{m(1) + m(3) + m(1)}{3m} = \frac{5}{3}\,\mathrm{m}, \qquad y_c = \frac{m(1) + m(1) + m(3)}{3m} = \frac{5}{3}\,\mathrm{m}\]
+    <p>Thus, the COM of the L-shaped lamina is at \(\left(\frac{5}{3}\,\mathrm{m}, \frac{5}{3}\,\mathrm{m}\right)\).</p>
+  </div>
+
+  <div class="example-card bn-block" data-tutorial-kind="example" data-tutorial-id="ex1" data-tutorial-language="bengali">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <h3>উদাহরণ ১: দ্বি-কণা সংস্থা ও L-আকৃতির পাতের ভরকেন্দ্র নির্ণয়</h3>
+    <p><strong>প্রশ্ন:</strong> (ক) \(2\,\mathrm{kg}\) এবং \(4\,\mathrm{kg}\) ভরের দুটি কণা \(x\)-অক্ষের ওপর যথাক্রমে \(x_1 = 1\,\mathrm{m}\) এবং \(x_2 = 7\,\mathrm{m}\) অবস্থানে রয়েছে। এদের ভরকেন্দ্র নির্ণয় করো। (খ) \(2\,\mathrm{m}\) বাহুবিশিষ্ট তিনটি অভিন্ন সুষম বর্গক্ষেত্র জুড়ে একটি L-আকৃতির পাত তৈরি করা হলো, যার একটি কোণ মূলবিন্দু \((0,0)\)-তে আছে এবং বাহুগুলো \(+x\) ও \(+y\) অক্ষ বরাবর রয়েছে (\(x\) বরাবর \(0\) থেকে \(4\,\mathrm{m}\) পর্যন্ত দুটি বর্গক্ষেত্র এবং প্রথমটির ওপরে \(y\) বরাবর \(2\) থেকে \(4\,\mathrm{m}\) পর্যন্ত একটি বর্গক্ষেত্র)। পাতটির ভরকেন্দ্রের স্থানাঙ্ক নির্ণয় করো।</p>
+    <p><strong>সমাধান:</strong></p>
+    <p>(ক) দ্বি-কণা ভরকেন্দ্রের সূত্র অনুযায়ী:</p>
+    \[x_c = \frac{m_1 x_1 + m_2 x_2}{m_1 + m_2} = \frac{2(1) + 4(7)}{2 + 4} = \frac{30}{6} = 5\,\mathrm{m}\]
+    <p>(খ) ধরি প্রতিটি সুষম বর্গক্ষেত্রের ভর \(m\)। প্রতিসাম্য অনুসারে, প্রতিটি বর্গক্ষেত্রের ভরকেন্দ্র তার জ্যামিতিক কেন্দ্রে অবস্থিত: \((1, 1)\,\mathrm{m}\), \((3, 1)\,\mathrm{m}\) এবং \((1, 3)\,\mathrm{m}\)।</p>
+    \[x_c = \frac{m(1) + m(3) + m(1)}{3m} = \frac{5}{3}\,\mathrm{m}, \qquad y_c = \frac{m(1) + m(1) + m(3)}{3m} = \frac{5}{3}\,\mathrm{m}\]
+    <p>অতএব, L-আকৃতির পাতটির ভরকেন্দ্র \(\left(\frac{5}{3}\,\mathrm{m}, \frac{5}{3}\,\mathrm{m}\right)\) বিন্দুতে অবস্থিত।</p>
+  </div>
+
+  <!-- Example 2 -->
+  <div class="example-card" data-tutorial-kind="example" data-tutorial-id="ex2" data-tutorial-language="english">
+    <span class="lang-tag">English</span>
+    <h3>Example 2: Stationary Centre of Mass — Man Walking on a Boat</h3>
+    <p><strong>Problem:</strong> A man of mass \(m = 60\,\mathrm{kg}\) stands at one end of a uniform boat of mass \(M = 140\,\mathrm{kg}\) and length \(L = 4\,\mathrm{m}\) floating at rest on still water. Neglecting water resistance, find how far and in which direction the boat shifts when the man walks to the opposite end.</p>
+    <p><strong>Solution:</strong> Since no horizontal external force acts on the (man + boat) system and it starts from rest, the horizontal coordinate of the COM remains fixed: \(M\Delta x_b + m\Delta x_m = 0\).</p>
+    <p>Let the boat shift by distance \(x\) opposite to the man's walking direction (say to the left, so \(\Delta x_b = -x\)). Relative to the water, the man moves forward by \(L - x\) (\(\Delta x_m = L - x\)). Therefore:</p>
+    \[140(-x) + 60(4 - x) = 0 \implies 240 = 200x \implies x = 1.2\,\mathrm{m}\]
+    <p>The boat shifts by \(1.2\,\mathrm{m}\) opposite to the man's motion.</p>
+  </div>
+
+  <div class="example-card bn-block" data-tutorial-kind="example" data-tutorial-id="ex2" data-tutorial-language="bengali">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <h3>উদাহরণ ২: স্থির ভরকেন্দ্র — নৌকার ওপর মানুষের হাঁটা</h3>
+    <p><strong>প্রশ্ন:</strong> স্থির জলে ভাসমান \(M = 140\,\mathrm{kg}\) ভর ও \(L = 4\,\mathrm{m}\) দৈর্ঘ্যের একটি সুষম নৌকার এক প্রান্তে \(m = 60\,\mathrm{kg}\) ভরের একজন মানুষ দাঁড়িয়ে আছেন। জলের বাধা উপেক্ষা করে, মানুষটি নৌকার অপর প্রান্তে হেঁটে গেলে নৌকাটি কোন দিকে এবং কতটা সরবে?</p>
+    <p><strong>সমাধান:</strong> (মানুষ + নৌকা) সংস্থার ওপর অনুভূমিক দিকে কোনো বাহ্যিক বল ক্রিয়া করছে না এবং সংস্থাটি স্থিরাবস্থা থেকে শুরু করেছে; তাই ভরকেন্দ্রের অনুভূমিক অবস্থান অপরিবর্তিত থাকবে: \(M\Delta x_b + m\Delta x_m = 0\)।</p>
+    <p>ধরি, মানুষটির হাঁটার বিপরীত দিকে (বাম দিকে) নৌকাটি \(x\) দূরত্ব সরে গেল (\(\Delta x_b = -x\))। জলের সাপেক্ষে মানুষটি এগোবে \(L - x\) দূরত্ব (\(\Delta x_m = L - x\))। সুতরাং:</p>
+    \[140(-x) + 60(4 - x) = 0 \implies 240 = 200x \implies x = 1.2\,\mathrm{m}\]
+    <p>নৌকাটি মানুষটির গতির বিপরীত দিকে \(1.2\,\mathrm{m}\) সরে যাবে।</p>
+  </div>
+
+  <!-- Example 3 -->
+  <div class="example-card" data-tutorial-kind="example" data-tutorial-id="ex3" data-tutorial-language="english">
+    <span class="lang-tag">English</span>
+    <h3>Example 3: Torque and Angular Acceleration of a Pulley–Block System</h3>
+    <p><strong>Problem:</strong> A light inextensible string is wrapped around a uniform solid disc pulley of mass \(M = 2\,\mathrm{kg}\) and radius \(R = 0.2\,\mathrm{m}\) free to rotate about its horizontal frictionless axis. A block of mass \(m = 4\,\mathrm{kg}\) is attached to the free end and released from rest. Taking \(g = 10\,\mathrm{m\,s^{-2}}\), find the downward acceleration of the block, the angular acceleration of the pulley, and the tension in the string.</p>
+    <p><strong>Solution:</strong> Moment of inertia of the disc pulley: \(I = \frac{1}{2}MR^2 = \frac{1}{2}(2)(0.2)^2 = 0.04\,\mathrm{kg\,m^2}\).</p>
+    <p>For the block: \(mg - T = ma\). For the pulley: \(\tau = TR = I\alpha\). Since the string does not slip, \(a = \alpha R\).</p>
+    <p>Substituting \(T = \frac{I\alpha}{R} = \frac{Ia}{R^2}\) into the block equation:</p>
+    \[mg - \frac{I}{R^2}a = ma \implies a = \frac{mg}{m + I/R^2} = \frac{4 \times 10}{4 + 0.04/0.04} = \frac{40}{5} = 8\,\mathrm{m\,s^{-2}}\]
+    \[\alpha = \frac{a}{R} = \frac{8}{0.2} = 40\,\mathrm{rad\,s^{-2}}, \qquad T = m(g - a) = 4(10 - 8) = 8\,\mathrm{N}\]
+  </div>
+
+  <div class="example-card bn-block" data-tutorial-kind="example" data-tutorial-id="ex3" data-tutorial-language="bengali">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <h3>উদাহরণ ৩: কপিকল-ব্লক সংস্থার টর্ক ও কৌণিক ত্বরণ নির্ণয়</h3>
+    <p><strong>প্রশ্ন:</strong> \(M = 2\,\mathrm{kg}\) ভর ও \(R = 0.2\,\mathrm{m}\) ব্যাসার্ধের একটি সুষম নিরেট চাকতি-আকৃতির কপিকল তার অনুভূমিক ঘর্ষণহীন অক্ষের সাপেক্ষে ঘুরতে পারে। এর গায়ে জড়ানো হালকা অপ্রসার্য সুতার মুক্ত প্রান্তে \(m = 4\,\mathrm{kg}\) ভরের একটি ব্লক বেঁধে স্থিরাবস্থা থেকে ছেড়ে দেওয়া হলো। \(g = 10\,\mathrm{m\,s^{-2}}\) ধরে ব্লকটির নিম্নমুখী ত্বরণ, কপিকলের কৌণিক ত্বরণ এবং সুতার টান নির্ণয় করো।</p>
+    <p><strong>সমাধান:</strong> চাকতি-আকৃতির কপিকলের জড়তা ভ্রামক: \(I = \frac{1}{2}MR^2 = \frac{1}{2}(2)(0.2)^2 = 0.04\,\mathrm{kg\,m^2}\)।</p>
+    <p>ব্লকের গতির সমীকরণ: \(mg - T = ma\)। কপিকলের ঘূর্ণনের সমীকরণ: \(\tau = TR = I\alpha\)। সুতা পিছলে না যাওয়ায় \(a = \alpha R\)।</p>
+    <p>ব্লকের সমীকরণে \(T = \frac{I\alpha}{R} = \frac{Ia}{R^2}\) বসিয়ে পাই:</p>
+    \[mg - \frac{I}{R^2}a = ma \implies a = \frac{mg}{m + I/R^2} = \frac{4 \times 10}{4 + 0.04/0.04} = \frac{40}{5} = 8\,\mathrm{m\,s^{-2}}\]
+    \[\alpha = \frac{a}{R} = \frac{8}{0.2} = 40\,\mathrm{rad\,s^{-2}}, \qquad T = m(g - a) = 4(10 - 8) = 8\,\mathrm{N}\]
+  </div>
+
+  <!-- Example 4 -->
+  <div class="example-card" data-tutorial-kind="example" data-tutorial-id="ex4" data-tutorial-language="english">
+    <span class="lang-tag">English</span>
+    <h3>Example 4: Conservation of Angular Momentum During a Mass Drop</h3>
+    <p><strong>Problem:</strong> A horizontal circular disc of mass \(M = 4\,\mathrm{kg}\) and radius \(R = 0.5\,\mathrm{m}\) rotates freely about its vertical symmetry axis at \(\omega_1 = 10\,\mathrm{rad\,s^{-1}}\). A small putty ball of mass \(m = 1\,\mathrm{kg}\) is dropped gently onto the rim of the disc and sticks to it. Find the final angular velocity \(\omega_2\) and the loss in kinetic energy.</p>
+    <p><strong>Solution:</strong> Initial moment of inertia of the disc: \(I_1 = \frac{1}{2}MR^2 = \frac{1}{2}(4)(0.5)^2 = 0.5\,\mathrm{kg\,m^2}\).</p>
+    <p>After the putty sticks at \(r = R = 0.5\,\mathrm{m}\): \(I_2 = I_1 + mR^2 = 0.5 + 1(0.5)^2 = 0.75\,\mathrm{kg\,m^2}\).</p>
+    <p>Since no external vertical torque acts on the (disc + putty) system, angular momentum is conserved:</p>
+    \[I_1 \omega_1 = I_2 \omega_2 \implies \omega_2 = \frac{0.5 \times 10}{0.75} = \frac{20}{3}\,\mathrm{rad\,s^{-1}} \approx 6.67\,\mathrm{rad\,s^{-1}}\]
+    <p>Loss in kinetic energy: \(\Delta K = \frac{1}{2}I_1\omega_1^2 - \frac{1}{2}I_2\omega_2^2 = \frac{1}{2}(0.5)(10)^2 - \frac{1}{2}(0.75)\left(\frac{20}{3}\right)^2 = 25 - \frac{50}{3} = \frac{25}{3}\,\mathrm{J} \approx 8.33\,\mathrm{J}\).</p>
+  </div>
+
+  <div class="example-card bn-block" data-tutorial-kind="example" data-tutorial-id="ex4" data-tutorial-language="bengali">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <h3>উদাহরণ ৪: ঘূর্ণায়মান চাকতিতে ভর পতনে কৌণিক ভরবেগের সংরক্ষণ</h3>
+    <p><strong>প্রশ্ন:</strong> \(M = 4\,\mathrm{kg}\) ভর ও \(R = 0.5\,\mathrm{m}\) ব্যাসার্ধের একটি অনুভূমিক বৃত্তাকার চাকতি তার উল্লম্ব প্রতিসাম্য অক্ষের সাপেক্ষে \(\omega_1 = 10\,\mathrm{rad\,s^{-1}}\) কৌণিক বেগে অবাধে ঘুরছে। \(m = 1\,\mathrm{kg}\) ভরের একটি ছোট মাটির বল চাকতির কিনারায় আস্তে করে ফেলা হলো এবং সেটি আটকে গেল। চূড়ান্ত কৌণিক বেগ \(\omega_2\) এবং গতিশক্তির হ্রাস নির্ণয় করো।</p>
+    <p><strong>সমাধান:</strong> চাকতির প্রাথমিক জড়তা ভ্রামক: \(I_1 = \frac{1}{2}MR^2 = \frac{1}{2}(4)(0.5)^2 = 0.5\,\mathrm{kg\,m^2}\)।</p>
+    <p>বলটি \(r = R = 0.5\,\mathrm{m}\) দূরত্বে আটকে যাওয়ার পর: \(I_2 = I_1 + mR^2 = 0.5 + 1(0.5)^2 = 0.75\,\mathrm{kg\,m^2}\)।</p>
+    <p>উল্লম্ব অক্ষ বরাবর কোনো বাহ্যিক টর্ক না থাকায় কৌণিক ভরবেগ সংরক্ষিত থাকে:</p>
+    \[I_1 \omega_1 = I_2 \omega_2 \implies \omega_2 = \frac{0.5 \times 10}{0.75} = \frac{20}{3}\,\mathrm{rad\,s^{-1}} \approx 6.67\,\mathrm{rad\,s^{-1}}\]
+    <p>গতিশক্তির হ্রাস: \(\Delta K = \frac{1}{2}I_1\omega_1^2 - \frac{1}{2}I_2\omega_2^2 = \frac{1}{2}(0.5)(10)^2 - \frac{1}{2}(0.75)\left(\frac{20}{3}\right)^2 = 25 - \frac{50}{3} = \frac{25}{3}\,\mathrm{J} \approx 8.33\,\mathrm{J}\)।</p>
+  </div>
+
+  <!-- Example 5 -->
+  <div class="example-card" data-tutorial-kind="example" data-tutorial-id="ex5" data-tutorial-language="english">
+    <span class="lang-tag">English</span>
+    <h3>Example 5: Parallel Axes Theorem on a Composite Ring–Rod System</h3>
+    <p><strong>Problem:</strong> A uniform circular ring of mass \(M = 2\,\mathrm{kg}\) and radius \(R = 0.5\,\mathrm{m}\) has a uniform thin rod of mass \(M = 2\,\mathrm{kg}\) and length \(L = 2R = 1\,\mathrm{m}\) welded rigidly along one of its diameters. Find the moment of inertia of the composite system about an axis perpendicular to the plane of the ring passing through one end of the rod (on the rim).</p>
+    <p><strong>Solution:</strong> By the parallel axes theorem, for the ring about the rim axis perpendicular to its plane (\(d = R\)):</p>
+    \[I_1 = I_c + M R^2 = MR^2 + MR^2 = 2MR^2 = 2(2)(0.5)^2 = 1.0\,\mathrm{kg\,m^2}\]
+    <p>For the rod about an axis through one of its ends perpendicular to its length:</p>
+    \[I_2 = \frac{1}{3}ML^2 = \frac{1}{3}(2)(1)^2 = \frac{2}{3}\,\mathrm{kg\,m^2}\]
+    <p>Total moment of inertia of the system: \(I = I_1 + I_2 = 1 + \frac{2}{3} = \frac{5}{3}\,\mathrm{kg\,m^2} \approx 1.67\,\mathrm{kg\,m^2}\).</p>
+  </div>
+
+  <div class="example-card bn-block" data-tutorial-kind="example" data-tutorial-id="ex5" data-tutorial-language="bengali">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <h3>উদাহরণ ৫: যৌগিক বলয়-দণ্ড সংস্থায় সমান্তরাল অক্ষ উপপাদ্যের প্রয়োগ</h3>
+    <p><strong>প্রশ্ন:</strong> \(M = 2\,\mathrm{kg}\) ভর ও \(R = 0.5\,\mathrm{m}\) ব্যাসার্ধের একটি সুষম বৃত্তাকার বলয়ের একটি ব্যাস বরাবর \(M = 2\,\mathrm{kg}\) ভর ও \(L = 2R = 1\,\mathrm{m}\) দৈর্ঘ্যের একটি সুষম সরু দণ্ড দৃঢ়ভাবে যুক্ত করা হলো। বলয়ের তলের সাথে লম্ব এবং দণ্ডের এক প্রান্ত দিয়ে (বলয়ের পরিধির ওপর) যাওয়া অক্ষের সাপেক্ষে যৌগিক সংস্থাটির জড়তা ভ্রামক নির্ণয় করো।</p>
+    <p><strong>সমাধান:</strong> সমান্তরাল অক্ষ উপপাদ্য অনুসারে, পরিধিস্থ অক্ষের সাপেক্ষে বলয়ের জড়তা ভ্রামক (\(d = R\)):</p>
+    \[I_1 = I_c + M R^2 = MR^2 + MR^2 = 2MR^2 = 2(2)(0.5)^2 = 1.0\,\mathrm{kg\,m^2}\]
+    <p>দণ্ডের এক প্রান্তগামী ও দৈর্ঘ্যের লম্ব অক্ষের সাপেক্ষে দণ্ডের জড়তা ভ্রামক:</p>
+    \[I_2 = \frac{1}{3}ML^2 = \frac{1}{3}(2)(1)^2 = \frac{2}{3}\,\mathrm{kg\,m^2}\]
+    <p>সংস্থাটির মোট জড়তা ভ্রামক: \(I = I_1 + I_2 = 1 + \frac{2}{3} = \frac{5}{3}\,\mathrm{kg\,m^2} \approx 1.67\,\mathrm{kg\,m^2}\)।</p>
+  </div>
+
+  <!-- Example 6 -->
+  <div class="example-card" data-tutorial-kind="example" data-tutorial-id="ex6" data-tutorial-language="english">
+    <span class="lang-tag">English</span>
+    <h3>Example 6: Static Equilibrium of a Leaning Ladder</h3>
+    <p><strong>Problem:</strong> A uniform ladder of length \(L = 5\,\mathrm{m}\) and mass \(M = 20\,\mathrm{kg}\) rests against a smooth vertical wall and a rough horizontal floor at an angle \(\theta = 53^\circ\) with the horizontal (\(\cos 53^\circ = \frac{3}{5}, \sin 53^\circ = \frac{4}{5}\)). Taking \(g = 10\,\mathrm{m\,s^{-2}}\), find the normal reaction from the wall and the minimum coefficient of static friction \(\mu_s\) at the floor required to prevent slipping.</p>
+    <p><strong>Solution:</strong> Let \(N_f\) be the upward normal force from the floor, \(f_s\) the inward friction at the floor, and \(N_w\) the horizontal normal reaction from the smooth wall.</p>
+    <p>Translational equilibrium: \(N_f = Mg = 20 \times 10 = 200\,\mathrm{N}\), and \(f_s = N_w\).</p>
+    <p>Taking torque about the base of the ladder (to eliminate \(N_f\) and \(f_s\)):</p>
+    \[N_w (L \sin 53^\circ) = Mg \left(\frac{L}{2} \cos 53^\circ\right) \implies N_w = \frac{Mg}{2}\cot 53^\circ = \frac{200}{2} \times \frac{3}{4} = 75\,\mathrm{N}\]
+    <p>Thus \(f_s = 75\,\mathrm{N}\). For no slipping, \(f_s \le \mu_s N_f \implies \mu_s \ge \frac{75}{200} = 0.375\). The minimum coefficient of friction is \(0.375\).</p>
+  </div>
+
+  <div class="example-card bn-block" data-tutorial-kind="example" data-tutorial-id="ex6" data-tutorial-language="bengali">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <h3>উদাহরণ ৬: হেলানো মইয়ের স্থিতিসাম্য</h3>
+    <p><strong>প্রশ্ন:</strong> \(L = 5\,\mathrm{m}\) দৈর্ঘ্য ও \(M = 20\,\mathrm{kg}\) ভরের একটি সুষম মই একটি মসৃণ উল্লম্ব দেয়াল এবং একটি অমসৃণ অনুভূমিক মেঝের মধ্যে অনুভূমিকের সাথে \(\theta = 53^\circ\) কোণে হেলানো আছে (\(\cos 53^\circ = \frac{3}{5}, \sin 53^\circ = \frac{4}{5}\))। \(g = 10\,\mathrm{m\,s^{-2}}\) ধরে দেয়ালের লম্ব প্রতিক্রিয়া এবং মইটি পিছলে না যাওয়ার জন্য মেঝের ন্যূনতম স্থিতি ঘর্ষণ গুণাঙ্ক \(\mu_s\) নির্ণয় করো।</p>
+    <p><strong>সমাধান:</strong> ধরি মেঝের ঊর্ধ্বমুখী লম্ব প্রতিক্রিয়া \(N_f\), মেঝের ভেতর দিকের ঘর্ষণ বল \(f_s\) এবং মসৃণ দেয়ালের অনুভূমিক লম্ব প্রতিক্রিয়া \(N_w\)।</p>
+    <p>রৈখিক সাম্যাবস্থা থেকে: \(N_f = Mg = 20 \times 10 = 200\,\mathrm{N}\) এবং \(f_s = N_w\)।</p>
+    <p>মইয়ের পাদদেশের সাপেক্ষে টর্ক নিয়ে (\(N_f\) ও \(f_s\)-কে বাদ দিতে):</p>
+    \[N_w (L \sin 53^\circ) = Mg \left(\frac{L}{2} \cos 53^\circ\right) \implies N_w = \frac{Mg}{2}\cot 53^\circ = \frac{200}{2} \times \frac{3}{4} = 75\,\mathrm{N}\]
+    <p>অতএব \(f_s = 75\,\mathrm{N}\)। না পিছলানোর জন্য \(f_s \le \mu_s N_f \implies \mu_s \ge \frac{75}{200} = 0.375\)। সুতরাং ন্যূনতম ঘর্ষণ গুণাঙ্ক \(0.375\)।</p>
+  </div>
+
+  <!-- Example 7 -->
+  <div class="example-card" data-tutorial-kind="example" data-tutorial-id="ex7" data-tutorial-language="english">
+    <span class="lang-tag">English</span>
+    <h3>Example 7: Pure Rolling of a Solid Sphere Down an Incline</h3>
+    <p><strong>Problem:</strong> A uniform solid sphere of mass \(M = 2\,\mathrm{kg}\) and radius \(R = 0.1\,\mathrm{m}\) starts from rest and rolls without slipping down an inclined plane of angle \(\theta = 30^\circ\) and vertical height \(h = 1.4\,\mathrm{m}\). Taking \(g = 10\,\mathrm{m\,s^{-2}}\), find its linear acceleration along the incline and its speed at the bottom.</p>
+    <p><strong>Solution:</strong> For a solid sphere about its diameter, \(I_c = \frac{2}{5}MR^2\), so \(\frac{k^2}{R^2} = \frac{2}{5}\).</p>
+    <p>Linear acceleration along the incline:</p>
+    \[a_c = \frac{g\sin\theta}{1 + k^2/R^2} = \frac{10 \sin 30^\circ}{1 + 2/5} = \frac{5}{7/5} = \frac{25}{7}\,\mathrm{m\,s^{-2}} \approx 3.57\,\mathrm{m\,s^{-2}}\]
+    <p>Using conservation of mechanical energy (static friction does zero work in pure rolling):</p>
+    \[v_c = \sqrt{\frac{2gh}{1 + k^2/R^2}} = \sqrt{\frac{2 \times 10 \times 1.4}{1.4}} = \sqrt{20} = 2\sqrt{5}\,\mathrm{m\,s^{-1}} \approx 4.47\,\mathrm{m\,s^{-1}}\]
+  </div>
+
+  <div class="example-card bn-block" data-tutorial-kind="example" data-tutorial-id="ex7" data-tutorial-language="bengali">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <h3>উদাহরণ ৭: নততলে নিরেট গোলকের বিশুদ্ধ গড়ানো গতি</h3>
+    <p><strong>প্রশ্ন:</strong> \(M = 2\,\mathrm{kg}\) ভর ও \(R = 0.1\,\mathrm{m}\) ব্যাসার্ধের একটি সুষম নিরেট গোলক স্থিরাবস্থা থেকে \(\theta = 30^\circ\) নতিকোণের ও \(h = 1.4\,\mathrm{m}\) উল্লম্ব উচ্চতার একটি নততল বেয়ে পিছলে না গিয়ে গড়িয়ে নামে। \(g = 10\,\mathrm{m\,s^{-2}}\) ধরে নততল বরাবর গোলকটির রৈখিক ত্বরণ ও পাদদেশে বেগ নির্ণয় করো।</p>
+    <p><strong>সমাধান:</strong> ব্যাসের সাপেক্ষে নিরেট গোলকের \(I_c = \frac{2}{5}MR^2\), তাই \(\frac{k^2}{R^2} = \frac{2}{5}\)।</p>
+    <p>নততল বরাবর রৈখিক ত্বরণ:</p>
+    \[a_c = \frac{g\sin\theta}{1 + k^2/R^2} = \frac{10 \sin 30^\circ}{1 + 2/5} = \frac{5}{7/5} = \frac{25}{7}\,\mathrm{m\,s^{-2}} \approx 3.57\,\mathrm{m\,s^{-2}}\]
+    <p>যান্ত্রিক শক্তির সংরক্ষণ সূত্র অনুযায়ী (বিশুদ্ধ গড়ানো গতিতে স্থিতি ঘর্ষণ কোনো কার্য করে না):</p>
+    \[v_c = \sqrt{\frac{2gh}{1 + k^2/R^2}} = \sqrt{\frac{2 \times 10 \times 1.4}{1.4}} = \sqrt{20} = 2\sqrt{5}\,\mathrm{m\,s^{-1}} \approx 4.47\,\mathrm{m\,s^{-1}}\]
+  </div>
+</section>
+
+<!-- PRACTICE QUESTIONS SECTION -->
+<section id="sec-questions">
+  <h2>7. Practice Questions / অনুশীলনী প্রশ্নাবলী</h2>
+
+  <!-- Q1 -->
+  <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-tag">English</span>
+    <div class="q-meta">Question 1 · Single-Correct MCQ · Easy</div>
+    <p>Two particles of masses \(3\,\mathrm{kg}\) and \(6\,\mathrm{kg}\) are separated by a distance of \(1.8\,\mathrm{m}\). What is the distance of their centre of mass from the \(6\,\mathrm{kg}\) particle?</p>
+    <ul class="options-list">
+      <li>(A) \(0.4\,\mathrm{m}\)</li>
+      <li>(B) \(0.6\,\mathrm{m}\)</li>
+      <li>(C) \(0.9\,\mathrm{m}\)</li>
+      <li>(D) \(1.2\,\mathrm{m}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(0.6\,\mathrm{m}\)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> Using \(d_2 = \frac{m_1\,d}{m_1 + m_2}\), the distance from \(m_2 = 6\,\mathrm{kg}\) is \(d_2 = \frac{3 \times 1.8}{3 + 6} = \frac{5.4}{9} = 0.6\,\mathrm{m}\).</div>
+  </div>
+
+  <div class="question-card bn-block" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="bengali" data-syllabus-items="1">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <div class="q-meta">প্রশ্ন ১ · এক-সঠিক MCQ · সহজ</div>
+    <p>\(3\,\mathrm{kg}\) ও \(6\,\mathrm{kg}\) ভরের দুটি কণা পরস্পর \(1.8\,\mathrm{m}\) দূরত্বে অবস্থিত। \(6\,\mathrm{kg}\) ভরের কণাটি থেকে এদের ভরকেন্দ্রের দূরত্ব কত?</p>
+    <ul class="options-list">      <li>(A) \(0.4\,\mathrm{m}\)</li>
+      <li>(B) \(0.6\,\mathrm{m}\)</li>
+      <li>(C) \(0.9\,\mathrm{m}\)</li>
+      <li>(D) \(1.2\,\mathrm{m}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \(0.6\,\mathrm{m}\)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>সমাধান:</strong> \(d_2 = \frac{m_1\,d}{m_1 + m_2}\) সূত্রানুসারে \(m_2 = 6\,\mathrm{kg}\) থেকে দূরত্ব \(d_2 = \frac{3 \times 1.8}{3 + 6} = \frac{5.4}{9} = 0.6\,\mathrm{m}\)।</div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-tag">English</span>
+    <div class="q-meta">Question 2 · Single-Correct MCQ · Medium</div>
+    <p>From a uniform circular disc of radius \(R = 12\,\mathrm{cm}\), a smaller circular hole of radius \(R/2 = 6\,\mathrm{cm}\) is cut out such that the centre of the hole is at \(6\,\mathrm{cm}\) from the centre of the original disc. How far does the centre of mass of the remaining portion shift from the original centre?</p>
+    <ul class="options-list">
+      <li>(A) \(1\,\mathrm{cm}\)</li>
+      <li>(B) \(2\,\mathrm{cm}\)</li>
+      <li>(C) \(3\,\mathrm{cm}\)</li>
+      <li>(D) \(4\,\mathrm{cm}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(2\,\mathrm{cm}\)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> Mass is proportional to area. Let original disc mass be \(M\) (COM at \(0\)); then removed disc has mass \(m_2 = M\left(\frac{R/2}{R}\right)^2 = \frac{M}{4}\) with COM at \(x_2 = +6\,\mathrm{cm}\). By the cavity method, \(x_c = \frac{M(0) - (M/4)(6)}{M - M/4} = \frac{-6/4}{3/4} = -2\,\mathrm{cm}\). Hence the COM shifts by \(2\,\mathrm{cm}\) away from the hole.</div>
+  </div>
+
+  <div class="question-card bn-block" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="bengali" data-syllabus-items="1">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <div class="q-meta">প্রশ্ন ২ · এক-সঠিক MCQ · মাঝারি</div>
+    <p>\(R = 12\,\mathrm{cm}\) ব্যাসার্ধের একটি সুষম বৃত্তাকার চাকতি থেকে \(R/2 = 6\,\mathrm{cm}\) ব্যাসার্ধের একটি বৃত্তাকার অংশ এমনভাবে কেটে নেওয়া হলো যে গহ্বরটির কেন্দ্র মূল চাকতির কেন্দ্র থেকে \(6\,\mathrm{cm}\) দূরে থাকে। অবশিষ্ট অংশের ভরকেন্দ্র মূল কেন্দ্র থেকে কতটা সরে যাবে?</p>
+    <ul class="options-list">
+      <li>(A) \(1\,\mathrm{cm}\)</li>
+      <li>(B) \(2\,\mathrm{cm}\)</li>
+      <li>(C) \(3\,\mathrm{cm}\)</li>
+      <li>(D) \(4\,\mathrm{cm}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \(2\,\mathrm{cm}\)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>সমাধান:</strong> ভর ক্ষেত্রফলের সমানুপাতিক। মূল চাকতির ভর \(M\) (ভরকেন্দ্র \(0\)-তে) হলে কাটা অংশের ভর \(m_2 = M\left(\frac{R/2}{R}\right)^2 = \frac{M}{4}\) এবং তার ভরকেন্দ্র \(x_2 = +6\,\mathrm{cm}\)। গহ্বর নীতি অনুসারে, \(x_c = \frac{M(0) - (M/4)(6)}{M - M/4} = \frac{-6/4}{3/4} = -2\,\mathrm{cm}\)। অর্থাৎ ভরকেন্দ্র গহ্বরের বিপরীত দিকে \(2\,\mathrm{cm}\) সরে যায়।</div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-tag">English</span>
+    <div class="q-meta">Question 3 · Numerical Answer · Medium</div>
+    <p>A flat trolley of mass \(200\,\mathrm{kg}\) and length \(10\,\mathrm{m}\) stands at rest on a frictionless horizontal track. A boy of mass \(50\,\mathrm{kg}\) stands at one end and walks to the other end. Find the magnitude of displacement of the trolley (in \(\mathrm{m}\), exact integer).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(2\)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> With no horizontal external force, the COM remains fixed: \(M(-x) + m(L - x) = 0 \implies x = \frac{mL}{M + m} = \frac{50 \times 10}{200 + 50} = \frac{500}{250} = 2\,\mathrm{m}\).</div>
+  </div>
+
+  <div class="question-card bn-block" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="bengali" data-syllabus-items="1">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <div class="q-meta">প্রশ্ন ৩ · সংখ্যাসূচক উত্তর · মাঝারি</div>
+    <p>একটি ঘর্ষণহীন অনুভূমিক ট্র্যাকে \(200\,\mathrm{kg}\) ভর ও \(10\,\mathrm{m}\) দৈর্ঘ্যের একটি চ্যাপ্টা ট্রলি স্থির অবস্থায় দাঁড়িয়ে আছে। \(50\,\mathrm{kg}\) ভরের একটি ছেলে ট্রলির এক প্রান্ত থেকে অপর প্রান্তে হেঁটে গেলে ট্রলিটির সরণের মান (\(\mathrm{m}\) এককে, পূর্ণসংখ্যায়) নির্ণয় করো।</p>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: \(2\)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>সমাধান:</strong> অনুভূমিক দিকে কোনো বাহ্যিক বল না থাকায় ভরকেন্দ্র স্থির থাকে: \(M(-x) + m(L - x) = 0 \implies x = \frac{mL}{M + m} = \frac{50 \times 10}{200 + 50} = \frac{500}{250} = 2\,\mathrm{m}\)।</div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-tag">English</span>
+    <div class="q-meta">Question 4 · Single-Correct MCQ · Easy</div>
+    <p>A force \(\vec{F} = (2\hat{i} + 3\hat{j} - \hat{k})\,\mathrm{N}\) acts at a point with position vector \(\vec{r} = (\hat{i} - \hat{j} + 2\hat{k})\,\mathrm{m}\). What is the torque about the origin?</p>
+    <ul class="options-list">
+      <li>(A) \((-5\hat{i} + 5\hat{j} + 5\hat{k})\,\mathrm{N\,m}\)</li>
+      <li>(B) \((5\hat{i} - 5\hat{j} + 5\hat{k})\,\mathrm{N\,m}\)</li>
+      <li>(C) \((-5\hat{i} - 5\hat{j} + 5\hat{k})\,\mathrm{N\,m}\)</li>
+      <li>(D) \((5\hat{i} + 5\hat{j} - 5\hat{k})\,\mathrm{N\,m}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A) \((-5\hat{i} + 5\hat{j} + 5\hat{k})\,\mathrm{N\,m}\)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> \(\vec{\tau} = \vec{r} \times \vec{F} = [(-1)(-1) - (2)(3)]\hat{i} - [(1)(-1) - (2)(2)]\hat{j} + [(1)(3) - (-1)(2)]\hat{k} = (1 - 6)\hat{i} - (-1 - 4)\hat{j} + (3 + 2)\hat{k} = (-5\hat{i} + 5\hat{j} + 5\hat{k})\,\mathrm{N\,m}\).</div>
+  </div>
+
+  <div class="question-card bn-block" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="bengali" data-syllabus-items="2">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <div class="q-meta">প্রশ্ন ৪ · এক-সঠিক MCQ · সহজ</div>
+    <p>\(\vec{r} = (\hat{i} - \hat{j} + 2\hat{k})\,\mathrm{m}\) অবস্থান ভেক্টরবিশিষ্ট একটি বিন্দুতে \(\vec{F} = (2\hat{i} + 3\hat{j} - \hat{k})\,\mathrm{N}\) বল ক্রিয়া করছে। মূলবিন্দুর সাপেক্ষে টর্ক কত?</p>
+    <ul class="options-list">
+      <li>(A) \((-5\hat{i} + 5\hat{j} + 5\hat{k})\,\mathrm{N\,m}\)</li>
+      <li>(B) \((5\hat{i} - 5\hat{j} + 5\hat{k})\,\mathrm{N\,m}\)</li>
+      <li>(C) \((-5\hat{i} - 5\hat{j} + 5\hat{k})\,\mathrm{N\,m}\)</li>
+      <li>(D) \((5\hat{i} + 5\hat{j} - 5\hat{k})\,\mathrm{N\,m}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (A) \((-5\hat{i} + 5\hat{j} + 5\hat{k})\,\mathrm{N\,m}\)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>সমাধান:</strong> \(\vec{\tau} = \vec{r} \times \vec{F} = [(-1)(-1) - (2)(3)]\hat{i} - [(1)(-1) - (2)(2)]\hat{j} + [(1)(3) - (-1)(2)]\hat{k} = (-5\hat{i} + 5\hat{j} + 5\hat{k})\,\mathrm{N\,m}\)।</div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-tag">English</span>
+    <div class="q-meta">Question 5 · Single-Correct MCQ · Medium</div>
+    <p>A particle of mass \(2\,\mathrm{kg}\) moves along the line \(y = 4\,\mathrm{m}\) in the \(x\)-\(y\) plane with a constant velocity of \(5\,\mathrm{m\,s^{-1}}\) in the \(+x\) direction. What is its angular momentum about the origin?</p>
+    <ul class="options-list">
+      <li>(A) \(40\,\mathrm{kg\,m^2\,s^{-1}}\) along \(+z\)</li>
+      <li>(B) \(40\,\mathrm{kg\,m^2\,s^{-1}}\) along \(-z\)</li>
+      <li>(C) \(20\,\mathrm{kg\,m^2\,s^{-1}}\) along \(-z\)</li>
+      <li>(D) Zero, because it moves in a straight line</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(40\,\mathrm{kg\,m^2\,s^{-1}}\) along \(-z\)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> Here \(\vec{r} = x\hat{i} + 4\hat{j}\) and \(\vec{v} = 5\hat{i}\). Thus \(\vec{L} = m(\vec{r} \times \vec{v}) = 2[(x\hat{i} + 4\hat{j}) \times 5\hat{i}] = 2(-20\hat{k}) = -40\hat{k}\,\mathrm{kg\,m^2\,s^{-1}}\), which is \(40\,\mathrm{kg\,m^2\,s^{-1}}\) along \(-z\).</div>
+  </div>
+
+  <div class="question-card bn-block" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="bengali" data-syllabus-items="2">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <div class="q-meta">প্রশ্ন ৫ · এক-সঠিক MCQ · মাঝারি</div>
+    <p>\(2\,\mathrm{kg}\) ভরের একটি কণা \(x\)-\(y\) সমতলে \(y = 4\,\mathrm{m}\) সরলরেখা বরাবর \(+x\) অভিমুখে \(5\,\mathrm{m\,s^{-1}}\) ধ্রুবক বেগে চলছে। মূলবিন্দুর সাপেক্ষে কণাটির কৌণিক ভরবেগ কত?</p>
+    <ul class="options-list">
+      <li>(A) \(+z\) বরাবর \(40\,\mathrm{kg\,m^2\,s^{-1}}\)</li>
+      <li>(B) \(-z\) বরাবর \(40\,\mathrm{kg\,m^2\,s^{-1}}\)</li>
+      <li>(C) \(-z\) বরাবর \(20\,\mathrm{kg\,m^2\,s^{-1}}\)</li>
+      <li>(D) শূন্য, কারণ এটি সরলরেখায় চলছে</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \(-z\) বরাবর \(40\,\mathrm{kg\,m^2\,s^{-1}}\)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>সমাধান:</strong> এখানে \(\vec{r} = x\hat{i} + 4\hat{j}\) এবং \(\vec{v} = 5\hat{i}\)। সুতরাং \(\vec{L} = m(\vec{r} \times \vec{v}) = 2[(x\hat{i} + 4\hat{j}) \times 5\hat{i}] = -40\hat{k}\,\mathrm{kg\,m^2\,s^{-1}}\), অর্থাৎ \(-z\) অভিমুখে \(40\,\mathrm{kg\,m^2\,s^{-1}}\)।</div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-tag">English</span>
+    <div class="q-meta">Question 6 · Numerical Answer · Medium</div>
+    <p>A uniform circular disc of mass \(4\,\mathrm{kg}\) and radius \(1\,\mathrm{m}\) rotates freely in a horizontal plane about its vertical symmetry axis at \(10\,\mathrm{rad\,s^{-1}}\). A small insect of mass \(1\,\mathrm{kg}\) initially sits at the rim of the disc and then crawls radially inward to the centre. Find the new angular speed of the disc (in \(\mathrm{rad\,s^{-1}}\), exact integer).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(15\)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> \(I_d = \frac{1}{2}MR^2 = \frac{1}{2}(4)(1)^2 = 2\,\mathrm{kg\,m^2}\). Initially, \(I_1 = I_d + mR^2 = 2 + 1(1)^2 = 3\,\mathrm{kg\,m^2}\). When the insect reaches the centre (\(r = 0\)), \(I_2 = I_d = 2\,\mathrm{kg\,m^2}\). By conservation of angular momentum, \(\omega_2 = \frac{I_1 \omega_1}{I_2} = \frac{3 \times 10}{2} = 15\,\mathrm{rad\,s^{-1}}\).</div>
+  </div>
+
+  <div class="question-card bn-block" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="bengali" data-syllabus-items="2">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <div class="q-meta">প্রশ্ন ৬ · সংখ্যাসূচক উত্তর · মাঝারি</div>
+    <p>\(4\,\mathrm{kg}\) ভর ও \(1\,\mathrm{m}\) ব্যাসার্ধের একটি সুষম বৃত্তাকার চাকতি অনুভূমিক তলে তার উল্লম্ব প্রতিসাম্য অক্ষের সাপেক্ষে \(10\,\mathrm{rad\,s^{-1}}\) কৌণিক বেগে অবাধে ঘুরছে। \(1\,\mathrm{kg}\) ভরের একটি ছোট পোকা প্রথমে চাকতির কিনারায় বসে ছিল এবং পরে ব্যাসার্ধ বরাবর হেঁটে কেন্দ্রে চলে আসে। চাকতিটির নতুন কৌণিক দ্রুতি (\(\mathrm{rad\,s^{-1}}\) এককে, পূর্ণসংখ্যায়) নির্ণয় করো।</p>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: \(15\)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>সমাধান:</strong> \(I_d = \frac{1}{2}MR^2 = \frac{1}{2}(4)(1)^2 = 2\,\mathrm{kg\,m^2}\)। প্রাথমিকভাবে \(I_1 = I_d + mR^2 = 2 + 1(1)^2 = 3\,\mathrm{kg\,m^2}\)। পোকাটি কেন্দ্রে (\(r = 0\)) পৌঁছালে \(I_2 = I_d = 2\,\mathrm{kg\,m^2}\)। কৌণিক ভরবেগের সংরক্ষণ সূত্র থেকে, \(\omega_2 = \frac{I_1 \omega_1}{I_2} = \frac{3 \times 10}{2} = 15\,\mathrm{rad\,s^{-1}}\)।</div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="2,3">
+    <span class="lang-tag">English</span>
+    <div class="q-meta">Question 7 · Single-Correct MCQ · Hard</div>
+    <p>A uniform rod of mass \(M = 3\,\mathrm{kg}\) and length \(L = 2\,\mathrm{m}\) is pivoted at its upper end and hangs vertically at rest. A clay ball of mass \(m = 1\,\mathrm{kg}\) moving horizontally with speed \(v = 10\,\mathrm{m\,s^{-1}}\) strikes the lower end of the rod and sticks to it. What is the angular velocity of the system immediately after the collision?</p>
+    <ul class="options-list">
+      <li>(A) \(1.5\,\mathrm{rad\,s^{-1}}\)</li>
+      <li>(B) \(2.0\,\mathrm{rad\,s^{-1}}\)</li>
+      <li>(C) \(2.5\,\mathrm{rad\,s^{-1}}\)</li>
+      <li>(D) \(3.0\,\mathrm{rad\,s^{-1}}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(2.5\,\mathrm{rad\,s^{-1}}\)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> About the pivot, external impulsive forces pass through the pivot, so angular momentum is conserved: \(L_i = m v L = 1 \times 10 \times 2 = 20\,\mathrm{kg\,m^2\,s^{-1}}\). Final moment of inertia: \(I_f = \frac{1}{3}ML^2 + mL^2 = \frac{1}{3}(3)(2)^2 + 1(2)^2 = 4 + 4 = 8\,\mathrm{kg\,m^2}\). Thus \(\omega = \frac{L_i}{I_f} = \frac{20}{8} = 2.5\,\mathrm{rad\,s^{-1}}\).</div>
+  </div>
+
+  <div class="question-card bn-block" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="bengali" data-syllabus-items="2,3">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <div class="q-meta">প্রশ্ন ৭ · এক-সঠিক MCQ · কঠিন</div>
+    <p>\(M = 3\,\mathrm{kg}\) ভর ও \(L = 2\,\mathrm{m}\) দৈর্ঘ্যের একটি সুষম দণ্ড ওপরের প্রান্তে কব্জাবদ্ধ হয়ে উল্লম্বভাবে ঝুলছে। \(v = 10\,\mathrm{m\,s^{-1}}\) অনুভূমিক বেগে ছুটে আসা \(m = 1\,\mathrm{kg}\) ভরের একটি মাটির বল দণ্ডটির নিচের প্রান্তে আঘাত করে আটকে যায়। সংঘর্ষের ঠিক পরেই সংস্থাটির কৌণিক বেগ কত হবে?</p>
+    <ul class="options-list">
+      <li>(A) \(1.5\,\mathrm{rad\,s^{-1}}\)</li>
+      <li>(B) \(2.0\,\mathrm{rad\,s^{-1}}\)</li>
+      <li>(C) \(2.5\,\mathrm{rad\,s^{-1}}\)</li>
+      <li>(D) \(3.0\,\mathrm{rad\,s^{-1}}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (C) \(2.5\,\mathrm{rad\,s^{-1}}\)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>সমাধান:</strong> কব্জার সাপেক্ষে কৌণিক ভরবেগ সংরক্ষিত থাকে: \(L_i = m v L = 1 \times 10 \times 2 = 20\,\mathrm{kg\,m^2\,s^{-1}}\)। চূড়ান্ত জড়তা ভ্রামক: \(I_f = \frac{1}{3}ML^2 + mL^2 = \frac{1}{3}(3)(2)^2 + 1(2)^2 = 4 + 4 = 8\,\mathrm{kg\,m^2}\)। সুতরাং \(\omega = \frac{L_i}{I_f} = \frac{20}{8} = 2.5\,\mathrm{rad\,s^{-1}}\)।</div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-tag">English</span>
+    <div class="q-meta">Question 8 · Single-Correct MCQ · Easy</div>
+    <p>What is the ratio of the radius of gyration of a solid sphere to that of a thin hollow sphere of the same radius \(R\) about their respective diameters?</p>
+    <ul class="options-list">
+      <li>(A) \(\sqrt{3} : \sqrt{5}\)</li>
+      <li>(B) \(\sqrt{5} : \sqrt{3}\)</li>
+      <li>(C) \(3 : 5\)</li>
+      <li>(D) \(2 : 3\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(\sqrt{3} : \sqrt{5}\)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> \(k_1 = \sqrt{\frac{2}{5}}\,R\) (solid sphere) and \(k_2 = \sqrt{\frac{2}{3}}\,R\) (hollow sphere). Therefore \(\frac{k_1}{k_2} = \sqrt{\frac{2/5}{2/3}} = \sqrt{\frac{3}{5}}\).</div>
+  </div>
+
+  <div class="question-card bn-block" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="bengali" data-syllabus-items="3">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <div class="q-meta">প্রশ্ন ৮ · এক-সঠিক MCQ · সহজ</div>
+    <p>একই \(R\) ব্যাসার্ধের একটি নিরেট গোলক ও একটি পাতলা ফাঁপা গোলকের নিজ নিজ ব্যাসের সাপেক্ষে চক্রগতির ব্যাসার্ধের অনুপাত কত?</p>
+    <ul class="options-list">
+      <li>(A) \(\sqrt{3} : \sqrt{5}\)</li>
+      <li>(B) \(\sqrt{5} : \sqrt{3}\)</li>
+      <li>(C) \(3 : 5\)</li>
+      <li>(D) \(2 : 3\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (A) \(\sqrt{3} : \sqrt{5}\)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>সমাধান:</strong> \(k_1 = \sqrt{\frac{2}{5}}\,R\) (নিরেট গোলক) এবং \(k_2 = \sqrt{\frac{2}{3}}\,R\) (ফাঁপা গোলক)। সুতরাং \(\frac{k_1}{k_2} = \sqrt{\frac{2/5}{2/3}} = \sqrt{\frac{3}{5}}\)।</div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-tag">English</span>
+    <div class="q-meta">Question 9 · Single-Correct MCQ · Medium</div>
+    <p>A uniform square lamina has mass \(M\) and side \(a\). What is its moment of inertia about an axis passing through one of its corners and perpendicular to its plane?</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{1}{6}Ma^2\)</li>
+      <li>(B) \(\frac{1}{3}Ma^2\)</li>
+      <li>(C) \(\frac{2}{3}Ma^2\)</li>
+      <li>(D) \(\frac{5}{6}Ma^2\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(\frac{2}{3}Ma^2\)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> About the centre perpendicular to the plane, \(I_c = \frac{1}{12}M(a^2 + a^2) = \frac{1}{6}Ma^2\). The distance from the centre to a corner is \(d = \frac{a}{\sqrt{2}}\). By the parallel axes theorem, \(I = I_c + Md^2 = \frac{1}{6}Ma^2 + \frac{1}{2}Ma^2 = \frac{2}{3}Ma^2\).</div>
+  </div>
+
+  <div class="question-card bn-block" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="bengali" data-syllabus-items="3">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <div class="q-meta">প্রশ্ন ৯ · এক-সঠিক MCQ · মাঝারি</div>
+    <p>\(M\) ভর ও \(a\) বাহুবিশিষ্ট একটি সুষম বর্গাকার পাতের একটি কোণ দিয়ে যাওয়া ও তলের সাথে লম্ব অক্ষের সাপেক্ষে জড়তা ভ্রামক কত?</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{1}{6}Ma^2\)</li>
+      <li>(B) \(\frac{1}{3}Ma^2\)</li>
+      <li>(C) \(\frac{2}{3}Ma^2\)</li>
+      <li>(D) \(\frac{5}{6}Ma^2\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (C) \(\frac{2}{3}Ma^2\)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>সমাধান:</strong> কেন্দ্রগামী ও তলের লম্ব অক্ষের সাপেক্ষে \(I_c = \frac{1}{12}M(a^2 + a^2) = \frac{1}{6}Ma^2\)। কেন্দ্র থেকে কোণের দূরত্ব \(d = \frac{a}{\sqrt{2}}\)। সমান্তরাল অক্ষ উপপাদ্য অনুযায়ী, \(I = I_c + Md^2 = \frac{1}{6}Ma^2 + \frac{1}{2}Ma^2 = \frac{2}{3}Ma^2\)।</div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-tag">English</span>
+    <div class="q-meta">Question 10 · Numerical Answer · Medium</div>
+    <p>A uniform circular disc has mass \(4\,\mathrm{kg}\) and radius \(0.5\,\mathrm{m}\). Calculate its moment of inertia (in \(\mathrm{kg\,m^2}\), to two decimal places) about a tangent lying in the plane of the disc.</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(1.25\)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> About a diameter, \(I_c = \frac{1}{4}MR^2\). By the parallel axes theorem, about a tangent in the plane (\(d = R\)): \(I = \frac{1}{4}MR^2 + MR^2 = \frac{5}{4}MR^2 = 1.25 \times 4 \times (0.5)^2 = 1.25\,\mathrm{kg\,m^2}\).</div>
+  </div>
+
+  <div class="question-card bn-block" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="bengali" data-syllabus-items="3">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <div class="q-meta">প্রশ্ন ১০ · সংখ্যাসূচক উত্তর · মাঝারি</div>
+    <p>\(4\,\mathrm{kg}\) ভর ও \(0.5\,\mathrm{m}\) ব্যাসার্ধের একটি সুষম বৃত্তাকার চাকতির তলে অবস্থিত একটি স্পর্শকের সাপেক্ষে জড়তা ভ্রামক (\(\mathrm{kg\,m^2}\) এককে, দুই দশমিক স্থান পর্যন্ত) নির্ণয় করো।</p>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: \(1.25\)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>সমাধান:</strong> ব্যাসের সাপেক্ষে \(I_c = \frac{1}{4}MR^2\)। সমান্তরাল অক্ষ উপপাদ্য অনুসারে, তলে অবস্থিত স্পর্শকের (\(d = R\)) সাপেক্ষে \(I = \frac{1}{4}MR^2 + MR^2 = \frac{5}{4}MR^2 = 1.25 \times 4 \times (0.5)^2 = 1.25\,\mathrm{kg\,m^2}\)।</div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="3,4">
+    <span class="lang-tag">English</span>
+    <div class="q-meta">Question 11 · Single-Correct MCQ · Hard</div>
+    <p>A flywheel of moment of inertia \(4\,\mathrm{kg\,m^2}\) rotates at \(30\,\mathrm{rad\,s^{-1}}\). A constant retarding torque brings it to rest in \(15\,\mathrm{s}\). What is the magnitude of the retarding torque and the magnitude of work done by it?</p>
+    <ul class="options-list">
+      <li>(A) \(8\,\mathrm{N\,m},\; 1800\,\mathrm{J}\)</li>
+      <li>(B) \(8\,\mathrm{N\,m},\; 900\,\mathrm{J}\)</li>
+      <li>(C) \(4\,\mathrm{N\,m},\; 1800\,\mathrm{J}\)</li>
+      <li>(D) \(6\,\mathrm{N\,m},\; 1200\,\mathrm{J}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(8\,\mathrm{N\,m},\; 1800\,\mathrm{J}\)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> Using \(\omega = \omega_0 + \alpha t\): \(0 = 30 + \alpha(15) \implies \alpha = -2\,\mathrm{rad\,s^{-2}}\). Magnitude of torque \(\tau = I|\alpha| = 4 \times 2 = 8\,\mathrm{N\,m}\). Magnitude of work done \(|W| = \frac{1}{2}I\omega_0^2 = \frac{1}{2}(4)(30)^2 = 1800\,\mathrm{J}\).</div>
+  </div>
+
+  <div class="question-card bn-block" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="bengali" data-syllabus-items="3,4">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <div class="q-meta">প্রশ্ন ১১ · এক-সঠিক MCQ · কঠিন</div>
+    <p>\(4\,\mathrm{kg\,m^2}\) জড়তা ভ্রামকবিশিষ্ট একটি ফ্লাইহুইল \(30\,\mathrm{rad\,s^{-1}}\) কৌণিক বেগে ঘুরছে। একটি ধ্রুবক বাধাদানকারী টর্ক \(15\,\mathrm{s}\)-এ এটিকে থামিয়ে দেয়। বাধাদানকারী টর্কের মান এবং এর দ্বারা কৃত কার্যের মান কত?</p>
+    <ul class="options-list">
+      <li>(A) \(8\,\mathrm{N\,m},\; 1800\,\mathrm{J}\)</li>
+      <li>(B) \(8\,\mathrm{N\,m},\; 900\,\mathrm{J}\)</li>
+      <li>(C) \(4\,\mathrm{N\,m},\; 1800\,\mathrm{J}\)</li>
+      <li>(D) \(6\,\mathrm{N\,m},\; 1200\,\mathrm{J}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (A) \(8\,\mathrm{N\,m},\; 1800\,\mathrm{J}\)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>সমাধান:</strong> \(\omega = \omega_0 + \alpha t\) ব্যবহার করে: \(0 = 30 + \alpha(15) \implies \alpha = -2\,\mathrm{rad\,s^{-2}}\)। টর্কের মান \(\tau = I|\alpha| = 4 \times 2 = 8\,\mathrm{N\,m}\)। কৃত কার্যের মান \(|W| = \frac{1}{2}I\omega_0^2 = \frac{1}{2}(4)(30)^2 = 1800\,\mathrm{J}\)।</div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="4">
+    <span class="lang-tag">English</span>
+    <div class="q-meta">Question 12 · Single-Correct MCQ · Easy</div>
+    <p>A wheel starting from rest undergoes a constant angular acceleration of \(4\,\mathrm{rad\,s^{-2}}\). How many revolutions does it complete in \(5\,\mathrm{s}\)?</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{25}{\pi}\)</li>
+      <li>(B) \(\frac{50}{\pi}\)</li>
+      <li>(C) \(\frac{100}{\pi}\)</li>
+      <li>(D) \(\frac{12.5}{\pi}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(\frac{25}{\pi}\)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> \(\theta = \omega_0 t + \frac{1}{2}\alpha t^2 = 0 + \frac{1}{2}(4)(5)^2 = 50\,\mathrm{rad}\). Number of revolutions \(N = \frac{\theta}{2\pi} = \frac{50}{2\pi} = \frac{25}{\pi}\).</div>
+  </div>
+
+  <div class="question-card bn-block" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="bengali" data-syllabus-items="4">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <div class="q-meta">প্রশ্ন ১২ · এক-সঠিক MCQ · সহজ</div>
+    <p>একটি চাকা স্থিরাবস্থা থেকে \(4\,\mathrm{rad\,s^{-2}}\) সুষম কৌণিক ত্বরণে ঘুরতে শুরু করে। \(5\,\mathrm{s}\)-এ চাকাটি কতবার পূর্ণ আবর্তন করবে?</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{25}{\pi}\)</li>
+      <li>(B) \(\frac{50}{\pi}\)</li>
+      <li>(C) \(\frac{100}{\pi}\)</li>
+      <li>(D) \(\frac{12.5}{\pi}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (A) \(\frac{25}{\pi}\)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>সমাধান:</strong> \(\theta = \omega_0 t + \frac{1}{2}\alpha t^2 = 0 + \frac{1}{2}(4)(5)^2 = 50\,\mathrm{rad}\)। পূর্ণ আবর্তনের সংখ্যা \(N = \frac{\theta}{2\pi} = \frac{50}{2\pi} = \frac{25}{\pi}\)।</div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="4">
+    <span class="lang-tag">English</span>
+    <div class="q-meta">Question 13 · Single-Correct MCQ · Medium</div>
+    <p>A uniform metre stick of mass \(0.2\,\mathrm{kg}\) is balanced horizontally on a knife-edge placed at the \(60\,\mathrm{cm}\) mark when a mass \(m\) is suspended at the \(80\,\mathrm{cm}\) mark. What is the value of \(m\)?</p>
+    <ul class="options-list">
+      <li>(A) \(0.05\,\mathrm{kg}\)</li>
+      <li>(B) \(0.10\,\mathrm{kg}\)</li>
+      <li>(C) \(0.15\,\mathrm{kg}\)</li>
+      <li>(D) \(0.20\,\mathrm{kg}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(0.10\,\mathrm{kg}\)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> The COM of the uniform metre stick is at the \(50\,\mathrm{cm}\) mark. Taking torque about the knife-edge at \(60\,\mathrm{cm}\): \(0.2\,g\,(60 - 50) = m\,g\,(80 - 60) \implies 2 = 20\,m \implies m = 0.10\,\mathrm{kg}\).</div>
+  </div>
+
+  <div class="question-card bn-block" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="bengali" data-syllabus-items="4">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <div class="q-meta">প্রশ্ন ১৩ · এক-সঠিক MCQ · মাঝারি</div>
+    <p>\(0.2\,\mathrm{kg}\) ভরের একটি সুষম মিটার স্কেলকে \(60\,\mathrm{cm}\) দাগে রাখা একটি ধারালো আলম্বের ওপর অনুভূমিকভাবে সাম্যাবস্থায় রাখতে \(80\,\mathrm{cm}\) দাগে \(m\) ভর ঝোলানো হলো। \(m\)-এর মান কত?</p>
+    <ul class="options-list">
+      <li>(A) \(0.05\,\mathrm{kg}\)</li>
+      <li>(B) \(0.10\,\mathrm{kg}\)</li>
+      <li>(C) \(0.15\,\mathrm{kg}\)</li>
+      <li>(D) \(0.20\,\mathrm{kg}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \(0.10\,\mathrm{kg}\)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>সমাধান:</strong> সুষম মিটার স্কেলের ভরকেন্দ্র \(50\,\mathrm{cm}\) দাগে অবস্থিত। \(60\,\mathrm{cm}\) দাগের সাপেক্ষে টর্ক নিয়ে: \(0.2\,g\,(60 - 50) = m\,g\,(80 - 60) \implies 2 = 20\,m \implies m = 0.10\,\mathrm{kg}\)।</div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="4">
+    <span class="lang-tag">English</span>
+    <div class="q-meta">Question 14 · Single-Correct MCQ · Medium</div>
+    <p>A uniform rod of length \(L = 1.5\,\mathrm{m}\) is pivoted smoothly at one end, held horizontal, and released from rest. Taking \(g = 10\,\mathrm{m\,s^{-2}}\), what is its angular speed when it reaches the vertical position?</p>
+    <ul class="options-list">
+      <li>(A) \(\sqrt{10}\,\mathrm{rad\,s^{-1}}\)</li>
+      <li>(B) \(2\sqrt{5}\,\mathrm{rad\,s^{-1}}\)</li>
+      <li>(C) \(5\,\mathrm{rad\,s^{-1}}\)</li>
+      <li>(D) \(2\sqrt{10}\,\mathrm{rad\,s^{-1}}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(2\sqrt{5}\,\mathrm{rad\,s^{-1}}\)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> As the rod swings to vertical, its COM drops by \(L/2\). By energy conservation, \(Mg\frac{L}{2} = \frac{1}{2}I\omega^2 = \frac{1}{2}\left(\frac{1}{3}ML^2\right)\omega^2 \implies \omega = \sqrt{\frac{3g}{L}} = \sqrt{\frac{3 \times 10}{1.5}} = \sqrt{20} = 2\sqrt{5}\,\mathrm{rad\,s^{-1}}\).</div>
+  </div>
+
+  <div class="question-card bn-block" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="bengali" data-syllabus-items="4">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <div class="q-meta">প্রশ্ন ১৪ · এক-সঠিক MCQ · মাঝারি</div>
+    <p>\(L = 1.5\,\mathrm{m}\) দৈর্ঘ্যের একটি সুষম দণ্ড এক প্রান্তে মসৃণভাবে কব্জাবদ্ধ অবস্থায় অনুভূমিকভাবে ধরে স্থিরাবস্থা থেকে ছেড়ে দেওয়া হলো। \(g = 10\,\mathrm{m\,s^{-2}}\) ধরে দণ্ডটি উল্লম্ব অবস্থানে পৌঁছালে তার কৌণিক দ্রুতি কত হবে?</p>
+    <ul class="options-list">
+      <li>(A) \(\sqrt{10}\,\mathrm{rad\,s^{-1}}\)</li>
+      <li>(B) \(2\sqrt{5}\,\mathrm{rad\,s^{-1}}\)</li>
+      <li>(C) \(5\,\mathrm{rad\,s^{-1}}\)</li>
+      <li>(D) \(2\sqrt{10}\,\mathrm{rad\,s^{-1}}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \(2\sqrt{5}\,\mathrm{rad\,s^{-1}}\)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>সমাধান:</strong> দণ্ডটি উল্লম্ব অবস্থায় এলে এর ভরকেন্দ্র \(L/2\) নিচে নামে। শক্তির সংরক্ষণ সূত্র থেকে, \(Mg\frac{L}{2} = \frac{1}{2}I\omega^2 = \frac{1}{2}\left(\frac{1}{3}ML^2\right)\omega^2 \implies \omega = \sqrt{\frac{3g}{L}} = \sqrt{\frac{3 \times 10}{1.5}} = \sqrt{20} = 2\sqrt{5}\,\mathrm{rad\,s^{-1}}\)।</div>
+  </div>
+
+  <!-- Q15 -->
+  <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="3,4">
+    <span class="lang-tag">English</span>
+    <div class="q-meta">Question 15 · Numerical Answer · Hard</div>
+    <p>A solid cylinder rolls without slipping from rest down an inclined plane of vertical height \(h = 1.2\,\mathrm{m}\). Taking \(g = 10\,\mathrm{m\,s^{-2}}\), find the speed of its centre of mass at the bottom of the incline (in \(\mathrm{m\,s^{-1}}\), exact integer).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(4\)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> For a solid cylinder, \(\frac{k^2}{R^2} = \frac{1}{2}\). Thus \(v_c = \sqrt{\frac{2gh}{1 + k^2/R^2}} = \sqrt{\frac{2 \times 10 \times 1.2}{1 + 0.5}} = \sqrt{\frac{24}{1.5}} = \sqrt{16} = 4\,\mathrm{m\,s^{-1}}\).</div>
+  </div>
+
+  <div class="question-card bn-block" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="bengali" data-syllabus-items="3,4">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <div class="q-meta">প্রশ্ন ১৫ · সংখ্যাসূচক উত্তর · কঠিন</div>
+    <p>একটি নিরেট চোঙ স্থিরাবস্থা থেকে \(h = 1.2\,\mathrm{m}\) উল্লম্ব উচ্চতার একটি নততল বেয়ে পিছলে না গিয়ে গড়িয়ে নামে। \(g = 10\,\mathrm{m\,s^{-2}}\) ধরে নততলের পাদদেশে চোঙটির ভরকেন্দ্রের দ্রুতি (\(\mathrm{m\,s^{-1}}\) এককে, পূর্ণসংখ্যায়) নির্ণয় করো।</p>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: \(4\)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>সমাধান:</strong> নিরেট চোঙের ক্ষেত্রে \(\frac{k^2}{R^2} = \frac{1}{2}\)। সুতরাং \(v_c = \sqrt{\frac{2gh}{1 + k^2/R^2}} = \sqrt{\frac{2 \times 10 \times 1.2}{1 + 0.5}} = \sqrt{\frac{24}{1.5}} = \sqrt{16} = 4\,\mathrm{m\,s^{-1}}\)।</div>
+  </div>
+
+  <!-- Q16 -->
+  <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="english" data-syllabus-items="2,4">
+    <span class="lang-tag">English</span>
+    <div class="q-meta">Question 16 · Single-Correct MCQ · Hard</div>
+    <p>A uniform rod of mass \(M\) and length \(L\) is hinged at one end and held horizontally. It is released from rest. Immediately after release, what are the angular acceleration \(\alpha\) of the rod and the upward vertical reaction force \(N\) exerted by the hinge?</p>
+    <ul class="options-list">
+      <li>(A) \(\alpha = \frac{3g}{2L},\; N = \frac{Mg}{4}\)</li>
+      <li>(B) \(\alpha = \frac{3g}{2L},\; N = \frac{3Mg}{4}\)</li>
+      <li>(C) \(\alpha = \frac{g}{L},\; N = \frac{Mg}{2}\)</li>
+      <li>(D) \(\alpha = \frac{2g}{3L},\; N = \frac{Mg}{3}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(\alpha = \frac{3g}{2L},\; N = \frac{Mg}{4}\)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> Taking torque about the hinge: \(\tau = Mg\frac{L}{2} = I\alpha = \left(\frac{1}{3}ML^2\right)\alpha \implies \alpha = \frac{3g}{2L}\). The downward acceleration of the COM is \(a_c = \alpha\frac{L}{2} = \frac{3g}{4}\). Applying Newton's second law vertically to the rod: \(Mg - N = M a_c \implies N = Mg - \frac{3Mg}{4} = \frac{Mg}{4}\).</div>
+  </div>
+
+  <div class="question-card bn-block" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="bengali" data-syllabus-items="2,4">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <div class="q-meta">প্রশ্ন ১৬ · এক-সঠিক MCQ · কঠিন</div>
+    <p>\(M\) ভর ও \(L\) দৈর্ঘ্যের একটি সুষম দণ্ডকে এক প্রান্তে কব্জাবদ্ধ করে অনুভূমিকভাবে ধরে রাখা হয়েছে এবং স্থিরাবস্থা থেকে ছেড়ে দেওয়া হলো। ছাড়ার ঠিক পরমুহূর্তে দণ্ডটির কৌণিক ত্বরণ \(\alpha\) এবং কব্জা দ্বারা প্রযুক্ত ঊর্ধ্বমুখী উল্লম্ব প্রতিক্রিয়া বল \(N\) কত?</p>
+    <ul class="options-list">
+      <li>(A) \(\alpha = \frac{3g}{2L},\; N = \frac{Mg}{4}\)</li>
+      <li>(B) \(\alpha = \frac{3g}{2L},\; N = \frac{3Mg}{4}\)</li>
+      <li>(C) \(\alpha = \frac{g}{L},\; N = \frac{Mg}{2}\)</li>
+      <li>(D) \(\alpha = \frac{2g}{3L},\; N = \frac{Mg}{3}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (A) \(\alpha = \frac{3g}{2L},\; N = \frac{Mg}{4}\)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>সমাধান:</strong> কব্জার সাপেক্ষে টর্ক নিয়ে: \(\tau = Mg\frac{L}{2} = I\alpha = \left(\frac{1}{3}ML^2\right)\alpha \implies \alpha = \frac{3g}{2L}\)। ভরকেন্দ্রের নিম্নমুখী ত্বরণ \(a_c = \alpha\frac{L}{2} = \frac{3g}{4}\)। উল্লম্ব দিকে নিউটনের দ্বিতীয় সূত্র প্রয়োগ করে: \(Mg - N = M a_c \implies N = Mg - \frac{3Mg}{4} = \frac{Mg}{4}\)।</div>
+  </div>
+</section>
+
+<!-- COMMON PITFALLS & REVISION RECAP -->
+<section id="sec-recap">
+  <h2>8. Common Pitfalls and Concise Revision Recap / সাধারণ ভুল ও সংক্ষিপ্ত পুনরালোচনা</h2>
+
+  <div class="lang-block">
+    <span class="lang-tag">English</span>
+    <h3>Common Exam Pitfalls</h3>
+    <ul>
+      <li><strong>Parallel Axes Theorem Error:</strong> Never apply \(I_2 = I_1 + Md^2\) between two arbitrary parallel axes unless one of them passes through the centre of mass. Always shift to the COM axis first (\(I_c = I_1 - Md_1^2\)), then to the target axis.</li>
+      <li><strong>Perpendicular Axes Theorem Scope:</strong> Valid <em>only</em> for flat planar laminas; never use \(I_z = I_x + I_y\) for 3D solids like spheres or cylinders.</li>
+      <li><strong>Torque Reference Point:</strong> Torque and angular momentum depend on the chosen origin or axis. Always compute both \(\vec{\tau}_e\) and \(\vec{L}\) about the same inertial point (or about the COM).</li>
+      <li><strong>Static Friction in Pure Rolling:</strong> Static friction does zero work during pure rolling on a stationary surface because the contact point has zero instantaneous velocity.</li>
+    </ul>
+    <h3>Quick Formula Recap</h3>
+    <div class="formula-box">
+      \[x_c = \frac{\sum m_i x_i}{M}, \quad \vec{\tau} = \vec{r}\times\vec{F}, \quad \vec{L} = \vec{r}\times\vec{p}, \quad I = I_c + Md^2, \quad I_z = I_x + I_y, \quad \tau = I\alpha, \quad K_r = \frac{1}{2}I\omega^2\]
+    </div>
+  </div>
+
+  <div class="lang-block bn-block">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <h3>পরীক্ষায় সাধারণ ভুলসমূহ</h3>
+    <ul>
+      <li><strong>সমান্তরাল অক্ষ উপপাদ্যের ভুল:</strong> দুটি অক্ষের কোনোটিই ভরকেন্দ্রগামী না হলে সরাসরি \(I_2 = I_1 + Md^2\) ব্যবহার করবেন না। প্রথমে ভরকেন্দ্রগামী অক্ষে স্থানান্তর করুন (\(I_c = I_1 - Md_1^2\)), তারপর কাঙ্ক্ষিত অক্ষে যান।</li>
+      <li><strong>লম্ব অক্ষ উপপাদ্যের সীমাবদ্ধতা:</strong> এটি <em>কেবলমাত্র</em> পাতলা সমতল পাতের জন্য প্রযোজ্য; গোলক বা চোঙের মতো ত্রিমাত্রিক বস্তুতে \(I_z = I_x + I_y\) ব্যবহার করবেন না।</li>
+      <li><strong>টর্কের নির্দেশ বিন্দু:</strong> টর্ক ও কৌণিক ভরবেগ নির্বাচিত মূলবিন্দু বা অক্ষের ওপর নির্ভরশীল। সর্বদা একই জড় বিন্দু (বা ভরকেন্দ্র) সাপেক্ষে \(\vec{\tau}_e\) ও \(\vec{L}\) গণনা করুন।</li>
+      <li><strong>বিশুদ্ধ গড়ানো গতিতে স্থিতি ঘর্ষণ:</strong> স্থির তলের ওপর বিশুদ্ধ গড়ানো গতিতে সংযোগ বিন্দুর তাৎক্ষণিক বেগ শূন্য হওয়ায় স্থিতি ঘর্ষণ বল কোনো কার্য করে না।</li>
+    </ul>
+    <h3>সংক্ষিপ্ত সূত্রাবলি</h3>
+    <div class="formula-box">
+      \[x_c = \frac{\sum m_i x_i}{M}, \quad \vec{\tau} = \vec{r}\times\vec{F}, \quad \vec{L} = \vec{r}\times\vec{p}, \quad I = I_c + Md^2, \quad I_z = I_x + I_y, \quad \tau = I\alpha, \quad K_r = \frac{1}{2}I\omega^2\]
+    </div>
+  </div>
+</section>
+
+<!-- COVERAGE CHECKLIST -->
+<section id="sec-checklist">
+  <h2>9. Syllabus Coverage Checklist / পাঠ্যসূচি কভারেজ তালিকা</h2>
+
+  <div class="lang-block">
+    <span class="lang-tag">English</span>
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Syllabus Concept</th>
+          <th>Teaching Section</th>
+          <th>Worked Examples</th>
+          <th>Practice Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Centre of mass of a two-particle system</td>
+          <td>Section 2 (c1)</td>
+          <td>Example 1</td>
+          <td>Q1, Q3</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>Centre of mass of a rigid body</td>
+          <td>Section 2 (c1)</td>
+          <td>Example 1, Example 2</td>
+          <td>Q2, Q3</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Basic concepts of rotational motion</td>
+          <td>Section 3 (c2)</td>
+          <td>Example 3</td>
+          <td>Q12, Q16</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Moment of a force, torque</td>
+          <td>Section 3 (c2)</td>
+          <td>Example 3, Example 6</td>
+          <td>Q4, Q16</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Angular momentum</td>
+          <td>Section 3 (c2)</td>
+          <td>Example 4</td>
+          <td>Q5, Q7</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Conservation of angular momentum &amp; applications</td>
+          <td>Section 3 (c2)</td>
+          <td>Example 4</td>
+          <td>Q6, Q7</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Moment of inertia &amp; radius of gyration</td>
+          <td>Section 4 (c3)</td>
+          <td>Example 3, Example 4</td>
+          <td>Q8, Q11, Q15</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Values of moments of inertia for simple geometrical objects</td>
+          <td>Section 4 (c3)</td>
+          <td>Example 5, Example 7</td>
+          <td>Q7, Q8, Q15</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Parallel and perpendicular axes theorems &amp; applications</td>
+          <td>Section 4 (c3)</td>
+          <td>Example 5</td>
+          <td>Q9, Q10</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Equilibrium of rigid bodies</td>
+          <td>Section 5 (c4)</td>
+          <td>Example 6</td>
+          <td>Q13</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Rigid body rotation &amp; equations of rotational motion</td>
+          <td>Section 5 (c4)</td>
+          <td>Example 3, Example 7</td>
+          <td>Q11, Q12, Q14, Q15, Q16</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Comparison of linear and rotational motions</td>
+          <td>Section 5 (c4)</td>
+          <td>Example 3, Example 7</td>
+          <td>Q11, Q12, Q14</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="lang-block bn-block">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <table>
+      <thead>
+        <tr>
+          <th>ক্রম</th>
+          <th>পাঠ্যসূচির ধারণা</th>
+          <th>শিক্ষণ অনুচ্ছেদ</th>
+          <th>সমাধানসহ উদাহরণ</th>
+          <th>অনুশীলনী প্রশ্ন</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>১</td>
+          <td>দ্বি-কণা সংস্থার ভরকেন্দ্র</td>
+          <td>অনুচ্ছেদ ২ (c1)</td>
+          <td>উদাহরণ ১</td>
+          <td>প্রশ্ন ১, প্রশ্ন ৩</td>
+        </tr>
+        <tr>
+          <td>১</td>
+          <td>দৃঢ় বস্তুর ভরকেন্দ্র</td>
+          <td>অনুচ্ছেদ ২ (c1)</td>
+          <td>উদাহরণ ১, উদাহরণ ২</td>
+          <td>প্রশ্ন ২, প্রশ্ন ৩</td>
+        </tr>
+        <tr>
+          <td>২</td>
+          <td>ঘূর্ণন গতির মৌলিক ধারণা</td>
+          <td>অনুচ্ছেদ ৩ (c2)</td>
+          <td>উদাহরণ ৩</td>
+          <td>প্রশ্ন ১২, প্রশ্ন ১৬</td>
+        </tr>
+        <tr>
+          <td>২</td>
+          <td>বলের ভ্রামক ও টর্ক</td>
+          <td>অনুচ্ছেদ ৩ (c2)</td>
+          <td>উদাহরণ ৩, উদাহরণ ৬</td>
+          <td>প্রশ্ন ৪, প্রশ্ন ১৬</td>
+        </tr>
+        <tr>
+          <td>২</td>
+          <td>কৌণিক ভরবেগ</td>
+          <td>অনুচ্ছেদ ৩ (c2)</td>
+          <td>উদাহরণ ৪</td>
+          <td>প্রশ্ন ৫, প্রশ্ন ৭</td>
+        </tr>
+        <tr>
+          <td>২</td>
+          <td>কৌণিক ভরবেগের সংরক্ষণ সূত্র ও প্রয়োগ</td>
+          <td>অনুচ্ছেদ ৩ (c2)</td>
+          <td>উদাহরণ ৪</td>
+          <td>প্রশ্ন ৬, প্রশ্ন ৭</td>
+        </tr>
+        <tr>
+          <td>৩</td>
+          <td>জড়তা ভ্রামক ও চক্রগতির ব্যাসার্ধ</td>
+          <td>অনুচ্ছেদ ৪ (c3)</td>
+          <td>উদাহরণ ৩, উদাহরণ ৪</td>
+          <td>প্রশ্ন ৮, প্রশ্ন ১১, প্রশ্ন ১৫</td>
+        </tr>
+        <tr>
+          <td>৩</td>
+          <td>সুষম জ্যামিতিক বস্তুর জড়তা ভ্রামক</td>
+          <td>অনুচ্ছেদ ৪ (c3)</td>
+          <td>উদাহরণ ৫, উদাহরণ ৭</td>
+          <td>প্রশ্ন ৭, প্রশ্ন ৮, প্রশ্ন ১৫</td>
+        </tr>
+        <tr>
+          <td>৩</td>
+          <td>সমান্তরাল ও লম্ব অক্ষ উপপাদ্য ও প্রয়োগ</td>
+          <td>অনুচ্ছেদ ৪ (c3)</td>
+          <td>উদাহরণ ৫</td>
+          <td>প্রশ্ন ৯, প্রশ্ন ১০</td>
+        </tr>
+        <tr>
+          <td>৪</td>
+          <td>দৃঢ় বস্তুর সাম্যাবস্থা</td>
+          <td>অনুচ্ছেদ ৫ (c4)</td>
+          <td>উদাহরণ ৬</td>
+          <td>প্রশ্ন ১৩</td>
+        </tr>
+        <tr>
+          <td>৪</td>
+          <td>দৃঢ় বস্তুর ঘূর্ণন ও ঘূর্ণন গতির সমীকরণ</td>
+          <td>অনুচ্ছেদ ৫ (c4)</td>
+          <td>উদাহরণ ৩, উদাহরণ ৭</td>
+          <td>প্রশ্ন ১১, প্রশ্ন ১২, প্রশ্ন ১৪, প্রশ্ন ১৫, প্রশ্ন ১৬</td>
+        </tr>
+        <tr>
+          <td>৪</td>
+          <td>রৈখিক ও ঘূর্ণন গতির তুলনা</td>
+          <td>অনুচ্ছেদ ৫ (c4)</td>
+          <td>উদাহরণ ৩, উদাহরণ ৭</td>
+          <td>প্রশ্ন ১১, প্রশ্ন ১২, প্রশ্ন ১৪</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</div>
+</body>
+</html>

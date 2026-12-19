@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Electromagnetic Induction — JEE Main Physics Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: #1E293B;
+      background-color: #FFFFFF;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+
+    header.tutorial-header {
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 16px;
+      margin-bottom: 28px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 4px;
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+    }
+
+    .badge-teal {
+      background-color: #F0FDFA;
+      color: #0F766E;
+      border-color: #99F6E4;
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      margin: 6px 0 10px 0;
+      color: #0F172A;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      margin: 32px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #E2E8F0;
+      color: #0F172A;
+    }
+
+    h3 {
+      font-size: 1.18rem;
+      line-height: 1.35;
+      margin: 22px 0 10px 0;
+      color: #1E293B;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .overview-box, .prereq-box, .pitfall-box, .recap-box {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #2563EB;
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
+    }
+
+    .prereq-box {
+      border-left-color: #0D9488;
+    }
+
+    .pitfall-box {
+      border-left-color: #DC2626;
+      background-color: #FEF2F2;
+      border-color: #FECACA;
+    }
+
+    .recap-box {
+      border-left-color: #0D9488;
+      background-color: #F0FDFA;
+      border-color: #CCFBF1;
+    }
+
+    .concept-block {
+      margin-bottom: 28px;
+      padding: 18px 20px;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      background-color: #FFFFFF;
+    }
+
+    .concept-block h2 {
+      margin-top: 0;
+      border-bottom-color: #CBD5E1;
+      color: #1D4ED8;
+    }
+
+    .formula-card {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      max-width: 100%;
+    }
+
+    .formula-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #0F766E;
+      margin-bottom: 6px;
+    }
+
+    .diagram-card {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 14px;
+      margin: 16px 0;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .diagram-card svg {
+      max-width: 560px;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-top: 8px;
+      text-align: left;
+    }
+
+    .example-card {
+      border: 1px solid #99F6E4;
+      border-left: 5px solid #0D9488;
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      background-color: #FFFFFF;
+    }
+
+    .example-card h3 {
+      margin-top: 0;
+      color: #0F766E;
+    }
+
+    .question-card {
+      border: 1px solid #CBD5E1;
+      border-left: 5px solid #2563EB;
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      background-color: #FFFFFF;
+    }
+
+    .question-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .question-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #0F172A;
+    }
+
+    .difficulty-tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background-color: #F1F5F9;
+      color: #334155;
+      border: 1px solid #CBD5E1;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 10px 0 14px 0;
+    }
+
+    .options-list li {
+      padding: 4px 8px;
+      margin-bottom: 4px;
+      border-radius: 4px;
+      background-color: #F8FAFC;
+    }
+
+    .answer-box {
+      background-color: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      font-weight: 600;
+      color: #1E3A8A;
+    }
+
+    .solution-box {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 4px;
+      padding: 12px 14px;
+      font-size: 0.96rem;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+
+    th {
+      background-color: #F1F5F9;
+      font-weight: 700;
+      color: #0F172A;
+    }
+
+    @page {
+      size: A4;
+      margin: 16mm;
+    }
+
+    @media print {
+      body {
+        font-size: 11pt;
+        line-height: 1.5;
+        color: #000000;
+        background-color: #FFFFFF;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .formula-card, .diagram-card, .example-card, .question-card, .overview-box, .prereq-box, .pitfall-box, .recap-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="container">
+    <header class="tutorial-header">
+      <div class="badge-row">
+        <span class="badge">JEE Main Physics</span>
+        <span class="badge badge-teal">Electromagnetism</span>
+        <span class="badge">Complete Self-Contained Tutorial</span>
+      </div>
+      <h1>Electromagnetic Induction</h1>
+      <p><strong>Exam Scope:</strong> Faraday's law, induced emf and current, Lenz's law, eddy currents, self and mutual inductance.</p>
+    </header>
+
+    <section class="overview-box">
+      <h2 style="margin-top: 0; border-bottom: none; padding-bottom: 0;">Learning Objectives and Chapter Overview</h2>
+      <p>Electromagnetic induction describes how a time-varying magnetic flux generates an electromotive force (emf) and, in a closed conducting path, an induced electric current. This principle connects electricity and magnetism dynamically and forms the basis of electric generators, transformers, induction heating, and magnetic braking.</p>
+      <p>After studying this tutorial, you will be able to:</p>
+      <ul>
+        <li>Calculate magnetic flux through planar and curved surfaces and identify all mechanisms by which flux can change with time.</li>
+        <li>Apply Faraday's laws to determine instantaneous and average induced emf, induced current, and total induced charge.</li>
+        <li>Determine the direction of induced current and magnetic forces using Lenz's law and energy conservation.</li>
+        <li>Analyze motional emf in translating and rotating conductors within magnetic fields.</li>
+        <li>Explain the origin, practical uses, and mitigation of eddy currents in bulk conductors.</li>
+        <li>Calculate self-inductance, magnetic energy stored in inductors, mutual inductance of coupled coils, and equivalent inductance of series-coupled inductors.</li>
+      </ul>
+    </section>
+
+    <section class="prereq-box">
+      <h2 style="margin-top: 0; border-bottom: none; padding-bottom: 0;">Quick Prerequisite Check</h2>
+      <ul>
+        <li><strong>Vector Dot Product &amp; Area Vector:</strong> For a flat surface of area \(A\), the area vector \(\vec{A} = A\hat{n}\) is directed perpendicular (normal) to the surface.</li>
+        <li><strong>Magnetic Force on a Moving Charge &amp; Current:</strong> A charge \(q\) moving with velocity \(\vec{v}\) in a magnetic field \(\vec{B}\) experiences Lorentz magnetic force \(\vec{F} = q(\vec{v} \times \vec{B})\). A straight wire of length vector \(\vec{l}\) carrying current \(I\) experiences force \(\vec{F} = I(\vec{l} \times \vec{B})\).</li>
+        <li><strong>Right-Hand Rules:</strong> Curling the fingers of your right hand along a loop's current gives the direction of the magnetic field along the axis via your extended thumb.</li>
+        <li><strong>Calculus Basics:</strong> Familiarity with derivatives \(\frac{d}{dt}\) for instantaneous rates of change and integrals \(\int \vec{B}\cdot d\vec{A}\) for non-uniform fields.</li>
+      </ul>
+    </section>
+
+    <!-- CONCEPT 1: Magnetic Flux and Faraday's Laws -->
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-flux-faraday" data-tutorial-language="english" data-syllabus-items="1">
+      <h2>1. Magnetic Flux and Faraday's Laws of Electromagnetic Induction</h2>
+
+      <h3>1.1 Magnetic Flux</h3>
+      <p>Magnetic flux \(\Phi_B\) measures the total magnetic field passing perpendicularly through a given surface area. For a uniform magnetic field \(\vec{B}\) passing through a flat surface of area vector \(\vec{A}\), the magnetic flux is defined as:</p>
+      <div class="formula-card">
+        <div class="formula-title">Magnetic Flux (Uniform Field, Flat Surface)</div>
+        \[ \Phi_B = \vec{B} \cdot \vec{A} = B A \cos\theta \]
+        <p style="margin-bottom: 0;">Here, \(B\) is the magnetic field magnitude (in \(\mathrm{T}\)), \(A\) is the surface area (in \(\mathrm{m^2}\)), and \(\theta\) is the angle between \(\vec{B}\) and the <strong>normal</strong> (area vector \(\vec{A}\)) to the surface. SI unit: weber (\(\mathrm{Wb}\)), where \(1\,\mathrm{Wb} = 1\,\mathrm{T\cdot m^2}\). Magnetic flux is a scalar quantity.</p>
+      </div>
+
+      <p>If the magnetic field is non-uniform or the surface is curved, divide the surface into infinitesimal area elements \(d\vec{A}\) and integrate:</p>
+      \[ \Phi_B = \int \vec{B} \cdot d\vec{A} \]
+      <p>If a coil has \(N\) closely wound identical turns, the total magnetic flux linkage is \(N\Phi_B\).</p>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 520 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="520" height="220" fill="#F8FAFC" rx="6"/>
+          <!-- Tilted rectangular loop -->
+          <polygon points="150,155 240,65 360,65 270,155" fill="#DBEAFE" fill-opacity="0.55" stroke="#2563EB" stroke-width="2.5"/>
+          <!-- Center point -->
+          <circle cx="255" cy="110" r="3.5" fill="#1E293B"/>
+          <!-- Normal vector A -->
+          <line x1="255" y1="110" x2="255" y2="28" stroke="#0D9488" stroke-width="2.5"/>
+          <polygon points="255,20 250,32 260,32" fill="#0D9488"/>
+          <text x="266" y="34" font-family="sans-serif" font-size="15" font-weight="bold" fill="#0D9488">A (normal)</text>
+          <!-- Magnetic field vector B at angle theta -->
+          <line x1="255" y1="110" x2="345" y2="42" stroke="#1E293B" stroke-width="2.5"/>
+          <polygon points="352,37 339,40 345,48" fill="#1E293B"/>
+          <text x="358" y="44" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1E293B">B</text>
+          <!-- Parallel field lines -->
+          <line x1="70" y1="145" x2="145" y2="88" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,4"/>
+          <polygon points="150,84 139,86 144,93" fill="#94A3B8"/>
+          <line x1="365" y1="150" x2="440" y2="93" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,4"/>
+          <polygon points="445,89 434,91 439,98" fill="#94A3B8"/>
+          <!-- Angle arc -->
+          <path d="M 255 68 A 42 42 0 0 1 289 84" fill="none" stroke="#DC2626" stroke-width="2"/>
+          <text x="273" y="64" font-family="sans-serif" font-size="15" font-weight="bold" fill="#DC2626">θ</text>
+          <!-- Plane label -->
+          <text x="155" y="182" font-family="sans-serif" font-size="13" fill="#475569">Flat loop of area A</text>
+        </svg>
+        <div class="diagram-caption"><strong>Figure 1:</strong> Magnetic flux depends on the angle \(\theta\) between the magnetic field \(\vec{B}\) and the normal area vector \(\vec{A}\), not the angle with the plane of the loop.</div>
+      </div>
+
+      <h3>1.2 Faraday's Laws of Electromagnetic Induction</h3>
+      <p>Michael Faraday established two fundamental laws governing induced emf:</p>
+      <ol>
+        <li><strong>First Law (Qualitative):</strong> Whenever the magnetic flux linked with a circuit changes, an emf is induced in the circuit. The induced emf lasts only as long as the magnetic flux is changing.</li>
+        <li><strong>Second Law (Quantitative):</strong> The magnitude of the induced emf is directly proportional to the time rate of change of magnetic flux linkage through the circuit.</li>
+      </ol>
+
+      <div class="formula-card">
+        <div class="formula-title">Faraday's Law (Instantaneous and Average EMF)</div>
+        \[ e = -N \frac{d\Phi_B}{dt} \qquad \text{and} \qquad \bar{e} = -N \frac{\Delta \Phi_B}{\Delta t} \]
+        <p style="margin-bottom: 0;">Here, \(e\) is the instantaneous induced emf (in \(\mathrm{V}\)), \(\bar{e}\) is the average induced emf over time interval \(\Delta t\), \(N\) is the number of turns, and \(\Phi_B\) is the flux through a single turn. The negative sign represents Lenz's law (opposition to flux change).</p>
+      </div>
+
+      <p>Because \(\Phi_B = B A \cos\theta\), an emf can be induced by changing <em>any</em> of the three factors: (i) the magnetic field magnitude \(B(t)\), (ii) the effective area \(A(t)\) inside the field, or (iii) the orientation angle \(\theta(t)\) between \(\vec{B}\) and \(\vec{A}\).</p>
+
+      <h3>1.3 Induced Current and Total Induced Charge</h3>
+      <p>If the circuit is closed and has total resistance \(R\), the induced emf drives an induced current \(I\):</p>
+      <div class="formula-card">
+        <div class="formula-title">Induced Current and Induced Charge</div>
+        \[ I = \frac{|e|}{R} = \frac{N}{R} \left|\frac{d\Phi_B}{dt}\right| \qquad \text{and} \qquad q = \int I\,dt = \frac{N |\Delta \Phi_B|}{R} \]
+        <p style="margin-bottom: 0;">Here, \(q\) is the magnitude of total charge (in \(\mathrm{C}\)) that flows through any cross-section of the closed circuit of resistance \(R\) (in \(\Omega\)) when the flux changes by \(\Delta \Phi_B\).</p>
+      </div>
+      <p><strong>Crucial JEE Main Insight:</strong> While the induced emf \(e\) and induced current \(I\) depend on <em>how fast</em> the flux changes (\(\Delta t\)), the total induced charge \(q = \frac{N |\Delta \Phi_B|}{R}\) depends <em>only</em> on the net change in flux and the resistance, and is completely <strong>independent of the time taken</strong>.</p>
+    </section>
+
+    <!-- CONCEPT 2: Lenz's Law -->
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-lenz-law" data-tutorial-language="english" data-syllabus-items="1">
+      <h2>2. Lenz's Law and Conservation of Energy</h2>
+      <p><strong>Statement:</strong> The polarity of the induced emf (and the direction of the resulting induced current) is always such that it tends to produce a magnetic field that <em>opposes the change in magnetic flux</em> that produced it.</p>
+
+      <h3>2.1 Physical Origin: Conservation of Energy</h3>
+      <p>Lenz's law is a direct consequence of the law of conservation of energy. Consider pushing the North pole of a bar magnet toward a closed conducting loop:</p>
+      <ul>
+        <li>As the magnet approaches, the magnetic flux into the loop increases.</li>
+        <li>To oppose this increase, the loop develops an induced current whose magnetic field points <em>outward</em> toward the magnet—meaning the face of the loop facing the magnet acts as a North pole.</li>
+        <li>This North-North repulsion opposes the magnet's motion. An external agent must do mechanical work against this repulsive force to keep pushing the magnet.</li>
+        <li>That mechanical work is converted into electrical energy and ultimately dissipated as Joule heat \(I^2 R t\) in the loop.</li>
+        <li>If the induced current instead attracted the magnet, the magnet would accelerate on its own while simultaneously generating electrical energy—creating energy out of nothing, which violates conservation of energy.</li>
+      </ul>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 520 200" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="520" height="200" fill="#F8FAFC" rx="6"/>
+          <!-- Bar Magnet -->
+          <rect x="55" y="75" width="75" height="50" fill="#E2E8F0" stroke="#1E293B" stroke-width="2"/>
+          <rect x="130" y="75" width="75" height="50" fill="#FEE2E2" stroke="#1E293B" stroke-width="2"/>
+          <text x="85" y="106" font-family="sans-serif" font-size="18" font-weight="bold" fill="#1E293B">S</text>
+          <text x="160" y="106" font-family="sans-serif" font-size="18" font-weight="bold" fill="#DC2626">N</text>
+          <!-- Velocity arrow -->
+          <line x1="215" y1="100" x2="275" y2="100" stroke="#2563EB" stroke-width="3"/>
+          <polygon points="283,100 271,94 271,106" fill="#2563EB"/>
+          <text x="235" y="88" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2563EB">v</text>
+          <!-- Conducting Loop (ellipse) -->
+          <ellipse cx="370" cy="100" rx="28" ry="68" fill="none" stroke="#0D9488" stroke-width="4"/>
+          <!-- Induced current direction arrows on loop (CCW when viewed from left) -->
+          <polygon points="370,32 359,27 361,38" fill="#0D9488"/>
+          <polygon points="370,168 381,162 379,173" fill="#0D9488"/>
+          <!-- Induced B field opposing -->
+          <line x1="355" y1="100" x2="305" y2="100" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="4,3"/>
+          <polygon points="298,100 309,95 309,105" fill="#DC2626"/>
+          <text x="412" y="95" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">Induced I</text>
+          <text x="412" y="114" font-family="sans-serif" font-size="12" fill="#475569">(opposes N pole)</text>
+          <text x="295" y="122" font-family="sans-serif" font-size="12" font-weight="bold" fill="#DC2626">B (induced)</text>
+        </svg>
+        <div class="diagram-caption"><strong>Figure 2:</strong> As the N pole approaches, inward flux increases. The induced current creates an opposing magnetic field (a N-face on the left side of the loop) to resist the approach.</div>
+      </div>
+
+      <h3>2.2 Step-by-Step Method to Find Induced Current Direction</h3>
+      <ol>
+        <li>Identify the direction of the <strong>external magnetic field</strong> \(\vec{B}\) through the loop.</li>
+        <li>Determine whether the magnetic flux in that direction is <strong>increasing</strong> or <strong>decreasing</strong>.</li>
+        <li>Choose the direction of the <strong>induced magnetic field</strong> \(\vec{B}_i\):
+          <ul>
+            <li>If flux is <em>increasing</em>, \(\vec{B}_i\) points <strong>opposite</strong> to \(\vec{B}\).</li>
+            <li>If flux is <em>decreasing</em>, \(\vec{B}_i\) points in the <strong>same direction</strong> as \(\vec{B}\).</li>
+          </ul>
+        </li>
+        <li>Point your right thumb along \(\vec{B}_i\); your curled fingers give the direction of the induced current.</li>
+      </ol>
+      <p><strong>Note on Open Circuits:</strong> Even if a loop has a small cut (open circuit), an emf is still induced across the gap, and Lenz's law still gives the polarity (which end is at higher potential), although the induced current is zero.</p>
+    </section>
+
+    <!-- CONCEPT 3: Motional and Rotational EMF -->
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-motional-rotational-emf" data-tutorial-language="english" data-syllabus-items="1">
+      <h2>3. Motional EMF and Rotational EMF</h2>
+      <p>When a conductor moves through a magnetic field, free electrons inside it experience a Lorentz magnetic force \(\vec{F} = q(\vec{v} \times \vec{B})\). This separates positive and negative charges until an internal electrostatic field balances the magnetic force, establishing a potential difference—called <strong>motional emf</strong>—across the conductor.</p>
+
+      <h3>3.1 Straight Conductor Moving in a Uniform Magnetic Field</h3>
+      <p>Consider a straight conducting rod of length \(l\) sliding with constant velocity \(\vec{v}\) perpendicular to its length on parallel conducting rails in a uniform magnetic field \(\vec{B}\) perpendicular to the plane of the rails.</p>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 520 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="520" height="210" fill="#F8FAFC" rx="6"/>
+          <!-- Magnetic field crosses (into page) -->
+          <g stroke="#94A3B8" stroke-width="1.5">
+            <line x1="110" y1="45" x2="120" y2="55"/><line x1="120" y1="45" x2="110" y2="55"/>
+            <line x1="210" y1="45" x2="220" y2="55"/><line x1="220" y1="45" x2="210" y2="55"/>
+            <line x1="310" y1="45" x2="320" y2="55"/><line x1="320" y1="45" x2="310" y2="55"/>
+            <line x1="410" y1="45" x2="420" y2="55"/><line x1="420" y1="45" x2="410" y2="55"/>
+            <line x1="110" y1="105" x2="120" y2="115"/><line x1="120" y1="105" x2="110" y2="115"/>
+            <line x1="210" y1="105" x2="220" y2="115"/><line x1="220" y1="105" x2="210" y2="115"/>
+            <line x1="310" y1="105" x2="320" y2="115"/><line x1="320" y1="105" x2="310" y2="115"/>
+            <line x1="410" y1="105" x2="420" y2="115"/><line x1="420" y1="105" x2="410" y2="115"/>
+            <line x1="110" y1="165" x2="120" y2="175"/><line x1="120" y1="165" x2="110" y2="175"/>
+            <line x1="210" y1="165" x2="220" y2="175"/><line x1="220" y1="165" x2="210" y2="175"/>
+            <line x1="310" y1="165" x2="320" y2="175"/><line x1="320" y1="165" x2="310" y2="175"/>
+            <line x1="410" y1="165" x2="420" y2="175"/><line x1="420" y1="165" x2="410" y2="175"/>
+          </g>
+          <text x="435" y="36" font-family="sans-serif" font-size="13" font-weight="bold" fill="#64748B">B (into page)</text>
+          <!-- Rails -->
+          <line x1="80" y1="60" x2="440" y2="60" stroke="#1E293B" stroke-width="3"/>
+          <line x1="80" y1="160" x2="440" y2="160" stroke="#1E293B" stroke-width="3"/>
+          <!-- Left resistor connection -->
+          <line x1="80" y1="60" x2="80" y2="90" stroke="#1E293B" stroke-width="3"/>
+          <polyline points="80,90 72,95 88,103 72,111 88,119 72,127 80,132" fill="none" stroke="#1E293B" stroke-width="2.5"/>
+          <line x1="80" y1="132" x2="80" y2="160" stroke="#1E293B" stroke-width="3"/>
+          <text x="48" y="115" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1E293B">R</text>
+          <!-- Moving rod -->
+          <rect x="296" y="54" width="10" height="112" fill="#2563EB" rx="2"/>
+          <text x="275" y="182" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2563EB">Rod (length l)</text>
+          <!-- Velocity v -->
+          <line x1="312" y1="110" x2="375" y2="110" stroke="#0D9488" stroke-width="3"/>
+          <polygon points="383,110 371,104 371,116" fill="#0D9488"/>
+          <text x="342" y="100" font-family="sans-serif" font-size="15" font-weight="bold" fill="#0D9488">v</text>
+          <!-- Current I -->
+          <polygon points="190,60 202,55 202,65" fill="#DC2626"/>
+          <text x="192" y="50" font-family="sans-serif" font-size="13" font-weight="bold" fill="#DC2626">I</text>
+        </svg>
+        <div class="diagram-caption"><strong>Figure 3:</strong> A conducting rod of length \(l\) sliding at velocity \(v\) on parallel rails in a perpendicular magnetic field \(B\) acts as a battery of emf \(e = Blv\).</div>
+      </div>
+
+      <p>In time \(dt\), the rod sweeps an area \(dA = l v\,dt\), so the flux changes by \(d\Phi_B = B l v\,dt\). By Faraday's law, the magnitude of the motional emf is:</p>
+      <div class="formula-card">
+        <div class="formula-title">Motional EMF (General and Perpendicular Cases)</div>
+        \[ e = \int (\vec{v} \times \vec{B}) \cdot d\vec{l} \qquad \text{and (when } \vec{v} \perp \vec{B} \perp \vec{l}\text{)} \qquad e = B l v \]
+        <p style="margin-bottom: 0;">Here, \(B\) is the magnetic field (in \(\mathrm{T}\)), \(l\) is the conductor length (in \(\mathrm{m}\)), and \(v\) is its speed (in \(\mathrm{m/s}\)). The direction of \(\vec{v} \times \vec{B}\) points toward the <strong>higher potential</strong> end of the rod.</p>
+      </div>
+
+      <p><strong>Key Rules for Arbitrary Shape &amp; Orientation:</strong></p>
+      <ul>
+        <li>If a rigid wire of <em>any</em> curved or bent shape translates with uniform velocity \(\vec{v}\) in a uniform magnetic field \(\vec{B}\), the emf between its two endpoints depends only on the straight-line vector \(\vec{l}_e\) connecting the endpoints: \(e = (\vec{v} \times \vec{B}) \cdot \vec{l}_e\).</li>
+        <li>A closed loop translating completely inside a uniform magnetic field has \(\vec{l}_e = \vec{0}\), so net induced emf is zero.</li>
+        <li>If the rod carries current \(I = \frac{Blv}{R}\), it experiences a retarding magnetic force \(F_m = I l B = \frac{B^2 l^2 v}{R}\) opposite to \(\vec{v}\). To maintain constant velocity \(v\), an external agent must supply mechanical power \(P = F_m v = \frac{B^2 l^2 v^2}{R}\), which equals the thermal power \(I^2 R\) dissipated in the resistor.</li>
+      </ul>
+
+      <h3>3.2 Rotational EMF</h3>
+      <p>When a conducting rod of length \(L\) rotates with constant angular velocity \(\omega\) about one end in a plane perpendicular to a uniform magnetic field \(\vec{B}\), a small element \(dr\) at distance \(r\) from the pivot moves at speed \(v = \omega r\) and develops emf \(de = B (\omega r)\,dr\). Integrating from \(r = 0\) to \(r = L\):</p>
+      <div class="formula-card">
+        <div class="formula-title">Rotational EMF of a Pivoted Rod</div>
+        \[ e = \int_0^L B \omega r\,dr = \frac{1}{2} B \omega L^2 = B f \pi L^2 \]
+        <p style="margin-bottom: 0;">Here, \(\omega = 2\pi f\) is the angular speed (in \(\mathrm{rad/s}\)), \(f\) is the rotational frequency (in \(\mathrm{Hz}\)), and \(L\) is the length from the pivot to the tip (in \(\mathrm{m}\)).</p>
+      </div>
+      <p><strong>Multi-Spoke Wheel:</strong> If a conducting wheel has \(N\) radial spokes connecting the hub to a conducting rim, all \(N\) spokes act as identical batteries connected in <strong>parallel</strong> between the hub and the rim. Therefore, the net emf between the hub and rim remains \(\frac{1}{2} B \omega R^2\), independent of the number of spokes \(N\).</p>
+
+      <h3>3.3 Rotating Coil in a Uniform Magnetic Field (AC Generator Principle)</h3>
+      <p>If a coil of \(N\) turns and area \(A\) rotates at constant angular velocity \(\omega\) about an axis perpendicular to a uniform magnetic field \(\vec{B}\), the flux at time \(t\) is \(\Phi_B(t) = B A \cos(\omega t)\) (taking \(\theta = 0\) at \(t = 0\)). By Faraday's law:</p>
+      \[ e(t) = -N \frac{d\Phi_B}{dt} = N B A \omega \sin(\omega t) = e_0 \sin(\omega t) \]
+      <p>where \(e_0 = N B A \omega\) is the peak induced emf.</p>
+    </section>
+
+    <!-- CONCEPT 4: Eddy Currents -->
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-eddy-currents" data-tutorial-language="english" data-syllabus-items="1">
+      <h2>4. Eddy Currents</h2>
+      <p>When a bulk (solid) piece of conductor—such as a metal plate, block, or core—is placed in a time-varying magnetic field or moves through a non-uniform magnetic field, the changing magnetic flux induces circulating loops of electric current throughout the volume of the conductor. These swirling currents are called <strong>eddy currents</strong> (or Foucault currents).</p>
+
+      <h3>4.1 Physical Behavior and Energy Loss</h3>
+      <ul>
+        <li>By <strong>Lenz's law</strong>, eddy currents always flow in directions that oppose the change in flux or the relative motion of the conductor, producing a strong <strong>magnetic braking (damping) force</strong>.</li>
+        <li>Because the bulk metal has finite electrical resistance \(R\), eddy currents dissipate electrical energy as heat (\(P = I^2 R\)). In transformers, electric motors, and generators, this heating represents unwanted energy loss and can damage insulation.</li>
+      </ul>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 520 190" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="520" height="190" fill="#F8FAFC" rx="6"/>
+          <!-- Left: Solid core -->
+          <rect x="55" y="35" width="160" height="110" fill="#E2E8F0" stroke="#1E293B" stroke-width="2.5" rx="4"/>
+          <ellipse cx="135" cy="90" rx="58" ry="38" fill="none" stroke="#DC2626" stroke-width="2.5"/>
+          <polygon points="135,52 124,47 126,58" fill="#DC2626"/>
+          <ellipse cx="135" cy="90" rx="34" ry="20" fill="none" stroke="#DC2626" stroke-width="2" stroke-dasharray="4,3"/>
+          <text x="72" y="166" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">Solid Core: Large Eddy Loops</text>
+          <!-- Right: Laminated core -->
+          <rect x="305" y="35" width="34" height="110" fill="#DBEAFE" stroke="#1E293B" stroke-width="2"/>
+          <rect x="345" y="35" width="34" height="110" fill="#DBEAFE" stroke="#1E293B" stroke-width="2"/>
+          <rect x="385" y="35" width="34" height="110" fill="#DBEAFE" stroke="#1E293B" stroke-width="2"/>
+          <rect x="425" y="35" width="34" height="110" fill="#DBEAFE" stroke="#1E293B" stroke-width="2"/>
+          <!-- Small loops inside laminations -->
+          <ellipse cx="322" cy="90" rx="10" ry="32" fill="none" stroke="#0D9488" stroke-width="2"/>
+          <ellipse cx="362" cy="90" rx="10" ry="32" fill="none" stroke="#0D9488" stroke-width="2"/>
+          <ellipse cx="402" cy="90" rx="10" ry="32" fill="none" stroke="#0D9488" stroke-width="2"/>
+          <ellipse cx="442" cy="90" rx="10" ry="32" fill="none" stroke="#0D9488" stroke-width="2"/>
+          <text x="292" y="166" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F766E">Laminated Core: Small Restricted Loops</text>
+        </svg>
+        <div class="diagram-caption"><strong>Figure 4:</strong> Slicing a solid metal core into thin insulated laminations perpendicular to the eddy current plane drastically increases resistance and reduces \(I^2 R\) heating losses.</div>
+      </div>
+
+      <h3>4.2 Practical Applications and Mitigation</h3>
+      <ul>
+        <li><strong>Electromagnetic Damping:</strong> Moving-coil galvanometers use a non-magnetic metallic frame (e.g., copper or aluminum) around which the coil is wound; eddy currents in the frame quickly bring the pointer to rest without oscillations.</li>
+        <li><strong>Magnetic Braking in Trains:</strong> Strong electromagnets near metallic rails induce eddy currents in the rails, creating smooth, frictionless braking without mechanical wear.</li>
+        <li><strong>Induction Furnace:</strong> High-frequency alternating magnetic fields induce intense eddy currents in metal charges, generating enough heat to melt them rapidly.</li>
+        <li><strong>Induction Cooktops &amp; Speedometers:</strong> Alternating fields heat ferromagnetic cookware directly; rotating magnets drag aluminum cups in analog speedometers.</li>
+        <li><strong>Mitigation (Lamination &amp; Slotting):</strong> To minimize eddy current losses in transformers and motors, cores are built from thin sheets of silicon steel coated with insulating varnish (laminations) oriented parallel to the magnetic field. Cutting slots in swinging metal plates also breaks up large current loops.</li>
+      </ul>
+    </section>
+
+    <!-- CONCEPT 5: Self-Inductance -->
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-self-inductance" data-tutorial-language="english" data-syllabus-items="1">
+      <h2>5. Self-Inductance and Magnetic Energy</h2>
+      <p>When the current \(I\) flowing through a coil changes with time, the magnetic flux produced by the coil itself changes, inducing an emf in the <em>same</em> coil. This phenomenon is called <strong>self-induction</strong>.</p>
+
+      <h3>5.1 Coefficient of Self-Inductance (\(L\))</h3>
+      <p>For a rigid coil with no ferromagnetic saturation, the magnetic flux linkage \(N\Phi_B\) is directly proportional to the current \(I\):</p>
+      <div class="formula-card">
+        <div class="formula-title">Self-Inductance and Self-Induced Back EMF</div>
+        \[ N \Phi_B = L I \qquad \text{and} \qquad e = -L \frac{dI}{dt} \]
+        <p style="margin-bottom: 0;">Here, \(L\) is the coefficient of self-inductance (SI unit: henry, \(\mathrm{H}\), where \(1\,\mathrm{H} = 1\,\mathrm{Wb/A} = 1\,\mathrm{V\cdot s/A}\)). \(L\) depends only on the coil's geometry and the permeability of the core medium—not on the current \(I\).</p>
+      </div>
+      <p>Because the self-induced emf opposes any change in current (electrical inertia), \(L\) acts in circuits much like mass acts in mechanics:</p>
+      <ul>
+        <li>If \(I\) is <strong>increasing</strong> (\(\frac{dI}{dt} &gt; 0\)), the inductor opposes the rise: potential drops in the direction of current (\(V_A - V_B = +L \frac{dI}{dt}\)).</li>
+        <li>If \(I\) is <strong>decreasing</strong> (\(\frac{dI}{dt} &lt; 0\)), the inductor opposes the fall: potential rises in the direction of current (\(V_A - V_B = -L \left|\frac{dI}{dt}\right|\)).</li>
+      </ul>
+
+      <h3>5.2 Self-Inductance of a Long Solenoid</h3>
+      <p>For a long solenoid of length \(l\), cross-sectional area \(A\), total turns \(N\), and turns per unit length \(n = N/l\), carrying current \(I\), the interior magnetic field is \(B = \mu_0 n I\) (with air/vacuum core). The flux per turn is \(\Phi_B = B A = \mu_0 n A I\), so total flux linkage is \(N\Phi_B = (n l)(\mu_0 n A I) = \mu_0 n^2 A l I\):</p>
+      <div class="formula-card">
+        <div class="formula-title">Self-Inductance of a Long Solenoid</div>
+        \[ L = \mu_0 n^2 A l = \frac{\mu_0 N^2 A}{l} \]
+        <p style="margin-bottom: 0;">If filled with a linear magnetic core of relative permeability \(\mu_r\), replace \(\mu_0\) by \(\mu_0 \mu_r\). Valid when \(l \gg \sqrt{A}\) (end effects negligible).</p>
+      </div>
+
+      <h3>5.3 Magnetic Energy Stored in an Inductor</h3>
+      <p>To establish a steady current \(I\) from zero, an external source must do work against the back emf \(|e| = L \frac{dI}{dt}\). The work required in time \(dt\) is \(dW = |e| I\,dt = L I\,dI\). Integrating from \(0\) to \(I\):</p>
+      <div class="formula-card">
+        <div class="formula-title">Magnetic Energy and Energy Density</div>
+        \[ U = \frac{1}{2} L I^2 \qquad \text{and} \qquad u = \frac{B^2}{2\mu_0} \]
+        <p style="margin-bottom: 0;">Here, \(U\) is the total magnetic energy stored (in \(\mathrm{J}\)), and \(u\) is the magnetic energy per unit volume (in \(\mathrm{J/m^3}\)) in a region of magnetic field \(B\) (vacuum/air).</p>
+      </div>
+
+      <h3>5.4 Combinations of Non-Coupled Inductors</h3>
+      <p>When two inductors \(L_1\) and \(L_2\) are far apart (zero mutual inductance, \(M = 0\)):</p>
+      <ul>
+        <li><strong>Series:</strong> Same current flows through both; \(L_s = L_1 + L_2\).</li>
+        <li><strong>Parallel:</strong> Same induced emf across both; \(\frac{1}{L_p} = \frac{1}{L_1} + \frac{1}{L_2}\), or \(L_p = \frac{L_1 L_2}{L_1 + L_2}\).</li>
+      </ul>
+    </section>
+
+    <!-- CONCEPT 6: Mutual Inductance -->
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-mutual-inductance" data-tutorial-language="english" data-syllabus-items="1">
+      <h2>6. Mutual Inductance and Coupled Coils</h2>
+      <p>When a changing current \(I_1\) in one coil (primary) changes the magnetic flux linked with a nearby second coil (secondary), an emf is induced in the second coil. This is called <strong>mutual induction</strong>.</p>
+
+      <h3>6.1 Coefficient of Mutual Inductance (\(M\))</h3>
+      <p>If current \(I_1\) in coil 1 produces magnetic flux \(\Phi_{21}\) through each turn of coil 2 (which has \(N_2\) turns), then:</p>
+      <div class="formula-card">
+        <div class="formula-title">Mutual Inductance and Induced EMF</div>
+        \[ N_2 \Phi_{21} = M I_1 \qquad \text{and} \qquad e_2 = -M \frac{dI_1}{dt} \]
+        <p style="margin-bottom: 0;">By the reciprocity theorem, \(M_{12} = M_{21} = M\) (measured in henry, \(\mathrm{H}\)). Mutual inductance depends on the geometry of both coils, their number of turns, their relative separation and orientation, and the core permeability.</p>
+      </div>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 520 190" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="520" height="190" fill="#F8FAFC" rx="6"/>
+          <!-- Outer solenoid -->
+          <rect x="85" y="35" width="350" height="120" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5" rx="6"/>
+          <text x="95" y="26" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">Outer Solenoid (turns per unit length n2, area A2)</text>
+          <!-- Inner solenoid -->
+          <rect x="115" y="65" width="290" height="60" fill="#F0FDFA" stroke="#0D9488" stroke-width="2.5" rx="4"/>
+          <text x="132" y="100" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F766E">Inner Solenoid (n1, area A1)</text>
+          <!-- Common axis -->
+          <line x1="55" y1="95" x2="465" y2="95" stroke="#64748B" stroke-width="1.5" stroke-dasharray="6,4"/>
+          <text x="442" y="112" font-family="sans-serif" font-size="12" fill="#475569">Axis</text>
+          <!-- Length l -->
+          <line x1="85" y1="170" x2="435" y2="170" stroke="#1E293B" stroke-width="1.5"/>
+          <line x1="85" y1="164" x2="85" y2="176" stroke="#1E293B" stroke-width="1.5"/>
+          <line x1="435" y1="164" x2="435" y2="176" stroke="#1E293B" stroke-width="1.5"/>
+          <text x="242" y="185" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">Length l</text>
+        </svg>
+        <div class="diagram-caption"><strong>Figure 5:</strong> Two long coaxial solenoids of length \(l\). All magnetic flux produced by the inner solenoid passes through the outer solenoid, giving \(M = \mu_0 n_1 n_2 A_1 l\).</div>
+      </div>
+
+      <h3>6.2 Mutual Inductance of Standard Configurations</h3>
+      <div class="formula-card">
+        <div class="formula-title">Coaxial Long Solenoids and Concentric Coplanar Loops</div>
+        <p><strong>1. Two Long Coaxial Solenoids (length \(l\), inner area \(A_1\), turns/length \(n_1, n_2\)):</strong></p>
+        \[ M = \mu_0 n_1 n_2 A_1 l = \frac{\mu_0 N_1 N_2 A_1}{l} \]
+        <p style="margin-bottom: 6px;">Notice that \(A_1\) is always the cross-sectional area of the <strong>inner</strong> solenoid, because the magnetic field of the inner solenoid is confined inside \(A_1\).</p>
+        <p><strong>2. Two Concentric Coplanar Circular Loops (radii \(r \ll R\), turns \(N_1, N_2\)):</strong></p>
+        \[ M = \frac{\mu_0 N_1 N_2 \pi r^2}{2 R} \]
+        <p style="margin-bottom: 0;">Valid when \(r \ll R\), so the field \(B = \frac{\mu_0 N_1 I_1}{2R}\) at the center of the larger loop is nearly uniform across the smaller loop's area \(\pi r^2\).</p>
+      </div>
+
+      <h3>6.3 Coupling Coefficient and Series-Coupled Coils</h3>
+      <p>The mutual inductance between two coils of self-inductances \(L_1\) and \(L_2\) is related by the dimensionless <strong>coupling coefficient</strong> \(k\) (\(0 \le k \le 1\)):</p>
+      \[ M = k \sqrt{L_1 L_2} \]
+      <ul>
+        <li>\(k = 1\): Perfect flux linkage (all flux of one coil links the other).</li>
+        <li>\(k = 0\): Zero flux linkage (e.g., perpendicular coils or large separation).</li>
+      </ul>
+      <p>When two coupled coils are connected in series:</p>
+      <div class="formula-card">
+        <div class="formula-title">Series Combination of Coupled Inductors</div>
+        \[ L_a = L_1 + L_2 + 2M \quad \text{(fluxes aid)} \qquad \text{and} \qquad L_o = L_1 + L_2 - 2M \quad \text{(fluxes oppose)} \]
+      </div>
+    </section>
+
+    <!-- WORKED EXAMPLES -->
+    <section>
+      <h2>Worked Examples</h2>
+
+      <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-1" data-tutorial-language="english">
+        <h3>Example 1: Calculating Induced EMF and Current from a Time-Varying Magnetic Field</h3>
+        <p><strong>Problem:</strong> A circular coil of \(N = 50\) turns, cross-sectional area \(A = 0.04\,\mathrm{m^2}\), and total resistance \(R = 10\,\Omega\) is placed with its plane perpendicular to a uniform magnetic field whose magnitude varies with time \(t\) (in seconds) as \(B(t) = 0.2 t^2 + 0.5\,\mathrm{T}\). Find the magnitude of the induced emf and induced current in the coil at \(t = 2\,\mathrm{s}\).</p>
+        <p><strong>Assumptions:</strong> The magnetic field is spatially uniform across the entire coil area and remains perpendicular to the plane of the coil (\(\theta = 0^\circ\)).</p>
+        <p><strong>Solution:</strong></p>
+        <p>1. Express the magnetic flux \(\Phi_B(t)\) through a single turn as a function of time:</p>
+        \[ \Phi_B(t) = B(t) A \cos 0^\circ = (0.2 t^2 + 0.5)(0.04) = 0.008 t^2 + 0.02\,\mathrm{Wb} \]
+        <p>2. Differentiate with respect to \(t\) and apply Faraday's law:</p>
+        \[ |e| = N \left|\frac{d\Phi_B}{dt}\right| = 50 \times |0.016 t| = 0.8 t\,\mathrm{V} \]
+        <p>3. Evaluate at \(t = 2\,\mathrm{s}\):</p>
+        \[ |e| = 0.8 \times 2 = 1.6\,\mathrm{V} \]
+        <p>4. Find the induced current using Ohm's law:</p>
+        \[ I = \frac{|e|}{R} = \frac{1.6\,\mathrm{V}}{10\,\Omega} = 0.16\,\mathrm{A} \]
+        <p><strong>Answer:</strong> Induced emf \(= 1.6\,\mathrm{V}\); induced current \(= 0.16\,\mathrm{A}\).</p>
+      </article>
+
+      <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-2" data-tutorial-language="english">
+        <h3>Example 2: Finding Induced Charge Independent of Time</h3>
+        <p><strong>Problem:</strong> A square coil of side \(a = 0.10\,\mathrm{m}\), \(N = 100\) turns, and total resistance \(R = 20\,\Omega\) is placed perpendicular to a uniform magnetic field \(B = 0.50\,\mathrm{T}\). The coil is flipped by \(180^\circ\) in \(\Delta t = 0.25\,\mathrm{s}\). Calculate (a) the average induced emf and (b) the total charge that flows through the coil.</p>
+        <p><strong>Solution:</strong></p>
+        <p>Area of the coil: \(A = a^2 = (0.10)^2 = 0.01\,\mathrm{m^2}\).</p>
+        <p>Initial flux (\(\theta_1 = 0^\circ\)): \(\Phi_1 = B A \cos 0^\circ = 0.50 \times 0.01 = 0.005\,\mathrm{Wb}\).</p>
+        <p>Final flux (\(\theta_2 = 180^\circ\)): \(\Phi_2 = B A \cos 180^\circ = -0.005\,\mathrm{Wb}\).</p>
+        <p>Magnitude of flux change per turn: \(|\Delta \Phi_B| = |\Phi_2 - \Phi_1| = |-0.005 - 0.005| = 0.010\,\mathrm{Wb}\).</p>
+        <p>(a) Average induced emf magnitude \(\bar{e}\):</p>
+        \[ |\bar{e}| = N \frac{|\Delta \Phi_B|}{\Delta t} = 100 \times \frac{0.010}{0.25} = 4.0\,\mathrm{V} \]
+        <p>(b) Total charge \(q\) flown:</p>
+        \[ q = \frac{N |\Delta \Phi_B|}{R} = \frac{100 \times 0.010}{20} = 0.05\,\mathrm{C} = 50\,\mathrm{mC} \]
+        <p><strong>Answer:</strong> (a) \(4.0\,\mathrm{V}\); (b) \(0.05\,\mathrm{C}\) (or \(50\,\mathrm{mC}\)).</p>
+      </article>
+
+      <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-3" data-tutorial-language="english">
+        <h3>Example 3: Determining Induced Current Direction and Force via Lenz's Law</h3>
+        <p><strong>Problem:</strong> A rectangular conducting loop moves from left to right at constant velocity \(v\) into, completely through, and out of a finite region containing a uniform magnetic field directed into the page. Determine the direction of the induced current and the magnetic force on the loop in all three stages.</p>
+        <p><strong>Solution:</strong></p>
+        <ul>
+          <li><strong>Stage 1 (Entering the field):</strong> The inward magnetic flux through the loop is <em>increasing</em>. By Lenz's law, the induced current produces an <em>outward</em> magnetic field to oppose this increase. By the right-hand rule, the induced current flows <strong>counter-clockwise</strong>. The magnetic force on the leading vertical wire opposes the motion, acting to the <strong>left</strong>.</li>
+          <li><strong>Stage 2 (Completely inside the field):</strong> The entire loop encloses a constant inward flux (\(\frac{d\Phi_B}{dt} = 0\)). Hence, the induced emf is <strong>zero</strong>, induced current is <strong>zero</strong>, and magnetic force is <strong>zero</strong>.</li>
+          <li><strong>Stage 3 (Leaving the field):</strong> The inward magnetic flux is <em>decreasing</em>. The induced current produces an <em>inward</em> magnetic field to support the decreasing flux. Thus, the induced current flows <strong>clockwise</strong>. The magnetic force on the trailing vertical wire again opposes the motion, acting to the <strong>left</strong>.</li>
+        </ul>
+      </article>
+
+      <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-4" data-tutorial-language="english">
+        <h3>Example 4: Terminal Velocity of a Conducting Rod Sliding on Inclined Rails</h3>
+        <p><strong>Problem:</strong> Two smooth parallel conducting rails are inclined at \(\theta = 30^\circ\) to the horizontal, separated by \(l = 0.50\,\mathrm{m}\), and connected at the top by a resistor \(R = 2.0\,\Omega\). A uniform vertical upward magnetic field \(B = 0.40\,\mathrm{T}\) permeates the region. A conducting rod of mass \(m = 0.03\,\mathrm{kg}\) slides down the rails without friction. Find its terminal speed \(v_t\). (Take \(g = 10\,\mathrm{m/s^2}\) and neglect rail resistance.)</p>
+        <p><strong>Solution:</strong></p>
+        <p>1. The velocity \(\vec{v}\) is down the incline, while \(\vec{B}\) is vertically upward. The component of \(\vec{B}\) perpendicular to the plane of the rails is \(B \cos\theta\). Thus, the motional emf is:</p>
+        \[ e = (B \cos\theta) l v \]
+        <p>2. The induced current in the rod is \(I = \frac{e}{R} = \frac{B l v \cos\theta}{R}\).</p>
+        <p>3. Because the rod lies horizontally across the rails and \(\vec{B}\) is vertical, the magnetic force \(F_m = I l B\) acts <strong>horizontally</strong> away from the incline. Its component opposing motion <em>up the incline</em> is \(F_m \cos\theta\):</p>
+        \[ F_m \cos\theta = \frac{B^2 l^2 v \cos^2\theta}{R} \]
+        <p>4. At terminal speed \(v_t\), acceleration is zero, so the upward magnetic force component balances the downward gravitational component \(m g \sin\theta\):</p>
+        \[ m g \sin\theta = \frac{B^2 l^2 v_t \cos^2\theta}{R} \]
+        <p>Substitute values (\(\sin 30^\circ = 0.5\), \(\cos^2 30^\circ = 0.75\)):</p>
+        \[ 0.03 \times 10 \times 0.5 = \frac{(0.40)^2 (0.50)^2 (0.75)}{2.0} v_t \implies 0.15 = 0.015 v_t \implies v_t = 10\,\mathrm{m/s} \]
+        <p><strong>Answer:</strong> Terminal speed \(v_t = 10\,\mathrm{m/s}\).</p>
+      </article>
+
+      <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-5" data-tutorial-language="english">
+        <h3>Example 5: Potential Difference Across an Off-Center Rotating Conducting Rod</h3>
+        <p><strong>Problem:</strong> A conducting rod of total length \(L = 0.60\,\mathrm{m}\) rotates at angular speed \(\omega = 20\,\mathrm{rad/s}\) in a plane perpendicular to a uniform magnetic field \(B = 0.50\,\mathrm{T}\). The pivot \(O\) is located at distance \(L/3 = 0.20\,\mathrm{m}\) from end \(P\) and \(2L/3 = 0.40\,\mathrm{m}\) from end \(Q\). Find the potential difference \(|V_P - V_Q|\) between the two ends.</p>
+        <p><strong>Solution:</strong></p>
+        <p>Treat the rod as two segments \(OP\) and \(OQ\) rotating about \(O\). For both segments, \(\vec{v} \times \vec{B}\) points in the same radial sense (either both outward from \(O\) or both inward toward \(O\)), so \(P\) and \(Q\) are either both at higher potential than \(O\) or both at lower potential than \(O\).</p>
+        \[ |V_P - V_O| = \frac{1}{2} B \omega (0.20)^2 = \frac{1}{2}(0.50)(20)(0.04) = 0.20\,\mathrm{V} \]
+        \[ |V_Q - V_O| = \frac{1}{2} B \omega (0.40)^2 = \frac{1}{2}(0.50)(20)(0.16) = 0.80\,\mathrm{V} \]
+        <p>Because both potentials shift in the same direction relative to \(V_O\), the potential difference between \(P\) and \(Q\) is the difference of these magnitudes:</p>
+        \[ |V_P - V_Q| = |0.80 - 0.20| = 0.60\,\mathrm{V} \]
+        <p><strong>Answer:</strong> \(0.60\,\mathrm{V}\).</p>
+      </article>
+
+      <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-6" data-tutorial-language="english">
+        <h3>Example 6: Self-Inductance, Stored Energy, and Induced EMF in a Solenoid</h3>
+        <p><strong>Problem:</strong> An air-core solenoid has length \(l = 0.40\,\mathrm{m}\), cross-sectional area \(A = 5.0 \times 10^{-4}\,\mathrm{m^2}\), and \(N = 800\) turns. (Take \(\mu_0 = 4\pi \times 10^{-7}\,\mathrm{T\cdot m/A}\).) Find (a) its self-inductance \(L\), (b) the magnetic energy stored when it carries a steady current \(I = 2.0\,\mathrm{A}\), and (c) the magnitude of the induced emf if the current drops uniformly to zero in \(4.0\,\mathrm{ms}\).</p>
+        <p><strong>Solution:</strong></p>
+        <p>(a) Using the long-solenoid formula:</p>
+        \[ L = \frac{\mu_0 N^2 A}{l} = \frac{(4\pi \times 10^{-7})(800)^2 (5.0 \times 10^{-4})}{0.40} = 3.2\pi \times 10^{-4}\,\mathrm{H} \approx 1.005 \times 10^{-3}\,\mathrm{H} \approx 1.0\,\mathrm{mH} \]
+        <p>(b) Magnetic energy stored:</p>
+        \[ U = \frac{1}{2} L I^2 = \frac{1}{2}(1.005 \times 10^{-3})(2.0)^2 \approx 2.0 \times 10^{-3}\,\mathrm{J} = 2.0\,\mathrm{mJ} \]
+        <p>(c) Magnitude of induced emf during uniform current drop:</p>
+        \[ |e| = L \frac{|\Delta I|}{\Delta t} = (1.005 \times 10^{-3}) \times \frac{2.0}{4.0 \times 10^{-3}} \approx 0.50\,\mathrm{V} \]
+        <p><strong>Answer:</strong> (a) \(1.0\,\mathrm{mH}\); (b) \(2.0\,\mathrm{mJ}\); (c) \(0.50\,\mathrm{V}\).</p>
+      </article>
+
+      <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-7" data-tutorial-language="english">
+        <h3>Example 7: Mutual Inductance of Concentric Loops and Series-Coupled Coils</h3>
+        <p><strong>Problem:</strong> (a) A small circular loop of radius \(r = 2.0\,\mathrm{cm}\) is placed concentrically and coplanarly inside a large circular loop of radius \(R = 1.0\,\mathrm{m}\) (\(r \ll R\)). Find their mutual inductance \(M\). (b) Separately, two coils of self-inductances \(L_1 = 4.0\,\mathrm{mH}\) and \(L_2 = 9.0\,\mathrm{mH}\) have mutual inductance \(M' = 3.0\,\mathrm{mH}\). Find their equivalent inductance in series aiding and series opposing connections.</p>
+        <p><strong>Solution:</strong></p>
+        <p>(a) Because \(r \ll R\), the magnetic field at the center due to current \(I_1\) in the large loop is \(B_1 = \frac{\mu_0 I_1}{2R}\), nearly uniform over the small loop's area \(\pi r^2\):</p>
+        \[ M = \frac{\mu_0 \pi r^2}{2 R} = \frac{(4\pi \times 10^{-7}) \pi (0.02)^2}{2(1.0)} = 8\pi^2 \times 10^{-11}\,\mathrm{H} \approx 7.9 \times 10^{-10}\,\mathrm{H} \]
+        <p>(b) For series-coupled coils:</p>
+        <ul>
+          <li>Series aiding: \(L_a = L_1 + L_2 + 2M' = 4.0 + 9.0 + 2(3.0) = 19\,\mathrm{mH}\).</li>
+          <li>Series opposing: \(L_o = L_1 + L_2 - 2M' = 4.0 + 9.0 - 2(3.0) = 7.0\,\mathrm{mH}\).</li>
+        </ul>
+        <p><strong>Answer:</strong> (a) \(7.9 \times 10^{-10}\,\mathrm{H}\); (b) \(19\,\mathrm{mH}\) (aiding) and \(7.0\,\mathrm{mH}\) (opposing).</p>
+      </article>
+    </section>
+
+    <!-- PRACTICE QUESTIONS -->
+    <section>
+      <h2>Practice Questions (JEE Main Level)</h2>
+
+      <!-- Q1 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-1" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-header">
+          <span class="question-title">Question 1 (Single-Correct MCQ)</span>
+          <span class="difficulty-tag">Easy</span>
+        </div>
+        <p>A square conducting loop of side \(0.20\,\mathrm{m}\) is placed in a uniform magnetic field \(B = 0.50\,\mathrm{T}\) such that the plane of the loop makes an angle of \(30^\circ\) with the magnetic field lines. What is the magnetic flux through the loop?</p>
+        <ul class="options-list">
+          <li>(A) \(1.0 \times 10^{-2}\,\mathrm{Wb}\)</li>
+          <li>(B) \(1.73 \times 10^{-2}\,\mathrm{Wb}\)</li>
+          <li>(C) \(2.0 \times 10^{-2}\,\mathrm{Wb}\)</li>
+          <li>(D) \(4.0 \times 10^{-2}\,\mathrm{Wb}\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(1.0 \times 10^{-2}\,\mathrm{Wb}\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> The angle \(\theta\) in \(\Phi_B = B A \cos\theta\) is measured between \(\vec{B}\) and the <em>normal</em> to the loop. Since the plane makes \(30^\circ\) with \(\vec{B}\), the normal makes \(\theta = 90^\circ - 30^\circ = 60^\circ\) with \(\vec{B}\). Area \(A = (0.20)^2 = 0.04\,\mathrm{m^2}\). Thus,
+          \[ \Phi_B = 0.50 \times 0.04 \times \cos 60^\circ = 0.02 \times 0.5 = 1.0 \times 10^{-2}\,\mathrm{Wb}. \]
+        </div>
+      </article>
+
+      <!-- Q2 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-2" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-header">
+          <span class="question-title">Question 2 (Single-Correct MCQ)</span>
+          <span class="difficulty-tag">Easy</span>
+        </div>
+        <p>The magnetic flux linked with a closed single-turn coil of resistance \(5.0\,\Omega\) varies with time \(t\) (in seconds) as \(\Phi_B(t) = 4t^2 - 2t + 5\,\mathrm{Wb}\). What is the magnitude of the induced current in the coil at \(t = 1.5\,\mathrm{s}\)?</p>
+        <ul class="options-list">
+          <li>(A) \(1.0\,\mathrm{A}\)</li>
+          <li>(B) \(2.0\,\mathrm{A}\)</li>
+          <li>(C) \(2.2\,\mathrm{A}\)</li>
+          <li>(D) \(10\,\mathrm{A}\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(2.0\,\mathrm{A}\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> By Faraday's law, the magnitude of the induced emf is
+          \[ |e| = \left|\frac{d\Phi_B}{dt}\right| = |8t - 2|\,\mathrm{V}. \]
+          At \(t = 1.5\,\mathrm{s}\), \(|e| = |8(1.5) - 2| = 10\,\mathrm{V}\). Hence, the induced current is
+          \[ I = \frac{|e|}{R} = \frac{10}{5.0} = 2.0\,\mathrm{A}. \]
+        </div>
+      </article>
+
+      <!-- Q3 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-3" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-header">
+          <span class="question-title">Question 3 (Single-Correct MCQ)</span>
+          <span class="difficulty-tag">Medium</span>
+        </div>
+        <p>A circular coil of \(50\) turns and total resistance \(20\,\Omega\) encloses an area of \(0.02\,\mathrm{m^2}\). It is placed in a uniform magnetic field of \(0.40\,\mathrm{T}\) perpendicular to its plane. If the magnetic field is reversed in direction and reduced to half its original magnitude in \(0.10\,\mathrm{s}\), what is the total charge that flows through the coil?</p>
+        <ul class="options-list">
+          <li>(A) \(10\,\mathrm{mC}\)</li>
+          <li>(B) \(20\,\mathrm{mC}\)</li>
+          <li>(C) \(30\,\mathrm{mC}\)</li>
+          <li>(D) \(60\,\mathrm{mC}\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(30\,\mathrm{mC}\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Initial flux per turn: \(\Phi_1 = B_1 A = 0.40 \times 0.02 = 0.008\,\mathrm{Wb}\). Final flux per turn (reversed and halved, \(B_2 = -0.20\,\mathrm{T}\)): \(\Phi_2 = -0.20 \times 0.02 = -0.004\,\mathrm{Wb}\). Magnitude of flux change per turn: \(|\Delta\Phi_B| = |-0.004 - 0.008| = 0.012\,\mathrm{Wb}\). Total induced charge:
+          \[ q = \frac{N |\Delta\Phi_B|}{R} = \frac{50 \times 0.012}{20} = 0.03\,\mathrm{C} = 30\,\mathrm{mC}. \]
+          Notice that the time interval \(0.10\,\mathrm{s}\) is not needed to find \(q\).
+        </div>
+      </article>
+
+      <!-- Q4 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-4" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-header">
+          <span class="question-title">Question 4 (Single-Correct MCQ)</span>
+          <span class="difficulty-tag">Easy</span>
+        </div>
+        <p>A long straight horizontal wire carries a current \(I\) directed from left to right. A small circular conducting loop lies in the same vertical plane just above the wire. If the current \(I\) in the wire is steadily decreasing, what is the direction of the induced current in the loop as viewed from the front?</p>
+        <ul class="options-list">
+          <li>(A) Clockwise</li>
+          <li>(B) Counter-clockwise</li>
+          <li>(C) Zero induced current</li>
+          <li>(D) Alternates between clockwise and counter-clockwise</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (B) Counter-clockwise</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> By the right-hand rule, a current from left to right produces a magnetic field pointing <em>out of the plane</em> (toward the viewer) in the region above the wire. As \(I\) decreases, this outward magnetic flux through the loop decreases. By Lenz's law, the induced current opposes this decrease by generating an <em>outward</em> magnetic field, which requires a <strong>counter-clockwise</strong> induced current.
+        </div>
+      </article>
+
+      <!-- Q5 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-5" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-header">
+          <span class="question-title">Question 5 (Single-Correct MCQ)</span>
+          <span class="difficulty-tag">Medium</span>
+        </div>
+        <p>A small cylindrical bar magnet is dropped vertically down along the axis of a long, thick-walled vertical copper pipe that is open at both ends. Neglecting air resistance, which statement best describes the motion of the magnet after it is well inside the pipe?</p>
+        <ul class="options-list">
+          <li>(A) It falls freely with constant downward acceleration \(g\).</li>
+          <li>(B) It falls with a constant acceleration strictly less than \(g\).</li>
+          <li>(C) It decelerates until it comes to a complete rest inside the pipe.</li>
+          <li>(D) It experiences an upward magnetic retarding force and approaches a constant terminal velocity.</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (D) It experiences an upward magnetic retarding force and approaches a constant terminal velocity.</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> As the magnet moves downward through the copper pipe, it induces circulating eddy currents in the pipe walls. By Lenz's law, these eddy currents exert an upward magnetic braking force proportional to the magnet's speed \(v\). As \(v\) increases, the upward retarding force grows until it equals the magnet's weight \(mg\), at which point net acceleration becomes zero and the magnet falls at a constant terminal velocity.
+        </div>
+      </article>
+
+      <!-- Q6 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-6" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-header">
+          <span class="question-title">Question 6 (Single-Correct MCQ)</span>
+          <span class="difficulty-tag">Easy</span>
+        </div>
+        <p>Why are the iron cores of transformers and alternating-current motors constructed from thin insulated sheets (laminations) rather than a solid block of iron?</p>
+        <ul class="options-list">
+          <li>(A) To eliminate magnetic hysteresis loss completely</li>
+          <li>(B) To increase the magnetic flux density in the core</li>
+          <li>(C) To break up large eddy current paths and reduce \(I^2 R\) thermal losses</li>
+          <li>(D) To reduce the self-inductance of the primary winding</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (C) To break up large eddy current paths and reduce \(I^2 R\) thermal losses</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Thin insulated laminations oriented parallel to the magnetic field restrict eddy currents to small loops within individual sheets, greatly increasing the effective resistance of the eddy current paths and thereby reducing \(I^2 R\) heating losses. (Hysteresis loss depends on the core material, not lamination.)
+        </div>
+      </article>
+
+      <!-- Q7 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-7" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-header">
+          <span class="question-title">Question 7 (Single-Correct MCQ)</span>
+          <span class="difficulty-tag">Medium</span>
+        </div>
+        <p>A rigid conducting wire bent into a semicircle of radius \(R = 0.50\,\mathrm{m}\) moves in its own plane with velocity \(v = 4.0\,\mathrm{m/s}\) perpendicular to the diameter joining its two ends. A uniform magnetic field \(B = 0.25\,\mathrm{T}\) is directed perpendicular to the plane of the wire. What is the magnitude of the induced emf between the two ends of the semicircular wire?</p>
+        <ul class="options-list">
+          <li>(A) \(0.50\,\mathrm{V}\)</li>
+          <li>(B) \(1.0\,\mathrm{V}\)</li>
+          <li>(C) \(1.57\,\mathrm{V}\)</li>
+          <li>(D) \(3.14\,\mathrm{V}\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(1.0\,\mathrm{V}\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> For a rigid curved wire translating in a uniform magnetic field, the motional emf between its endpoints depends only on the effective straight-line vector \(\vec{l}_e\) joining the two ends. Here, \(l_e = 2R = 1.0\,\mathrm{m}\) and \(\vec{l}_e \perp \vec{v} \perp \vec{B}\). Therefore,
+          \[ e = B l_e v = 0.25 \times 1.0 \times 4.0 = 1.0\,\mathrm{V}. \]
+        </div>
+      </article>
+
+      <!-- Q8 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-8" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-header">
+          <span class="question-title">Question 8 (Numerical-Answer Question)</span>
+          <span class="difficulty-tag">Hard</span>
+        </div>
+        <p>Two smooth parallel conducting rails are inclined at \(37^\circ\) to the horizontal (\(\sin 37^\circ = 0.6\), \(\cos 37^\circ = 0.8\)) and separated by \(l = 1.0\,\mathrm{m}\). Their upper ends are connected through a resistor \(R = 4.0\,\Omega\). A uniform magnetic field \(B = 2.0\,\mathrm{T}\) acts vertically upward throughout the region. A conducting rod of mass \(m = 0.32\,\mathrm{kg}\) slides down the rails without friction. Assuming \(g = 10\,\mathrm{m/s^2}\) and negligible rail resistance, find the terminal speed of the rod in \(\mathrm{m/s}\) (express your answer as an exact integer).</p>
+        <div class="answer-box" data-tutorial-part="answer">Answer: \(3\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> The component of the vertical magnetic field perpendicular to the inclined plane is \(B \cos 37^\circ\), so the motional emf is \(e = B l v \cos 37^\circ\) and the induced current is \(I = \frac{B l v \cos 37^\circ}{R}\). The horizontal magnetic force \(I l B\) has an upward component along the incline equal to \(I l B \cos 37^\circ = \frac{B^2 l^2 v \cos^2 37^\circ}{R}\). At terminal speed \(v_t\):
+          \[ m g \sin 37^\circ = \frac{B^2 l^2 v_t \cos^2 37^\circ}{R} \]
+          Substituting the given values:
+          \[ 0.32 \times 10 \times 0.6 = \frac{(2.0)^2 (1.0)^2 (0.8)^2}{4.0} v_t \implies 1.92 = 0.64 v_t \implies v_t = 3\,\mathrm{m/s}. \]
+        </div>
+      </article>
+
+      <!-- Q9 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-9" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-header">
+          <span class="question-title">Question 9 (Single-Correct MCQ)</span>
+          <span class="difficulty-tag">Medium</span>
+        </div>
+        <p>A conducting rod of length \(L\) rotates with constant angular velocity \(\omega\) in a plane perpendicular to a uniform magnetic field \(B\) about an axis passing through a point at distance \(L/4\) from one end. What is the potential difference between the two ends of the rod?</p>
+        <ul class="options-list">
+          <li>(A) \(\frac{1}{2} B \omega L^2\)</li>
+          <li>(B) \(\frac{1}{4} B \omega L^2\)</li>
+          <li>(C) \(\frac{5}{16} B \omega L^2\)</li>
+          <li>(D) \(\frac{9}{32} B \omega L^2\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\frac{1}{4} B \omega L^2\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> The pivot divides the rod into two segments of lengths \(L/4\) and \(3L/4\). Both ends shift in potential in the same direction relative to the pivot \(O\):
+          \[ |V_1 - V_O| = \frac{1}{2} B \omega \left(\frac{L}{4}\right)^2 = \frac{1}{32} B \omega L^2, \qquad |V_2 - V_O| = \frac{1}{2} B \omega \left(\frac{3L}{4}\right)^2 = \frac{9}{32} B \omega L^2. \]
+          Hence, the potential difference between the two ends is:
+          \[ |V_2 - V_1| = \left(\frac{9}{32} - \frac{1}{32}\right) B \omega L^2 = \frac{8}{32} B \omega L^2 = \frac{1}{4} B \omega L^2. \]
+        </div>
+      </article>
+
+      <!-- Q10 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-10" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-header">
+          <span class="question-title">Question 10 (Numerical-Answer Question)</span>
+          <span class="difficulty-tag">Hard</span>
+        </div>
+        <p>A square conducting loop of side \(a = 0.20\,\mathrm{m}\) and total resistance \(R = 0.50\,\Omega\) is pulled completely through a region of uniform magnetic field \(B = 1.5\,\mathrm{T}\) of width \(d = 0.50\,\mathrm{m}\) (\(d &gt; a\)) at a constant speed \(v = 2.0\,\mathrm{m/s}\) perpendicular to the field. Calculate the total thermal energy dissipated in the loop in \(\mathrm{mJ}\) (express your answer as an exact integer).</p>
+        <div class="answer-box" data-tutorial-part="answer">Answer: \(144\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Thermal energy is dissipated only while the loop enters and exits the field (when flux is changing). While completely inside (\(d &gt; a\)), flux is constant and \(e = 0\).
+          <br>Time to enter: \(t_1 = \frac{a}{v} = \frac{0.20}{2.0} = 0.10\,\mathrm{s}\).
+          <br>Induced emf during entry: \(e = B a v = 1.5 \times 0.20 \times 2.0 = 0.60\,\mathrm{V}\).
+          <br>Energy dissipated during entry: \(E_1 = \frac{e^2}{R} t_1 = \frac{(0.60)^2}{0.50} \times 0.10 = 0.072\,\mathrm{J} = 72\,\mathrm{mJ}\).
+          <br>By symmetry, exiting dissipates an equal amount \(E_2 = 72\,\mathrm{mJ}\). Total thermal energy \(= 72 + 72 = 144\,\mathrm{mJ}\).
+        </div>
+      </article>
+
+      <!-- Q11 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-11" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-header">
+          <span class="question-title">Question 11 (Single-Correct MCQ)</span>
+          <span class="difficulty-tag">Easy</span>
+        </div>
+        <p>An air-core solenoid of length \(l\), cross-sectional area \(A\), and \(N\) turns has self-inductance \(L\). If the solenoid is rewound on a core of the same cross-sectional area \(A\) with \(2N\) turns and length \(l/2\), what is the new self-inductance?</p>
+        <ul class="options-list">
+          <li>(A) \(2L\)</li>
+          <li>(B) \(4L\)</li>
+          <li>(C) \(8L\)</li>
+          <li>(D) \(16L\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(8L\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> The self-inductance of a long solenoid is \(L = \frac{\mu_0 N^2 A}{l}\). With \(N' = 2N\) and \(l' = l/2\):
+          \[ L' = \frac{\mu_0 (2N)^2 A}{l/2} = 8 \left(\frac{\mu_0 N^2 A}{l}\right) = 8L. \]
+        </div>
+      </article>
+
+      <!-- Q12 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-12" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-header">
+          <span class="question-title">Question 12 (Numerical-Answer Question)</span>
+          <span class="difficulty-tag">Medium</span>
+        </div>
+        <p>The current in an inductor of self-inductance \(L = 40\,\mathrm{mH}\) decreases uniformly from \(5.0\,\mathrm{A}\) to \(1.0\,\mathrm{A}\) in \(2.0\,\mathrm{ms}\). What is the magnitude of the self-induced emf in \(\mathrm{V}\) (express your answer as an exact integer)?</p>
+        <div class="answer-box" data-tutorial-part="answer">Answer: \(80\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Using \(|e| = L \frac{|\Delta I|}{\Delta t}\):
+          \[ |e| = (40 \times 10^{-3}\,\mathrm{H}) \times \frac{|1.0 - 5.0|\,\mathrm{A}}{2.0 \times 10^{-3}\,\mathrm{s}} = 40 \times \frac{4.0}{2.0} = 80\,\mathrm{V}. \]
+        </div>
+      </article>
+
+      <!-- Q13 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-13" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-header">
+          <span class="question-title">Question 13 (Single-Correct MCQ)</span>
+          <span class="difficulty-tag">Medium</span>
+        </div>
+        <p>Two inductors of self-inductances \(L_1 = 20\,\mathrm{mH}\) and \(L_2 = 80\,\mathrm{mH}\) carry steady currents \(I_1\) and \(I_2\) respectively such that they store equal magnetic potential energies. What is the ratio \(I_1 / I_2\)?</p>
+        <ul class="options-list">
+          <li>(A) \(1/4\)</li>
+          <li>(B) \(1/2\)</li>
+          <li>(C) \(2\)</li>
+          <li>(D) \(4\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(2\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Equating magnetic energies \(\frac{1}{2} L_1 I_1^2 = \frac{1}{2} L_2 I_2^2\):
+          \[ \frac{I_1}{I_2} = \sqrt{\frac{L_2}{L_1}} = \sqrt{\frac{80}{20}} = \sqrt{4} = 2. \]
+        </div>
+      </article>
+
+      <!-- Q14 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-14" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-header">
+          <span class="question-title">Question 14 (Single-Correct MCQ)</span>
+          <span class="difficulty-tag">Medium</span>
+        </div>
+        <p>Two concentric, coplanar circular coils have radii \(r\) and \(R\) with \(r \ll R\) and mutual inductance \(M\). If \(r\) is doubled and \(R\) is halved (keeping \(r \ll R\) valid), what is the new mutual inductance?</p>
+        <ul class="options-list">
+          <li>(A) \(2M\)</li>
+          <li>(B) \(4M\)</li>
+          <li>(C) \(8M\)</li>
+          <li>(D) \(16M\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(8M\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> For concentric coplanar loops with \(r \ll R\), \(M = \frac{\mu_0 N_1 N_2 \pi r^2}{2 R} \propto \frac{r^2}{R}\). Replacing \(r \to 2r\) and \(R \to R/2\):
+          \[ M' = \frac{(2)^2}{1/2} M = 8M. \]
+        </div>
+      </article>
+
+      <!-- Q15 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-15" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-header">
+          <span class="question-title">Question 15 (Numerical-Answer Question)</span>
+          <span class="difficulty-tag">Hard</span>
+        </div>
+        <p>Two coils have self-inductances \(L_1 = 9\,\mathrm{mH}\) and \(L_2 = 16\,\mathrm{mH}\) with a coupling coefficient \(k = 0.5\). What is the difference (in \(\mathrm{mH}\)) between their maximum possible equivalent inductance (series aiding) and minimum possible equivalent inductance (series opposing) when connected in series? (Express your answer as an exact integer.)</p>
+        <div class="answer-box" data-tutorial-part="answer">Answer: \(24\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> First find the mutual inductance:
+          \[ M = k \sqrt{L_1 L_2} = 0.5 \sqrt{9 \times 16} = 0.5 \times 12 = 6\,\mathrm{mH}. \]
+          Series aiding inductance: \(L_a = L_1 + L_2 + 2M = 9 + 16 + 12 = 37\,\mathrm{mH}\).
+          <br>Series opposing inductance: \(L_o = L_1 + L_2 - 2M = 9 + 16 - 12 = 13\,\mathrm{mH}\).
+          <br>Difference: \(L_a - L_o = 4M = 24\,\mathrm{mH}\).
+        </div>
+      </article>
+
+      <!-- Q16 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-16" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-header">
+          <span class="question-title">Question 16 (Single-Correct MCQ)</span>
+          <span class="difficulty-tag">Hard</span>
+        </div>
+        <p>A circular coil of \(N\) turns, area \(A\), and total resistance \(R\) rotates at constant angular speed \(\omega\) about a diameter perpendicular to a uniform magnetic field \(B\). What is the average thermal power dissipated in the coil over one complete rotation?</p>
+        <ul class="options-list">
+          <li>(A) \(0\)</li>
+          <li>(B) \(\dfrac{N B A \omega}{2 R}\)</li>
+          <li>(C) \(\dfrac{N^2 B^2 A^2 \omega^2}{2 R}\)</li>
+          <li>(D) \(\dfrac{N^2 B^2 A^2 \omega^2}{R}\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(\dfrac{N^2 B^2 A^2 \omega^2}{2 R}\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> The instantaneous induced emf is \(e(t) = N B A \omega \sin(\omega t) = e_0 \sin(\omega t)\), where \(e_0 = N B A \omega\). The instantaneous power is \(P(t) = \frac{e(t)^2}{R} = \frac{e_0^2 \sin^2(\omega t)}{R}\). Over one complete cycle, the average value of \(\sin^2(\omega t)\) is \(\frac{1}{2}\). Thus, the average power is:
+          \[ \bar{P} = \frac{e_0^2}{2 R} = \frac{N^2 B^2 A^2 \omega^2}{2 R}. \]
+        </div>
+      </article>
+    </section>
+
+    <!-- COMMON PITFALLS & REVISION RECAP -->
+    <section class="pitfall-box">
+      <h2 style="margin-top: 0; border-bottom: none; padding-bottom: 0; color: #991B1B;">Common Pitfalls in JEE Main</h2>
+      <ul>
+        <li><strong>Angle Error in Flux:</strong> Using the angle between \(\vec{B}\) and the <em>plane</em> of the loop instead of the angle \(\theta\) between \(\vec{B}\) and the <em>normal</em> \(\vec{A}\). Always check: if the plane is parallel to \(\vec{B}\), \(\theta = 90^\circ\) and \(\Phi_B = 0\).</li>
+        <li><strong>Confusing Flux with Rate of Change of Flux:</strong> Induced emf is zero when \(\Phi_B\) is maximum (since \(\frac{d\Phi_B}{dt} = 0\) at a peak) and maximum when \(\Phi_B = 0\) (in a rotating coil).</li>
+        <li><strong>Adding Off-Center Rotational EMFs Incorrectly:</strong> When a rod rotates about an intermediate point \(O\), the two ends shift potential in the <em>same</em> sense relative to \(O\), so \(|V_P - V_Q| = \frac{1}{2} B \omega |l_2^2 - l_1^2|\), <strong>not</strong> \(\frac{1}{2} B \omega (l_1^2 + l_2^2)\).</li>
+        <li><strong>Wrong Area in Coaxial Solenoids:</strong> For mutual inductance of two coaxial solenoids, always use the area \(A_1\) of the <em>inner</em> solenoid, never the outer one.</li>
+      </ul>
+    </section>
+
+    <section class="recap-box">
+      <h2 style="margin-top: 0; border-bottom: none; padding-bottom: 0; color: #0F766E;">Concise Revision Recap</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Quantity / Law</th>
+            <th>Key Formula</th>
+            <th>Essential Condition / Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Magnetic Flux</td>
+            <td>\(\Phi_B = B A \cos\theta\)</td>
+            <td>\(\theta\) is angle between \(\vec{B}\) and normal \(\vec{A}\).</td>
+          </tr>
+          <tr>
+            <td>Faraday's Law &amp; Charge</td>
+            <td>\(e = -N \frac{d\Phi_B}{dt}\), \(q = \frac{N|\Delta\Phi_B|}{R}\)</td>
+            <td>\(q\) is independent of \(\Delta t\).</td>
+          </tr>
+          <tr>
+            <td>Motional &amp; Rotational EMF</td>
+            <td>\(e = B l v\), \(e = \frac{1}{2} B \omega L^2\)</td>
+            <td>Use effective straight-line vector \(\vec{l}_e\) for curved wires.</td>
+          </tr>
+          <tr>
+            <td>Self-Inductance &amp; Energy</td>
+            <td>\(e = -L \frac{dI}{dt}\), \(L = \mu_0 n^2 A l\), \(U = \frac{1}{2} L I^2\)</td>
+            <td>\(L\) depends only on geometry and core permeability.</td>
+          </tr>
+          <tr>
+            <td>Mutual Inductance</td>
+            <td>\(M = k \sqrt{L_1 L_2}\), \(L_{a,o} = L_1 + L_2 \pm 2M\)</td>
+            <td>\(0 \le k \le 1\); \(M = \mu_0 n_1 n_2 A_1 l\) for coaxial solenoids.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- COVERAGE CHECKLIST -->
+    <section>
+      <h2>Syllabus Coverage Checklist</h2>
+      <p>The table below maps every concept within syllabus item 1 (<em>Faraday's law, induced emf and current, Lenz's law, eddy currents, self and mutual inductance</em>) to its teaching section, worked examples, and practice questions.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Syllabus Concept</th>
+            <th>Teaching Section</th>
+            <th>Worked Examples</th>
+            <th>Practice Questions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Magnetic flux &amp; Faraday's law</td>
+            <td>Section 1 (<code>concept-flux-faraday</code>)</td>
+            <td>Example 1, Example 2</td>
+            <td>Q1, Q2, Q16</td>
+          </tr>
+          <tr>
+            <td>Induced emf, current &amp; charge (including motional/rotational emf)</td>
+            <td>Section 1 &amp; Section 3 (<code>concept-flux-faraday</code>, <code>concept-motional-rotational-emf</code>)</td>
+            <td>Example 1, Example 2, Example 4, Example 5</td>
+            <td>Q2, Q3, Q7, Q8, Q9, Q10, Q16</td>
+          </tr>
+          <tr>
+            <td>Lenz's law &amp; energy conservation</td>
+            <td>Section 2 (<code>concept-lenz-law</code>)</td>
+            <td>Example 3, Example 4</td>
+            <td>Q4, Q5, Q10</td>
+          </tr>
+          <tr>
+            <td>Eddy currents (origin, damping, losses, lamination)</td>
+            <td>Section 4 (<code>concept-eddy-currents</code>)</td>
+            <td>— (Conceptual &amp; real-world mechanisms in Section 4)</td>
+            <td>Q5, Q6</td>
+          </tr>
+          <tr>
+            <td>Self-inductance &amp; magnetic energy</td>
+            <td>Section 5 (<code>concept-self-inductance</code>)</td>
+            <td>Example 6</td>
+            <td>Q11, Q12, Q13</td>
+          </tr>
+          <tr>
+            <td>Mutual inductance &amp; coupled coils</td>
+            <td>Section 6 (<code>concept-mutual-inductance</code>)</td>
+            <td>Example 7</td>
+            <td>Q14, Q15</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</body>
+</html>

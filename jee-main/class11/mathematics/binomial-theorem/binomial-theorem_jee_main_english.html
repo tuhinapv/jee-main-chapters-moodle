@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Binomial Theorem — JEE Main Tutorial</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #FFFFFF;
+      color: #1E293B;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .page-wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 20px 48px 20px;
+    }
+
+    header.tutorial-header {
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 16px;
+      margin-bottom: 28px;
+    }
+
+    .exam-badge {
+      display: inline-block;
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      color: #0F172A;
+      margin: 0 0 10px 0;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      color: #0F172A;
+      border-left: 4px solid #2563EB;
+      padding-left: 12px;
+      margin: 34px 0 16px 0;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      line-height: 1.35;
+      color: #1E293B;
+      margin: 20px 0 10px 0;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .overview-box {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin-bottom: 28px;
+    }
+
+    .concept-block,
+    .example-block,
+    .question-block {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      max-width: 100%;
+    }
+
+    .concept-block {
+      border-top: 3px solid #2563EB;
+    }
+
+    .example-block {
+      border-top: 3px solid #0D9488;
+      background-color: #FCFFFE;
+    }
+
+    .question-block {
+      border-top: 3px solid #1E293B;
+    }
+
+    .block-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .tag-concept {
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+    }
+
+    .tag-example {
+      background-color: #F0FDFA;
+      color: #0F766E;
+    }
+
+    .tag-question {
+      background-color: #F1F5F9;
+      color: #334155;
+    }
+
+    .difficulty-pill {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-left: 8px;
+      border: 1px solid #CBD5E1;
+      color: #475569;
+      background-color: #F8FAFC;
+    }
+
+    .formula-box {
+      background-color: #F8FAFC;
+      border-left: 4px solid #0D9488;
+      padding: 12px 16px;
+      margin: 14px 0;
+      border-radius: 0 4px 4px 0;
+      max-width: 100%;
+    }
+
+    .caution-box {
+      background-color: #FFFBEB;
+      border-left: 4px solid #D97706;
+      padding: 12px 16px;
+      margin: 14px 0;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .diagram-card {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      padding: 14px;
+      margin: 16px 0;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .diagram-caption {
+      font-size: 0.88rem;
+      color: #475569;
+      margin-top: 8px;
+      margin-bottom: 0;
+    }
+
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 10px 0 14px 0;
+    }
+
+    .options-list li {
+      padding: 5px 10px;
+      margin-bottom: 6px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 4px;
+    }
+
+    .answer-box {
+      background-color: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin: 10px 0;
+      font-weight: 600;
+      color: #166534;
+    }
+
+    .solution-box {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 4px;
+      padding: 12px 14px;
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+
+    th {
+      background-color: #F1F5F9;
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    @media print {
+      html, body {
+        font-size: 11pt;
+        line-height: 1.5;
+        background-color: #FFFFFF;
+      }
+
+      .page-wrapper {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .concept-block,
+      .example-block,
+      .question-block,
+      .diagram-card,
+      .formula-box,
+      .caution-box,
+      .overview-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="page-wrapper">
+    <header class="tutorial-header">
+      <div class="exam-badge">JEE Main Mathematics Tutorial</div>
+      <h1>Binomial Theorem</h1>
+      <p>A complete, self-contained guide to expanding binomials for positive integral indices, extracting general and middle terms, and solving algebraic, divisibility, and coefficient problems at the JEE Main level.</p>
+    </header>
+
+    <section class="overview-box">
+      <h2>Exam Context and Learning Objectives</h2>
+      <p>In JEE Main Mathematics, the Binomial Theorem is a high-yield algebra topic that connects combinatorics with polynomial manipulation. Questions typically test precision with indexing, exponent algebra, divisibility using modular-style binomial splits, and coefficient identities.</p>
+      <h3>Scope and Objectives</h3>
+      <ul>
+        <li>Understand why binomial coefficients arise from counting choices in repeated multiplication.</li>
+        <li>State and apply the Binomial Theorem for any positive integral index \(n\), including standard alternating and unit-first forms.</li>
+        <li>Determine any specific term, term from the end, or middle term(s) using the general term \(T_{r+1}\).</li>
+        <li>Solve JEE Main applications: terms independent of a variable, rational terms in radical expansions, coefficients in products, remainders, approximations, greatest terms, and coefficient sums.</li>
+      </ul>
+    </section>
+
+    <h2>Core Theory and Concepts</h2>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="block-tag tag-concept">Concept 1 · Prerequisites and Combinatorial Intuition</span>
+      <h3>Why Repeated Multiplication Produces Combinations</h3>
+      <p>Before expanding \((x + a)^n\), recall two essential tools from counting:</p>
+      <ul>
+        <li><strong>Factorial:</strong> For any positive integer \(n\), \(n! = n(n-1)(n-2)\cdots 2 \cdot 1\), and by convention \(0! = 1\).</li>
+        <li><strong>Combinations:</strong> The number of ways to choose \(r\) objects from \(n\) distinct objects (where \(0 \le r \le n\) are integers) is
+          \[
+            \binom{n}{r} = {}^nC_r = \frac{n!}{r!\,(n-r)!}.
+          \]
+        </li>
+      </ul>
+      <p>Now consider the product \((x + a)^n = \underbrace{(x+a)(x+a)\cdots(x+a)}_{n \text{ factors}}\) (written out as \(n\) identical factors). To form a single term in the expansion, you must pick either \(x\) or \(a\) from each of the \(n\) brackets and multiply your choices together.</p>
+      <p>If you choose \(a\) from exactly \(r\) brackets, you are automatically forced to choose \(x\) from the remaining \(n - r\) brackets. That produces the monomial \(x^{n-r}a^r\). How many different ways can you select which \(r\) brackets contribute \(a\)? Exactly \({}^nC_r\) ways! Therefore, when like terms are collected, the coefficient of \(x^{n-r}a^r\) must be \({}^nC_r\).</p>
+
+      <div class="formula-box">
+        <strong>Key Identities of Binomial Coefficients</strong> (for integers \(0 \le r \le n\)):
+        <ul>
+          <li><strong>Boundary values:</strong> \({}^nC_0 = {}^nC_n = 1\), and \({}^nC_1 = {}^nC_{n-1} = n\).</li>
+          <li><strong>Symmetry:</strong> \({}^nC_r = {}^nC_{n-r}\) (choosing \(r\) items to include is equivalent to choosing \(n-r\) items to exclude).</li>
+          <li><strong>Pascal's Identity:</strong> \({}^nC_r + {}^nC_{r-1} = {}^{n+1}C_r\) (valid for \(1 \le r \le n\)).</li>
+          <li><strong>Ratio of consecutive coefficients:</strong> \(\dfrac{{}^nC_r}{{}^nC_{r-1}} = \dfrac{n - r + 1}{r}\) (valid for \(1 \le r \le n\)).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-2" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="block-tag tag-concept">Concept 2 · Expansion for a Positive Integral Index</span>
+      <h3>The Binomial Theorem and Standard Forms</h3>
+      <p>For any real (or complex) numbers \(x\) and \(a\), and any <strong>positive integer</strong> \(n\), the Binomial Theorem states:</p>
+      <div class="formula-box">
+        \[
+          (x + a)^n = \sum_{r=0}^{n} {}^nC_r\, x^{n-r} a^r = {}^nC_0 x^n + {}^nC_1 x^{n-1}a + {}^nC_2 x^{n-2}a^2 + \cdots + {}^nC_n a^n.
+        \]
+      </div>
+      <p><strong>Range of validity:</strong> This finite polynomial identity holds for all \(x, a\) whenever \(n \in \mathbb{N}\) (positive integers). Expansions for negative or fractional indices are infinite series with convergence restrictions and lie outside the positive-integral-index scope.</p>
+
+      <h3>Structural Properties of \((x + a)^n\)</h3>
+      <ul>
+        <li><strong>Number of terms:</strong> Since \(r\) runs over \(0, 1, 2, \dots, n\), there are exactly \(n + 1\) terms in the expansion of \((x + a)^n\).</li>
+        <li><strong>Homogeneity of degree:</strong> In every term \({}^nC_r x^{n-r} a^r\), the sum of the exponents of \(x\) and \(a\) is \((n - r) + r = n\).</li>
+        <li><strong>Monotonicity of exponents:</strong> As we move from left to right, the power of \(x\) decreases by \(1\) at each step (from \(n\) to \(0\)), while the power of \(a\) increases by \(1\) (from \(0\) to \(n\)).</li>
+        <li><strong>Symmetry of coefficients:</strong> Coefficients equidistant from the beginning and the end are equal because \({}^nC_r = {}^nC_{n-r}\).</li>
+      </ul>
+
+      <h3>Standard Derived Forms</h3>
+      <ol>
+        <li><strong>Replacing \(a\) with \(-a\):</strong>
+          \[
+            (x - a)^n = \sum_{r=0}^{n} (-1)^r\, {}^nC_r\, x^{n-r} a^r = {}^nC_0 x^n - {}^nC_1 x^{n-1}a + {}^nC_2 x^{n-2}a^2 - \cdots + (-1)^n {}^nC_n a^n.
+          \]
+          The signs strictly alternate, starting with \(+\).
+        </li>
+        <li><strong>Setting \(x = 1\) and \(a = x\):</strong>
+          \[
+            (1 + x)^n = \sum_{r=0}^{n} {}^nC_r\, x^r = 1 + nx + \frac{n(n-1)}{2!}x^2 + \cdots + x^n.
+          \]
+        </li>
+        <li><strong>Sum and Difference of Conjugate Expansions:</strong> Adding or subtracting \((x+a)^n\) and \((x-a)^n\) cancels half the terms:
+          \[
+            (x+a)^n + (x-a)^n = 2\left({}^nC_0 x^n + {}^nC_2 x^{n-2}a^2 + {}^nC_4 x^{n-4}a^4 + \cdots\right),
+          \]
+          \[
+            (x+a)^n - (x-a)^n = 2\left({}^nC_1 x^{n-1}a + {}^nC_3 x^{n-3}a^3 + {}^nC_5 x^{n-5}a^5 + \cdots\right).
+          \]
+          <strong>Term count shortcut:</strong> When \(n\) is even, \((x+a)^n + (x-a)^n\) has \(\frac{n}{2} + 1\) non-zero terms, while \((x+a)^n - (x-a)^n\) has \(\frac{n}{2}\) non-zero terms. When \(n\) is odd, both have \(\frac{n+1}{2}\) non-zero terms.
+        </li>
+      </ol>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 640 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pascal's Triangle for n equals 0 to 5">
+          <rect x="0" y="0" width="640" height="250" fill="#F8FAFC" rx="6"/>
+          <text x="24" y="28" font-family="sans-serif" font-size="13" font-weight="700" fill="#1E293B">Index n</text>
+          <text x="360" y="28" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#1E293B">Binomial Coefficients C(n, r)</text>
+
+          <!-- Row n=0 -->
+          <text x="24" y="58" font-family="sans-serif" font-size="12" fill="#475569">n = 0</text>
+          <circle cx="360" cy="54" r="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="360" y="58" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E293B">1</text>
+
+          <!-- Row n=1 -->
+          <text x="24" y="94" font-family="sans-serif" font-size="12" fill="#475569">n = 1</text>
+          <circle cx="325" cy="90" r="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="325" y="94" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E293B">1</text>
+          <circle cx="395" cy="90" r="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="395" y="94" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E293B">1</text>
+
+          <!-- Row n=2 -->
+          <text x="24" y="130" font-family="sans-serif" font-size="12" fill="#475569">n = 2</text>
+          <circle cx="290" cy="126" r="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="290" y="130" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E293B">1</text>
+          <circle cx="360" cy="126" r="14" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+          <text x="360" y="130" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#0F766E">2</text>
+          <circle cx="430" cy="126" r="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="430" y="130" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E293B">1</text>
+
+          <!-- Row n=3 -->
+          <text x="24" y="166" font-family="sans-serif" font-size="12" fill="#475569">n = 3</text>
+          <circle cx="255" cy="162" r="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="255" y="166" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E293B">1</text>
+          <circle cx="325" cy="162" r="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="325" y="166" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E293B">3</text>
+          <circle cx="395" cy="162" r="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="395" y="166" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E293B">3</text>
+          <circle cx="465" cy="162" r="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="465" y="166" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E293B">1</text>
+
+          <!-- Row n=4 -->
+          <text x="24" y="202" font-family="sans-serif" font-size="12" fill="#475569">n = 4</text>
+          <circle cx="220" cy="198" r="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="220" y="202" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E293B">1</text>
+          <circle cx="290" cy="198" r="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="290" y="202" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E293B">4</text>
+          <circle cx="360" cy="198" r="14" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+          <text x="360" y="202" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#0F766E">6</text>
+          <circle cx="430" cy="198" r="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="430" y="202" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E293B">4</text>
+          <circle cx="500" cy="198" r="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="500" y="202" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E293B">1</text>
+
+          <!-- Pascal addition lines from n=3 (3,3) to n=4 (6) -->
+          <line x1="333" y1="173" x2="352" y2="187" stroke="#0D9488" stroke-width="1.5"/>
+          <line x1="387" y1="173" x2="368" y2="187" stroke="#0D9488" stroke-width="1.5"/>
+
+          <text x="360" y="236" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#475569">Each interior entry equals the sum of the two entries directly above it: C(3,1) + C(3,2) = 3 + 3 = 6 = C(4,2)</text>
+        </svg>
+        <p class="diagram-caption">Pascal's Triangle for \(n = 0\) to \(4\), illustrating coefficient symmetry and Pascal's identity.</p>
+      </div>
+    </section>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-3" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="block-tag tag-concept">Concept 3 · The General Term</span>
+      <h3>Locating Any Term with \(T_{r+1}\)</h3>
+      <p>Writing out all \(n + 1\) terms is impractical when \(n\) is large. Instead, we index the terms by their position: \(T_1\) is the 1st term, \(T_2\) is the 2nd term, and in general \(T_{r+1}\) is the \((r+1)\)-th term from the beginning.</p>
+      <div class="formula-box">
+        <strong>General Term of \((x + a)^n\):</strong>
+        \[
+          T_{r+1} = {}^nC_r\, x^{n-r} a^r \qquad (0 \le r \le n,\; r \in \mathbb{Z}).
+        \]
+        <strong>General Term of \((x - a)^n\):</strong>
+        \[
+          T_{r+1} = (-1)^r\, {}^nC_r\, x^{n-r} a^r \qquad (0 \le r \le n,\; r \in \mathbb{Z}).
+        \]
+      </div>
+      <div class="caution-box">
+        <strong>Indexing Caution:</strong> Always remember that the subscript of \(T\) is \(r + 1\), whereas the combination index is \(r\). For example, the <strong>5th term</strong> corresponds to \(T_5 = T_{4+1}\), so \(r = 4\), NOT \(r = 5\).
+      </div>
+
+      <h3>General Term from the End</h3>
+      <p>Since \((x + a)^n\) has \(n + 1\) terms in total, the \(k\)-th term from the end is the \(((n + 1) - k + 1) = (n - k + 2)\)-th term from the beginning. A much cleaner, error-free method is to reverse the binomial:</p>
+      <ul>
+        <li>The \(k\)-th term from the end in \((x + a)^n\) is simply the \(k\)-th term from the beginning in \((a + x)^n\), which is \(T_k\) of \((a + x)^n\) with \(r = k - 1\):
+          \[
+            {}^nC_{k-1}\, a^{n-k+1} x^{k-1}.
+          \]
+        </li>
+      </ul>
+      <p><strong>Finding a specific power \(x^m\):</strong> Write \(T_{r+1}\), simplify all powers of \(x\) into a single exponent \(x^{f(r)}\), set \(f(r) = m\), and solve for \(r\). A valid term exists if and only if \(r\) is an integer satisfying \(0 \le r \le n\). If \(r\) is negative, exceeds \(n\), or is non-integral, the coefficient of \(x^m\) is \(0\).</p>
+    </section>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-4" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="block-tag tag-concept">Concept 4 · The Middle Term(s)</span>
+      <h3>Even vs. Odd Index \(n\)</h3>
+      <p>Because \((x + a)^n\) has \(n + 1\) terms, the parity (evenness or oddness) of \(n\) determines whether there is one middle term or two:</p>
+      <div class="formula-box">
+        <ul>
+          <li><strong>Case 1: \(n\) is even.</strong> Then \(n + 1\) is odd, so there is a <strong>unique middle term</strong> at position \(\dfrac{n}{2} + 1\):
+            \[
+              T_{\frac{n}{2} + 1} = {}^nC_{n/2}\, x^{n/2} a^{n/2}.
+            \]
+          </li>
+          <li><strong>Case 2: \(n\) is odd.</strong> Then \(n + 1\) is even, so there are <strong>two middle terms</strong> at positions \(\dfrac{n+1}{2}\) and \(\dfrac{n+3}{2}\):
+            \[
+              T_{\frac{n+1}{2}} = {}^nC_{\frac{n-1}{2}}\, x^{\frac{n+1}{2}} a^{\frac{n-1}{2}} \quad \text{and} \quad T_{\frac{n+3}{2}} = {}^nC_{\frac{n+1}{2}}\, x^{\frac{n-1}{2}} a^{\frac{n+1}{2}}.
+            \]
+          </li>
+        </ul>
+      </div>
+      <p>Notice that the binomial coefficient \({}^nC_r\) attains its maximum value at the middle term(s): for \(n\) even, \({}^nC_{n/2}\) is strictly the largest binomial coefficient; for \(n\) odd, \({}^nC_{(n-1)/2} = {}^nC_{(n+1)/2}\) share the maximum value. However, the <em>actual numerical value</em> of the middle term need not be the largest term in \((x+a)^n\) if \(x\) and \(a\) have unequal magnitudes.</p>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 640 185" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparison of middle term positions for even and odd n">
+          <rect x="0" y="0" width="640" height="185" fill="#F8FAFC" rx="6"/>
+
+          <!-- Case 1: n = 4 (even) -> 5 terms -->
+          <text x="24" y="34" font-family="sans-serif" font-size="13" font-weight="700" fill="#1E293B">n = 4 (even) → 5 terms</text>
+          <rect x="24" y="48" width="66" height="32" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="57" y="69" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">T₁</text>
+          <rect x="102" y="48" width="66" height="32" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="135" y="69" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">T₂</text>
+          <rect x="180" y="48" width="66" height="32" rx="4" fill="#0D9488" stroke="#0F766E" stroke-width="2"/>
+          <text x="213" y="69" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">T₃ (Mid)</text>
+          <rect x="258" y="48" width="66" height="32" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="291" y="69" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">T₄</text>
+          <rect x="336" y="48" width="66" height="32" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="369" y="69" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">T₅</text>
+          <text x="424" y="69" font-family="sans-serif" font-size="12" fill="#475569">1 middle term: (4/2)+1 = 3rd</text>
+
+          <!-- Case 2: n = 5 (odd) -> 6 terms -->
+          <text x="24" y="114" font-family="sans-serif" font-size="13" font-weight="700" fill="#1E293B">n = 5 (odd) → 6 terms</text>
+          <rect x="24" y="128" width="58" height="32" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="53" y="149" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">T₁</text>
+          <rect x="92" y="128" width="58" height="32" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="121" y="149" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">T₂</text>
+          <rect x="160" y="128" width="58" height="32" rx="4" fill="#0D9488" stroke="#0F766E" stroke-width="2"/>
+          <text x="189" y="149" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">T₃</text>
+          <rect x="228" y="128" width="58" height="32" rx="4" fill="#0D9488" stroke="#0F766E" stroke-width="2"/>
+          <text x="257" y="149" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">T₄</text>
+          <rect x="296" y="128" width="58" height="32" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="325" y="149" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">T₅</text>
+          <rect x="364" y="128" width="58" height="32" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="393" y="149" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">T₆</text>
+          <text x="438" y="149" font-family="sans-serif" font-size="12" fill="#475569">2 middle terms: 3rd and 4th</text>
+        </svg>
+        <p class="diagram-caption">Comparing the middle term(s) when \(n\) is even (single middle term) versus when \(n\) is odd (two middle terms).</p>
+      </div>
+    </section>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-5" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="block-tag tag-concept">Concept 5 · Simple Applications: Specific Terms, Rational Terms, and Products</span>
+      <h3>1. Term Independent of \(x\)</h3>
+      <p>The term independent of \(x\) (also called the constant term) is the term in which the net exponent of \(x\) is \(0\). To find it in \((ax^p + bx^q)^n\):</p>
+      <ol>
+        <li>Write \(T_{r+1} = {}^nC_r\, a^{n-r} b^r x^{p(n-r) + qr}\).</li>
+        <li>Set \(p(n - r) + qr = 0\) and solve for \(r\).</li>
+        <li>Verify that \(r\) is an integer in \(\{0, 1, \dots, n\}\).</li>
+      </ol>
+
+      <h3>2. Rational and Irrational Terms in Radical Expansions</h3>
+      <p>Consider \((a^{1/p} + b^{1/q})^n\), where \(a\) and \(b\) are prime numbers (or integers free of \(p\)-th and \(q\)-th powers, respectively) and \(p, q\) are positive integers. The general term is:</p>
+      \[
+        T_{r+1} = {}^nC_r\, a^{\frac{n-r}{p}}\, b^{\frac{r}{q}}.
+      \]
+      <p>For \(T_{r+1}\) to be a <strong>rational number</strong>, both exponents \(\frac{n-r}{p}\) and \(\frac{r}{q}\) must be integers simultaneously (provided \(a\) and \(b\) have no common prime factors that could cancel fractional powers). List all integers \(r \in [0, n]\) satisfying \(q \mid r\) and \(p \mid (n - r)\). The remaining terms in the \(n + 1\) total terms are irrational.</p>
+
+      <h3>3. Coefficients in Products of Polynomials and Binomials</h3>
+      <p>To find the coefficient of \(x^k\) in a product such as \((c_0 + c_1 x^a + c_2 x^b)(x + d)^n\), do <em>not</em> expand everything. Instead, match each term of the first factor with the complementary power needed from \((x + d)^n\): the \(c_0\) term pairs with \(x^k\), the \(c_1 x^a\) term pairs with \(x^{k-a}\), and the \(c_2 x^b\) term pairs with \(x^{k-b}\).</p>
+
+      <h3>4. Numerically Greatest Term</h3>
+      <p>To find the term with the largest absolute value in \((x + a)^n\) for given numerical values of \(x \neq 0\) and \(a \neq 0\), factor out \(x^n\) or compare consecutive terms using the ratio:</p>
+      \[
+        \left|\frac{T_{r+1}}{T_r}\right| = \frac{n - r + 1}{r} \left|\frac{a}{x}\right| \ge 1 \iff r \le \frac{(n + 1)\left|\frac{a}{x}\right|}{1 + \left|\frac{a}{x}\right|}.
+      \]
+      <p>Let \(M = \dfrac{(n + 1)|a/x|}{1 + |a/x|}\). If \(M\) is not an integer, let \(r = \lfloor M \rfloor\) (the greatest integer less than \(M\)); then \(T_{r+1}\) is the unique greatest term. If \(M\) is an integer, then \(T_M\) and \(T_{M+1}\) have equal and maximum magnitude.</p>
+    </section>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-6" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="block-tag tag-concept">Concept 6 · Simple Applications: Divisibility, Approximations, and Coefficient Sums</span>
+      <h3>1. Divisibility and Remainders</h3>
+      <p>To find the remainder when \(a^n\) is divided by \(d\), rewrite \(a\) (or a small power \(a^k\)) in the form \(md \pm 1\), where \(m\) is an integer:</p>
+      \[
+        (md + 1)^n = \sum_{r=0}^{n-1} {}^nC_r (md)^{n-r} + 1 = d \cdot K + 1,
+      \]
+      \[
+        (md - 1)^n = d \cdot K + (-1)^n.
+      \]
+      <p>Every term except the last contains a factor of \(d\) (or \(md\)), so it is divisible by \(d\). Remember that a remainder must always lie in \(\{0, 1, \dots, d - 1\}\): if the leftover constant is negative (for instance, \(-7\) when dividing by \(25\)), add \(d\) to obtain \(25 - 7 = 18\).</p>
+
+      <h3>2. Approximations and Comparing Large Powers</h3>
+      <p>For small \(|h| \ll 1\), \((1 + h)^n = 1 + nh + \frac{n(n-1)}{2}h^2 + \cdots\). Truncating after two or three terms gives a quick numerical approximation when \(|nh|\) is small. To compare a number like \((1.01)^{10000}\) with a given integer, write \((1 + 0.01)^{10000} > 1 + 10000(0.01) = 101\) using just the first two positive terms (valid since all terms are positive when \(h > 0\)).</p>
+
+      <h3>3. Sums of Binomial Coefficients</h3>
+      <p>Setting \(x = 1\) and \(x = -1\) in \((1 + x)^n = \sum_{r=0}^n {}^nC_r x^r\) yields the foundational coefficient identities:</p>
+      <div class="formula-box">
+        <ul>
+          <li><strong>Total sum:</strong> \({}^nC_0 + {}^nC_1 + {}^nC_2 + \cdots + {}^nC_n = 2^n\).</li>
+          <li><strong>Alternating sum:</strong> \({}^nC_0 - {}^nC_1 + {}^nC_2 - \cdots + (-1)^n {}^nC_n = 0\) (for \(n \ge 1\)).</li>
+          <li><strong>Even and odd index sums:</strong> \({}^nC_0 + {}^nC_2 + {}^nC_4 + \cdots = {}^nC_1 + {}^nC_3 + {}^nC_5 + \cdots = 2^{n-1}\).</li>
+          <li><strong>Weighted sum:</strong> \(\sum_{r=0}^n r \cdot {}^nC_r = n \cdot 2^{n-1}\) (obtained by differentiating \((1+x)^n\) or using \(r\,{}^nC_r = n\,{}^{n-1}C_{r-1}\)).</li>
+        </ul>
+      </div>
+      <p>For any polynomial \(P(x)\) (such as \((3x - 2)^5\)), the sum of all coefficients is \(P(1)\), the sum of coefficients of even powers of \(x\) is \(\dfrac{P(1) + P(-1)}{2}\), and the sum of coefficients of odd powers of \(x\) is \(\dfrac{P(1) - P(-1)}{2}\).</p>
+    </section>
+
+    <h2>Worked Examples</h2>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-1" data-tutorial-language="english">
+      <span class="block-tag tag-example">Worked Example 1 · Conjugate Binomial Sums</span>
+      <h3>Simplifying \((x + \sqrt{2})^4 + (x - \sqrt{2})^4\)</h3>
+      <p><strong>Problem:</strong> Expand and simplify \(E(x) = (x + \sqrt{2})^4 + (x - \sqrt{2})^4\), and hence evaluate \(E(2)\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Using the conjugate sum identity \((x + a)^n + (x - a)^n = 2\left({}^nC_0 x^n + {}^nC_2 x^{n-2}a^2 + \cdots\right)\) with \(n = 4\) and \(a = \sqrt{2}\):</p>
+      \[
+        E(x) = 2\left({}^4C_0 x^4 + {}^4C_2 x^2 (\sqrt{2})^2 + {}^4C_4 (\sqrt{2})^4\right).
+      \]
+      <p>Substitute \({}^4C_0 = 1\), \({}^4C_2 = 6\), \({}^4C_4 = 1\), \((\sqrt{2})^2 = 2\), and \((\sqrt{2})^4 = 4\):</p>
+      \[
+        E(x) = 2\left(x^4 + 6 \cdot 2x^2 + 4\right) = 2x^4 + 24x^2 + 8.
+      \]
+      <p>Notice that all irrational \(\sqrt{2}\) terms cancel completely. Evaluating at \(x = 2\):</p>
+      \[
+        E(2) = 2(2)^4 + 24(2)^2 + 8 = 32 + 96 + 8 = 136.
+      \]
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-2" data-tutorial-language="english">
+      <span class="block-tag tag-example">Worked Example 2 · Finding a Specific Coefficient</span>
+      <h3>Coefficient of \(x^7\) in \(\left(2x^2 - \dfrac{1}{3x}\right)^{11}\)</h3>
+      <p><strong>Problem:</strong> Find the coefficient of \(x^7\) in the expansion of \(\left(2x^2 - \dfrac{1}{3x}\right)^{11}\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Write the general term \(T_{r+1}\) for \(0 \le r \le 11\):</p>
+      \[
+        T_{r+1} = {}^{11}C_r\, (2x^2)^{11-r} \left(-\frac{1}{3x}\right)^r = {}^{11}C_r\, 2^{11-r} \left(-\frac{1}{3}\right)^r x^{22 - 2r - r} = {}^{11}C_r\, 2^{11-r} \left(-\frac{1}{3}\right)^r x^{22 - 3r}.
+      \]
+      <p>To obtain \(x^7\), set the exponent of \(x\) equal to \(7\):</p>
+      \[
+        22 - 3r = 7 \implies 3r = 15 \implies r = 5.
+      \]
+      <p>Since \(r = 5\) is an integer in \([0, 11]\), the 6th term contains \(x^7\). Its coefficient is:</p>
+      \[
+        {}^{11}C_5 \cdot 2^{6} \cdot \left(-\frac{1}{3}\right)^5 = 462 \cdot 64 \cdot \left(-\frac{1}{243}\right) = -\frac{154 \cdot 64}{81} = -\frac{9856}{81}.
+      \]
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-3" data-tutorial-language="english">
+      <span class="block-tag tag-example">Worked Example 3 · Middle Terms</span>
+      <h3>Determining Middle Terms for Even and Odd Indices</h3>
+      <p><strong>Problem:</strong> Find the middle term(s) in the expansions of (a) \(\left(\dfrac{x}{2} - 2y\right)^6\) and (b) \(\left(3x + \dfrac{1}{x}\right)^5\).</p>
+      <p><strong>Solution:</strong></p>
+      <p><strong>Part (a):</strong> Here \(n = 6\) (even), so there is a unique middle term at position \(\frac{6}{2} + 1 = 4\), namely \(T_4\) (with \(r = 3\)):</p>
+      \[
+        T_4 = {}^6C_3 \left(\frac{x}{2}\right)^3 (-2y)^3 = 20 \cdot \frac{x^3}{8} \cdot (-8y^3) = -20x^3y^3.
+      \]
+      <p><strong>Part (b):</strong> Here \(n = 5\) (odd), so there are two middle terms at positions \(\frac{5+1}{2} = 3\) and \(\frac{5+3}{2} = 4\), namely \(T_3\) (\(r = 2\)) and \(T_4\) (\(r = 3\)):</p>
+      \[
+        T_3 = {}^5C_2 (3x)^3 \left(\frac{1}{x}\right)^2 = 10 \cdot 27x^3 \cdot \frac{1}{x^2} = 270x,
+      \]
+      \[
+        T_4 = {}^5C_3 (3x)^2 \left(\frac{1}{x}\right)^3 = 10 \cdot 9x^2 \cdot \frac{1}{x^3} = \frac{90}{x}.
+      \]
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-4" data-tutorial-language="english">
+      <span class="block-tag tag-example">Worked Example 4 · Term Independent of \(x\) in a Product</span>
+      <h3>Constant Term in \((1 + 2x^3)\left(x - \dfrac{1}{2x^2}\right)^9\)</h3>
+      <p><strong>Problem:</strong> Find the term independent of \(x\) in the expansion of \((1 + 2x^3)\left(x - \dfrac{1}{2x^2}\right)^9\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>First, write the general term of \(\left(x - \dfrac{1}{2x^2}\right)^9\):</p>
+      \[
+        T_{r+1} = {}^9C_r\, x^{9-r} \left(-\frac{1}{2x^2}\right)^r = {}^9C_r \left(-\frac{1}{2}\right)^r x^{9 - 3r}.
+      \]
+      <p>When multiplied by \((1 + 2x^3)\), a constant term (\(x^0\)) arises in two ways:</p>
+      <ul>
+        <li>\(1\) multiplied by the \(x^0\) term of the second factor: set \(9 - 3r = 0 \implies r = 3\). Contribution:
+          \[
+            1 \cdot {}^9C_3 \left(-\frac{1}{2}\right)^3 = 84 \cdot \left(-\frac{1}{8}\right) = -\frac{21}{2}.
+          \]
+        </li>
+        <li>\(2x^3\) multiplied by the \(x^{-3}\) term of the second factor: set \(9 - 3r = -3 \implies r = 4\). Contribution:
+          \[
+            2 \cdot {}^9C_4 \left(-\frac{1}{2}\right)^4 = 2 \cdot 126 \cdot \frac{1}{16} = \frac{63}{4}.
+          \]
+        </li>
+      </ul>
+      <p>Adding both contributions gives the term independent of \(x\):</p>
+      \[
+        -\frac{21}{2} + \frac{63}{4} = \frac{-42 + 63}{4} = \frac{21}{4}.
+      \]
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-5" data-tutorial-language="english">
+      <span class="block-tag tag-example">Worked Example 5 · Counting Rational Terms</span>
+      <h3>Number of Rational Terms in \(\left(2^{1/3} + 3^{1/2}\right)^{12}\)</h3>
+      <p><strong>Problem:</strong> Find the number of rational terms in the expansion of \(\left(2^{1/3} + 3^{1/2}\right)^{12}\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>The general term is:</p>
+      \[
+        T_{r+1} = {}^{12}C_r \left(2^{1/3}\right)^{12-r} \left(3^{1/2}\right)^r = {}^{12}C_r\, 2^{\frac{12-r}{3}}\, 3^{\frac{r}{2}}, \qquad 0 \le r \le 12.
+      \]
+      <p>Since \(2\) and \(3\) are distinct primes and \({}^{12}C_r\) is always an integer, \(T_{r+1}\) is rational if and only if both \(\frac{12-r}{3}\) and \(\frac{r}{2}\) are integers.</p>
+      <ul>
+        <li>\(\frac{r}{2} \in \mathbb{Z} \implies r\) must be a multiple of \(2\).</li>
+        <li>\(\frac{12 - r}{3} = 4 - \frac{r}{3} \in \mathbb{Z} \implies r\) must be a multiple of \(3\).</li>
+      </ul>
+      <p>Combining both conditions, \(r\) must be a multiple of \(\operatorname{lcm}(2, 3) = 6\). In the range \(0 \le r \le 12\), the multiples of \(6\) are \(r = 0, 6, 12\). Hence, there are exactly \(3\) rational terms.</p>
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-6" data-tutorial-language="english">
+      <span class="block-tag tag-example">Worked Example 6 · Remainder via Binomial Split</span>
+      <h3>Finding the Remainder When \(5^{99}\) Is Divided by \(13\)</h3>
+      <p><strong>Problem:</strong> Determine the remainder when \(5^{99}\) is divided by \(13\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Observe that \(5^2 = 25 = 26 - 1 = 2(13) - 1\). Rewrite \(5^{99}\) in terms of \(5^2\):</p>
+      \[
+        5^{99} = 5 \cdot (5^2)^{49} = 5 \cdot (26 - 1)^{49}.
+      \]
+      <p>Expanding \((26 - 1)^{49}\) by the Binomial Theorem:</p>
+      \[
+        (26 - 1)^{49} = {}^{49}C_0 (26)^{49} - {}^{49}C_1 (26)^{48} + \cdots + {}^{49}C_{48}(26)^1 - 1 = 13k - 1,
+      \]
+      <p>where \(k\) is an integer (since every term except the last is a multiple of \(26 = 2 \cdot 13\)). Multiplying by \(5\):</p>
+      \[
+        5^{99} = 5(13k - 1) = 13(5k) - 5 = 13(5k - 1) + 13 - 5 = 13(5k - 1) + 8.
+      \]
+      <p>Since \(0 \le 8 < 13\), the remainder is \(8\).</p>
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-7" data-tutorial-language="english">
+      <span class="block-tag tag-example">Worked Example 7 · Weighted Coefficient Sum</span>
+      <h3>Evaluating \(\sum_{r=0}^{8} (r + 1)\,{}^8C_r\)</h3>
+      <p><strong>Problem:</strong> Find the exact numerical value of \(\sum_{r=0}^{8} (r + 1)\,{}^8C_r\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Split the summation into two standard sums:</p>
+      \[
+        \sum_{r=0}^{8} (r + 1)\,{}^8C_r = \sum_{r=0}^{8} r\,{}^8C_r + \sum_{r=0}^{8} {}^8C_r.
+      \]
+      <p>Using \(\sum_{r=0}^n r\,{}^nC_r = n \cdot 2^{n-1}\) and \(\sum_{r=0}^n {}^nC_r = 2^n\) with \(n = 8\):</p>
+      \[
+        \sum_{r=0}^{8} r\,{}^8C_r = 8 \cdot 2^7 = 4 \cdot 2^8, \qquad \sum_{r=0}^{8} {}^8C_r = 2^8.
+      \]
+      <p>Adding the two results:</p>
+      \[
+        4 \cdot 2^8 + 2^8 = 5 \cdot 2^8 = 5 \cdot 256 = 1280.
+      \]
+    </article>
+
+    <h2>Practice Questions (JEE Main Standard)</h2>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="block-tag tag-question">Question 1 · Single-Correct MCQ</span><span class="difficulty-pill">Easy</span>
+      <p>The number of non-zero terms in the simplified expansion of \((x + 2y)^8 + (x - 2y)^8\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(4\)</li>
+        <li>(B) \(5\)</li>
+        <li>(C) \(8\)</li>
+        <li>(D) \(9\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(5\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> In \((x + a)^n + (x - a)^n\), all odd-indexed terms (\(r = 1, 3, 5, 7\)) cancel out, leaving only the even values \(r = 0, 2, 4, 6, 8\). For \(n = 8\) (even), the number of surviving non-zero terms is \(\frac{8}{2} + 1 = 5\).
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-2" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="block-tag tag-question">Question 2 · Single-Correct MCQ</span><span class="difficulty-pill">Easy</span>
+      <p>The 4th term from the end in the expansion of \(\left(2x - \dfrac{1}{x^2}\right)^9\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(\dfrac{672}{x^9}\)</li>
+        <li>(B) \(-\dfrac{672}{x^9}\)</li>
+        <li>(C) \(\dfrac{672}{x^6}\)</li>
+        <li>(D) \(-\dfrac{504}{x^9}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(\dfrac{672}{x^9}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The 4th term from the end in \(\left(2x - \frac{1}{x^2}\right)^9\) is the 4th term from the beginning in \(\left(-\frac{1}{x^2} + 2x\right)^9\), which corresponds to \(r = 3\):
+        \[
+          T_4 = {}^9C_3 \left(-\frac{1}{x^2}\right)^{9-3} (2x)^3 = 84 \cdot \frac{1}{x^{12}} \cdot 8x^3 = \frac{672}{x^9}.
+        \]
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-3" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="block-tag tag-question">Question 3 · Numerical Answer</span><span class="difficulty-pill">Easy</span>
+      <p>Find the coefficient of \(x^4\) in the expansion of \(\left(x^2 - \dfrac{2}{x}\right)^5\). (Enter an exact integer.)</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(40\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The general term is \(T_{r+1} = {}^5C_r (x^2)^{5-r} \left(-\frac{2}{x}\right)^r = {}^5C_r (-2)^r x^{10 - 3r}\). Setting \(10 - 3r = 4\) gives \(3r = 6 \implies r = 2\). Thus the coefficient of \(x^4\) is \({}^5C_2 (-2)^2 = 10 \cdot 4 = 40\).
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-4" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="block-tag tag-question">Question 4 · Single-Correct MCQ</span><span class="difficulty-pill">Easy</span>
+      <p>The middle term in the expansion of \(\left(3x - \dfrac{x^3}{6}\right)^6\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(-\dfrac{5}{2}x^{12}\)</li>
+        <li>(B) \(\dfrac{5}{2}x^{12}\)</li>
+        <li>(C) \(-\dfrac{15}{4}x^{12}\)</li>
+        <li>(D) \(-\dfrac{5}{2}x^{10}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(-\dfrac{5}{2}x^{12}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since \(n = 6\) is even, the unique middle term is \(T_{\frac{6}{2}+1} = T_4\) (\(r = 3\)):
+        \[
+          T_4 = {}^6C_3 (3x)^3 \left(-\frac{x^3}{6}\right)^3 = 20 \cdot 27x^3 \cdot \left(-\frac{x^9}{216}\right) = -\frac{540}{216}x^{12} = -\frac{5}{2}x^{12}.
+        \]
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-5" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="block-tag tag-question">Question 5 · Single-Correct MCQ</span><span class="difficulty-pill">Medium</span>
+      <p>In the expansion of \(\left(2x - \dfrac{1}{4x}\right)^7\) (with \(x \neq 0\)), if the two middle terms are \(T_4\) and \(T_5\), then the ratio \(\dfrac{T_4}{T_5}\) equals:</p>
+      <ul class="options-list">
+        <li>(A) \(-8x^2\)</li>
+        <li>(B) \(8x^2\)</li>
+        <li>(C) \(-\dfrac{1}{8x^2}\)</li>
+        <li>(D) \(-4x^2\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(-8x^2\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Using \(T_{r+1} / T_r\) directly (with \(n = 7\), \(r = 4\) for \(T_5/T_4\)):
+        \[
+          \frac{T_5}{T_4} = \frac{7 - 4 + 1}{4} \cdot \frac{-\frac{1}{4x}}{2x} = 1 \cdot \left(-\frac{1}{8x^2}\right) = -\frac{1}{8x^2}.
+        \]
+        Taking the reciprocal gives \(\dfrac{T_4}{T_5} = -8x^2\).
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-6" data-tutorial-language="english" data-syllabus-items="2,3">
+      <span class="block-tag tag-question">Question 6 · Numerical Answer</span><span class="difficulty-pill">Medium</span>
+      <p>Find the term independent of \(x\) in the expansion of \(\left(2x^2 - \dfrac{1}{x}\right)^9\). (Enter an exact integer.)</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(672\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The general term is \(T_{r+1} = {}^9C_r (2x^2)^{9-r} \left(-\frac{1}{x}\right)^r = {}^9C_r\, 2^{9-r} (-1)^r x^{18 - 3r}\). Setting \(18 - 3r = 0\) gives \(r = 6\). Therefore, the constant term is:
+        \[
+          {}^9C_6 \cdot 2^{3} \cdot (-1)^6 = 84 \cdot 8 \cdot 1 = 672.
+        \]
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-7" data-tutorial-language="english" data-syllabus-items="2,3">
+      <span class="block-tag tag-question">Question 7 · Single-Correct MCQ</span><span class="difficulty-pill">Medium</span>
+      <p>The coefficient of \(x^4\) in the product \((1 + 2x)(1 - x)^7\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(35\)</li>
+        <li>(B) \(-35\)</li>
+        <li>(C) \(105\)</li>
+        <li>(D) \(-105\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(-35\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The \(x^4\) term comes from \(1 \cdot [\text{term with } x^4 \text{ in } (1-x)^7] + 2x \cdot [\text{term with } x^3 \text{ in } (1-x)^7]\).
+        In \((1 - x)^7\), the coefficient of \(x^4\) is \({}^7C_4 (-1)^4 = 35\), and the coefficient of \(x^3\) is \({}^7C_3 (-1)^3 = -35\).
+        Thus, the required coefficient is \(1(35) + 2(-35) = -35\).
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-8" data-tutorial-language="english" data-syllabus-items="2,3">
+      <span class="block-tag tag-question">Question 8 · Numerical Answer</span><span class="difficulty-pill">Medium</span>
+      <p>Find the total number of rational terms in the expansion of \(\left(3^{1/2} + 5^{1/4}\right)^{20}\). (Enter an exact integer.)</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(6\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The general term is \(T_{r+1} = {}^{20}C_r\, 3^{\frac{20-r}{2}}\, 5^{\frac{r}{4}}\) for \(0 \le r \le 20\). For \(T_{r+1}\) to be rational, \(4 \mid r\) and \(2 \mid (20 - r)\). Whenever \(r\) is a multiple of \(4\), \(20 - r\) is automatically even. The multiples of \(4\) in \([0, 20]\) are \(r = 0, 4, 8, 12, 16, 20\), giving \(6\) rational terms.
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-9" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="block-tag tag-question">Question 9 · Single-Correct MCQ</span><span class="difficulty-pill">Medium</span>
+      <p>The remainder when \(7^{103}\) is divided by \(25\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(7\)</li>
+        <li>(B) \(18\)</li>
+        <li>(C) \(1\)</li>
+        <li>(D) \(24\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(18\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since \(7^2 = 49 = 50 - 1 = 2(25) - 1\), write:
+        \[
+          7^{103} = 7 \cdot (7^2)^{51} = 7 \cdot (50 - 1)^{51} = 7(25k - 1) = 25(7k) - 7 = 25(7k - 1) + 18,
+        \]
+        where \(k\) is an integer. Since \(0 \le 18 < 25\), the remainder is \(18\).
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-10" data-tutorial-language="english" data-syllabus-items="1,3">
+      <span class="block-tag tag-question">Question 10 · Single-Correct MCQ</span><span class="difficulty-pill">Medium</span>
+      <p>The sum of the coefficients of all odd powers of \(x\) in the expansion of \((3x - 2)^5\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(1562\)</li>
+        <li>(B) \(1563\)</li>
+        <li>(C) \(-1562\)</li>
+        <li>(D) \(3126\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(1563\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(P(x) = (3x - 2)^5\). Then \(P(1) = (3 - 2)^5 = 1\) and \(P(-1) = (-3 - 2)^5 = (-5)^5 = -3125\). The sum of the coefficients of odd powers of \(x\) is:
+        \[
+          \frac{P(1) - P(-1)}{2} = \frac{1 - (-3125)}{2} = \frac{3126}{2} = 1563.
+        \]
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-11" data-tutorial-language="english" data-syllabus-items="1,3">
+      <span class="block-tag tag-question">Question 11 · Numerical Answer</span><span class="difficulty-pill">Medium</span>
+      <p>If the coefficients of \(x^2\) and \(x^3\) in the expansion of \((3 + ax)^9\) are equal, find the value of \(7a\). (Enter an exact integer.)</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(9\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The coefficient of \(x^2\) is \({}^9C_2 \cdot 3^7 a^2\) and the coefficient of \(x^3\) is \({}^9C_3 \cdot 3^6 a^3\). Equating them (with \(a \neq 0\)):
+        \[
+          36 \cdot 3^7 a^2 = 84 \cdot 3^6 a^3 \implies 36 \cdot 3 = 84a \implies a = \frac{108}{84} = \frac{9}{7}.
+        \]
+        Therefore, \(7a = 9\).
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-12" data-tutorial-language="english" data-syllabus-items="2,3">
+      <span class="block-tag tag-question">Question 12 · Single-Correct MCQ</span><span class="difficulty-pill">Hard</span>
+      <p>In the expansion of \((1 + x)^{14}\), if the coefficients of the \(r\)-th, \((r+1)\)-th, and \((r+2)\)-th terms are in arithmetic progression, then a possible value of \(r\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(4\)</li>
+        <li>(B) \(5\)</li>
+        <li>(C) \(6\)</li>
+        <li>(D) \(7\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(5\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The coefficients of \(T_r\), \(T_{r+1}\), and \(T_{r+2}\) are \({}^{14}C_{r-1}\), \({}^{14}C_r\), and \({}^{14}C_{r+1}\). Being in arithmetic progression means:
+        \[
+          {}^{14}C_{r-1} + {}^{14}C_{r+1} = 2\,{}^{14}C_r.
+        \]
+        Dividing both sides by \({}^{14}C_r\):
+        \[
+          \frac{r}{15 - r} + \frac{14 - r}{r + 1} = 2.
+        \]
+        Simplifying: \(r(r + 1) + (14 - r)(15 - r) = 2(15 - r)(r + 1)\), which reduces to \(r^2 - 14r + 45 = 0\), or \((r - 5)(r - 9) = 0\). Thus \(r = 5\) or \(r = 9\); among the given options, \(5\) is correct.
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-13" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="block-tag tag-question">Question 13 · Single-Correct MCQ</span><span class="difficulty-pill">Hard</span>
+      <p>The remainder when \(2^{100} + 3^{100}\) is divided by \(7\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(1\)</li>
+        <li>(B) \(3\)</li>
+        <li>(C) \(5\)</li>
+        <li>(D) \(6\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (D) \(6\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Write each power using cubes, since \(2^3 = 8 = 7 + 1\) and \(3^3 = 27 = 28 - 1\):
+        \[
+          2^{100} = 2 \cdot (2^3)^{33} = 2(7 + 1)^{33} = 7m + 2,
+        \]
+        \[
+          3^{100} = 3 \cdot (3^3)^{33} = 3(28 - 1)^{33} = 3(7k - 1) = 7(3k) - 3.
+        \]
+        Adding them together gives \(2^{100} + 3^{100} = 7(m + 3k) - 1 = 7(m + 3k - 1) + 6\). Hence the remainder is \(6\).
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-14" data-tutorial-language="english" data-syllabus-items="2,3">
+      <span class="block-tag tag-question">Question 14 · Numerical Answer</span><span class="difficulty-pill">Hard</span>
+      <p>Find the coefficient of \(x^{-2}\) in the expansion of \((1 + 2x^2)\left(x - \dfrac{1}{x}\right)^6\). (Enter an exact integer.)</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(3\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> In \(\left(x - \frac{1}{x}\right)^6\), the general term is \(T_{r+1} = {}^6C_r (-1)^r x^{6 - 2r}\).
+        To get \(x^{-2}\) after multiplying by \((1 + 2x^2)\):
+        <ul>
+          <li>From \(1 \cdot x^{-2}\): set \(6 - 2r = -2 \implies r = 4\), giving \({}^6C_4 (-1)^4 = 15\).</li>
+          <li>From \(2x^2 \cdot x^{-4}\): set \(6 - 2r = -4 \implies r = 5\), giving \(2 \cdot {}^6C_5 (-1)^5 = 2 \cdot 6 \cdot (-1) = -12\).</li>
+        </ul>
+        Total coefficient of \(x^{-2}\) is \(15 - 12 = 3\).
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-15" data-tutorial-language="english" data-syllabus-items="1,3">
+      <span class="block-tag tag-question">Question 15 · Single-Correct MCQ</span><span class="difficulty-pill">Hard</span>
+      <p>The value of the sum \(\sum_{r=0}^{10} (2r + 1)\,{}^{10}C_r\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(10 \cdot 2^{10}\)</li>
+        <li>(B) \(11 \cdot 2^{10}\)</li>
+        <li>(C) \(21 \cdot 2^{9}\)</li>
+        <li>(D) \(11 \cdot 2^{9}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(11 \cdot 2^{10}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Split the sum into two parts:
+        \[
+          \sum_{r=0}^{10} (2r + 1)\,{}^{10}C_r = 2\sum_{r=0}^{10} r\,{}^{10}C_r + \sum_{r=0}^{10} {}^{10}C_r.
+        \]
+        Using \(\sum_{r=0}^n r\,{}^nC_r = n \cdot 2^{n-1}\) and \(\sum_{r=0}^n {}^nC_r = 2^n\) for \(n = 10\):
+        \[
+          2(10 \cdot 2^9) + 2^{10} = 10 \cdot 2^{10} + 2^{10} = 11 \cdot 2^{10}.
+        \]
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-16" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="block-tag tag-question">Question 16 · Single-Correct MCQ</span><span class="difficulty-pill">Hard</span>
+      <p>Which term is numerically the greatest in the expansion of \((2 + 3x)^9\) when \(x = \dfrac{3}{2}\)?</p>
+      <ul class="options-list">
+        <li>(A) 6th term</li>
+        <li>(B) 7th term</li>
+        <li>(C) 8th term</li>
+        <li>(D) Both 6th and 7th terms</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) 7th term</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Factor out \(2^9\) to write \((2 + 3x)^9 = 2^9 \left(1 + \frac{3x}{2}\right)^9\). At \(x = \frac{3}{2}\), the second term is \(y = \frac{3}{2} \cdot \frac{3}{2} = \frac{9}{4}\). Now compute the threshold:
+        \[
+          M = \frac{(n + 1)|y|}{1 + |y|} = \frac{10 \cdot \frac{9}{4}}{1 + \frac{9}{4}} = \frac{90}{13} \approx 6.92.
+        \]
+        Since \(M\) is not an integer, \(r = \lfloor 6.92 \rfloor = 6\), so \(T_{6+1} = T_7\) (the 7th term) is numerically the greatest.
+      </div>
+    </article>
+
+    <section class="caution-box">
+      <h2>Common Pitfalls and Concise Revision Recap</h2>
+      <ul>
+        <li><strong>Off-by-one indexing:</strong> \(T_{r+1}\) uses \({}^nC_r\), not \({}^nC_{r+1}\). Always check whether a question asks for the \(k\)-th term (where \(r = k - 1\)) or the coefficient of \(x^k\).</li>
+        <li><strong>Sign errors in \((x - a)^n\):</strong> Never drop the \((-1)^r\) factor when computing terms or ratios.</li>
+        <li><strong>Coefficient vs. binomial coefficient:</strong> The <em>binomial coefficient</em> of \(T_{r+1}\) is \({}^nC_r\), whereas the <em>coefficient of \(x^m\)</em> includes all numerical constants from both \(x^{n-r}\) and \(a^r\).</li>
+        <li><strong>Negative remainders:</strong> If \(a^n = d \cdot q - c\) with \(0 < c < d\), the remainder is \(d - c\), not \(-c\).</li>
+        <li><strong>Non-integer \(r\):</strong> If solving for \(x^m\) gives a fraction or a number outside \([0, n]\), that power of \(x\) does not appear in the expansion (its coefficient is \(0\)).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Syllabus Coverage Checklist</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Syllabus Item</th>
+            <th>Individual Concept</th>
+            <th>Teaching Section</th>
+            <th>Practice Questions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1. Expansion for a positive integral index</td>
+            <td>Combinatorial intuition, \({}^nC_r\) identities, Pascal's identity</td>
+            <td>Concept 1</td>
+            <td>Q10, Q11, Q15</td>
+          </tr>
+          <tr>
+            <td>1. Expansion for a positive integral index</td>
+            <td>Binomial expansion formula, number of terms, conjugate sums/differences</td>
+            <td>Concept 2</td>
+            <td>Q1, Q10, Q11</td>
+          </tr>
+          <tr>
+            <td>2. General term and middle term</td>
+            <td>General term \(T_{r+1}\), term from the end, finding a specific power of \(x\)</td>
+            <td>Concept 3</td>
+            <td>Q2, Q3, Q6, Q7, Q8, Q12, Q14</td>
+          </tr>
+          <tr>
+            <td>2. General term and middle term</td>
+            <td>Middle term(s) for even and odd \(n\)</td>
+            <td>Concept 4</td>
+            <td>Q4, Q5</td>
+          </tr>
+          <tr>
+            <td>3. Simple applications</td>
+            <td>Term independent of \(x\), rational terms, coefficients in products, greatest term</td>
+            <td>Concept 5</td>
+            <td>Q6, Q7, Q8, Q12, Q14, Q16</td>
+          </tr>
+          <tr>
+            <td>3. Simple applications</td>
+            <td>Divisibility and remainders, approximations, sums of binomial coefficients</td>
+            <td>Concept 6</td>
+            <td>Q9, Q10, Q11, Q13, Q15</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</body>
+</html>

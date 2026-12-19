@@ -1,0 +1,2116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Continuity and Differentiability — JEE Main Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'svg']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Bengali", "Kohinoor Bangla", "Vrinda", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: #1E293B;
+      background-color: #FFFFFF;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      line-height: 1.25;
+      color: #0F172A;
+      margin: 0 0 12px 0;
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      color: #1E3A8A;
+      margin: 32px 0 14px 0;
+      border-left: 4px solid #2563EB;
+      padding-left: 12px;
+    }
+
+    h3 {
+      font-size: 1.18rem;
+      line-height: 1.35;
+      color: #0F172A;
+      margin: 20px 0 10px 0;
+    }
+
+    h4 {
+      font-size: 1.05rem;
+      line-height: 1.35;
+      color: #0D9488;
+      margin: 14px 0 8px 0;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .lang-en, .lang-bn {
+      margin-bottom: 18px;
+      padding: 16px 18px;
+      border-radius: 8px;
+      border: 1px solid #CBD5E1;
+      background-color: #F8FAFC;
+    }
+
+    .lang-bn {
+      background-color: #F0FDF4;
+      border-color: #BBF7D0;
+    }
+
+    .lang-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      color: #FFFFFF;
+      background-color: #2563EB;
+    }
+
+    .lang-bn .lang-badge {
+      background-color: #0D9488;
+    }
+
+    .formula-box {
+      background-color: #FFFFFF;
+      border: 1px solid #93C5FD;
+      border-left: 4px solid #2563EB;
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      max-width: 100%;
+    }
+
+    .pitfall-box {
+      background-color: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid #D97706;
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin: 12px 0;
+    }
+
+    .svg-box {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 12px;
+      margin: 14px 0;
+      max-width: 100%;
+    }
+
+    .svg-caption {
+      font-size: 0.9rem;
+      color: #475569;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      background-color: #FFFFFF;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+
+    th {
+      background-color: #E2E8F0;
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    .example-card, .question-card {
+      margin-bottom: 18px;
+      padding: 16px 18px;
+      border-radius: 8px;
+      border: 1px solid #CBD5E1;
+      background-color: #F8FAFC;
+      max-width: 100%;
+    }
+
+    .question-card.lang-bn, .example-card.lang-bn {
+      background-color: #F0FDF4;
+      border-color: #BBF7D0;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 8px;
+      margin: 10px 0 14px 0;
+    }
+
+    .options-list li {
+      margin-bottom: 6px;
+    }
+
+    .answer-box {
+      background-color: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin: 10px 0;
+      font-weight: 600;
+    }
+
+    .lang-bn .answer-box {
+      background-color: #ECFDF5;
+      border-color: #A7F3D0;
+    }
+
+    .solution-box {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin-top: 8px;
+    }
+
+    .meta-tag {
+      font-size: 0.85rem;
+      color: #475569;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    mjx-container {
+      max-width: 100%;
+      white-space: normal;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 15mm;
+      }
+      body {
+        padding: 0;
+        font-size: 11pt;
+        line-height: 1.5;
+        color: #000000;
+      }
+      .container {
+        max-width: 100%;
+      }
+      .lang-en, .lang-bn, .example-card, .question-card {
+        background-color: #FFFFFF !important;
+        border-color: #94A3B8 !important;
+        break-inside: avoid;
+      }
+      .formula-box, .pitfall-box, .svg-box, .answer-box, .solution-box {
+        break-inside: avoid;
+      }
+      h1, h2, h3, h4 {
+        break-after: avoid;
+      }
+      table {
+        break-inside: auto;
+      }
+      tr {
+        break-inside: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="container">
+
+    <!-- ==================== OVERVIEW & LEARNING OBJECTIVES ==================== -->
+    <section class="lang-en" lang="en">
+      <span class="lang-badge">English</span>
+      <h1>Continuity and Differentiability</h1>
+      <p><strong>Exam Context:</strong> JEE Main Mathematics &mdash; Differential Calculus</p>
+      <p>
+        Calculus studies how quantities change. Before we can measure instantaneous rates of change (derivatives), a function must behave predictably near the point of interest (limits and continuity). This tutorial builds a complete, exam-ready foundation from limits and continuity to differentiability, differentiation rules, composite and inverse trigonometric derivatives, logarithmic differentiation, implicit curves, and second-order derivatives.
+      </p>
+      <h3>Learning Objectives</h3>
+      <ul>
+        <li>Evaluate limits using algebraic, trigonometric, exponential, and logarithmic forms, and test continuity at a point and on an interval.</li>
+        <li>Distinguish between continuity and differentiability using left-hand and right-hand derivatives and geometric tangents.</li>
+        <li>Apply linearity, product, quotient, and chain rules accurately to algebraic, trigonometric, inverse trigonometric, exponential, and logarithmic functions.</li>
+        <li>Perform logarithmic differentiation, implicit differentiation, and parametric differentiation, and compute derivatives up to order two.</li>
+      </ul>
+      <p><strong>Prerequisites:</strong> Domain and range of elementary functions, basic trigonometric identities, properties of logarithms, and graphs of standard functions such as \(|x|\) and \([x]\).</p>
+    </section>
+
+    <section class="lang-bn" lang="bn">
+      <span class="lang-badge">বাংলা (Bengali)</span>
+      <h1>সন্ততা ও অন্তরকলনযোগ্যতা (Continuity and Differentiability)</h1>
+      <p><strong>পরীক্ষার প্রসঙ্গ:</strong> JEE Main গণিত &mdash; অন্তরকলন গণিত (Differential Calculus)</p>
+      <p>
+        কলনবিদ্যায় (Calculus) কোনো রাশির পরিবর্তনের হার বিশ্লেষণ করা হয়। তাৎক্ষণিক পরিবর্তনের হার অর্থাৎ অন্তরকলজ (derivative) নির্ণয় করার আগে, নির্দিষ্ট বিন্দুর আশেপাশে অপেক্ষকটির আচরণ সুশৃঙ্খল হওয়া প্রয়োজন (সীমা ও সন্ততা)। এই পাঠ্যে সীমা ও সন্ততা থেকে শুরু করে অন্তরকলনযোগ্যতা, অন্তরকলনের নিয়মাবলি, যৌগিক ও বিপরীত ত্রিকোণমিতিক অপেক্ষকের অন্তরকলজ, লগারিদমিক অন্তরকলন, অব্যক্ত অপেক্ষক এবং দ্বিতীয় ক্রমের অন্তরকলজ পর্যন্ত সম্পূর্ণ আলোচনা করা হয়েছে।
+      </p>
+      <h3>শিখন উদ্দেশ্য</h3>
+      <ul>
+        <li>বীজগাণিতিক, ত্রিকোণমিতিক, সূচকীয় ও লগারিদমিক আকারের সীমা নির্ণয় করা এবং কোনো বিন্দু বা বিস্তারে অপেক্ষকের সন্ততা যাচাই করা।</li>
+        <li>বাম-পক্ষীয় ও ডান-পক্ষীয় অন্তরকলজ এবং জ্যামিতিক স্পর্শকের সাহায্যে সন্ততা ও অন্তরকলনযোগ্যতার পার্থক্য নির্ণয় করা।</li>
+        <li>বীজগাণিতিক, ত্রিকোণমিতিক, বিপরীত ত্রিকোণমিতিক, সূচকীয় ও লগারিদমিক অপেক্ষকের ক্ষেত্রে রৈখিক, গুণফল, ভাগফল ও শৃঙ্খল নিয়ম সঠিকভাবে প্রয়োগ করা।</li>
+        <li>লগারিদমিক অন্তরকলন, অব্যক্ত অপেক্ষকের অন্তরকলন এবং প্যারামেট্রিক অন্তরকলন ব্যবহার করে দ্বিতীয় ক্রম পর্যন্ত অন্তরকলজ নির্ণয় করা।</li>
+      </ul>
+      <p><strong>পূর্বজ্ঞান:</strong> প্রাথমিক অপেক্ষকের ক্ষেত্র (domain) ও পাল্লা (range), মৌলিক ত্রিকোণমিতিক অভেদ, লগারিদমের ধর্ম এবং \(|x|\) ও \([x]\)-এর মতো আদর্শ অপেক্ষকের লেখচিত্র।</p>
+    </section>
+
+    <!-- ==================== SECTION 1: LIMITS, CONTINUITY, DIFFERENTIABILITY ==================== -->
+    <h2>1. Limits, Continuity, and Differentiability / সীমা, সন্ততা ও অন্তরকলনযোগ্যতা</h2>
+
+    <!-- Concept c1 -->
+    <article class="lang-en" lang="en" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-badge">English &mdash; Concept 1</span>
+      <h3>Limits of Functions: Intuition, Existence, and Standard Forms</h3>
+      <p>
+        The limit of \(f(x)\) as \(x\) approaches \(a\) describes the value \(f(x)\) gets arbitrarily close to when \(x\) approaches \(a\) from either side, <strong>without requiring \(x = a\)</strong>. The limit \(\lim_{x \to a} f(x) = L\) exists (as a finite real number) if and only if both one-sided limits exist finitely and are equal:
+      </p>
+      <div class="formula-box">
+        \[ \lim_{x \to a^-} f(x) = \lim_{x \to a^+} f(x) = L \]
+      </div>
+      <p>
+        Here, \(\lim_{x \to a^-} f(x)\) is the Left-Hand Limit (LHL) and \(\lim_{x \to a^+} f(x)\) is the Right-Hand Limit (RHL). To evaluate one-sided limits rigorously, substitute \(x = a - h\) with \(h \to 0^+\) for LHL, and \(x = a + h\) with \(h \to 0^+\) for RHL.
+      </p>
+      <h4>Standard JEE Main Limits and Theorems</h4>
+      <ul>
+        <li><strong>Trigonometric (radian measure only):</strong> \(\lim_{x \to 0} \frac{\sin x}{x} = 1\), \(\lim_{x \to 0} \frac{\tan x}{x} = 1\), \(\lim_{x \to 0} \frac{1 - \cos x}{x^2} = \frac{1}{2}\).</li>
+        <li><strong>Exponential &amp; Logarithmic:</strong> \(\lim_{x \to 0} \frac{e^x - 1}{x} = 1\), \(\lim_{x \to 0} \frac{a^x - 1}{x} = \ln a\) (\(a &gt; 0\)), \(\lim_{x \to 0} \frac{\ln(1 + x)}{x} = 1\), \(\lim_{x \to 0} (1 + x)^{1/x} = e\).</li>
+        <li><strong>Power form:</strong> \(\lim_{x \to a} \frac{x^n - a^n}{x - a} = n a^{n-1}\) (for \(a &gt; 0\) or valid rational \(n\)).</li>
+        <li><strong>\(1^{\infty}\) Indeterminate Form:</strong> If \(\lim_{x \to a} f(x) = 1\) and \(\lim_{x \to a} g(x) = \infty\), then \(\lim_{x \to a} [f(x)]^{g(x)} = \exp\left(\lim_{x \to a} g(x)[f(x) - 1]\right)\), provided the exponent limit exists.</li>
+        <li><strong>Sandwich (Squeeze) Theorem:</strong> If \(g(x) \le f(x) \le h(x)\) near \(a\) and \(\lim_{x \to a} g(x) = \lim_{x \to a} h(x) = L\), then \(\lim_{x \to a} f(x) = L\).</li>
+      </ul>
+      <div class="pitfall-box">
+        <strong>Common Pitfall:</strong> In \(\lim_{x \to 0} \frac{\sin x^{\circ}}{x}\), \(x^{\circ}\) is in degrees, not radians! Convert \(x^{\circ} = \frac{\pi x}{180}\) radians first, giving the limit \(\frac{\pi}{180}\), not \(1\).
+      </div>
+    </article>
+
+    <article class="lang-bn" lang="bn" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="bengali" data-syllabus-items="1">
+      <span class="lang-badge">বাংলা &mdash; ধারণা ১</span>
+      <h3>অপেক্ষকের সীমা: মূল ধারণা, অস্তিত্ব ও আদর্শ আকারসমূহ</h3>
+      <p>
+        যখন \(x\) উভয় দিক থেকে \(a\)-এর নিকটবর্তী হয়, তখন \(f(x)\) যে নির্দিষ্ট সসীম মানের নিকটবর্তী হয় তাকে \(x \to a\)-তে \(f(x)\)-এর সীমা বলে। এখানে <strong>\(x = a\) হওয়ার প্রয়োজন নেই</strong>। \(\lim_{x \to a} f(x) = L\) সসীমভাবে বিদ্যমান হবে যদি এবং কেবল যদি বাম-পক্ষীয় সীমা (LHL) ও ডান-পক্ষীয় সীমা (RHL) উভয়েই সসীমভাবে বিদ্যমান হয় এবং সমান হয়:
+      </p>
+      <div class="formula-box">
+        \[ \lim_{x \to a^-} f(x) = \lim_{x \to a^+} f(x) = L \]
+      </div>
+      <p>
+        এখানে \(\lim_{x \to a^-} f(x)\) হলো বাম-পক্ষীয় সীমা এবং \(\lim_{x \to a^+} f(x)\) হলো ডান-পক্ষীয় সীমা। সঠিকভাবে মান নির্ণয়ের জন্য LHL-এ \(x = a - h\) (\(h \to 0^+\)) এবং RHL-এ \(x = a + h\) (\(h \to 0^+\)) বসাতে হয়।
+      </p>
+      <h4>JEE Main-এর জন্য গুরুত্বপূর্ণ আদর্শ সীমা ও উপপাদ্য</h4>
+      <ul>
+        <li><strong>ত্রিকোণমিতিক (শুধুমাত্র রেডিয়ান এককে):</strong> \(\lim_{x \to 0} \frac{\sin x}{x} = 1\), \(\lim_{x \to 0} \frac{\tan x}{x} = 1\), \(\lim_{x \to 0} \frac{1 - \cos x}{x^2} = \frac{1}{2}\)।</li>
+        <li><strong>সূচকীয় ও লগারিদমিক:</strong> \(\lim_{x \to 0} \frac{e^x - 1}{x} = 1\), \(\lim_{x \to 0} \frac{a^x - 1}{x} = \ln a\) (\(a &gt; 0\)), \(\lim_{x \to 0} \frac{\ln(1 + x)}{x} = 1\), \(\lim_{x \to 0} (1 + x)^{1/x} = e\)।</li>
+        <li><strong>ঘাত আকার:</strong> \(\lim_{x \to a} \frac{x^n - a^n}{x - a} = n a^{n-1}\)।</li>
+        <li><strong>\(1^{\infty}\) অনির্ণেয় আকার:</strong> যদি \(\lim_{x \to a} f(x) = 1\) এবং \(\lim_{x \to a} g(x) = \infty\) হয়, তবে \(\lim_{x \to a} [f(x)]^{g(x)} = \exp\left(\lim_{x \to a} g(x)[f(x) - 1]\right)\), যদি সূচকের সীমাটি বিদ্যমান থাকে।</li>
+        <li><strong>স্যান্ডউইচ (Squeeze) উপপাদ্য:</strong> \(a\)-এর নিকটবর্তী অঞ্চলে \(g(x) \le f(x) \le h(x)\) এবং \(\lim_{x \to a} g(x) = \lim_{x \to a} h(x) = L\) হলে, \(\lim_{x \to a} f(x) = L\) হবে।</li>
+      </ul>
+      <div class="pitfall-box">
+        <strong>সাধারণ ভুল:</strong> \(\lim_{x \to 0} \frac{\sin x^{\circ}}{x}\)-এ \(x^{\circ}\) ডিগ্রিতে আছে, রেডিয়ানে নয়! প্রথমে \(x^{\circ} = \frac{\pi x}{180}\) রেডিয়ানে রূপান্তর করতে হবে; ফলে সীমাটি হবে \(\frac{\pi}{180}\), \(1\) নয়।
+      </div>
+    </article>
+
+    <!-- Concept c2 -->
+    <article class="lang-en" lang="en" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-badge">English &mdash; Concept 2</span>
+      <h3>Continuity at a Point and on an Interval</h3>
+      <p>
+        Intuitively, a function is continuous at \(x = a\) if its graph has no hole, jump, or vertical break at \(a\). Formally, \(f\) is continuous at \(x = a\) (an interior point of its domain) if and only if three conditions hold simultaneously:
+      </p>
+      <div class="formula-box">
+        <ol>
+          <li>\(f(a)\) is defined as a finite real number.</li>
+          <li>\(\lim_{x \to a} f(x)\) exists finitely (so LHL \(=\) RHL).</li>
+          <li>\(\lim_{x \to a} f(x) = f(a)\).</li>
+        </ol>
+      </div>
+      <p>
+        On a closed interval \([a, b]\), \(f\) is continuous if it is continuous on \((a, b)\), right-continuous at \(a\) (\(\lim_{x \to a^+} f(x) = f(a)\)), and left-continuous at \(b\) (\(\lim_{x \to b^-} f(x) = f(b)\)).
+      </p>
+      <h4>Classification of Discontinuities</h4>
+      <ul>
+        <li><strong>Removable Discontinuity:</strong> \(\lim_{x \to a} f(x)\) exists finitely, but either \(f(a)\) is undefined or \(\lim_{x \to a} f(x) \neq f(a)\). Redefining \(f(a)\) removes the break.</li>
+        <li><strong>Jump Discontinuity (First Kind):</strong> Both LHL and RHL exist finitely, but LHL \(\neq\) RHL (for example, \([x]\) at integer points).</li>
+        <li><strong>Essential / Infinite Discontinuity (Second Kind):</strong> At least one of LHL or RHL does not exist finitely (e.g., \(\frac{1}{x}\) or \(\sin(1/x)\) at \(x = 0\)).</li>
+      </ul>
+      <div class="svg-box">
+        <svg viewBox="0 0 720 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-label="Comparison of Continuous, Removable Discontinuity, and Jump Discontinuity">
+          <!-- Panel 1: Continuous -->
+          <rect x="10" y="10" width="220" height="190" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+          <line x1="30" y1="160" x2="210" y2="160" stroke="#94A3B8" stroke-width="1.5"/>
+          <line x1="60" y1="30" x2="60" y2="175" stroke="#94A3B8" stroke-width="1.5"/>
+          <path d="M 40 140 Q 120 70 200 55" fill="none" stroke="#2563EB" stroke-width="3"/>
+          <circle cx="120" cy="88" r="5" fill="#2563EB"/>
+          <line x1="120" y1="88" x2="120" y2="160" stroke="#64748B" stroke-width="1" stroke-dasharray="4,3"/>
+          <text x="120" y="176" font-family="sans-serif" font-size="13" fill="#1E293B" text-anchor="middle">a</text>
+          <text x="120" y="193" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">Continuous: LHL = RHL = f(a)</text>
+
+          <!-- Panel 2: Removable -->
+          <rect x="250" y="10" width="220" height="190" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+          <line x1="270" y1="160" x2="450" y2="160" stroke="#94A3B8" stroke-width="1.5"/>
+          <line x1="300" y1="30" x2="300" y2="175" stroke="#94A3B8" stroke-width="1.5"/>
+          <path d="M 280 140 Q 360 70 440 55" fill="none" stroke="#2563EB" stroke-width="3"/>
+          <circle cx="360" cy="88" r="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>
+          <circle cx="360" cy="128" r="5" fill="#DC2626"/>
+          <line x1="360" y1="88" x2="360" y2="160" stroke="#64748B" stroke-width="1" stroke-dasharray="4,3"/>
+          <text x="360" y="176" font-family="sans-serif" font-size="13" fill="#1E293B" text-anchor="middle">a</text>
+          <text x="360" y="193" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">Removable: LHL = RHL ≠ f(a)</text>
+
+          <!-- Panel 3: Jump -->
+          <rect x="490" y="10" width="220" height="190" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+          <line x1="510" y1="160" x2="690" y2="160" stroke="#94A3B8" stroke-width="1.5"/>
+          <line x1="540" y1="30" x2="540" y2="175" stroke="#94A3B8" stroke-width="1.5"/>
+          <path d="M 520 140 L 600 115" fill="none" stroke="#2563EB" stroke-width="3"/>
+          <path d="M 600 70 L 680 50" fill="none" stroke="#0D9488" stroke-width="3"/>
+          <circle cx="600" cy="115" r="5" fill="#2563EB"/>
+          <circle cx="600" cy="70" r="5" fill="#FFFFFF" stroke="#0D9488" stroke-width="2.5"/>
+          <line x1="600" y1="70" x2="600" y2="160" stroke="#64748B" stroke-width="1" stroke-dasharray="4,3"/>
+          <text x="600" y="176" font-family="sans-serif" font-size="13" fill="#1E293B" text-anchor="middle">a</text>
+          <text x="600" y="193" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">Jump: LHL ≠ RHL</text>
+        </svg>
+        <div class="svg-caption">Figure 1: Visual comparison of continuity, removable discontinuity, and jump discontinuity at \(x = a\).</div>
+      </div>
+      <p>
+        <strong>Algebra of Continuous Functions &amp; IVT:</strong> If \(f\) and \(g\) are continuous at \(a\), then \(f \pm g\), \(f \cdot g\), and \(f/g\) (provided \(g(a) \neq 0\)) are continuous at \(a\). Polynomials, \(\sin x\), \(\cos x\), \(e^x\) are continuous everywhere on \(\mathbb{R}\). By the <strong>Intermediate Value Theorem (IVT)</strong>, if \(f\) is continuous on \([a, b]\) and \(f(a) \cdot f(b) &lt; 0\), then \(f(c) = 0\) for at least one \(c \in (a, b)\).
+      </p>
+    </article>
+
+    <article class="lang-bn" lang="bn" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="bengali" data-syllabus-items="1">
+      <span class="lang-badge">বাংলা &mdash; ধারণা ২</span>
+      <h3>একটি বিন্দুতে এবং একটি বিস্তারে অপেক্ষকের সন্ততা</h3>
+      <p>
+        সহজভাবে বললে, \(x = a\) বিন্দুতে কোনো অপেক্ষকের লেখচিত্রে যদি কোনো ছিদ্র, লাফ বা বিচ্ছেদ না থাকে, তবে অপেক্ষকটি সেখানে সন্তত (continuous)। গাণিতিকভাবে, \(f\) অপেক্ষকটি তার ক্ষেত্রের অভ্যন্তরীণ বিন্দু \(x = a\)-তে সন্তত হবে যদি এবং কেবল যদি নিচের তিনটি শর্ত একসাথে পূরণ হয়:
+      </p>
+      <div class="formula-box">
+        <ol>
+          <li>\(f(a)\) একটি সসীম বাস্তব সংখ্যা হিসেবে সংজ্ঞাত।</li>
+          <li>\(\lim_{x \to a} f(x)\) সসীমভাবে বিদ্যমান (অর্থাৎ LHL \(=\) RHL)।</li>
+          <li>\(\lim_{x \to a} f(x) = f(a)\)।</li>
+        </ol>
+      </div>
+      <p>
+        বদ্ধ বিস্তার \([a, b]\)-তে \(f\) সন্তত হবে যদি এটি \((a, b)\)-তে সন্তত হয়, \(a\)-তে ডান-সন্তত (\(\lim_{x \to a^+} f(x) = f(a)\)) এবং \(b\)-তে বাম-সন্তত (\(\lim_{x \to b^-} f(x) = f(b)\)) হয়।
+      </p>
+      <h4>অসন্ততার শ্রেণিবিভাগ</h4>
+      <ul>
+        <li><strong>অপনয়নযোগ্য অসন্ততা (Removable Discontinuity):</strong> \(\lim_{x \to a} f(x)\) সসীমভাবে বিদ্যমান, কিন্তু \(f(a)\) অসংজ্ঞাত অথবা \(\lim_{x \to a} f(x) \neq f(a)\)।</li>
+        <li><strong>লাফ অসন্ততা (Jump Discontinuity):</strong> LHL ও RHL উভয়েই সসীমভাবে বিদ্যমান, কিন্তু LHL \(\neq\) RHL (যেমন পূর্ণসংখ্যা বিন্দুতে \([x]\))।</li>
+        <li><strong>অত্যাবশ্যকীয় বা অসীম অসন্ততা (Essential / Infinite Discontinuity):</strong> LHL অথবা RHL-এর অন্তত একটি সসীমভাবে বিদ্যমান নয় (যেমন \(x = 0\)-তে \(\frac{1}{x}\) বা \(\sin(1/x)\))।</li>
+      </ul>
+      <div class="svg-box">
+        <svg viewBox="0 0 720 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-label="সন্তত, অপনয়নযোগ্য অসন্ততা এবং লাফ অসন্ততার তুলনা">
+          <rect x="10" y="10" width="220" height="190" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+          <line x1="30" y1="160" x2="210" y2="160" stroke="#94A3B8" stroke-width="1.5"/>
+          <line x1="60" y1="30" x2="60" y2="175" stroke="#94A3B8" stroke-width="1.5"/>
+          <path d="M 40 140 Q 120 70 200 55" fill="none" stroke="#2563EB" stroke-width="3"/>
+          <circle cx="120" cy="88" r="5" fill="#2563EB"/>
+          <line x1="120" y1="88" x2="120" y2="160" stroke="#64748B" stroke-width="1" stroke-dasharray="4,3"/>
+          <text x="120" y="176" font-family="sans-serif" font-size="13" fill="#1E293B" text-anchor="middle">a</text>
+          <text x="120" y="193" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="middle">সন্তত: LHL = RHL = f(a)</text>
+
+          <rect x="250" y="10" width="220" height="190" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+          <line x1="270" y1="160" x2="450" y2="160" stroke="#94A3B8" stroke-width="1.5"/>
+          <line x1="300" y1="30" x2="300" y2="175" stroke="#94A3B8" stroke-width="1.5"/>
+          <path d="M 280 140 Q 360 70 440 55" fill="none" stroke="#2563EB" stroke-width="3"/>
+          <circle cx="360" cy="88" r="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>
+          <circle cx="360" cy="128" r="5" fill="#DC2626"/>
+          <line x1="360" y1="88" x2="360" y2="160" stroke="#64748B" stroke-width="1" stroke-dasharray="4,3"/>
+          <text x="360" y="176" font-family="sans-serif" font-size="13" fill="#1E293B" text-anchor="middle">a</text>
+          <text x="360" y="193" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="middle">অপনয়নযোগ্য: LHL = RHL ≠ f(a)</text>
+
+          <rect x="490" y="10" width="220" height="190" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+          <line x1="510" y1="160" x2="690" y2="160" stroke="#94A3B8" stroke-width="1.5"/>
+          <line x1="540" y1="30" x2="540" y2="175" stroke="#94A3B8" stroke-width="1.5"/>
+          <path d="M 520 140 L 600 115" fill="none" stroke="#2563EB" stroke-width="3"/>
+          <path d="M 600 70 L 680 50" fill="none" stroke="#0D9488" stroke-width="3"/>
+          <circle cx="600" cy="115" r="5" fill="#2563EB"/>
+          <circle cx="600" cy="70" r="5" fill="#FFFFFF" stroke="#0D9488" stroke-width="2.5"/>
+          <line x1="600" y1="70" x2="600" y2="160" stroke="#64748B" stroke-width="1" stroke-dasharray="4,3"/>
+          <text x="600" y="176" font-family="sans-serif" font-size="13" fill="#1E293B" text-anchor="middle">a</text>
+          <text x="600" y="193" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="middle">লাফ অসন্ততা: LHL ≠ RHL</text>
+        </svg>
+        <div class="svg-caption">চিত্র ১: \(x = a\) বিন্দুতে সন্ততা, অপনয়নযোগ্য অসন্ততা এবং লাফ অসন্ততার জ্যামিতিক তুলনা।</div>
+      </div>
+      <p>
+        <strong>সন্তত অপেক্ষকের বীজগণিত ও মধ্যবর্তী মান উপপাদ্য (IVT):</strong> \(a\)-তে \(f\) এবং \(g\) সন্তত হলে \(f \pm g\), \(f \cdot g\) এবং \(f/g\) (\(g(a) \neq 0\) শর্তে) \(a\)-তে সন্তত হবে। বহুপদী অপেক্ষক, \(\sin x\), \(\cos x\), \(e^x\) সর্বত্র সন্তত। <strong>মধ্যবর্তী মান উপপাদ্য</strong> অনুযায়ী, \([a, b]\)-তে \(f\) সন্তত এবং \(f(a) \cdot f(b) &lt; 0\) হলে, অন্তত একটি \(c \in (a, b)\) পাওয়া যাবে যেখানে \(f(c) = 0\)।
+      </p>
+    </article>
+
+    <!-- Concept c3 -->
+    <article class="lang-en" lang="en" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-badge">English &mdash; Concept 3</span>
+      <h3>Differentiability and Its Relation to Continuity</h3>
+      <p>
+        A function \(f\) is differentiable at \(x = a\) if the instantaneous rate of change (slope of the unique non-vertical tangent) exists as a finite real number. Formally, both the Left-Hand Derivative (LHD) \(f'(a^-)\) and Right-Hand Derivative (RHD) \(f'(a^+)\) must exist finitely and be equal:
+      </p>
+      <div class="formula-box">
+        \[ f'(a^-) = \lim_{h \to 0^+} \frac{f(a - h) - f(a)}{-h}, \qquad f'(a^+) = \lim_{h \to 0^+} \frac{f(a + h) - f(a)}{h} \]
+        \[ f \text{ is differentiable at } a \iff f'(a^-) = f'(a^+) \in \mathbb{R} \]
+      </div>
+      <h4>Fundamental Theorem: Differentiability Implies Continuity</h4>
+      <p>
+        If \(f\) is differentiable at \(x = a\), then \(f\) <strong>must be continuous</strong> at \(x = a\). Proof:
+      </p>
+      <div class="formula-box">
+        \[ \lim_{x \to a} [f(x) - f(a)] = \lim_{x \to a} \left(\frac{f(x) - f(a)}{x - a} \cdot (x - a)\right) = f'(a) \cdot 0 = 0 \implies \lim_{x \to a} f(x) = f(a) \]
+      </div>
+      <p>
+        <strong>Converse is FALSE:</strong> Continuity does not guarantee differentiability. A continuous function fails to be differentiable at points with a <strong>sharp corner</strong> (e.g., \(|x|\) at \(0\), where \(f'(0^-) = -1\) and \(f'(0^+) = +1\)), a <strong>cusp</strong> (e.g., \(x^{2/3}\) at \(0\)), or a <strong>vertical tangent</strong> (e.g., \(x^{1/3}\) at \(0\), where the slope is \(\infty\)).
+      </p>
+      <div class="svg-box">
+        <svg viewBox="0 0 720 190" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-label="Smooth differentiable curve vs sharp corner vs vertical tangent">
+          <!-- Smooth -->
+          <rect x="10" y="10" width="220" height="170" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+          <path d="M 40 130 Q 120 40 200 90" fill="none" stroke="#2563EB" stroke-width="3"/>
+          <line x1="65" y1="88" x2="175" y2="62" stroke="#0D9488" stroke-width="2" stroke-dasharray="5,3"/>
+          <circle cx="120" cy="75" r="4.5" fill="#2563EB"/>
+          <text x="120" y="168" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">Smooth: Unique Tangent</text>
+
+          <!-- Sharp Corner -->
+          <rect x="250" y="10" width="220" height="170" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+          <polyline points="285,55 360,130 435,55" fill="none" stroke="#DC2626" stroke-width="3"/>
+          <circle cx="360" cy="130" r="4.5" fill="#DC2626"/>
+          <text x="320" y="110" font-family="sans-serif" font-size="12" fill="#475569" text-anchor="middle">-1</text>
+          <text x="400" y="110" font-family="sans-serif" font-size="12" fill="#475569" text-anchor="middle">+1</text>
+          <text x="360" y="168" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">Corner (|x|): LHD ≠ RHD</text>
+
+          <!-- Vertical Tangent -->
+          <rect x="490" y="10" width="220" height="170" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+          <path d="M 530 135 C 585 135, 600 110, 600 85 C 600 60, 615 35, 670 35" fill="none" stroke="#D97706" stroke-width="3"/>
+          <line x1="600" y1="25" x2="600" y2="145" stroke="#0D9488" stroke-width="2" stroke-dasharray="5,3"/>
+          <circle cx="600" cy="85" r="4.5" fill="#D97706"/>
+          <text x="600" y="168" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">Vertical Tangent: Infinite Slope</text>
+        </svg>
+        <div class="svg-caption">Figure 2: Differentiable smooth curve vs. non-differentiable sharp corner and vertical tangent.</div>
+      </div>
+      <div class="pitfall-box">
+        <strong>Common Pitfall:</strong> Never compute \(f'(a)\) by differentiating the algebraic formulas of a piecewise function and plugging in \(x = a\) unless you have already verified that \(f\) is <strong>continuous</strong> at \(x = a\)! For example, a jump discontinuity can have equal left and right formula slopes while still being non-differentiable.
+      </div>
+    </article>
+
+    <article class="lang-bn" lang="bn" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="bengali" data-syllabus-items="1">
+      <span class="lang-badge">বাংলা &mdash; ধারণা ৩</span>
+      <h3>অন্তরকলনযোগ্যতা এবং সন্ততার সাথে এর সম্পর্ক</h3>
+      <p>
+        কোনো অপেক্ষক \(f\), \(x = a\) বিন্দুতে অন্তরকলনযোগ্য (differentiable) হবে যদি ঐ বিন্দুতে অপেক্ষকের তাৎক্ষণিক পরিবর্তনের হার (অর্থাৎ অ-উল্লম্ব একক স্পর্শকের নতি) একটি সসীম বাস্তব সংখ্যা হিসেবে বিদ্যমান থাকে। গাণিতিকভাবে, বাম-পক্ষীয় অন্তরকলজ (LHD) \(f'(a^-)\) এবং ডান-পক্ষীয় অন্তরকলজ (RHD) \(f'(a^+)\) উভয়েই সসীম ও সমান হতে হবে:
+      </p>
+      <div class="formula-box">
+        \[ f'(a^-) = \lim_{h \to 0^+} \frac{f(a - h) - f(a)}{-h}, \qquad f'(a^+) = \lim_{h \to 0^+} \frac{f(a + h) - f(a)}{h} \]
+        \[ f'(a^-) = f'(a^+) \in \mathbb{R} \]
+      </div>
+      <h4>মূল উপপাদ্য: অন্তরকলনযোগ্যতা সন্ততা নির্দেশ করে</h4>
+      <p>
+        যদি \(f\) অপেক্ষকটি \(x = a\) বিন্দুতে অন্তরকলনযোগ্য হয়, তবে এটি \(x = a\) বিন্দুতে <strong>অবশ্যই সন্তত</strong> হবে। প্রমাণ:
+      </p>
+      <div class="formula-box">
+        \[ \lim_{x \to a} [f(x) - f(a)] = \lim_{x \to a} \left(\frac{f(x) - f(a)}{x - a} \cdot (x - a)\right) = f'(a) \cdot 0 = 0 \implies \lim_{x \to a} f(x) = f(a) \]
+      </div>
+      <p>
+        <strong>বিপরীতটি সত্য নয়:</strong> সন্তত হলেই অন্তরকলনযোগ্য হবে এমন কোনো নিশ্চয়তা নেই। কোনো সন্তত অপেক্ষকের লেখচিত্রে যদি <strong>তীক্ষ্ণ কোণ</strong> (যেমন \(x = 0\)-তে \(|x|\), যেখানে \(f'(0^-) = -1\) ও \(f'(0^+) = +1\)), <strong>কাস্প বা শৃঙ্গ</strong> (যেমন \(x^{2/3}\)), অথবা <strong>উল্লম্ব স্পর্শক</strong> (যেমন \(x^{1/3}\), যেখানে নতি \(\infty\)) থাকে, তবে সেখানে অপেক্ষকটি অন্তরকলনযোগ্য নয়।
+      </p>
+      <div class="svg-box">
+        <svg viewBox="0 0 720 190" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-label="মসৃণ বক্ররেখা বনাম তীক্ষ্ণ কোণ বনাম উল্লম্ব স্পর্শক">
+          <rect x="10" y="10" width="220" height="170" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+          <path d="M 40 130 Q 120 40 200 90" fill="none" stroke="#2563EB" stroke-width="3"/>
+          <line x1="65" y1="88" x2="175" y2="62" stroke="#0D9488" stroke-width="2" stroke-dasharray="5,3"/>
+          <circle cx="120" cy="75" r="4.5" fill="#2563EB"/>
+          <text x="120" y="168" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="middle">মসৃণ: একক স্পর্শক</text>
+
+          <rect x="250" y="10" width="220" height="170" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+          <polyline points="285,55 360,130 435,55" fill="none" stroke="#DC2626" stroke-width="3"/>
+          <circle cx="360" cy="130" r="4.5" fill="#DC2626"/>
+          <text x="320" y="110" font-family="sans-serif" font-size="12" fill="#475569" text-anchor="middle">-1</text>
+          <text x="400" y="110" font-family="sans-serif" font-size="12" fill="#475569" text-anchor="middle">+1</text>
+          <text x="360" y="168" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="middle">কোণ (|x|): LHD ≠ RHD</text>
+
+          <rect x="490" y="10" width="220" height="170" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+          <path d="M 530 135 C 585 135, 600 110, 600 85 C 600 60, 615 35, 670 35" fill="none" stroke="#D97706" stroke-width="3"/>
+          <line x1="600" y1="25" x2="600" y2="145" stroke="#0D9488" stroke-width="2" stroke-dasharray="5,3"/>
+          <circle cx="600" cy="85" r="4.5" fill="#D97706"/>
+          <text x="600" y="168" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="middle">উল্লম্ব স্পর্শক: অসীম নতি</text>
+        </svg>
+        <div class="svg-caption">চিত্র ২: অন্তরকলনযোগ্য মসৃণ বক্ররেখা বনাম অ-অন্তরকলনযোগ্য তীক্ষ্ণ কোণ ও উল্লম্ব স্পর্শক।</div>
+      </div>
+      <div class="pitfall-box">
+        <strong>সাধারণ ভুল:</strong> খণ্ডিত (piecewise) অপেক্ষকের ক্ষেত্রে \(x = a\) বিন্দুতে <strong>সন্ততা যাচাই না করে</strong> কখনোই সরাসরি উভয় অংশের অন্তরকলজ বের করে \(x = a\) বসাবেন না! লাফ অসন্ততা থাকা সত্ত্বেও উভয় অংশের নতি সমান হতে পারে, কিন্তু অপেক্ষকটি অসন্তত হওয়ায় অন্তরকলনযোগ্য হবে না।
+      </div>
+    </article>
+
+    <!-- ==================== SECTION 2: DIFFERENTIATION RULES ==================== -->
+    <h2>2. Rules of Differentiation / অন্তরকলনের নিয়মাবলি</h2>
+
+    <!-- Concept c4 -->
+    <article class="lang-en" lang="en" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-badge">English &mdash; Concept 4</span>
+      <h3>Sum, Difference, Product, and Quotient Rules</h3>
+      <p>
+        Assuming \(u(x)\) and \(v(x)\) are differentiable at \(x\) and \(c \in \mathbb{R}\) is a constant, differentiation obeys the following algebraic rules:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Rule</th>
+            <th>Formula</th>
+            <th>Condition / Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Constant Multiple</td>
+            <td>\(\frac{d}{dx}[c\, u(x)] = c\, u'(x)\)</td>
+            <td>Derivative of a constant alone is \(0\).</td>
+          </tr>
+          <tr>
+            <td>Sum &amp; Difference</td>
+            <td>\(\frac{d}{dx}[u(x) \pm v(x)] = u'(x) \pm v'(x)\)</td>
+            <td>Extends to any finite sum of differentiable functions.</td>
+          </tr>
+          <tr>
+            <td>Product Rule</td>
+            <td>\(\frac{d}{dx}[u(x)v(x)] = u'(x)v(x) + u(x)v'(x)\)</td>
+            <td>For three functions: \((uvw)' = u'vw + uv'w + uvw'\).</td>
+          </tr>
+          <tr>
+            <td>Quotient Rule</td>
+            <td>\(\frac{d}{dx}\left[\frac{u(x)}{v(x)}\right] = \frac{u'(x)v(x) - u(x)v'(x)}{[v(x)]^2}\)</td>
+            <td>Valid only where \(v(x) \neq 0\).</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="pitfall-box">
+        <strong>Important Note on Non-Differentiable Components:</strong> Even if \(u\) and \(v\) are individually <em>not</em> differentiable at \(a\), their sum \(u + v\) or product \(u \cdot v\) <em>can</em> still be differentiable at \(a\) (for instance, \(f(x) = x|x|\) is differentiable at \(x = 0\) even though \(|x|\) is not). Always check using first principles when a component is non-differentiable!
+      </div>
+    </article>
+
+    <article class="lang-bn" lang="bn" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="bengali" data-syllabus-items="2">
+      <span class="lang-badge">বাংলা &mdash; ধারণা ৪</span>
+      <h3>যোগফল, বিয়োগফল, গুণফল ও ভাগফলের নিয়মাবলি</h3>
+      <p>
+        \(u(x)\) এবং \(v(x)\) যদি \(x\) বিন্দুতে অন্তরকলনযোগ্য হয় এবং \(c \in \mathbb{R}\) একটি ধ্রুবক হয়, তবে অন্তরকলন নিচের বীজগাণিতিক নিয়মগুলো মেনে চলে:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>নিয়ম</th>
+            <th>সূত্র</th>
+            <th>শর্ত / মন্তব্য</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>ধ্রুবক গুণিতক</td>
+            <td>\(\frac{d}{dx}[c\, u(x)] = c\, u'(x)\)</td>
+            <td>শুধু ধ্রুবকের অন্তরকলজ \(0\)।</td>
+          </tr>
+          <tr>
+            <td>যোগফল ও বিয়োগফল</td>
+            <td>\(\frac{d}{dx}[u(x) \pm v(x)] = u'(x) \pm v'(x)\)</td>
+            <td>যেকোনো সসীম সংখ্যক অপেক্ষকের যোগফলের ক্ষেত্রে প্রযোজ্য।</td>
+          </tr>
+          <tr>
+            <td>গুণফলের নিয়ম</td>
+            <td>\(\frac{d}{dx}[u(x)v(x)] = u'(x)v(x) + u(x)v'(x)\)</td>
+            <td>তিনটি অপেক্ষকের জন্য: \((uvw)' = u'vw + uv'w + uvw'\)।</td>
+          </tr>
+          <tr>
+            <td>ভাগফলের নিয়ম</td>
+            <td>\(\frac{d}{dx}\left[\frac{u(x)}{v(x)}\right] = \frac{u'(x)v(x) - u(x)v'(x)}{[v(x)]^2}\)</td>
+            <td>কেবল \(v(x) \neq 0\) হলে প্রযোজ্য।</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="pitfall-box">
+        <strong>গুরুত্বপূর্ণ সতর্কতা:</strong> যদি \(u\) এবং \(v\) আলাদাভাবে \(a\) বিন্দুতে অন্তরকলনযোগ্য <em>না-ও</em> হয়, তবুও তাদের যোগফল \(u + v\) বা গুণফল \(u \cdot v\) ঐ বিন্দুতে অন্তরকলনযোগ্য <em>হতে পারে</em> (যেমন \(f(x) = x|x|\) অপেক্ষকটি \(x = 0\)-তে অন্তরকলনযোগ্য, যদিও \(|x|\) নয়)। তাই কোনো অংশ অ-অন্তরকলনযোগ্য হলে অবশ্যই মূল সূত্র (first principles) দিয়ে যাচাই করুন!
+      </div>
+    </article>
+
+    <!-- ==================== SECTION 3: STANDARD & COMPOSITE DERIVATIVES ==================== -->
+    <h2>3. Derivatives of Standard and Composite Functions / আদর্শ ও যৌগিক অপেক্ষকের অন্তরকলজ</h2>
+
+    <!-- Concept c5 -->
+    <article class="lang-en" lang="en" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="lang-badge">English &mdash; Concept 5</span>
+      <h3>The Chain Rule for Composite Functions</h3>
+      <p>
+        When a function is built by nesting one function inside another, \(y = f(g(x))\), the <strong>Chain Rule</strong> states that if \(g\) is differentiable at \(x\) and \(f\) is differentiable at \(g(x)\), then \(f \circ g\) is differentiable at \(x\) and:
+      </p>
+      <div class="formula-box">
+        \[ \frac{dy}{dx} = f'(g(x)) \cdot g'(x) = \frac{dy}{du} \cdot \frac{du}{dx}, \qquad u = g(x) \]
+      </div>
+      <p>
+        For nested compositions \(y = f(g(h(x)))\), peel layers from the outside in:
+        \[ \frac{dy}{dx} = f'(g(h(x))) \cdot g'(h(x)) \cdot h'(x) \]
+      </p>
+      <p>
+        <strong>Inverse Function Derivative:</strong> If \(f\) is strictly monotonic and differentiable with \(f'(x_0) \neq 0\), and \(y_0 = f(x_0)\), then its inverse \(g = f^{-1}\) is differentiable at \(y_0\) with:
+      </p>
+      <div class="formula-box">
+        \[ (f^{-1})'(y_0) = \frac{1}{f'(f^{-1}(y_0))} = \frac{1}{f'(x_0)} \]
+      </div>
+    </article>
+
+    <article class="lang-bn" lang="bn" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="bengali" data-syllabus-items="3">
+      <span class="lang-badge">বাংলা &mdash; ধারণা ৫</span>
+      <h3>যৌগিক অপেক্ষকের জন্য শৃঙ্খল নিয়ম (Chain Rule)</h3>
+      <p>
+        যখন একটি অপেক্ষকের ভেতরে আরেকটি অপেক্ষক থাকে, অর্থাৎ \(y = f(g(x))\), তখন <strong>শৃঙ্খল নিয়ম</strong> অনুযায়ী যদি \(x\) বিন্দুতে \(g\) এবং \(g(x)\) বিন্দুতে \(f\) অন্তরকলনযোগ্য হয়, তবে \(x\) বিন্দুতে \(f \circ g\) অন্তরকলনযোগ্য হবে এবং:
+      </p>
+      <div class="formula-box">
+        \[ \frac{dy}{dx} = f'(g(x)) \cdot g'(x) = \frac{dy}{du} \cdot \frac{du}{dx}, \qquad u = g(x) \]
+      </div>
+      <p>
+        একাধিক স্তরের যৌগিক অপেক্ষক \(y = f(g(h(x)))\)-এর ক্ষেত্রে বাইরের স্তর থেকে ভেতরের দিকে অন্তরকলন করতে হয়:
+        \[ \frac{dy}{dx} = f'(g(h(x))) \cdot g'(h(x)) \cdot h'(x) \]
+      </p>
+      <p>
+        <strong>বিপরীত অপেক্ষকের অন্তরকলজ:</strong> \(f\) যদি একমুখী (strictly monotonic) ও অন্তরকলনযোগ্য হয় যেখানে \(f'(x_0) \neq 0\) এবং \(y_0 = f(x_0)\), তবে এর বিপরীত অপেক্ষক \(g = f^{-1}\), \(y_0\) বিন্দুতে অন্তরকলনযোগ্য হবে এবং:
+      </p>
+      <div class="formula-box">
+        \[ (f^{-1})'(y_0) = \frac{1}{f'(f^{-1}(y_0))} = \frac{1}{f'(x_0)} \]
+      </div>
+    </article>
+
+    <!-- Concept c6 -->
+    <article class="lang-en" lang="en" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="lang-badge">English &mdash; Concept 6</span>
+      <h3>Trigonometric and Inverse Trigonometric Derivatives</h3>
+      <p>All trigonometric derivatives assume angles are measured in <strong>radians</strong>:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Function</th>
+            <th>Derivative</th>
+            <th>Function</th>
+            <th>Derivative</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>\(\sin x\)</td>
+            <td>\(\cos x\)</td>
+            <td>\(\cos x\)</td>
+            <td>\(-\sin x\)</td>
+          </tr>
+          <tr>
+            <td>\(\tan x\)</td>
+            <td>\(\sec^2 x\)</td>
+            <td>\(\cot x\)</td>
+            <td>\(-\csc^2 x\)</td>
+          </tr>
+          <tr>
+            <td>\(\sec x\)</td>
+            <td>\(\sec x \tan x\)</td>
+            <td>\(\csc x\)</td>
+            <td>\(-\csc x \cot x\)</td>
+          </tr>
+        </tbody>
+      </table>
+      <h4>Inverse Trigonometric Derivatives (Principal Value Branches)</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>Function</th>
+            <th>Derivative</th>
+            <th>Domain of Differentiability</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>\(\sin^{-1} x\)</td>
+            <td>\(\frac{1}{\sqrt{1 - x^2}}\)</td>
+            <td>\(x \in (-1, 1)\)</td>
+          </tr>
+          <tr>
+            <td>\(\cos^{-1} x\)</td>
+            <td>\(-\frac{1}{\sqrt{1 - x^2}}\)</td>
+            <td>\(x \in (-1, 1)\)</td>
+          </tr>
+          <tr>
+            <td>\(\tan^{-1} x\)</td>
+            <td>\(\frac{1}{1 + x^2}\)</td>
+            <td>\(x \in \mathbb{R}\)</td>
+          </tr>
+          <tr>
+            <td>\(\cot^{-1} x\)</td>
+            <td>\(-\frac{1}{1 + x^2}\)</td>
+            <td>\(x \in \mathbb{R}\)</td>
+          </tr>
+          <tr>
+            <td>\(\sec^{-1} x\)</td>
+            <td>\(\frac{1}{|x|\sqrt{x^2 - 1}}\)</td>
+            <td>\(|x| &gt; 1\)</td>
+          </tr>
+          <tr>
+            <td>\(\csc^{-1} x\)</td>
+            <td>\(-\frac{1}{|x|\sqrt{x^2 - 1}}\)</td>
+            <td>\(|x| &gt; 1\)</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="pitfall-box">
+        <strong>Crucial JEE Main Trap:</strong> Always check the sign of \(|x|\) in \(\sec^{-1} x\) and \(\csc^{-1} x\), and check principal-value branches before simplifying expressions like \(\sin^{-1}(\sin \theta)\) or \(\tan^{-1}\left(\frac{2x}{1-x^2}\right)\). For example, \(\sin^{-1}\left(\frac{2x}{1+x^2}\right)\) equals \(2\tan^{-1} x\) only for \(|x| \le 1\); for \(x &gt; 1\) it equals \(\pi - 2\tan^{-1} x\)!
+      </div>
+    </article>
+
+    <article class="lang-bn" lang="bn" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="bengali" data-syllabus-items="3">
+      <span class="lang-badge">বাংলা &mdash; ধারণা ৬</span>
+      <h3>ত্রিকোণমিতিক ও বিপরীত ত্রিকোণমিতিক অপেক্ষকের অন্তরকলজ</h3>
+      <p>সকল ত্রিকোণমিতিক অন্তরকলজের ক্ষেত্রে কোণ <strong>রেডিয়ান</strong> এককে পরিমাপ করা হয়:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>অপেক্ষক</th>
+            <th>অন্তরকলজ</th>
+            <th>অপেক্ষক</th>
+            <th>অন্তরকলজ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>\(\sin x\)</td>
+            <td>\(\cos x\)</td>
+            <td>\(\cos x\)</td>
+            <td>\(-\sin x\)</td>
+          </tr>
+          <tr>
+            <td>\(\tan x\)</td>
+            <td>\(\sec^2 x\)</td>
+            <td>\(\cot x\)</td>
+            <td>\(-\csc^2 x\)</td>
+          </tr>
+          <tr>
+            <td>\(\sec x\)</td>
+            <td>\(\sec x \tan x\)</td>
+            <td>\(\csc x\)</td>
+            <td>\(-\csc x \cot x\)</td>
+          </tr>
+        </tbody>
+      </table>
+      <h4>বিপরীত ত্রিকোণমিতিক অপেক্ষকের অন্তরকলজ (মুখ্য মান শাখা)</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>অপেক্ষক</th>
+            <th>অন্তরকলজ</th>
+            <th>অন্তরকলনযোগ্যতার ক্ষেত্র</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>\(\sin^{-1} x\)</td>
+            <td>\(\frac{1}{\sqrt{1 - x^2}}\)</td>
+            <td>\(x \in (-1, 1)\)</td>
+          </tr>
+          <tr>
+            <td>\(\cos^{-1} x\)</td>
+            <td>\(-\frac{1}{\sqrt{1 - x^2}}\)</td>
+            <td>\(x \in (-1, 1)\)</td>
+          </tr>
+          <tr>
+            <td>\(\tan^{-1} x\)</td>
+            <td>\(\frac{1}{1 + x^2}\)</td>
+            <td>\(x \in \mathbb{R}\)</td>
+          </tr>
+          <tr>
+            <td>\(\cot^{-1} x\)</td>
+            <td>\(-\frac{1}{1 + x^2}\)</td>
+            <td>\(x \in \mathbb{R}\)</td>
+          </tr>
+          <tr>
+            <td>\(\sec^{-1} x\)</td>
+            <td>\(\frac{1}{|x|\sqrt{x^2 - 1}}\)</td>
+            <td>\(|x| &gt; 1\)</td>
+          </tr>
+          <tr>
+            <td>\(\csc^{-1} x\)</td>
+            <td>\(-\frac{1}{|x|\sqrt{x^2 - 1}}\)</td>
+            <td>\(|x| &gt; 1\)</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="pitfall-box">
+        <strong>JEE Main-এর গুরুত্বপূর্ণ ফাঁদ:</strong> \(\sec^{-1} x\) এবং \(\csc^{-1} x\)-এর সূত্রে \(|x|\)-এর চিহ্ন লক্ষ্য রাখুন এবং \(\sin^{-1}\left(\frac{2x}{1+x^2}\right)\)-এর মতো রাশি সরল করার আগে মুখ্য মান শাখা যাচাই করুন। যেমন, \(|x| \le 1\)-এর জন্য এটি \(2\tan^{-1} x\), কিন্তু \(x &gt; 1\)-এর জন্য এটি \(\pi - 2\tan^{-1} x\)!
+      </div>
+    </article>
+
+    <!-- Concept c7 -->
+    <article class="lang-en" lang="en" data-tutorial-kind="concept" data-tutorial-id="c7" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="lang-badge">English &mdash; Concept 7</span>
+      <h3>Exponential, Logarithmic Functions, and Logarithmic Differentiation</h3>
+      <div class="formula-box">
+        \[ \frac{d}{dx}(e^x) = e^x, \qquad \frac{d}{dx}(a^x) = a^x \ln a \quad (a &gt; 0) \]
+        \[ \frac{d}{dx}(\ln |x|) = \frac{1}{x} \quad (x \neq 0), \qquad \frac{d}{dx}(\log_a x) = \frac{1}{x \ln a} \quad (x &gt; 0, \; a &gt; 0, \; a \neq 1) \]
+      </div>
+      <p>
+        <strong>Logarithmic Differentiation:</strong> When differentiating a variable base raised to a variable exponent, \(y = [u(x)]^{v(x)}\) (with \(u(x) &gt; 0\)), or a complicated product/quotient of many factors, take the natural logarithm of both sides first:
+      </p>
+      <div class="formula-box">
+        \[ \ln y = v(x)\ln u(x) \implies \frac{1}{y}\frac{dy}{dx} = v'(x)\ln u(x) + v(x)\frac{u'(x)}{u(x)} \]
+      </div>
+      <p>
+        <strong>Rule of Thumb:</strong> If \(y = u_1 + u_2\) (a <em>sum</em> of variable-exponent terms), differentiate \(u_1\) and \(u_2\) separately using logarithmic differentiation and then add \(\frac{du_1}{dx} + \frac{du_2}{dx}\). Never write \(\ln(u_1 + u_2) = \ln u_1 + \ln u_2\)!
+      </p>
+    </article>
+
+    <article class="lang-bn" lang="bn" data-tutorial-kind="concept" data-tutorial-id="c7" data-tutorial-language="bengali" data-syllabus-items="3">
+      <span class="lang-badge">বাংলা &mdash; ধারণা ৭</span>
+      <h3>সূচকীয়, লগারিদমিক অপেক্ষক এবং লগারিদমিক অন্তরকলন</h3>
+      <div class="formula-box">
+        \[ \frac{d}{dx}(e^x) = e^x, \qquad \frac{d}{dx}(a^x) = a^x \ln a \quad (a &gt; 0) \]
+        \[ \frac{d}{dx}(\ln |x|) = \frac{1}{x} \quad (x \neq 0), \qquad \frac{d}{dx}(\log_a x) = \frac{1}{x \ln a} \quad (x &gt; 0, \; a &gt; 0, \; a \neq 1) \]
+      </div>
+      <p>
+        <strong>লগারিদমিক অন্তরকলন:</strong> যখন চলরাশির ঘাতে চলরাশি থাকে, অর্থাৎ \(y = [u(x)]^{v(x)}\) (যেখানে \(u(x) &gt; 0\)), অথবা অনেকগুলো রাশির জটিল গুণফল/ভাগফল থাকে, তখন প্রথমে উভয় পক্ষে স্বাভাবিক লগারিদম নিতে হয়:
+      </p>
+      <div class="formula-box">
+        \[ \ln y = v(x)\ln u(x) \implies \frac{1}{y}\frac{dy}{dx} = v'(x)\ln u(x) + v(x)\frac{u'(x)}{u(x)} \]
+      </div>
+      <p>
+        <strong>সতর্কতা:</strong> যদি \(y = u_1 + u_2\) আকারের <em>যোগফল</em> থাকে, তবে \(u_1\) এবং \(u_2\)-কে আলাদাভাবে লগারিদমিক অন্তরকলন করে তারপর \(\frac{du_1}{dx} + \frac{du_2}{dx}\) যোগ করতে হবে। কখনোই \(\ln(u_1 + u_2) = \ln u_1 + \ln u_2\) লিখবেন না!
+      </p>
+    </article>
+
+    <!-- ==================== SECTION 4: IMPLICIT & HIGHER-ORDER DERIVATIVES ==================== -->
+    <h2>4. Implicit Differentiation and Higher-Order Derivatives / অব্যক্ত অন্তরকলন ও উচ্চতর ক্রমের অন্তরকলজ</h2>
+
+    <!-- Concept c8 -->
+    <article class="lang-en" lang="en" data-tutorial-kind="concept" data-tutorial-id="c8" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="lang-badge">English &mdash; Concept 8</span>
+      <h3>Implicit Differentiation and Parametric Curves</h3>
+      <p>
+        An equation \(F(x, y) = 0\) defines \(y\) <strong>implicitly</strong> as a function of \(x\) when solving for \(y\) explicitly is difficult or impossible (e.g., \(x^3 + y^3 = 3axy\)). To find \(\frac{dy}{dx}\):
+      </p>
+      <ol>
+        <li>Differentiate both sides of \(F(x, y) = 0\) with respect to \(x\), treating \(y\) as a differentiable function of \(x\) and applying the Chain Rule to every \(y\)-term: \(\frac{d}{dx}[g(y)] = g'(y)\frac{dy}{dx}\).</li>
+        <li>Collect all \(\frac{dy}{dx}\) terms on one side and solve for \(\frac{dy}{dx}\) (valid where its denominator is non-zero).</li>
+      </ol>
+      <p>
+        <strong>Parametric Form:</strong> If \(x = x(t)\) and \(y = y(t)\) are differentiable with \(\frac{dx}{dt} \neq 0\), then by the Chain Rule:
+      </p>
+      <div class="formula-box">
+        \[ \frac{dy}{dx} = \frac{dy/dt}{dx/dt} \]
+      </div>
+    </article>
+
+    <article class="lang-bn" lang="bn" data-tutorial-kind="concept" data-tutorial-id="c8" data-tutorial-language="bengali" data-syllabus-items="4">
+      <span class="lang-badge">বাংলা &mdash; ধারণা ৮</span>
+      <h3>অব্যক্ত অপেক্ষকের অন্তরকলন ও প্যারামেট্রিক বক্ররেখা</h3>
+      <p>
+        যখন \(F(x, y) = 0\) সমীকরণ থেকে \(y\)-কে সরাসরি \(x\)-এর আকারে প্রকাশ করা কঠিন বা অসম্ভব হয় (যেমন \(x^3 + y^3 = 3axy\)), তখন \(y\)-কে \(x\)-এর <strong>অব্যক্ত অপেক্ষক</strong> (implicit function) বলে। \(\frac{dy}{dx}\) নির্ণয়ের ধাপ:
+      </p>
+      <ol>
+        <li>\(F(x, y) = 0\)-এর উভয় পক্ষকে \(x\)-এর সাপেক্ষে অন্তরকলন করুন; এক্ষেত্রে \(y\)-যুক্ত প্রতিটি পদে শৃঙ্খল নিয়ম প্রয়োগ করুন: \(\frac{d}{dx}[g(y)] = g'(y)\frac{dy}{dx}\)।</li>
+        <li>সমস্ত \(\frac{dy}{dx}\) যুক্ত পদ একদিকে নিয়ে এসে \(\frac{dy}{dx}\)-এর মান বের করুন (যেখানে হর অশূন্য)।</li>
+      </ol>
+      <p>
+        <strong>প্যারামেট্রিক আকার:</strong> যদি \(x = x(t)\) এবং \(y = y(t)\) অন্তরকলনযোগ্য হয় এবং \(\frac{dx}{dt} \neq 0\) হয়, তবে শৃঙ্খল নিয়ম অনুসারে:
+      </p>
+      <div class="formula-box">
+        \[ \frac{dy}{dx} = \frac{dy/dt}{dx/dt} \]
+      </div>
+    </article>
+
+    <!-- Concept c9 -->
+    <article class="lang-en" lang="en" data-tutorial-kind="concept" data-tutorial-id="c9" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="lang-badge">English &mdash; Concept 9</span>
+      <h3>Second-Order Derivatives</h3>
+      <p>
+        If \(y' = \frac{dy}{dx}\) is itself differentiable with respect to \(x\), its derivative is the <strong>second-order derivative</strong>, denoted by \(y''\), \(f''(x)\), or \(\frac{d^2y}{dx^2} = \frac{d}{dx}\left(\frac{dy}{dx}\right)\).
+      </p>
+      <h4>Second Derivative in Parametric Form</h4>
+      <p>
+        Suppose \(y' = \frac{dy}{dx}\) is expressed in terms of the parameter \(t\). Differentiating \(y'\) with respect to \(x\) requires the Chain Rule again:
+      </p>
+      <div class="formula-box">
+        \[ \frac{d^2y}{dx^2} = \frac{d}{dx}\left(\frac{dy}{dx}\right) = \frac{\frac{d}{dt}\left(\frac{dy}{dx}\right)}{\frac{dx}{dt}} \]
+      </div>
+      <div class="pitfall-box">
+        <strong>Major JEE Main Pitfall:</strong> \(\frac{d^2y}{dx^2} \neq \frac{d^2y/dt^2}{d^2x/dt^2}\)! You must differentiate \(\frac{dy}{dx}\) with respect to \(t\), and then divide by \(\frac{dx}{dt}\).
+      </div>
+      <p>
+        <strong>Proving Differential Identities:</strong> For equations like \(y = e^{ax}\sin bx\) or \(y = (\sin^{-1} x)^2\), avoid blindly applying the Quotient Rule during the second differentiation. Instead, clear denominators or isolate square roots after the first differentiation, square if needed, and then differentiate a second time.
+      </p>
+    </article>
+
+    <article class="lang-bn" lang="bn" data-tutorial-kind="concept" data-tutorial-id="c9" data-tutorial-language="bengali" data-syllabus-items="4">
+      <span class="lang-badge">বাংলা &mdash; ধারণা ৯</span>
+      <h3>দ্বিতীয় ক্রমের অন্তরকলজ</h3>
+      <p>
+        যদি \(y' = \frac{dy}{dx}\) নিজেও \(x\)-এর সাপেক্ষে অন্তরকলনযোগ্য হয়, তবে এর অন্তরকলজকে <strong>দ্বিতীয় ক্রমের অন্তরকলজ</strong> বলে। একে \(y''\), \(f''(x)\) বা \(\frac{d^2y}{dx^2} = \frac{d}{dx}\left(\frac{dy}{dx}\right)\) দ্বারা প্রকাশ করা হয়।
+      </p>
+      <h4>প্যারামেট্রিক আকারে দ্বিতীয় অন্তরকলজ</h4>
+      <p>
+        ধরা যাক \(y' = \frac{dy}{dx}\)-কে প্যারামিটার \(t\)-এর মাধ্যমে প্রকাশ করা হয়েছে। \(y'\)-কে \(x\)-এর সাপেক্ষে অন্তরকলন করতে আবার শৃঙ্খল নিয়ম প্রয়োগ করতে হবে:
+      </p>
+      <div class="formula-box">
+        \[ \frac{d^2y}{dx^2} = \frac{d}{dx}\left(\frac{dy}{dx}\right) = \frac{\frac{d}{dt}\left(\frac{dy}{dx}\right)}{\frac{dx}{dt}} \]
+      </div>
+      <div class="pitfall-box">
+        <strong>গুরুত্বপূর্ণ সতর্কতা:</strong> \(\frac{d^2y}{dx^2} \neq \frac{d^2y/dt^2}{d^2x/dt^2}\)! অবশ্যই \(\frac{dy}{dx}\)-কে \(t\)-এর সাপেক্ষে অন্তরকলন করে \(\frac{dx}{dt}\) দিয়ে ভাগ করতে হবে।
+      </div>
+      <p>
+        <strong>অন্তরকলন অভেদ প্রমাণ:</strong> \(y = e^{ax}\sin bx\) বা \(y = (\sin^{-1} x)^2\)-এর মতো সমীকরণের ক্ষেত্রে দ্বিতীয়বার অন্তরকলনের আগে হর মুক্ত করে বা বর্গমূল সরিয়ে নিয়ে তারপর দ্বিতীয়বার অন্তরকলন করলে হিসাব অনেক সহজ হয়।
+      </p>
+    </article>
+
+    <!-- ==================== SECTION 5: WORKED EXAMPLES ==================== -->
+    <h2>5. Worked Examples / সমাধানকৃত উদাহরণ</h2>
+
+    <!-- Example e1 -->
+    <article class="example-card lang-en" lang="en" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="english">
+      <span class="lang-badge">English &mdash; Worked Example 1</span>
+      <h3>Determining Parameters for Differentiability of a Piecewise Function</h3>
+      <p><strong>Problem:</strong> Find the constants \(a\) and \(b\) such that the function \(f\) defined below is differentiable at \(x = 1\):</p>
+      \[ f(x) = \begin{cases} a x^2 + b, &amp; x \le 1 \\ 3x + 2, &amp; x &gt; 1 \end{cases} \]
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li><strong>Continuity at \(x = 1\):</strong> Since differentiability implies continuity, we require \(\lim_{x \to 1^-} f(x) = \lim_{x \to 1^+} f(x) = f(1)\).
+          \[ f(1) = a(1)^2 + b = a + b, \qquad \lim_{x \to 1^+} f(x) = 3(1) + 2 = 5 \]
+          Hence \(a + b = 5\).</li>
+        <li><strong>Equality of LHD and RHD at \(x = 1\):</strong>
+          \[ f'(1^-) = \lim_{h \to 0^+} \frac{[a(1 - h)^2 + b] - (a + b)}{-h} = \lim_{h \to 0^+} \frac{a(-2h + h^2)}{-h} = 2a \]
+          \[ f'(1^+) = \lim_{h \to 0^+} \frac{[3(1 + h) + 2] - 5}{h} = \lim_{h \to 0^+} \frac{3h}{h} = 3 \]
+          Setting \(f'(1^-) = f'(1^+)\) gives \(2a = 3 \implies a = \frac{3}{2}\).</li>
+        <li>Substituting into \(a + b = 5\) yields \(b = 5 - \frac{3}{2} = \frac{7}{2}\).</li>
+      </ol>
+    </article>
+
+    <article class="example-card lang-bn" lang="bn" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="bengali">
+      <span class="lang-badge">বাংলা &mdash; সমাধানকৃত উদাহরণ ১</span>
+      <h3>খণ্ডিত অপেক্ষকের অন্তরকলনযোগ্যতার জন্য ধ্রুবকের মান নির্ণয়</h3>
+      <p><strong>সমস্যা:</strong> \(a\) এবং \(b\)-এর মান নির্ণয় করুন যাতে নিচের \(f\) অপেক্ষকটি \(x = 1\) বিন্দুতে অন্তরকলনযোগ্য হয়:</p>
+      \[ f(x) = \begin{cases} a x^2 + b, &amp; x \le 1 \\ 3x + 2, &amp; x &gt; 1 \end{cases} \]
+      <p><strong>সমাধান:</strong></p>
+      <ol>
+        <li><strong>\(x = 1\) বিন্দুতে সন্ততা:</strong> যেহেতু অন্তরকলনযোগ্যতা সন্ততা নির্দেশ করে, তাই \(\lim_{x \to 1^-} f(x) = \lim_{x \to 1^+} f(x) = f(1)\) হতে হবে।
+          \[ f(1) = a(1)^2 + b = a + b, \qquad \lim_{x \to 1^+} f(x) = 3(1) + 2 = 5 \]
+          অতএব, \(a + b = 5\)।</li>
+        <li><strong>\(x = 1\) বিন্দুতে LHD ও RHD-এর সমতা:</strong>
+          \[ f'(1^-) = \lim_{h \to 0^+} \frac{[a(1 - h)^2 + b] - (a + b)}{-h} = \lim_{h \to 0^+} \frac{a(-2h + h^2)}{-h} = 2a \]
+          \[ f'(1^+) = \lim_{h \to 0^+} \frac{[3(1 + h) + 2] - 5}{h} = \lim_{h \to 0^+} \frac{3h}{h} = 3 \]
+          \(f'(1^-) = f'(1^+)\) বসিয়ে পাই \(2a = 3 \implies a = \frac{3}{2}\)।</li>
+        <li>\(a + b = 5\) সমীকরণে বসিয়ে পাই \(b = 5 - \frac{3}{2} = \frac{7}{2}\)।</li>
+      </ol>
+    </article>
+
+    <!-- Example e2 -->
+    <article class="example-card lang-en" lang="en" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="english">
+      <span class="lang-badge">English &mdash; Worked Example 2</span>
+      <h3>Testing Differentiability of a Product Involving Absolute Value</h3>
+      <p><strong>Problem:</strong> Examine the differentiability of \(f(x) = (x - 2)|x - 2|\) at \(x = 2\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Rewrite \(f(x)\) without absolute value bars around \(x = 2\):</p>
+      \[ f(x) = \begin{cases} (x - 2)^2, &amp; x \ge 2 \\ -(x - 2)^2, &amp; x &lt; 2 \end{cases} \]
+      <p>Clearly \(f(2) = 0\) and \(\lim_{x \to 2} f(x) = 0\), so \(f\) is continuous at \(x = 2\). Now compute one-sided derivatives:</p>
+      \[ f'(2^-) = \lim_{h \to 0^+} \frac{f(2 - h) - f(2)}{-h} = \lim_{h \to 0^+} \frac{-(-h)^2 - 0}{-h} = \lim_{h \to 0^+} h = 0 \]
+      \[ f'(2^+) = \lim_{h \to 0^+} \frac{f(2 + h) - f(2)}{h} = \lim_{h \to 0^+} \frac{h^2 - 0}{h} = \lim_{h \to 0^+} h = 0 \]
+      <p>Since \(f'(2^-) = f'(2^+) = 0\), \(f\) is <strong>differentiable</strong> at \(x = 2\) with \(f'(2) = 0\).</p>
+    </article>
+
+    <article class="example-card lang-bn" lang="bn" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="bengali">
+      <span class="lang-badge">বাংলা &mdash; সমাধানকৃত উদাহরণ ২</span>
+      <h3>পরম মান যুক্ত গুণফলের অন্তরকলনযোগ্যতা যাচাই</h3>
+      <p><strong>সমস্যা:</strong> \(x = 2\) বিন্দুতে \(f(x) = (x - 2)|x - 2|\) অপেক্ষকটির অন্তরকলনযোগ্যতা পরীক্ষা করুন।</p>
+      <p><strong>সমাধান:</strong></p>
+      <p>\(x = 2\)-এর আশেপাশে পরম মান চিহ্ন সরিয়ে \(f(x)\)-কে লিখলে পাই:</p>
+      \[ f(x) = \begin{cases} (x - 2)^2, &amp; x \ge 2 \\ -(x - 2)^2, &amp; x &lt; 2 \end{cases} \]
+      <p>এখানে \(f(2) = 0\) এবং \(\lim_{x \to 2} f(x) = 0\), অর্থাৎ \(f\) অপেক্ষকটি \(x = 2\)-তে সন্তত। এখন বাম ও ডান অন্তরকলজ নির্ণয় করি:</p>
+      \[ f'(2^-) = \lim_{h \to 0^+} \frac{f(2 - h) - f(2)}{-h} = \lim_{h \to 0^+} \frac{-(-h)^2 - 0}{-h} = \lim_{h \to 0^+} h = 0 \]
+      \[ f'(2^+) = \lim_{h \to 0^+} \frac{f(2 + h) - f(2)}{h} = \lim_{h \to 0^+} \frac{h^2 - 0}{h} = \lim_{h \to 0^+} h = 0 \]
+      <p>যেহেতু \(f'(2^-) = f'(2^+) = 0\), তাই \(f\) অপেক্ষকটি \(x = 2\) বিন্দুতে <strong>অন্তরকলনযোগ্য</strong> এবং \(f'(2) = 0\)।</p>
+    </article>
+
+    <!-- Example e3 -->
+    <article class="example-card lang-en" lang="en" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="english">
+      <span class="lang-badge">English &mdash; Worked Example 3</span>
+      <h3>Applying Product and Quotient Rules at a Point</h3>
+      <p><strong>Problem:</strong> Differentiate \(y = \frac{x^2 \sin x}{1 + x^2}\) and evaluate \(\left.\frac{dy}{dx}\right|_{x = \pi}\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Let \(u(x) = x^2 \sin x\) and \(v(x) = 1 + x^2\). First apply the Product Rule to \(u(x)\):</p>
+      \[ u'(x) = 2x \sin x + x^2 \cos x, \qquad v'(x) = 2x \]
+      <p>By the Quotient Rule:</p>
+      \[ \frac{dy}{dx} = \frac{(2x \sin x + x^2 \cos x)(1 + x^2) - (x^2 \sin x)(2x)}{(1 + x^2)^2} \]
+      <p>At \(x = \pi\), we have \(\sin \pi = 0\) and \(\cos \pi = -1\), so:</p>
+      \[ \left.\frac{dy}{dx}\right|_{x = \pi} = \frac{(0 - \pi^2)(1 + \pi^2) - 0}{(1 + \pi^2)^2} = -\frac{\pi^2}{1 + \pi^2} \]
+    </article>
+
+    <article class="example-card lang-bn" lang="bn" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="bengali">
+      <span class="lang-badge">বাংলা &mdash; সমাধানকৃত উদাহরণ ৩</span>
+      <h3>নির্দিষ্ট বিন্দুতে গুণফল ও ভাগফলের নিয়মের প্রয়োগ</h3>
+      <p><strong>সমস্যা:</strong> \(y = \frac{x^2 \sin x}{1 + x^2}\)-কে \(x\)-এর সাপেক্ষে অন্তরকলন করুন এবং \(\left.\frac{dy}{dx}\right|_{x = \pi}\) নির্ণয় করুন।</p>
+      <p><strong>সমাধান:</strong></p>
+      <p>ধরি \(u(x) = x^2 \sin x\) এবং \(v(x) = 1 + x^2\)। প্রথমে \(u(x)\)-এ গুণফলের নিয়ম প্রয়োগ করি:</p>
+      \[ u'(x) = 2x \sin x + x^2 \cos x, \qquad v'(x) = 2x \]
+      <p>এখন ভাগফলের নিয়ম অনুসারে:</p>
+      \[ \frac{dy}{dx} = \frac{(2x \sin x + x^2 \cos x)(1 + x^2) - (x^2 \sin x)(2x)}{(1 + x^2)^2} \]
+      <p>\(x = \pi\) বিন্দুতে \(\sin \pi = 0\) এবং \(\cos \pi = -1\), সুতরাং:</p>
+      \[ \left.\frac{dy}{dx}\right|_{x = \pi} = \frac{(0 - \pi^2)(1 + \pi^2) - 0}{(1 + \pi^2)^2} = -\frac{\pi^2}{1 + \pi^2} \]
+    </article>
+
+    <!-- Example e4 -->
+    <article class="example-card lang-en" lang="en" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="english">
+      <span class="lang-badge">English &mdash; Worked Example 4</span>
+      <h3>Multi-Layer Chain Rule with Exponential and Trigonometric Functions</h3>
+      <p><strong>Problem:</strong> Find \(\frac{dy}{dx}\) for \(y = e^{\sin(3x^2 + 1)}\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Decompose the composition as \(w = 3x^2 + 1\), \(u = \sin w\), and \(y = e^u\). Applying the Chain Rule layer by layer:</p>
+      \[ \frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dw} \cdot \frac{dw}{dx} = e^u \cdot \cos w \cdot (6x) = 6x \cos(3x^2 + 1)\, e^{\sin(3x^2 + 1)} \]
+    </article>
+
+    <article class="example-card lang-bn" lang="bn" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="bengali">
+      <span class="lang-badge">বাংলা &mdash; সমাধানকৃত উদাহরণ ৪</span>
+      <h3>সূচকীয় ও ত্রিকোণমিতিক অপেক্ষকে শৃঙ্খল নিয়মের প্রয়োগ</h3>
+      <p><strong>সমস্যা:</strong> \(y = e^{\sin(3x^2 + 1)}\)-এর জন্য \(\frac{dy}{dx}\) নির্ণয় করুন।</p>
+      <p><strong>সমাধান:</strong></p>
+      <p>অপেক্ষকটিকে স্তরে স্তরে সাজালে পাই \(w = 3x^2 + 1\), \(u = \sin w\) এবং \(y = e^u\)। শৃঙ্খল নিয়ম প্রয়োগ করে:</p>
+      \[ \frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dw} \cdot \frac{dw}{dx} = e^u \cdot \cos w \cdot (6x) = 6x \cos(3x^2 + 1)\, e^{\sin(3x^2 + 1)} \]
+    </article>
+
+    <!-- Example e5 -->
+    <article class="example-card lang-en" lang="en" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="english">
+      <span class="lang-badge">English &mdash; Worked Example 5</span>
+      <h3>Differentiating an Inverse Trigonometric Function via Simplification</h3>
+      <p><strong>Problem:</strong> Find \(\frac{dy}{dx}\) for \(y = \tan^{-1}\left(\frac{\cos x}{1 + \sin x}\right)\), where \(x \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Rewrite \(\cos x\) and \(\sin x\) using \(\frac{\pi}{2} - x\):</p>
+      \[ \frac{\cos x}{1 + \sin x} = \frac{\sin\left(\frac{\pi}{2} - x\right)}{1 + \cos\left(\frac{\pi}{2} - x\right)} = \frac{2\sin\left(\frac{\pi}{4} - \frac{x}{2}\right)\cos\left(\frac{\pi}{4} - \frac{x}{2}\right)}{2\cos^2\left(\frac{\pi}{4} - \frac{x}{2}\right)} = \tan\left(\frac{\pi}{4} - \frac{x}{2}\right) \]
+      <p>Since \(-\frac{\pi}{2} &lt; x &lt; \frac{\pi}{2}\), we have \(0 &lt; \frac{\pi}{4} - \frac{x}{2} &lt; \frac{\pi}{2}\), which lies strictly inside the principal branch \(\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)\) of \(\tan^{-1}\). Thus:</p>
+      \[ y = \frac{\pi}{4} - \frac{x}{2} \implies \frac{dy}{dx} = -\frac{1}{2} \]
+    </article>
+
+    <article class="example-card lang-bn" lang="bn" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="bengali">
+      <span class="lang-badge">বাংলা &mdash; সমাধানকৃত উদাহরণ ৫</span>
+      <h3>সরলীকরণের মাধ্যমে বিপরীত ত্রিকোণমিতিক অপেক্ষকের অন্তরকলন</h3>
+      <p><strong>সমস্যা:</strong> \(y = \tan^{-1}\left(\frac{\cos x}{1 + \sin x}\right)\)-এর \(\frac{dy}{dx}\) নির্ণয় করুন, যেখানে \(x \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)\)।</p>
+      <p><strong>সমাধান:</strong></p>
+      <p>\(\frac{\pi}{2} - x\)-এর মাধ্যমে \(\cos x\) ও \(\sin x\)-কে প্রকাশ করে পাই:</p>
+      \[ \frac{\cos x}{1 + \sin x} = \frac{\sin\left(\frac{\pi}{2} - x\right)}{1 + \cos\left(\frac{\pi}{2} - x\right)} = \frac{2\sin\left(\frac{\pi}{4} - \frac{x}{2}\right)\cos\left(\frac{\pi}{4} - \frac{x}{2}\right)}{2\cos^2\left(\frac{\pi}{4} - \frac{x}{2}\right)} = \tan\left(\frac{\pi}{4} - \frac{x}{2}\right) \]
+      <p>যেহেতু \(-\frac{\pi}{2} &lt; x &lt; \frac{\pi}{2}\), তাই \(0 &lt; \frac{\pi}{4} - \frac{x}{2} &lt; \frac{\pi}{2}\), যা \(\tan^{-1}\)-এর মুখ্য মান শাখা \(\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)\)-এর ভেতরে অবস্থিত। সুতরাং:</p>
+      \[ y = \frac{\pi}{4} - \frac{x}{2} \implies \frac{dy}{dx} = -\frac{1}{2} \]
+    </article>
+
+    <!-- Example e6 -->
+    <article class="example-card lang-en" lang="en" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="english">
+      <span class="lang-badge">English &mdash; Worked Example 6</span>
+      <h3>Logarithmic Differentiation of a Sum of Variable-Exponent Terms</h3>
+      <p><strong>Problem:</strong> Differentiate \(y = x^{\sin x} + (\sin x)^x\) with respect to \(x\) for \(x \in (0, \pi)\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Set \(u = x^{\sin x}\) and \(v = (\sin x)^x\) so that \(y = u + v\). Both \(x &gt; 0\) and \(\sin x &gt; 0\) on \((0, \pi)\).</p>
+      <ul>
+        <li>For \(u\): \(\ln u = \sin x \ln x \implies \frac{1}{u}\frac{du}{dx} = \cos x \ln x + \frac{\sin x}{x} \implies \frac{du}{dx} = x^{\sin x}\left(\cos x \ln x + \frac{\sin x}{x}\right)\).</li>
+        <li>For \(v\): \(\ln v = x \ln(\sin x) \implies \frac{1}{v}\frac{dv}{dx} = \ln(\sin x) + x \cot x \implies \frac{dv}{dx} = (\sin x)^x\left(\ln(\sin x) + x \cot x\right)\).</li>
+      </ul>
+      <p>Adding the two derivatives gives:</p>
+      \[ \frac{dy}{dx} = x^{\sin x}\left(\cos x \ln x + \frac{\sin x}{x}\right) + (\sin x)^x\left(\ln(\sin x) + x \cot x\right) \]
+    </article>
+
+    <article class="example-card lang-bn" lang="bn" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="bengali">
+      <span class="lang-badge">বাংলা &mdash; সমাধানকৃত উদাহরণ ৬</span>
+      <h3>চলরাশি-ঘাতযুক্ত পদের যোগফলের লগারিদমিক অন্তরকলন</h3>
+      <p><strong>সমস্যা:</strong> \(x \in (0, \pi)\) বিস্তারে \(y = x^{\sin x} + (\sin x)^x\)-কে \(x\)-এর সাপেক্ষে অন্তরকলন করুন।</p>
+      <p><strong>সমাধান:</strong></p>
+      <p>ধরি \(u = x^{\sin x}\) এবং \(v = (\sin x)^x\), যাতে \(y = u + v\)। \((0, \pi)\) বিস্তারে \(x &gt; 0\) এবং \(\sin x &gt; 0\)।</p>
+      <ul>
+        <li>\(u\)-এর জন্য: \(\ln u = \sin x \ln x \implies \frac{1}{u}\frac{du}{dx} = \cos x \ln x + \frac{\sin x}{x} \implies \frac{du}{dx} = x^{\sin x}\left(\cos x \ln x + \frac{\sin x}{x}\right)\)।</li>
+        <li>\(v\)-এর জন্য: \(\ln v = x \ln(\sin x) \implies \frac{1}{v}\frac{dv}{dx} = \ln(\sin x) + x \cot x \implies \frac{dv}{dx} = (\sin x)^x\left(\ln(\sin x) + x \cot x\right)\)।</li>
+      </ul>
+      <p>দুটি অন্তরকলজ যোগ করে পাই:</p>
+      \[ \frac{dy}{dx} = x^{\sin x}\left(\cos x \ln x + \frac{\sin x}{x}\right) + (\sin x)^x\left(\ln(\sin x) + x \cot x\right) \]
+    </article>
+
+    <!-- Example e7 -->
+    <article class="example-card lang-en" lang="en" data-tutorial-kind="example" data-tutorial-id="e7" data-tutorial-language="english">
+      <span class="lang-badge">English &mdash; Worked Example 7</span>
+      <h3>Implicit Differentiation at a Point</h3>
+      <p><strong>Problem:</strong> Find \(\frac{dy}{dx}\) at the point \((1, 2)\) on the curve \(x^3 + 2x y^2 - y^3 = 1\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>First verify \((1, 2)\) lies on the curve: \(1^3 + 2(1)(2^2) - 2^3 = 1 + 8 - 8 = 1\). Now differentiate both sides with respect to \(x\):</p>
+      \[ 3x^2 + 2\left(y^2 + x \cdot 2y \frac{dy}{dx}\right) - 3y^2 \frac{dy}{dx} = 0 \]
+      <p>Substitute \(x = 1\) and \(y = 2\):</p>
+      \[ 3(1)^2 + 2(2^2) + \left[4(1)(2) - 3(2^2)\right]\frac{dy}{dx} = 0 \implies 11 - 4\frac{dy}{dx} = 0 \implies \frac{dy}{dx} = \frac{11}{4} \]
+    </article>
+
+    <article class="example-card lang-bn" lang="bn" data-tutorial-kind="example" data-tutorial-id="e7" data-tutorial-language="bengali">
+      <span class="lang-badge">বাংলা &mdash; সমাধানকৃত উদাহরণ ৭</span>
+      <h3>নির্দিষ্ট বিন্দুতে অব্যক্ত অপেক্ষকের অন্তরকলন</h3>
+      <p><strong>সমস্যা:</strong> \(x^3 + 2x y^2 - y^3 = 1\) বক্ররেখার \((1, 2)\) বিন্দুতে \(\frac{dy}{dx}\) নির্ণয় করুন।</p>
+      <p><strong>সমাধান:</strong></p>
+      <p>প্রথমে যাচাই করি \((1, 2)\) বক্ররেখার ওপর অবস্থিত: \(1^3 + 2(1)(2^2) - 2^3 = 1 + 8 - 8 = 1\)। এখন উভয় পক্ষকে \(x\)-এর সাপেক্ষে অন্তরকলন করে পাই:</p>
+      \[ 3x^2 + 2\left(y^2 + x \cdot 2y \frac{dy}{dx}\right) - 3y^2 \frac{dy}{dx} = 0 \]
+      <p>\(x = 1\) এবং \(y = 2\) বসিয়ে পাই:</p>
+      \[ 3(1)^2 + 2(2^2) + \left[4(1)(2) - 3(2^2)\right]\frac{dy}{dx} = 0 \implies 11 - 4\frac{dy}{dx} = 0 \implies \frac{dy}{dx} = \frac{11}{4} \]
+    </article>
+
+    <!-- Example e8 -->
+    <article class="example-card lang-en" lang="en" data-tutorial-kind="example" data-tutorial-id="e8" data-tutorial-language="english">
+      <span class="lang-badge">English &mdash; Worked Example 8</span>
+      <h3>Second-Order Derivative of a Parametric Curve</h3>
+      <p><strong>Problem:</strong> If \(x = a(\theta - \sin\theta)\) and \(y = a(1 - \cos\theta)\) with \(a &gt; 0\) and \(\theta \in (0, 2\pi)\), find \(\frac{d^2y}{dx^2}\) at \(\theta = \frac{\pi}{2}\).</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li>Compute first derivatives with respect to \(\theta\):
+          \[ \frac{dx}{d\theta} = a(1 - \cos\theta), \qquad \frac{dy}{d\theta} = a\sin\theta \]</li>
+        <li>Find \(\frac{dy}{dx}\):
+          \[ \frac{dy}{dx} = \frac{a\sin\theta}{a(1 - \cos\theta)} = \frac{2\sin(\theta/2)\cos(\theta/2)}{2\sin^2(\theta/2)} = \cot\left(\frac{\theta}{2}\right) \]</li>
+        <li>Differentiate \(\frac{dy}{dx}\) with respect to \(\theta\) and divide by \(\frac{dx}{d\theta}\):
+          \[ \frac{d^2y}{dx^2} = \frac{-\frac{1}{2}\csc^2(\theta/2)}{a(1 - \cos\theta)} = \frac{-\frac{1}{2}\csc^2(\theta/2)}{2a\sin^2(\theta/2)} = -\frac{1}{4a}\csc^4\left(\frac{\theta}{2}\right) \]</li>
+        <li>At \(\theta = \frac{\pi}{2}\), \(\sin(\pi/4) = \frac{1}{\sqrt{2}}\), so \(\csc^4(\pi/4) = 4\), giving \(\left.\frac{d^2y}{dx^2}\right|_{\theta=\pi/2} = -\frac{1}{a}\).</li>
+      </ol>
+    </article>
+
+    <article class="example-card lang-bn" lang="bn" data-tutorial-kind="example" data-tutorial-id="e8" data-tutorial-language="bengali">
+      <span class="lang-badge">বাংলা &mdash; সমাধানকৃত উদাহরণ ৮</span>
+      <h3>প্যারামেট্রিক বক্ররেখার দ্বিতীয় ক্রমের অন্তরকলজ</h3>
+      <p><strong>সমস্যা:</strong> \(x = a(\theta - \sin\theta)\) এবং \(y = a(1 - \cos\theta)\) (\(a &gt; 0, \; \theta \in (0, 2\pi)\)) হলে \(\theta = \frac{\pi}{2}\)-তে \(\frac{d^2y}{dx^2}\) নির্ণয় করুন।</p>
+      <p><strong>সমাধান:</strong></p>
+      <ol>
+        <li>\(\theta\)-এর সাপেক্ষে প্রথম অন্তরকলজ নির্ণয় করি:
+          \[ \frac{dx}{d\theta} = a(1 - \cos\theta), \qquad \frac{dy}{d\theta} = a\sin\theta \]</li>
+        <li>\(\frac{dy}{dx}\) নির্ণয়:
+          \[ \frac{dy}{dx} = \frac{a\sin\theta}{a(1 - \cos\theta)} = \frac{2\sin(\theta/2)\cos(\theta/2)}{2\sin^2(\theta/2)} = \cot\left(\frac{\theta}{2}\right) \]</li>
+        <li>\(\frac{dy}{dx}\)-কে \(\theta\)-এর সাপেক্ষে অন্তরকলন করে \(\frac{dx}{d\theta}\) দিয়ে ভাগ করি:
+          \[ \frac{d^2y}{dx^2} = \frac{-\frac{1}{2}\csc^2(\theta/2)}{a(1 - \cos\theta)} = \frac{-\frac{1}{2}\csc^2(\theta/2)}{2a\sin^2(\theta/2)} = -\frac{1}{4a}\csc^4\left(\frac{\theta}{2}\right) \]</li>
+        <li>\(\theta = \frac{\pi}{2}\)-তে \(\sin(\pi/4) = \frac{1}{\sqrt{2}}\), ফলে \(\csc^4(\pi/4) = 4\), অর্থাৎ \(\left.\frac{d^2y}{dx^2}\right|_{\theta=\pi/2} = -\frac{1}{a}\)।</li>
+      </ol>
+    </article>
+
+    <!-- ==================== SECTION 6: PRACTICE QUESTIONS ==================== -->
+    <h2>6. JEE Main Practice Questions / JEE Main অনুশীলনী প্রশ্নাবলি</h2>
+
+    <!-- Question q1 -->
+    <article class="question-card lang-en" lang="en" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-badge">English &mdash; Practice Question 1</span>
+      <div class="meta-tag">Single-Correct MCQ | Difficulty: Easy</div>
+      <p>Let \(f(x) = \begin{cases} \frac{1 - \cos(4x)}{x^2}, &amp; x \neq 0 \\ k, &amp; x = 0 \end{cases}\). If \(f(x)\) is continuous at \(x = 0\), then the value of \(k\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(4\)</li>
+        <li>(B) \(8\)</li>
+        <li>(C) \(2\)</li>
+        <li>(D) \(16\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(8\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> For continuity at \(x = 0\), we need \(k = f(0) = \lim_{x \to 0} \frac{1 - \cos(4x)}{x^2}\). Using \(1 - \cos(4x) = 2\sin^2(2x)\):
+        \[ \lim_{x \to 0} \frac{2\sin^2(2x)}{x^2} = 2 \cdot 4 \lim_{x \to 0} \left(\frac{\sin(2x)}{2x}\right)^2 = 8(1)^2 = 8 \]
+        Hence \(k = 8\).
+      </div>
+    </article>
+
+    <article class="question-card lang-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="bengali" data-syllabus-items="1">
+      <span class="lang-badge">বাংলা &mdash; অনুশীলনী প্রশ্ন ১</span>
+      <div class="meta-tag">একক-সঠিক MCQ | স্তর: সহজ</div>
+      <p>ধরা যাক \(f(x) = \begin{cases} \frac{1 - \cos(4x)}{x^2}, &amp; x \neq 0 \\ k, &amp; x = 0 \end{cases}\)। যদি \(f(x)\) অপেক্ষকটি \(x = 0\) বিন্দুতে সন্তত হয়, তবে \(k\)-এর মান হবে:</p>
+      <ul class="options-list">
+        <li>(A) \(4\)</li>
+        <li>(B) \(8\)</li>
+        <li>(C) \(2\)</li>
+        <li>(D) \(16\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \(8\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> \(x = 0\) বিন্দুতে সন্ততার জন্য \(k = f(0) = \lim_{x \to 0} \frac{1 - \cos(4x)}{x^2}\) হতে হবে। \(1 - \cos(4x) = 2\sin^2(2x)\) ব্যবহার করে পাই:
+        \[ \lim_{x \to 0} \frac{2\sin^2(2x)}{x^2} = 2 \cdot 4 \lim_{x \to 0} \left(\frac{\sin(2x)}{2x}\right)^2 = 8(1)^2 = 8 \]
+        সুতরাং \(k = 8\)।
+      </div>
+    </article>
+
+    <!-- Question q2 -->
+    <article class="question-card lang-en" lang="en" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-badge">English &mdash; Practice Question 2</span>
+      <div class="meta-tag">Single-Correct MCQ | Difficulty: Medium</div>
+      <p>If \(f(x) = \begin{cases} ax + b, &amp; x \le 2 \\ x^2 - 3x + 4, &amp; x &gt; 2 \end{cases}\) is differentiable at \(x = 2\), then \((a, b)\) is:</p>
+      <ul class="options-list">
+        <li>(A) \((1, 0)\)</li>
+        <li>(B) \((1, 2)\)</li>
+        <li>(C) \((2, -2)\)</li>
+        <li>(D) \((1, -2)\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \((1, 0)\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Continuity at \(x = 2\) requires \(2a + b = 2^2 - 3(2) + 4 = 2\). Differentiability at \(x = 2\) requires \(f'(2^-) = f'(2^+)\). Here \(f'(2^-) = a\) and \(f'(2^+) = \left.(2x - 3)\right|_{x=2} = 1\). Thus \(a = 1\), and substituting into \(2a + b = 2\) gives \(b = 0\).
+      </div>
+    </article>
+
+    <article class="question-card lang-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="bengali" data-syllabus-items="1">
+      <span class="lang-badge">বাংলা &mdash; অনুশীলনী প্রশ্ন ২</span>
+      <div class="meta-tag">একক-সঠিক MCQ | স্তর: মধ্যম</div>
+      <p>যদি \(f(x) = \begin{cases} ax + b, &amp; x \le 2 \\ x^2 - 3x + 4, &amp; x &gt; 2 \end{cases}\) অপেক্ষকটি \(x = 2\) বিন্দুতে অন্তরকলনযোগ্য হয়, তবে \((a, b)\) হবে:</p>
+      <ul class="options-list">
+        <li>(A) \((1, 0)\)</li>
+        <li>(B) \((1, 2)\)</li>
+        <li>(C) \((2, -2)\)</li>
+        <li>(D) \((1, -2)\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (A) \((1, 0)\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> \(x = 2\) বিন্দুতে সন্ততার জন্য \(2a + b = 2^2 - 3(2) + 4 = 2\)। অন্তরকলনযোগ্যতার জন্য \(f'(2^-) = f'(2^+)\) হতে হবে। এখানে \(f'(2^-) = a\) এবং \(f'(2^+) = \left.(2x - 3)\right|_{x=2} = 1\)। সুতরাং \(a = 1\), এবং \(2a + b = 2\)-তে বসিয়ে পাই \(b = 0\)।
+      </div>
+    </article>
+
+    <!-- Question q3 -->
+    <article class="question-card lang-en" lang="en" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-badge">English &mdash; Practice Question 3</span>
+      <div class="meta-tag">Single-Correct MCQ | Difficulty: Hard</div>
+      <p>The number of points in the open interval \((0, 4)\) where \(f(x) = |x - 1| + |x - 3| + [x]\) (where \([x]\) denotes the greatest integer \(\le x\)) is NOT differentiable is:</p>
+      <ul class="options-list">
+        <li>(A) \(2\)</li>
+        <li>(B) \(3\)</li>
+        <li>(C) \(4\)</li>
+        <li>(D) \(5\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(3\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> In \((0, 4)\), the greatest integer function \([x]\) is discontinuous (and hence non-differentiable) at \(x = 1, 2, 3\). Meanwhile, \(|x - 1|\) has a sharp corner at \(x = 1\) and \(|x - 3|\) has a sharp corner at \(x = 3\), while both are differentiable everywhere else. At \(x = 2\), \(|x - 1| + |x - 3|\) is smooth, but \([x]\) has a jump discontinuity, so \(f\) is discontinuous at \(x = 2\). At \(x = 1\) and \(x = 3\), \(f\) is also discontinuous because \([x]\) jumps while \(|x - 1| + |x - 3|\) is continuous. Therefore, \(f\) is non-differentiable at \(x = 1, 2, 3\) &mdash; exactly \(3\) points.
+      </div>
+    </article>
+
+    <article class="question-card lang-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="bengali" data-syllabus-items="1">
+      <span class="lang-badge">বাংলা &mdash; অনুশীলনী প্রশ্ন ৩</span>
+      <div class="meta-tag">একক-সঠিক MCQ | স্তর: কঠিন</div>
+      <p>\((0, 4)\) মুক্ত বিস্তারে \(f(x) = |x - 1| + |x - 3| + [x]\) (যেখানে \([x]\) হলো \(x\)-এর চেয়ে ছোট বা সমান বৃহত্তম পূর্ণসংখ্যা) অপেক্ষকটি যতগুলো বিন্দুতে অন্তরকলনযোগ্য <strong>নয়</strong>, তার সংখ্যা হলো:</p>
+      <ul class="options-list">
+        <li>(A) \(2\)</li>
+        <li>(B) \(3\)</li>
+        <li>(C) \(4\)</li>
+        <li>(D) \(5\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \(3\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> \((0, 4)\) বিস্তারে বৃহত্তম পূর্ণসংখ্যা অপেক্ষক \([x]\) অসন্তত (অতএব অ-অন্তরকলনযোগ্য) \(x = 1, 2, 3\) বিন্দুতে। অন্যদিকে \(|x - 1|\) ও \(|x - 3|\) কেবল \(x = 1\) ও \(x = 3\) ছাড়া সর্বত্র অন্তরকলনযোগ্য। যেহেতু \(x = 1, 2, 3\) বিন্দুতে \([x]\)-এর লাফ অসন্ততা আছে এবং \(|x - 1| + |x - 3|\) সর্বত্র সন্তত, তাই এই তিনটি বিন্দুতেই \(f\) অসন্তত ও অ-অন্তরকলনযোগ্য। অতএব মোট \(3\)টি বিন্দুতে \(f\) অন্তরকলনযোগ্য নয়।
+      </div>
+    </article>
+
+    <!-- Question q4 -->
+    <article class="question-card lang-en" lang="en" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-badge">English &mdash; Practice Question 4</span>
+      <div class="meta-tag">Numerical-Answer Question | Difficulty: Medium</div>
+      <p>Let \(f(x) = \frac{\ln(1 + 5x) - \ln(1 - 3x)}{x}\) for \(x \in \left(-\frac{1}{5}, \frac{1}{3}\right) \setminus \{0\}\). If \(f\) is continuous at \(x = 0\), find the exact integer value of \(f(0)\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(8\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> For continuity at \(x = 0\), \(f(0) = \lim_{x \to 0} f(x)\):
+        \[ \lim_{x \to 0} \left(5 \cdot \frac{\ln(1 + 5x)}{5x} + 3 \cdot \frac{\ln(1 - 3x)}{-3x}\right) = 5(1) + 3(1) = 8 \]
+      </div>
+    </article>
+
+    <article class="question-card lang-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="bengali" data-syllabus-items="1">
+      <span class="lang-badge">বাংলা &mdash; অনুশীলনী প্রশ্ন ৪</span>
+      <div class="meta-tag">সংখ্যাভিত্তিক উত্তর (Numerical) | স্তর: মধ্যম</div>
+      <p>\(x \in \left(-\frac{1}{5}, \frac{1}{3}\right) \setminus \{0\}\)-এর জন্য \(f(x) = \frac{\ln(1 + 5x) - \ln(1 - 3x)}{x}\)। যদি \(f\) অপেক্ষকটি \(x = 0\) বিন্দুতে সন্তত হয়, তবে \(f(0)\)-এর সঠিক পূর্ণসংখ্যা মান নির্ণয় করুন।</p>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: \(8\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> \(x = 0\) বিন্দুতে সন্ততার জন্য \(f(0) = \lim_{x \to 0} f(x)\):
+        \[ \lim_{x \to 0} \left(5 \cdot \frac{\ln(1 + 5x)}{5x} + 3 \cdot \frac{\ln(1 - 3x)}{-3x}\right) = 5(1) + 3(1) = 8 \]
+      </div>
+    </article>
+
+    <!-- Question q5 -->
+    <article class="question-card lang-en" lang="en" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-badge">English &mdash; Practice Question 5</span>
+      <div class="meta-tag">Single-Correct MCQ | Difficulty: Easy</div>
+      <p>Suppose \(u\) and \(v\) are differentiable at \(x = 1\) with \(u(1) = 3\), \(u'(1) = -2\), \(v(1) = 2\), and \(v'(1) = 4\). If \(h(x) = \frac{u(x)}{v(x)}\), then \(h'(1)\) equals:</p>
+      <ul class="options-list">
+        <li>(A) \(-4\)</li>
+        <li>(B) \(2\)</li>
+        <li>(C) \(-2\)</li>
+        <li>(D) \(4\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(-4\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> By the Quotient Rule:
+        \[ h'(1) = \frac{u'(1)v(1) - u(1)v'(1)}{[v(1)]^2} = \frac{(-2)(2) - (3)(4)}{2^2} = \frac{-4 - 12}{4} = -4 \]
+      </div>
+    </article>
+
+    <article class="question-card lang-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="bengali" data-syllabus-items="2">
+      <span class="lang-badge">বাংলা &mdash; অনুশীলনী প্রশ্ন ৫</span>
+      <div class="meta-tag">একক-সঠিক MCQ | স্তর: সহজ</div>
+      <p>\(x = 1\) বিন্দুতে \(u\) এবং \(v\) অন্তরকলনযোগ্য, যেখানে \(u(1) = 3\), \(u'(1) = -2\), \(v(1) = 2\) এবং \(v'(1) = 4\)। যদি \(h(x) = \frac{u(x)}{v(x)}\) হয়, তবে \(h'(1)\)-এর মান হবে:</p>
+      <ul class="options-list">
+        <li>(A) \(-4\)</li>
+        <li>(B) \(2\)</li>
+        <li>(C) \(-2\)</li>
+        <li>(D) \(4\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (A) \(-4\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> ভাগফলের নিয়ম অনুসারে:
+        \[ h'(1) = \frac{u'(1)v(1) - u(1)v'(1)}{[v(1)]^2} = \frac{(-2)(2) - (3)(4)}{2^2} = \frac{-4 - 12}{4} = -4 \]
+      </div>
+    </article>
+
+    <!-- Question q6 -->
+    <article class="question-card lang-en" lang="en" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-badge">English &mdash; Practice Question 6</span>
+      <div class="meta-tag">Single-Correct MCQ | Difficulty: Medium</div>
+      <p>If \(y = (x^2 + 1)(x^3 - 2)\sqrt{x}\) for \(x &gt; 0\), then \(\left.\frac{dy}{dx}\right|_{x = 1}\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(3\)</li>
+        <li>(B) \(4\)</li>
+        <li>(C) \(5\)</li>
+        <li>(D) \(6\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(3\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(f_1(x) = x^2 + 1\), \(f_2(x) = x^3 - 2\), and \(f_3(x) = x^{1/2}\). At \(x = 1\):
+        \(f_1(1) = 2\), \(f_1'(1) = 2\); \(f_2(1) = -1\), \(f_2'(1) = 3\); \(f_3(1) = 1\), \(f_3'(1) = \frac{1}{2}\).
+        Using the three-factor Product Rule:
+        \[ y'(1) = f_1'(1)f_2(1)f_3(1) + f_1(1)f_2'(1)f_3(1) + f_1(1)f_2(1)f_3'(1) = (2)(-1)(1) + (2)(3)(1) + (2)(-1)\left(\frac{1}{2}\right) = -2 + 6 - 1 = 3 \]
+      </div>
+    </article>
+
+    <article class="question-card lang-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="bengali" data-syllabus-items="2">
+      <span class="lang-badge">বাংলা &mdash; অনুশীলনী প্রশ্ন ৬</span>
+      <div class="meta-tag">একক-সঠিক MCQ | স্তর: মধ্যম</div>
+      <p>\(x &gt; 0\)-এর জন্য \(y = (x^2 + 1)(x^3 - 2)\sqrt{x}\) হলে, \(\left.\frac{dy}{dx}\right|_{x = 1}\)-এর মান হলো:</p>
+      <ul class="options-list">
+        <li>(A) \(3\)</li>
+        <li>(B) \(4\)</li>
+        <li>(C) \(5\)</li>
+        <li>(D) \(6\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (A) \(3\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> ধরি \(f_1(x) = x^2 + 1\), \(f_2(x) = x^3 - 2\) এবং \(f_3(x) = x^{1/2}\)। \(x = 1\)-এ:
+        \(f_1(1) = 2\), \(f_1'(1) = 2\); \(f_2(1) = -1\), \(f_2'(1) = 3\); \(f_3(1) = 1\), \(f_3'(1) = \frac{1}{2}\)।
+        তিনটি রাশির গুণফলের নিয়ম ব্যবহার করে:
+        \[ y'(1) = f_1'(1)f_2(1)f_3(1) + f_1(1)f_2'(1)f_3(1) + f_1(1)f_2(1)f_3'(1) = (2)(-1)(1) + (2)(3)(1) + (2)(-1)\left(\frac{1}{2}\right) = -2 + 6 - 1 = 3 \]
+      </div>
+    </article>
+
+    <!-- Question q7 -->
+    <article class="question-card lang-en" lang="en" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="lang-badge">English &mdash; Practice Question 7</span>
+      <div class="meta-tag">Single-Correct MCQ | Difficulty: Easy</div>
+      <p>If \(y = \ln(\sec x + \tan x)\) for \(x \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)\), then \(\frac{dy}{dx}\) equals:</p>
+      <ul class="options-list">
+        <li>(A) \(\sec x\)</li>
+        <li>(B) \(\tan x\)</li>
+        <li>(C) \(\sec x \tan x\)</li>
+        <li>(D) \(\csc x\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(\sec x\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Note that \(\sec x + \tan x &gt; 0\) on \(\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)\). By the Chain Rule:
+        \[ \frac{dy}{dx} = \frac{1}{\sec x + \tan x}(\sec x \tan x + \sec^2 x) = \frac{\sec x(\tan x + \sec x)}{\sec x + \tan x} = \sec x \]
+      </div>
+    </article>
+
+    <article class="question-card lang-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="bengali" data-syllabus-items="3">
+      <span class="lang-badge">বাংলা &mdash; অনুশীলনী প্রশ্ন ৭</span>
+      <div class="meta-tag">একক-সঠিক MCQ | স্তর: সহজ</div>
+      <p>\(x \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)\)-এর জন্য \(y = \ln(\sec x + \tan x)\) হলে, \(\frac{dy}{dx}\)-এর মান হলো:</p>
+      <ul class="options-list">
+        <li>(A) \(\sec x\)</li>
+        <li>(B) \(\tan x\)</li>
+        <li>(C) \(\sec x \tan x\)</li>
+        <li>(D) \(\csc x\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (A) \(\sec x\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> \(\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)\) বিস্তারে \(\sec x + \tan x &gt; 0\)। শৃঙ্খল নিয়ম প্রয়োগ করে:
+        \[ \frac{dy}{dx} = \frac{1}{\sec x + \tan x}(\sec x \tan x + \sec^2 x) = \frac{\sec x(\tan x + \sec x)}{\sec x + \tan x} = \sec x \]
+      </div>
+    </article>
+
+    <!-- Question q8 -->
+    <article class="question-card lang-en" lang="en" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="lang-badge">English &mdash; Practice Question 8</span>
+      <div class="meta-tag">Single-Correct MCQ | Difficulty: Medium</div>
+      <p>For \(x &gt; 0\), the derivative of \(y = \tan^{-1}\left(\frac{\sqrt{1 + x^2} - 1}{x}\right)\) with respect to \(x\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{1}{1 + x^2}\)</li>
+        <li>(B) \(\frac{1}{2(1 + x^2)}\)</li>
+        <li>(C) \(-\frac{1}{2(1 + x^2)}\)</li>
+        <li>(D) \(\frac{2}{1 + x^2}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\frac{1}{2(1 + x^2)}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Substitute \(x = \tan\theta\) with \(\theta \in \left(0, \frac{\pi}{2}\right)\) since \(x &gt; 0\). Then \(\sqrt{1 + x^2} = \sec\theta\), so:
+        \[ \frac{\sqrt{1 + x^2} - 1}{x} = \frac{\sec\theta - 1}{\tan\theta} = \frac{1 - \cos\theta}{\sin\theta} = \frac{2\sin^2(\theta/2)}{2\sin(\theta/2)\cos(\theta/2)} = \tan\left(\frac{\theta}{2}\right) \]
+        Since \(\frac{\theta}{2} \in \left(0, \frac{\pi}{4}\right)\), we get \(y = \frac{\theta}{2} = \frac{1}{2}\tan^{-1} x\). Differentiating gives \(\frac{dy}{dx} = \frac{1}{2(1 + x^2)}\).
+      </div>
+    </article>
+
+    <article class="question-card lang-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="bengali" data-syllabus-items="3">
+      <span class="lang-badge">বাংলা &mdash; অনুশীলনী প্রশ্ন ৮</span>
+      <div class="meta-tag">একক-সঠিক MCQ | স্তর: মধ্যম</div>
+      <p>\(x &gt; 0\)-এর জন্য \(y = \tan^{-1}\left(\frac{\sqrt{1 + x^2} - 1}{x}\right)\)-এর \(x\)-এর সাপেক্ষে অন্তরকলজ হলো:</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{1}{1 + x^2}\)</li>
+        <li>(B) \(\frac{1}{2(1 + x^2)}\)</li>
+        <li>(C) \(-\frac{1}{2(1 + x^2)}\)</li>
+        <li>(D) \(\frac{2}{1 + x^2}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \(\frac{1}{2(1 + x^2)}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> \(x &gt; 0\) হওয়ায় \(x = \tan\theta\) ধরি, যেখানে \(\theta \in \left(0, \frac{\pi}{2}\right)\)। তাহলে \(\sqrt{1 + x^2} = \sec\theta\), এবং:
+        \[ \frac{\sqrt{1 + x^2} - 1}{x} = \frac{\sec\theta - 1}{\tan\theta} = \frac{1 - \cos\theta}{\sin\theta} = \frac{2\sin^2(\theta/2)}{2\sin(\theta/2)\cos(\theta/2)} = \tan\left(\frac{\theta}{2}\right) \]
+        যেহেতু \(\frac{\theta}{2} \in \left(0, \frac{\pi}{4}\right)\), তাই \(y = \frac{\theta}{2} = \frac{1}{2}\tan^{-1} x\)। অন্তরকলন করে পাই \(\frac{dy}{dx} = \frac{1}{2(1 + x^2)}\)।
+      </div>
+    </article>
+
+    <!-- Question q9 -->
+    <article class="question-card lang-en" lang="en" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="lang-badge">English &mdash; Practice Question 9</span>
+      <div class="meta-tag">Single-Correct MCQ | Difficulty: Hard</div>
+      <p>Let \(f(x) = x^3 + 3x + 2\) for \(x \in \mathbb{R}\), and let \(g = f^{-1}\) be its inverse function. What is \(g'(6)\)?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{1}{3}\)</li>
+        <li>(B) \(\frac{1}{6}\)</li>
+        <li>(C) \(\frac{1}{15}\)</li>
+        <li>(D) \(\frac{1}{12}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\frac{1}{6}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since \(f'(x) = 3x^2 + 3 &gt; 0\) for all \(x \in \mathbb{R}\), \(f\) is strictly increasing and invertible. By inspection, \(f(1) = 1^3 + 3(1) + 2 = 6\), so \(g(6) = 1\). Using the inverse function derivative formula:
+        \[ g'(6) = \frac{1}{f'(g(6))} = \frac{1}{f'(1)} = \frac{1}{3(1)^2 + 3} = \frac{1}{6} \]
+      </div>
+    </article>
+
+    <article class="question-card lang-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="bengali" data-syllabus-items="3">
+      <span class="lang-badge">বাংলা &mdash; অনুশীলনী প্রশ্ন ৯</span>
+      <div class="meta-tag">একক-সঠিক MCQ | স্তর: কঠিন</div>
+      <p>\(x \in \mathbb{R}\)-এর জন্য \(f(x) = x^3 + 3x + 2\) এবং এর বিপরীত অপেক্ষক \(g = f^{-1}\)। তবে \(g'(6)\)-এর মান কত?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{1}{3}\)</li>
+        <li>(B) \(\frac{1}{6}\)</li>
+        <li>(C) \(\frac{1}{15}\)</li>
+        <li>(D) \(\frac{1}{12}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \(\frac{1}{6}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> যেহেতু সকল \(x \in \mathbb{R}\)-এর জন্য \(f'(x) = 3x^2 + 3 &gt; 0\), তাই \(f\) একমুখী বর্ধিষ্ণু ও বিপরীতযোগ্য। লক্ষ করলে দেখা যায় \(f(1) = 1^3 + 3(1) + 2 = 6\), অর্থাৎ \(g(6) = 1\)। বিপরীত অপেক্ষকের অন্তরকলজের সূত্রানুসারে:
+        \[ g'(6) = \frac{1}{f'(g(6))} = \frac{1}{f'(1)} = \frac{1}{3(1)^2 + 3} = \frac{1}{6} \]
+      </div>
+    </article>
+
+    <!-- Question q10 -->
+    <article class="question-card lang-en" lang="en" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="lang-badge">English &mdash; Practice Question 10</span>
+      <div class="meta-tag">Numerical-Answer Question | Difficulty: Medium</div>
+      <p>If \(y = x^{x^2}\) for \(x &gt; 0\), find the exact integer value of \(\left.\frac{dy}{dx}\right|_{x = 1}\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(1\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Taking the natural logarithm on both sides gives \(\ln y = x^2 \ln x\). Differentiating with respect to \(x\):
+        \[ \frac{1}{y}\frac{dy}{dx} = 2x \ln x + x^2 \cdot \frac{1}{x} = 2x \ln x + x \]
+        At \(x = 1\), we have \(y(1) = 1^{1^2} = 1\) and \(\ln 1 = 0\), so \(\left.\frac{dy}{dx}\right|_{x=1} = 1 \cdot (0 + 1) = 1\).
+      </div>
+    </article>
+
+    <article class="question-card lang-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="bengali" data-syllabus-items="3">
+      <span class="lang-badge">বাংলা &mdash; অনুশীলনী প্রশ্ন ১০</span>
+      <div class="meta-tag">সংখ্যাভিত্তিক উত্তর (Numerical) | স্তর: মধ্যম</div>
+      <p>\(x &gt; 0\)-এর জন্য \(y = x^{x^2}\) হলে, \(\left.\frac{dy}{dx}\right|_{x = 1}\)-এর সঠিক পূর্ণসংখ্যা মান নির্ণয় করুন।</p>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: \(1\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> উভয় পক্ষে স্বাভাবিক লগারিদম নিয়ে পাই \(\ln y = x^2 \ln x\)। \(x\)-এর সাপেক্ষে অন্তরকলন করে:
+        \[ \frac{1}{y}\frac{dy}{dx} = 2x \ln x + x^2 \cdot \frac{1}{x} = 2x \ln x + x \]
+        \(x = 1\) বিন্দুতে \(y(1) = 1^{1^2} = 1\) এবং \(\ln 1 = 0\), সুতরাং \(\left.\frac{dy}{dx}\right|_{x=1} = 1 \cdot (0 + 1) = 1\)।
+      </div>
+    </article>
+
+    <!-- Question q11 -->
+    <article class="question-card lang-en" lang="en" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="lang-badge">English &mdash; Practice Question 11</span>
+      <div class="meta-tag">Single-Correct MCQ | Difficulty: Hard</div>
+      <p>If \(y = \sin^{-1}\left(\frac{2x}{1 + x^2}\right)\) for \(x &gt; 1\), then \(\frac{dy}{dx}\) equals:</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{2}{1 + x^2}\)</li>
+        <li>(B) \(-\frac{2}{1 + x^2}\)</li>
+        <li>(C) \(\frac{1}{1 + x^2}\)</li>
+        <li>(D) \(-\frac{1}{1 + x^2}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(-\frac{2}{1 + x^2}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(x = \tan\theta\). Since \(x &gt; 1\), we have \(\theta \in \left(\frac{\pi}{4}, \frac{\pi}{2}\right)\), which implies \(2\theta \in \left(\frac{\pi}{2}, \pi\right)\). Because \(2\theta\) lies outside \(\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]\), we must use \(\sin^{-1}(\sin 2\theta) = \pi - 2\theta\):
+        \[ y = \pi - 2\tan^{-1} x \implies \frac{dy}{dx} = -\frac{2}{1 + x^2} \]
+      </div>
+    </article>
+
+    <article class="question-card lang-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="bengali" data-syllabus-items="3">
+      <span class="lang-badge">বাংলা &mdash; অনুশীলনী প্রশ্ন ১১</span>
+      <div class="meta-tag">একক-সঠিক MCQ | স্তর: কঠিন</div>
+      <p>\(x &gt; 1\)-এর জন্য \(y = \sin^{-1}\left(\frac{2x}{1 + x^2}\right)\) হলে, \(\frac{dy}{dx}\)-এর মান হবে:</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{2}{1 + x^2}\)</li>
+        <li>(B) \(-\frac{2}{1 + x^2}\)</li>
+        <li>(C) \(\frac{1}{1 + x^2}\)</li>
+        <li>(D) \(-\frac{1}{1 + x^2}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \(-\frac{2}{1 + x^2}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> ধরি \(x = \tan\theta\)। যেহেতু \(x &gt; 1\), তাই \(\theta \in \left(\frac{\pi}{4}, \frac{\pi}{2}\right)\), ফলে \(2\theta \in \left(\frac{\pi}{2}, \pi\right)\)। যেহেতু \(2\theta\) মুখ্য শাখা \(\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]\)-এর বাইরে, তাই \(\sin^{-1}(\sin 2\theta) = \pi - 2\theta\):
+        \[ y = \pi - 2\tan^{-1} x \implies \frac{dy}{dx} = -\frac{2}{1 + x^2} \]
+      </div>
+    </article>
+
+    <!-- Question q12 -->
+    <article class="question-card lang-en" lang="en" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="lang-badge">English &mdash; Practice Question 12</span>
+      <div class="meta-tag">Single-Correct MCQ | Difficulty: Easy</div>
+      <p>For the curve \(x^2 + 3xy + y^2 = 5\), the value of \(\frac{dy}{dx}\) at the point \((1, 1)\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(-1\)</li>
+        <li>(B) \(1\)</li>
+        <li>(C) \(-\frac{2}{5}\)</li>
+        <li>(D) \(-\frac{5}{2}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(-1\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Differentiating both sides with respect to \(x\):
+        \[ 2x + 3\left(y + x\frac{dy}{dx}\right) + 2y\frac{dy}{dx} = 0 \]
+        Substituting \(x = 1, y = 1\): \(2(1) + 3(1) + (3(1) + 2(1))\frac{dy}{dx} = 0 \implies 5 + 5\frac{dy}{dx} = 0 \implies \frac{dy}{dx} = -1\).
+      </div>
+    </article>
+
+    <article class="question-card lang-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="bengali" data-syllabus-items="4">
+      <span class="lang-badge">বাংলা &mdash; অনুশীলনী প্রশ্ন ১২</span>
+      <div class="meta-tag">একক-সঠিক MCQ | স্তর: সহজ</div>
+      <p>\(x^2 + 3xy + y^2 = 5\) বক্ররেখার \((1, 1)\) বিন্দুতে \(\frac{dy}{dx}\)-এর মান হলো:</p>
+      <ul class="options-list">
+        <li>(A) \(-1\)</li>
+        <li>(B) \(1\)</li>
+        <li>(C) \(-\frac{2}{5}\)</li>
+        <li>(D) \(-\frac{5}{2}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (A) \(-1\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> উভয় পক্ষকে \(x\)-এর সাপেক্ষে অন্তরকলন করে পাই:
+        \[ 2x + 3\left(y + x\frac{dy}{dx}\right) + 2y\frac{dy}{dx} = 0 \]
+        \(x = 1, y = 1\) বসিয়ে পাই: \(2(1) + 3(1) + (3(1) + 2(1))\frac{dy}{dx} = 0 \implies 5 + 5\frac{dy}{dx} = 0 \implies \frac{dy}{dx} = -1\)।
+      </div>
+    </article>
+
+    <!-- Question q13 -->
+    <article class="question-card lang-en" lang="en" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="lang-badge">English &mdash; Practice Question 13</span>
+      <div class="meta-tag">Single-Correct MCQ | Difficulty: Medium</div>
+      <p>If \(y = e^{2x}\cos(3x)\), then \(\frac{d^2y}{dx^2} - 4\frac{dy}{dx} + 13y\) is equal to:</p>
+      <ul class="options-list">
+        <li>(A) \(0\)</li>
+        <li>(B) \(9e^{2x}\cos(3x)\)</li>
+        <li>(C) \(-6e^{2x}\sin(3x)\)</li>
+        <li>(D) \(13y\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(0\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Differentiating once gives \(y' = 2e^{2x}\cos(3x) - 3e^{2x}\sin(3x) = 2y - 3e^{2x}\sin(3x)\), so \(y' - 2y = -3e^{2x}\sin(3x)\). Differentiating again:
+        \[ y'' - 2y' = -6e^{2x}\sin(3x) - 9e^{2x}\cos(3x) = 2(y' - 2y) - 9y \]
+        Rearranging yields \(y'' - 4y' + 13y = 0\).
+      </div>
+    </article>
+
+    <article class="question-card lang-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="bengali" data-syllabus-items="4">
+      <span class="lang-badge">বাংলা &mdash; অনুশীলনী প্রশ্ন ১৩</span>
+      <div class="meta-tag">একক-সঠিক MCQ | স্তর: মধ্যম</div>
+      <p>যদি \(y = e^{2x}\cos(3x)\) হয়, তবে \(\frac{d^2y}{dx^2} - 4\frac{dy}{dx} + 13y\)-এর মান হবে:</p>
+      <ul class="options-list">
+        <li>(A) \(0\)</li>
+        <li>(B) \(9e^{2x}\cos(3x)\)</li>
+        <li>(C) \(-6e^{2x}\sin(3x)\)</li>
+        <li>(D) \(13y\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (A) \(0\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> প্রথমবার অন্তরকলন করে পাই \(y' = 2e^{2x}\cos(3x) - 3e^{2x}\sin(3x) = 2y - 3e^{2x}\sin(3x)\), অর্থাৎ \(y' - 2y = -3e^{2x}\sin(3x)\)। আবার অন্তরকলন করে পাই:
+        \[ y'' - 2y' = -6e^{2x}\sin(3x) - 9e^{2x}\cos(3x) = 2(y' - 2y) - 9y \]
+        পক্ষান্তর করে পাই \(y'' - 4y' + 13y = 0\)।
+      </div>
+    </article>
+
+    <!-- Question q14 -->
+    <article class="question-card lang-en" lang="en" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="lang-badge">English &mdash; Practice Question 14</span>
+      <div class="meta-tag">Numerical-Answer Question | Difficulty: Hard</div>
+      <p>A curve is given parametrically by \(x = t^2 + 1\) and \(y = t^3 - 3t\) (\(t &gt; 0\)). Find the exact integer value of \(4\left.\frac{d^2y}{dx^2}\right|_{t = 1}\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(6\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> We have \(\frac{dx}{dt} = 2t\) and \(\frac{dy}{dt} = 3t^2 - 3\). Thus:
+        \[ \frac{dy}{dx} = \frac{3t^2 - 3}{2t} = \frac{3}{2}\left(t - t^{-1}\right) \]
+        Differentiating with respect to \(x\):
+        \[ \frac{d^2y}{dx^2} = \frac{\frac{d}{dt}\left(\frac{dy}{dx}\right)}{dx/dt} = \frac{\frac{3}{2}(1 + t^{-2})}{2t} = \frac{3(t^2 + 1)}{4t^3} \]
+        At \(t = 1\), \(\left.\frac{d^2y}{dx^2}\right|_{t=1} = \frac{3(2)}{4(1)} = \frac{3}{2}\), so \(4\left.\frac{d^2y}{dx^2}\right|_{t=1} = 6\).
+      </div>
+    </article>
+
+    <article class="question-card lang-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="bengali" data-syllabus-items="4">
+      <span class="lang-badge">বাংলা &mdash; অনুশীলনী প্রশ্ন ১৪</span>
+      <div class="meta-tag">সংখ্যাভিত্তিক উত্তর (Numerical) | স্তর: কঠিন</div>
+      <p>একটি বক্ররেখার প্যারামেট্রিক সমীকরণ \(x = t^2 + 1\) এবং \(y = t^3 - 3t\) (\(t &gt; 0\))। \(4\left.\frac{d^2y}{dx^2}\right|_{t = 1}\)-এর সঠিক পূর্ণসংখ্যা মান নির্ণয় করুন।</p>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: \(6\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> এখানে \(\frac{dx}{dt} = 2t\) এবং \(\frac{dy}{dt} = 3t^2 - 3\)। সুতরাং:
+        \[ \frac{dy}{dx} = \frac{3t^2 - 3}{2t} = \frac{3}{2}\left(t - t^{-1}\right) \]
+        \(x\)-এর সাপেক্ষে অন্তরকলন করে পাই:
+        \[ \frac{d^2y}{dx^2} = \frac{\frac{d}{dt}\left(\frac{dy}{dx}\right)}{dx/dt} = \frac{\frac{3}{2}(1 + t^{-2})}{2t} = \frac{3(t^2 + 1)}{4t^3} \]
+        \(t = 1\) বিন্দুতে \(\left.\frac{d^2y}{dx^2}\right|_{t=1} = \frac{3(2)}{4(1)} = \frac{3}{2}\), অতএব \(4\left.\frac{d^2y}{dx^2}\right|_{t=1} = 6\)।
+      </div>
+    </article>
+
+    <!-- Question q15 -->
+    <article class="question-card lang-en" lang="en" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="1,3">
+      <span class="lang-badge">English &mdash; Practice Question 15</span>
+      <div class="meta-tag">Single-Correct MCQ | Difficulty: Hard</div>
+      <p>Let \(f(x) = |x|\sin(x^2) + e^{|x|}\). At \(x = 0\), which of the following statements is true?</p>
+      <ul class="options-list">
+        <li>(A) \(f\) is continuous and differentiable at \(x = 0\)</li>
+        <li>(B) \(f\) is continuous at \(x = 0\), but not differentiable at \(x = 0\)</li>
+        <li>(C) \(f\) is neither continuous nor differentiable at \(x = 0\)</li>
+        <li>(D) \(f'(0^+) = 1\) and \(f'(0^-) = 1\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(f\) is continuous at \(x = 0\), but not differentiable at \(x = 0\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since \(|x|\), \(\sin(x^2)\), and \(e^{|x|}\) are continuous at \(x = 0\), \(f\) is continuous at \(x = 0\) with \(f(0) = 1\). Now check differentiability at \(x = 0\):
+        \[ f'(0^+) = \lim_{h \to 0^+} \frac{h\sin(h^2) + e^h - 1}{h} = \lim_{h \to 0^+} \left(\sin(h^2) + \frac{e^h - 1}{h}\right) = 0 + 1 = 1 \]
+        \[ f'(0^-) = \lim_{h \to 0^+} \frac{h\sin(h^2) + e^h - 1}{-h} = \lim_{h \to 0^+} \left(-\sin(h^2) - \frac{e^h - 1}{h}\right) = 0 - 1 = -1 \]
+        Since \(f'(0^+) \neq f'(0^-)\), \(f\) is continuous but not differentiable at \(x = 0\).
+      </div>
+    </article>
+
+    <article class="question-card lang-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="bengali" data-syllabus-items="1,3">
+      <span class="lang-badge">বাংলা &mdash; অনুশীলনী প্রশ্ন ১৫</span>
+      <div class="meta-tag">একক-সঠিক MCQ | স্তর: কঠিন</div>
+      <p>ধরা যাক \(f(x) = |x|\sin(x^2) + e^{|x|}\)। \(x = 0\) বিন্দুতে নিচের কোন বিবৃতিটি সত্য?</p>
+      <ul class="options-list">
+        <li>(A) \(f\) অপেক্ষকটি \(x = 0\)-তে সন্তত ও অন্তরকলনযোগ্য</li>
+        <li>(B) \(f\) অপেক্ষকটি \(x = 0\)-তে সন্তত, কিন্তু অন্তরকলনযোগ্য নয়</li>
+        <li>(C) \(f\) অপেক্ষকটি \(x = 0\)-তে সন্ততও নয়, অন্তরকলনযোগ্যও নয়</li>
+        <li>(D) \(f'(0^+) = 1\) এবং \(f'(0^-) = 1\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \(f\) অপেক্ষকটি \(x = 0\)-তে সন্তত, কিন্তু অন্তরকলনযোগ্য নয়</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> যেহেতু \(|x|\), \(\sin(x^2)\) এবং \(e^{|x|}\) প্রত্যেকেই \(x = 0\)-তে সন্তত, তাই \(f\) অপেক্ষকটি \(x = 0\)-তে সন্তত এবং \(f(0) = 1\)। এখন অন্তরকলনযোগ্যতা যাচাই করি:
+        \[ f'(0^+) = \lim_{h \to 0^+} \frac{h\sin(h^2) + e^h - 1}{h} = \lim_{h \to 0^+} \left(\sin(h^2) + \frac{e^h - 1}{h}\right) = 0 + 1 = 1 \]
+        \[ f'(0^-) = \lim_{h \to 0^+} \frac{h\sin(h^2) + e^h - 1}{-h} = \lim_{h \to 0^+} \left(-\sin(h^2) - \frac{e^h - 1}{h}\right) = 0 - 1 = -1 \]
+        যেহেতু \(f'(0^+) \neq f'(0^-)\), তাই \(f\) সন্তত কিন্তু \(x = 0\)-তে অন্তরকলনযোগ্য নয়।
+      </div>
+    </article>
+
+    <!-- Question q16 -->
+    <article class="question-card lang-en" lang="en" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="english" data-syllabus-items="2,4">
+      <span class="lang-badge">English &mdash; Practice Question 16</span>
+      <div class="meta-tag">Numerical-Answer Question | Difficulty: Medium</div>
+      <p>Let \(y = \frac{x}{x + 1}\) for \(x \neq -1\). Find the exact integer value of \(\left|\left.\frac{d^2y}{dx^2}\right|_{x = 0}\right|\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(2\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> By the Quotient Rule (or rewriting \(y = 1 - \frac{1}{x + 1}\)):
+        \[ \frac{dy}{dx} = \frac{(1)(x + 1) - x(1)}{(x + 1)^2} = (x + 1)^{-2} \]
+        Differentiating a second time:
+        \[ \frac{d^2y}{dx^2} = -2(x + 1)^{-3} \]
+        At \(x = 0\), \(\left.\frac{d^2y}{dx^2}\right|_{x=0} = -2\), so \(\left|\left.\frac{d^2y}{dx^2}\right|_{x=0}\right| = 2\).
+      </div>
+    </article>
+
+    <article class="question-card lang-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="bengali" data-syllabus-items="2,4">
+      <span class="lang-badge">বাংলা &mdash; অনুশীলনী প্রশ্ন ১৬</span>
+      <div class="meta-tag">সংখ্যাভিত্তিক উত্তর (Numerical) | স্তর: মধ্যম</div>
+      <p>\(x \neq -1\)-এর জন্য \(y = \frac{x}{x + 1}\) হলে, \(\left|\left.\frac{d^2y}{dx^2}\right|_{x = 0}\right|\)-এর সঠিক পূর্ণসংখ্যা মান নির্ণয় করুন।</p>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: \(2\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> ভাগফলের নিয়ম অনুসারে (অথবা \(y = 1 - \frac{1}{x + 1}\) লিখে):
+        \[ \frac{dy}{dx} = \frac{(1)(x + 1) - x(1)}{(x + 1)^2} = (x + 1)^{-2} \]
+        দ্বিতীয়বার অন্তরকলন করে পাই:
+        \[ \frac{d^2y}{dx^2} = -2(x + 1)^{-3} \]
+        \(x = 0\) বিন্দুতে \(\left.\frac{d^2y}{dx^2}\right|_{x=0} = -2\), সুতরাং \(\left|\left.\frac{d^2y}{dx^2}\right|_{x=0}\right| = 2\)।
+      </div>
+    </article>
+
+    <!-- ==================== SECTION 7: COMMON PITFALLS & REVISION RECAP ==================== -->
+    <h2>7. Common Pitfalls &amp; Concise Revision Recap / সাধারণ ভুল ও সংক্ষিপ্ত পুনরালোচনা</h2>
+
+    <section class="lang-en" lang="en">
+      <span class="lang-badge">English &mdash; Revision Recap</span>
+      <ul>
+        <li><strong>Limits &amp; Continuity:</strong> Existence of \(\lim_{x \to a} f(x)\) requires LHL \(=\) RHL \(\in \mathbb{R}\); continuity additionally requires this limit to equal \(f(a)\).</li>
+        <li><strong>Differentiability:</strong> Differentiability implies continuity, never the reverse. Always check continuity before comparing LHD and RHD of piecewise functions.</li>
+        <li><strong>Angles &amp; Domains:</strong> Trigonometric derivative formulas require radians. Inverse trigonometric simplifications depend strictly on the principal-value branch and input domain.</li>
+        <li><strong>Logarithmic Differentiation:</strong> Never apply \(\ln\) across a sum \(u + v\); differentiate \(u\) and \(v\) separately and add.</li>
+        <li><strong>Parametric Second Derivative:</strong> Always use \(\frac{d^2y}{dx^2} = \frac{d(dy/dx)/dt}{dx/dt}\), never \(\frac{d^2y/dt^2}{d^2x/dt^2}\).</li>
+      </ul>
+    </section>
+
+    <section class="lang-bn" lang="bn">
+      <span class="lang-badge">বাংলা &mdash; সংক্ষিপ্ত পুনরালোচনা</span>
+      <ul>
+        <li><strong>সীমা ও সন্ততা:</strong> \(\lim_{x \to a} f(x)\) বিদ্যমান হওয়ার জন্য LHL \(=\) RHL \(\in \mathbb{R}\) প্রয়োজন; সন্ততার জন্য এই সীমা \(f(a)\)-এর সমান হতে হবে।</li>
+        <li><strong>অন্তরকলনযোগ্যতা:</strong> অন্তরকলনযোগ্যতা সন্ততা নির্দেশ করে, কিন্তু বিপরীতটি সত্য নয়। খণ্ডিত অপেক্ষকের LHD ও RHD তুলনা করার আগে অবশ্যই সন্ততা যাচাই করুন।</li>
+        <li><strong>কোণ ও ক্ষেত্র:</strong> ত্রিকোণমিতিক অন্তরকলজের সূত্রে কোণ অবশ্যই রেডিয়ানে হতে হবে। বিপরীত ত্রিকোণমিতিক সরলীকরণে মুখ্য মান শাখা ও ক্ষেত্র পরীক্ষা করা জরুরি।</li>
+        <li><strong>লগারিদমিক অন্তরকলন:</strong> \(u + v\) আকারের যোগফলে সরাসরি \(\ln\) নেবেন না; \(u\) ও \(v\)-কে আলাদাভাবে অন্তরকলন করে যোগ করুন।</li>
+        <li><strong>প্যারামেট্রিক দ্বিতীয় অন্তরকলজ:</strong> সর্বদা \(\frac{d^2y}{dx^2} = \frac{d(dy/dx)/dt}{dx/dt}\) ব্যবহার করুন, কখনোই \(\frac{d^2y/dt^2}{d^2x/dt^2}\) নয়।</li>
+      </ul>
+    </section>
+
+    <!-- ==================== SECTION 8: SYLLABUS COVERAGE CHECKLIST ==================== -->
+    <h2>8. Syllabus Coverage Checklist / পাঠ্যক্রম সম্পূর্ণতা তালিকা</h2>
+
+    <section class="lang-en" lang="en">
+      <span class="lang-badge">English &mdash; Coverage Checklist</span>
+      <table>
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Concept</th>
+            <th>Teaching Section / ID</th>
+            <th>Worked Examples</th>
+            <th>Practice Questions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Limits of functions</td>
+            <td>Section 1 (c1)</td>
+            <td>e1, e2</td>
+            <td>q1, q4</td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>Continuity of functions</td>
+            <td>Section 1 (c2)</td>
+            <td>e1, e2</td>
+            <td>q1, q2, q3, q4, q15</td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>Differentiability of functions</td>
+            <td>Section 1 (c3)</td>
+            <td>e1, e2</td>
+            <td>q2, q3, q15</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Sum &amp; difference rules</td>
+            <td>Section 2 (c4)</td>
+            <td>e3, e6</td>
+            <td>q6, q16</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Product rule</td>
+            <td>Section 2 (c4)</td>
+            <td>e3</td>
+            <td>q6</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Quotient rule</td>
+            <td>Section 2 (c4)</td>
+            <td>e3</td>
+            <td>q5, q16</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Trigonometric &amp; inverse trigonometric derivatives</td>
+            <td>Section 3 (c6)</td>
+            <td>e3, e4, e5</td>
+            <td>q7, q8, q11, q15</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Logarithmic &amp; exponential derivatives</td>
+            <td>Section 3 (c7)</td>
+            <td>e4, e6</td>
+            <td>q7, q10, q15</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Composite functions (Chain Rule)</td>
+            <td>Section 3 (c5)</td>
+            <td>e4, e5, e6</td>
+            <td>q7, q8, q9, q10, q11, q15</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Implicit differentiation</td>
+            <td>Section 4 (c8)</td>
+            <td>e7</td>
+            <td>q12</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Derivatives up to order two (explicit &amp; parametric)</td>
+            <td>Section 4 (c8, c9)</td>
+            <td>e8</td>
+            <td>q13, q14, q16</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="lang-bn" lang="bn">
+      <span class="lang-badge">বাংলা &mdash; পাঠ্যক্রম সম্পূর্ণতা তালিকা</span>
+      <table>
+        <thead>
+          <tr>
+            <th>ক্রম</th>
+            <th>ধারণা</th>
+            <th>পাঠ্যাংশ / আইডি</th>
+            <th>সমাধানকৃত উদাহরণ</th>
+            <th>অনুশীলনী প্রশ্ন</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>১</td>
+            <td>অপেক্ষকের সীমা</td>
+            <td>অধ্যায় ১ (c1)</td>
+            <td>e1, e2</td>
+            <td>q1, q4</td>
+          </tr>
+          <tr>
+            <td>১</td>
+            <td>অপেক্ষকের সন্ততা</td>
+            <td>অধ্যায় ১ (c2)</td>
+            <td>e1, e2</td>
+            <td>q1, q2, q3, q4, q15</td>
+          </tr>
+          <tr>
+            <td>১</td>
+            <td>অপেক্ষকের অন্তরকলনযোগ্যতা</td>
+            <td>অধ্যায় ১ (c3)</td>
+            <td>e1, e2</td>
+            <td>q2, q3, q15</td>
+          </tr>
+          <tr>
+            <td>২</td>
+            <td>যোগফল ও বিয়োগফলের নিয়ম</td>
+            <td>অধ্যায় ২ (c4)</td>
+            <td>e3, e6</td>
+            <td>q6, q16</td>
+          </tr>
+          <tr>
+            <td>২</td>
+            <td>গুণফলের নিয়ম</td>
+            <td>অধ্যায় ২ (c4)</td>
+            <td>e3</td>
+            <td>q6</td>
+          </tr>
+          <tr>
+            <td>২</td>
+            <td>ভাগফলের নিয়ম</td>
+            <td>অধ্যায় ২ (c4)</td>
+            <td>e3</td>
+            <td>q5, q16</td>
+          </tr>
+          <tr>
+            <td>৩</td>
+            <td>ত্রিকোণমিতিক ও বিপরীত ত্রিকোণমিতিক অন্তরকলজ</td>
+            <td>অধ্যায় ৩ (c6)</td>
+            <td>e3, e4, e5</td>
+            <td>q7, q8, q11, q15</td>
+          </tr>
+          <tr>
+            <td>৩</td>
+            <td>লগারিদমিক ও সূচকীয় অন্তরকলজ</td>
+            <td>অধ্যায় ৩ (c7)</td>
+            <td>e4, e6</td>
+            <td>q7, q10, q15</td>
+          </tr>
+          <tr>
+            <td>৩</td>
+            <td>যৌগিক অপেক্ষক (শৃঙ্খল নিয়ম)</td>
+            <td>অধ্যায় ৩ (c5)</td>
+            <td>e4, e5, e6</td>
+            <td>q7, q8, q9, q10, q11, q15</td>
+          </tr>
+          <tr>
+            <td>৪</td>
+            <td>অব্যক্ত অপেক্ষকের অন্তরকলন</td>
+            <td>অধ্যায় ৪ (c8)</td>
+            <td>e7</td>
+            <td>q12</td>
+          </tr>
+          <tr>
+            <td>৪</td>
+            <td>দ্বিতীয় ক্রম পর্যন্ত অন্তরকলজ (ব্যক্ত ও প্যারামেট্রিক)</td>
+            <td>অধ্যায় ৪ (c8, c9)</td>
+            <td>e8</td>
+            <td>q13, q14, q16</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </div>
+</body>
+</html>

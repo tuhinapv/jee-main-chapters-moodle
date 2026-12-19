@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oscillations — JEE Main Physics Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --ink: #1E293B;
+      --muted: #475569;
+      --primary: #2563EB;
+      --teal: #0D9488;
+      --amber: #B45309;
+      --surface: #F8FAFC;
+      --card: #FFFFFF;
+      --border: #CBD5E1;
+      --accent-bg: #EFF6FF;
+      --teal-bg: #F0FDFA;
+      --amber-bg: #FFFBEB;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background-color: var(--surface);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    .page-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 22px 48px;
+      background-color: var(--card);
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 18px;
+      margin-bottom: 28px;
+    }
+
+    .exam-badge {
+      display: inline-block;
+      background-color: var(--accent-bg);
+      color: var(--primary);
+      border: 1px solid #BFDBFE;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: 4px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.2;
+      margin: 6px 0 10px;
+      color: var(--ink);
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      color: var(--primary);
+      border-bottom: 2px solid #E2E8F0;
+      padding-bottom: 6px;
+      margin-top: 34px;
+      margin-bottom: 16px;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      color: var(--ink);
+      margin-top: 20px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    ul, ol {
+      margin: 0 0 14px;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .overview-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin-bottom: 24px;
+    }
+
+    .concept-block {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 22px;
+      margin-bottom: 24px;
+    }
+
+    .concept-block h2 {
+      margin-top: 0;
+    }
+
+    .formula-card {
+      background-color: var(--accent-bg);
+      border: 1px solid #BFDBFE;
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      max-width: 100%;
+    }
+
+    .note-box {
+      background-color: var(--teal-bg);
+      border: 1px solid #99F6E4;
+      border-left: 4px solid var(--teal);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+    }
+
+    .pitfall-box {
+      background-color: var(--amber-bg);
+      border: 1px solid #FDE68A;
+      border-left: 4px solid var(--amber);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+    }
+
+    figure.diagram-figure {
+      margin: 18px auto;
+      padding: 12px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      max-width: 100%;
+      text-align: center;
+    }
+
+    figure.diagram-figure svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 680px;
+      width: 100%;
+      height: auto;
+    }
+
+    figcaption {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .example-card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: 6px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+
+    .example-card h3 {
+      margin-top: 0;
+      color: var(--teal);
+    }
+
+    .question-card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+
+    .question-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #E2E8F0;
+      padding-bottom: 6px;
+    }
+
+    .question-title {
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 1.05rem;
+    }
+
+    .question-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 4px;
+      margin: 10px 0 14px;
+    }
+
+    .options-list li {
+      margin-bottom: 6px;
+    }
+
+    .answer-box {
+      background-color: var(--accent-bg);
+      border: 1px solid #BFDBFE;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .solution-box {
+      background-color: var(--surface);
+      border: 1px solid #E2E8F0;
+      border-radius: 4px;
+      padding: 12px 14px;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 20px;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+
+    th {
+      background-color: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    @media print {
+      body {
+        background-color: #FFFFFF;
+        font-size: 11pt;
+        line-height: 1.5;
+      }
+
+      .page-wrap {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+
+      .concept-block,
+      .example-card,
+      .question-card,
+      figure.diagram-figure,
+      .formula-card,
+      .note-box,
+      .pitfall-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      table {
+        break-inside: auto;
+      }
+
+      tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="page-wrap">
+    <header class="doc-header">
+      <div class="exam-badge">JEE Main Physics</div>
+      <h1>Oscillations</h1>
+      <p><strong>Exam Context:</strong> Oscillations form a core mechanics topic in JEE Main, bridging Newton's laws, energy conservation, and wave motion. Questions frequently test model selection (spring-block systems, pendulums, energy partitioning, and phasor-based timing) and multi-step reasoning under constraints.</p>
+    </header>
+
+    <section class="overview-box">
+      <h2 style="margin-top:0; border-bottom:none; padding-bottom:0;">Learning Objectives and Prerequisites</h2>
+      <p>After studying this tutorial, you should be able to:</p>
+      <ul>
+        <li>Distinguish periodic, oscillatory, and simple harmonic motions using displacement-time functions and differential equations.</li>
+        <li>Relate time period, frequency, angular frequency, amplitude, and phase, and use the circular-motion (phasor) analogy to compute velocities, accelerations, and travel times.</li>
+        <li>Analyze horizontal and vertical spring-block systems, equivalent force constants for series, parallel, and cut springs.</li>
+        <li>Compute kinetic, potential, and total mechanical energy in S.H.M. as functions of displacement and time.</li>
+        <li>Derive the time period of a simple pendulum under the small-angle approximation and adapt it for accelerating reference frames.</li>
+      </ul>
+      <p><strong>Prerequisites (assumed known):</strong> Kinematics of one-dimensional motion, Newton's second law, Hooke's law for an ideal spring, conservation of mechanical energy, and basic differentiation of sine and cosine functions.</p>
+    </section>
+
+    <!-- CONCEPT 1 -->
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+      <h2>1. Periodic Motion, Time Period, and Frequency</h2>
+      <p>A motion is called <strong>periodic</strong> if a body repeats its exact state of motion—position, velocity, and acceleration—after equal intervals of time. Examples include a planet orbiting the Sun, the hands of a clock, and a vibrating tuning fork.</p>
+      <p>A motion is called <strong>oscillatory</strong> (or vibratory) if the body moves back and forth repeatedly about a fixed <em>stable equilibrium position</em>. Every oscillatory motion is periodic (if friction and damping are absent), but not every periodic motion is oscillatory. For instance, uniform circular motion is periodic because the particle returns to the same state every revolution, yet it does not oscillate back and forth about an equilibrium point.</p>
+
+      <h3>Key Definitions and Units</h3>
+      <ul>
+        <li><strong>Time Period (\(T\)):</strong> The smallest positive time interval after which the motion repeats itself identically. Its SI unit is the second (\(\mathrm{s}\)).</li>
+        <li><strong>Frequency (\(f\) or \(\nu\)):</strong> The number of complete cycles or oscillations executed per unit time:
+          \[f = \frac{1}{T}\]
+          Its SI unit is hertz (\(\mathrm{Hz}\)), where \(1\;\mathrm{Hz} = 1\;\mathrm{s^{-1}}\).</li>
+        <li><strong>Angular Frequency (\(\omega\)):</strong> The rate of change of phase angle with respect to time:
+          \[\omega = \frac{2\pi}{T} = 2\pi f\]
+          Its SI unit is radians per second (\(\mathrm{rad\,s^{-1}}\)).</li>
+      </ul>
+
+      <div class="pitfall-box">
+        <strong>Common Misconception:</strong> Students sometimes confuse frequency \(f\) (cycles per second) with angular frequency \(\omega\) (radians per second). Always check whether a problem states "frequency in \(\mathrm{Hz}\)" or "angular frequency in \(\mathrm{rad\,s^{-1}}\)" before substituting into \(T = 1/f\) or \(T = 2\pi/\omega\).
+      </div>
+    </section>
+
+    <!-- CONCEPT 2 -->
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="1">
+      <h2>2. Displacement as a Function of Time and Periodic Functions</h2>
+      <p>In one-dimensional oscillatory motion, the physical quantity that varies periodically—such as linear displacement \(x(t)\) from equilibrium or angular displacement \(\theta(t)\)—is described as a function of time \(t\). A function \(y(t)\) is mathematically <strong>periodic</strong> with period \(T\) if:</p>
+      \[y(t + T) = y(t) \quad \text{for all } t\]
+      <p>The fundamental (or principal) time period is the smallest positive value of \(T\) satisfying this identity.</p>
+
+      <h3>Harmonic vs. Non-Harmonic Periodic Functions</h3>
+      <ul>
+        <li><strong>Single harmonic function:</strong> \(y(t) = A\sin(\omega t + \phi_0)\) or \(y(t) = A\cos(\omega t + \phi_0)\) is both periodic and simple harmonic, with period \(T = 2\pi/\omega\).</li>
+        <li><strong>Linear combination with the same \(\omega\):</strong> \(y(t) = a\sin(\omega t) + b\cos(\omega t)\) can be rewritten as \(R\sin(\omega t + \delta)\), where \(R = \sqrt{a^2 + b^2}\) and \(\tan\delta = b/a\). Because it reduces to a single sine wave of angular frequency \(\omega\), it represents <strong>S.H.M.</strong> with period \(T = 2\pi/\omega\).</li>
+        <li><strong>Superposition of different frequencies:</strong> Consider \(y(t) = a\sin(\omega_1 t) + b\cos(\omega_2 t)\) where \(\omega_1 \neq \omega_2\). Let \(T_1 = 2\pi/\omega_1\) and \(T_2 = 2\pi/\omega_2\). The combined function is periodic <em>only if</em> the ratio \(T_1 / T_2\) is a rational number. When it is rational, the fundamental period is:
+          \[T = \mathrm{LCM}(T_1, T_2)\]
+          where for two fractions \(p_1/q_1\) and \(p_2/q_2\) in lowest terms, \(\mathrm{LCM}\!\left(\frac{p_1}{q_1}, \frac{p_2}{q_2}\right) = \frac{\mathrm{LCM}(p_1, p_2)}{\mathrm{HCF}(q_1, q_2)}\). Although periodic, this motion is <strong>not S.H.M.</strong> because the acceleration is not proportional to \(-y\).</li>
+        <li><strong>Non-periodic functions:</strong> Functions such as \(y(t) = e^{-\alpha t}\sin(\omega t)\) (damped motion) or \(y(t) = \sin(\omega t) + \sin(\sqrt{2}\,\omega t)\) (irrational frequency ratio) never repeat identically and are therefore <em>not periodic</em>.</li>
+      </ul>
+
+      <div class="note-box">
+        <strong>Trigonometric Identity Check:</strong> A function like \(y(t) = \sin^2(\omega t) = \frac{1}{2} - \frac{1}{2}\cos(2\omega t)\) has period \(T = \frac{2\pi}{2\omega} = \frac{\pi}{\omega}\). Moreover, because \(y(t) - \frac{1}{2} = -\frac{1}{2}\cos(2\omega t)\), it actually represents S.H.M. of amplitude \(\frac{1}{2}\) and angular frequency \(2\omega\) about the shifted equilibrium \(y = \frac{1}{2}\).
+      </div>
+    </section>
+
+    <!-- CONCEPT 3 -->
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="1">
+      <h2>3. Simple Harmonic Motion (S.H.M.): Equation, Kinematics, and Phase</h2>
+      <p><strong>Simple Harmonic Motion (S.H.M.)</strong> is the simplest type of oscillatory motion. A particle executes S.H.M. along a straight line if the restoring force \(F\) acting on it is always directed toward a fixed equilibrium (mean) position and is directly proportional to its displacement \(x\) from that position:</p>
+      \[F = -kx \quad (k > 0)\]
+      <p>By Newton's second law (\(F = ma\)), the acceleration \(a\) satisfies:</p>
+      <div class="formula-card">
+        \[a = \frac{d^2 x}{dt^2} = -\omega^2 x \quad \Longrightarrow \quad \frac{d^2 x}{dt^2} + \omega^2 x = 0\]
+        <p style="margin:6px 0 0;">Here \(\omega = \sqrt{k/m}\) is the angular frequency, \(m\) is the mass, and \(k\) is the force constant. The minus sign ensures that \(a\) always opposes \(x\), pulling the particle back toward \(x = 0\).</p>
+      </div>
+
+      <h3>General Solution and Kinematics</h3>
+      <p>The general solution to the S.H.M. differential equation is:</p>
+      \[x(t) = A\sin(\omega t + \phi_0) \quad \text{or} \quad x(t) = A\cos(\omega t + \phi_0')\]
+      <ul>
+        <li><strong>Amplitude (\(A\)):</strong> The maximum magnitude of displacement from the mean position (\(A > 0\)).</li>
+        <li><strong>Phase (\(\phi = \omega t + \phi_0\)):</strong> The angle inside the sine or cosine function. It completely specifies both the position and the direction of motion of the particle at time \(t\).</li>
+        <li><strong>Initial Phase or Epoch (\(\phi_0\)):</strong> The phase at \(t = 0\), determined by the initial position \(x(0)\) and initial velocity \(v(0)\).</li>
+        <li><strong>Phase Difference (\(\Delta\phi\)):</strong> For two S.H.M.s of the same frequency, \(\Delta\phi = \phi_2 - \phi_1\). If \(\Delta\phi = 0\) or \(2n\pi\), they are in phase; if \(\Delta\phi = \pi\), they are in opposite phase.</li>
+      </ul>
+
+      <p>Differentiating \(x(t) = A\sin(\omega t + \phi_0)\) with respect to \(t\) gives velocity \(v(t)\) and acceleration \(a(t)\):</p>
+      \[v(t) = \frac{dx}{dt} = \omega A\cos(\omega t + \phi_0) = \omega A\sin\!\left(\omega t + \phi_0 + \frac{\pi}{2}\right)\]
+      \[a(t) = \frac{dv}{dt} = -\omega^2 A\sin(\omega t + \phi_0) = \omega^2 A\sin(\omega t + \phi_0 + \pi)\]
+      <p>Thus, velocity leads displacement by \(\pi/2\) radians, and acceleration leads displacement by \(\pi\) radians. Eliminating \(t\) via \(\sin^2\phi + \cos^2\phi = 1\) gives velocity as a function of position:</p>
+      \[v = \pm \omega\sqrt{A^2 - x^2}\]
+      <ul>
+        <li>At the <strong>mean position</strong> (\(x = 0\)): speed is maximum, \(v_{\max} = \omega A\), and \(a = 0\).</li>
+        <li>At the <strong>extreme positions</strong> (\(x = \pm A\)): \(v = 0\), and acceleration magnitude is maximum, \(a_{\max} = \omega^2 A\).</li>
+      </ul>
+
+      <h3>Phasor (Uniform Circular Motion) Intuition</h3>
+      <p>If a reference point \(P\) moves on a circle of radius \(A\) at constant angular speed \(\omega\), its projection onto a diameter (say, the horizontal x-axis or vertical y-axis) executes S.H.M. with amplitude \(A\) and angular frequency \(\omega\). Using this circular-motion analogy makes it effortless to find the time required to travel between any two positions: measure the angular separation \(\Delta\theta\) on the reference circle and compute \(\Delta t = \Delta\theta / \omega\).</p>
+
+      <figure class="diagram-figure">
+        <svg viewBox="0 0 680 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="680" height="250" fill="#F8FAFC" rx="6"/>
+          <!-- Left: Reference Circle -->
+          <line x1="30" y1="125" x2="230" y2="125" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line x1="130" y1="25" x2="130" y2="225" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <circle cx="130" cy="125" r="75" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <!-- Radius vector at 35 deg -->
+          <line x1="130" y1="125" x2="191.4" y2="82" stroke="#1E293B" stroke-width="2"/>
+          <circle cx="191.4" cy="82" r="5" fill="#2563EB"/>
+          <!-- Projection line to x-axis -->
+          <line x1="191.4" y1="82" x2="191.4" y2="125" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="3,3"/>
+          <circle cx="191.4" cy="125" r="4.5" fill="#0D9488"/>
+          <!-- Angle arc -->
+          <path d="M 155 125 A 25 25 0 0 0 150.5 110.7" fill="none" stroke="#B45309" stroke-width="2"/>
+          <text x="160" y="114" font-family="sans-serif" font-size="13" fill="#B45309" font-weight="bold">θ</text>
+          <text x="197" y="76" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">P (A)</text>
+          <text x="184" y="143" font-family="sans-serif" font-size="12" fill="#0D9488" font-weight="bold">x = A cos θ</text>
+          <text x="115" y="18" font-family="sans-serif" font-size="12" fill="#475569">Reference Circle</text>
+          <text x="45" y="142" font-family="sans-serif" font-size="12" fill="#475569">-A</text>
+          <text x="210" y="142" font-family="sans-serif" font-size="12" fill="#475569">+A</text>
+
+          <!-- Right: x-t and v-t curves -->
+          <line x1="280" y1="125" x2="645" y2="125" stroke="#1E293B" stroke-width="1.5"/>
+          <line x1="280" y1="30" x2="280" y2="220" stroke="#1E293B" stroke-width="1.5"/>
+          <!-- Sine wave for x(t) -->
+          <path d="M 280 125 Q 325 35, 370 125 T 460 125 T 550 125 T 640 125" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <!-- Cosine wave for v(t) (scaled) -->
+          <path d="M 280 55 Q 325 55, 347.5 125 T 415 195 T 505 125 T 595 55 T 640 85" fill="none" stroke="#0D9488" stroke-width="2" stroke-dasharray="5,4"/>
+          <text x="648" y="129" font-family="sans-serif" font-size="13" fill="#1E293B">t</text>
+          <text x="288" y="38" font-family="sans-serif" font-size="12" fill="#2563EB" font-weight="bold">x(t) = A sin(ωt)</text>
+          <text x="395" y="38" font-family="sans-serif" font-size="12" fill="#0D9488" font-weight="bold">v(t) = ωA cos(ωt)</text>
+          <text x="363" y="142" font-family="sans-serif" font-size="11" fill="#475569">T/2</text>
+          <text x="455" y="142" font-family="sans-serif" font-size="11" fill="#475569">T</text>
+          <text x="260" y="55" font-family="sans-serif" font-size="11" fill="#475569">+A</text>
+          <text x="260" y="200" font-family="sans-serif" font-size="11" fill="#475569">-A</text>
+        </svg>
+        <figcaption>Figure 1: S.H.M. as the projection of uniform circular motion (left) and the π/2 phase lead of velocity v(t) over displacement x(t) (right).</figcaption>
+      </figure>
+    </section>
+
+    <!-- CONCEPT 4 -->
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="1">
+      <h2>4. Oscillations of a Spring: Restoring Force and Force Constant</h2>
+      <p>Consider a block of mass \(m\) attached to one end of a massless, ideal spring whose other end is fixed to a rigid wall. When the block rests on a frictionless horizontal surface at its natural length, the net horizontal force is zero (equilibrium). If displaced by \(x\) from equilibrium, the spring exerts a linear restoring force according to <strong>Hooke's law</strong>:</p>
+      \[F = -kx\]
+      <p>Here \(k\) is the <strong>force constant</strong> (or spring constant), measured in \(\mathrm{N\,m^{-1}}\). A stiffer spring has a larger \(k\). Applying Newton's second law gives \(m\frac{d^2 x}{dt^2} = -kx\), so the block executes S.H.M. with:</p>
+      <div class="formula-card">
+        \[\omega = \sqrt{\frac{k}{m}}, \qquad T = 2\pi\sqrt{\frac{m}{k}}, \qquad f = \frac{1}{2\pi}\sqrt{\frac{k}{m}}\]
+      </div>
+
+      <h3>Vertical Spring-Block System</h3>
+      <p>When a block of mass \(m\) hangs vertically from a spring of constant \(k\), gravity stretches the spring by a static equilibrium extension \(x_0 = mg/k\) where \(kx_0 = mg\). If we displace the block by an additional small amount \(y\) downward from this new equilibrium position, the net restoring force is:</p>
+      \[F = mg - k(x_0 + y) = (mg - kx_0) - ky = -ky\]
+      <p>The constant gravity term cancels out! Therefore, a vertical spring-block system oscillates with the <strong>exact same time period</strong> \(T = 2\pi\sqrt{m/k}\) as a horizontal system—gravity only shifts the equilibrium position downward by \(x_0 = mg/k\).</p>
+
+      <figure class="diagram-figure">
+        <svg viewBox="0 0 680 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="680" height="210" fill="#F8FAFC" rx="6"/>
+          <!-- Top: Horizontal Equilibrium -->
+          <rect x="30" y="30" width="14" height="65" fill="#475569"/>
+          <line x1="30" y1="95" x2="330" y2="95" stroke="#1E293B" stroke-width="2"/>
+          <!-- Spring coils -->
+          <polyline points="44,65 64,65 72,53 84,77 96,53 108,77 120,53 132,77 140,65 160,65" fill="none" stroke="#2563EB" stroke-width="2.2"/>
+          <rect x="160" y="45" width="44" height="44" fill="#EFF6FF" stroke="#1E293B" stroke-width="2" rx="3"/>
+          <text x="176" y="72" font-family="sans-serif" font-size="14" fill="#1E293B" font-weight="bold">m</text>
+          <line x1="182" y1="95" x2="182" y2="112" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <text x="155" y="126" font-family="sans-serif" font-size="12" fill="#0D9488" font-weight="bold">x = 0 (Eq.)</text>
+          <text x="90" y="42" font-family="sans-serif" font-size="12" fill="#2563EB" font-weight="bold">k</text>
+
+          <!-- Bottom: Displaced Horizontal -->
+          <rect x="30" y="135" width="14" height="55" fill="#475569"/>
+          <line x1="30" y1="190" x2="330" y2="190" stroke="#1E293B" stroke-width="2"/>
+          <polyline points="44,165 70,165 80,153 96,177 112,153 128,177 144,153 160,177 176,153 190,165 215,165" fill="none" stroke="#2563EB" stroke-width="2.2"/>
+          <rect x="215" y="145" width="44" height="44" fill="#EFF6FF" stroke="#1E293B" stroke-width="2" rx="3"/>
+          <text x="231" y="172" font-family="sans-serif" font-size="14" fill="#1E293B" font-weight="bold">m</text>
+          <!-- Force arrow pointing left -->
+          <line x1="215" y1="138" x2="168" y2="138" stroke="#B45309" stroke-width="2.2"/>
+          <polygon points="168,138 176,134 176,142" fill="#B45309"/>
+          <text x="165" y="132" font-family="sans-serif" font-size="12" fill="#B45309" font-weight="bold">F = -kx</text>
+          <text x="230" y="204" font-family="sans-serif" font-size="12" fill="#1E293B">+x</text>
+
+          <!-- Right: Series and Parallel -->
+          <line x1="355" y1="20" x2="355" y2="195" stroke="#CBD5E1" stroke-width="1.5"/>
+          <text x="380" y="34" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">Series Combination</text>
+          <rect x="380" y="45" width="10" height="40" fill="#475569"/>
+          <polyline points="390,65 405,65 412,55 422,75 432,55 442,75 448,65 462,65" fill="none" stroke="#2563EB" stroke-width="2"/>
+          <polyline points="462,65 474,65 480,55 490,75 500,55 510,75 516,65 530,65" fill="none" stroke="#0D9488" stroke-width="2"/>
+          <rect x="530" y="47" width="34" height="34" fill="#EFF6FF" stroke="#1E293B" stroke-width="2" rx="3"/>
+          <text x="541" y="69" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">m</text>
+          <text x="415" y="50" font-family="sans-serif" font-size="11" fill="#2563EB">k₁</text>
+          <text x="485" y="50" font-family="sans-serif" font-size="11" fill="#0D9488">k₂</text>
+          <text x="380" y="102" font-family="sans-serif" font-size="12" fill="#475569">1/k_eq = 1/k₁ + 1/k₂</text>
+
+          <text x="380" y="128" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">Parallel Combination</text>
+          <rect x="380" y="138" width="10" height="52" fill="#475569"/>
+          <polyline points="390,150 410,150 418,142 428,158 438,142 448,158 456,150 480,150" fill="none" stroke="#2563EB" stroke-width="2"/>
+          <polyline points="390,178 410,178 418,170 428,186 438,170 448,186 456,178 480,178" fill="none" stroke="#0D9488" stroke-width="2"/>
+          <rect x="480" y="140" width="38" height="48" fill="#EFF6FF" stroke="#1E293B" stroke-width="2" rx="3"/>
+          <text x="493" y="169" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">m</text>
+          <text x="425" y="139" font-family="sans-serif" font-size="11" fill="#2563EB">k₁</text>
+          <text x="425" y="198" font-family="sans-serif" font-size="11" fill="#0D9488">k₂</text>
+          <text x="530" y="169" font-family="sans-serif" font-size="12" fill="#475569">k_eq = k₁ + k₂</text>
+        </svg>
+        <figcaption>Figure 2: Horizontal spring-block restoring force (left) and series vs. parallel spring combinations (right).</figcaption>
+      </figure>
+
+      <h3>Spring Combinations and Cut Springs</h3>
+      <ul>
+        <li><strong>Series Combination:</strong> Both springs carry the same tension \(F\), and their extensions add (\(x = x_1 + x_2\)):
+          \[\frac{1}{k_{\mathrm{eq}}} = \frac{1}{k_1} + \frac{1}{k_2} \quad \Longrightarrow \quad k_{\mathrm{eq}} = \frac{k_1 k_2}{k_1 + k_2}\]</li>
+        <li><strong>Parallel Combination:</strong> Both springs undergo the same displacement \(x\), and their restoring forces add (\(F = F_1 + F_2\)):
+          \[k_{\mathrm{eq}} = k_1 + k_2\]
+          Note that a block placed between two walls with springs \(k_1\) and \(k_2\) on opposite sides also acts as a <em>parallel</em> combination (\(k_{\mathrm{eq}} = k_1 + k_2\)), because displacing the block stretches one spring and compresses the other by the same \(x\), so both push back in the same direction.</li>
+        <li><strong>Cutting a Uniform Spring:</strong> For a uniform spring of length \(L\) and force constant \(k\), the product \(kL\) is constant (\(k \propto 1/L\)). If the spring is cut into pieces of lengths \(L_1\) and \(L_2\), their force constants become \(k_1 = k\frac{L}{L_1}\) and \(k_2 = k\frac{L}{L_2}\). Cutting a spring in half doubles its force constant.</li>
+      </ul>
+    </section>
+
+    <!-- CONCEPT 5 -->
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="1">
+      <h2>5. Energy in S.H.M.: Kinetic and Potential Energies</h2>
+      <p>Because the restoring force \(F = -kx\) is conservative (and assuming no friction or air resistance), the total mechanical energy \(E\) of a particle in S.H.M. remains constant throughout the motion.</p>
+
+      <h3>Energy as a Function of Displacement \(x\)</h3>
+      <ul>
+        <li><strong>Potential Energy (\(U\)):</strong> Setting \(U = 0\) at the mean position \(x = 0\), the work done against the restoring force to reach displacement \(x\) is:
+          \[U(x) = \frac{1}{2}kx^2 = \frac{1}{2}m\omega^2 x^2\]</li>
+        <li><strong>Kinetic Energy (\(K\)):</strong> Using \(v^2 = \omega^2(A^2 - x^2)\):
+          \[K(x) = \frac{1}{2}mv^2 = \frac{1}{2}m\omega^2(A^2 - x^2) = \frac{1}{2}k(A^2 - x^2)\]</li>
+        <li><strong>Total Mechanical Energy (\(E\)):</strong>
+          \[E = K(x) + U(x) = \frac{1}{2}kA^2 = \frac{1}{2}m\omega^2 A^2 = 2\pi^2 m f^2 A^2\]</li>
+      </ul>
+
+      <figure class="diagram-figure">
+        <svg viewBox="0 0 680 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="680" height="220" fill="#F8FAFC" rx="6"/>
+          <!-- Axes -->
+          <line x1="110" y1="185" x2="570" y2="185" stroke="#1E293B" stroke-width="2"/>
+          <line x1="340" y1="25" x2="340" y2="195" stroke="#1E293B" stroke-width="2"/>
+          <!-- Total Energy horizontal line E -->
+          <line x1="170" y1="50" x2="510" y2="50" stroke="#B45309" stroke-width="2.2" stroke-dasharray="6,4"/>
+          <text x="518" y="54" font-family="sans-serif" font-size="13" fill="#B45309" font-weight="bold">E = ½kA²</text>
+          <!-- U(x) parabola: vertex at (340, 185), ends at (170, 50) and (510, 50) -->
+          <path d="M 170 50 Q 340 320, 510 50" fill="none" stroke="#2563EB" stroke-width="2.6"/>
+          <!-- K(x) inverted parabola: vertex at (340, 50), ends at (170, 185) and (510, 185) -->
+          <path d="M 170 185 Q 340 -85, 510 185" fill="none" stroke="#0D9488" stroke-width="2.6"/>
+          <!-- Intersection markers at ±A/√2 -->
+          <circle cx="220" cy="117.5" r="4" fill="#1E293B"/>
+          <circle cx="460" cy="117.5" r="4" fill="#1E293B"/>
+          <line x1="220" y1="117.5" x2="220" y2="185" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3,3"/>
+          <line x1="460" y1="117.5" x2="460" y2="185" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3,3"/>
+          <!-- Labels -->
+          <text x="160" y="203" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">-A</text>
+          <text x="336" y="203" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">0</text>
+          <text x="502" y="203" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">+A</text>
+          <text x="576" y="189" font-family="sans-serif" font-size="13" fill="#1E293B">x</text>
+          <text x="346" y="34" font-family="sans-serif" font-size="13" fill="#1E293B">Energy</text>
+          <text x="115" y="100" font-family="sans-serif" font-size="13" fill="#2563EB" font-weight="bold">U(x)</text>
+          <text x="410" y="92" font-family="sans-serif" font-size="13" fill="#0D9488" font-weight="bold">K(x)</text>
+          <text x="198" y="203" font-family="sans-serif" font-size="11" fill="#475569">-A/√2</text>
+          <text x="444" y="203" font-family="sans-serif" font-size="11" fill="#475569">+A/√2</text>
+        </svg>
+        <figcaption>Figure 3: Parabolic variation of potential energy U(x) and kinetic energy K(x) with displacement x, summing to constant total energy E.</figcaption>
+      </figure>
+
+      <h3>Energy as a Function of Time and Oscillation Frequency</h3>
+      <p>Substituting \(x(t) = A\sin(\omega t + \phi_0)\) and \(v(t) = \omega A\cos(\omega t + \phi_0)\):</p>
+      \[U(t) = E\sin^2(\omega t + \phi_0) = \frac{E}{2}\bigl[1 - \cos(2\omega t + 2\phi_0)\bigr]\]
+      \[K(t) = E\cos^2(\omega t + \phi_0) = \frac{E}{2}\bigl[1 + \cos(2\omega t + 2\phi_0)\bigr]\]
+      <ul>
+        <li><strong>Frequency of \(K\) and \(U\):</strong> Both \(K(t)\) and \(U(t)\) oscillate at angular frequency \(2\omega\), which corresponds to frequency \(2f\) (twice the frequency of S.H.M.) and period \(T/2\).</li>
+        <li><strong>Average Energies:</strong> Over one complete cycle, the time-average of \(\sin^2\) and \(\cos^2\) is \(\frac{1}{2}\), so:
+          \[\langle K \rangle = \langle U \rangle = \frac{E}{2} = \frac{1}{4}kA^2\]</li>
+        <li><strong>Equal Energy Point:</strong> \(K = U = E/2\) occurs when \(x = \pm A/\sqrt{2}\).</li>
+      </ul>
+    </section>
+
+    <!-- CONCEPT 6 -->
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="english" data-syllabus-items="1">
+      <h2>6. Simple Pendulum: Derivation of Time Period and Applications</h2>
+      <p>An ideal <strong>simple pendulum</strong> consists of a point mass (bob) \(m\) suspended from a rigid support by a massless, inextensible string of length \(L\) (measured from the point of suspension to the centre of mass of the bob).</p>
+
+      <h3>Derivation of the Time Period</h3>
+      <p>Suppose the pendulum is displaced by a small angle \(\theta\) from the vertical equilibrium line. Two forces act on the bob: its weight \(mg\) vertically downward, and the tension \(T_s\) along the string toward the pivot.</p>
+      <p>Resolving \(mg\) into radial and tangential components:</p>
+      <ul>
+        <li>Radial component \(mg\cos\theta\) balances the tension \(T_s\) (plus the centripetal force \(mv^2/L\)).</li>
+        <li>Tangential component \(mg\sin\theta\) acts opposite to the increasing angle \(\theta\), providing the restoring torque \(\tau\) about the pivot:
+          \[\tau = -mgL\sin\theta\]</li>
+      </ul>
+      <p>Equating \(\tau = I\alpha\), where the moment of inertia of the point mass about the pivot is \(I = mL^2\) and angular acceleration is \(\alpha = \frac{d^2\theta}{dt^2}\):</p>
+      \[mL^2 \frac{d^2\theta}{dt^2} = -mgL\sin\theta \quad \Longrightarrow \quad \frac{d^2\theta}{dt^2} = -\frac{g}{L}\sin\theta\]
+      <p>In general, this motion is periodic but <em>not</em> strictly simple harmonic because the restoring acceleration is proportional to \(\sin\theta\) rather than \(\theta\). However, for <strong>small angular amplitudes</strong> (\(\theta \ll 1\;\mathrm{rad}\), typically \(\theta \le 10°\)), we apply the small-angle approximation \(\sin\theta \approx \theta\) (in radians):</p>
+      <div class="formula-card">
+        \[\frac{d^2\theta}{dt^2} \approx -\left(\frac{g}{L}\right)\theta\]
+        <p style="margin:6px 0 0;">Comparing with the standard S.H.M. equation \(\frac{d^2\theta}{dt^2} = -\omega^2\theta\), we identify \(\omega = \sqrt{\frac{g}{L}}\), giving the time period:</p>
+        \[T = 2\pi\sqrt{\frac{L}{g}}\]
+      </div>
+
+      <figure class="diagram-figure">
+        <svg viewBox="0 0 680 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="680" height="230" fill="#F8FAFC" rx="6"/>
+          <!-- Ceiling -->
+          <line x1="220" y1="25" x2="460" y2="25" stroke="#1E293B" stroke-width="3"/>
+          <!-- Vertical equilibrium dashed line -->
+          <line x1="340" y1="25" x2="340" y2="205" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,4"/>
+          <!-- String at angle theta (say 24 deg) -->
+          <line x1="340" y1="25" x2="405" y2="171" stroke="#1E293B" stroke-width="2.2"/>
+          <!-- Angle arc -->
+          <path d="M 340 70 A 45 45 0 0 0 358.3 66.1" fill="none" stroke="#B45309" stroke-width="2"/>
+          <text x="348" y="88" font-family="sans-serif" font-size="13" fill="#B45309" font-weight="bold">θ</text>
+          <text x="382" y="102" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">L</text>
+          <!-- Bob -->
+          <circle cx="405" cy="171" r="10" fill="#2563EB" stroke="#1E293B" stroke-width="1.8"/>
+          <!-- Tension arrow -->
+          <line x1="405" y1="161" x2="386" y2="119" stroke="#0D9488" stroke-width="2"/>
+          <polygon points="386,119 385,127 393,124" fill="#0D9488"/>
+          <text x="366" y="132" font-family="sans-serif" font-size="12" fill="#0D9488" font-weight="bold">T_s</text>
+          <!-- Weight mg straight down -->
+          <line x1="405" y1="181" x2="405" y2="220" stroke="#1E293B" stroke-width="2"/>
+          <polygon points="405,220 401,212 409,212" fill="#1E293B"/>
+          <text x="412" y="216" font-family="sans-serif" font-size="12" fill="#1E293B" font-weight="bold">mg</text>
+          <!-- Restoring component mg sin theta -->
+          <line x1="405" y1="171" x2="365" y2="189" stroke="#B45309" stroke-width="2"/>
+          <polygon points="365,189 374,189 371,182" fill="#B45309"/>
+          <text x="315" y="198" font-family="sans-serif" font-size="12" fill="#B45309" font-weight="bold">mg sin θ</text>
+          <!-- Radial component mg cos theta -->
+          <line x1="405" y1="171" x2="423" y2="211" stroke="#475569" stroke-width="1.6" stroke-dasharray="3,3"/>
+          <text x="428" y="206" font-family="sans-serif" font-size="12" fill="#475569">mg cos θ</text>
+        </svg>
+        <figcaption>Figure 4: Free-body diagram of a simple pendulum displaced by a small angle θ, showing the tangential restoring force mg sin θ.</figcaption>
+      </figure>
+
+      <h3>Important Consequences and Special Cases</h3>
+      <ul>
+        <li><strong>Independence from Mass and Amplitude:</strong> Within the small-angle regime, \(T\) depends only on \(L\) and \(g\), not on the mass of the bob or the amplitude \(\theta_0\).</li>
+        <li><strong>Seconds Pendulum:</strong> A simple pendulum whose time period is exactly \(T = 2.0\;\mathrm{s}\) (taking \(1\;\mathrm{s}\) for each half-swing). On Earth (\(g \approx 9.8\;\mathrm{m\,s^{-2}}\)), its length is \(L = g/\pi^2 \approx 0.993\;\mathrm{m} \approx 1\;\mathrm{m}\).</li>
+        <li><strong>Accelerating Frames (Effective Gravity \(g_{\mathrm{e}}\)):</strong> Replace \(g\) with \(g_{\mathrm{e}} = |\vec{g} - \vec{a}|\), where \(\vec{a}\) is the acceleration of the suspension point:
+          <ul>
+            <li>Elevator accelerating upward with \(a\): \(g_{\mathrm{e}} = g + a\).</li>
+            <li>Elevator accelerating downward with \(a < g\): \(g_{\mathrm{e}} = g - a\).</li>
+            <li>Free fall (\(a = g\) downward): \(g_{\mathrm{e}} = 0 \Rightarrow\) the pendulum does not oscillate.</li>
+            <li>Vehicle accelerating horizontally with \(a\): \(g_{\mathrm{e}} = \sqrt{g^2 + a^2}\).</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <!-- WORKED EXAMPLES -->
+    <section>
+      <h2>Worked Examples</h2>
+
+      <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="english">
+        <h3>Example 1: Determining the Time Period of a Combined Periodic Function</h3>
+        <p><strong>Problem:</strong> A particle's displacement (in \(\mathrm{cm}\)) as a function of time \(t\) (in \(\mathrm{s}\)) is given by \(y(t) = 4\sin(6\pi t) + 3\cos(8\pi t)\). Find the fundamental time period \(T\) of the motion, and state whether the motion is simple harmonic.</p>
+        <p><strong>Solution:</strong></p>
+        <p>Identify the individual time periods of the two harmonic components:</p>
+        \[T_1 = \frac{2\pi}{\omega_1} = \frac{2\pi}{6\pi} = \frac{1}{3}\;\mathrm{s}, \qquad T_2 = \frac{2\pi}{\omega_2} = \frac{2\pi}{8\pi} = \frac{1}{4}\;\mathrm{s}\]
+        <p>The ratio \(T_1 / T_2 = \frac{1/3}{1/4} = \frac{4}{3}\) is rational, so \(y(t)\) is periodic. Its fundamental time period is the LCM of \(T_1\) and \(T_2\):</p>
+        \[T = \mathrm{LCM}\!\left(\frac{1}{3}, \frac{1}{4}\right) = \frac{\mathrm{LCM}(1, 1)}{\mathrm{HCF}(3, 4)} = \frac{1}{1} = 1\;\mathrm{s}\]
+        <p>To check whether it is S.H.M., differentiate twice:</p>
+        \[\frac{d^2 y}{dt^2} = -36\pi^2\bigl(4\sin(6\pi t)\bigr) - 64\pi^2\bigl(3\cos(8\pi t)\bigr)\]
+        <p>Because the two terms have different multipliers (\(-36\pi^2\) and \(-64\pi^2\)), \(\frac{d^2 y}{dt^2}\) is not proportional to \(-y(t)\). Hence, the motion is <strong>periodic with \(T = 1\;\mathrm{s}\), but not S.H.M.</strong></p>
+      </article>
+
+      <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="english">
+        <h3>Example 2: Finding Phase, Velocity, and Acceleration in S.H.M.</h3>
+        <p><strong>Problem:</strong> A particle executes S.H.M. described by \(x(t) = 0.08\cos\!\left(5\pi t + \frac{\pi}{3}\right)\;\mathrm{m}\), where \(t\) is in seconds. Find: (a) the amplitude, frequency, and initial phase; (b) the displacement, velocity, and acceleration at \(t = 0.1\;\mathrm{s}\).</p>
+        <p><strong>Solution:</strong></p>
+        <p>(a) Comparing with \(x(t) = A\cos(\omega t + \phi_0)\):</p>
+        <ul>
+          <li>Amplitude: \(A = 0.08\;\mathrm{m}\).</li>
+          <li>Angular frequency: \(\omega = 5\pi\;\mathrm{rad\,s^{-1}}\), so frequency \(f = \frac{\omega}{2\pi} = \frac{5\pi}{2\pi} = 2.5\;\mathrm{Hz}\).</li>
+          <li>Initial phase: \(\phi_0 = \frac{\pi}{3}\;\mathrm{rad}\).</li>
+        </ul>
+        <p>(b) At \(t = 0.1\;\mathrm{s}\), the total phase is \(\phi = 5\pi(0.1) + \frac{\pi}{3} = \frac{\pi}{2} + \frac{\pi}{3} = \frac{5\pi}{6}\;\mathrm{rad}\).</p>
+        <ul>
+          <li>Displacement: \(x = 0.08\cos\!\left(\frac{5\pi}{6}\right) = 0.08\left(-\frac{\sqrt{3}}{2}\right) = -0.04\sqrt{3}\;\mathrm{m} \approx -0.0693\;\mathrm{m}\).</li>
+          <li>Velocity: \(v = -\omega A\sin\phi = -(5\pi)(0.08)\sin\!\left(\frac{5\pi}{6}\right) = -0.4\pi\left(\frac{1}{2}\right) = -0.2\pi\;\mathrm{m\,s^{-1}} \approx -0.628\;\mathrm{m\,s^{-1}}\).</li>
+          <li>Acceleration: \(a = -\omega^2 x = -(25\pi^2)(-0.04\sqrt{3}) = \sqrt{3}\pi^2\;\mathrm{m\,s^{-2}} \approx 17.09\;\mathrm{m\,s^{-2}}\).</li>
+        </ul>
+      </article>
+
+      <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="english">
+        <h3>Example 3: Time Taken to Travel Between Two Positions (Phasor Method)</h3>
+        <p><strong>Problem:</strong> A particle performs S.H.M. along the x-axis with amplitude \(A\) and time period \(T = 12\;\mathrm{s}\). Find the minimum time taken by the particle to move from \(x = +\frac{A}{2}\) to \(x = +\frac{\sqrt{3}A}{2}\) if it is moving toward the positive extreme at \(x = +\frac{A}{2}\).</p>
+        <p><strong>Solution:</strong></p>
+        <p>Represent the motion by \(x = A\sin\theta\), where \(\theta\) is the phasor angle measured from the mean position toward \(+A\) (so \(\cos\theta > 0\) corresponds to moving toward \(+A\)):</p>
+        <ul>
+          <li>At \(x = +\frac{A}{2}\) moving toward \(+A\): \(\sin\theta_1 = \frac{1}{2} \Rightarrow \theta_1 = \frac{\pi}{6}\;\mathrm{rad}\).</li>
+          <li>At \(x = +\frac{\sqrt{3}A}{2}\) moving toward \(+A\): \(\sin\theta_2 = \frac{\sqrt{3}}{2} \Rightarrow \theta_2 = \frac{\pi}{3}\;\mathrm{rad}\).</li>
+        </ul>
+        <p>The angular displacement on the reference circle is \(\Delta\theta = \theta_2 - \theta_1 = \frac{\pi}{3} - \frac{\pi}{6} = \frac{\pi}{6}\;\mathrm{rad}\). Since \(\Delta\theta = \frac{2\pi}{T}\Delta t\):</p>
+        \[\Delta t = \frac{\Delta\theta}{2\pi}T = \frac{\pi/6}{2\pi} \times 12 = 1\;\mathrm{s}\]
+      </article>
+
+      <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="english">
+        <h3>Example 4: Vertical Spring-Block Oscillation and Cut-Spring Frequency</h3>
+        <p><strong>Problem:</strong> A block of mass \(m = 0.5\;\mathrm{kg}\) hangs vertically from a light spring of force constant \(k = 200\;\mathrm{N\,m^{-1}}\) (take \(g = 10\;\mathrm{m\,s^{-2}}\)). (a) Find the static equilibrium extension \(x_0\) and the time period \(T\) of small vertical oscillations. (b) If the spring is cut into two equal halves and the same block is suspended from one half, find the new time period \(T'\).</p>
+        <p><strong>Solution:</strong></p>
+        <p>(a) At static equilibrium, \(kx_0 = mg \Rightarrow x_0 = \frac{0.5 \times 10}{200} = 0.025\;\mathrm{m} = 2.5\;\mathrm{cm}\).</p>
+        <p>The time period of vertical oscillations is independent of \(g\):</p>
+        \[T = 2\pi\sqrt{\frac{m}{k}} = 2\pi\sqrt{\frac{0.5}{200}} = 2\pi\sqrt{\frac{1}{400}} = \frac{\pi}{10}\;\mathrm{s} \approx 0.314\;\mathrm{s}\]
+        <p>(b) Cutting a uniform spring into two equal halves halves its length, which doubles its force constant: \(k' = 2k = 400\;\mathrm{N\,m^{-1}}\).</p>
+        \[T' = 2\pi\sqrt{\frac{m}{k'}} = \frac{T}{\sqrt{2}} = \frac{\pi}{10\sqrt{2}}\;\mathrm{s} \approx 0.222\;\mathrm{s}\]
+      </article>
+
+      <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="english">
+        <h3>Example 5: Equivalent Force Constant for a Series-Parallel Spring Network</h3>
+        <p><strong>Problem:</strong> Two springs of force constants \(k_1 = 300\;\mathrm{N\,m^{-1}}\) and \(k_2 = 600\;\mathrm{N\,m^{-1}}\) are connected in parallel, and this combination is connected in series with a third spring of force constant \(k_3 = 900\;\mathrm{N\,m^{-1}}\). A block of mass \(m = 2\;\mathrm{kg}\) is attached to the free end on a smooth horizontal surface. Calculate the equivalent force constant \(k_{\mathrm{eq}}\) and the angular frequency \(\omega\).</p>
+        <p><strong>Solution:</strong></p>
+        <p>First, combine the parallel springs \(k_1\) and \(k_2\):</p>
+        \[k_p = k_1 + k_2 = 300 + 600 = 900\;\mathrm{N\,m^{-1}}\]
+        <p>Next, combine \(k_p\) in series with \(k_3\):</p>
+        \[\frac{1}{k_{\mathrm{eq}}} = \frac{1}{k_p} + \frac{1}{k_3} = \frac{1}{900} + \frac{1}{900} = \frac{2}{900} \quad \Longrightarrow \quad k_{\mathrm{eq}} = 450\;\mathrm{N\,m^{-1}}\]
+        <p>The angular frequency of oscillation is:</p>
+        \[\omega = \sqrt{\frac{k_{\mathrm{eq}}}{m}} = \sqrt{\frac{450}{2}} = \sqrt{225} = 15\;\mathrm{rad\,s^{-1}}\]
+      </article>
+
+      <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="english">
+        <h3>Example 6: Energy Partitioning in S.H.M.</h3>
+        <p><strong>Problem:</strong> A particle of mass \(m = 0.2\;\mathrm{kg}\) executes S.H.M. with amplitude \(A = 0.1\;\mathrm{m}\) and frequency \(f = \frac{5}{\pi}\;\mathrm{Hz}\). Find: (a) the total mechanical energy \(E\); (b) the displacement \(x\) at which its kinetic energy equals three times its potential energy (\(K = 3U\)).</p>
+        <p><strong>Solution:</strong></p>
+        <p>(a) The angular frequency is \(\omega = 2\pi f = 2\pi\left(\frac{5}{\pi}\right) = 10\;\mathrm{rad\,s^{-1}}\). The total mechanical energy is:</p>
+        \[E = \frac{1}{2}m\omega^2 A^2 = \frac{1}{2}(0.2)(10^2)(0.1^2) = 0.1 \times 100 \times 0.01 = 0.1\;\mathrm{J}\]
+        <p>(b) Since \(K + U = E\) and \(K = 3U\), we have \(4U = E \Rightarrow U = \frac{E}{4}\). Using \(U = \frac{1}{2}m\omega^2 x^2\) and \(E = \frac{1}{2}m\omega^2 A^2\):</p>
+        \[\frac{1}{2}m\omega^2 x^2 = \frac{1}{4}\left(\frac{1}{2}m\omega^2 A^2\right) \quad \Longrightarrow \quad x^2 = \frac{A^2}{4} \quad \Longrightarrow \quad x = \pm \frac{A}{2} = \pm 0.05\;\mathrm{m}\]
+      </article>
+
+      <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e7" data-tutorial-language="english">
+        <h3>Example 7: Simple Pendulum in an Accelerating Elevator</h3>
+        <p><strong>Problem:</strong> A simple pendulum has a time period \(T_0 = 2.0\;\mathrm{s}\) when stationary on Earth (\(g = 9.8\;\mathrm{m\,s^{-2}}\)). Find its time period when suspended inside an elevator accelerating: (a) upward at \(a = 2.45\;\mathrm{m\,s^{-2}}\); (b) downward at \(a = 4.9\;\mathrm{m\,s^{-2}}\).</p>
+        <p><strong>Solution:</strong></p>
+        <p>(a) For upward acceleration, \(g_{\mathrm{e}} = g + a = 9.8 + 2.45 = 12.25\;\mathrm{m\,s^{-2}} = \frac{5}{4}g\). Since \(T \propto 1/\sqrt{g_{\mathrm{e}}}\):</p>
+        \[T_1 = T_0\sqrt{\frac{g}{g_{\mathrm{e}}}} = 2.0\sqrt{\frac{4}{5}} = \frac{4}{\sqrt{5}}\;\mathrm{s} \approx 1.79\;\mathrm{s}\]
+        <p>(b) For downward acceleration, \(g_{\mathrm{e}} = g - a = 9.8 - 4.9 = 4.9\;\mathrm{m\,s^{-2}} = \frac{g}{2}\):</p>
+        \[T_2 = T_0\sqrt{\frac{g}{g_{\mathrm{e}}}} = 2.0\sqrt{2}\;\mathrm{s} \approx 2.83\;\mathrm{s}\]
+      </article>
+    </section>
+
+    <!-- PRACTICE QUESTIONS -->
+    <section>
+      <h2>Practice Questions</h2>
+      <p>Solve each question independently before checking the answer and worked solution. Numerical-answer questions specify the required precision.</p>
+
+      <!-- Q1 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-header">
+          <span class="question-title">Question 1</span>
+          <span class="question-meta">Single-Correct MCQ · Easy</span>
+        </div>
+        <p>Which of the following displacement-time functions represents a motion that is <strong>periodic</strong> but <strong>not</strong> simple harmonic?</p>
+        <ul class="options-list">
+          <li>(A) \(y = 3\sin(4t) + 4\cos(4t)\)</li>
+          <li>(B) \(y = 5\sin\!\left(2t - \frac{\pi}{6}\right)\)</li>
+          <li>(C) \(y = \sin(2t) + \cos(4t)\)</li>
+          <li>(D) \(y = e^{-2t}\sin(4t)\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Option (A) combines two harmonics of the same angular frequency \(\omega = 4\;\mathrm{rad\,s^{-1}}\) into \(5\sin(4t + \delta)\), which is S.H.M. Option (B) is directly a single S.H.M. Option (D) decays exponentially with time and is non-periodic. Option (C) is a sum of two harmonics with \(\omega_1 = 2\) (\(T_1 = \pi\)) and \(\omega_2 = 4\) (\(T_2 = \pi/2\)); since \(T_1/T_2 = 2\) is rational, it is periodic with period \(\pi\), but \(\frac{d^2 y}{dt^2} = -4\sin(2t) - 16\cos(4t)\) is not proportional to \(-y\), so it is not S.H.M.
+        </div>
+      </article>
+
+      <!-- Q2 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-header">
+          <span class="question-title">Question 2</span>
+          <span class="question-meta">Single-Correct MCQ · Easy</span>
+        </div>
+        <p>A particle executes \(150\) complete oscillations in \(1.0\;\mathrm{minute}\). Its angular frequency (in \(\mathrm{rad\,s^{-1}}\)) and time period (in \(\mathrm{s}\)) are, respectively:</p>
+        <ul class="options-list">
+          <li>(A) \(5\pi,\; 0.4\)</li>
+          <li>(B) \(2.5\pi,\; 0.4\)</li>
+          <li>(C) \(5\pi,\; 2.5\)</li>
+          <li>(D) \(10\pi,\; 0.2\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> In \(60\;\mathrm{s}\), the particle completes \(150\) oscillations, so the frequency is \(f = \frac{150}{60} = 2.5\;\mathrm{Hz}\). The time period is \(T = \frac{1}{f} = \frac{1}{2.5} = 0.4\;\mathrm{s}\), and the angular frequency is \(\omega = 2\pi f = 2\pi(2.5) = 5\pi\;\mathrm{rad\,s^{-1}}\).
+        </div>
+      </article>
+
+      <!-- Q3 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-header">
+          <span class="question-title">Question 3</span>
+          <span class="question-meta">Single-Correct MCQ · Medium</span>
+        </div>
+        <p>The displacement of a particle is given by \(x(t) = 2\sin(3\pi t) + 5\cos(5\pi t)\), where \(x\) is in \(\mathrm{cm}\) and \(t\) is in \(\mathrm{s}\). The fundamental time period of the motion is:</p>
+        <ul class="options-list">
+          <li>(A) \(\frac{2}{15}\;\mathrm{s}\)</li>
+          <li>(B) \(1\;\mathrm{s}\)</li>
+          <li>(C) \(2\;\mathrm{s}\)</li>
+          <li>(D) \(4\;\mathrm{s}\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> The individual periods are \(T_1 = \frac{2\pi}{3\pi} = \frac{2}{3}\;\mathrm{s}\) and \(T_2 = \frac{2\pi}{5\pi} = \frac{2}{5}\;\mathrm{s}\). The fundamental period is \(T = \mathrm{LCM}\!\left(\frac{2}{3}, \frac{2}{5}\right) = \frac{\mathrm{LCM}(2, 2)}{\mathrm{HCF}(3, 5)} = \frac{2}{1} = 2\;\mathrm{s}\).
+        </div>
+      </article>
+
+      <!-- Q4 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-header">
+          <span class="question-title">Question 4</span>
+          <span class="question-meta">Single-Correct MCQ · Easy</span>
+        </div>
+        <p>A particle executes S.H.M. with a maximum velocity of \(0.6\;\mathrm{m\,s^{-1}}\) and a maximum acceleration of \(2.4\;\mathrm{m\,s^{-2}}\). The amplitude of the oscillation is:</p>
+        <ul class="options-list">
+          <li>(A) \(10\;\mathrm{cm}\)</li>
+          <li>(B) \(15\;\mathrm{cm}\)</li>
+          <li>(C) \(20\;\mathrm{cm}\)</li>
+          <li>(D) \(30\;\mathrm{cm}\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Using \(v_{\max} = \omega A = 0.6\;\mathrm{m\,s^{-1}}\) and \(a_{\max} = \omega^2 A = 2.4\;\mathrm{m\,s^{-2}}\), divide the two equations to get \(\omega = \frac{a_{\max}}{v_{\max}} = \frac{2.4}{0.6} = 4\;\mathrm{rad\,s^{-1}}\). Then \(A = \frac{v_{\max}}{\omega} = \frac{0.6}{4} = 0.15\;\mathrm{m} = 15\;\mathrm{cm}\).
+        </div>
+      </article>
+
+      <!-- Q5 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-header">
+          <span class="question-title">Question 5</span>
+          <span class="question-meta">Numerical Answer · Medium</span>
+        </div>
+        <p>A particle performing S.H.M. along the x-axis has speeds \(v_1 = 8\;\mathrm{cm\,s^{-1}}\) at displacement \(x_1 = 3\;\mathrm{cm}\) and \(v_2 = 6\;\mathrm{cm\,s^{-1}}\) at displacement \(x_2 = 4\;\mathrm{cm}\) from the mean position. Find its amplitude \(A\) in \(\mathrm{cm}\). (Give your answer as an exact integer.)</p>
+        <div class="answer-box" data-tutorial-part="answer">Answer: 5</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> From \(v^2 = \omega^2(A^2 - x^2)\), we have:
+          \[8^2 = \omega^2(A^2 - 3^2) \implies 64 = \omega^2(A^2 - 9)\]
+          \[6^2 = \omega^2(A^2 - 4^2) \implies 36 = \omega^2(A^2 - 16)\]
+          Subtracting the second equation from the first gives \(28 = 7\omega^2 \implies \omega^2 = 4\). Substituting back: \(64 = 4(A^2 - 9) \implies 16 = A^2 - 9 \implies A^2 = 25 \implies A = 5\;\mathrm{cm}\).
+        </div>
+      </article>
+
+      <!-- Q6 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-header">
+          <span class="question-title">Question 6</span>
+          <span class="question-meta">Single-Correct MCQ · Medium</span>
+        </div>
+        <p>Two particles execute S.H.M. of the same amplitude \(A\) and same angular frequency \(\omega\) along parallel straight lines. At \(t = 0\), one particle is at \(x_1 = +\frac{A}{2}\) moving toward \(+A\), while the other is at \(x_2 = -\frac{A}{2}\) moving toward \(+A\). The phase difference between them is:</p>
+        <ul class="options-list">
+          <li>(A) \(\frac{\pi}{6}\)</li>
+          <li>(B) \(\frac{\pi}{3}\)</li>
+          <li>(C) \(\frac{2\pi}{3}\)</li>
+          <li>(D) \(\pi\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Write \(x = A\sin(\omega t + \phi)\). Since both particles are moving toward \(+A\) at \(t = 0\), \(\cos\phi > 0\). For particle 1, \(\sin\phi_1 = +\frac{1}{2} \implies \phi_1 = \frac{\pi}{6}\). For particle 2, \(\sin\phi_2 = -\frac{1}{2} \implies \phi_2 = -\frac{\pi}{6}\). Thus, the phase difference is \(\Delta\phi = \phi_1 - \phi_2 = \frac{\pi}{6} - \left(-\frac{\pi}{6}\right) = \frac{\pi}{3}\;\mathrm{rad}\).
+        </div>
+      </article>
+
+      <!-- Q7 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-header">
+          <span class="question-title">Question 7</span>
+          <span class="question-meta">Single-Correct MCQ · Hard</span>
+        </div>
+        <p>A particle executes S.H.M. of time period \(T = 16\;\mathrm{s}\) and amplitude \(A\). If it starts from the mean position \(x = 0\) at \(t = 0\) moving toward \(+A\), the time taken by it to cover a total distance of \(\frac{3A}{2}\) is:</p>
+        <ul class="options-list">
+          <li>(A) \(\frac{16}{3}\;\mathrm{s}\)</li>
+          <li>(B) \(6\;\mathrm{s}\)</li>
+          <li>(C) \(\frac{20}{3}\;\mathrm{s}\)</li>
+          <li>(D) \(8\;\mathrm{s}\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> From \(x = 0\) to \(x = +A\), the particle covers distance \(A\) in time \(t_1 = \frac{T}{4} = \frac{16}{4} = 4\;\mathrm{s}\). It then reverses direction and must cover an additional distance \(\frac{A}{2}\) from \(x = +A\) to \(x = +\frac{A}{2}\). Measuring time \(t_2\) from the extreme \(+A\) using \(x = A\cos(\omega t_2)\), we get \(\frac{1}{2} = \cos(\omega t_2) \implies \omega t_2 = \frac{\pi}{3}\). Thus \(t_2 = \frac{\pi/3}{2\pi}T = \frac{T}{6} = \frac{16}{6} = \frac{8}{3}\;\mathrm{s}\). Total time \(= 4 + \frac{8}{3} = \frac{20}{3}\;\mathrm{s}\).
+        </div>
+      </article>
+
+      <!-- Q8 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-header">
+          <span class="question-title">Question 8</span>
+          <span class="question-meta">Single-Correct MCQ · Easy</span>
+        </div>
+        <p>A light vertical spring stretches by \(4.0\;\mathrm{cm}\) when a mass of \(0.8\;\mathrm{kg}\) is hung from it and rests in equilibrium (take \(g = 10\;\mathrm{m\,s^{-2}}\)). The force constant \(k\) of the spring is:</p>
+        <ul class="options-list">
+          <li>(A) \(100\;\mathrm{N\,m^{-1}}\)</li>
+          <li>(B) \(150\;\mathrm{N\,m^{-1}}\)</li>
+          <li>(C) \(200\;\mathrm{N\,m^{-1}}\)</li>
+          <li>(D) \(400\;\mathrm{N\,m^{-1}}\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> At static equilibrium, the upward spring restoring force balances the weight: \(kx_0 = mg\). Converting \(x_0 = 4.0\;\mathrm{cm} = 0.04\;\mathrm{m}\), we obtain \(k = \frac{0.8 \times 10}{0.04} = 200\;\mathrm{N\,m^{-1}}\).
+        </div>
+      </article>
+
+      <!-- Q9 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-header">
+          <span class="question-title">Question 9</span>
+          <span class="question-meta">Single-Correct MCQ · Medium</span>
+        </div>
+        <p>A block of mass \(m\) attached to a horizontal spring oscillates with a time period \(T_1 = 2.0\;\mathrm{s}\). When an additional mass of \(3.0\;\mathrm{kg}\) is placed on top of the block (moving together without slipping), the time period becomes \(T_2 = 4.0\;\mathrm{s}\). The mass \(m\) is:</p>
+        <ul class="options-list">
+          <li>(A) \(0.5\;\mathrm{kg}\)</li>
+          <li>(B) \(1.0\;\mathrm{kg}\)</li>
+          <li>(C) \(1.5\;\mathrm{kg}\)</li>
+          <li>(D) \(2.0\;\mathrm{kg}\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Since \(T = 2\pi\sqrt{m/k}\) and \(k\) is unchanged, \(\frac{T_2}{T_1} = \sqrt{\frac{m + 3.0}{m}}\). Substituting \(T_2/T_1 = 4.0/2.0 = 2\) and squaring both sides gives \(4 = \frac{m + 3.0}{m} \implies 4m = m + 3.0 \implies 3m = 3.0 \implies m = 1.0\;\mathrm{kg}\).
+        </div>
+      </article>
+
+      <!-- Q10 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-header">
+          <span class="question-title">Question 10</span>
+          <span class="question-meta">Numerical Answer · Hard</span>
+        </div>
+        <p>A uniform spring of force constant \(k = 200\;\mathrm{N\,m^{-1}}\) is cut into two pieces whose lengths are in the ratio \(1 : 2\). The two pieces are then connected in parallel and attached to a block of mass \(m = 1.0\;\mathrm{kg}\) on a smooth horizontal table. Find the angular frequency \(\omega\) of oscillation in \(\mathrm{rad\,s^{-1}}\). (Give your answer as an exact integer.)</p>
+        <div class="answer-box" data-tutorial-part="answer">Answer: 30</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> The lengths of the two pieces are \(L_1 = \frac{1}{3}L\) and \(L_2 = \frac{2}{3}L\). Since \(k \propto 1/L\), their force constants are \(k_1 = 3k = 600\;\mathrm{N\,m^{-1}}\) and \(k_2 = \frac{3}{2}k = 300\;\mathrm{N\,m^{-1}}\). Connected in parallel, \(k_{\mathrm{eq}} = k_1 + k_2 = 600 + 300 = 900\;\mathrm{N\,m^{-1}}\). Therefore, \(\omega = \sqrt{\frac{k_{\mathrm{eq}}}{m}} = \sqrt{\frac{900}{1.0}} = 30\;\mathrm{rad\,s^{-1}}\).
+        </div>
+      </article>
+
+      <!-- Q11 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-header">
+          <span class="question-title">Question 11</span>
+          <span class="question-meta">Single-Correct MCQ · Medium</span>
+        </div>
+        <p>A particle executes S.H.M. with amplitude \(A\) and total mechanical energy \(E\). At displacement \(x = \frac{A}{3}\) from the mean position, the ratio of its kinetic energy \(K\) to its potential energy \(U\) is:</p>
+        <ul class="options-list">
+          <li>(A) \(1 : 8\)</li>
+          <li>(B) \(8 : 1\)</li>
+          <li>(C) \(1 : 9\)</li>
+          <li>(D) \(9 : 1\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> At \(x = A/3\), the potential energy is \(U = \frac{1}{2}kx^2 = \frac{1}{2}k\left(\frac{A^2}{9}\right) = \frac{E}{9}\). The kinetic energy is \(K = E - U = E - \frac{E}{9} = \frac{8E}{9}\). Hence, \(\frac{K}{U} = \frac{8E/9}{E/9} = 8 : 1\).
+        </div>
+      </article>
+
+      <!-- Q12 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-header">
+          <span class="question-title">Question 12</span>
+          <span class="question-meta">Single-Correct MCQ · Medium</span>
+        </div>
+        <p>A particle executes S.H.M. with a frequency \(f = 4.0\;\mathrm{Hz}\). The frequency with which its kinetic energy oscillates is:</p>
+        <ul class="options-list">
+          <li>(A) \(2.0\;\mathrm{Hz}\)</li>
+          <li>(B) \(4.0\;\mathrm{Hz}\)</li>
+          <li>(C) \(8.0\;\mathrm{Hz}\)</li>
+          <li>(D) \(16.0\;\mathrm{Hz}\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Since \(K(t) = E\cos^2(\omega t + \phi_0) = \frac{E}{2}\bigl[1 + \cos(2\omega t + 2\phi_0)\bigr]\), the kinetic energy oscillates at twice the frequency of the S.H.M. Thus, \(f_K = 2f = 2 \times 4.0 = 8.0\;\mathrm{Hz}\).
+        </div>
+      </article>
+
+      <!-- Q13 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-header">
+          <span class="question-title">Question 13</span>
+          <span class="question-meta">Numerical Answer · Hard</span>
+        </div>
+        <p>A block of mass \(0.5\;\mathrm{kg}\) attached to a horizontal spring of force constant \(k = 800\;\mathrm{N\,m^{-1}}\) executes S.H.M. on a frictionless surface. When the block is at \(x = 3.0\;\mathrm{cm}\) from the mean position, its speed is \(1.6\;\mathrm{m\,s^{-1}}\). Calculate the total mechanical energy \(E\) of the system in joules. (Give your answer to two decimal places.)</p>
+        <div class="answer-box" data-tutorial-part="answer">Answer: 1.00</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> At \(x = 3.0\;\mathrm{cm} = 0.03\;\mathrm{m}\) and \(v = 1.6\;\mathrm{m\,s^{-1}}\):
+          \[U = \frac{1}{2}kx^2 = \frac{1}{2}(800)(0.03)^2 = 400 \times 0.0009 = 0.36\;\mathrm{J}\]
+          \[K = \frac{1}{2}mv^2 = \frac{1}{2}(0.5)(1.6)^2 = 0.25 \times 2.56 = 0.64\;\mathrm{J}\]
+          The total mechanical energy is \(E = K + U = 0.64 + 0.36 = 1.00\;\mathrm{J}\).
+        </div>
+      </article>
+
+      <!-- Q14 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-header">
+          <span class="question-title">Question 14</span>
+          <span class="question-meta">Single-Correct MCQ · Easy</span>
+        </div>
+        <p>If the length of a simple pendulum is increased by \(44\%\), the percentage increase in its time period is:</p>
+        <ul class="options-list">
+          <li>(A) \(10\%\)</li>
+          <li>(B) \(20\%\)</li>
+          <li>(C) \(22\%\)</li>
+          <li>(D) \(44\%\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Since \(T = 2\pi\sqrt{L/g}\), we have \(T \propto \sqrt{L}\). A \(44\%\) increase in length gives \(L' = 1.44L\), so \(T' = \sqrt{1.44}\,T = 1.20T\). Thus, the time period increases by \(20\%\).
+        </div>
+      </article>
+
+      <!-- Q15 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-header">
+          <span class="question-title">Question 15</span>
+          <span class="question-meta">Single-Correct MCQ · Medium</span>
+        </div>
+        <p>A simple pendulum of length \(L\) is suspended from the ceiling of a car accelerating horizontally on a flat road with acceleration \(a = \frac{3}{4}g\). The time period of small oscillations of the pendulum about its new equilibrium position is:</p>
+        <ul class="options-list">
+          <li>(A) \(2\pi\sqrt{\frac{4L}{5g}}\)</li>
+          <li>(B) \(2\pi\sqrt{\frac{5L}{4g}}\)</li>
+          <li>(C) \(2\pi\sqrt{\frac{4L}{7g}}\)</li>
+          <li>(D) \(2\pi\sqrt{\frac{L}{g}}\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> In the car's non-inertial frame, the effective acceleration due to gravity is the vector sum of \(\vec{g}\) (downward) and \(-\vec{a}\) (horizontal): \(g_{\mathrm{e}} = \sqrt{g^2 + a^2} = \sqrt{g^2 + \frac{9}{16}g^2} = \frac{5}{4}g\). Substituting into \(T = 2\pi\sqrt{L/g_{\mathrm{e}}}\) gives \(T = 2\pi\sqrt{\frac{4L}{5g}}\).
+        </div>
+      </article>
+
+      <!-- Q16 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-header">
+          <span class="question-title">Question 16</span>
+          <span class="question-meta">Numerical Answer · Hard</span>
+        </div>
+        <p>A seconds pendulum (time period \(2.00\;\mathrm{s}\) on Earth's surface where \(g = 9.8\;\mathrm{m\,s^{-2}}\)) is taken to a planet where the acceleration due to gravity is \(2.45\;\mathrm{m\,s^{-2}}\). Find the new time period of the pendulum in seconds. (Give your answer as an exact integer.)</p>
+        <div class="answer-box" data-tutorial-part="answer">Answer: 4</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> On the planet, \(g' = 2.45\;\mathrm{m\,s^{-2}} = \frac{9.8}{4} = \frac{g}{4}\). Since \(T = 2\pi\sqrt{L/g} \propto 1/\sqrt{g}\) for fixed length \(L\), the new time period is \(T' = T\sqrt{\frac{g}{g'}} = 2.00\sqrt{4} = 4\;\mathrm{s}\).
+        </div>
+      </article>
+    </section>
+
+    <!-- COMMON PITFALLS & REVISION RECAP -->
+    <section class="overview-box">
+      <h2 style="margin-top:0; border-bottom:none; padding-bottom:0;">Common Pitfalls and Concise Revision Recap</h2>
+      <ul>
+        <li><strong>Periodic vs. S.H.M.:</strong> Every S.H.M. is periodic, but a sum of harmonics with different frequencies (like \(\sin\omega t + \cos 2\omega t\)) is periodic without being S.H.M.</li>
+        <li><strong>Vertical Spring Trap:</strong> Gravity shifts the equilibrium extension of a vertical spring by \(x_0 = mg/k\), but does <em>not</em> change the time period \(T = 2\pi\sqrt{m/k}\).</li>
+        <li><strong>Cut Springs:</strong> Shorter spring segments are stiffer (\(k \propto 1/L\)), whereas longer segments are softer.</li>
+        <li><strong>Energy Frequency:</strong> Both \(K\) and \(U\) oscillate at \(2f\), not \(f\), and their cycle-averaged values are each equal to \(E/2\).</li>
+        <li><strong>Small-Angle Limit:</strong> \(T = 2\pi\sqrt{L/g}\) holds only for small angular amplitudes (\(\sin\theta \approx \theta\)); in accelerating frames, always replace \(g\) with \(g_{\mathrm{e}} = |\vec{g} - \vec{a}|\).</li>
+      </ul>
+    </section>
+
+    <!-- COVERAGE CHECKLIST -->
+    <section>
+      <h2>Syllabus Coverage Checklist</h2>
+      <p>The table below maps each individual concept within the syllabus item to the corresponding teaching sections, worked examples, and practice questions in this tutorial.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Syllabus Concept</th>
+            <th>Teaching Section(s)</th>
+            <th>Worked Example(s)</th>
+            <th>Practice Question(s)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Periodic motion: time period and frequency</td>
+            <td>Section 1 (c1)</td>
+            <td>Example 1, Example 2</td>
+            <td>Q1, Q2</td>
+          </tr>
+          <tr>
+            <td>Displacement as a function of time and periodic functions</td>
+            <td>Section 2 (c2)</td>
+            <td>Example 1</td>
+            <td>Q1, Q3</td>
+          </tr>
+          <tr>
+            <td>Simple harmonic motion (S.H.M.) and its equation</td>
+            <td>Section 3 (c3)</td>
+            <td>Example 2</td>
+            <td>Q4, Q5, Q7</td>
+          </tr>
+          <tr>
+            <td>Phase in S.H.M.</td>
+            <td>Section 3 (c3)</td>
+            <td>Example 2, Example 3</td>
+            <td>Q6, Q7</td>
+          </tr>
+          <tr>
+            <td>Oscillations of a spring (restoring force and force constant)</td>
+            <td>Section 4 (c4)</td>
+            <td>Example 4, Example 5</td>
+            <td>Q8, Q9, Q10</td>
+          </tr>
+          <tr>
+            <td>Energy in S.H.M. (kinetic and potential energies)</td>
+            <td>Section 5 (c5)</td>
+            <td>Example 6</td>
+            <td>Q11, Q12, Q13</td>
+          </tr>
+          <tr>
+            <td>Simple pendulum (derivation of expression for time period)</td>
+            <td>Section 6 (c6)</td>
+            <td>Example 7</td>
+            <td>Q14, Q15, Q16</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</body>
+</html>

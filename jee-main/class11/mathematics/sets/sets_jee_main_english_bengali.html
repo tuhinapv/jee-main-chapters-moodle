@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sets — JEE Main Tutorial (English &amp; Bengali)</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'svg']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      line-height: 1.65;
+      color: #1E293B;
+      background-color: #F8FAFC;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans Bengali", "Kohinoor Bangla", "Bangla MN", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #F8FAFC;
+      color: #1E293B;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 20px 48px 20px;
+      background-color: #FFFFFF;
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 18px;
+      margin-bottom: 28px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 4px;
+      background-color: #DBEAFE;
+      color: #1E40AF;
+      border: 1px solid #BFDBFE;
+    }
+
+    .badge-teal {
+      background-color: #CCFBF1;
+      color: #115E59;
+      border: 1px solid #99F6E4;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      line-height: 1.25;
+      margin: 6px 0 8px 0;
+      color: #0F172A;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      margin: 32px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #E2E8F0;
+      color: #0F172A;
+    }
+
+    h3 {
+      font-size: 1.18rem;
+      line-height: 1.35;
+      margin: 20px 0 10px 0;
+      color: #1E3A8A;
+    }
+
+    h4 {
+      font-size: 1.04rem;
+      line-height: 1.35;
+      margin: 14px 0 8px 0;
+      color: #0F766E;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .lang-block {
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      border-radius: 8px;
+      border: 1px solid #E2E8F0;
+      background-color: #FFFFFF;
+      max-width: 100%;
+    }
+
+    .lang-en {
+      border-left: 4px solid #2563EB;
+    }
+
+    .lang-bn {
+      border-left: 4px solid #0D9488;
+      background-color: #FAFDFC;
+    }
+
+    .lang-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .lang-en .lang-tag {
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+    }
+
+    .lang-bn .lang-tag {
+      background-color: #F0FDFA;
+      color: #0F766E;
+    }
+
+    .callout {
+      padding: 12px 14px;
+      margin: 14px 0;
+      border-radius: 6px;
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+    }
+
+    .callout-warn {
+      background-color: #FEFCE8;
+      border-color: #FDE047;
+    }
+
+    .math-display {
+      margin: 12px 0;
+      padding: 10px 12px;
+      background-color: #F8FAFC;
+      border-radius: 6px;
+      border: 1px solid #E2E8F0;
+      max-width: 100%;
+    }
+
+    .svg-figure {
+      margin: 16px auto;
+      padding: 12px;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      background-color: #FFFFFF;
+      max-width: 100%;
+      text-align: center;
+    }
+
+    .svg-figure svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 560px;
+      width: 100%;
+      height: auto;
+    }
+
+    .svg-caption {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.94rem;
+      table-layout: fixed;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    th {
+      background-color: #F1F5F9;
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    .example-box {
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #2563EB;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      background-color: #FFFFFF;
+    }
+
+    .example-box.lang-bn {
+      border-left-color: #0D9488;
+      background-color: #FAFDFC;
+    }
+
+    .question-box {
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #2563EB;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      background-color: #FFFFFF;
+    }
+
+    .question-box.lang-bn {
+      border-left-color: #0D9488;
+      background-color: #FAFDFC;
+    }
+
+    .q-meta {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 8px;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 10px 0 12px 0;
+    }
+
+    .options-list li {
+      padding: 5px 10px;
+      margin-bottom: 5px;
+      border-radius: 4px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+    }
+
+    .answer-box {
+      padding: 8px 12px;
+      margin-top: 10px;
+      border-radius: 6px;
+      background-color: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      color: #065F46;
+      font-weight: 700;
+    }
+
+    .solution-box {
+      padding: 10px 14px;
+      margin-top: 8px;
+      border-radius: 6px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+    }
+
+    mjx-container {
+      max-width: 100%;
+      white-space: normal !important;
+    }
+
+    @page {
+      size: A4;
+      margin: 16mm;
+    }
+
+    @media print {
+      html, body {
+        background-color: #FFFFFF;
+        font-size: 11pt;
+        line-height: 1.5;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+
+      .lang-block, .example-box, .question-box, .svg-figure, .callout {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      h2, h3, h4 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      table {
+        font-size: 9.5pt;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="container">
+
+    <!-- ==================== HEADER & OVERVIEW ==================== -->
+    <header class="doc-header">
+      <div class="badge-row">
+        <span class="badge">JEE Main Mathematics</span>
+        <span class="badge badge-teal">English &amp; Bengali (বাংলা)</span>
+      </div>
+      <h1>Sets / সেট তত্ত্ব</h1>
+      <p><strong>Exam Standard:</strong> JEE Main &nbsp;|&nbsp; <strong>Scope:</strong> Representation &amp; Membership, Subsets &amp; Power Sets, Set Operations, Algebraic Properties</p>
+    </header>
+
+    <section class="lang-block lang-en">
+      <span class="lang-tag">English</span>
+      <h3>Exam Context, Learning Objectives &amp; Overview</h3>
+      <p>Set theory forms the foundational language of modern mathematics. In the JEE Main syllabus, <strong>Sets</strong> is tested both directly (through counting problems, interval operations, power sets, and algebraic simplification of set expressions) and indirectly across Relations, Functions, Probability, and Coordinate Geometry.</p>
+      <h4>Learning Objectives</h4>
+      <ul>
+        <li>Represent sets accurately in roster (tabular) and set-builder forms, and test set membership using standard number systems.</li>
+        <li>Distinguish between subsets, proper subsets, and elements; compute the cardinality of power sets and nested power sets.</li>
+        <li>Perform union, intersection, difference, symmetric difference, and complement operations on finite sets and real intervals, and solve survey-style cardinality problems using Venn diagrams and inclusion-exclusion.</li>
+        <li>Simplify and prove set identities using the algebraic laws of set operations, including De Morgan's, distributive, and absorption laws.</li>
+      </ul>
+    </section>
+
+    <section class="lang-block lang-bn">
+      <span class="lang-tag">বাংলা (Bengali)</span>
+      <h3>পরীক্ষার প্রেক্ষাপট, শিখন উদ্দেশ্য এবং সারসংক্ষেপ</h3>
+      <p>আধুনিক গণিতের মূল ভাষা হলো সেট তত্ত্ব। JEE Main পাঠ্যক্রমে <strong>সেট (Sets)</strong> অধ্যায়টি সরাসরি (গণনামূলক সমস্যা, ব্যবধি বা ইন্টারভ্যাল ক্রিয়া, সূচক সেট এবং সেট-রাশিমালার বীজগাণিতিক সরলীকরণের মাধ্যমে) এবং পরোক্ষভাবে সম্বন্ধ, অপেক্ষক, সম্ভাবনা ও স্থানাঙ্ক জ্যামিতিতে ব্যবহৃত হয়।</p>
+      <h4>শিখন উদ্দেশ্য</h4>
+      <ul>
+        <li>তালিকা (রোস্টার) ও ধর্মভিত্তিক (সেট-বিল্ডার) পদ্ধতিতে সঠিকভাবে সেট প্রকাশ করা এবং প্রচলিত সংখ্যা-সেটের মাধ্যমে পদত্ব যাচাই করা।</li>
+        <li>উপসেট, প্রকৃত উপসেট ও সেটের পদের মধ্যে পার্থক্য বোঝা; সূচক সেট ও একাধিক স্তরের সূচক সেটের পদসংখ্যা নির্ণয় করা।</li>
+        <li>সসীম সেট ও বাস্তব ব্যবধির ওপর সংযোগ, ছেদ, অন্তর, প্রতিসম অন্তর এবং পূরক ক্রিয়া প্রয়োগ করা এবং ভেনচিত্র ও অন্তর্ভুক্তি-বর্জন নীতির সাহায্যে জরিপ-ভিত্তিক সমস্যা সমাধান করা।</li>
+        <li>দ্য মর্গান, বণ্টন এবং শোষণ সূত্রসহ সেট ক্রিয়ার বীজগাণিতিক ধর্ম ব্যবহার করে সেট-রাশিমালা সরলীকরণ ও অভেদ প্রমাণ করা।</li>
+      </ul>
+    </section>
+
+    <!-- ==================== CONCEPT 1 ==================== -->
+    <h2>1. Representation of Sets and Set Membership / সেটের প্রকাশ ও পদত্ব</h2>
+
+    <div class="lang-block lang-en" data-tutorial-kind="concept" data-tutorial-id="concept-1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag">English</span>
+      <h3>Well-Defined Collections, Notation &amp; Standard Number Sets</h3>
+      <p>A <strong>set</strong> is a well-defined collection of distinct objects. "Well-defined" means there is an unambiguous rule to decide whether any given object belongs to the collection or not. For example, the collection of prime numbers less than \(10\) is a set, whereas the collection of "interesting books" is not a set because "interesting" is subjective.</p>
+      <p>The objects in a set are called its <strong>elements</strong> (or members). Sets are usually denoted by capital letters \(A, B, C, \dots\) and elements by lowercase letters \(a, b, c, \dots\). If \(x\) is an element of \(A\), we write \(x \in A\); if not, we write \(x \notin A\).</p>
+
+      <h4>Two Primary Ways to Represent a Set</h4>
+      <ol>
+        <li><strong>Roster (Tabular) Form:</strong> All elements are listed inside curly braces \(\{\}\), separated by commas. Order does not matter, and repeated elements are written only once. For example, the set of distinct letters in the word "MATHEMATICS" is \(\{\mathrm{M}, \mathrm{A}, \mathrm{T}, \mathrm{H}, \mathrm{E}, \mathrm{I}, \mathrm{C}, \mathrm{S}\}\).</li>
+        <li><strong>Set-Builder Form:</strong> A variable \(x\) represents a generic element, followed by a colon (\(:\)) or vertical bar (\(|\)) and the defining mathematical condition. For example, \(A = \{x \in \mathbb{N} : x^2 \le 16\} = \{1, 2, 3, 4\}\).</li>
+      </ol>
+
+      <h4>Standard Number Sets (JEE Main Convention)</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>Symbol</th>
+            <th>Standard Set</th>
+            <th>Elements / Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>\(\mathbb{N}\)</td>
+            <td>Natural numbers</td>
+            <td>\(\{1, 2, 3, 4, \dots\}\) (positive integers; \(0 \notin \mathbb{N}\) in JEE convention)</td>
+          </tr>
+          <tr>
+            <td>\(\mathbb{W}\)</td>
+            <td>Whole numbers</td>
+            <td>\(\{0, 1, 2, 3, \dots\}\)</td>
+          </tr>
+          <tr>
+            <td>\(\mathbb{Z}\)</td>
+            <td>Integers</td>
+            <td>\(\{\dots, -2, -1, 0, 1, 2, \dots\}\)</td>
+          </tr>
+          <tr>
+            <td>\(\mathbb{Q}\)</td>
+            <td>Rational numbers</td>
+            <td>\(\{p/q : p, q \in \mathbb{Z}, q \neq 0\}\)</td>
+          </tr>
+          <tr>
+            <td>\(\mathbb{R}\)</td>
+            <td>Real numbers</td>
+            <td>All rational and irrational numbers on the number line</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4>Cardinality, Empty Set, Finite/Infinite, Equal &amp; Equivalent Sets</h4>
+      <ul>
+        <li><strong>Cardinality \(n(A)\) (or \(|A|\)):</strong> The number of distinct elements in a finite set \(A\).</li>
+        <li><strong>Empty (Null) Set \(\emptyset\) or \(\{\}\):</strong> A set containing no elements, so \(n(\emptyset) = 0\). Note that \(\{\emptyset\}\) is <em>not</em> empty; it is a singleton set containing one element (the empty set itself), so \(n(\{\emptyset\}) = 1\).</li>
+        <li><strong>Finite vs. Infinite Sets:</strong> A set is finite if it is empty or its elements can be counted to completion; otherwise it is infinite (e.g., \(\mathbb{N}, \mathbb{R}\)).</li>
+        <li><strong>Equal Sets (\(A = B\)):</strong> Two sets having the exact same elements.</li>
+        <li><strong>Equivalent Sets (\(A \leftrightarrow B\)):</strong> Two finite sets having the same cardinality, \(n(A) = n(B)\). Equal sets are always equivalent, but equivalent sets need not be equal.</li>
+      </ul>
+    </div>
+
+    <div class="lang-block lang-bn" data-tutorial-kind="concept" data-tutorial-id="concept-1" data-tutorial-language="bengali" data-syllabus-items="1">
+      <span class="lang-tag">বাংলা (Bengali)</span>
+      <h3>সুসংজ্ঞায়িত সংগ্রহ, চিহ্ন ও প্রচলিত সংখ্যা-সেট</h3>
+      <p>বাস্তব বা চিন্তাজগতের সুসংজ্ঞায়িত ভিন্ন ভিন্ন বস্তুর সংগ্রহকে <strong>সেট (Set)</strong> বলে। "সুসংজ্ঞায়িত" বলতে বোঝায় এমন একটি সুস্পষ্ট নিয়ম যার সাহায্যে কোনো বস্তু ওই সংগ্রহের অন্তর্ভুক্ত কি না তা দ্বিধাহীনভাবে নির্ণয় করা যায়। যেমন, \(10\)-এর কম মৌলিক সংখ্যার সংগ্রহ একটি সেট, কিন্তু "আকর্ষণীয় বইয়ের সংগ্রহ" কোনো সেট নয়, কারণ "আকর্ষণীয়" শব্দটি ব্যক্তিভেদে পরিবর্তিত হয়।</p>
+      <p>সেটের অন্তর্ভুক্ত বস্তুগুলিকে তার <strong>পদ বা উপাদান (Elements)</strong> বলে। সাধারণত সেটকে ইংরেজি বড় হাতের অক্ষর \(A, B, C, \dots\) এবং পদগুলিকে ছোট হাতের অক্ষর \(a, b, c, \dots\) দিয়ে প্রকাশ করা হয়। যদি \(x\), সেট \(A\)-এর একটি পদ হয়, তবে লেখা হয় \(x \in A\); আর না হলে লেখা হয় \(x \notin A\)।</p>
+
+      <h4>সেট প্রকাশের দুটি প্রধান পদ্ধতি</h4>
+      <ol>
+        <li><strong>তালিকা বা রোস্টার পদ্ধতি (Roster Form):</strong> দ্বিতীয় বন্ধনী \(\{\}\)-এর মধ্যে কমা দিয়ে সেটের সমস্ত পদ পরপর লেখা হয়। পদের ক্রম গুরুত্বপূর্ণ নয় এবং কোনো পদ একাধিকবার থাকলে তা একবারই লেখা হয়। যেমন, "MATHEMATICS" শব্দের ভিন্ন ভিন্ন অক্ষরের সেট হলো \(\{\mathrm{M}, \mathrm{A}, \mathrm{T}, \mathrm{H}, \mathrm{E}, \mathrm{I}, \mathrm{C}, \mathrm{S}\}\)।</li>
+        <li><strong>ধর্মভিত্তিক বা সেট-বিল্ডার পদ্ধতি (Set-Builder Form):</strong> একটি সাধারণ চলরাশি \(x\)-এর পর কোলন (\(:\)) বা খাড়া দাগ (\(|\)) দিয়ে পদটির গাণিতিক শর্ত লেখা হয়। যেমন, \(A = \{x \in \mathbb{N} : x^2 \le 16\} = \{1, 2, 3, 4\}\)।</li>
+      </ol>
+
+      <h4>প্রচলিত সংখ্যা-সেট (JEE Main রীতি অনুযায়ী)</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>চিহ্ন</th>
+            <th>প্রচলিত সেট</th>
+            <th>উপাদান / বিবরণ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>\(\mathbb{N}\)</td>
+            <td>স্বাভাবিক সংখ্যা</td>
+            <td>\(\{1, 2, 3, 4, \dots\}\) (ধনাত্মক পূর্ণসংখ্যা; JEE রীতিতে \(0 \notin \mathbb{N}\))</td>
+          </tr>
+          <tr>
+            <td>\(\mathbb{W}\)</td>
+            <td>অখণ্ড সংখ্যা</td>
+            <td>\(\{0, 1, 2, 3, \dots\}\)</td>
+          </tr>
+          <tr>
+            <td>\(\mathbb{Z}\)</td>
+            <td>পূর্ণসংখ্যা</td>
+            <td>\(\{\dots, -2, -1, 0, 1, 2, \dots\}\)</td>
+          </tr>
+          <tr>
+            <td>\(\mathbb{Q}\)</td>
+            <td>মূলদ সংখ্যা</td>
+            <td>\(\{p/q : p, q \in \mathbb{Z}, q \neq 0\}\)</td>
+          </tr>
+          <tr>
+            <td>\(\mathbb{R}\)</td>
+            <td>বাস্তব সংখ্যা</td>
+            <td>সংখ্যাক্ষের সমস্ত মূলদ ও অমূলদ সংখ্যা</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4>পদসংখ্যা, শূন্য সেট, সসীম/অসীম, সমান ও সমতুল্য সেট</h4>
+      <ul>
+        <li><strong>পদসংখ্যা \(n(A)\) (বা \(|A|\)):</strong> কোনো সসীম সেট \(A\)-তে অবস্থিত ভিন্ন ভিন্ন পদের সংখ্যা।</li>
+        <li><strong>শূন্য সেট (Empty Set) \(\emptyset\) বা \(\{\}\):</strong> যে সেটে কোনো পদ নেই, অর্থাৎ \(n(\emptyset) = 0\)। লক্ষণীয় যে \(\{\emptyset\}\) শূন্য সেট <em>নয়</em>; এটি একটি একপদী সেট যার একমাত্র পদ হলো \(\emptyset\), অর্থাৎ \(n(\{\emptyset\}) = 1\)।</li>
+        <li><strong>সসীম বনাম অসীম সেট:</strong> যে সেটের পদসংখ্যা শূন্য বা গণনা করে শেষ করা যায় তাকে সসীম সেট বলে; অন্যথায় তা অসীম সেট (যেমন, \(\mathbb{N}, \mathbb{R}\))।</li>
+        <li><strong>সমান সেট (\(A = B\)):</strong> দুটি সেটে হুবহু একই পদসমূহ থাকলে তাদের সমান সেট বলে।</li>
+        <li><strong>সমতুল্য সেট (\(A \leftrightarrow B\)):</strong> দুটি সসীম সেটের পদসংখ্যা সমান হলে, অর্থাৎ \(n(A) = n(B)\) হলে তাদের সমতুল্য সেট বলে। সমান সেট সর্বদা সমতুল্য, কিন্তু সমতুল্য সেট সমান না-ও হতে পারে।</li>
+      </ul>
+    </div>
+
+    <!-- ==================== CONCEPT 2 ==================== -->
+    <h2>2. Subsets and Power Sets / উপসেট ও সূচক সেট</h2>
+
+    <div class="lang-block lang-en" data-tutorial-kind="concept" data-tutorial-id="concept-2" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-tag">English</span>
+      <h3>Subsets, Proper Subsets, Intervals &amp; Power Sets</h3>
+      <p>Set \(A\) is a <strong>subset</strong> of set \(B\), written \(A \subseteq B\), if every element of \(A\) is also an element of \(B\):
+      \[
+        A \subseteq B \iff (\forall x,\; x \in A \implies x \in B).
+      \]
+      If \(A \subseteq B\) and \(A \neq B\) (meaning \(B\) has at least one element not in \(A\)), then \(A\) is a <strong>proper subset</strong> of \(B\), written \(A \subset B\). Every set is a subset of itself (\(A \subseteq A\)), and the empty set is a subset of every set (\(\emptyset \subseteq A\)).</p>
+
+      <div class="callout callout-warn">
+        <strong>Crucial Distinction (\(\in\) vs. \(\subseteq\)):</strong> If \(A = \{1, \{2, 3\}\}\), then \(1 \in A\) and \(\{2, 3\} \in A\) (as single elements), whereas \(\{1\} \subseteq A\) and \(\{\{2, 3\}\} \subseteq A\). Writing \(\{2, 3\} \subseteq A\) is <em>incorrect</em> because \(2 \notin A\).
+      </div>
+
+      <h4>Intervals as Subsets of \(\mathbb{R}\)</h4>
+      <p>For real numbers \(a < b\):</p>
+      <ul>
+        <li><strong>Closed interval:</strong> \([a, b] = \{x \in \mathbb{R} : a \le x \le b\}\) (both endpoints included).</li>
+        <li><strong>Open interval:</strong> \((a, b) = \{x \in \mathbb{R} : a < x < b\}\) (neither endpoint included).</li>
+        <li><strong>Half-open intervals:</strong> \([a, b) = \{x \in \mathbb{R} : a \le x < b\}\) and \((a, b] = \{x \in \mathbb{R} : a < x \le b\}\).</li>
+      </ul>
+
+      <h4>Power Set \(\mathcal{P}(A)\)</h4>
+      <p>The <strong>power set</strong> of \(A\), denoted \(\mathcal{P}(A)\), is the set of all subsets of \(A\):
+      \[
+        \mathcal{P}(A) = \{S : S \subseteq A\}.
+      \]
+      If \(n(A) = m\), each of the \(m\) elements has \(2\) independent choices (either included in a subset or excluded). By the multiplication principle:</p>
+      <ul>
+        <li>Total number of subsets of \(A\): \(n(\mathcal{P}(A)) = 2^m\).</li>
+        <li>Number of <strong>proper subsets</strong> of \(A\): \(2^m - 1\) (excluding \(A\) itself).</li>
+        <li>Number of <strong>non-empty proper subsets</strong> of \(A\) (for \(m \ge 1\)): \(2^m - 2\).</li>
+        <li>For nested power sets: \(n(\mathcal{P}(\mathcal{P}(A))) = 2^{2^m}\). In particular, for \(A = \emptyset\) (\(m = 0\)), \(n(\mathcal{P}(\emptyset)) = 2^0 = 1\) and \(n(\mathcal{P}(\mathcal{P}(\emptyset))) = 2^1 = 2\).</li>
+      </ul>
+
+      <div class="svg-figure">
+        <svg viewBox="0 0 520 200" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="500" height="180" rx="10" fill="#F8FAFC" stroke="#1E293B" stroke-width="2"/>
+          <text x="26" y="34" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1E293B">U (Universal Set)</text>
+          <ellipse cx="260" cy="108" rx="170" ry="68" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.5"/>
+          <text x="365" y="74" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1E40AF">B</text>
+          <ellipse cx="220" cy="112" rx="95" ry="42" fill="#CCFBF1" stroke="#0D9488" stroke-width="2.5"/>
+          <text x="206" y="117" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0F766E">A ⊂ B</text>
+        </svg>
+        <div class="svg-caption">Venn diagram showing \(A\) as a proper subset of \(B\) inside universal set \(U\).</div>
+      </div>
+    </div>
+
+    <div class="lang-block lang-bn" data-tutorial-kind="concept" data-tutorial-id="concept-2" data-tutorial-language="bengali" data-syllabus-items="2">
+      <span class="lang-tag">বাংলা (Bengali)</span>
+      <h3>উপসেট, প্রকৃত উপসেট, ব্যবধি এবং সূচক সেট</h3>
+      <p>যদি সেট \(A\)-এর প্রতিটি পদ সেট \(B\)-এরও পদ হয়, তবে \(A\)-কে \(B\)-এর <strong>উপসেট (Subset)</strong> বলে এবং \(A \subseteq B\) লেখা হয়:
+      \[
+        A \subseteq B \iff (\forall x,\; x \in A \implies x \in B).
+      \]
+      যদি \(A \subseteq B\) এবং \(A \neq B\) হয় (অর্থাৎ \(B\)-তে অন্তত একটি পদ আছে যা \(A\)-তে নেই), তবে \(A\)-কে \(B\)-এর <strong>প্রকৃত উপসেট (Proper Subset)</strong> বলে এবং \(A \subset B\) লেখা হয়। প্রতিটি সেট নিজেই নিজের উপসেট (\(A \subseteq A\)), এবং শূন্য সেট প্রতিটি সেটের উপসেট (\(\emptyset \subseteq A\))।</p>
+
+      <div class="callout callout-warn">
+        <strong>গুরুত্বপূর্ণ পার্থক্য (\(\in\) বনাম \(\subseteq\)):</strong> যদি \(A = \{1, \{2, 3\}\}\) হয়, তবে \(1 \in A\) এবং \(\{2, 3\} \in A\) (একক পদ হিসেবে), কিন্তু \(\{1\} \subseteq A\) এবং \(\{\{2, 3\}\} \subseteq A\)। এক্ষেত্রে \(\{2, 3\} \subseteq A\) লেখা <em>ভুল</em>, কারণ \(2 \notin A\)।
+      </div>
+
+      <h4>বাস্তব সংখ্যা সেট \(\mathbb{R}\)-এর উপসেট হিসেবে ব্যবধি (Intervals)</h4>
+      <p>যেকোনো দুটি বাস্তব সংখ্যা \(a < b\)-এর জন্য:</p>
+      <ul>
+        <li><strong>বদ্ধ ব্যবধি (Closed interval):</strong> \([a, b] = \{x \in \mathbb{R} : a \le x \le b\}\) (উভয় প্রান্তবিন্দু অন্তর্ভুক্ত)।</li>
+        <li><strong>মুক্ত ব্যবধি (Open interval):</strong> \((a, b) = \{x \in \mathbb{R} : a < x < b\}\) (কোনো প্রান্তবিন্দুই অন্তর্ভুক্ত নয়)।</li>
+        <li><strong>অর্ধ-মুক্ত ব্যবধি:</strong> \([a, b) = \{x \in \mathbb{R} : a \le x < b\}\) এবং \((a, b] = \{x \in \mathbb{R} : a < x \le b\}\)।</li>
+      </ul>
+
+      <h4>সূচক সেট (Power Set) \(\mathcal{P}(A)\)</h4>
+      <p>কোনো সেট \(A\)-এর সমস্ত সম্ভাব্য উপসেট নিয়ে গঠিত সেটকে \(A\)-এর <strong>সূচক সেট</strong> বলে এবং \(\mathcal{P}(A)\) দ্বারা সূচিত করা হয়:
+      \[
+        \mathcal{P}(A) = \{S : S \subseteq A\}.
+      \]
+      যদি \(n(A) = m\) হয়, তবে প্রতিটি পদের জন্য \(2\)টি স্বাধীন বিকল্প থাকে (উপসেটে থাকবে অথবা থাকবে না)। গণনার গুণন নীতি অনুসারে:</p>
+      <ul>
+        <li>\(A\)-এর মোট উপসেটের সংখ্যা: \(n(\mathcal{P}(A)) = 2^m\)।</li>
+        <li>\(A\)-এর <strong>প্রকৃত উপসেটের</strong> সংখ্যা: \(2^m - 1\) (\(A\) নিজে বাদে)।</li>
+        <li>\(A\)-এর <strong>অশূন্য প্রকৃত উপসেটের</strong> সংখ্যা (\(m \ge 1\)-এর জন্য): \(2^m - 2\)।</li>
+        <li>একাধিক স্তরের সূচক সেটের জন্য: \(n(\mathcal{P}(\mathcal{P}(A))) = 2^{2^m}\)। বিশেষত \(A = \emptyset\) (\(m = 0\)) হলে, \(n(\mathcal{P}(\emptyset)) = 2^0 = 1\) এবং \(n(\mathcal{P}(\mathcal{P}(\emptyset))) = 2^1 = 2\)।</li>
+      </ul>
+
+      <div class="svg-figure">
+        <svg viewBox="0 0 520 200" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="500" height="180" rx="10" fill="#F8FAFC" stroke="#1E293B" stroke-width="2"/>
+          <text x="26" y="34" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1E293B">U (সার্বিক সেট)</text>
+          <ellipse cx="260" cy="108" rx="170" ry="68" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.5"/>
+          <text x="365" y="74" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1E40AF">B</text>
+          <ellipse cx="220" cy="112" rx="95" ry="42" fill="#CCFBF1" stroke="#0D9488" stroke-width="2.5"/>
+          <text x="206" y="117" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0F766E">A ⊂ B</text>
+        </svg>
+        <div class="svg-caption">ভেনচিত্র: সার্বিক সেট \(U\)-এর মধ্যে \(A\) হলো \(B\)-এর একটি প্রকৃত উপসেট।</div>
+      </div>
+    </div>
+
+    <!-- ==================== CONCEPT 3 ==================== -->
+    <h2>3. Union, Intersection and Complement of Sets / সেটের সংযোগ, ছেদ ও পূরক</h2>
+
+    <div class="lang-block lang-en" data-tutorial-kind="concept" data-tutorial-id="concept-3" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="lang-tag">English</span>
+      <h3>Core Operations, Venn Diagrams &amp; Cardinality Formulas</h3>
+      <p>All sets in a given context are subsets of a fixed <strong>Universal Set</strong> \(U\).</p>
+      <ul>
+        <li><strong>Union (\(A \cup B\)):</strong> Elements belonging to \(A\) or \(B\) (or both).
+          \(A \cup B = \{x \in U : x \in A \lor x \in B\}\).</li>
+        <li><strong>Intersection (\(A \cap B\)):</strong> Elements belonging to both \(A\) and \(B\).
+          \(A \cap B = \{x \in U : x \in A \land x \in B\}\). If \(A \cap B = \emptyset\), \(A\) and \(B\) are called <strong>disjoint sets</strong>.</li>
+        <li><strong>Difference (\(A \setminus B\) or \(A - B\)):</strong> Elements in \(A\) that are not in \(B\).
+          \(A \setminus B = \{x \in U : x \in A \land x \notin B\} = A \cap B^c\).</li>
+        <li><strong>Symmetric Difference (\(A \triangle B\)):</strong> Elements belonging to exactly one of \(A\) or \(B\).
+          \(A \triangle B = (A \setminus B) \cup (B \setminus A) = (A \cup B) \setminus (A \cap B)\).</li>
+        <li><strong>Complement (\(A^c\) or \(A'\)):</strong> Elements in \(U\) that are not in \(A\).
+          \(A^c = U \setminus A = \{x \in U : x \notin A\}\).</li>
+      </ul>
+
+      <div class="svg-figure">
+        <svg viewBox="0 0 560 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <!-- Left: A intersection B -->
+          <rect x="10" y="10" width="260" height="200" rx="8" fill="#F8FAFC" stroke="#1E293B" stroke-width="1.8"/>
+          <text x="22" y="30" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">U</text>
+          <circle cx="110" cy="110" r="55" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="2"/>
+          <circle cx="170" cy="110" r="55" fill="#CCFBF1" fill-opacity="0.7" stroke="#0D9488" stroke-width="2"/>
+          <text x="80" y="115" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E40AF">A</text>
+          <text x="190" y="115" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0F766E">B</text>
+          <text x="122" y="115" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F172A">A∩B</text>
+          <text x="140" y="195" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#1E293B">Union &amp; Intersection</text>
+
+          <!-- Right: Complement A' -->
+          <rect x="290" y="10" width="260" height="200" rx="8" fill="#DBEAFE" stroke="#1E293B" stroke-width="1.8"/>
+          <text x="302" y="30" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">U</text>
+          <circle cx="420" cy="110" r="52" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.2"/>
+          <text x="414" y="115" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1E40AF">A</text>
+          <text x="495" y="55" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">A'</text>
+          <text x="420" y="195" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#1E293B">Complement (Shaded = A')</text>
+        </svg>
+        <div class="svg-caption">Venn diagrams illustrating \(A \cup B\), \(A \cap B\), and the complement \(A'\) (\(A^c\)).</div>
+      </div>
+
+      <h4>Inclusion-Exclusion &amp; Cardinality Results (Finite Sets)</h4>
+      <div class="math-display">
+        \[
+          n(A \cup B) = n(A) + n(B) - n(A \cap B)
+        \]
+        \[
+          n(A \setminus B) = n(A) - n(A \cap B), \qquad n(A \triangle B) = n(A) + n(B) - 2\,n(A \cap B)
+        \]
+        \[
+          n(A \cup B \cup C) = n(A) + n(B) + n(C) - n(A \cap B) - n(B \cap C) - n(C \cap A) + n(A \cap B \cap C)
+        \]
+      </div>
+      <p>For three sets \(A, B, C\):</p>
+      <ul>
+        <li><strong>Number of elements in exactly two sets:</strong>
+          \(n(A \cap B) + n(B \cap C) + n(C \cap A) - 3\,n(A \cap B \cap C)\).</li>
+        <li><strong>Number of elements in exactly one set:</strong>
+          \(n(A) + n(B) + n(C) - 2\,[n(A \cap B) + n(B \cap C) + n(C \cap A)] + 3\,n(A \cap B \cap C)\).</li>
+      </ul>
+    </div>
+
+    <div class="lang-block lang-bn" data-tutorial-kind="concept" data-tutorial-id="concept-3" data-tutorial-language="bengali" data-syllabus-items="3">
+      <span class="lang-tag">বাংলা (Bengali)</span>
+      <h3>প্রধান সেট ক্রিয়া, ভেনচিত্র এবং পদসংখ্যা নির্ণয়ের সূত্র</h3>
+      <p>একটি নির্দিষ্ট আলোচনায় বিবেচিত সমস্ত সেট একটি স্থির <strong>সার্বিক সেট (Universal Set)</strong> \(U\)-এর উপসেট।</p>
+      <ul>
+        <li><strong>সংযোগ (Union, \(A \cup B\)):</strong> যেসব পদ \(A\) অথবা \(B\) (বা উভয়) সেটে অবস্থিত।
+          \(A \cup B = \{x \in U : x \in A \lor x \in B\}\)।</li>
+        <li><strong>ছেদ (Intersection, \(A \cap B\)):</strong> যেসব পদ \(A\) এবং \(B\) উভয় সেটেই অবস্থিত।
+          \(A \cap B = \{x \in U : x \in A \land x \in B\}\)। যদি \(A \cap B = \emptyset\) হয়, তবে \(A\) ও \(B\)-কে <strong>বিচ্ছেদ সেট (Disjoint Sets)</strong> বলে।</li>
+        <li><strong>অন্তর (Difference, \(A \setminus B\) বা \(A - B\)):</strong> \(A\)-এর যেসব পদ \(B\)-তে নেই।
+          \(A \setminus B = \{x \in U : x \in A \land x \notin B\} = A \cap B^c\)।</li>
+        <li><strong>প্রতিসম অন্তর (Symmetric Difference, \(A \triangle B\)):</strong> যেসব পদ \(A\) ও \(B\)-এর ঠিক যেকোনো একটিতে অবস্থিত।
+          \(A \triangle B = (A \setminus B) \cup (B \setminus A) = (A \cup B) \setminus (A \cap B)\)।</li>
+        <li><strong>পূরক (Complement, \(A^c\) বা \(A'\)):</strong> \(U\)-এর যেসব পদ \(A\)-তে নেই।
+          \(A^c = U \setminus A = \{x \in U : x \notin A\}\)।</li>
+      </ul>
+
+      <div class="svg-figure">
+        <svg viewBox="0 0 560 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <!-- Left: A intersection B -->
+          <rect x="10" y="10" width="260" height="200" rx="8" fill="#F8FAFC" stroke="#1E293B" stroke-width="1.8"/>
+          <text x="22" y="30" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">U</text>
+          <circle cx="110" cy="110" r="55" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="2"/>
+          <circle cx="170" cy="110" r="55" fill="#CCFBF1" fill-opacity="0.7" stroke="#0D9488" stroke-width="2"/>
+          <text x="80" y="115" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E40AF">A</text>
+          <text x="190" y="115" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0F766E">B</text>
+          <text x="122" y="115" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F172A">A∩B</text>
+          <text x="140" y="195" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#1E293B">সংযোগ ও ছেদ</text>
+
+          <!-- Right: Complement A' -->
+          <rect x="290" y="10" width="260" height="200" rx="8" fill="#DBEAFE" stroke="#1E293B" stroke-width="1.8"/>
+          <text x="302" y="30" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">U</text>
+          <circle cx="420" cy="110" r="52" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.2"/>
+          <text x="414" y="115" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1E40AF">A</text>
+          <text x="495" y="55" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">A'</text>
+          <text x="420" y="195" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#1E293B">পূরক (ছায়াঘেরা অংশ = A')</text>
+        </svg>
+        <div class="svg-caption">ভেনচিত্রে \(A \cup B\), \(A \cap B\) এবং পূরক সেট \(A'\) (\(A^c\))।</div>
+      </div>
+
+      <h4>অন্তর্ভুক্তি-বর্জন ও পদসংখ্যা নির্ণয়ের সূত্র (সসীম সেট)</h4>
+      <div class="math-display">
+        \[
+          n(A \cup B) = n(A) + n(B) - n(A \cap B)
+        \]
+        \[
+          n(A \setminus B) = n(A) - n(A \cap B), \qquad n(A \triangle B) = n(A) + n(B) - 2\,n(A \cap B)
+        \]
+        \[
+          n(A \cup B \cup C) = n(A) + n(B) + n(C) - n(A \cap B) - n(B \cap C) - n(C \cap A) + n(A \cap B \cap C)
+        \]
+      </div>
+      <p>তিনটি সেট \(A, B, C\)-এর ক্ষেত্রে:</p>
+      <ul>
+        <li><strong>ঠিক দুটি সেটে অবস্থিত পদের সংখ্যা:</strong>
+          \(n(A \cap B) + n(B \cap C) + n(C \cap A) - 3\,n(A \cap B \cap C)\)।</li>
+        <li><strong>ঠিক একটি সেটে অবস্থিত পদের সংখ্যা:</strong>
+          \(n(A) + n(B) + n(C) - 2\,[n(A \cap B) + n(B \cap C) + n(C \cap A)] + 3\,n(A \cap B \cap C)\)।</li>
+      </ul>
+    </div>
+
+    <!-- ==================== CONCEPT 4 ==================== -->
+    <h2>4. Algebraic Properties of Set Operations / সেট ক্রিয়ার বীজগাণিতিক ধর্মাবলি</h2>
+
+    <div class="lang-block lang-en" data-tutorial-kind="concept" data-tutorial-id="concept-4" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="lang-tag">English</span>
+      <h3>Laws of Set Algebra &amp; Simplification Strategy</h3>
+      <p>Set operations obey a structured Boolean algebra. These laws allow us to simplify complex set expressions and prove identities without drawing large Venn diagrams.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Law Name</th>
+            <th>Union Form</th>
+            <th>Intersection Form</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Idempotent</td>
+            <td>\(A \cup A = A\)</td>
+            <td>\(A \cap A = A\)</td>
+          </tr>
+          <tr>
+            <td>Identity</td>
+            <td>\(A \cup \emptyset = A\)</td>
+            <td>\(A \cap U = A\)</td>
+          </tr>
+          <tr>
+            <td>Domination (Null)</td>
+            <td>\(A \cup U = U\)</td>
+            <td>\(A \cap \emptyset = \emptyset\)</td>
+          </tr>
+          <tr>
+            <td>Commutative</td>
+            <td>\(A \cup B = B \cup A\)</td>
+            <td>\(A \cap B = B \cap A\)</td>
+          </tr>
+          <tr>
+            <td>Associative</td>
+            <td>\((A \cup B) \cup C = A \cup (B \cup C)\)</td>
+            <td>\((A \cap B) \cap C = A \cap (B \cap C)\)</td>
+          </tr>
+          <tr>
+            <td>Distributive</td>
+            <td>\(A \cup (B \cap C) = (A \cup B) \cap (A \cup C)\)</td>
+            <td>\(A \cap (B \cup C) = (A \cap B) \cup (A \cap C)\)</td>
+          </tr>
+          <tr>
+            <td>Complement</td>
+            <td>\(A \cup A^c = U\)</td>
+            <td>\(A \cap A^c = \emptyset\)</td>
+          </tr>
+          <tr>
+            <td>Absorption</td>
+            <td>\(A \cup (A \cap B) = A\)</td>
+            <td>\(A \cap (A \cup B) = A\)</td>
+          </tr>
+          <tr>
+            <td>De Morgan's Laws</td>
+            <td>\((A \cup B)^c = A^c \cap B^c\)</td>
+            <td>\((A \cap B)^c = A^c \cup B^c\)</td>
+          </tr>
+          <tr>
+            <td>Involution (Double Complement)</td>
+            <td colspan="2">\((A^c)^c = A, \qquad U^c = \emptyset, \qquad \emptyset^c = U\)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><strong>Key Simplification Rule:</strong> Whenever a set difference \(X \setminus Y\) appears in an algebraic identity, immediately rewrite it as \(X \cap Y^c\). Then apply De Morgan's laws to push complements inside parentheses, followed by the distributive and complement laws.</p>
+      <p><strong>Distributive Property of Difference over Union/Intersection:</strong>
+      \[
+        A \setminus (B \cup C) = (A \setminus B) \cap (A \setminus C), \qquad A \setminus (B \cap C) = (A \setminus B) \cup (A \setminus C).
+      \]
+      </p>
+    </div>
+
+    <div class="lang-block lang-bn" data-tutorial-kind="concept" data-tutorial-id="concept-4" data-tutorial-language="bengali" data-syllabus-items="4">
+      <span class="lang-tag">বাংলা (Bengali)</span>
+      <h3>সেট বীজগণিতের সূত্রাবলি ও সরলীকরণের কৌশল</h3>
+      <p>সেট ক্রিয়াগুলি একটি সুনির্দিষ্ট বুলিয়ান বীজগণিত মেনে চলে। এই সূত্রগুলির সাহায্যে বড় ভেনচিত্র না এঁকেও জটিল সেট-রাশিমালা সরলীকরণ এবং অভেদ প্রমাণ করা যায়।</p>
+      <table>
+        <thead>
+          <tr>
+            <th>সূত্রের নাম</th>
+            <th>সংযোগ রূপ</th>
+            <th>ছেদ রূপ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>সমঘাতি সূত্র (Idempotent)</td>
+            <td>\(A \cup A = A\)</td>
+            <td>\(A \cap A = A\)</td>
+          </tr>
+          <tr>
+            <td>একক সূত্র (Identity)</td>
+            <td>\(A \cup \emptyset = A\)</td>
+            <td>\(A \cap U = A\)</td>
+          </tr>
+          <tr>
+            <td>প্রাধান্য সূত্র (Domination)</td>
+            <td>\(A \cup U = U\)</td>
+            <td>\(A \cap \emptyset = \emptyset\)</td>
+          </tr>
+          <tr>
+            <td>বিনিময় সূত্র (Commutative)</td>
+            <td>\(A \cup B = B \cup A\)</td>
+            <td>\(A \cap B = B \cap A\)</td>
+          </tr>
+          <tr>
+            <td>সংযোগ সূত্র (Associative)</td>
+            <td>\((A \cup B) \cup C = A \cup (B \cup C)\)</td>
+            <td>\((A \cap B) \cap C = A \cap (B \cap C)\)</td>
+          </tr>
+          <tr>
+            <td>বণ্টন সূত্র (Distributive)</td>
+            <td>\(A \cup (B \cap C) = (A \cup B) \cap (A \cup C)\)</td>
+            <td>\(A \cap (B \cup C) = (A \cap B) \cup (A \cap C)\)</td>
+          </tr>
+          <tr>
+            <td>পূরক সূত্র (Complement)</td>
+            <td>\(A \cup A^c = U\)</td>
+            <td>\(A \cap A^c = \emptyset\)</td>
+          </tr>
+          <tr>
+            <td>শোষণ সূত্র (Absorption)</td>
+            <td>\(A \cup (A \cap B) = A\)</td>
+            <td>\(A \cap (A \cup B) = A\)</td>
+          </tr>
+          <tr>
+            <td>দ্য মর্গানের সূত্র (De Morgan)</td>
+            <td>\((A \cup B)^c = A^c \cap B^c\)</td>
+            <td>\((A \cap B)^c = A^c \cup B^c\)</td>
+          </tr>
+          <tr>
+            <td>দ্বৈত পূরক সূত্র (Involution)</td>
+            <td colspan="2">\((A^c)^c = A, \qquad U^c = \emptyset, \qquad \emptyset^c = U\)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><strong>সরলীকরণের মূল কৌশল:</strong> কোনো বীজগাণিতিক অভেদে \(X \setminus Y\) থাকলে প্রথমেই সেটিকে \(X \cap Y^c\) আকারে লিখুন। এরপর দ্য মর্গানের সূত্র প্রয়োগ করে পূরক চিহ্ন বন্ধনীর ভেতরে নিয়ে আসুন এবং বণ্টন ও পূরক সূত্র ব্যবহার করে সরলীকরণ করুন।</p>
+      <p><strong>সংযোগ ও ছেদের ওপর অন্তরের বণ্টন ধর্ম:</strong>
+      \[
+        A \setminus (B \cup C) = (A \setminus B) \cap (A \setminus C), \qquad A \setminus (B \cap C) = (A \setminus B) \cup (A \setminus C).
+      \]
+      </p>
+    </div>
+
+    <!-- ==================== WORKED EXAMPLES ==================== -->
+    <h2>Worked Examples / সমাধানসহ উদাহরণ</h2>
+
+    <!-- Example 1 -->
+    <article class="example-box lang-en" data-tutorial-kind="example" data-tutorial-id="example-1" data-tutorial-language="english">
+      <span class="lang-tag">English</span>
+      <h3>Example 1: Converting Set-Builder Form to Roster Form and Finding Cardinality</h3>
+      <p>Let \(A = \{x \in \mathbb{Z} : x^2 - 5x + 6 \le 0\}\) and \(B = \{x \in \mathbb{N} : x^2 < 20\}\). Write \(A\) and \(B\) in roster form and find \(n(A)\) and \(n(B)\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>For set \(A\), factorize the quadratic inequality:
+      \[
+        x^2 - 5x + 6 \le 0 \implies (x - 2)(x - 3) \le 0 \implies 2 \le x \le 3.
+      \]
+      Since \(x \in \mathbb{Z}\), the only integers satisfying \(2 \le x \le 3\) are \(2\) and \(3\). Thus, \(A = \{2, 3\}\) and \(n(A) = 2\).</p>
+      <p>For set \(B\), using the JEE Main convention \(\mathbb{N} = \{1, 2, 3, \dots\}\), we test squares of positive integers: \(1^2 = 1 < 20\), \(2^2 = 4 < 20\), \(3^2 = 9 < 20\), \(4^2 = 16 < 20\), while \(5^2 = 25 \not< 20\). Hence, \(B = \{1, 2, 3, 4\}\) and \(n(B) = 4\).</p>
+    </article>
+
+    <article class="example-box lang-bn" data-tutorial-kind="example" data-tutorial-id="example-1" data-tutorial-language="bengali">
+      <span class="lang-tag">বাংলা (Bengali)</span>
+      <h3>উদাহরণ ১: সেট-বিল্ডার থেকে রোস্টার পদ্ধতিতে রূপান্তর এবং পদসংখ্যা নির্ণয়</h3>
+      <p>ধরি \(A = \{x \in \mathbb{Z} : x^2 - 5x + 6 \le 0\}\) এবং \(B = \{x \in \mathbb{N} : x^2 < 20\}\)। \(A\) ও \(B\)-কে তালিকা পদ্ধতিতে প্রকাশ করো এবং \(n(A)\) ও \(n(B)\) নির্ণয় করো।</p>
+      <p><strong>সমাধান:</strong></p>
+      <p>সেট \(A\)-এর জন্য দ্বিঘাত অসমীকরণটি উৎপাদকে বিশ্লেষণ করি:
+      \[
+        x^2 - 5x + 6 \le 0 \implies (x - 2)(x - 3) \le 0 \implies 2 \le x \le 3.
+      \]
+      যেহেতু \(x \in \mathbb{Z}\), তাই \(2 \le x \le 3\) শর্তটি পূরণকারী পূর্ণসংখ্যা দুটি হলো \(2\) এবং \(3\)। অতএব, \(A = \{2, 3\}\) এবং \(n(A) = 2\)।</p>
+      <p>সেট \(B\)-এর জন্য JEE Main রীতি \(\mathbb{N} = \{1, 2, 3, \dots\}\) অনুযায়ী ধনাত্মক পূর্ণসংখ্যার বর্গ যাচাই করি: \(1^2 = 1 < 20\), \(2^2 = 4 < 20\), \(3^2 = 9 < 20\), \(4^2 = 16 < 20\), কিন্তু \(5^2 = 25 \not< 20\)। সুতরাং, \(B = \{1, 2, 3, 4\}\) এবং \(n(B) = 4\)।</p>
+    </article>
+
+    <!-- Example 2 -->
+    <article class="example-box lang-en" data-tutorial-kind="example" data-tutorial-id="example-2" data-tutorial-language="english">
+      <span class="lang-tag">English</span>
+      <h3>Example 2: Comparing Power Set Cardinalities</h3>
+      <p>Two finite sets have \(m\) and \(k\) elements respectively. The total number of subsets of the first set is \(56\) more than the total number of subsets of the second set. Find the values of \(m\) and \(k\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>The numbers of subsets are \(2^m\) and \(2^k\). By the given condition:
+      \[
+        2^m - 2^k = 56.
+      \]
+      Since \(2^m > 2^k\), we have \(m > k\). Factoring out \(2^k\):
+      \[
+        2^k(2^{m - k} - 1) = 56 = 8 \times 7 = 2^3 \times 7.
+      \]
+      Notice that \(2^{m-k} - 1\) is odd (since \(m - k \ge 1\)) and \(2^k\) is a power of \(2\). Equating the even and odd factors on both sides:
+      \[
+        2^k = 2^3 \implies k = 3, \qquad 2^{m - 3} - 1 = 7 \implies 2^{m - 3} = 8 = 2^3 \implies m - 3 = 3 \implies m = 6.
+      \]
+      Verification: \(2^6 - 2^3 = 64 - 8 = 56\). Thus, \(m = 6\) and \(k = 3\).</p>
+    </article>
+
+    <article class="example-box lang-bn" data-tutorial-kind="example" data-tutorial-id="example-2" data-tutorial-language="bengali">
+      <span class="lang-tag">বাংলা (Bengali)</span>
+      <h3>উদাহরণ ২: সূচক সেটের পদসংখ্যার তুলনা</h3>
+      <p>দুটি সসীম সেটের পদসংখ্যা যথাক্রমে \(m\) ও \(k\)। প্রথম সেটের মোট উপসেটের সংখ্যা দ্বিতীয় সেটের মোট উপসেটের সংখ্যা অপেক্ষা \(56\) বেশি। \(m\) ও \(k\)-এর মান নির্ণয় করো।</p>
+      <p><strong>সমাধান:</strong></p>
+      <p>সেট দুটির উপসেটের সংখ্যা যথাক্রমে \(2^m\) এবং \(2^k\)। প্রদত্ত শর্তানুসারে:
+      \[
+        2^m - 2^k = 56.
+      \]
+      যেহেতু \(2^m > 2^k\), তাই \(m > k\)। এখন \(2^k\) সাধারণ নিলে পাই:
+      \[
+        2^k(2^{m - k} - 1) = 56 = 8 \times 7 = 2^3 \times 7.
+      \]
+      লক্ষণীয় যে \(2^{m-k} - 1\) একটি বিজোড় সংখ্যা (যেহেতু \(m - k \ge 1\)) এবং \(2^k\) হলো \(2\)-এর ঘাত। উভয় পক্ষের জোড় ও বিজোড় উৎপাদক তুলনা করে পাই:
+      \[
+        2^k = 2^3 \implies k = 3, \qquad 2^{m - 3} - 1 = 7 \implies 2^{m - 3} = 8 = 2^3 \implies m - 3 = 3 \implies m = 6.
+      \]
+      যাচাই: \(2^6 - 2^3 = 64 - 8 = 56\)। অতএব, \(m = 6\) এবং \(k = 3\)।</p>
+    </article>
+
+    <!-- Example 3 -->
+    <article class="example-box lang-en" data-tutorial-kind="example" data-tutorial-id="example-3" data-tutorial-language="english">
+      <span class="lang-tag">English</span>
+      <h3>Example 3: Set Operations on Real Intervals</h3>
+      <p>Let the universal set be \(U = \mathbb{R}\), \(A = [-2, 5)\), and \(B = (1, 7]\). Find \(A \cup B\), \(A \cap B\), \(A \setminus B\), and \(A^c\).</p>
+      <p><strong>Solution:</strong></p>
+      <ul>
+        <li><strong>Union:</strong> \(A \cup B = [-2, 5) \cup (1, 7] = [-2, 7]\).</li>
+        <li><strong>Intersection:</strong> The common overlap of \([-2, 5)\) and \((1, 7]\) is \((1, 5)\). Note that \(1 \notin B\) and \(5 \notin A\), so both endpoints are open.</li>
+        <li><strong>Difference:</strong> \(A \setminus B\) consists of elements in \([-2, 5)\) that are not in \((1, 7]\). Since \(1 \notin B\), \(1\) remains in \(A \setminus B\). Thus, \(A \setminus B = [-2, 1]\).</li>
+        <li><strong>Complement:</strong> \(A^c = \mathbb{R} \setminus [-2, 5) = (-\infty, -2) \cup [5, \infty)\). (Since \(-2 \in A\), \(-2 \notin A^c\); since \(5 \notin A\), \(5 \in A^c\).)</li>
+      </ul>
+    </article>
+
+    <article class="example-box lang-bn" data-tutorial-kind="example" data-tutorial-id="example-3" data-tutorial-language="bengali">
+      <span class="lang-tag">বাংলা (Bengali)</span>
+      <h3>উদাহরণ ৩: বাস্তব ব্যবধির ওপর সেট ক্রিয়া</h3>
+      <p>ধরি সার্বিক সেট \(U = \mathbb{R}\), \(A = [-2, 5)\) এবং \(B = (1, 7]\)। \(A \cup B\), \(A \cap B\), \(A \setminus B\) এবং \(A^c\) নির্ণয় করো।</p>
+      <p><strong>সমাধান:</strong></p>
+      <ul>
+        <li><strong>সংযোগ:</strong> \(A \cup B = [-2, 5) \cup (1, 7] = [-2, 7]\)।</li>
+        <li><strong>ছেদ:</strong> \([-2, 5)\) ও \((1, 7]\)-এর সাধারণ অংশ হলো \((1, 5)\)। লক্ষণীয় যে \(1 \notin B\) এবং \(5 \notin A\), তাই উভয় প্রান্তবিন্দুই মুক্ত।</li>
+        <li><strong>অন্তর:</strong> \(A \setminus B\) হলো \([-2, 5)\)-এর সেই সমস্ত বিন্দু যা \((1, 7]\)-এ নেই। যেহেতু \(1 \notin B\), তাই \(1\) বিন্দুটি \(A \setminus B\)-তে থাকবে। অতএব, \(A \setminus B = [-2, 1]\)।</li>
+        <li><strong>পূরক:</strong> \(A^c = \mathbb{R} \setminus [-2, 5) = (-\infty, -2) \cup [5, \infty)\)। (যেহেতু \(-2 \in A\), তাই \(-2 \notin A^c\); এবং \(5 \notin A\), তাই \(5 \in A^c\)।)</li>
+      </ul>
+    </article>
+
+    <!-- Example 4 -->
+    <article class="example-box lang-en" data-tutorial-kind="example" data-tutorial-id="example-4" data-tutorial-language="english">
+      <span class="lang-tag">English</span>
+      <h3>Example 4: Computing Symmetric Difference and Complement</h3>
+      <p>Let \(U = \{1, 2, 3, 4, 5, 6, 7, 8\}\), \(A = \{1, 2, 4, 5\}\), and \(B = \{2, 3, 5, 7\}\). Find \(A \triangle B\) and \((A \cup B)^c\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>First compute the two differences:
+      \[
+        A \setminus B = \{1, 4\}, \qquad B \setminus A = \{3, 7\}.
+      \]
+      Therefore, the symmetric difference is:
+      \[
+        A \triangle B = (A \setminus B) \cup (B \setminus A) = \{1, 3, 4, 7\}.
+      \]
+      Next, \(A \cup B = \{1, 2, 3, 4, 5, 7\}\). Removing these from \(U\) gives:
+      \[
+        (A \cup B)^c = U \setminus (A \cup B) = \{6, 8\}.
+      \]
+      </p>
+    </article>
+
+    <article class="example-box lang-bn" data-tutorial-kind="example" data-tutorial-id="example-4" data-tutorial-language="bengali">
+      <span class="lang-tag">বাংলা (Bengali)</span>
+      <h3>উদাহরণ ৪: প্রতিসম অন্তর ও পূরক নির্ণয়</h3>
+      <p>ধরি \(U = \{1, 2, 3, 4, 5, 6, 7, 8\}\), \(A = \{1, 2, 4, 5\}\) এবং \(B = \{2, 3, 5, 7\}\)। \(A \triangle B\) এবং \((A \cup B)^c\) নির্ণয় করো।</p>
+      <p><strong>সমাধান:</strong></p>
+      <p>প্রথমে সেট অন্তর দুটি নির্ণয় করি:
+      \[
+        A \setminus B = \{1, 4\}, \qquad B \setminus A = \{3, 7\}.
+      \]
+      অতএব, প্রতিসম অন্তর হলো:
+      \[
+        A \triangle B = (A \setminus B) \cup (B \setminus A) = \{1, 3, 4, 7\}.
+      \]
+      এরপর, \(A \cup B = \{1, 2, 3, 4, 5, 7\}\)। \(U\) থেকে এই পদগুলি বাদ দিলে পাই:
+      \[
+        (A \cup B)^c = U \setminus (A \cup B) = \{6, 8\}.
+      \]
+      </p>
+    </article>
+
+    <!-- Example 5 -->
+    <article class="example-box lang-en" data-tutorial-kind="example" data-tutorial-id="example-5" data-tutorial-language="english">
+      <span class="lang-tag">English</span>
+      <h3>Example 5: Three-Set Cardinality in a Student Survey</h3>
+      <p>In a batch of \(120\) students, \(65\) study Physics (\(P\)), \(55\) study Chemistry (\(C\)), and \(45\) study Mathematics (\(M\)). Furthermore, \(25\) study both Physics and Chemistry, \(20\) study both Chemistry and Mathematics, \(15\) study both Physics and Mathematics, and \(10\) study all three subjects. Find the number of students who study: (i) at least one of the three subjects, (ii) none of the three subjects, and (iii) exactly one subject.</p>
+      <p><strong>Solution:</strong></p>
+      <p>(i) By the three-set inclusion-exclusion formula:
+      \[
+        n(P \cup C \cup M) = 65 + 55 + 45 - (25 + 20 + 15) + 10 = 165 - 60 + 10 = 115.
+      \]
+      (ii) Number of students studying none of the three subjects:
+      \[
+        n(U) - n(P \cup C \cup M) = 120 - 115 = 5.
+      \]
+      (iii) Number of students studying exactly one subject:
+      \[
+        65 + 55 + 45 - 2(25 + 20 + 15) + 3(10) = 165 - 120 + 30 = 75.
+      \]
+      </p>
+    </article>
+
+    <article class="example-box lang-bn" data-tutorial-kind="example" data-tutorial-id="example-5" data-tutorial-language="bengali">
+      <span class="lang-tag">বাংলা (Bengali)</span>
+      <h3>উদাহরণ ৫: তিন-সেট জরিপ সমস্যায় পদসংখ্যা নির্ণয়</h3>
+      <p>\(120\) জন শিক্ষার্থীর একটি ব্যাচে \(65\) জন পদার্থবিদ্যা (\(P\)), \(55\) জন রসায়ন (\(C\)) এবং \(45\) জন গণিত (\(M\)) পড়ে। এছাড়া, \(25\) জন পদার্থবিদ্যা ও রসায়ন উভয়ই, \(20\) জন রসায়ন ও গণিত উভয়ই, \(15\) জন পদার্থবিদ্যা ও গণিত উভয়ই এবং \(10\) জন তিনটি বিষয়ই পড়ে। নির্ণয় করো কতজন শিক্ষার্থী পড়ে: (i) তিনটি বিষয়ের অন্তত একটি, (ii) তিনটি বিষয়ের কোনোটিই নয়, এবং (iii) ঠিক একটি বিষয়।</p>
+      <p><strong>সমাধান:</strong></p>
+      <p>(i) তিন-সেটের অন্তর্ভুক্তি-বর্জন সূত্র অনুসারে:
+      \[
+        n(P \cup C \cup M) = 65 + 55 + 45 - (25 + 20 + 15) + 10 = 165 - 60 + 10 = 115.
+      \]
+      (ii) কোনো বিষয়ই পড়ে না এমন শিক্ষার্থীর সংখ্যা:
+      \[
+        n(U) - n(P \cup C \cup M) = 120 - 115 = 5.
+      \]
+      (iii) ঠিক একটি বিষয় পড়ে এমন শিক্ষার্থীর সংখ্যা:
+      \[
+        65 + 55 + 45 - 2(25 + 20 + 15) + 3(10) = 165 - 120 + 30 = 75.
+      \]
+      </p>
+    </article>
+
+    <!-- Example 6 -->
+    <article class="example-box lang-en" data-tutorial-kind="example" data-tutorial-id="example-6" data-tutorial-language="english">
+      <span class="lang-tag">English</span>
+      <h3>Example 6: Simplifying a Set Expression Algebraically</h3>
+      <p>Simplify the expression \([(A \cup B) \cap (A \cup B^c)] \cup (A^c \cap B)\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Apply the distributive law in reverse to the bracketed term:
+      \[
+        (A \cup B) \cap (A \cup B^c) = A \cup (B \cap B^c) = A \cup \emptyset = A.
+      \]
+      Now substitute this back into the full expression and apply the distributive law again:
+      \[
+        A \cup (A^c \cap B) = (A \cup A^c) \cap (A \cup B) = U \cap (A \cup B) = A \cup B.
+      \]
+      Thus, the given expression simplifies to \(A \cup B\).</p>
+    </article>
+
+    <article class="example-box lang-bn" data-tutorial-kind="example" data-tutorial-id="example-6" data-tutorial-language="bengali">
+      <span class="lang-tag">বাংলা (Bengali)</span>
+      <h3>উদাহরণ ৬: বীজগাণিতিক সূত্রের সাহায্যে সেট-রাশিমালা সরলীকরণ</h3>
+      <p>\([(A \cup B) \cap (A \cup B^c)] \cup (A^c \cap B)\) রাশিমালাটি সরল করো।</p>
+      <p><strong>সমাধান:</strong></p>
+      <p>প্রথম বন্ধনীর অংশে বণ্টন সূত্রের বিপরীত প্রয়োগ করি:
+      \[
+        (A \cup B) \cap (A \cup B^c) = A \cup (B \cap B^c) = A \cup \emptyset = A.
+      \]
+      এবার মূল রাশিমালায় মানটি বসিয়ে পুনরায় বণ্টন সূত্র প্রয়োগ করি:
+      \[
+        A \cup (A^c \cap B) = (A \cup A^c) \cap (A \cup B) = U \cap (A \cup B) = A \cup B.
+      \]
+      অতএব, প্রদত্ত রাশিমালাটির সরলতম মান হলো \(A \cup B\)।</p>
+    </article>
+
+    <!-- Example 7 -->
+    <article class="example-box lang-en" data-tutorial-kind="example" data-tutorial-id="example-7" data-tutorial-language="english">
+      <span class="lang-tag">English</span>
+      <h3>Example 7: Proving a Set Identity Involving Set Difference</h3>
+      <p>Prove algebraically that for any three sets \(A, B,\) and \(C\):
+      \[
+        (A \setminus B) \cap (C \setminus B) = (A \cap C) \setminus B.
+      \]
+      </p>
+      <p><strong>Solution:</strong></p>
+      <p>Rewrite each set difference using complements (\(X \setminus Y = X \cap Y^c\)):
+      \[
+        (A \setminus B) \cap (C \setminus B) = (A \cap B^c) \cap (C \cap B^c).
+      \]
+      Using the associative, commutative, and idempotent laws for intersection:
+      \[
+        (A \cap B^c) \cap (C \cap B^c) = (A \cap C) \cap (B^c \cap B^c) = (A \cap C) \cap B^c = (A \cap C) \setminus B.
+      \]
+      Hence proved.</p>
+    </article>
+
+    <article class="example-box lang-bn" data-tutorial-kind="example" data-tutorial-id="example-7" data-tutorial-language="bengali">
+      <span class="lang-tag">বাংলা (Bengali)</span>
+      <h3>উদাহরণ ৭: সেট অন্তর-সংক্রান্ত একটি অভেদ প্রমাণ</h3>
+      <p>যেকোনো তিনটি সেট \(A, B, C\)-এর জন্য বীজগাণিতিকভাবে প্রমাণ করো যে:
+      \[
+        (A \setminus B) \cap (C \setminus B) = (A \cap C) \setminus B.
+      \]
+      </p>
+      <p><strong>সমাধান:</strong></p>
+      <p>প্রতিটি সেট অন্তরকে পূরকের মাধ্যমে (\(X \setminus Y = X \cap Y^c\)) প্রকাশ করি:
+      \[
+        (A \setminus B) \cap (C \setminus B) = (A \cap B^c) \cap (C \cap B^c).
+      \]
+      ছেদের সংযোগ, বিনিময় এবং সমঘাতি সূত্র ব্যবহার করে পাই:
+      \[
+        (A \cap B^c) \cap (C \cap B^c) = (A \cap C) \cap (B^c \cap B^c) = (A \cap C) \cap B^c = (A \cap C) \setminus B.
+      \]
+      প্রমাণিত হলো।</p>
+    </article>
+
+    <!-- ==================== PRACTICE QUESTIONS ==================== -->
+    <h2>Practice Questions (JEE Main Style) / অনুশীলনী প্রশ্নাবলি (JEE Main মানের)</h2>
+
+    <!-- Question 1 -->
+    <div class="question-box lang-en" data-tutorial-kind="question" data-tutorial-id="question-1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag">English</span>
+      <div class="q-meta">Question 1 &nbsp;|&nbsp; Single-Correct MCQ &nbsp;|&nbsp; Easy</div>
+      <p>Let \(S = \{x \in \mathbb{Z} : x^2 < 10\}\). What is the cardinality \(n(S)\)?</p>
+      <ul class="options-list">
+        <li>(A) \(3\)</li>
+        <li>(B) \(4\)</li>
+        <li>(C) \(6\)</li>
+        <li>(D) \(7\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The integers whose squares are strictly less than \(10\) are \(-3, -2, -1, 0, 1, 2, 3\) (since \((\pm 3)^2 = 9 < 10\) and \((\pm 4)^2 = 16 \not< 10\)). Thus \(S = \{-3, -2, -1, 0, 1, 2, 3\}\) and \(n(S) = 7\).
+      </div>
+    </div>
+
+    <div class="question-box lang-bn" data-tutorial-kind="question" data-tutorial-id="question-1" data-tutorial-language="bengali" data-syllabus-items="1">
+      <span class="lang-tag">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ১ &nbsp;|&nbsp; একক-সঠিক MCQ &nbsp;|&nbsp; সহজ</div>
+      <p>ধরি \(S = \{x \in \mathbb{Z} : x^2 < 10\}\)। সেট \(S\)-এর পদসংখ্যা \(n(S)\) কত?</p>
+      <ul class="options-list">
+        <li>(A) \(3\)</li>
+        <li>(B) \(4\)</li>
+        <li>(C) \(6\)</li>
+        <li>(D) \(7\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> যেসব পূর্ণসংখ্যার বর্গ \(10\) অপেক্ষা কম সেগুলি হলো \(-3, -2, -1, 0, 1, 2, 3\) (কারণ \((\pm 3)^2 = 9 < 10\) এবং \((\pm 4)^2 = 16 \not< 10\))। সুতরাং \(S = \{-3, -2, -1, 0, 1, 2, 3\}\) এবং \(n(S) = 7\)।
+      </div>
+    </div>
+
+    <!-- Question 2 -->
+    <div class="question-box lang-en" data-tutorial-kind="question" data-tutorial-id="question-2" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag">English</span>
+      <div class="q-meta">Question 2 &nbsp;|&nbsp; Single-Correct MCQ &nbsp;|&nbsp; Easy</div>
+      <p>Which of the following is an empty set?</p>
+      <ul class="options-list">
+        <li>(A) \(\{x \in \mathbb{R} : x^2 - 1 = 0\}\)</li>
+        <li>(B) \(\{x \in \mathbb{N} : 2x - 1 = 0\}\)</li>
+        <li>(C) \(\{0\}\)</li>
+        <li>(D) \(\{x \in \mathbb{Z} : x^3 = -1\}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Solving \(2x - 1 = 0\) gives \(x = 1/2\), which does not belong to \(\mathbb{N}\). Therefore, \(\{x \in \mathbb{N} : 2x - 1 = 0\} = \emptyset\). Option (A) has \(\{-1, 1\}\), option (C) has \(0\), and option (D) has \(\{-1\}\).
+      </div>
+    </div>
+
+    <div class="question-box lang-bn" data-tutorial-kind="question" data-tutorial-id="question-2" data-tutorial-language="bengali" data-syllabus-items="1">
+      <span class="lang-tag">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ২ &nbsp;|&nbsp; একক-সঠিক MCQ &nbsp;|&nbsp; সহজ</div>
+      <p>নিচের কোনটি একটি শূন্য সেট?</p>
+      <ul class="options-list">
+        <li>(A) \(\{x \in \mathbb{R} : x^2 - 1 = 0\}\)</li>
+        <li>(B) \(\{x \in \mathbb{N} : 2x - 1 = 0\}\)</li>
+        <li>(C) \(\{0\}\)</li>
+        <li>(D) \(\{x \in \mathbb{Z} : x^3 = -1\}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> \(2x - 1 = 0\) সমাধান করলে পাওয়া যায় \(x = 1/2\), যা \(\mathbb{N}\)-এর অন্তর্ভুক্ত নয়। সুতরাং \(\{x \in \mathbb{N} : 2x - 1 = 0\} = \emptyset\)। বিকল্প (A)-তে আছে \(\{-1, 1\}\), (C)-তে আছে \(0\) এবং (D)-তে আছে \(\{-1\}\)।
+      </div>
+    </div>
+
+    <!-- Question 3 -->
+    <div class="question-box lang-en" data-tutorial-kind="question" data-tutorial-id="question-3" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-tag">English</span>
+      <div class="q-meta">Question 3 &nbsp;|&nbsp; Single-Correct MCQ &nbsp;|&nbsp; Easy</div>
+      <p>If \(A = \{\emptyset, \{\emptyset\}\}\), then the number of elements in the power set \(\mathcal{P}(A)\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(1\)</li>
+        <li>(B) \(2\)</li>
+        <li>(C) \(4\)</li>
+        <li>(D) \(8\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The set \(A\) contains \(2\) distinct elements: \(\emptyset\) and \(\{\emptyset\}\). Thus \(n(A) = 2\), and \(n(\mathcal{P}(A)) = 2^2 = 4\).
+      </div>
+    </div>
+
+    <div class="question-box lang-bn" data-tutorial-kind="question" data-tutorial-id="question-3" data-tutorial-language="bengali" data-syllabus-items="2">
+      <span class="lang-tag">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ৩ &nbsp;|&nbsp; একক-সঠিক MCQ &nbsp;|&nbsp; সহজ</div>
+      <p>যদি \(A = \{\emptyset, \{\emptyset\}\}\) হয়, তবে সূচক সেট \(\mathcal{P}(A)\)-এর পদসংখ্যা কত?</p>
+      <ul class="options-list">
+        <li>(A) \(1\)</li>
+        <li>(B) \(2\)</li>
+        <li>(C) \(4\)</li>
+        <li>(D) \(8\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> সেট \(A\)-তে \(2\)টি ভিন্ন পদ রয়েছে: \(\emptyset\) এবং \(\{\emptyset\}\)। অর্থাৎ \(n(A) = 2\), ফলে \(n(\mathcal{P}(A)) = 2^2 = 4\)।
+      </div>
+    </div>
+
+    <!-- Question 4 -->
+    <div class="question-box lang-en" data-tutorial-kind="question" data-tutorial-id="question-4" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="lang-tag">English</span>
+      <div class="q-meta">Question 4 &nbsp;|&nbsp; Single-Correct MCQ &nbsp;|&nbsp; Easy</div>
+      <p>If \(A = \{1, 2, 3, 4\}\) and \(B = \{3, 4, 5, 6\}\), then \((A \setminus B) \cup (B \setminus A)\) is equal to:</p>
+      <ul class="options-list">
+        <li>(A) \(\{3, 4\}\)</li>
+        <li>(B) \(\{1, 2, 5, 6\}\)</li>
+        <li>(C) \(\{1, 2, 3, 4, 5, 6\}\)</li>
+        <li>(D) \(\emptyset\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> \(A \setminus B = \{1, 2\}\) and \(B \setminus A = \{5, 6\}\). Taking their union gives \(\{1, 2, 5, 6\}\).
+      </div>
+    </div>
+
+    <div class="question-box lang-bn" data-tutorial-kind="question" data-tutorial-id="question-4" data-tutorial-language="bengali" data-syllabus-items="3">
+      <span class="lang-tag">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ৪ &nbsp;|&nbsp; একক-সঠিক MCQ &nbsp;|&nbsp; সহজ</div>
+      <p>যদি \(A = \{1, 2, 3, 4\}\) এবং \(B = \{3, 4, 5, 6\}\) হয়, তবে \((A \setminus B) \cup (B \setminus A)\) সমান:</p>
+      <ul class="options-list">
+        <li>(A) \(\{3, 4\}\)</li>
+        <li>(B) \(\{1, 2, 5, 6\}\)</li>
+        <li>(C) \(\{1, 2, 3, 4, 5, 6\}\)</li>
+        <li>(D) \(\emptyset\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> \(A \setminus B = \{1, 2\}\) এবং \(B \setminus A = \{5, 6\}\)। এদের সংযোগ নিলে পাওয়া যায় \(\{1, 2, 5, 6\}\)।
+      </div>
+    </div>
+
+    <!-- Question 5 -->
+    <div class="question-box lang-en" data-tutorial-kind="question" data-tutorial-id="question-5" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-tag">English</span>
+      <div class="q-meta">Question 5 &nbsp;|&nbsp; Numerical Answer (Integer) &nbsp;|&nbsp; Medium</div>
+      <p>Let \(A\) be a finite set with \(n(A) = 3\). Find the exact integer value of \(n(\mathcal{P}(\mathcal{P}(A)))\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 256</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since \(n(A) = 3\), we have \(n(\mathcal{P}(A)) = 2^3 = 8\). Applying the power set cardinality formula a second time gives \(n(\mathcal{P}(\mathcal{P}(A))) = 2^8 = 256\).
+      </div>
+    </div>
+
+    <div class="question-box lang-bn" data-tutorial-kind="question" data-tutorial-id="question-5" data-tutorial-language="bengali" data-syllabus-items="2">
+      <span class="lang-tag">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ৫ &nbsp;|&nbsp; সংখ্যাবাচক উত্তর (পূর্ণসংখ্যা) &nbsp;|&nbsp; মাঝারি</div>
+      <p>ধরি \(A\) একটি সসীম সেট যার \(n(A) = 3\)। \(n(\mathcal{P}(\mathcal{P}(A)))\)-এর সঠিক পূর্ণসাংখ্যিক মান নির্ণয় করো।</p>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: 256</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> যেহেতু \(n(A) = 3\), তাই \(n(\mathcal{P}(A)) = 2^3 = 8\)। পুনরায় সূচক সেটের পদসংখ্যার সূত্র প্রয়োগ করে পাই \(n(\mathcal{P}(\mathcal{P}(A))) = 2^8 = 256\)।
+      </div>
+    </div>
+
+    <!-- Question 6 -->
+    <div class="question-box lang-en" data-tutorial-kind="question" data-tutorial-id="question-6" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-tag">English</span>
+      <div class="q-meta">Question 6 &nbsp;|&nbsp; Single-Correct MCQ &nbsp;|&nbsp; Medium</div>
+      <p>Two finite sets have \(m\) and \(n\) elements. The total number of subsets of the first set is \(112\) more than the total number of subsets of the second set. What is the value of \(m + n\)?</p>
+      <ul class="options-list">
+        <li>(A) \(9\)</li>
+        <li>(B) \(10\)</li>
+        <li>(C) \(11\)</li>
+        <li>(D) \(12\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Given \(2^m - 2^n = 112\), so \(2^n(2^{m - n} - 1) = 16 \times 7 = 2^4 \times 7\). Equating the power of \(2\) and the odd factor gives \(n = 4\) and \(2^{m - 4} - 1 = 7 \implies 2^{m - 4} = 8 = 2^3 \implies m = 7\). Hence \(m + n = 7 + 4 = 11\).
+      </div>
+    </div>
+
+    <div class="question-box lang-bn" data-tutorial-kind="question" data-tutorial-id="question-6" data-tutorial-language="bengali" data-syllabus-items="2">
+      <span class="lang-tag">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ৬ &nbsp;|&nbsp; একক-সঠিক MCQ &nbsp;|&nbsp; মাঝারি</div>
+      <p>দুটি সসীম সেটের পদসংখ্যা যথাক্রমে \(m\) ও \(n\)। প্রথম সেটের মোট উপসেটের সংখ্যা দ্বিতীয় সেটের মোট উপসেটের সংখ্যা অপেক্ষা \(112\) বেশি। \(m + n\)-এর মান কত?</p>
+      <ul class="options-list">
+        <li>(A) \(9\)</li>
+        <li>(B) \(10\)</li>
+        <li>(C) \(11\)</li>
+        <li>(D) \(12\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> প্রদত্ত \(2^m - 2^n = 112\), অর্থাৎ \(2^n(2^{m - n} - 1) = 16 \times 7 = 2^4 \times 7\)। \(2\)-এর ঘাত ও বিজোড় উৎপাদক তুলনা করে পাই \(n = 4\) এবং \(2^{m - 4} - 1 = 7 \implies 2^{m - 4} = 8 = 2^3 \implies m = 7\)। অতএব \(m + n = 7 + 4 = 11\)।
+      </div>
+    </div>
+
+    <!-- Question 7 -->
+    <div class="question-box lang-en" data-tutorial-kind="question" data-tutorial-id="question-7" data-tutorial-language="english" data-syllabus-items="1,3">
+      <span class="lang-tag">English</span>
+      <div class="q-meta">Question 7 &nbsp;|&nbsp; Single-Correct MCQ &nbsp;|&nbsp; Medium</div>
+      <p>Let \(A = \{x \in \mathbb{R} : |x - 2| \le 3\}\) and \(B = \{x \in \mathbb{R} : x > 1\}\). Then \(A \cap B\) is:</p>
+      <ul class="options-list">
+        <li>(A) \([-1, 5]\)</li>
+        <li>(B) \((1, 5]\)</li>
+        <li>(C) \([1, 5]\)</li>
+        <li>(D) \((-1, 1)\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The inequality \(|x - 2| \le 3\) gives \(-3 \le x - 2 \le 3 \implies -1 \le x \le 5\), so \(A = [-1, 5]\). Since \(B = (1, \infty)\), their intersection is \(A \cap B = [-1, 5] \cap (1, \infty) = (1, 5]\).
+      </div>
+    </div>
+
+    <div class="question-box lang-bn" data-tutorial-kind="question" data-tutorial-id="question-7" data-tutorial-language="bengali" data-syllabus-items="1,3">
+      <span class="lang-tag">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ৭ &nbsp;|&nbsp; একক-সঠিক MCQ &nbsp;|&nbsp; মাঝারি</div>
+      <p>ধরি \(A = \{x \in \mathbb{R} : |x - 2| \le 3\}\) এবং \(B = \{x \in \mathbb{R} : x > 1\}\)। তাহলে \(A \cap B\) হলো:</p>
+      <ul class="options-list">
+        <li>(A) \([-1, 5]\)</li>
+        <li>(B) \((1, 5]\)</li>
+        <li>(C) \([1, 5]\)</li>
+        <li>(D) \((-1, 1)\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> \(|x - 2| \le 3\) অসমীকরণটি থেকে পাই \(-3 \le x - 2 \le 3 \implies -1 \le x \le 5\), অর্থাৎ \(A = [-1, 5]\)। যেহেতু \(B = (1, \infty)\), তাই এদের ছেদ হলো \(A \cap B = [-1, 5] \cap (1, \infty) = (1, 5]\)।
+      </div>
+    </div>
+
+    <!-- Question 8 -->
+    <div class="question-box lang-en" data-tutorial-kind="question" data-tutorial-id="question-8" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="lang-tag">English</span>
+      <div class="q-meta">Question 8 &nbsp;|&nbsp; Numerical Answer (Integer) &nbsp;|&nbsp; Medium</div>
+      <p>In a class of \(80\) students, \(45\) play cricket, \(35\) play football, and \(15\) play both games. How many students play neither cricket nor football?</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 15</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(C\) and \(F\) be the sets of students playing cricket and football respectively. Then \(n(C \cup F) = n(C) + n(F) - n(C \cap F) = 45 + 35 - 15 = 65\). The number of students playing neither game is \(80 - 65 = 15\).
+      </div>
+    </div>
+
+    <div class="question-box lang-bn" data-tutorial-kind="question" data-tutorial-id="question-8" data-tutorial-language="bengali" data-syllabus-items="3">
+      <span class="lang-tag">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ৮ &nbsp;|&nbsp; সংখ্যাবাচক উত্তর (পূর্ণসংখ্যা) &nbsp;|&nbsp; মাঝারি</div>
+      <p>\(80\) জন শিক্ষার্থীর একটি শ্রেণিতে \(45\) জন ক্রিকেট খেলে, \(35\) জন ফুটবল খেলে এবং \(15\) জন উভয় খেলাই খেলে। কতজন শিক্ষার্থী ক্রিকেট বা ফুটবল কোনোটিই খেলে না?</p>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: 15</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> ধরি ক্রিকেট ও ফুটবল খেলা শিক্ষার্থীর সেট যথাক্রমে \(C\) এবং \(F\)। তাহলে \(n(C \cup F) = n(C) + n(F) - n(C \cap F) = 45 + 35 - 15 = 65\)। কোনো খেলাই না খেলা শিক্ষার্থীর সংখ্যা \(80 - 65 = 15\)।
+      </div>
+    </div>
+
+    <!-- Question 9 -->
+    <div class="question-box lang-en" data-tutorial-kind="question" data-tutorial-id="question-9" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="lang-tag">English</span>
+      <div class="q-meta">Question 9 &nbsp;|&nbsp; Single-Correct MCQ &nbsp;|&nbsp; Medium</div>
+      <p>For any two sets \(A\) and \(B\), the expression \((A \cup B)^c \cup (A^c \cap B)\) simplifies to:</p>
+      <ul class="options-list">
+        <li>(A) \(A^c\)</li>
+        <li>(B) \(B^c\)</li>
+        <li>(C) \(A \cap B^c\)</li>
+        <li>(D) \(A^c \cup B\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> By De Morgan's law, \((A \cup B)^c = A^c \cap B^c\). Thus:
+        \[
+          (A^c \cap B^c) \cup (A^c \cap B) = A^c \cap (B^c \cup B) = A^c \cap U = A^c.
+        \]
+      </div>
+    </div>
+
+    <div class="question-box lang-bn" data-tutorial-kind="question" data-tutorial-id="question-9" data-tutorial-language="bengali" data-syllabus-items="4">
+      <span class="lang-tag">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ৯ &nbsp;|&nbsp; একক-সঠিক MCQ &nbsp;|&nbsp; মাঝারি</div>
+      <p>যেকোনো দুটি সেট \(A\) ও \(B\)-এর জন্য \((A \cup B)^c \cup (A^c \cap B)\) রাশিমালাটির সরলতম মান হলো:</p>
+      <ul class="options-list">
+        <li>(A) \(A^c\)</li>
+        <li>(B) \(B^c\)</li>
+        <li>(C) \(A \cap B^c\)</li>
+        <li>(D) \(A^c \cup B\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> দ্য মর্গানের সূত্রানুসারে \((A \cup B)^c = A^c \cap B^c\)। অতএব:
+        \[
+          (A^c \cap B^c) \cup (A^c \cap B) = A^c \cap (B^c \cup B) = A^c \cap U = A^c.
+        \]
+      </div>
+    </div>
+
+    <!-- Question 10 -->
+    <div class="question-box lang-en" data-tutorial-kind="question" data-tutorial-id="question-10" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="lang-tag">English</span>
+      <div class="q-meta">Question 10 &nbsp;|&nbsp; Single-Correct MCQ &nbsp;|&nbsp; Medium</div>
+      <p>For any two sets \(A\) and \(B\), \(A \setminus (A \setminus B)\) is equal to:</p>
+      <ul class="options-list">
+        <li>(A) \(A \cup B\)</li>
+        <li>(B) \(A \cap B\)</li>
+        <li>(C) \(B \setminus A\)</li>
+        <li>(D) \(A \setminus B\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Convert differences to intersections with complements:
+        \[
+          A \setminus (A \setminus B) = A \cap (A \cap B^c)^c = A \cap (A^c \cup B) = (A \cap A^c) \cup (A \cap B) = \emptyset \cup (A \cap B) = A \cap B.
+        \]
+      </div>
+    </div>
+
+    <div class="question-box lang-bn" data-tutorial-kind="question" data-tutorial-id="question-10" data-tutorial-language="bengali" data-syllabus-items="4">
+      <span class="lang-tag">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ১০ &nbsp;|&nbsp; একক-সঠিক MCQ &nbsp;|&nbsp; মাঝারি</div>
+      <p>যেকোনো দুটি সেট \(A\) ও \(B\)-এর জন্য \(A \setminus (A \setminus B)\) সমান:</p>
+      <ul class="options-list">
+        <li>(A) \(A \cup B\)</li>
+        <li>(B) \(A \cap B\)</li>
+        <li>(C) \(B \setminus A\)</li>
+        <li>(D) \(A \setminus B\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> অন্তরকে পূরকের ছেদ আকারে লিখলে পাই:
+        \[
+          A \setminus (A \setminus B) = A \cap (A \cap B^c)^c = A \cap (A^c \cup B) = (A \cap A^c) \cup (A \cap B) = \emptyset \cup (A \cap B) = A \cap B.
+        \]
+      </div>
+    </div>
+
+    <!-- Question 11 -->
+    <div class="question-box lang-en" data-tutorial-kind="question" data-tutorial-id="question-11" data-tutorial-language="english" data-syllabus-items="2,3">
+      <span class="lang-tag">English</span>
+      <div class="q-meta">Question 11 &nbsp;|&nbsp; Single-Correct MCQ &nbsp;|&nbsp; Medium</div>
+      <p>For any two sets \(A\) and \(B\) such that \(A \subseteq B\), the set \(A \cup (B \setminus A)\) is equal to:</p>
+      <ul class="options-list">
+        <li>(A) \(A\)</li>
+        <li>(B) \(B\)</li>
+        <li>(C) \(A \cap B^c\)</li>
+        <li>(D) \(\emptyset\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> \(A \cup (B \setminus A) = A \cup (B \cap A^c) = (A \cup B) \cap (A \cup A^c) = (A \cup B) \cap U = A \cup B\). Since \(A \subseteq B\), \(A \cup B = B\).
+      </div>
+    </div>
+
+    <div class="question-box lang-bn" data-tutorial-kind="question" data-tutorial-id="question-11" data-tutorial-language="bengali" data-syllabus-items="2,3">
+      <span class="lang-tag">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ১১ &nbsp;|&nbsp; একক-সঠিক MCQ &nbsp;|&nbsp; মাঝারি</div>
+      <p>যেকোনো দুটি সেট \(A\) ও \(B\)-এর ক্ষেত্রে যদি \(A \subseteq B\) হয়, তবে \(A \cup (B \setminus A)\) সমান:</p>
+      <ul class="options-list">
+        <li>(A) \(A\)</li>
+        <li>(B) \(B\)</li>
+        <li>(C) \(A \cap B^c\)</li>
+        <li>(D) \(\emptyset\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> \(A \cup (B \setminus A) = A \cup (B \cap A^c) = (A \cup B) \cap (A \cup A^c) = (A \cup B) \cap U = A \cup B\)। যেহেতু \(A \subseteq B\), তাই \(A \cup B = B\)।
+      </div>
+    </div>
+
+    <!-- Question 12 -->
+    <div class="question-box lang-en" data-tutorial-kind="question" data-tutorial-id="question-12" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="lang-tag">English</span>
+      <div class="q-meta">Question 12 &nbsp;|&nbsp; Numerical Answer (Integer) &nbsp;|&nbsp; Hard</div>
+      <p>In a survey of \(100\) consumers, \(50\) like Tea, \(40\) like Coffee, and \(30\) like Milk. If \(15\) like both Tea and Coffee, \(12\) like both Coffee and Milk, \(10\) like both Tea and Milk, and \(5\) like all three beverages, find the number of consumers who like <em>exactly two</em> of these beverages.</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 22</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(T, C, M\) denote the sets of consumers liking Tea, Coffee, and Milk respectively. The number of consumers liking exactly two beverages is:
+        \[
+          n(T \cap C) + n(C \cap M) + n(T \cap M) - 3\,n(T \cap C \cap M) = 15 + 12 + 10 - 3(5) = 37 - 15 = 22.
+        \]
+      </div>
+    </div>
+
+    <div class="question-box lang-bn" data-tutorial-kind="question" data-tutorial-id="question-12" data-tutorial-language="bengali" data-syllabus-items="3">
+      <span class="lang-tag">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ১২ &nbsp;|&nbsp; সংখ্যাবাচক উত্তর (পূর্ণসংখ্যা) &nbsp;|&nbsp; কঠিন</div>
+      <p>\(100\) জন ক্রেতার একটি জরিপে \(50\) জন চা, \(40\) জন কফি এবং \(30\) জন দুধ পছন্দ করে। যদি \(15\) জন চা ও কফি উভয়ই, \(12\) জন কফি ও দুধ উভয়ই, \(10\) জন চা ও দুধ উভয়ই এবং \(5\) জন তিনটি পানীয়ই পছন্দ করে, তবে <em>ঠিক দুটি</em> পানীয় পছন্দ করে এমন ক্রেতার সংখ্যা নির্ণয় করো।</p>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: 22</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> ধরি চা, কফি ও দুধ পছন্দকারী ক্রেতাদের সেট যথাক্রমে \(T, C, M\)। ঠিক দুটি পানীয় পছন্দকারী ক্রেতার সংখ্যা:
+        \[
+          n(T \cap C) + n(C \cap M) + n(T \cap M) - 3\,n(T \cap C \cap M) = 15 + 12 + 10 - 3(5) = 37 - 15 = 22.
+        \]
+      </div>
+    </div>
+
+    <!-- Question 13 -->
+    <div class="question-box lang-en" data-tutorial-kind="question" data-tutorial-id="question-13" data-tutorial-language="english" data-syllabus-items="1,2">
+      <span class="lang-tag">English</span>
+      <div class="q-meta">Question 13 &nbsp;|&nbsp; Single-Correct MCQ &nbsp;|&nbsp; Hard</div>
+      <p>Let \(A = \{x \in \mathbb{N} : x \le 6\}\) and \(B = \{x \in \mathbb{N} : x^2 - 7x + 12 = 0\}\). How many subsets \(C\) of \(A\) satisfy the condition \(B \subseteq C \subseteq A\)?</p>
+      <ul class="options-list">
+        <li>(A) \(8\)</li>
+        <li>(B) \(12\)</li>
+        <li>(C) \(16\)</li>
+        <li>(D) \(32\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Here \(A = \{1, 2, 3, 4, 5, 6\}\) and \(x^2 - 7x + 12 = (x - 3)(x - 4) = 0 \implies B = \{3, 4\}\). For \(C\) to satisfy \(B \subseteq C \subseteq A\), the elements \(3\) and \(4\) must be in \(C\), while each of the remaining \(4\) elements \(\{1, 2, 5, 6\}\) can independently be either in \(C\) or not in \(C\). Hence the number of such subsets \(C\) is \(2^4 = 16\).
+      </div>
+    </div>
+
+    <div class="question-box lang-bn" data-tutorial-kind="question" data-tutorial-id="question-13" data-tutorial-language="bengali" data-syllabus-items="1,2">
+      <span class="lang-tag">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ১৩ &nbsp;|&nbsp; একক-সঠিক MCQ &nbsp;|&nbsp; কঠিন</div>
+      <p>ধরি \(A = \{x \in \mathbb{N} : x \le 6\}\) এবং \(B = \{x \in \mathbb{N} : x^2 - 7x + 12 = 0\}\)। \(A\)-এর কতগুলি উপসেট \(C\) এমন আছে যারা \(B \subseteq C \subseteq A\) শর্তটি মেনে চলে?</p>
+      <ul class="options-list">
+        <li>(A) \(8\)</li>
+        <li>(B) \(12\)</li>
+        <li>(C) \(16\)</li>
+        <li>(D) \(32\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> এখানে \(A = \{1, 2, 3, 4, 5, 6\}\) এবং \(x^2 - 7x + 12 = (x - 3)(x - 4) = 0 \implies B = \{3, 4\}\)। \(B \subseteq C \subseteq A\) শর্ত পূরণের জন্য \(3\) ও \(4\) অবশ্যই \(C\)-তে থাকবে, এবং অবশিষ্ট \(4\)টি পদ \(\{1, 2, 5, 6\}\)-এর প্রতিটি স্বাধীনভাবে \(C\)-তে থাকতেও পারে বা না-ও থাকতে পারে। সুতরাং এমন উপসেট \(C\)-এর সংখ্যা \(2^4 = 16\)।
+      </div>
+    </div>
+
+    <!-- Question 14 -->
+    <div class="question-box lang-en" data-tutorial-kind="question" data-tutorial-id="question-14" data-tutorial-language="english" data-syllabus-items="3,4">
+      <span class="lang-tag">English</span>
+      <div class="q-meta">Question 14 &nbsp;|&nbsp; Single-Correct MCQ &nbsp;|&nbsp; Hard</div>
+      <p>For any three sets \(A, B,\) and \(C\), the expression \((A \setminus B) \cup (B \setminus C) \cup (C \setminus A)\) is equal to:</p>
+      <ul class="options-list">
+        <li>(A) \((A \cup B \cup C) \setminus (A \cap B \cap C)\)</li>
+        <li>(B) \(A \cup B \cup C\)</li>
+        <li>(C) \((A \cap B) \cup (B \cap C) \cup (C \cap A)\)</li>
+        <li>(D) \(\emptyset\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> If \(x \in A \cap B \cap C\), then \(x\) belongs to none of \(A \setminus B, B \setminus C, C \setminus A\). If \(x \notin A \cup B \cup C\), it also belongs to none of them. Conversely, if \(x \in A \cup B \cup C\) and \(x \notin A \cap B \cap C\), then at least one of \(A, B, C\) contains \(x\) and at least one does not; moving along the cycle \(A \to B \to C \to A\), there must be at least one pair where \(x\) is in the first set and not in the next. Thus the union equals \((A \cup B \cup C) \setminus (A \cap B \cap C)\).
+      </div>
+    </div>
+
+    <div class="question-box lang-bn" data-tutorial-kind="question" data-tutorial-id="question-14" data-tutorial-language="bengali" data-syllabus-items="3,4">
+      <span class="lang-tag">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ১৪ &nbsp;|&nbsp; একক-সঠিক MCQ &nbsp;|&nbsp; কঠিন</div>
+      <p>যেকোনো তিনটি সেট \(A, B, C\)-এর জন্য \((A \setminus B) \cup (B \setminus C) \cup (C \setminus A)\) সমান:</p>
+      <ul class="options-list">
+        <li>(A) \((A \cup B \cup C) \setminus (A \cap B \cap C)\)</li>
+        <li>(B) \(A \cup B \cup C\)</li>
+        <li>(C) \((A \cap B) \cup (B \cap C) \cup (C \cap A)\)</li>
+        <li>(D) \(\emptyset\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> যদি \(x \in A \cap B \cap C\) হয়, তবে \(x\) পদটি \(A \setminus B, B \setminus C, C \setminus A\)-এর কোনোটিতেই থাকে না। আবার \(x \notin A \cup B \cup C\) হলেও কোনোটিতেই থাকে না। পক্ষান্তরে, \(x \in A \cup B \cup C\) কিন্তু \(x \notin A \cap B \cap C\) হলে \(A, B, C\)-এর অন্তত একটিতে \(x\) আছে এবং অন্তত একটিতে নেই; ফলে \(A \to B \to C \to A\) চক্রে অন্তত একটি জোড়া পাওয়া যাবে যেখানে \(x\) প্রথমটিতে আছে কিন্তু পরেরটিতে নেই। সুতরাং নির্ণেয় সংযোগ হলো \((A \cup B \cup C) \setminus (A \cap B \cap C)\)।
+      </div>
+    </div>
+
+    <!-- Question 15 -->
+    <div class="question-box lang-en" data-tutorial-kind="question" data-tutorial-id="question-15" data-tutorial-language="english" data-syllabus-items="2,3">
+      <span class="lang-tag">English</span>
+      <div class="q-meta">Question 15 &nbsp;|&nbsp; Numerical Answer (Integer) &nbsp;|&nbsp; Hard</div>
+      <p>Let \(U\) be a universal set with \(n(U) = 50\). If \(A\) and \(B\) are subsets of \(U\) such that \(n(A) = 28\) and \(n(B) = 32\), find the minimum possible value of \(n(A \cap B)\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 10</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since \(A \cup B \subseteq U\), we must have \(n(A \cup B) \le n(U) = 50\). Using \(n(A \cap B) = n(A) + n(B) - n(A \cup B)\):
+        \[
+          n(A \cap B) = 28 + 32 - n(A \cup B) = 60 - n(A \cup B) \ge 60 - 50 = 10.
+        \]
+        Equality holds when \(A \cup B = U\), so the minimum possible value is \(10\).
+      </div>
+    </div>
+
+    <div class="question-box lang-bn" data-tutorial-kind="question" data-tutorial-id="question-15" data-tutorial-language="bengali" data-syllabus-items="2,3">
+      <span class="lang-tag">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ১৫ &nbsp;|&nbsp; সংখ্যাবাচক উত্তর (পূর্ণসংখ্যা) &nbsp;|&nbsp; কঠিন</div>
+      <p>ধরি \(U\) একটি সার্বিক সেট যার \(n(U) = 50\)। যদি \(A\) ও \(B\), \(U\)-এর দুটি উপসেট হয় যেখানে \(n(A) = 28\) এবং \(n(B) = 32\), তবে \(n(A \cap B)\)-এর সর্বনিম্ন সম্ভাব্য মান নির্ণয় করো।</p>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: 10</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> যেহেতু \(A \cup B \subseteq U\), তাই \(n(A \cup B) \le n(U) = 50\)। এখন \(n(A \cap B) = n(A) + n(B) - n(A \cup B)\) ব্যবহার করে পাই:
+        \[
+          n(A \cap B) = 28 + 32 - n(A \cup B) = 60 - n(A \cup B) \ge 60 - 50 = 10.
+        \]
+        যখন \(A \cup B = U\) হয় তখন সমতা চিহ্ন প্রযোজ্য হয়, সুতরাং সর্বনিম্ন মান \(10\)।
+      </div>
+    </div>
+
+    <!-- Question 16 -->
+    <div class="question-box lang-en" data-tutorial-kind="question" data-tutorial-id="question-16" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="lang-tag">English</span>
+      <div class="q-meta">Question 16 &nbsp;|&nbsp; Single-Correct MCQ &nbsp;|&nbsp; Hard</div>
+      <p>For any three sets \(A, B,\) and \(C\), if \(A \cap B = A \cap C\) and \(A \cup B = A \cup C\), then which of the following must always be true?</p>
+      <ul class="options-list">
+        <li>(A) \(A = B\)</li>
+        <li>(B) \(B = C\)</li>
+        <li>(C) \(A = C\)</li>
+        <li>(D) \(A = B = C\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Using absorption and distributive laws:
+        \[
+          B = B \cap (A \cup B) = B \cap (A \cup C) = (B \cap A) \cup (B \cap C) = (A \cap C) \cup (B \cap C) = (A \cup B) \cap C = (A \cup C) \cap C = C.
+        \]
+        Thus \(B = C\) must always hold (while \(A\) need not equal \(B\) or \(C\)).
+      </div>
+    </div>
+
+    <div class="question-box lang-bn" data-tutorial-kind="question" data-tutorial-id="question-16" data-tutorial-language="bengali" data-syllabus-items="4">
+      <span class="lang-tag">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ১৬ &nbsp;|&nbsp; একক-সঠিক MCQ &nbsp;|&nbsp; কঠিন</div>
+      <p>যেকোনো তিনটি সেট \(A, B, C\)-এর ক্ষেত্রে যদি \(A \cap B = A \cap C\) এবং \(A \cup B = A \cup C\) হয়, তবে নিচের কোনটি সর্বদা সত্য?</p>
+      <ul class="options-list">
+        <li>(A) \(A = B\)</li>
+        <li>(B) \(B = C\)</li>
+        <li>(C) \(A = C\)</li>
+        <li>(D) \(A = B = C\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> শোষণ ও বণ্টন সূত্র ব্যবহার করে পাই:
+        \[
+          B = B \cap (A \cup B) = B \cap (A \cup C) = (B \cap A) \cup (B \cap C) = (A \cap C) \cup (B \cap C) = (A \cup B) \cap C = (A \cup C) \cap C = C.
+        \]
+        সুতরাং \(B = C\) সর্বদা সত্য (যদিও \(A\)-এর মান \(B\) বা \(C\)-এর সমান হওয়া আবশ্যক নয়)।
+      </div>
+    </div>
+
+    <!-- ==================== COMMON PITFALLS & RECAP ==================== -->
+    <h2>Common Pitfalls and Concise Revision Recap / সাধারণ ভুল ও সংক্ষিপ্ত পুনরালোচনা</h2>
+
+    <section class="lang-block lang-en">
+      <span class="lang-tag">English</span>
+      <h3>Common Pitfalls to Avoid in JEE Main</h3>
+      <ul>
+        <li><strong>Confusing \(\emptyset\) and \(\{\emptyset\}\):</strong> \(\emptyset\) has \(0\) elements, while \(\{\emptyset\}\) has \(1\) element.</li>
+        <li><strong>Confusing \(\in\) and \(\subseteq\):</strong> An element belongs to (\(\in\)) a set; a set of elements is a subset (\(\subseteq\)) of a set.</li>
+        <li><strong>Endpoint errors in interval complement/difference:</strong> If \(a \in A\), then \(a \notin A^c\) and \(a \notin B \setminus A\).</li>
+        <li><strong>Miscounting "at least two" vs. "exactly two":</strong> In three-set problems, \(n(A \cap B) + n(B \cap C) + n(C \cap A)\) counts the triple intersection \(A \cap B \cap C\) three times! Subtract \(3\,n(A \cap B \cap C)\) for <em>exactly two</em>, and subtract \(2\,n(A \cap B \cap C)\) for <em>at least two</em>.</li>
+      </ul>
+      <h3>Concise Revision Recap</h3>
+      <ul>
+        <li>Total subsets of a set of size \(m\): \(2^m\); proper subsets: \(2^m - 1\); \(n(\mathcal{P}(\mathcal{P}(A))) = 2^{2^m}\).</li>
+        <li>\(n(A \cup B) = n(A) + n(B) - n(A \cap B)\); \(n(A \triangle B) = n(A) + n(B) - 2\,n(A \cap B)\).</li>
+        <li>De Morgan's Laws: \((A \cup B)^c = A^c \cap B^c\) and \((A \cap B)^c = A^c \cup B^c\).</li>
+        <li>Always rewrite \(X \setminus Y\) as \(X \cap Y^c\) before simplifying algebraic set expressions.</li>
+      </ul>
+    </section>
+
+    <section class="lang-block lang-bn">
+      <span class="lang-tag">বাংলা (Bengali)</span>
+      <h3>JEE Main পরীক্ষায় এড়িয়ে চলার মতো সাধারণ ভুল</h3>
+      <ul>
+        <li><strong>\(\emptyset\) ও \(\{\emptyset\}\)-কে গুলিয়ে ফেলা:</strong> \(\emptyset\)-তে \(0\)টি পদ আছে, কিন্তু \(\{\emptyset\}\)-তে \(1\)টি পদ আছে।</li>
+        <li><strong>\(\in\) ও \(\subseteq\)-এর মধ্যে বিভ্রান্তি:</strong> কোনো পদ সেটের অন্তর্ভুক্ত (\(\in\)) হয়; আর পদসমূহ নিয়ে গঠিত সেট মূল সেটের উপসেট (\(\subseteq\)) হয়।</li>
+        <li><strong>ব্যবধির পূরক ও অন্তরে প্রান্তবিন্দুর ভুল:</strong> যদি \(a \in A\) হয়, তবে \(a \notin A^c\) এবং \(a \notin B \setminus A\)।</li>
+        <li><strong>"অন্তত দুটি" বনাম "ঠিক দুটি" গণনায় ভুল:</strong> তিন-সেটের সমস্যায় \(n(A \cap B) + n(B \cap C) + n(C \cap A)\) রাশিটিতে \(A \cap B \cap C\) অংশটি তিনবার গোনা হয়! তাই <em>ঠিক দুটির</em> জন্য \(3\,n(A \cap B \cap C)\) এবং <em>অন্তত দুটির</em> জন্য \(2\,n(A \cap B \cap C)\) বিয়োগ করতে হয়।</li>
+      </ul>
+      <h3>সংক্ষিপ্ত পুনরালোচনা</h3>
+      <ul>
+        <li>\(m\) পদবিশিষ্ট সেটের মোট উপসেট: \(2^m\); প্রকৃত উপসেট: \(2^m - 1\); \(n(\mathcal{P}(\mathcal{P}(A))) = 2^{2^m}\)।</li>
+        <li>\(n(A \cup B) = n(A) + n(B) - n(A \cap B)\); \(n(A \triangle B) = n(A) + n(B) - 2\,n(A \cap B)\)।</li>
+        <li>দ্য মর্গানের সূত্র: \((A \cup B)^c = A^c \cap B^c\) এবং \((A \cap B)^c = A^c \cup B^c\)।</li>
+        <li>বীজগাণিতিক সেট-রাশিমালা সরলীকরণের আগে সর্বদা \(X \setminus Y\)-কে \(X \cap Y^c\) আকারে লিখুন।</li>
+      </ul>
+    </section>
+
+    <!-- ==================== COVERAGE CHECKLIST ==================== -->
+    <h2>Syllabus Coverage Checklist / পাঠ্যক্রম কভারেজ তালিকা</h2>
+
+    <section class="lang-block lang-en">
+      <span class="lang-tag">English</span>
+      <table>
+        <thead>
+          <tr>
+            <th>Syllabus Item</th>
+            <th>Concept</th>
+            <th>Teaching Section</th>
+            <th>Examples</th>
+            <th>Practice Questions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Representation of sets (roster &amp; set-builder)</td>
+            <td>Section 1</td>
+            <td>Example 1</td>
+            <td>Q1, Q2, Q7, Q13</td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>Set membership, standard number sets, cardinality &amp; empty set</td>
+            <td>Section 1</td>
+            <td>Example 1</td>
+            <td>Q1, Q2, Q13</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Subsets, proper subsets &amp; real intervals</td>
+            <td>Section 2</td>
+            <td>Example 3</td>
+            <td>Q11, Q13, Q15</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Power sets &amp; nested power sets</td>
+            <td>Section 2</td>
+            <td>Example 2</td>
+            <td>Q3, Q5, Q6</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Union &amp; intersection (including inclusion-exclusion)</td>
+            <td>Section 3</td>
+            <td>Example 3, Example 5</td>
+            <td>Q7, Q8, Q12, Q15</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Complement, difference &amp; symmetric difference</td>
+            <td>Section 3</td>
+            <td>Example 3, Example 4</td>
+            <td>Q4, Q11, Q14</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Algebraic laws (Distributive, De Morgan's, Absorption, etc.)</td>
+            <td>Section 4</td>
+            <td>Example 6, Example 7</td>
+            <td>Q9, Q10, Q14, Q16</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="lang-block lang-bn">
+      <span class="lang-tag">বাংলা (Bengali)</span>
+      <table>
+        <thead>
+          <tr>
+            <th>পাঠ্যক্রম ক্রমিক</th>
+            <th>বিষয়বস্তু</th>
+            <th>পাঠ্যাংশ</th>
+            <th>উদাহরণ</th>
+            <th>অনুশীলনী প্রশ্ন</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>১</td>
+            <td>সেটের প্রকাশ (রোস্টার ও সেট-বিল্ডার পদ্ধতি)</td>
+            <td>বিভাগ ১</td>
+            <td>উদাহরণ ১</td>
+            <td>প্রশ্ন ১, ২, ৭, ১৩</td>
+          </tr>
+          <tr>
+            <td>১</td>
+            <td>সেটের পদত্ব, প্রচলিত সংখ্যা-সেট, পদসংখ্যা ও শূন্য সেট</td>
+            <td>বিভাগ ১</td>
+            <td>উদাহরণ ১</td>
+            <td>প্রশ্ন ১, ২, ১৩</td>
+          </tr>
+          <tr>
+            <td>২</td>
+            <td>উপসেট, প্রকৃত উপসেট ও বাস্তব ব্যবধি</td>
+            <td>বিভাগ ২</td>
+            <td>উদাহরণ ৩</td>
+            <td>প্রশ্ন ১১, ১৩, ১৫</td>
+          </tr>
+          <tr>
+            <td>২</td>
+            <td>সূচক সেট ও একাধিক স্তরের সূচক সেট</td>
+            <td>বিভাগ ২</td>
+            <td>উদাহরণ ২</td>
+            <td>প্রশ্ন ৩, ৫, ৬</td>
+          </tr>
+          <tr>
+            <td>৩</td>
+            <td>সংযোগ ও ছেদ (অন্তর্ভুক্তি-বর্জন নীতিসহ)</td>
+            <td>বিভাগ ৩</td>
+            <td>উদাহরণ ৩, উদাহরণ ৫</td>
+            <td>প্রশ্ন ৭, ৮, ১২, ১৫</td>
+          </tr>
+          <tr>
+            <td>৩</td>
+            <td>পূরক, অন্তর ও প্রতিসম অন্তর</td>
+            <td>বিভাগ ৩</td>
+            <td>উদাহরণ ৩, উদাহরণ ৪</td>
+            <td>প্রশ্ন ৪, ১১, ১৪</td>
+          </tr>
+          <tr>
+            <td>৪</td>
+            <td>বীজগাণিতিক সূত্রাবলি (বণ্টন, দ্য মর্গান, শোষণ ইত্যাদি)</td>
+            <td>বিভাগ ৪</td>
+            <td>উদাহরণ ৬, উদাহরণ ৭</td>
+            <td>প্রশ্ন ৯, ১০, ১৪, ১৬</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </div>
+</body>
+</html>

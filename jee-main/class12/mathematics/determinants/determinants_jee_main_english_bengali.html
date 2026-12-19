@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Determinants — JEE Main Tutorial (English &amp; Bengali)</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #F8FAFC;
+      color: #1E293B;
+      font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Bengali", "Bangla Sangam MN", "Vrinda", Roboto, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .page-container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 20px 48px 20px;
+      background-color: #FFFFFF;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      line-height: 1.25;
+      color: #0F172A;
+      margin: 0 0 10px 0;
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      color: #1E3A8A;
+      margin: 28px 0 12px 0;
+      border-left: 4px solid #2563EB;
+      padding-left: 12px;
+    }
+
+    h3 {
+      font-size: 1.18rem;
+      line-height: 1.35;
+      color: #0F172A;
+      margin: 18px 0 8px 0;
+    }
+
+    h4 {
+      font-size: 1.05rem;
+      line-height: 1.35;
+      color: #0D9488;
+      margin: 14px 0 6px 0;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .lang-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .badge-en {
+      background-color: #DBEAFE;
+      color: #1E40AF;
+      border: 1px solid #93C5FD;
+    }
+
+    .badge-bn {
+      background-color: #CCFBF1;
+      color: #115E59;
+      border: 1px solid #5EEAD4;
+    }
+
+    .header-block {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .concept-block {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-top: 4px solid #2563EB;
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin: 18px 0;
+    }
+
+    .concept-block.bn-block {
+      border-top-color: #0D9488;
+      background-color: #FAFFFE;
+    }
+
+    .example-block {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 5px solid #0D9488;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin: 16px 0;
+    }
+
+    .example-block.bn-block {
+      border-left-color: #0F766E;
+      background-color: #F0FDFA;
+    }
+
+    .question-block {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-left: 5px solid #2563EB;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin: 18px 0;
+    }
+
+    .question-block.bn-block {
+      border-left-color: #0D9488;
+      background-color: #FAFFFE;
+    }
+
+    .formula-box {
+      background-color: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      max-width: 100%;
+    }
+
+    .note-box {
+      background-color: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid #D97706;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+    }
+
+    .answer-box {
+      background-color: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin: 10px 0 8px 0;
+      font-weight: 600;
+      color: #065F46;
+    }
+
+    .solution-box {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 4px;
+      padding: 10px 14px;
+      margin: 6px 0 0 0;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 10px 0;
+    }
+
+    .options-list li {
+      padding: 4px 8px;
+      margin-bottom: 4px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 4px;
+    }
+
+    .diagram-wrap {
+      margin: 14px auto;
+      padding: 10px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .diagram-wrap svg {
+      max-width: 560px;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-top: 6px;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.95rem;
+      table-layout: auto;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+
+    th {
+      background-color: #EFF6FF;
+      color: #1E3A8A;
+      font-weight: 700;
+    }
+
+    .bn-block th {
+      background-color: #CCFBF1;
+      color: #115E59;
+    }
+
+    .section-divider {
+      border: 0;
+      border-top: 2px dashed #CBD5E1;
+      margin: 28px 0;
+    }
+
+    .mjx-container {
+      max-width: 100%;
+      white-space: normal;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    @media print {
+      html, body {
+        background-color: #FFFFFF;
+        font-size: 11pt;
+      }
+
+      .page-container {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+
+      .concept-block, .example-block, .question-block, .header-block, .formula-box, .note-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+<div class="page-container">
+
+  <!-- ==================== TITLE & OVERVIEW (ENGLISH) ==================== -->
+  <section class="header-block" data-tutorial-language="english">
+    <span class="lang-badge badge-en">English</span>
+    <h1>Determinants — JEE Main Exam Tutorial</h1>
+    <p><strong>Exam Standard:</strong> JEE Main &nbsp;|&nbsp; <strong>Scope:</strong> Determinants and Matrices of Order 2 &amp; 3, Properties of Determinants, Area of a Triangle, Adjoint &amp; Inverse of a Square Matrix, Consistency &amp; Solution of Simultaneous Linear Equations.</p>
+    <h3>Learning Objectives</h3>
+    <ul>
+      <li>Evaluate determinants of orders \(2\) and \(3\) using cofactor expansion and apply determinant properties to simplify algebraic and numerical determinants efficiently.</li>
+      <li>Compute the area of a triangle given its vertex coordinates and test collinearity of three points using determinants.</li>
+      <li>Determine the adjoint and inverse of a non-singular square matrix and apply key identities involving \(\mathrm{adj}(A)\) and \(A^{-1}\).</li>
+      <li>Analyze the consistency of systems of two or three linear equations and solve them using the matrix inverse method and Cramer's rule.</li>
+    </ul>
+  </section>
+
+  <!-- ==================== TITLE & OVERVIEW (BENGALI) ==================== -->
+  <section class="header-block bn-block" data-tutorial-language="bengali">
+    <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+    <h1>নির্ণায়ক (Determinants) — JEE Main পরীক্ষার টিউটোরিয়াল</h1>
+    <p><strong>পরীক্ষার মান:</strong> JEE Main &nbsp;|&nbsp; <strong>পাঠ্যসূচি:</strong> \(2\) ও \(3\) ক্রমের নির্ণায়ক ও ম্যাট্রিক্স, নির্ণায়কের ধর্মাবলি, ত্রিভুজের ক্ষেত্রফল, বর্গ ম্যাট্রিক্সের অ্যাডজয়েন্ট ও বিপরীত ম্যাট্রিক্স, এবং সহ-সমীকরণ জোটের সঙ্গতি ও সমাধান।</p>
+    <h3>শিক্ষার উদ্দেশ্য</h3>
+    <ul>
+      <li>সহগুণনীয়ক (cofactor) বিস্তারের মাধ্যমে \(2\) ও \(3\) ক্রমের নির্ণায়কের মান নির্ণয় করা এবং নির্ণায়কের ধর্ম ব্যবহার করে বীজগাণিতিক ও সাংখ্যিক নির্ণায়ক দ্রুত সরলীকরণ করা।</li>
+      <li>শীর্ষবিন্দুর স্থানাঙ্ক প্রদত্ত থাকলে নির্ণায়কের সাহায্যে ত্রিভুজের ক্ষেত্রফল নির্ণয় করা এবং তিনটি বিন্দুর সমরেখতা পরীক্ষা করা।</li>
+      <li>অব্যতিক্রমী (non-singular) বর্গ ম্যাট্রিক্সের অ্যাডজয়েন্ট ও বিপরীত ম্যাট্রিক্স নির্ণয় করা এবং \(\mathrm{adj}(A)\) ও \(A^{-1}\) সম্পর্কিত গুরুত্বপূর্ণ অভেদসমূহ প্রয়োগ করা।</li>
+      <li>দুই বা তিন চলরাশিবিশিষ্ট একঘাত সমীকরণ জোটের সঙ্গতি (consistency) বিশ্লেষণ করা এবং ম্যাট্রিক্স পদ্ধতি ও ক্রেমারের নিয়মের সাহায্যে সমাধান করা।</li>
+    </ul>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- ==================== CONCEPT 1 (ENGLISH) ==================== -->
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge badge-en">English — Concept 1</span>
+    <h2>1. Determinants and Square Matrices of Order 2 and 3: Evaluation</h2>
+    <p>A <strong>matrix</strong> is a rectangular array of numbers or functions, whereas a <strong>determinant</strong> is a unique scalar value associated strictly with a <em>square</em> matrix. Geometrically, the absolute value of the determinant of a \(2 \times 2\) matrix represents the area of the parallelogram spanned by its column (or row) vectors, and for a \(3 \times 3\) matrix it represents the volume of the parallelepiped spanned by its three vectors. If \(A\) is a square matrix of order \(n\), its determinant is denoted by \(\det(A)\) or \(|A|\).</p>
+
+    <h3>Determinant of Order 1 and Order 2</h3>
+    <ul>
+      <li>For a \(1 \times 1\) matrix \(A = [a_{11}]\), the determinant is \(|A| = a_{11}\).</li>
+      <li>For a \(2 \times 2\) matrix \(A = \begin{pmatrix} a_{11} &amp; a_{12} \\ a_{21} &amp; a_{22} \end{pmatrix}\), the determinant is:
+        \[ |A| = \begin{vmatrix} a_{11} &amp; a_{12} \\ a_{21} &amp; a_{22} \end{vmatrix} = a_{11}a_{22} - a_{12}a_{21} \]
+      </li>
+    </ul>
+
+    <h3>Minors and Cofactors</h3>
+    <p>To evaluate determinants of order \(3\) or higher, we define minors and cofactors for each element \(a_{ij}\) (in the \(i\)-th row and \(j\)-th column):</p>
+    <ul>
+      <li><strong>Minor (\(M_{ij}\)):</strong> The determinant of the submatrix obtained by deleting the \(i\)-th row and \(j\)-th column of \(A\). For a \(3 \times 3\) matrix, each minor is a \(2 \times 2\) determinant.</li>
+      <li><strong>Cofactor (\(C_{ij}\)):</strong> The signed minor defined by:
+        \[ C_{ij} = (-1)^{i+j} M_{ij} \]
+      </li>
+    </ul>
+
+    <h3>Evaluation of a Order-3 Determinant (Laplace Expansion)</h3>
+    <p>The determinant of a \(3 \times 3\) matrix \(A = [a_{ij}]\) equals the sum of the products of the elements of <em>any</em> row (or column) with their corresponding cofactors. Expanding along Row 1:</p>
+    <div class="formula-box">
+      \[ |A| = a_{11}C_{11} + a_{12}C_{12} + a_{13}C_{13} = a_{11}(a_{22}a_{33} - a_{23}a_{32}) - a_{12}(a_{21}a_{33} - a_{23}a_{31}) + a_{13}(a_{21}a_{32} - a_{22}a_{31}) \]
+    </div>
+    <p><strong>Crucial Identity:</strong> If elements of a row (or column) are multiplied by the cofactors of <em>another</em> row (or column), the sum is always zero:</p>
+    <p>\[ a_{11}C_{21} + a_{12}C_{22} + a_{13}C_{23} = 0 \]</p>
+    <div class="note-box">
+      <strong>JEE Main Tip:</strong> Always expand along the row or column containing the maximum number of zeros to minimize arithmetic errors.
+    </div>
+  </section>
+
+  <!-- ==================== CONCEPT 1 (BENGALI) ==================== -->
+  <section class="concept-block bn-block" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="bengali" data-syllabus-items="1">
+    <span class="lang-badge badge-bn">বাংলা — ধারণা ১</span>
+    <h2>১. ২ ও ৩ ক্রমের নির্ণায়ক ও বর্গ ম্যাট্রিক্স: মান নির্ণয়</h2>
+    <p>একটি <strong>ম্যাট্রিক্স</strong> হলো সংখ্যা বা অপেক্ষকের একটি আয়তাকার বিন্যাস, অন্যদিকে <strong>নির্ণায়ক</strong> হলো কেবল একটি <em>বর্গ</em> ম্যাট্রিক্সের সঙ্গে সংশ্লিষ্ট একটি অনন্য স্কেলার মান। জ্যামিতিকভাবে, একটি \(2 \times 2\) ম্যাট্রিক্সের নির্ণায়কের পরম মান তার স্তম্ভ (বা সারি) ভেক্টর দ্বারা গঠিত সামান্তরিকের ক্ষেত্রফল এবং \(3 \times 3\) ম্যাট্রিক্সের ক্ষেত্রে এটি সমান্তরালঘনকের (parallelepiped) আয়তন নির্দেশ করে। \(n\) ক্রমের বর্গ ম্যাট্রিক্স \(A\)-এর নির্ণায়ককে \(\det(A)\) বা \(|A|\) দ্বারা প্রকাশ করা হয়।</p>
+
+    <h3>১ ও ২ ক্রমের নির্ণায়ক</h3>
+    <ul>
+      <li>\(1 \times 1\) ম্যাট্রিক্স \(A = [a_{11}]\)-এর নির্ণায়ক হলো \(|A| = a_{11}\)।</li>
+      <li>\(2 \times 2\) ম্যাট্রিক্স \(A = \begin{pmatrix} a_{11} &amp; a_{12} \\ a_{21} &amp; a_{22} \end{pmatrix}\)-এর নির্ণায়ক হলো:
+        \[ |A| = \begin{vmatrix} a_{11} &amp; a_{12} \\ a_{21} &amp; a_{22} \end{vmatrix} = a_{11}a_{22} - a_{12}a_{21} \]
+      </li>
+    </ul>
+
+    <h3>মাইনর (অনুরাশি) ও সহগুণনীয়ক (Cofactor)</h3>
+    <p>\(3\) বা তার বেশি ক্রমের নির্ণায়কের মান নির্ণয়ের জন্য প্রতিটি পদ \(a_{ij}\) (\(i\)-তম সারি ও \(j\)-তম স্তম্ভ)-এর মাইনর ও সহগুণনীয়ক সংজ্ঞায়িত করা হয়:</p>
+    <ul>
+      <li><strong>মাইনর (\(M_{ij}\)):</strong> \(A\)-এর \(i\)-তম সারি এবং \(j\)-তম স্তম্ভ বাদ দিলে প্রাপ্ত উপ-ম্যাট্রিক্সের নির্ণায়ক। \(3 \times 3\) ম্যাট্রিক্সের প্রতিটি মাইনর একটি \(2 \times 2\) নির্ণায়ক।</li>
+      <li><strong>সহগুণনীয়ক (\(C_{ij}\)):</strong> চিহ্নযুক্ত মাইনর, যা নিম্নরূপে সংজ্ঞায়িত:
+        \[ C_{ij} = (-1)^{i+j} M_{ij} \]
+      </li>
+    </ul>
+
+    <h3>৩ ক্রমের নির্ণায়কের মান নির্ণয় (ল্যাপ্লাস বিস্তার)</h3>
+    <p>একটি \(3 \times 3\) ম্যাট্রিক্স \(A = [a_{ij}]\)-এর নির্ণায়ক হলো <em>যেকোনো</em> একটি সারি (বা স্তম্ভ)-এর পদসমূহ ও তাদের সংশ্লিষ্ট সহগুণনীয়কগুলোর গুণফলের সমষ্টি। ১ম সারি বরাবর বিস্তার করলে:</p>
+    <div class="formula-box">
+      \[ |A| = a_{11}C_{11} + a_{12}C_{12} + a_{13}C_{13} = a_{11}(a_{22}a_{33} - a_{23}a_{32}) - a_{12}(a_{21}a_{33} - a_{23}a_{31}) + a_{13}(a_{21}a_{32} - a_{22}a_{31}) \]
+    </div>
+    <p><strong>গুরুত্বপূর্ণ অভেদ:</strong> কোনো সারি (বা স্তম্ভ)-এর পদগুলোকে <em>অন্য</em> কোনো সারি (বা স্তম্ভ)-এর সহগুণনীয়ক দিয়ে গুণ করে যোগ করলে যোগফল সর্বদা শূন্য হয়:</p>
+    <p>\[ a_{11}C_{21} + a_{12}C_{22} + a_{13}C_{23} = 0 \]</p>
+    <div class="note-box">
+      <strong>JEE Main পরামর্শ:</strong> হিসাবের ভুল কমাতে সর্বদা সেই সারি বা স্তম্ভ বরাবর বিস্তার করবে যাতে সর্বাধিক সংখ্যক শূন্য থাকে।
+    </div>
+  </section>
+
+  <!-- ==================== CONCEPT 2 (ENGLISH) ==================== -->
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge badge-en">English — Concept 2</span>
+    <h2>2. Properties of Determinants</h2>
+    <p>In JEE Main, direct expansion of algebraic \(3 \times 3\) determinants is often time-consuming. Mastering the fundamental properties below allows you to factorize and simplify determinants rapidly.</p>
+    <ol>
+      <li><strong>Transpose Property:</strong> The value of a determinant remains unchanged if its rows and columns are interchanged: \(|A^T| = |A|\).</li>
+      <li><strong>Row/Column Interchange:</strong> Interchanging any two adjacent or non-adjacent rows (or columns) reverses the sign of the determinant.</li>
+      <li><strong>Identical or Proportional Rows/Columns:</strong> If any two rows (or columns) of a determinant are identical or proportional, its value is \(0\).</li>
+      <li><strong>Scalar Multiplication of a Row/Column:</strong> If every element of a single row (or column) is multiplied by a constant \(k\), the determinant is multiplied by \(k\). Consequently, for an \(n \times n\) matrix \(A\):
+        \[ |kA| = k^n |A| \]
+      </li>
+      <li><strong>Splitting Property:</strong> If each element of a row (or column) is expressed as a sum of two terms, the determinant can be split into the sum of two determinants of the same order.</li>
+      <li><strong>Elementary Row/Column Operations:</strong> Adding a scalar multiple of one row (or column) to another row (or column), such as \(R_i \to R_i + kR_j\) (\(i \neq j\)), does <em>not</em> change the value of the determinant.</li>
+      <li><strong>Product Rule:</strong> For two square matrices \(A\) and \(B\) of the same order, \(|AB| = |A||B|\). In particular, \(|A^m| = |A|^m\) for positive integers \(m\).</li>
+      <li><strong>Triangular and Diagonal Matrices:</strong> The determinant of an upper triangular, lower triangular, or diagonal matrix is simply the product of its principal diagonal elements.</li>
+      <li><strong>Odd-Order Skew-Symmetric Matrix:</strong> If \(A\) is a skew-symmetric matrix (\(A^T = -A\)) of <em>odd</em> order (such as \(3 \times 3\)), then \(|A| = |-A^T| = (-1)^n |A| = -|A| \implies |A| = 0\).</li>
+    </ol>
+    <div class="note-box">
+      <strong>Common Misconception:</strong> \(|A + B|\) is generally <em>not</em> equal to \(|A| + |B|\). Also, \(|kA| = k^n |A|\), not \(k|A|\), because \(k\) multiplies all \(n\) rows of \(A\).
+    </div>
+  </section>
+
+  <!-- ==================== CONCEPT 2 (BENGALI) ==================== -->
+  <section class="concept-block bn-block" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="bengali" data-syllabus-items="1">
+    <span class="lang-badge badge-bn">বাংলা — ধারণা ২</span>
+    <h2>২. নির্ণায়কের ধর্মাবলি (Properties of Determinants)</h2>
+    <p>JEE Main পরীক্ষায় বীজগাণিতিক \(3 \times 3\) নির্ণায়ক সরাসরি বিস্তার করা অনেক সময়সাপেক্ষ। নিচের মৌলিক ধর্মগুলো আয়ত্ত করলে নির্ণায়ককে দ্রুত উৎপাদকে বিশ্লেষণ ও সরলীকরণ করা যায়।</p>
+    <ol>
+      <li><strong>পরিবর্ত (Transpose) ধর্ম:</strong> কোনো নির্ণায়কের সারি ও স্তম্ভ পরস্পর বিনিময় করলে তার মান অপরিবর্তিত থাকে: \(|A^T| = |A|\)।</li>
+      <li><strong>সারি/স্তম্ভ বিনিময়:</strong> যেকোনো দুটি সারি (বা স্তম্ভ) পরস্পর বিনিময় করলে নির্ণায়কের চিহ্ন পরিবর্তিত হয়।</li>
+      <li><strong>অভিন্ন বা সমানুপাতিক সারি/স্তম্ভ:</strong> কোনো নির্ণায়কের যেকোনো দুটি সারি (বা স্তম্ভ) অভিন্ন বা সমানুপাতিক হলে তার মান \(0\) হয়।</li>
+      <li><strong>একটি সারি/স্তম্ভকে স্কেলার দিয়ে গুণ:</strong> কোনো একটি সারি (বা স্তম্ভ)-এর প্রতিটি পদকে একটি ধ্রুবক \(k\) দিয়ে গুণ করলে নির্ণায়কের মান \(k\) গুণ হয়। ফলে \(n \times n\) ক্রমের ম্যাট্রিক্স \(A\)-এর ক্ষেত্রে:
+        \[ |kA| = k^n |A| \]
+      </li>
+      <li><strong>বিভাজন ধর্ম:</strong> কোনো সারি (বা স্তম্ভ)-এর প্রতিটি পদ দুটি পদের সমষ্টি হিসেবে প্রকাশিত হলে, নির্ণায়কটিকে একই ক্রমের দুটি নির্ণায়কের সমষ্টি হিসেবে লেখা যায়।</li>
+      <li><strong>প্রাথমিক সারি/স্তম্ভ প্রক্রিয়া:</strong> কোনো সারি (বা স্তম্ভ)-এর সাথে অন্য কোনো সারি (বা স্তম্ভ)-এর স্কেলার গুণিতক যোগ করলে, যেমন \(R_i \to R_i + kR_j\) (\(i \neq j\)), নির্ণায়কের মানের <em>কোনো পরিবর্তন হয় না</em>।</li>
+      <li><strong>গুণফল সূত্র:</strong> একই ক্রমের দুটি বর্গ ম্যাট্রিক্স \(A\) ও \(B\)-এর ক্ষেত্রে, \(|AB| = |A||B|\)। বিশেষত, ধনাত্মক পূর্ণসংখ্যা \(m\)-এর জন্য \(|A^m| = |A|^m\)।</li>
+      <li><strong>ত্রিভুজাকার ও কর্ণ ম্যাট্রিক্স:</strong> ঊর্ধ্ব-ত্রিভুজাকার, নিম্ন-ত্রিভুজাকার বা কর্ণ ম্যাট্রিক্সের নির্ণায়ক হলো তার মুখ্য কর্ণের পদগুলোর গুণফল।</li>
+      <li><strong>বিজোড় ক্রমের বিপ্রতিসম (Skew-Symmetric) ম্যাট্রিক্স:</strong> যদি \(A\) একটি <em>বিজোড়</em> ক্রমের (যেমন \(3 \times 3\)) বিপ্রতিসম ম্যাট্রিক্স (\(A^T = -A\)) হয়, তবে \(|A| = |-A^T| = (-1)^n |A| = -|A| \implies |A| = 0\)।</li>
+    </ol>
+    <div class="note-box">
+      <strong>সাধারণ ভ্রান্তি:</strong> \(|A + B|\) সাধারণত \(|A| + |B|\)-এর সমান <em>নয়</em>। এছাড়া \(|kA| = k^n |A|\), কেবল \(k|A|\) নয়, কারণ \(k\) সংখ্যাটি \(A\)-এর সবগুলো \(n\)-টি সারিকেই গুণ করে।
+    </div>
+  </section>
+
+  <!-- ==================== WORKED EXAMPLE 1 (ENGLISH) ==================== -->
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex1" data-tutorial-language="english">
+    <span class="lang-badge badge-en">English — Worked Example 1</span>
+    <h3>Evaluating a 3×3 Determinant and Verifying the Cofactor Identity</h3>
+    <p><strong>Problem:</strong> Evaluate \(\Delta = \begin{vmatrix} 2 &amp; -3 &amp; 5 \\ 6 &amp; 0 &amp; 4 \\ 1 &amp; 5 &amp; -7 \end{vmatrix}\) by expanding along the second row, and verify that \(a_{11}C_{21} + a_{12}C_{22} + a_{13}C_{23} = 0\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>Since Row 2 contains a zero (\(a_{22} = 0\)), expanding along Row 2 reduces computation:</p>
+    <p>\[ C_{21} = (-1)^{2+1} \begin{vmatrix} -3 &amp; 5 \\ 5 &amp; -7 \end{vmatrix} = -(21 - 25) = 4 \]</p>
+    <p>\[ C_{22} = (-1)^{2+2} \begin{vmatrix} 2 &amp; 5 \\ 1 &amp; -7 \end{vmatrix} = +(-14 - 5) = -19 \]</p>
+    <p>\[ C_{23} = (-1)^{2+3} \begin{vmatrix} 2 &amp; -3 \\ 1 &amp; 5 \end{vmatrix} = -(10 - (-3)) = -13 \]</p>
+    <p>Thus, the determinant is:</p>
+    <p>\[ \Delta = a_{21}C_{21} + a_{22}C_{22} + a_{23}C_{23} = 6(4) + 0(-19) + 4(-13) = 24 - 52 = -28 \]</p>
+    <p>Now, multiplying Row 1 elements by Row 2 cofactors:</p>
+    <p>\[ a_{11}C_{21} + a_{12}C_{22} + a_{13}C_{23} = 2(4) + (-3)(-19) + 5(-13) = 8 + 57 - 65 = 0 \]</p>
+    <p>Hence verified.</p>
+  </article>
+
+  <!-- ==================== WORKED EXAMPLE 1 (BENGALI) ==================== -->
+  <article class="example-block bn-block" data-tutorial-kind="example" data-tutorial-id="ex1" data-tutorial-language="bengali">
+    <span class="lang-badge badge-bn">বাংলা — সমাধানকৃত উদাহরণ ১</span>
+    <h3>৩×৩ নির্ণায়কের মান নির্ণয় ও সহগুণনীয়ক অভেদের যাচাই</h3>
+    <p><strong>সমস্যা:</strong> দ্বিতীয় সারি বরাবর বিস্তার করে \(\Delta = \begin{vmatrix} 2 &amp; -3 &amp; 5 \\ 6 &amp; 0 &amp; 4 \\ 1 &amp; 5 &amp; -7 \end{vmatrix}\)-এর মান নির্ণয় করো এবং যাচাই করো যে \(a_{11}C_{21} + a_{12}C_{22} + a_{13}C_{23} = 0\)।</p>
+    <p><strong>সমাধান:</strong></p>
+    <p>যেহেতু ২য় সারিতে একটি শূন্য আছে (\(a_{22} = 0\)), তাই ২য় সারি বরাবর বিস্তার করলে হিসাব সহজ হয়:</p>
+    <p>\[ C_{21} = (-1)^{2+1} \begin{vmatrix} -3 &amp; 5 \\ 5 &amp; -7 \end{vmatrix} = -(21 - 25) = 4 \]</p>
+    <p>\[ C_{22} = (-1)^{2+2} \begin{vmatrix} 2 &amp; 5 \\ 1 &amp; -7 \end{vmatrix} = +(-14 - 5) = -19 \]</p>
+    <p>\[ C_{23} = (-1)^{2+3} \begin{vmatrix} 2 &amp; -3 \\ 1 &amp; 5 \end{vmatrix} = -(10 - (-3)) = -13 \]</p>
+    <p>সুতরাং, নির্ণায়কের মান হলো:</p>
+    <p>\[ \Delta = a_{21}C_{21} + a_{22}C_{22} + a_{23}C_{23} = 6(4) + 0(-19) + 4(-13) = 24 - 52 = -28 \]</p>
+    <p>এখন, ১ম সারির পদগুলোকে ২য় সারির সহগুণনীয়ক দিয়ে গুণ করলে:</p>
+    <p>\[ a_{11}C_{21} + a_{12}C_{22} + a_{13}C_{23} = 2(4) + (-3)(-19) + 5(-13) = 8 + 57 - 65 = 0 \]</p>
+    <p>সুতরাং অভেদটি যাচাইকৃত হলো।</p>
+  </article>
+
+  <!-- ==================== WORKED EXAMPLE 2 (ENGLISH) ==================== -->
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex2" data-tutorial-language="english">
+    <span class="lang-badge badge-en">English — Worked Example 2</span>
+    <h3>Simplifying Numerical Determinants via Row Operations</h3>
+    <p><strong>Problem:</strong> Evaluate \(\Delta = \begin{vmatrix} 101 &amp; 102 &amp; 103 \\ 104 &amp; 105 &amp; 106 \\ 107 &amp; 108 &amp; 110 \end{vmatrix}\) using determinant properties.</p>
+    <p><strong>Solution:</strong></p>
+    <p>Apply \(R_2 \to R_2 - R_1\) and \(R_3 \to R_3 - R_1\):</p>
+    <p>\[ \Delta = \begin{vmatrix} 101 &amp; 102 &amp; 103 \\ 3 &amp; 3 &amp; 3 \\ 6 &amp; 6 &amp; 7 \end{vmatrix} \]</p>
+    <p>Next, apply \(R_3 \to R_3 - 2R_2\) to create two zeros in the third row:</p>
+    <p>\[ \Delta = \begin{vmatrix} 101 &amp; 102 &amp; 103 \\ 3 &amp; 3 &amp; 3 \\ 0 &amp; 0 &amp; 1 \end{vmatrix} \]</p>
+    <p>Expanding along Row 3:</p>
+    <p>\[ \Delta = 1 \cdot \begin{vmatrix} 101 &amp; 102 \\ 3 &amp; 3 \end{vmatrix} = 3(101 - 102) = -3 \]</p>
+  </article>
+
+  <!-- ==================== WORKED EXAMPLE 2 (BENGALI) ==================== -->
+  <article class="example-block bn-block" data-tutorial-kind="example" data-tutorial-id="ex2" data-tutorial-language="bengali">
+    <span class="lang-badge badge-bn">বাংলা — সমাধানকৃত উদাহরণ ২</span>
+    <h3>সারি প্রক্রিয়ার মাধ্যমে সাংখ্যিক নির্ণায়কের সরলীকরণ</h3>
+    <p><strong>সমস্যা:</strong> নির্ণায়কের ধর্ম ব্যবহার করে \(\Delta = \begin{vmatrix} 101 &amp; 102 &amp; 103 \\ 104 &amp; 105 &amp; 106 \\ 107 &amp; 108 &amp; 110 \end{vmatrix}\)-এর মান নির্ণয় করো।</p>
+    <p><strong>সমাধান:</strong></p>
+    <p>\(R_2 \to R_2 - R_1\) এবং \(R_3 \to R_3 - R_1\) প্রক্রিয়া প্রয়োগ করে পাই:</p>
+    <p>\[ \Delta = \begin{vmatrix} 101 &amp; 102 &amp; 103 \\ 3 &amp; 3 &amp; 3 \\ 6 &amp; 6 &amp; 7 \end{vmatrix} \]</p>
+    <p>এরপর, তৃতীয় সারিতে দুটি শূন্য তৈরি করতে \(R_3 \to R_3 - 2R_2\) প্রয়োগ করি:</p>
+    <p>\[ \Delta = \begin{vmatrix} 101 &amp; 102 &amp; 103 \\ 3 &amp; 3 &amp; 3 \\ 0 &amp; 0 &amp; 1 \end{vmatrix} \]</p>
+    <p>৩য় সারি বরাবর বিস্তার করে পাই:</p>
+    <p>\[ \Delta = 1 \cdot \begin{vmatrix} 101 &amp; 102 \\ 3 &amp; 3 \end{vmatrix} = 3(101 - 102) = -3 \]</p>
+  </article>
+
+  <hr class="section-divider">
+
+  <!-- ==================== CONCEPT 3 (ENGLISH) ==================== -->
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge badge-en">English — Concept 3</span>
+    <h2>3. Area of a Triangle Using Determinants and Collinearity</h2>
+    <p>Consider a triangle in the Cartesian plane with vertices \(A(x_1, y_1)\), \(B(x_2, y_2)\), and \(C(x_3, y_3)\). Using the shoelace/trapezoid method, its signed area can be compactly written as a \(3 \times 3\) determinant:</p>
+    <div class="formula-box">
+      \[ \text{Area} = \Delta = \frac{1}{2} \left| \begin{vmatrix} x_1 &amp; y_1 &amp; 1 \\ x_2 &amp; y_2 &amp; 1 \\ x_3 &amp; y_3 &amp; 1 \end{vmatrix} \right| \]
+    </div>
+    <p><em>Correction note on notation:</em> Let us write the area purely as \(\Delta = \frac{1}{2} \left| D \right|\), where \(D = \begin{vmatrix} x_1 &amp; y_1 &amp; 1 \\ x_2 &amp; y_2 &amp; 1 \\ x_3 &amp; y_3 &amp; 1 \end{vmatrix}\).</p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 460 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="460" height="250" fill="#F8FAFC" rx="6"/>
+        <!-- Axes -->
+        <line x1="40" y1="210" x2="430" y2="210" stroke="#64748B" stroke-width="2"/>
+        <line x1="55" y1="225" x2="55" y2="20" stroke="#64748B" stroke-width="2"/>
+        <polygon points="430,210 422,206 422,214" fill="#64748B"/>
+        <polygon points="55,20 51,28 59,28" fill="#64748B"/>
+        <text x="435" y="214" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">x</text>
+        <text x="51" y="14" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">y</text>
+        <text x="40" y="224" font-family="sans-serif" font-size="12" fill="#475569">O</text>
+
+        <!-- Triangle -->
+        <polygon points="110,165 245,55 375,145" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="2.5"/>
+
+        <!-- Dashed projections -->
+        <line x1="110" y1="165" x2="110" y2="210" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,4"/>
+        <line x1="245" y1="55" x2="245" y2="210" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,4"/>
+        <line x1="375" y1="145" x2="375" y2="210" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,4"/>
+
+        <!-- Vertices -->
+        <circle cx="110" cy="165" r="4.5" fill="#0D9488"/>
+        <circle cx="245" cy="55" r="4.5" fill="#0D9488"/>
+        <circle cx="375" cy="145" r="4.5" fill="#0D9488"/>
+
+        <!-- Labels -->
+        <text x="68" y="155" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">A(x₁, y₁)</text>
+        <text x="218" y="42" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">B(x₂, y₂)</text>
+        <text x="382" y="145" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">C(x₃, y₃)</text>
+        <text x="200" y="135" font-family="sans-serif" font-size="14" fill="#1E3A8A" font-weight="bold">Area = Δ</text>
+      </svg>
+      <div class="diagram-caption">Figure 1: Triangle ABC in the Cartesian plane whose area is given by half the absolute value of the vertex determinant.</div>
+    </div>
+
+    <h3>Key Consequences</h3>
+    <ul>
+      <li><strong>Always Take Absolute Value:</strong> A determinant \(D\) can be positive, negative, or zero depending on the orientation (clockwise vs. counterclockwise) of vertices. Since area is non-negative, we take \(\frac{1}{2}|D|\).</li>
+      <li><strong>Both Signs When Area is Given:</strong> If the area \(\Delta\) is given as a positive number and a vertex coordinate is unknown, you must solve \(D = +2\Delta\) <em>and</em> \(D = -2\Delta\) to find all possible values of the unknown.</li>
+      <li><strong>Condition for Collinearity:</strong> Three points \(A(x_1, y_1)\), \(B(x_2, y_2)\), and \(C(x_3, y_3)\) are collinear if and only if the area of \(\triangle ABC\) is zero:
+        \[ \begin{vmatrix} x_1 &amp; y_1 &amp; 1 \\ x_2 &amp; y_2 &amp; 1 \\ x_3 &amp; y_3 &amp; 1 \end{vmatrix} = 0 \]
+      </li>
+      <li><strong>Equation of a Line Through Two Points:</strong> Setting a general point \((x, y)\) collinear with \((x_1, y_1)\) and \((x_2, y_2)\) gives the determinant form of a straight line:
+        \[ \begin{vmatrix} x &amp; y &amp; 1 \\ x_1 &amp; y_1 &amp; 1 \\ x_2 &amp; y_2 &amp; 1 \end{vmatrix} = 0 \]
+      </li>
+    </ul>
+  </section>
+
+  <!-- ==================== CONCEPT 3 (BENGALI) ==================== -->
+  <section class="concept-block bn-block" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="bengali" data-syllabus-items="2">
+    <span class="lang-badge badge-bn">বাংলা — ধারণা ৩</span>
+    <h2>৩. নির্ণায়কের সাহায্যে ত্রিভুজের ক্ষেত্রফল ও সমরেখতা</h2>
+    <p>কার্তেসীয় সমতলে \(A(x_1, y_1)\), \(B(x_2, y_2)\) এবং \(C(x_3, y_3)\) শীর্ষবিন্দুবিশিষ্ট একটি ত্রিভুজের ক্ষেত্রফল একটি \(3 \times 3\) নির্ণায়কের সাহায্যে সংক্ষেপে প্রকাশ করা যায়। ক্ষেত্রফল \(\Delta = \frac{1}{2}|D|\), যেখানে:</p>
+    <div class="formula-box">
+      \[ D = \begin{vmatrix} x_1 &amp; y_1 &amp; 1 \\ x_2 &amp; y_2 &amp; 1 \\ x_3 &amp; y_3 &amp; 1 \end{vmatrix} \]
+    </div>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 460 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="460" height="250" fill="#F8FAFC" rx="6"/>
+        <line x1="40" y1="210" x2="430" y2="210" stroke="#64748B" stroke-width="2"/>
+        <line x1="55" y1="225" x2="55" y2="20" stroke="#64748B" stroke-width="2"/>
+        <polygon points="430,210 422,206 422,214" fill="#64748B"/>
+        <polygon points="55,20 51,28 59,28" fill="#64748B"/>
+        <text x="435" y="214" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">x</text>
+        <text x="51" y="14" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">y</text>
+        <text x="40" y="224" font-family="sans-serif" font-size="12" fill="#475569">O</text>
+
+        <polygon points="110,165 245,55 375,145" fill="#CCFBF1" fill-opacity="0.7" stroke="#0D9488" stroke-width="2.5"/>
+
+        <line x1="110" y1="165" x2="110" y2="210" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,4"/>
+        <line x1="245" y1="55" x2="245" y2="210" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,4"/>
+        <line x1="375" y1="145" x2="375" y2="210" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,4"/>
+
+        <circle cx="110" cy="165" r="4.5" fill="#2563EB"/>
+        <circle cx="245" cy="55" r="4.5" fill="#2563EB"/>
+        <circle cx="375" cy="145" r="4.5" fill="#2563EB"/>
+
+        <text x="68" y="155" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">A(x₁, y₁)</text>
+        <text x="218" y="42" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">B(x₂, y₂)</text>
+        <text x="382" y="145" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">C(x₃, y₃)</text>
+        <text x="190" y="135" font-family="sans-serif" font-size="14" fill="#115E59" font-weight="bold">ক্ষেত্রফল = Δ</text>
+      </svg>
+      <div class="diagram-caption">চিত্র ১: কার্তেসীয় সমতলে ত্রিভুজ ABC, যার ক্ষেত্রফল শীর্ষবিন্দুর নির্ণায়কের পরম মানের অর্ধেক।</div>
+    </div>
+
+    <h3>গুরুত্বপূর্ণ অনুসিদ্ধান্তসমূহ</h3>
+    <ul>
+      <li><strong>সর্বদা পরম মান গ্রহণ:</strong> শীর্ষবিন্দুগুলোর বিন্যাসের (ঘড়ির কাঁটার দিকে বা বিপরীত দিকে) ওপর নির্ভর করে নির্ণায়ক \(D\) ধনাত্মক, ঋণাত্মক বা শূন্য হতে পারে। যেহেতু ক্ষেত্রফল ঋণাত্মক হয় না, তাই \(\Delta = \frac{1}{2}|D|\) নেওয়া হয়।</li>
+      <li><strong>ক্ষেত্রফল প্রদত্ত থাকলে উভয় চিহ্ন ব্যবহার:</strong> যদি ক্ষেত্রফল \(\Delta\) ধনাত্মক সংখ্যা হিসেবে দেওয়া থাকে এবং কোনো স্থানাঙ্ক অজানা থাকে, তবে অজানা রাশির সব সম্ভাব্য মান পেতে \(D = +2\Delta\) <em>এবং</em> \(D = -2\Delta\) উভয়ই সমাধান করতে হবে।</li>
+      <li><strong>সমরেখতার শর্ত:</strong> তিনটি বিন্দু \(A(x_1, y_1)\), \(B(x_2, y_2)\) এবং \(C(x_3, y_3)\) সমরেখ (collinear) হবে যদি এবং কেবল যদি \(\triangle ABC\)-এর ক্ষেত্রফল শূন্য হয়:
+        \[ \begin{vmatrix} x_1 &amp; y_1 &amp; 1 \\ x_2 &amp; y_2 &amp; 1 \\ x_3 &amp; y_3 &amp; 1 \end{vmatrix} = 0 \]
+      </li>
+      <li><strong>দুই বিন্দুগামী সরলরেখার সমীকরণ:</strong> একটি চলমান বিন্দু \((x, y)\)-কে \((x_1, y_1)\) ও \((x_2, y_2)\)-এর সাথে সমরেখ ধরে সরলরেখার নির্ণায়ক রূপ পাওয়া যায়:
+        \[ \begin{vmatrix} x &amp; y &amp; 1 \\ x_1 &amp; y_1 &amp; 1 \\ x_2 &amp; y_2 &amp; 1 \end{vmatrix} = 0 \]
+      </li>
+    </ul>
+  </section>
+
+  <!-- ==================== WORKED EXAMPLE 3 (ENGLISH) ==================== -->
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex3" data-tutorial-language="english">
+    <span class="lang-badge badge-en">English — Worked Example 3</span>
+    <h3>Finding Unknown Coordinates from a Given Triangle Area</h3>
+    <p><strong>Problem:</strong> Find all values of \(k\) if the area of the triangle with vertices \(A(k, 0)\), \(B(4, 0)\), and \(C(0, 2)\) is \(4\) square units.</p>
+    <p><strong>Solution:</strong></p>
+    <p>Using the determinant formula for area:</p>
+    <p>\[ \frac{1}{2} \left| \begin{vmatrix} k &amp; 0 &amp; 1 \\ 4 &amp; 0 &amp; 1 \\ 0 &amp; 2 &amp; 1 \end{vmatrix} \right| = 4 \]</p>
+    <p>Expanding the determinant along Column 2 (which has two zeros):</p>
+    <p>\[ D = -2 \begin{vmatrix} k &amp; 1 \\ 4 &amp; 1 \end{vmatrix} = -2(k - 4) = -2k + 8 \]</p>
+    <p>Setting \(|D| = 8\):</p>
+    <p>\[ |-2k + 8| = 8 \implies -2k + 8 = 8 \quad \text{or} \quad -2k + 8 = -8 \]</p>
+    <p>Wait—let us write the two cases cleanly outside math delimiters: either \(-2k + 8 = 8\) or \(-2k + 8 = -8\).</p>
+    <ul>
+      <li>Case 1: \(-2k + 8 = 8 \implies -2k = 0 \implies k = 0\).</li>
+      <li>Case 2: \(-2k + 8 = -8 \implies -2k = -16 \implies k = 8\).</li>
+    </ul>
+    <p>Therefore, \(k = 0\) or \(k = 8\).</p>
+  </article>
+
+  <!-- ==================== WORKED EXAMPLE 3 (BENGALI) ==================== -->
+  <article class="example-block bn-block" data-tutorial-kind="example" data-tutorial-id="ex3" data-tutorial-language="bengali">
+    <span class="lang-badge badge-bn">বাংলা — সমাধানকৃত উদাহরণ ৩</span>
+    <h3>প্রদত্ত ত্রিভুজের ক্ষেত্রফল থেকে অজানা স্থানাঙ্ক নির্ণয়</h3>
+    <p><strong>সমস্যা:</strong> \(A(k, 0)\), \(B(4, 0)\) এবং \(C(0, 2)\) শীর্ষবিন্দুবিশিষ্ট ত্রিভুজের ক্ষেত্রফল \(4\) বর্গ একক হলে \(k\)-এর সকল মান নির্ণয় করো।</p>
+    <p><strong>সমাধান:</strong></p>
+    <p>ক্ষেত্রফলের নির্ণায়ক সূত্র ব্যবহার করে:</p>
+    <p>\[ \frac{1}{2} \left| \begin{vmatrix} k &amp; 0 &amp; 1 \\ 4 &amp; 0 &amp; 1 \\ 0 &amp; 2 &amp; 1 \end{vmatrix} \right| = 4 \]</p>
+    <p>২য় স্তম্ভ বরাবর (যেখানে দুটি শূন্য আছে) বিস্তার করে পাই:</p>
+    <p>\[ D = -2 \begin{vmatrix} k &amp; 1 \\ 4 &amp; 1 \end{vmatrix} = -2(k - 4) = -2k + 8 \]</p>
+    <p>\(|D| = 8\) ধরে পাই: হয় \(-2k + 8 = 8\) অথবা \(-2k + 8 = -8\)।</p>
+    <ul>
+      <li>ক্ষেত্রে ১: \(-2k + 8 = 8 \implies -2k = 0 \implies k = 0\)।</li>
+      <li>ক্ষেত্রে ২: \(-2k + 8 = -8 \implies -2k = -16 \implies k = 8\)।</li>
+    </ul>
+    <p>সুতরাং, \(k = 0\) অথবা \(k = 8\)।</p>
+  </article>
+
+  <hr class="section-divider">
+
+  <!-- ==================== CONCEPT 4 (ENGLISH) ==================== -->
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-badge badge-en">English — Concept 4</span>
+    <h2>4. Adjoint and Inverse of a Square Matrix</h2>
+    <p>A square matrix \(A\) is called <strong>singular</strong> if \(|A| = 0\) and <strong>non-singular</strong> if \(|A| \neq 0\).</p>
+
+    <h3>Adjoint of a Square Matrix</h3>
+    <p>The <strong>adjoint</strong> (or adjugate) of a square matrix \(A = [a_{ij}]\), denoted by \(\mathrm{adj}(A)\), is the <em>transpose</em> of the matrix of cofactors of \(A\):</p>
+    <div class="formula-box">
+      \[ \mathrm{adj}(A) = [C_{ij}]^T = [C_{ji}] \]
+    </div>
+    <p><strong>Shortcut for a \(2 \times 2\) matrix:</strong> If \(A = \begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}\), then \(\mathrm{adj}(A) = \begin{pmatrix} d &amp; -b \\ -c &amp; a \end{pmatrix}\) (swap the main diagonal elements and negate the off-diagonal elements).</p>
+
+    <h3>Fundamental Identity and Inverse Formula</h3>
+    <p>For any square matrix \(A\) of order \(n\):</p>
+    <p>\[ A \cdot \mathrm{adj}(A) = \mathrm{adj}(A) \cdot A = |A| I_n \]</p>
+    <p>A square matrix \(A\) is <strong>invertible</strong> if and only if \(A\) is non-singular (\(|A| \neq 0\)). When \(|A| \neq 0\), its unique inverse \(A^{-1}\) is given by:</p>
+    <div class="formula-box">
+      \[ A^{-1} = \frac{1}{|A|} \mathrm{adj}(A) \]
+    </div>
+
+    <h3>Essential JEE Main Properties of Adjoint and Inverse</h3>
+    <p>Let \(A\) and \(B\) be non-singular square matrices of order \(n\), and \(k \neq 0\) be a scalar:</p>
+    <ol>
+      <li>\(|\mathrm{adj}(A)| = |A|^{n-1}\)</li>
+      <li>\(\mathrm{adj}(\mathrm{adj}(A)) = |A|^{n-2} A\) (for \(n \ge 2\))</li>
+      <li>\(|\mathrm{adj}(\mathrm{adj}(A))| = |A|^{(n-1)^2}\)</li>
+      <li>\(\mathrm{adj}(AB) = \mathrm{adj}(B) \cdot \mathrm{adj}(A)\) (Reversal Law)</li>
+      <li>\(\mathrm{adj}(A^T) = (\mathrm{adj}(A))^T\) and \(\mathrm{adj}(kA) = k^{n-1} \mathrm{adj}(A)\)</li>
+      <li>\((AB)^{-1} = B^{-1}A^{-1}\) (Reversal Law for Inverse)</li>
+      <li>\((A^T)^{-1} = (A^{-1})^T\), \((A^{-1})^{-1} = A\), and \(|A^{-1}| = \frac{1}{|A|}\)</li>
+      <li>\((\mathrm{adj}(A))^{-1} = \mathrm{adj}(A^{-1}) = \frac{A}{|A|}\)</li>
+    </ol>
+  </section>
+
+  <!-- ==================== CONCEPT 4 (BENGALI) ==================== -->
+  <section class="concept-block bn-block" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="bengali" data-syllabus-items="3">
+    <span class="lang-badge badge-bn">বাংলা — ধারণা ৪</span>
+    <h2>৪. বর্গ ম্যাট্রিক্সের অ্যাডজয়েন্ট ও বিপরীত ম্যাট্রিক্স</h2>
+    <p>একটি বর্গ ম্যাট্রিক্স \(A\)-কে <strong>ব্যতিক্রমী (singular)</strong> বলা হয় যদি \(|A| = 0\) হয় এবং <strong>অব্যতিক্রমী (non-singular)</strong> বলা হয় যদি \(|A| \neq 0\) হয়।</p>
+
+    <h3>বর্গ ম্যাট্রিক্সের অ্যাডজয়েন্ট</h3>
+    <p>একটি বর্গ ম্যাট্রিক্স \(A = [a_{ij}]\)-এর <strong>অ্যাডজয়েন্ট</strong>, যাকে \(\mathrm{adj}(A)\) দ্বারা প্রকাশ করা হয়, হলো \(A\)-এর সহগুণনীয়ক ম্যাট্রিক্সের <em>পরিবর্ত (transpose)</em>:</p>
+    <div class="formula-box">
+      \[ \mathrm{adj}(A) = [C_{ij}]^T = [C_{ji}] \]
+    </div>
+    <p><strong>\(2 \times 2\) ম্যাট্রিক্সের জন্য সংক্ষিপ্ত পদ্ধতি:</strong> যদি \(A = \begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}\) হয়, তবে \(\mathrm{adj}(A) = \begin{pmatrix} d &amp; -b \\ -c &amp; a \end{pmatrix}\) (মুখ্য কর্ণের পদ দুটি স্থান বিনিময় করে এবং অপর কর্ণের পদ দুটির চিহ্ন পরিবর্তিত হয়)।</p>
+
+    <h3>মৌলিক অভেদ ও বিপরীত ম্যাট্রিক্সের সূত্র</h3>
+    <p>\(n\) ক্রমের যেকোনো বর্গ ম্যাট্রিক্স \(A\)-এর জন্য:</p>
+    <p>\[ A \cdot \mathrm{adj}(A) = \mathrm{adj}(A) \cdot A = |A| I_n \]</p>
+    <p>একটি বর্গ ম্যাট্রিক্স \(A\) <strong>বিপরীতযোগ্য (invertible)</strong> হবে যদি এবং কেবল যদি \(A\) অব্যতিক্রমী হয় (\(|A| \neq 0\))। যখন \(|A| \neq 0\), তখন এর অনন্য বিপরীত ম্যাট্রিক্স \(A^{-1}\) হলো:</p>
+    <div class="formula-box">
+      \[ A^{-1} = \frac{1}{|A|} \mathrm{adj}(A) \]
+    </div>
+
+    <h3>অ্যাডজয়েন্ট ও বিপরীত ম্যাট্রিক্সের প্রয়োজনীয় JEE Main ধর্মাবলি</h3>
+    <p>ধরি \(A\) ও \(B\) হলো \(n\) ক্রমের অব্যতিক্রমী বর্গ ম্যাট্রিক্স এবং \(k \neq 0\) একটি স্কেলার:</p>
+    <ol>
+      <li>\(|\mathrm{adj}(A)| = |A|^{n-1}\)</li>
+      <li>\(\mathrm{adj}(\mathrm{adj}(A)) = |A|^{n-2} A\) (যেখানে \(n \ge 2\))</li>
+      <li>\(|\mathrm{adj}(\mathrm{adj}(A))| = |A|^{(n-1)^2}\)</li>
+      <li>\(\mathrm{adj}(AB) = \mathrm{adj}(B) \cdot \mathrm{adj}(A)\) (বিপরীত ক্রম নিয়ম)</li>
+      <li>\(\mathrm{adj}(A^T) = (\mathrm{adj}(A))^T\) এবং \(\mathrm{adj}(kA) = k^{n-1} \mathrm{adj}(A)\)</li>
+      <li>\((AB)^{-1} = B^{-1}A^{-1}\) (বিপরীত ম্যাট্রিক্সের বিপরীত ক্রম নিয়ম)</li>
+      <li>\((A^T)^{-1} = (A^{-1})^T\), \((A^{-1})^{-1} = A\), এবং \(|A^{-1}| = \frac{1}{|A|}\)</li>
+      <li>\((\mathrm{adj}(A))^{-1} = \mathrm{adj}(A^{-1}) = \frac{A}{|A|}\)</li>
+    </ol>
+  </section>
+
+  <!-- ==================== WORKED EXAMPLE 4 (ENGLISH) ==================== -->
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex4" data-tutorial-language="english">
+    <span class="lang-badge badge-en">English — Worked Example 4</span>
+    <h3>Computing the Inverse of a 3×3 Matrix</h3>
+    <p><strong>Problem:</strong> Find \(A^{-1}\) for the matrix \(A = \begin{pmatrix} 1 &amp; 2 &amp; 1 \\ 2 &amp; 3 &amp; 1 \\ 1 &amp; 1 &amp; 2 \end{pmatrix}\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>First, compute \(|A|\) by expanding along Row 1:</p>
+    <p>\[ |A| = 1(6 - 1) - 2(4 - 1) + 1(2 - 3) = 5 - 6 - 1 = -2 \neq 0 \]</p>
+    <p>Since \(|A| \neq 0\), \(A^{-1}\) exists. Next, compute all nine cofactors:</p>
+    <ul>
+      <li>\(C_{11} = +(6 - 1) = 5\), &nbsp; \(C_{12} = -(4 - 1) = -3\), &nbsp; \(C_{13} = +(2 - 3) = -1\)</li>
+      <li>\(C_{21} = -(4 - 1) = -3\), &nbsp; \(C_{22} = +(2 - 1) = 1\), &nbsp; \(C_{23} = -(1 - 2) = 1\)</li>
+      <li>\(C_{31} = +(2 - 3) = -1\), &nbsp; \(C_{32} = -(1 - 2) = 1\), &nbsp; \(C_{33} = +(3 - 4) = -1\)</li>
+    </ul>
+    <p>Taking the transpose of the cofactor matrix gives \(\mathrm{adj}(A)\):</p>
+    <p>\[ \mathrm{adj}(A) = \begin{pmatrix} 5 &amp; -3 &amp; -1 \\ -3 &amp; 1 &amp; 1 \\ -1 &amp; 1 &amp; -1 \end{pmatrix} \]</p>
+    <p>Therefore, dividing by \(|A| = -2\):</p>
+    <p>\[ A^{-1} = -\frac{1}{2} \begin{pmatrix} 5 &amp; -3 &amp; -1 \\ -3 &amp; 1 &amp; 1 \\ -1 &amp; 1 &amp; -1 \end{pmatrix} = \begin{pmatrix} -2.5 &amp; 1.5 &amp; 0.5 \\ 1.5 &amp; -0.5 &amp; -0.5 \\ 0.5 &amp; -0.5 &amp; 0.5 \end{pmatrix} \]</p>
+  </article>
+
+  <!-- ==================== WORKED EXAMPLE 4 (BENGALI) ==================== -->
+  <article class="example-block bn-block" data-tutorial-kind="example" data-tutorial-id="ex4" data-tutorial-language="bengali">
+    <span class="lang-badge badge-bn">বাংলা — সমাধানকৃত উদাহরণ ৪</span>
+    <h3>৩×৩ ম্যাট্রিক্সের বিপরীত ম্যাট্রিক্স নির্ণয়</h3>
+    <p><strong>সমস্যা:</strong> \(A = \begin{pmatrix} 1 &amp; 2 &amp; 1 \\ 2 &amp; 3 &amp; 1 \\ 1 &amp; 1 &amp; 2 \end{pmatrix}\) ম্যাট্রিক্সটির বিপরীত ম্যাট্রিক্স \(A^{-1}\) নির্ণয় করো।</p>
+    <p><strong>সমাধান:</strong></p>
+    <p>প্রথমে ১ম সারি বরাবর বিস্তার করে \(|A|\) নির্ণয় করি:</p>
+    <p>\[ |A| = 1(6 - 1) - 2(4 - 1) + 1(2 - 3) = 5 - 6 - 1 = -2 \neq 0 \]</p>
+    <p>যেহেতু \(|A| \neq 0\), তাই \(A^{-1}\) বিদ্যমান। এখন নয়টি সহগুণনীয়ক নির্ণয় করি:</p>
+    <ul>
+      <li>\(C_{11} = +(6 - 1) = 5\), &nbsp; \(C_{12} = -(4 - 1) = -3\), &nbsp; \(C_{13} = +(2 - 3) = -1\)</li>
+      <li>\(C_{21} = -(4 - 1) = -3\), &nbsp; \(C_{22} = +(2 - 1) = 1\), &nbsp; \(C_{23} = -(1 - 2) = 1\)</li>
+      <li>\(C_{31} = +(2 - 3) = -1\), &nbsp; \(C_{32} = -(1 - 2) = 1\), &nbsp; \(C_{33} = +(3 - 4) = -1\)</li>
+    </ul>
+    <p>সহগুণনীয়ক ম্যাট্রিক্সটির পরিবর্ত নিলে \(\mathrm{adj}(A)\) পাওয়া যায়:</p>
+    <p>\[ \mathrm{adj}(A) = \begin{pmatrix} 5 &amp; -3 &amp; -1 \\ -3 &amp; 1 &amp; 1 \\ -1 &amp; 1 &amp; -1 \end{pmatrix} \]</p>
+    <p>অতএব, \(|A| = -2\) দ্বারা ভাগ করে পাই:</p>
+    <p>\[ A^{-1} = -\frac{1}{2} \begin{pmatrix} 5 &amp; -3 &amp; -1 \\ -3 &amp; 1 &amp; 1 \\ -1 &amp; 1 &amp; -1 \end{pmatrix} = \begin{pmatrix} -2.5 &amp; 1.5 &amp; 0.5 \\ 1.5 &amp; -0.5 &amp; -0.5 \\ 0.5 &amp; -0.5 &amp; 0.5 \end{pmatrix} \]</p>
+  </article>
+
+  <!-- ==================== WORKED EXAMPLE 5 (ENGLISH) ==================== -->
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex5" data-tutorial-language="english">
+    <span class="lang-badge badge-en">English — Worked Example 5</span>
+    <h3>Applying Adjoint Determinant Identities</h3>
+    <p><strong>Problem:</strong> If \(A\) is a \(3 \times 3\) non-singular matrix with \(|A| = 4\), find the values of (a) \(|\mathrm{adj}(2A)|\) and (b) \(|(\mathrm{adj}(A))^{-1}|\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>Here the order of \(A\) is \(n = 3\).</p>
+    <p><strong>(a)</strong> Using \(|\mathrm{adj}(M)| = |M|^{n-1}\) with \(M = 2A\):</p>
+    <p>\[ |\mathrm{adj}(2A)| = |2A|^{3-1} = |2A|^2 \]</p>
+    <p>Since \(|2A| = 2^3 |A| = 8 \times 4 = 32\):</p>
+    <p>\[ |\mathrm{adj}(2A)| = 32^2 = 1024 \]</p>
+    <p><strong>(b)</strong> Using \(|M^{-1}| = \frac{1}{|M|}\) with \(M = \mathrm{adj}(A)\):</p>
+    <p>\[ |(\mathrm{adj}(A))^{-1}| = \frac{1}{|\mathrm{adj}(A)|} = \frac{1}{|A|^{3-1}} = \frac{1}{4^2} = \frac{1}{16} \]</p>
+  </article>
+
+  <!-- ==================== WORKED EXAMPLE 5 (BENGALI) ==================== -->
+  <article class="example-block bn-block" data-tutorial-kind="example" data-tutorial-id="ex5" data-tutorial-language="bengali">
+    <span class="lang-badge badge-bn">বাংলা — সমাধানকৃত উদাহরণ ৫</span>
+    <h3>অ্যাডজয়েন্টের নির্ণায়ক অভেদের প্রয়োগ</h3>
+    <p><strong>সমস্যা:</strong> যদি \(A\) একটি \(3 \times 3\) অব্যতিক্রমী ম্যাট্রিক্স হয় এবং \(|A| = 4\) হয়, তবে (a) \(|\mathrm{adj}(2A)|\) এবং (b) \(|(\mathrm{adj}(A))^{-1}|\)-এর মান নির্ণয় করো।</p>
+    <p><strong>সমাধান:</strong></p>
+    <p>এখানে \(A\)-এর ক্রম \(n = 3\)।</p>
+    <p><strong>(a)</strong> \(M = 2A\) ধরে \(|\mathrm{adj}(M)| = |M|^{n-1}\) সূত্র প্রয়োগ করে পাই:</p>
+    <p>\[ |\mathrm{adj}(2A)| = |2A|^{3-1} = |2A|^2 \]</p>
+    <p>যেহেতু \(|2A| = 2^3 |A| = 8 \times 4 = 32\), তাই:</p>
+    <p>\[ |\mathrm{adj}(2A)| = 32^2 = 1024 \]</p>
+    <p><strong>(b)</strong> \(M = \mathrm{adj}(A)\) ধরে \(|M^{-1}| = \frac{1}{|M|}\) সূত্র প্রয়োগ করে পাই:</p>
+    <p>\[ |(\mathrm{adj}(A))^{-1}| = \frac{1}{|\mathrm{adj}(A)|} = \frac{1}{|A|^{3-1}} = \frac{1}{4^2} = \frac{1}{16} \]</p>
+  </article>
+
+  <hr class="section-divider">
+
+  <!-- ==================== CONCEPT 5 (ENGLISH) ==================== -->
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="4">
+    <span class="lang-badge badge-en">English — Concept 5</span>
+    <h2>5. Consistency and Solution of Simultaneous Linear Equations</h2>
+    <p>A system of linear equations in \(n\) variables (\(n = 2\) or \(3\)) can be written in matrix form as \(AX = B\), where \(A\) is the coefficient matrix, \(X\) is the column vector of variables, and \(B\) is the column vector of constants. A system is called <strong>consistent</strong> if it has at least one solution, and <strong>inconsistent</strong> if it has no solution.</p>
+
+    <h3>Method 1: Matrix Inverse Method</h3>
+    <p>When \(|A| \neq 0\), \(A^{-1}\) exists, and multiplying \(AX = B\) on the left by \(A^{-1}\) yields the unique solution:</p>
+    <div class="formula-box">
+      \[ X = A^{-1} B = \frac{1}{|A|} (\mathrm{adj}(A)) B \]
+    </div>
+
+    <h3>Method 2: Cramer's Rule and Complete Consistency Analysis</h3>
+    <p>For a \(3 \times 3\) system, let \(\Delta = |A|\). Define \(\Delta_x, \Delta_y, \Delta_z\) as the determinants obtained by replacing the \(1\text{st}\), \(2\text{nd}\), and \(3\text{rd}\) columns of \(A\), respectively, with the constant vector \(B\). (Similarly \(\Delta_x, \Delta_y\) for a \(2 \times 2\) system.)</p>
+    <ul>
+      <li><strong>Case 1 (\(\Delta \neq 0\)):</strong> The system is consistent and has a <strong>unique solution</strong> given by:
+        \[ x = \frac{\Delta_x}{\Delta}, \quad y = \frac{\Delta_y}{\Delta}, \quad z = \frac{\Delta_z}{\Delta} \]
+      </li>
+      <li><strong>Case 2 (\(\Delta = 0\) and at least one of \(\Delta_x, \Delta_y, \Delta_z \neq 0\)):</strong> The system is <strong>inconsistent</strong> (no solution).</li>
+      <li><strong>Case 3 (\(\Delta = \Delta_x = \Delta_y = \Delta_z = 0\)):</strong> The system may be consistent with <strong>infinitely many solutions</strong>, OR it may still be <strong>inconsistent</strong> (e.g., three parallel distinct planes). You must check the equations directly by elimination!</li>
+    </ul>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 540 240" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="540" height="240" fill="#F8FAFC" rx="6"/>
+        <!-- Root Node -->
+        <rect x="195" y="14" width="150" height="36" rx="6" fill="#2563EB"/>
+        <text x="270" y="37" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#FFFFFF" font-weight="bold">System AX = B</text>
+
+        <!-- Branches from Root -->
+        <line x1="270" y1="50" x2="270" y2="70" stroke="#475569" stroke-width="1.8"/>
+        <line x1="120" y1="70" x2="400" y2="70" stroke="#475569" stroke-width="1.8"/>
+        <line x1="120" y1="70" x2="120" y2="95" stroke="#475569" stroke-width="1.8"/>
+        <line x1="400" y1="70" x2="400" y2="95" stroke="#475569" stroke-width="1.8"/>
+
+        <!-- Left Branch: Delta != 0 -->
+        <rect x="35" y="95" width="170" height="52" rx="6" fill="#ECFDF5" stroke="#0D9488" stroke-width="2"/>
+        <text x="120" y="116" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#065F46" font-weight="bold">Δ ≠ 0</text>
+        <text x="120" y="135" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#065F46">Consistent: Unique Solution</text>
+
+        <!-- Right Branch: Delta = 0 -->
+        <rect x="320" y="95" width="160" height="36" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+        <text x="400" y="118" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E3A8A" font-weight="bold">Δ = 0</text>
+
+        <!-- Sub-branches from Delta = 0 -->
+        <line x1="400" y1="131" x2="400" y2="150" stroke="#475569" stroke-width="1.8"/>
+        <line x1="295" y1="150" x2="480" y2="150" stroke="#475569" stroke-width="1.8"/>
+        <line x1="295" y1="150" x2="295" y2="170" stroke="#475569" stroke-width="1.8"/>
+        <line x1="480" y1="150" x2="480" y2="170" stroke="#475569" stroke-width="1.8"/>
+
+        <!-- Sub-left: Any Delta_i != 0 -->
+        <rect x="205" y="170" width="180" height="54" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8"/>
+        <text x="295" y="191" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#991B1B" font-weight="bold">Any Δₓ, Δᵧ, or Δ₂ ≠ 0</text>
+        <text x="295" y="210" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#991B1B">Inconsistent (No Solution)</text>
+
+        <!-- Sub-right: All Delta_i = 0 -->
+        <rect x="395" y="170" width="135" height="54" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
+        <text x="462" y="191" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#92400E" font-weight="bold">All Δₓ = Δᵧ = Δ₂ = 0</text>
+        <text x="462" y="210" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#92400E">Check: ∞ or No Sol.</text>
+      </svg>
+      <div class="diagram-caption">Figure 2: Flowchart for determining consistency of a linear system AX = B using Cramer's determinants.</div>
+    </div>
+
+    <h3>Homogeneous Systems (\(AX = 0\))</h3>
+    <p>When \(B = 0\), the system is always consistent because \(X = 0\) (the <strong>trivial solution</strong>) always satisfies it. Moreover, \(\Delta_x = \Delta_y = \Delta_z = 0\) automatically.</p>
+    <ul>
+      <li>If \(\Delta \neq 0\): Only the trivial solution \(x = y = z = 0\) exists.</li>
+      <li>If \(\Delta = 0\): Infinitely many <strong>non-trivial solutions</strong> exist.</li>
+    </ul>
+  </section>
+
+  <!-- ==================== CONCEPT 5 (BENGALI) ==================== -->
+  <section class="concept-block bn-block" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="bengali" data-syllabus-items="4">
+    <span class="lang-badge badge-bn">বাংলা — ধারণা ৫</span>
+    <h2>৫. সহ-সমীকরণ জোটের সঙ্গতি ও সমাধান</h2>
+    <p>\(n\) চলরাশিবিশিষ্ট (\(n = 2\) বা \(3\)) একটি একঘাত সমীকরণ জোটকে ম্যাট্রিক্স আকারে \(AX = B\) হিসেবে লেখা যায়, যেখানে \(A\) হলো সহগ ম্যাট্রিক্স, \(X\) হলো চলরাশির স্তম্ভ ভেক্টর এবং \(B\) হলো ধ্রুবকের স্তম্ভ ভেক্টর। কোনো জোটের অন্তত একটি সমাধান থাকলে তাকে <strong>সঙ্গতিপূর্ণ (consistent)</strong> এবং কোনো সমাধান না থাকলে তাকে <strong>অসঙ্গতিপূর্ণ (inconsistent)</strong> বলে।</p>
+
+    <h3>পদ্ধতি ১: বিপরীত ম্যাট্রিক্স পদ্ধতি</h3>
+    <p>যখন \(|A| \neq 0\), তখন \(A^{-1}\) বিদ্যমান থাকে এবং \(AX = B\)-কে বাম দিক থেকে \(A^{-1}\) দ্বারা গুণ করলে অনন্য সমাধান পাওয়া যায়:</p>
+    <div class="formula-box">
+      \[ X = A^{-1} B = \frac{1}{|A|} (\mathrm{adj}(A)) B \]
+    </div>
+
+    <h3>পদ্ধতি ২: ক্রেমারের নিয়ম ও সম্পূর্ণ সঙ্গতি বিশ্লেষণ</h3>
+    <p>\(3 \times 3\) জোটের জন্য ধরি \(\Delta = |A|\)। \(A\)-এর ১ম, ২য় ও ৩য় স্তম্ভকে যথাক্রমে ধ্রুবক ভেক্টর \(B\) দ্বারা প্রতিস্থাপিত করলে প্রাপ্ত নির্ণায়কগুলো হলো \(\Delta_x, \Delta_y, \Delta_z\)। (\(2 \times 2\) জোটের ক্ষেত্রে \(\Delta_x, \Delta_y\)।)</p>
+    <ul>
+      <li><strong>ক্ষেত্রে ১ (\(\Delta \neq 0\)):</strong> জোটটি সঙ্গতিপূর্ণ এবং এর একটি <strong>অনন্য সমাধান</strong> আছে:
+        \[ x = \frac{\Delta_x}{\Delta}, \quad y = \frac{\Delta_y}{\Delta}, \quad z = \frac{\Delta_z}{\Delta} \]
+      </li>
+      <li><strong>ক্ষেত্রে ২ (\(\Delta = 0\) এবং \(\Delta_x, \Delta_y, \Delta_z\)-এর অন্তত একটি \(\neq 0\)):</strong> জোটটি <strong>অসঙ্গতিপূর্ণ</strong> (কোনো সমাধান নেই)।</li>
+      <li><strong>ক্ষেত্রে ৩ (\(\Delta = \Delta_x = \Delta_y = \Delta_z = 0\)):</strong> জোটটি <strong>অসীম সংখ্যক সমাধানসহ</strong> সঙ্গতিপূর্ণ হতে পারে, অথবা <strong>অসঙ্গতিপূর্ণ</strong>-ও হতে পারে (যেমন তিনটি সমান্তরাল পৃথক সমতল)। এক্ষেত্রে অপনয়ন পদ্ধতির মাধ্যমে সমীকরণগুলো সরাসরি যাচাই করতে হবে।</li>
+    </ul>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 540 240" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="540" height="240" fill="#F8FAFC" rx="6"/>
+        <rect x="195" y="14" width="150" height="36" rx="6" fill="#0D9488"/>
+        <text x="270" y="37" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#FFFFFF" font-weight="bold">জোট AX = B</text>
+
+        <line x1="270" y1="50" x2="270" y2="70" stroke="#475569" stroke-width="1.8"/>
+        <line x1="120" y1="70" x2="400" y2="70" stroke="#475569" stroke-width="1.8"/>
+        <line x1="120" y1="70" x2="120" y2="95" stroke="#475569" stroke-width="1.8"/>
+        <line x1="400" y1="70" x2="400" y2="95" stroke="#475569" stroke-width="1.8"/>
+
+        <rect x="35" y="95" width="170" height="52" rx="6" fill="#ECFDF5" stroke="#0D9488" stroke-width="2"/>
+        <text x="120" y="116" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#065F46" font-weight="bold">Δ ≠ 0</text>
+        <text x="120" y="135" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#065F46">সঙ্গতিপূর্ণ: অনন্য সমাধান</text>
+
+        <rect x="320" y="95" width="160" height="36" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+        <text x="400" y="118" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E3A8A" font-weight="bold">Δ = 0</text>
+
+        <line x1="400" y1="131" x2="400" y2="150" stroke="#475569" stroke-width="1.8"/>
+        <line x1="295" y1="150" x2="480" y2="150" stroke="#475569" stroke-width="1.8"/>
+        <line x1="295" y1="150" x2="295" y2="170" stroke="#475569" stroke-width="1.8"/>
+        <line x1="480" y1="150" x2="480" y2="170" stroke="#475569" stroke-width="1.8"/>
+
+        <rect x="205" y="170" width="180" height="54" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8"/>
+        <text x="295" y="191" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#991B1B" font-weight="bold">যেকোনো Δₓ, Δᵧ, Δ₂ ≠ 0</text>
+        <text x="295" y="210" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#991B1B">অসঙ্গতিপূর্ণ (সমাধান নেই)</text>
+
+        <rect x="395" y="170" width="135" height="54" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
+        <text x="462" y="191" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#92400E" font-weight="bold">সব Δₓ = Δᵧ = Δ₂ = 0</text>
+        <text x="462" y="210" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#92400E">যাচাই: অসীম বা কোনো সমাধান নেই</text>
+      </svg>
+      <div class="diagram-caption">চিত্র ২: ক্রেমারের নির্ণায়কের সাহায্যে AX = B সমীকরণ জোটের সঙ্গতি নির্ণয়ের প্রবাহচিত্র।</div>
+    </div>
+
+    <h3>সমমাত্রিক সমীকরণ জোট (\(AX = 0\))</h3>
+    <p>যখন \(B = 0\), তখন জোটটি সর্বদা সঙ্গতিপূর্ণ হয় কারণ \(X = 0\) (<strong>তুচ্ছ সমাধান / trivial solution</strong>) সর্বদা একে সিদ্ধ করে। তাছাড়া এক্ষেত্রে স্বয়ংক্রিয়ভাবেই \(\Delta_x = \Delta_y = \Delta_z = 0\) হয়।</p>
+    <ul>
+      <li>যদি \(\Delta \neq 0\): কেবল তুচ্ছ সমাধান \(x = y = z = 0\) বিদ্যমান।</li>
+      <li>যদি \(\Delta = 0\): অসীম সংখ্যক <strong>অতুচ্ছ সমাধান (non-trivial solutions)</strong> বিদ্যমান।</li>
+    </ul>
+  </section>
+
+  <!-- ==================== WORKED EXAMPLE 6 (ENGLISH) ==================== -->
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex6" data-tutorial-language="english">
+    <span class="lang-badge badge-en">English — Worked Example 6</span>
+    <h3>Solving a Three-Variable System Using Cramer's Rule</h3>
+    <p><strong>Problem:</strong> Solve the system of linear equations:
+      \(x + y + z = 6\), \(2x - y + z = 3\), and \(x + 2y - z = 2\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>Compute the coefficient determinant \(\Delta\):</p>
+    <p>\[ \Delta = \begin{vmatrix} 1 &amp; 1 &amp; 1 \\ 2 &amp; -1 &amp; 1 \\ 1 &amp; 2 &amp; -1 \end{vmatrix} = 1(1 - 2) - 1(-2 - 1) + 1(4 - (-1)) = -1 + 3 + 5 = 7 \neq 0 \]</p>
+    <p>Now compute \(\Delta_x, \Delta_y, \Delta_z\):</p>
+    <p>\[ \Delta_x = \begin{vmatrix} 6 &amp; 1 &amp; 1 \\ 3 &amp; -1 &amp; 1 \\ 2 &amp; 2 &amp; -1 \end{vmatrix} = 6(1 - 2) - 1(-3 - 2) + 1(6 - (-2)) = -6 + 5 + 8 = 7 \]</p>
+    <p>\[ \Delta_y = \begin{vmatrix} 1 &amp; 6 &amp; 1 \\ 2 &amp; 3 &amp; 1 \\ 1 &amp; 2 &amp; -1 \end{vmatrix} = 1(-3 - 2) - 6(-2 - 1) + 1(4 - 3) = -5 + 18 + 1 = 14 \]</p>
+    <p>\[ \Delta_z = \begin{vmatrix} 1 &amp; 1 &amp; 6 \\ 2 &amp; -1 &amp; 3 \\ 1 &amp; 2 &amp; 2 \end{vmatrix} = 1(-2 - 6) - 1(4 - 3) + 6(4 - (-1)) = -8 - 1 + 30 = 21 \]</p>
+    <p>By Cramer's Rule:</p>
+    <p>\[ x = \frac{7}{7} = 1, \quad y = \frac{14}{7} = 2, \quad z = \frac{21}{7} = 3 \]</p>
+  </article>
+
+  <!-- ==================== WORKED EXAMPLE 6 (BENGALI) ==================== -->
+  <article class="example-block bn-block" data-tutorial-kind="example" data-tutorial-id="ex6" data-tutorial-language="bengali">
+    <span class="lang-badge badge-bn">বাংলা — সমাধানকৃত উদাহরণ ৬</span>
+    <h3>ক্রেমারের নিয়মের সাহায্যে তিন চলরাশির সমীকরণ জোট সমাধান</h3>
+    <p><strong>সমস্যা:</strong> \(x + y + z = 6\), \(2x - y + z = 3\) এবং \(x + 2y - z = 2\) সমীকরণ জোটটি সমাধান করো।</p>
+    <p><strong>সমাধান:</strong></p>
+    <p>সহগ নির্ণায়ক \(\Delta\) নির্ণয় করি:</p>
+    <p>\[ \Delta = \begin{vmatrix} 1 &amp; 1 &amp; 1 \\ 2 &amp; -1 &amp; 1 \\ 1 &amp; 2 &amp; -1 \end{vmatrix} = 1(1 - 2) - 1(-2 - 1) + 1(4 - (-1)) = -1 + 3 + 5 = 7 \neq 0 \]</p>
+    <p>এখন \(\Delta_x, \Delta_y, \Delta_z\) নির্ণয় করি:</p>
+    <p>\[ \Delta_x = \begin{vmatrix} 6 &amp; 1 &amp; 1 \\ 3 &amp; -1 &amp; 1 \\ 2 &amp; 2 &amp; -1 \end{vmatrix} = 6(1 - 2) - 1(-3 - 2) + 1(6 - (-2)) = -6 + 5 + 8 = 7 \]</p>
+    <p>\[ \Delta_y = \begin{vmatrix} 1 &amp; 6 &amp; 1 \\ 2 &amp; 3 &amp; 1 \\ 1 &amp; 2 &amp; -1 \end{vmatrix} = 1(-3 - 2) - 6(-2 - 1) + 1(4 - 3) = -5 + 18 + 1 = 14 \]</p>
+    <p>\[ \Delta_z = \begin{vmatrix} 1 &amp; 1 &amp; 6 \\ 2 &amp; -1 &amp; 3 \\ 1 &amp; 2 &amp; 2 \end{vmatrix} = 1(-2 - 6) - 1(4 - 3) + 6(4 - (-1)) = -8 - 1 + 30 = 21 \]</p>
+    <p>ক্রেমারের নিয়ম অনুসারে:</p>
+    <p>\[ x = \frac{7}{7} = 1, \quad y = \frac{14}{7} = 2, \quad z = \frac{21}{7} = 3 \]</p>
+  </article>
+
+  <!-- ==================== WORKED EXAMPLE 7 (ENGLISH) ==================== -->
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex7" data-tutorial-language="english">
+    <span class="lang-badge badge-en">English — Worked Example 7</span>
+    <h3>Parametric Consistency Analysis of a Linear System</h3>
+    <p><strong>Problem:</strong> Find the conditions on \(a\) and \(b\) for which the system \(x + y + z = 3\), \(x + 2y + 3z = 4\), \(x + 4y + az = b\) has (i) a unique solution, (ii) infinitely many solutions, and (iii) no solution.</p>
+    <p><strong>Solution:</strong></p>
+    <p>Compute \(\Delta\):</p>
+    <p>\[ \Delta = \begin{vmatrix} 1 &amp; 1 &amp; 1 \\ 1 &amp; 2 &amp; 3 \\ 1 &amp; 4 &amp; a \end{vmatrix} = 1(2a - 12) - 1(a - 3) + 1(4 - 2) = a - 7 \]</p>
+    <ul>
+      <li><strong>(i) Unique solution:</strong> Requires \(\Delta \neq 0\), i.e., \(a \neq 7\) (for any real \(b\)).</li>
+      <li><strong>When \(a = 7\):</strong> We have \(\Delta = 0\). Compute \(\Delta_z\):
+        \[ \Delta_z = \begin{vmatrix} 1 &amp; 1 &amp; 3 \\ 1 &amp; 2 &amp; 4 \\ 1 &amp; 4 &amp; b \end{vmatrix} = 1(2b - 16) - 1(b - 4) + 3(4 - 2) = b - 6 \]
+      </li>
+      <li><strong>(iii) No solution:</strong> If \(a = 7\) and \(b \neq 6\), then \(\Delta = 0\) while \(\Delta_z \neq 0\), so the system is inconsistent.</li>
+      <li><strong>(ii) Infinitely many solutions:</strong> If \(a = 7\) and \(b = 6\), notice that \(3(x + 2y + 3z) - 2(x + y + z) = x + 4y + 7z\) and \(3(4) - 2(3) = 6\). Thus the third equation is redundant, leaving two independent planes intersecting in a line, giving infinitely many solutions.</li>
+    </ul>
+  </article>
+
+  <!-- ==================== WORKED EXAMPLE 7 (BENGALI) ==================== -->
+  <article class="example-block bn-block" data-tutorial-kind="example" data-tutorial-id="ex7" data-tutorial-language="bengali">
+    <span class="lang-badge badge-bn">বাংলা — সমাধানকৃত উদাহরণ ৭</span>
+    <h3>প্যারামিটারের মাধ্যমে একঘাত সমীকরণ জোটের সঙ্গতি বিশ্লেষণ</h3>
+    <p><strong>সমস্যা:</strong> \(a\) ও \(b\)-এর কোন শর্তের জন্য \(x + y + z = 3\), \(x + 2y + 3z = 4\), \(x + 4y + az = b\) সমীকরণ জোটের (i) অনন্য সমাধান, (ii) অসীম সংখ্যক সমাধান এবং (iii) কোনো সমাধান থাকবে না?</p>
+    <p><strong>সমাধান:</strong></p>
+    <p>\(\Delta\) নির্ণয় করি:</p>
+    <p>\[ \Delta = \begin{vmatrix} 1 &amp; 1 &amp; 1 \\ 1 &amp; 2 &amp; 3 \\ 1 &amp; 4 &amp; a \end{vmatrix} = 1(2a - 12) - 1(a - 3) + 1(4 - 2) = a - 7 \]</p>
+    <ul>
+      <li><strong>(i) অনন্য সমাধান:</strong> এর জন্য \(\Delta \neq 0\) অর্থাৎ \(a \neq 7\) (যেকোনো বাস্তব \(b\)-এর জন্য) প্রয়োজন।</li>
+      <li><strong>যখন \(a = 7\):</strong> এক্ষেত্রে \(\Delta = 0\)। এখন \(\Delta_z\) নির্ণয় করি:
+        \[ \Delta_z = \begin{vmatrix} 1 &amp; 1 &amp; 3 \\ 1 &amp; 2 &amp; 4 \\ 1 &amp; 4 &amp; b \end{vmatrix} = 1(2b - 16) - 1(b - 4) + 3(4 - 2) = b - 6 \]
+      </li>
+      <li><strong>(iii) কোনো সমাধান নেই:</strong> যদি \(a = 7\) এবং \(b \neq 6\) হয়, তবে \(\Delta = 0\) কিন্তু \(\Delta_z \neq 0\), তাই জোটটি অসঙ্গতিপূর্ণ।</li>
+      <li><strong>(ii) অসীম সংখ্যক সমাধান:</strong> যদি \(a = 7\) এবং \(b = 6\) হয়, তবে লক্ষ্য করো \(3(x + 2y + 3z) - 2(x + y + z) = x + 4y + 7z\) এবং \(3(4) - 2(3) = 6\)। অর্থাৎ তৃতীয় সমীকরণটি প্রথম দুটির ওপর নির্ভরশীল, ফলে দুটি স্বাধীন সমতল একটি সরলরেখায় ছেদ করে অসীম সংখ্যক সমাধান তৈরি করে।</li>
+    </ul>
+  </article>
+
+  <hr class="section-divider">
+
+  <!-- ==================== PRACTICE QUESTIONS HEADER ==================== -->
+  <section class="header-block" data-tutorial-language="english">
+    <span class="lang-badge badge-en">English — Practice Questions</span>
+    <h2>JEE Main Practice Questions</h2>
+    <p>Attempt all 15 practice questions below (single-correct MCQs and numerical-answer questions) before checking the answers and worked solutions.</p>
+  </section>
+
+  <section class="header-block bn-block" data-tutorial-language="bengali">
+    <span class="lang-badge badge-bn">বাংলা — অনুশীলনী প্রশ্ন</span>
+    <h2>JEE Main অনুশীলনী প্রশ্নাবলি</h2>
+    <p>উত্তর ও সমাধান দেখার আগে নিচের ১৫টি অনুশীলনী প্রশ্ন (একক-সঠিক MCQ এবং সাংখ্যিক-উত্তর প্রশ্ন) নিজে সমাধান করার চেষ্টা করো।</p>
+  </section>
+
+  <!-- Q1 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge badge-en">English — Question 1 (MCQ)</span>
+    <p><strong>Q1.</strong> What is the value of the determinant \(\begin{vmatrix} \cos 15^\circ &amp; \sin 15^\circ \\ \sin 75^\circ &amp; \cos 75^\circ \end{vmatrix}\)?</p>
+    <ul class="options-list">
+      <li>(A) \(0\)</li>
+      <li>(B) \(1\)</li>
+      <li>(C) \(\frac{1}{2}\)</li>
+      <li>(D) \(\frac{\sqrt{3}}{2}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(0\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Expanding the \(2 \times 2\) determinant:
+      \[ \cos 15^\circ \cos 75^\circ - \sin 15^\circ \sin 75^\circ = \cos(15^\circ + 75^\circ) = \cos 90^\circ = 0 \]
+    </div>
+  </article>
+
+  <article class="question-block bn-block" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="bengali" data-syllabus-items="1">
+    <span class="lang-badge badge-bn">বাংলা — প্রশ্ন ১ (MCQ)</span>
+    <p><strong>প্রশ্ন ১.</strong> \(\begin{vmatrix} \cos 15^\circ &amp; \sin 15^\circ \\ \sin 75^\circ &amp; \cos 75^\circ \end{vmatrix}\) নির্ণায়কটির মান কত?</p>
+    <ul class="options-list">
+      <li>(A) \(0\)</li>
+      <li>(B) \(1\)</li>
+      <li>(C) \(\frac{1}{2}\)</li>
+      <li>(D) \(\frac{\sqrt{3}}{2}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (A) \(0\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>সমাধান:</strong> \(2 \times 2\) নির্ণায়কটি বিস্তার করে পাই:
+      \[ \cos 15^\circ \cos 75^\circ - \sin 15^\circ \sin 75^\circ = \cos(15^\circ + 75^\circ) = \cos 90^\circ = 0 \]
+    </div>
+  </article>
+
+  <!-- Q2 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge badge-en">English — Question 2 (MCQ)</span>
+    <p><strong>Q2.</strong> Let \(\Delta(x) = \begin{vmatrix} x &amp; 2 &amp; x \\ x^2 &amp; x &amp; 6 \\ x &amp; x &amp; 6 \end{vmatrix}\). The sum of all real roots of the equation \(\Delta(x) = 0\) is:</p>
+    <ul class="options-list">
+      <li>(A) \(0\)</li>
+      <li>(B) \(1\)</li>
+      <li>(C) \(1 + 2\sqrt{3}\)</li>
+      <li>(D) \(-1\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(1\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Apply \(R_2 \to R_2 - R_3\):
+      \[ \Delta(x) = \begin{vmatrix} x &amp; 2 &amp; x \\ x^2 - x &amp; 0 &amp; 0 \\ x &amp; x &amp; 6 \end{vmatrix} \]
+      Expanding along Row 2:
+      \[ \Delta(x) = -(x^2 - x) \begin{vmatrix} 2 &amp; x \\ x &amp; 6 \end{vmatrix} = -x(x - 1)(12 - x^2) = x(x - 1)(x^2 - 12) \]
+      Setting \(\Delta(x) = 0\) gives real roots \(x = 0, 1, 2\sqrt{3}, -2\sqrt{3}\). Their sum is \(0 + 1 + 2\sqrt{3} - 2\sqrt{3} = 1\).
+    </div>
+  </article>
+
+  <article class="question-block bn-block" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="bengali" data-syllabus-items="1">
+    <span class="lang-badge badge-bn">বাংলা — প্রশ্ন ২ (MCQ)</span>
+    <p><strong>প্রশ্ন ২.</strong> ধরি \(\Delta(x) = \begin{vmatrix} x &amp; 2 &amp; x \\ x^2 &amp; x &amp; 6 \\ x &amp; x &amp; 6 \end{vmatrix}\)। \(\Delta(x) = 0\) সমীকরণের সকল বাস্তব বীজের যোগফল হলো:</p>
+    <ul class="options-list">
+      <li>(A) \(0\)</li>
+      <li>(B) \(1\)</li>
+      <li>(C) \(1 + 2\sqrt{3}\)</li>
+      <li>(D) \(-1\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \(1\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>সমাধান:</strong> \(R_2 \to R_2 - R_3\) প্রক্রিয়া প্রয়োগ করে পাই:
+      \[ \Delta(x) = \begin{vmatrix} x &amp; 2 &amp; x \\ x^2 - x &amp; 0 &amp; 0 \\ x &amp; x &amp; 6 \end{vmatrix} \]
+      ২য় সারি বরাবর বিস্তার করে পাই:
+      \[ \Delta(x) = -(x^2 - x) \begin{vmatrix} 2 &amp; x \\ x &amp; 6 \end{vmatrix} = -x(x - 1)(12 - x^2) = x(x - 1)(x^2 - 12) \]
+      \(\Delta(x) = 0\) থেকে বাস্তব বীজগুলো হলো \(x = 0, 1, 2\sqrt{3}, -2\sqrt{3}\)। এদের যোগফল \(0 + 1 + 2\sqrt{3} - 2\sqrt{3} = 1\)।
+    </div>
+  </article>
+
+  <!-- Q3 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge badge-en">English — Question 3 (Numerical)</span>
+    <p><strong>Q3.</strong> Let \(A\) be a \(3 \times 3\) matrix such that \(|A| = 3\). Find the exact integer value of \(|2A \cdot A^T|\).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(72\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Using \(|kM| = k^n |M|\) with \(n = 3\), \(|MN| = |M||N|\), and \(|A^T| = |A|\):
+      \[ |2A \cdot A^T| = 2^3 |A| |A^T| = 8 \times 3 \times 3 = 72 \]
+    </div>
+  </article>
+
+  <article class="question-block bn-block" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="bengali" data-syllabus-items="1">
+    <span class="lang-badge badge-bn">বাংলা — প্রশ্ন ৩ (সাংখ্যিক)</span>
+    <p><strong>প্রশ্ন ৩.</strong> ধরি \(A\) একটি \(3 \times 3\) ম্যাট্রিক্স যেখানে \(|A| = 3\)। \(|2A \cdot A^T|\)-এর সঠিক পূর্ণসংখ্যা মান নির্ণয় করো।</p>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: \(72\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>সমাধান:</strong> \(n = 3\) ক্রমের জন্য \(|kM| = k^n |M|\), \(|MN| = |M||N|\) এবং \(|A^T| = |A|\) ব্যবহার করে পাই:
+      \[ |2A \cdot A^T| = 2^3 |A| |A^T| = 8 \times 3 \times 3 = 72 \]
+    </div>
+  </article>
+
+  <!-- Q4 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge badge-en">English — Question 4 (MCQ)</span>
+    <p><strong>Q4.</strong> The determinant \(\begin{vmatrix} 1+a^2-b^2 &amp; 2ab &amp; -2b \\ 2ab &amp; 1-a^2+b^2 &amp; 2a \\ 2b &amp; -2a &amp; 1-a^2-b^2 \end{vmatrix}\) is equal to:</p>
+    <ul class="options-list">
+      <li>(A) \((1 + a^2 + b^2)^2\)</li>
+      <li>(B) \((1 + a^2 + b^2)^3\)</li>
+      <li>(C) \((1 - a^2 - b^2)^3\)</li>
+      <li>(D) \(1 + a^2 + b^2\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \((1 + a^2 + b^2)^3\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Apply \(C_1 \to C_1 - b C_3\) and \(C_2 \to C_2 + a C_3\):
+      \[ \begin{vmatrix} 1+a^2+b^2 &amp; 0 &amp; -2b \\ 0 &amp; 1+a^2+b^2 &amp; 2a \\ b(1+a^2+b^2) &amp; -a(1+a^2+b^2) &amp; 1-a^2-b^2 \end{vmatrix} \]
+      Factoring \((1+a^2+b^2)\) out of \(C_1\) and \(C_2\):
+      \[ (1+a^2+b^2)^2 \begin{vmatrix} 1 &amp; 0 &amp; -2b \\ 0 &amp; 1 &amp; 2a \\ b &amp; -a &amp; 1-a^2-b^2 \end{vmatrix} \]
+      Expanding along Row 1 gives \((1+a^2+b^2)^2 [(1 - a^2 - b^2 + 2a^2) - 2b(-b)] = (1+a^2+b^2)^3\).
+    </div>
+  </article>
+
+  <article class="question-block bn-block" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="bengali" data-syllabus-items="1">
+    <span class="lang-badge badge-bn">বাংলা — প্রশ্ন ৪ (MCQ)</span>
+    <p><strong>প্রশ্ন ৪.</strong> \(\begin{vmatrix} 1+a^2-b^2 &amp; 2ab &amp; -2b \\ 2ab &amp; 1-a^2+b^2 &amp; 2a \\ 2b &amp; -2a &amp; 1-a^2-b^2 \end{vmatrix}\) নির্ণায়কটির মান হলো:</p>
+    <ul class="options-list">
+      <li>(A) \((1 + a^2 + b^2)^2\)</li>
+      <li>(B) \((1 + a^2 + b^2)^3\)</li>
+      <li>(C) \((1 - a^2 - b^2)^3\)</li>
+      <li>(D) \(1 + a^2 + b^2\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \((1 + a^2 + b^2)^3\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>সমাধান:</strong> \(C_1 \to C_1 - b C_3\) এবং \(C_2 \to C_2 + a C_3\) প্রয়োগ করে পাই:
+      \[ \begin{vmatrix} 1+a^2+b^2 &amp; 0 &amp; -2b \\ 0 &amp; 1+a^2+b^2 &amp; 2a \\ b(1+a^2+b^2) &amp; -a(1+a^2+b^2) &amp; 1-a^2-b^2 \end{vmatrix} \]
+      \(C_1\) এবং \(C_2\) থেকে \((1+a^2+b^2)\) সাধারণ উৎপাদক হিসেবে বাইরে নিয়ে পাই:
+      \[ (1+a^2+b^2)^2 \begin{vmatrix} 1 &amp; 0 &amp; -2b \\ 0 &amp; 1 &amp; 2a \\ b &amp; -a &amp; 1-a^2-b^2 \end{vmatrix} \]
+      ১ম সারি বরাবর বিস্তার করলে পাই \((1+a^2+b^2)^2 [(1 - a^2 - b^2 + 2a^2) + 2b^2] = (1+a^2+b^2)^3\)।
+    </div>
+  </article>
+
+  <!-- Q5 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge badge-en">English — Question 5 (MCQ)</span>
+    <p><strong>Q5.</strong> If \(a, b, c\) are in arithmetic progression, then the value of \(\begin{vmatrix} x+1 &amp; x+2 &amp; x+a \\ x+2 &amp; x+3 &amp; x+b \\ x+3 &amp; x+4 &amp; x+c \end{vmatrix}\) is:</p>
+    <ul class="options-list">
+      <li>(A) \(0\)</li>
+      <li>(B) \(1\)</li>
+      <li>(C) \(x\)</li>
+      <li>(D) \(a + b + c\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(0\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Since \(a, b, c\) are in arithmetic progression, \(a + c = 2b\). Apply \(R_1 \to R_1 + R_3 - 2R_2\):
+      Row 1 becomes \([(x+1)+(x+3)-2(x+2), \; (x+2)+(x+4)-2(x+3), \; (x+a)+(x+c)-2(x+b)] = [0, \; 0, \; a+c-2b] = [0, \; 0, \; 0]\). Since an entire row is zero, the determinant is \(0\).
+    </div>
+  </article>
+
+  <article class="question-block bn-block" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="bengali" data-syllabus-items="1">
+    <span class="lang-badge badge-bn">বাংলা — প্রশ্ন ৫ (MCQ)</span>
+    <p><strong>প্রশ্ন ৫.</strong> যদি \(a, b, c\) সমান্তর প্রগতিতে থাকে, তবে \(\begin{vmatrix} x+1 &amp; x+2 &amp; x+a \\ x+2 &amp; x+3 &amp; x+b \\ x+3 &amp; x+4 &amp; x+c \end{vmatrix}\)-এর মান হলো:</p>
+    <ul class="options-list">
+      <li>(A) \(0\)</li>
+      <li>(B) \(1\)</li>
+      <li>(C) \(x\)</li>
+      <li>(D) \(a + b + c\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (A) \(0\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>সমাধান:</strong> যেহেতু \(a, b, c\) সমান্তর প্রগতিতে আছে, তাই \(a + c = 2b\)। এখন \(R_1 \to R_1 + R_3 - 2R_2\) প্রক্রিয়া প্রয়োগ করলে ১ম সারিটি হয় \([0, \; 0, \; a+c-2b] = [0, \; 0, \; 0]\)। একটি সম্পূর্ণ সারি শূন্য হওয়ায় নির্ণায়কটির মান \(0\)।
+    </div>
+  </article>
+
+  <!-- Q6 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge badge-en">English — Question 6 (Numerical)</span>
+    <p><strong>Q6.</strong> If the points \((k, 2 - 2k)\), \((-k + 1, 2k)\), and \((-4 - k, 6 - 2k)\) are collinear, find the sum of all possible values of \(k\) (correct to one decimal place).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(-0.5\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> For collinearity, the determinant is zero:
+      \[ \begin{vmatrix} k &amp; 2-2k &amp; 1 \\ -k+1 &amp; 2k &amp; 1 \\ -4-k &amp; 6-2k &amp; 1 \end{vmatrix} = 0 \]
+      Apply \(R_2 \to R_2 - R_1\) and \(R_3 \to R_3 - R_1\):
+      \[ \begin{vmatrix} k &amp; 2-2k &amp; 1 \\ 1-2k &amp; 4k-2 &amp; 0 \\ -4-2k &amp; 4 &amp; 0 \end{vmatrix} = 0 \]
+      Expanding along Column 3:
+      \[ 4(1 - 2k) - (4k - 2)(-4 - 2k) = 0 \implies 4 - 8k + 2(2k - 1)(k + 2) = 0 \]
+      Simplifying: \(4 - 8k + 4k^2 + 6k - 4 = 0 \implies 4k^2 - 2k = 0\)? Wait: let us expand carefully:
+      \((4k - 2)(-4 - 2k) = -16k - 8k^2 + 8 + 4k = -8k^2 - 12k + 8\).
+      Subtracting this from \(4(1 - 2k) = 4 - 8k\):
+      \((4 - 8k) - (-8k^2 - 12k + 8) = 8k^2 + 4k - 4 = 0 \implies 2k^2 + k - 1 = 0 \implies (2k - 1)(k + 1) = 0\).
+      Thus \(k = \frac{1}{2}\) or \(k = -1\). Their sum is \(0.5 + (-1) = -0.5\).
+    </div>
+  </article>
+
+  <article class="question-block bn-block" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="bengali" data-syllabus-items="2">
+    <span class="lang-badge badge-bn">বাংলা — প্রশ্ন ৬ (সাংখ্যিক)</span>
+    <p><strong>প্রশ্ন ৬.</strong> যদি \((k, 2 - 2k)\), \((-k + 1, 2k)\) এবং \((-4 - k, 6 - 2k)\) বিন্দু তিনটি সমরেখ হয়, তবে \(k\)-এর সকল সম্ভাব্য মানের যোগফল নির্ণয় করো (দশমিকের পর এক ঘর পর্যন্ত সঠিক)।</p>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: \(-0.5\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>সমাধান:</strong> সমরেখতার শর্তানুসারে নির্ণায়কের মান শূন্য:
+      \[ \begin{vmatrix} k &amp; 2-2k &amp; 1 \\ -k+1 &amp; 2k &amp; 1 \\ -4-k &amp; 6-2k &amp; 1 \end{vmatrix} = 0 \]
+      \(R_2 \to R_2 - R_1\) এবং \(R_3 \to R_3 - R_1\) প্রয়োগ করে পাই:
+      \[ \begin{vmatrix} k &amp; 2-2k &amp; 1 \\ 1-2k &amp; 4k-2 &amp; 0 \\ -4-2k &amp; 4 &amp; 0 \end{vmatrix} = 0 \]
+      ৩য় স্তম্ভ বরাবর বিস্তার করে পাই:
+      \[ 4(1 - 2k) - (4k - 2)(-4 - 2k) = 0 \implies (4 - 8k) - (-8k^2 - 12k + 8) = 0 \]
+      \[ 8k^2 + 4k - 4 = 0 \implies 2k^2 + k - 1 = 0 \implies (2k - 1)(k + 1) = 0 \]
+      সুতরাং \(k = \frac{1}{2}\) অথবা \(k = -1\)। এদের যোগফল \(0.5 + (-1) = -0.5\)।
+    </div>
+  </article>
+
+  <!-- Q7 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge badge-en">English — Question 7 (MCQ)</span>
+    <p><strong>Q7.</strong> A triangle has vertices \(A(1, 2)\), \(B(3, -4)\), and \(C(5, \lambda)\). If its area is \(11\) square units, then the product of all possible values of \(\lambda\) is:</p>
+    <ul class="options-list">
+      <li>(A) \(-21\)</li>
+      <li>(B) \(21\)</li>
+      <li>(C) \(-11\)</li>
+      <li>(D) \(1\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(-21\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Using the area formula:
+      \[ \frac{1}{2} \left| \begin{vmatrix} 1 &amp; 2 &amp; 1 \\ 3 &amp; -4 &amp; 1 \\ 5 &amp; \lambda &amp; 1 \end{vmatrix} \right| = 11 \]
+      Expanding the determinant:
+      \[ D = 1(-4 - \lambda) - 2(3 - 5) + 1(3\lambda + 20) = -4 - \lambda + 4 + 3\lambda + 20 = 2\lambda + 20 \]
+      So \(|2\lambda + 20| = 22 \implies |\lambda + 10| = 11\). Thus \(\lambda + 10 = 11 \implies \lambda = 1\) or \(\lambda + 10 = -11 \implies \lambda = -21\). The product is \(1 \times (-21) = -21\).
+    </div>
+  </article>
+
+  <article class="question-block bn-block" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="bengali" data-syllabus-items="2">
+    <span class="lang-badge badge-bn">বাংলা — প্রশ্ন ৭ (MCQ)</span>
+    <p><strong>প্রশ্ন ৭.</strong> একটি ত্রিভুজের শীর্ষবিন্দুগুলো হলো \(A(1, 2)\), \(B(3, -4)\) এবং \(C(5, \lambda)\)। যদি ত্রিভুজটির ক্ষেত্রফল \(11\) বর্গ একক হয়, তবে \(\lambda\)-এর সকল সম্ভাব্য মানের গুণফল হলো:</p>
+    <ul class="options-list">
+      <li>(A) \(-21\)</li>
+      <li>(B) \(21\)</li>
+      <li>(C) \(-11\)</li>
+      <li>(D) \(1\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (A) \(-21\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>সমাধান:</strong> ক্ষেত্রফলের সূত্র ব্যবহার করে:
+      \[ \frac{1}{2} \left| \begin{vmatrix} 1 &amp; 2 &amp; 1 \\ 3 &amp; -4 &amp; 1 \\ 5 &amp; \lambda &amp; 1 \end{vmatrix} \right| = 11 \]
+      নির্ণায়কটি বিস্তার করে পাই:
+      \[ D = 1(-4 - \lambda) - 2(3 - 5) + 1(3\lambda + 20) = 2\lambda + 20 \]
+      সুতরাং \(|2\lambda + 20| = 22 \implies |\lambda + 10| = 11\)। অর্থাৎ \(\lambda = 1\) অথবা \(\lambda = -21\)। এদের গুণফল \(1 \times (-21) = -21\)।
+    </div>
+  </article>
+
+  <!-- Q8 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-badge badge-en">English — Question 8 (MCQ)</span>
+    <p><strong>Q8.</strong> For the matrix \(A = \begin{pmatrix} 3 &amp; -4 \\ 1 &amp; 2 \end{pmatrix}\), what is \(\mathrm{adj}(A) \cdot A\)?</p>
+    <ul class="options-list">
+      <li>(A) \(\begin{pmatrix} 2 &amp; 0 \\ 0 &amp; 2 \end{pmatrix}\)</li>
+      <li>(B) \(\begin{pmatrix} 10 &amp; 0 \\ 0 &amp; 10 \end{pmatrix}\)</li>
+      <li>(C) \(\begin{pmatrix} 6 &amp; 0 \\ 0 &amp; 6 \end{pmatrix}\)</li>
+      <li>(D) \(\begin{pmatrix} -10 &amp; 0 \\ 0 &amp; -10 \end{pmatrix}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\begin{pmatrix} 10 &amp; 0 \\ 0 &amp; 10 \end{pmatrix}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Using \(\mathrm{adj}(A) \cdot A = |A| I_2\), we have \(|A| = (3)(2) - (-4)(1) = 6 + 4 = 10\). Thus \(\mathrm{adj}(A) \cdot A = 10 I_2 = \begin{pmatrix} 10 &amp; 0 \\ 0 &amp; 10 \end{pmatrix}\).
+    </div>
+  </article>
+
+  <article class="question-block bn-block" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="bengali" data-syllabus-items="3">
+    <span class="lang-badge badge-bn">বাংলা — প্রশ্ন ৮ (MCQ)</span>
+    <p><strong>প্রশ্ন ৮.</strong> \(A = \begin{pmatrix} 3 &amp; -4 \\ 1 &amp; 2 \end{pmatrix}\) ম্যাট্রিক্সের জন্য \(\mathrm{adj}(A) \cdot A\)-এর মান কত?</p>
+    <ul class="options-list">
+      <li>(A) \(\begin{pmatrix} 2 &amp; 0 \\ 0 &amp; 2 \end{pmatrix}\)</li>
+      <li>(B) \(\begin{pmatrix} 10 &amp; 0 \\ 0 &amp; 10 \end{pmatrix}\)</li>
+      <li>(C) \(\begin{pmatrix} 6 &amp; 0 \\ 0 &amp; 6 \end{pmatrix}\)</li>
+      <li>(D) \(\begin{pmatrix} -10 &amp; 0 \\ 0 &amp; -10 \end{pmatrix}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \(\begin{pmatrix} 10 &amp; 0 \\ 0 &amp; 10 \end{pmatrix}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>সমাধান:</strong> \(\mathrm{adj}(A) \cdot A = |A| I_2\) অভেদ ব্যবহার করে, \(|A| = (3)(2) - (-4)(1) = 10\)। অতএব \(\mathrm{adj}(A) \cdot A = 10 I_2 = \begin{pmatrix} 10 &amp; 0 \\ 0 &amp; 10 \end{pmatrix}\)।
+    </div>
+  </article>
+
+  <!-- Q9 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-badge badge-en">English — Question 9 (Numerical)</span>
+    <p><strong>Q9.</strong> If \(A\) is a \(3 \times 3\) invertible matrix such that \(|\mathrm{adj}(\mathrm{adj}(A))| = 81\), find the positive integer value of \(|A|\).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(3\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> For a matrix of order \(n = 3\), \(|\mathrm{adj}(\mathrm{adj}(A))| = |A|^{(n-1)^2} = |A|^{(3-1)^2} = |A|^4\). Given \(|A|^4 = 81 = 3^4\), the positive value of \(|A|\) is \(3\).
+    </div>
+  </article>
+
+  <article class="question-block bn-block" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="bengali" data-syllabus-items="3">
+    <span class="lang-badge badge-bn">বাংলা — প্রশ্ন ৯ (সাংখ্যিক)</span>
+    <p><strong>প্রশ্ন ৯.</strong> যদি \(A\) একটি \(3 \times 3\) বিপরীতযোগ্য ম্যাট্রিক্স হয় যেখানে \(|\mathrm{adj}(\mathrm{adj}(A))| = 81\), তবে \(|A|\)-এর ধনাত্মক পূর্ণসংখ্যা মান নির্ণয় করো।</p>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: \(3\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>সমাধান:</strong> \(n = 3\) ক্রমের ম্যাট্রিক্সের জন্য, \(|\mathrm{adj}(\mathrm{adj}(A))| = |A|^{(n-1)^2} = |A|^{(3-1)^2} = |A|^4\)। প্রদত্ত \(|A|^4 = 81 = 3^4\), তাই \(|A|\)-এর ধনাত্মক মান হলো \(3\)।
+    </div>
+  </article>
+
+  <!-- Q10 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-badge badge-en">English — Question 10 (MCQ)</span>
+    <p><strong>Q10.</strong> If \(A = \begin{pmatrix} 1 &amp; 2 &amp; 0 \\ 0 &amp; 1 &amp; 2 \\ 0 &amp; 0 &amp; 1 \end{pmatrix}\), then \(A^{-1}\) is equal to:</p>
+    <ul class="options-list">
+      <li>(A) \(\begin{pmatrix} 1 &amp; -2 &amp; 0 \\ 0 &amp; 1 &amp; -2 \\ 0 &amp; 0 &amp; 1 \end{pmatrix}\)</li>
+      <li>(B) \(\begin{pmatrix} 1 &amp; -2 &amp; 4 \\ 0 &amp; 1 &amp; -2 \\ 0 &amp; 0 &amp; 1 \end{pmatrix}\)</li>
+      <li>(C) \(\begin{pmatrix} 1 &amp; 2 &amp; 4 \\ 0 &amp; 1 &amp; 2 \\ 0 &amp; 0 &amp; 1 \end{pmatrix}\)</li>
+      <li>(D) \(\begin{pmatrix} 1 &amp; -2 &amp; -4 \\ 0 &amp; 1 &amp; -2 \\ 0 &amp; 0 &amp; 1 \end{pmatrix}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\begin{pmatrix} 1 &amp; -2 &amp; 4 \\ 0 &amp; 1 &amp; -2 \\ 0 &amp; 0 &amp; 1 \end{pmatrix}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Since \(A\) is upper triangular, \(|A| = 1 \cdot 1 \cdot 1 = 1\). Computing the cofactors:
+      \(C_{11} = 1, \; C_{12} = 0, \; C_{13} = 0\); \(C_{21} = -2, \; C_{22} = 1, \; C_{23} = 0\); \(C_{31} = 4, \; C_{32} = -2, \; C_{33} = 1\).
+      Taking the transpose gives \(A^{-1} = \mathrm{adj}(A) = \begin{pmatrix} 1 &amp; -2 &amp; 4 \\ 0 &amp; 1 &amp; -2 \\ 0 &amp; 0 &amp; 1 \end{pmatrix}\).
+    </div>
+  </article>
+
+  <article class="question-block bn-block" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="bengali" data-syllabus-items="3">
+    <span class="lang-badge badge-bn">বাংলা — প্রশ্ন ১০ (MCQ)</span>
+    <p><strong>প্রশ্ন ১০.</strong> যদি \(A = \begin{pmatrix} 1 &amp; 2 &amp; 0 \\ 0 &amp; 1 &amp; 2 \\ 0 &amp; 0 &amp; 1 \end{pmatrix}\) হয়, তবে \(A^{-1}\) হলো:</p>
+    <ul class="options-list">
+      <li>(A) \(\begin{pmatrix} 1 &amp; -2 &amp; 0 \\ 0 &amp; 1 &amp; -2 \\ 0 &amp; 0 &amp; 1 \end{pmatrix}\)</li>
+      <li>(B) \(\begin{pmatrix} 1 &amp; -2 &amp; 4 \\ 0 &amp; 1 &amp; -2 \\ 0 &amp; 0 &amp; 1 \end{pmatrix}\)</li>
+      <li>(C) \(\begin{pmatrix} 1 &amp; 2 &amp; 4 \\ 0 &amp; 1 &amp; 2 \\ 0 &amp; 0 &amp; 1 \end{pmatrix}\)</li>
+      <li>(D) \(\begin{pmatrix} 1 &amp; -2 &amp; -4 \\ 0 &amp; 1 &amp; -2 \\ 0 &amp; 0 &amp; 1 \end{pmatrix}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \(\begin{pmatrix} 1 &amp; -2 &amp; 4 \\ 0 &amp; 1 &amp; -2 \\ 0 &amp; 0 &amp; 1 \end{pmatrix}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>সমাধান:</strong> যেহেতু \(A\) একটি ঊর্ধ্ব-ত্রিভুজাকার ম্যাট্রিক্স, তাই \(|A| = 1 \cdot 1 \cdot 1 = 1\)। সহগুণনীয়কগুলো নির্ণয় করে পাই:
+      \(C_{11} = 1, \; C_{12} = 0, \; C_{13} = 0\); \(C_{21} = -2, \; C_{22} = 1, \; C_{23} = 0\); \(C_{31} = 4, \; C_{32} = -2, \; C_{33} = 1\)।
+      পরিবর্ত নিলে পাওয়া যায় \(A^{-1} = \mathrm{adj}(A) = \begin{pmatrix} 1 &amp; -2 &amp; 4 \\ 0 &amp; 1 &amp; -2 \\ 0 &amp; 0 &amp; 1 \end{pmatrix}\)।
+    </div>
+  </article>
+
+  <!-- Q11 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="1,3">
+    <span class="lang-badge badge-en">English — Question 11 (MCQ)</span>
+    <p><strong>Q11.</strong> Let \(A\) and \(B\) be \(3 \times 3\) matrices such that \(|A| = 2\) and \(|B| = -3\). What is the value of \(|3 A^T B^{-1} \mathrm{adj}(A)|\)?</p>
+    <ul class="options-list">
+      <li>(A) \(-72\)</li>
+      <li>(B) \(-24\)</li>
+      <li>(C) \(72\)</li>
+      <li>(D) \(-216\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(-72\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Using \(|kM| = k^3 |M|\), \(|A^T| = |A|\), \(|B^{-1}| = \frac{1}{|B|}\), and \(|\mathrm{adj}(A)| = |A|^2\):
+      \[ |3 A^T B^{-1} \mathrm{adj}(A)| = 3^3 \cdot |A| \cdot \frac{1}{|B|} \cdot |A|^2 = 27 \times 2 \times \left(-\frac{1}{3}\right) \times 4 = -72 \]
+    </div>
+  </article>
+
+  <article class="question-block bn-block" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="bengali" data-syllabus-items="1,3">
+    <span class="lang-badge badge-bn">বাংলা — প্রশ্ন ১১ (MCQ)</span>
+    <p><strong>প্রশ্ন ১১.</strong> ধরি \(A\) ও \(B\) দুটি \(3 \times 3\) ম্যাট্রিক্স যেখানে \(|A| = 2\) এবং \(|B| = -3\)। \(|3 A^T B^{-1} \mathrm{adj}(A)|\)-এর মান কত?</p>
+    <ul class="options-list">
+      <li>(A) \(-72\)</li>
+      <li>(B) \(-24\)</li>
+      <li>(C) \(72\)</li>
+      <li>(D) \(-216\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (A) \(-72\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>সমাধান:</strong> \(|kM| = k^3 |M|\), \(|A^T| = |A|\), \(|B^{-1}| = \frac{1}{|B|}\) এবং \(|\mathrm{adj}(A)| = |A|^2\) ব্যবহার করে পাই:
+      \[ |3 A^T B^{-1} \mathrm{adj}(A)| = 3^3 \cdot |A| \cdot \frac{1}{|B|} \cdot |A|^2 = 27 \times 2 \times \left(-\frac{1}{3}\right) \times 4 = -72 \]
+    </div>
+  </article>
+
+  <!-- Q12 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="4">
+    <span class="lang-badge badge-en">English — Question 12 (MCQ)</span>
+    <p><strong>Q12.</strong> For what value of \(k\) does the system \(2x + 3y = 5\) and \(4x + ky = 10\) have infinitely many solutions?</p>
+    <ul class="options-list">
+      <li>(A) \(3\)</li>
+      <li>(B) \(6\)</li>
+      <li>(C) \(-6\)</li>
+      <li>(D) \(0\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(6\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Here \(\Delta = \begin{vmatrix} 2 &amp; 3 \\ 4 &amp; k \end{vmatrix} = 2k - 12\). For infinitely many solutions, \(\Delta = 0 \implies k = 6\). When \(k = 6\), the second equation is \(4x + 6y = 10\), which is \(2(2x + 3y = 5)\), representing the same line.
+    </div>
+  </article>
+
+  <article class="question-block bn-block" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="bengali" data-syllabus-items="4">
+    <span class="lang-badge badge-bn">বাংলা — প্রশ্ন ১২ (MCQ)</span>
+    <p><strong>প্রশ্ন ১২.</strong> \(k\)-এর কোন মানের জন্য \(2x + 3y = 5\) এবং \(4x + ky = 10\) সমীকরণ জোটটির অসীম সংখ্যক সমাধান থাকবে?</p>
+    <ul class="options-list">
+      <li>(A) \(3\)</li>
+      <li>(B) \(6\)</li>
+      <li>(C) \(-6\)</li>
+      <li>(D) \(0\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \(6\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>সমাধান:</strong> এখানে \(\Delta = \begin{vmatrix} 2 &amp; 3 \\ 4 &amp; k \end{vmatrix} = 2k - 12\)। অসীম সংখ্যক সমাধানের জন্য \(\Delta = 0 \implies k = 6\)। যখন \(k = 6\), তখন দ্বিতীয় সমীকরণটি হয় \(4x + 6y = 10\), যা প্রথম সমীকরণেরই দ্বিগুণ এবং একই সরলরেখা নির্দেশ করে।
+    </div>
+  </article>
+
+  <!-- Q13 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="4">
+    <span class="lang-badge badge-en">English — Question 13 (Numerical)</span>
+    <p><strong>Q13.</strong> If the homogeneous system \(x + ky + 3z = 0\), \(3x + ky - 2z = 0\), \(2x + 4y - 3z = 0\) has a non-trivial solution, find the exact integer value of \(k\).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(11\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> A homogeneous system has a non-trivial solution if and only if \(\Delta = 0\):
+      \[ \begin{vmatrix} 1 &amp; k &amp; 3 \\ 3 &amp; k &amp; -2 \\ 2 &amp; 4 &amp; -3 \end{vmatrix} = 0 \]
+      Expanding along Row 1:
+      \[ 1(-3k + 8) - k(-9 + 4) + 3(12 - 2k) = 0 \implies -3k + 8 + 5k + 36 - 6k = 0 \implies -4k + 44 = 0 \implies k = 11 \]
+    </div>
+  </article>
+
+  <article class="question-block bn-block" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="bengali" data-syllabus-items="4">
+    <span class="lang-badge badge-bn">বাংলা — প্রশ্ন ১৩ (সাংখ্যিক)</span>
+    <p><strong>প্রশ্ন ১৩.</strong> যদি \(x + ky + 3z = 0\), \(3x + ky - 2z = 0\), \(2x + 4y - 3z = 0\) সমমাত্রিক সমীকরণ জোটটির একটি অতুচ্ছ সমাধান থাকে, তবে \(k\)-এর সঠিক পূর্ণসংখ্যা মান নির্ণয় করো।</p>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: \(11\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>সমাধান:</strong> কোনো সমমাত্রিক জোটের অতুচ্ছ সমাধান থাকার শর্ত হলো \(\Delta = 0\):
+      \[ \begin{vmatrix} 1 &amp; k &amp; 3 \\ 3 &amp; k &amp; -2 \\ 2 &amp; 4 &amp; -3 \end{vmatrix} = 0 \]
+      ১ম সারি বরাবর বিস্তার করে পাই:
+      \[ 1(-3k + 8) - k(-9 + 4) + 3(12 - 2k) = 0 \implies -4k + 44 = 0 \implies k = 11 \]
+    </div>
+  </article>
+
+  <!-- Q14 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="4">
+    <span class="lang-badge badge-en">English — Question 14 (MCQ)</span>
+    <p><strong>Q14.</strong> In applying Cramer's rule to a system of three linear equations, it is found that \(\Delta = 5\), \(\Delta_x = -10\), \(\Delta_y = 15\), and \(\Delta_z = 25\). What is the value of \(x + y + z\)?</p>
+    <ul class="options-list">
+      <li>(A) \(5\)</li>
+      <li>(B) \(6\)</li>
+      <li>(C) \(10\)</li>
+      <li>(D) \(4\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(6\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> By Cramer's rule:
+      \(x = \frac{-10}{5} = -2\), \(y = \frac{15}{5} = 3\), and \(z = \frac{25}{5} = 5\). Thus \(x + y + z = -2 + 3 + 5 = 6\).
+    </div>
+  </article>
+
+  <article class="question-block bn-block" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="bengali" data-syllabus-items="4">
+    <span class="lang-badge badge-bn">বাংলা — প্রশ্ন ১৪ (MCQ)</span>
+    <p><strong>প্রশ্ন ১৪.</strong> তিন চলরাশিবিশিষ্ট একটি একঘাত সমীকরণ জোটে ক্রেমারের নিয়ম প্রয়োগ করে পাওয়া গেল \(\Delta = 5\), \(\Delta_x = -10\), \(\Delta_y = 15\) এবং \(\Delta_z = 25\)। \(x + y + z\)-এর মান কত?</p>
+    <ul class="options-list">
+      <li>(A) \(5\)</li>
+      <li>(B) \(6\)</li>
+      <li>(C) \(10\)</li>
+      <li>(D) \(4\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \(6\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>সমাধান:</strong> ক্রেমারের নিয়ম অনুসারে:
+      \(x = \frac{-10}{5} = -2\), \(y = \frac{15}{5} = 3\) এবং \(z = \frac{25}{5} = 5\)। সুতরাং \(x + y + z = -2 + 3 + 5 = 6\)।
+    </div>
+  </article>
+
+  <!-- Q15 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="4">
+    <span class="lang-badge badge-en">English — Question 15 (MCQ)</span>
+    <p><strong>Q15.</strong> Consider the system of equations \(x + y + z = 6\), \(x + 2y + 3z = 10\), and \(x + 2y + \lambda z = \mu\). The system has <strong>no solution</strong> if:</p>
+    <ul class="options-list">
+      <li>(A) \(\lambda = 3\) and \(\mu = 10\)</li>
+      <li>(B) \(\lambda \neq 3\) and \(\mu = 10\)</li>
+      <li>(C) \(\lambda = 3\) and \(\mu \neq 10\)</li>
+      <li>(D) \(\lambda \neq 3\) and \(\mu \neq 10\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(\lambda = 3\) and \(\mu \neq 10\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Subtracting the second equation from the third gives \((\lambda - 3)z = \mu - 10\). If \(\lambda = 3\) and \(\mu \neq 10\), we obtain \(0 \cdot z = \mu - 10 \neq 0\), which is impossible; hence the system has no solution. (Equivalently, \(\Delta = \lambda - 3 = 0\) and \(\Delta_z = \mu - 10 \neq 0\).)
+    </div>
+  </article>
+
+  <article class="question-block bn-block" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="bengali" data-syllabus-items="4">
+    <span class="lang-badge badge-bn">বাংলা — প্রশ্ন ১৫ (MCQ)</span>
+    <p><strong>প্রশ্ন ১৫.</strong> \(x + y + z = 6\), \(x + 2y + 3z = 10\) এবং \(x + 2y + \lambda z = \mu\) সমীকরণ জোটটির <strong>কোনো সমাধান থাকবে না</strong> যদি:</p>
+    <ul class="options-list">
+      <li>(A) \(\lambda = 3\) এবং \(\mu = 10\)</li>
+      <li>(B) \(\lambda \neq 3\) এবং \(\mu = 10\)</li>
+      <li>(C) \(\lambda = 3\) এবং \(\mu \neq 10\)</li>
+      <li>(D) \(\lambda \neq 3\) এবং \(\mu \neq 10\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (C) \(\lambda = 3\) এবং \(\mu \neq 10\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>সমাধান:</strong> তৃতীয় সমীকরণ থেকে দ্বিতীয় সমীকরণ বিয়োগ করলে পাওয়া যায় \((\lambda - 3)z = \mu - 10\)। যদি \(\lambda = 3\) এবং \(\mu \neq 10\) হয়, তবে \(0 \cdot z = \mu - 10 \neq 0\) পাওয়া যায়, যা অসম্ভব; তাই জোটটির কোনো সমাধান নেই। (অথবা, \(\Delta = \lambda - 3 = 0\) এবং \(\Delta_z = \mu - 10 \neq 0\)।)
+    </div>
+  </article>
+
+  <hr class="section-divider">
+
+  <!-- ==================== PITFALLS & REVISION (ENGLISH) ==================== -->
+  <section class="header-block" data-tutorial-language="english">
+    <span class="lang-badge badge-en">English — Common Pitfalls &amp; Revision Recap</span>
+    <h2>Common Pitfalls &amp; Quick Revision</h2>
+    <ul>
+      <li><strong>Row/Column Multiplication vs. Matrix Multiplication:</strong> \(|kA| = k^n |A|\) for an \(n \times n\) matrix, not \(k|A|\).</li>
+      <li><strong>Signed Area:</strong> Never forget the \(\frac{1}{2}\) and the absolute value in \(\Delta = \frac{1}{2}|D|\). When area is given, test both \(+2\Delta\) and \(-2\Delta\).</li>
+      <li><strong>Transpose in Adjoint:</strong> Always transpose the cofactor matrix to form \(\mathrm{adj}(A)\); forgetting the transpose is a classic error.</li>
+      <li><strong>Cramer's Ambiguous Case:</strong> \(\Delta = \Delta_x = \Delta_y = \Delta_z = 0\) does <em>not</em> guarantee infinitely many solutions; parallel planes also satisfy this, so verify directly by elimination.</li>
+    </ul>
+  </section>
+
+  <!-- ==================== PITFALLS & REVISION (BENGALI) ==================== -->
+  <section class="header-block bn-block" data-tutorial-language="bengali">
+    <span class="lang-badge badge-bn">বাংলা — সাধারণ ভ্রান্তি ও সংক্ষিপ্ত পুনরালোচনা</span>
+    <h2>সাধারণ ভ্রান্তি ও দ্রুত পুনরালোচনা</h2>
+    <ul>
+      <li><strong>সারি/স্তম্ভ গুণ বনাম ম্যাট্রিক্স গুণ:</strong> \(n \times n\) ম্যাট্রিক্সের জন্য \(|kA| = k^n |A|\), কেবল \(k|A|\) নয়।</li>
+      <li><strong>ক্ষেত্রফলের চিহ্ন:</strong> \(\Delta = \frac{1}{2}|D|\) সূত্রে \(\frac{1}{2}\) এবং পরম মান চিহ্ন ভুলো না। ক্ষেত্রফল প্রদত্ত থাকলে \(+2\Delta\) ও \(-2\Delta\) উভয়ই যাচাই করবে।</li>
+      <li><strong>অ্যাডজয়েন্টে পরিবর্ত:</strong> \(\mathrm{adj}(A)\) গঠনের সময় সহগুণনীয়ক ম্যাট্রিক্সের পরিবর্ত (transpose) নিতে ভুলো না।</li>
+      <li><strong>ক্রেমারের অনিশ্চিত ক্ষেত্র:</strong> \(\Delta = \Delta_x = \Delta_y = \Delta_z = 0\) মানেই সর্বদা অসীম সমাধান <em>নয়</em>; সমান্তরাল সমতলের ক্ষেত্রেও এটি ঘটে, তাই অপনয়ন পদ্ধতিতে সরাসরি যাচাই করবে।</li>
+    </ul>
+  </section>
+
+  <!-- ==================== COVERAGE CHECKLIST (ENGLISH) ==================== -->
+  <section class="header-block" data-tutorial-language="english">
+    <span class="lang-badge badge-en">English — Syllabus Coverage Checklist</span>
+    <h2>Syllabus Coverage Checklist</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Syllabus Item</th>
+          <th>Individual Concept</th>
+          <th>Teaching &amp; Examples</th>
+          <th>Practice Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Item 1</td>
+          <td>Determinants &amp; square matrices of order 2 and 3; minors, cofactors, evaluation</td>
+          <td>Concept c1, Example ex1</td>
+          <td>q1, q2</td>
+        </tr>
+        <tr>
+          <td>Item 1</td>
+          <td>Properties of determinants (row/col ops, scalar mult., product, skew-symmetric)</td>
+          <td>Concept c2, Example ex2</td>
+          <td>q3, q4, q5, q11</td>
+        </tr>
+        <tr>
+          <td>Item 2</td>
+          <td>Area of a triangle using determinants &amp; collinearity condition</td>
+          <td>Concept c3, Example ex3</td>
+          <td>q6, q7</td>
+        </tr>
+        <tr>
+          <td>Item 3</td>
+          <td>Adjoint of a square matrix &amp; adjoint identities</td>
+          <td>Concept c4, Example ex5</td>
+          <td>q8, q9, q11</td>
+        </tr>
+        <tr>
+          <td>Item 3</td>
+          <td>Inverse of a square matrix &amp; invertibility condition</td>
+          <td>Concept c4, Example ex4</td>
+          <td>q10, q11</td>
+        </tr>
+        <tr>
+          <td>Item 4</td>
+          <td>Consistency and solution of linear equations (2 &amp; 3 variables; Cramer's &amp; matrix methods; homogeneous)</td>
+          <td>Concept c5, Examples ex6, ex7</td>
+          <td>q12, q13, q14, q15</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ==================== COVERAGE CHECKLIST (BENGALI) ==================== -->
+  <section class="header-block bn-block" data-tutorial-language="bengali">
+    <span class="lang-badge badge-bn">বাংলা — পাঠ্যসূচি কভারেজ চেকলিস্ট</span>
+    <h2>পাঠ্যসূচি কভারেজ চেকলিস্ট</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>পাঠ্যসূচি আইটেম</th>
+          <th>স্বতন্ত্র ধারণা</th>
+          <th>পাঠ ও উদাহরণ</th>
+          <th>অনুশীলনী প্রশ্ন</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>আইটেম ১</td>
+          <td>২ ও ৩ ক্রমের নির্ণায়ক ও বর্গ ম্যাট্রিক্স; মাইনর, সহগুণনীয়ক ও মান নির্ণয়</td>
+          <td>ধারণা c1, উদাহরণ ex1</td>
+          <td>q1, q2</td>
+        </tr>
+        <tr>
+          <td>আইটেম ১</td>
+          <td>নির্ণায়কের ধর্মাবলি (সারি/স্তম্ভ প্রক্রিয়া, স্কেলার গুণ, গুণফল, বিপ্রতিসম)</td>
+          <td>ধারণা c2, উদাহরণ ex2</td>
+          <td>q3, q4, q5, q11</td>
+        </tr>
+        <tr>
+          <td>আইটেম ২</td>
+          <td>নির্ণায়কের সাহায্যে ত্রিভুজের ক্ষেত্রফল ও সমরেখতার শর্ত</td>
+          <td>ধারণা c3, উদাহরণ ex3</td>
+          <td>q6, q7</td>
+        </tr>
+        <tr>
+          <td>আইটেম ৩</td>
+          <td>বর্গ ম্যাট্রিক্সের অ্যাডজয়েন্ট ও অ্যাডজয়েন্ট অভেদসমূহ</td>
+          <td>ধারণা c4, উদাহরণ ex5</td>
+          <td>q8, q9, q11</td>
+        </tr>
+        <tr>
+          <td>আইটেম ৩</td>
+          <td>বর্গ ম্যাট্রিক্সের বিপরীত ম্যাট্রিক্স ও বিপরীতযোগ্যতার শর্ত</td>
+          <td>ধারণা c4, উদাহরণ ex4</td>
+          <td>q10, q11</td>
+        </tr>
+        <tr>
+          <td>আইটেম ৪</td>
+          <td>একঘাত সমীকরণ জোটের সঙ্গতি ও সমাধান (২ ও ৩ চলরাশি; ক্রেমার ও ম্যাট্রিক্স পদ্ধতি; সমমাত্রিক)</td>
+          <td>ধারণা c5, উদাহরণ ex6, ex7</td>
+          <td>q12, q13, q14, q15</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</div>
+</body>
+</html>

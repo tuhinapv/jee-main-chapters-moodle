@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thermodynamics — JEE Main Physics Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      line-height: 1.65;
+      color: #1E293B;
+      background-color: #FFFFFF;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #FFFFFF;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 20px 48px 20px;
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 16px;
+      margin-bottom: 28px;
+    }
+
+    .exam-badge {
+      display: inline-block;
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      color: #0F172A;
+      margin: 4px 0 10px 0;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      color: #1E3A8A;
+      border-bottom: 2px solid #E2E8F0;
+      padding-bottom: 6px;
+      margin: 32px 0 16px 0;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      line-height: 1.35;
+      color: #0F172A;
+      margin: 22px 0 10px 0;
+    }
+
+    h4 {
+      font-size: 1rem;
+      line-height: 1.35;
+      color: #0D9488;
+      margin: 16px 0 8px 0;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+      overflow-wrap: break-word;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .overview-box, .prereq-box, .formula-box, .pitfall-box, .recap-box {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #2563EB;
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 16px 0 20px 0;
+      max-width: 100%;
+    }
+
+    .prereq-box {
+      border-left-color: #0D9488;
+    }
+
+    .pitfall-box {
+      border-left-color: #DC2626;
+      background-color: #FEF2F2;
+      border-color: #FECACA;
+    }
+
+    .formula-box {
+      background-color: #F0F9FF;
+      border-color: #BAE6FD;
+      border-left-color: #0284C7;
+      text-align: left;
+    }
+
+    .concept-block {
+      margin-bottom: 28px;
+      padding-bottom: 12px;
+    }
+
+    .example-card, .question-card {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin: 18px 0;
+      max-width: 100%;
+    }
+
+    .example-card {
+      border-left: 4px solid #0D9488;
+      background-color: #F8FAFC;
+    }
+
+    .question-card {
+      border-left: 4px solid #2563EB;
+    }
+
+    .card-header {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #0F172A;
+      margin-bottom: 10px;
+    }
+
+    .meta-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background-color: #E2E8F0;
+      color: #334155;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 8px;
+      margin: 10px 0 14px 0;
+    }
+
+    .options-list li {
+      margin-bottom: 6px;
+    }
+
+    .answer-box {
+      background-color: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      border-radius: 5px;
+      padding: 8px 12px;
+      margin: 10px 0;
+      font-weight: 600;
+      color: #065F46;
+    }
+
+    .solution-box {
+      background-color: #F8FAFC;
+      border-top: 1px dashed #CBD5E1;
+      padding-top: 10px;
+      margin-top: 10px;
+      color: #1E293B;
+    }
+
+    .diagram-figure {
+      margin: 18px 0;
+      padding: 12px;
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .diagram-figure svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .diagram-caption {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 22px 0;
+      font-size: 0.92rem;
+      table-layout: fixed;
+      word-wrap: break-word;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+
+    th {
+      background-color: #F1F5F9;
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #F8FAFC;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 15mm;
+      }
+
+      html {
+        font-size: 11pt;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .example-card, .question-card, .diagram-figure, .formula-box, .pitfall-box, .overview-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      table {
+        font-size: 9.5pt;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="container">
+    <header class="doc-header">
+      <div class="exam-badge">JEE Main Physics &bull; Complete Tutorial</div>
+      <h1>Thermodynamics</h1>
+      <p><strong>Scope:</strong> Thermal equilibrium and temperature; Zeroth law of thermodynamics; heat, work, and internal energy; First law of thermodynamics; isothermal and adiabatic processes; Second law of thermodynamics, reversible and irreversible processes.</p>
+    </header>
+
+    <section class="overview-box">
+      <h3>Learning Objectives &amp; Exam Context</h3>
+      <p>Thermodynamics bridges macroscopic measurements—pressure, volume, and temperature—with energy transfer and directional constraints in physical processes. In JEE Main, questions from this chapter test conceptual clarity on state versus path functions, sign conventions, \(P\)-\(V\) graph interpretation, process equations, and efficiency limits of cyclic devices.</p>
+      <ul>
+        <li>Distinguish thermal equilibrium, temperature, and the role of the Zeroth Law in thermometry.</li>
+        <li>Apply the First Law of Thermodynamics (\(\Delta Q = \Delta U + \Delta W\)) to isochoric, isobaric, isothermal, adiabatic, and cyclic processes.</li>
+        <li>Compare isothermal and adiabatic processes quantitatively using equations of state, work formulas, and \(P\)-\(V\) curve slopes.</li>
+        <li>Explain the Second Law of Thermodynamics (Kelvin-Planck and Clausius statements), differentiate reversible and irreversible processes, and evaluate Carnot engine and refrigerator performance.</li>
+      </ul>
+    </section>
+
+    <section class="prereq-box">
+      <h3>Brief Prerequisites (Ideal Gas Relations)</h3>
+      <p>Throughout this tutorial, unless stated otherwise, working substances are treated as ideal gases obeying the following standard relations:</p>
+      <ul>
+        <li><strong>Ideal gas equation:</strong> \(PV = nRT\), where \(P\) is absolute pressure, \(V\) is volume, \(n\) is number of moles, \(R = 8.314\,\mathrm{J\,mol^{-1}\,K^{-1}}\) is the universal gas constant, and \(T\) is absolute temperature in Kelvin (\(\mathrm{K}\)).</li>
+        <li><strong>Degrees of freedom (\(f\)) and molar heat capacities:</strong> \(C_V = \frac{f}{2}R\), \(C_P = C_V + R = \left(\frac{f}{2} + 1\right)R\), and adiabatic index \(\gamma = \frac{C_P}{C_V} = 1 + \frac{2}{f}\). For a monatomic gas, \(f = 3\), \(C_V = \frac{3}{2}R\), \(\gamma = \frac{5}{3}\). For a rigid diatomic gas at room temperature, \(f = 5\), \(C_V = \frac{5}{2}R\), \(\gamma = \frac{7}{5}\).</li>
+      </ul>
+    </section>
+
+    <!-- CONCEPT 1 -->
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-zeroth-law" data-tutorial-language="english" data-syllabus-items="1">
+      <h2>1. Thermal Equilibrium, Concept of Temperature, and Zeroth Law</h2>
+
+      <h3>1.1 Thermodynamic System, Walls, and State Variables</h3>
+      <p>A <strong>thermodynamic system</strong> is a specified quantity of matter or region in space chosen for study, separated from its <strong>surroundings</strong> by a real or imaginary <strong>boundary</strong>. Depending on the boundary, systems are classified as:</p>
+      <ul>
+        <li><strong>Open system:</strong> Both mass and energy can cross the boundary.</li>
+        <li><strong>Closed system:</strong> Only energy (heat or work) can cross the boundary; mass remains fixed.</li>
+        <li><strong>Isolated system:</strong> Neither mass nor energy can cross the boundary.</li>
+      </ul>
+      <p>Walls separating systems are idealized into two types: an <strong>adiabatic wall</strong> prevents any heat flow between systems, whereas a <strong>diathermic wall</strong> allows heat transfer freely until equilibrium is reached.</p>
+      <p>The macroscopic state of a simple compressible system in equilibrium is described by <strong>state variables</strong> (such as pressure \(P\), volume \(V\), temperature \(T\), and internal energy \(U\)). State variables depend solely on the current equilibrium state of the system, not on how that state was reached.</p>
+
+      <h3>1.2 Thermal Equilibrium and the Zeroth Law</h3>
+      <p>When two systems at different temperatures are brought into thermal contact through a diathermic wall, energy flows between them until their macroscopic properties (such as pressure and volume) stop changing with time. At that point, the two systems are in <strong>thermal equilibrium</strong> with each other.</p>
+
+      <div class="formula-box">
+        <strong>Zeroth Law of Thermodynamics:</strong> If system \(A\) is separately in thermal equilibrium with system \(B\) and system \(C\), then systems \(B\) and \(C\) are also in thermal equilibrium with each other.
+      </div>
+
+      <p>Although the Zeroth Law appears intuitively obvious, it is an independent experimental postulate—not derivable from the First or Second Laws—and it is the logical foundation for temperature measurement. Because thermal equilibrium is transitive, we can assign a single scalar property to every equilibrium state such that two systems are in thermal equilibrium if and only if they share the same value of this property. That property is <strong>temperature</strong> (\(T\)).</p>
+
+      <div class="diagram-figure">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" width="100%" height="auto" aria-label="Zeroth law of thermodynamics schematic">
+          <!-- Outer adiabatic box for A, B, C -->
+          <rect x="40" y="20" width="560" height="180" rx="8" fill="#F8FAFC" stroke="#1E293B" stroke-width="3"/>
+          <!-- Adiabatic wall between B and C -->
+          <line x1="320" y1="20" x2="320" y2="120" stroke="#1E293B" stroke-width="6"/>
+          <text x="320" y="14" font-family="sans-serif" font-size="12" fill="#475569" text-anchor="middle">Adiabatic wall (insulating)</text>
+          <!-- Diathermic wall between A and B/C -->
+          <line x1="40" y1="120" x2="600" y2="120" stroke="#0D9488" stroke-width="4" stroke-dasharray="8,5"/>
+          <text x="515" y="112" font-family="sans-serif" font-size="12" fill="#0D9488" text-anchor="middle">Diathermic wall</text>
+          <!-- System B -->
+          <rect x="65" y="38" width="230" height="65" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+          <text x="180" y="68" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1E3A8A" text-anchor="middle">System B</text>
+          <text x="180" y="90" font-family="sans-serif" font-size="13" fill="#2563EB" text-anchor="middle">T_B = T_A</text>
+          <!-- System C -->
+          <rect x="345" y="38" width="230" height="65" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+          <text x="460" y="68" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1E3A8A" text-anchor="middle">System C</text>
+          <text x="460" y="90" font-family="sans-serif" font-size="13" fill="#2563EB" text-anchor="middle">T_C = T_A</text>
+          <!-- System A -->
+          <rect x="65" y="135" width="510" height="50" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+          <text x="320" y="160" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0F766E" text-anchor="middle">System A (Thermometer)</text>
+          <text x="320" y="177" font-family="sans-serif" font-size="12" fill="#0D9488" text-anchor="middle">Equilibrium with B and C implies T_B = T_C</text>
+        </svg>
+        <div class="diagram-caption">Figure 1: Schematic illustration of the Zeroth Law. System A acts as a thermometer establishing thermal equilibrium between B and C without direct thermal contact between B and C.</div>
+      </div>
+
+      <h3>1.3 Concept of Temperature and Thermometry</h3>
+      <p><strong>Temperature</strong> is an intensive state variable that determines the direction of spontaneous heat flow: when two bodies are placed in thermal contact, heat flows spontaneously from the body at higher temperature to the body at lower temperature. Note that temperature is not a measure of total internal energy—a small spark has a high temperature but little internal energy compared to a warm swimming pool.</p>
+      <p>To measure temperature quantitatively, we choose a <strong>thermometric property</strong> \(X\) that varies monotonically with temperature (such as liquid column length, electrical resistance, or gas pressure at constant volume). On a linear scale defined by two fixed points—the ice point (\(X_0\) at \(0^\circ\mathrm{C}\)) and the steam point (\(X_{100}\) at \(100^\circ\mathrm{C}\))—an unknown temperature \(t\) in degrees Celsius is:</p>
+      \[
+        t = \frac{X - X_0}{X_{100} - X_0} \times 100^\circ\mathrm{C}
+      \]
+      <p>In SI units, the <strong>Kelvin scale</strong> is the standard thermodynamic temperature scale, related to Celsius by:</p>
+      \[
+        T(\mathrm{K}) = t(^\circ\mathrm{C}) + 273.15
+      \]
+      <p>For JEE Main calculations, \(273\) is often used instead of \(273.15\) when temperatures such as \(27^\circ\mathrm{C}\) (\(300\,\mathrm{K}\)) or \(127^\circ\mathrm{C}\) (\(400\,\mathrm{K}\)) are given. Crucially, a <strong>temperature difference</strong> has the exact same numerical value in Kelvin and Celsius: \(\Delta T(\mathrm{K}) = \Delta t(^\circ\mathrm{C})\).</p>
+    </section>
+
+    <!-- CONCEPT 2 -->
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-first-law" data-tutorial-language="english" data-syllabus-items="2">
+      <h2>2. Heat, Work, Internal Energy, and the First Law of Thermodynamics</h2>
+
+      <h3>2.1 Heat (\(Q\)) and Work (\(W\)) as Path Functions</h3>
+      <p><strong>Heat (\(Q\))</strong> is energy transferred across a system boundary solely due to a temperature difference between the system and its surroundings. <strong>Work (\(W\))</strong> is energy transferred across a boundary by macroscopic mechanical forces—for a gas in a cylinder with a movable piston of area \(A\), an infinitesimal displacement \(dx\) gives \(dW = F\,dx = (PA)\,dx = P\,dV\).</p>
+      <p>For a finite quasi-static process from volume \(V_1\) to \(V_2\):</p>
+      \[
+        W = \int_{V_1}^{V_2} P\,dV
+      \]
+      <p>Geometrically, \(W\) equals the signed area under the \(P\)-\(V\) curve projected onto the volume axis. Because different paths between the same initial state \(i\) and final state \(f\) enclose different areas under their \(P\)-\(V\) curves, both \(Q\) and \(W\) are <strong>path functions</strong>. A system does not "contain" heat or work; heat and work exist only during a process.</p>
+
+      <div class="formula-box">
+        <strong>Physics Sign Convention (Standard in JEE Main):</strong>
+        <ul>
+          <li>\(Q > 0\): Heat is absorbed <em>by</em> the system; \(Q < 0\): Heat is rejected <em>by</em> the system.</li>
+          <li>\(W > 0\): Work is done <em>by</em> the system (expansion, \(dV > 0\)); \(W < 0\): Work is done <em>on</em> the system (compression, \(dV < 0\)).</li>
+        </ul>
+      </div>
+
+      <div class="diagram-figure">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="100%" height="auto" aria-label="P-V diagrams showing path dependence of work and a cyclic process">
+          <!-- Left panel: Path dependence -->
+          <g transform="translate(20,10)">
+            <line x1="40" y1="190" x2="270" y2="190" stroke="#1E293B" stroke-width="2"/>
+            <line x1="40" y1="190" x2="40" y2="20" stroke="#1E293B" stroke-width="2"/>
+            <text x="275" y="195" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">V</text>
+            <text x="35" y="15" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B" text-anchor="end">P</text>
+            <!-- Path 1 (upper) -->
+            <path d="M 75 65 Q 150 45 235 145" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+            <text x="165" y="60" font-family="sans-serif" font-size="12" fill="#2563EB">Path 1 (larger area)</text>
+            <!-- Path 2 (lower) -->
+            <path d="M 75 65 Q 115 155 235 145" fill="none" stroke="#0D9488" stroke-width="2.5"/>
+            <text x="145" y="168" font-family="sans-serif" font-size="12" fill="#0D9488">Path 2</text>
+            <!-- Points i and f -->
+            <circle cx="75" cy="65" r="4.5" fill="#1E293B"/>
+            <text x="64" y="62" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">i</text>
+            <circle cx="235" cy="145" r="4.5" fill="#1E293B"/>
+            <text x="242" y="148" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">f</text>
+          </g>
+          <!-- Right panel: Cyclic process -->
+          <g transform="translate(330,10)">
+            <line x1="40" y1="190" x2="270" y2="190" stroke="#1E293B" stroke-width="2"/>
+            <line x1="40" y1="190" x2="40" y2="20" stroke="#1E293B" stroke-width="2"/>
+            <text x="275" y="195" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">V</text>
+            <text x="35" y="15" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B" text-anchor="end">P</text>
+            <!-- Shaded cycle -->
+            <ellipse cx="155" cy="105" rx="75" ry="50" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/>
+            <!-- Clockwise arrows -->
+            <polygon points="155,50 163,55 155,60" fill="#2563EB"/>
+            <polygon points="155,160 147,155 155,150" fill="#2563EB"/>
+            <text x="155" y="102" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E3A8A" text-anchor="middle">Clockwise:</text>
+            <text x="155" y="120" font-family="sans-serif" font-size="13" fill="#2563EB" text-anchor="middle">W_net = +Area</text>
+          </g>
+        </svg>
+        <div class="diagram-caption">Figure 2: (Left) Work depends on the path between states i and f. (Right) In a clockwise cyclic process on a P-V diagram, net work done by the system equals the enclosed area.</div>
+      </div>
+
+      <h3>2.2 Internal Energy (\(U\))</h3>
+      <p><strong>Internal energy (\(U\))</strong> is the sum of the microscopic kinetic energies (translational, rotational, vibrational) and microscopic intermolecular potential energies of all molecules within the system, measured in the centre-of-mass frame of the system. Because these microscopic energies depend only on the equilibrium state of the system, \(U\) is a <strong>state function</strong>.</p>
+      <p>For an <strong>ideal gas</strong>, intermolecular forces are negligible, so potential energy is zero. Therefore, the internal energy of an ideal gas depends <em>only on its absolute temperature</em> \(T\):</p>
+      \[
+        U = \frac{f}{2}nRT = n C_V T
+      \]
+      <p>Consequently, for <strong>any</strong> process undergone by an ideal gas with constant \(C_V\)—whether isochoric, isobaric, isothermal, adiabatic, or irreversible—the change in internal energy is always:</p>
+      \[
+        \Delta U = n C_V (T_2 - T_1) = \frac{f}{2}(P_2 V_2 - P_1 V_1) = \frac{P_2 V_2 - P_1 V_1}{\gamma - 1}
+      \]
+
+      <h3>2.3 The First Law of Thermodynamics</h3>
+      <p>The <strong>First Law of Thermodynamics</strong> is the law of conservation of energy applied to thermodynamic systems. If heat \(\Delta Q\) is supplied to a system and the system does work \(\Delta W\) on its surroundings, the remaining energy changes the internal energy of the system by \(\Delta U\):</p>
+      \[
+        \Delta Q = \Delta U + \Delta W \qquad \text{(or } dQ = dU + dW\text{)}
+      \]
+      <p>Although \(\Delta Q\) and \(\Delta W\) individually depend on the path taken, their difference \(\Delta Q - \Delta W = \Delta U\) is completely path-independent.</p>
+
+      <h3>2.4 Key Special Cases of the First Law</h3>
+      <ul>
+        <li><strong>Cyclic process:</strong> The system returns to its initial state, so \(\Delta U = 0\). Hence \(Q = W\). On a \(P\)-\(V\) diagram (with \(P\) on vertical axis and \(V\) on horizontal axis), a clockwise loop yields \(W > 0\) (net work done by gas), while a counterclockwise loop yields \(W < 0\) (net work done on gas).</li>
+        <li><strong>Isochoric process (\(V = \text{const}\), \(dV = 0\)):</strong> Work done is \(W = 0\). Thus \(Q = \Delta U = n C_V \Delta T\).</li>
+        <li><strong>Isobaric process (\(P = \text{const}\)):</strong> \(W = P(V_2 - V_1) = nR\Delta T\), \(\Delta U = n C_V \Delta T\), and \(Q = n C_P \Delta T\). Note that \(\frac{\Delta U}{Q} = \frac{C_V}{C_P} = \frac{1}{\gamma}\) and \(\frac{W}{Q} = 1 - \frac{1}{\gamma} = \frac{\gamma - 1}{\gamma}\).</li>
+        <li><strong>Free expansion:</strong> When an ideal gas expands into a vacuum inside an insulated container, \(Q = 0\) and \(W = 0\) (no external pressure opposes expansion). By the First Law, \(\Delta U = 0\), so \(\Delta T = 0\). However, free expansion is irreversible, so intermediate states are non-equilibrium and \(P\)-\(V\) equations like \(PV = \text{const}\) do not trace a continuous curve during the expansion.</li>
+      </ul>
+    </section>
+
+    <!-- CONCEPT 3 -->
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-isothermal-adiabatic" data-tutorial-language="english" data-syllabus-items="2">
+      <h2>3. Isothermal and Adiabatic Processes</h2>
+
+      <h3>3.1 Isothermal Process</h3>
+      <p>An <strong>isothermal process</strong> occurs at constant temperature (\(T = \text{constant}\), \(\Delta T = 0\)). To maintain constant temperature during expansion or compression, the system must have diathermic walls in thermal contact with a large constant-temperature reservoir, and the process must proceed slowly (quasi-statically) so heat can flow in or out continuously.</p>
+      <ul>
+        <li><strong>Process equation (ideal gas):</strong> \(PV = nRT = \text{constant}\) (Boyle's Law), or \(P_1 V_1 = P_2 V_2\).</li>
+        <li><strong>Internal energy change:</strong> \(\Delta U = n C_V \Delta T = 0\).</li>
+        <li><strong>Work done and heat exchanged:</strong>
+          \[
+            W = \int_{V_1}^{V_2} \frac{nRT}{V}\,dV = nRT \ln\left(\frac{V_2}{V_1}\right) = nRT \ln\left(\frac{P_1}{P_2}\right)
+          \]
+          Since \(\Delta U = 0\), the First Law gives \(Q = W\). During isothermal expansion (\(V_2 > V_1\)), the gas absorbs heat (\(Q > 0\)) and converts all of it into work (\(W > 0\)).</li>
+        <li><strong>Slope on \(P\)-\(V\) diagram &amp; elasticity:</strong> Differentiating \(PV = \text{constant}\) gives \(P\,dV + V\,dP = 0\), so:
+          \[
+            \left(\frac{dP}{dV}\right)_{T} = -\frac{P}{V}
+          \]
+          The isothermal bulk modulus is \(B_T = -V\left(\frac{dP}{dV}\right)_T = P\).</li>
+      </ul>
+
+      <h3>3.2 Adiabatic Process</h3>
+      <p>An <strong>adiabatic process</strong> occurs with <strong>no heat exchange</strong> between the system and surroundings (\(Q = 0\)). This happens either when the system is enclosed by adiabatic (perfectly insulating) walls, or when the process occurs so rapidly (such as sound wave propagation or rapid piston motion) that negligible heat can flow during the time interval.</p>
+      <p>For a <strong>quasi-static (reversible) adiabatic process</strong> of an ideal gas with constant \(\gamma = C_P / C_V\), combining \(dQ = dU + dW = 0 \implies nC_V\,dT + P\,dV = 0\) with \(PV = nRT\) yields <strong>Poisson's equations</strong>:</p>
+      \[
+        PV^\gamma = \text{constant}, \qquad TV^{\gamma - 1} = \text{constant}, \qquad T^\gamma P^{1 - \gamma} = \text{constant}
+      \]
+      <ul>
+        <li><strong>Work done and internal energy:</strong> Since \(Q = 0\), the First Law gives \(W = -\Delta U\):
+          \[
+            W = -n C_V (T_2 - T_1) = \frac{nR(T_1 - T_2)}{\gamma - 1} = \frac{P_1 V_1 - P_2 V_2}{\gamma - 1}
+          \]
+          During adiabatic expansion (\(W > 0\)), the gas does work at the expense of its internal energy (\(\Delta U < 0\)), so its temperature <strong>drops</strong>. During adiabatic compression (\(W < 0\)), work done on the gas increases its internal energy (\(\Delta U > 0\)), so its temperature <strong>rises</strong>.</li>
+        <li><strong>Slope on \(P\)-\(V\) diagram &amp; elasticity:</strong> Differentiating \(PV^\gamma = \text{constant}\) gives:
+          \[
+            \left(\frac{dP}{dV}\right)_{Q=0} = -\gamma\frac{P}{V}
+          \]
+          Because \(\gamma = \frac{C_P}{C_V} > 1\) for all gases, at any point \((P, V)\) on a \(P\)-\(V\) diagram, the magnitude of the adiabatic slope is \(\gamma\) times the magnitude of the isothermal slope. The adiabatic bulk modulus is \(B_S = \gamma P\).</li>
+      </ul>
+
+      <div class="diagram-figure">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 245" width="100%" height="auto" aria-label="Comparison of isothermal and adiabatic curves on a P-V diagram">
+          <!-- Left: Expansion -->
+          <g transform="translate(20,10)">
+            <line x1="40" y1="195" x2="275" y2="195" stroke="#1E293B" stroke-width="2"/>
+            <line x1="40" y1="195" x2="40" y2="20" stroke="#1E293B" stroke-width="2"/>
+            <text x="280" y="200" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">V</text>
+            <text x="35" y="15" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B" text-anchor="end">P</text>
+            <text x="155" y="22" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">Expansion (V₀ → V₁)</text>
+            <!-- Vertical guide at V1 -->
+            <line x1="230" y1="95" x2="230" y2="195" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,4"/>
+            <text x="80" y="212" font-family="sans-serif" font-size="12" fill="#475569" text-anchor="middle">V₀</text>
+            <text x="230" y="212" font-family="sans-serif" font-size="12" fill="#475569" text-anchor="middle">V₁</text>
+            <line x1="80" y1="50" x2="80" y2="195" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,4"/>
+            <!-- Isothermal curve -->
+            <path d="M 80 50 Q 140 90 230 112" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+            <text x="235" y="114" font-family="sans-serif" font-size="12" fill="#2563EB">Isothermal</text>
+            <!-- Adiabatic curve (steeper) -->
+            <path d="M 80 50 Q 130 120 230 158" fill="none" stroke="#DC2626" stroke-width="2.5"/>
+            <text x="235" y="162" font-family="sans-serif" font-size="12" fill="#DC2626">Adiabatic</text>
+            <circle cx="80" cy="50" r="4.5" fill="#1E293B"/>
+            <text x="64" y="46" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">P₀</text>
+          </g>
+          <!-- Right: Compression -->
+          <g transform="translate(335,10)">
+            <line x1="40" y1="195" x2="275" y2="195" stroke="#1E293B" stroke-width="2"/>
+            <line x1="40" y1="195" x2="40" y2="20" stroke="#1E293B" stroke-width="2"/>
+            <text x="280" y="200" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">V</text>
+            <text x="35" y="15" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B" text-anchor="end">P</text>
+            <text x="155" y="22" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">Compression (V₀ → V₂)</text>
+            <!-- Guides -->
+            <line x1="90" y1="40" x2="90" y2="195" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,4"/>
+            <line x1="230" y1="145" x2="230" y2="195" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,4"/>
+            <text x="90" y="212" font-family="sans-serif" font-size="12" fill="#475569" text-anchor="middle">V₂</text>
+            <text x="230" y="212" font-family="sans-serif" font-size="12" fill="#475569" text-anchor="middle">V₀</text>
+            <!-- Isothermal curve -->
+            <path d="M 230 145 Q 150 130 90 92" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+            <text x="95" y="88" font-family="sans-serif" font-size="12" fill="#2563EB">Isothermal</text>
+            <!-- Adiabatic curve (steeper, ends higher) -->
+            <path d="M 230 145 Q 145 112 90 42" fill="none" stroke="#DC2626" stroke-width="2.5"/>
+            <text x="96" y="45" font-family="sans-serif" font-size="12" fill="#DC2626">Adiabatic</text>
+            <circle cx="230" cy="145" r="4.5" fill="#1E293B"/>
+            <text x="240" y="148" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">P₀</text>
+          </g>
+        </svg>
+        <div class="diagram-caption">Figure 3: Starting from (P₀, V₀), the adiabatic curve is steeper than the isothermal curve. Thus, for equal volume change, W_isothermal &gt; W_adiabatic in expansion, while |W_adiabatic| &gt; |W_isothermal| in compression.</div>
+      </div>
+
+      <h3>3.3 Summary Comparison of Quasi-Static Ideal Gas Processes</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Process</th>
+            <th>Condition</th>
+            <th>Work Done (\(W\))</th>
+            <th>\(\Delta U\)</th>
+            <th>Heat (\(Q\))</th>
+            <th>Molar Heat Capacity (\(C\))</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Isochoric</strong></td>
+            <td>\(V = \text{const}\)</td>
+            <td>\(0\)</td>
+            <td>\(n C_V \Delta T\)</td>
+            <td>\(n C_V \Delta T\)</td>
+            <td>\(C_V\)</td>
+          </tr>
+          <tr>
+            <td><strong>Isobaric</strong></td>
+            <td>\(P = \text{const}\)</td>
+            <td>\(P \Delta V = n R \Delta T\)</td>
+            <td>\(n C_V \Delta T\)</td>
+            <td>\(n C_P \Delta T\)</td>
+            <td>\(C_P = C_V + R\)</td>
+          </tr>
+          <tr>
+            <td><strong>Isothermal</strong></td>
+            <td>\(T = \text{const}\)</td>
+            <td>\(n R T \ln(V_2 / V_1)\)</td>
+            <td>\(0\)</td>
+            <td>\(W\)</td>
+            <td>\(\infty\)</td>
+          </tr>
+          <tr>
+            <td><strong>Adiabatic</strong></td>
+            <td>\(Q = 0\)</td>
+            <td>\(\frac{P_1 V_1 - P_2 V_2}{\gamma - 1}\)</td>
+            <td>\(-W\)</td>
+            <td>\(0\)</td>
+            <td>\(0\)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- CONCEPT 4 -->
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-second-law" data-tutorial-language="english" data-syllabus-items="3">
+      <h2>4. Second Law of Thermodynamics: Reversible and Irreversible Processes</h2>
+
+      <h3>4.1 Why the First Law Is Not Enough</h3>
+      <p>The First Law enforces energy conservation, yet it places no restriction on the <em>direction</em> of thermodynamic processes. For example, a hot cup of coffee cools to room temperature, warming the room air—never the reverse—even though the reverse process would conserve energy. Similarly, mechanical work can be converted completely into heat via friction, whereas heat extracted from a thermal reservoir cannot be converted completely into work in a cyclic process.</p>
+
+      <h3>4.2 Reversible and Irreversible Processes</h3>
+      <p>A <strong>reversible process</strong> is an idealized process that can be reversed in direction such that both the system and its surroundings return to their exact initial states without leaving any net change anywhere in the universe. For a process to be reversible, it must satisfy two strict conditions:</p>
+      <ol>
+        <li>It must be <strong>quasi-static</strong> (infinitely slow, passing through a continuous sequence of equilibrium states, with no finite pressure or temperature gradients).</li>
+        <li>There must be <strong>no dissipative effects</strong> (no friction, viscosity, inelastic deformation, or electrical resistance).</li>
+      </ol>
+      <p>Any process that violates either condition is an <strong>irreversible process</strong>. All real, spontaneous natural processes are irreversible—for instance, heat flow across a finite temperature difference, free expansion of a gas into vacuum, mixing of gases, and sliding friction.</p>
+
+      <h3>4.3 Statements of the Second Law of Thermodynamics</h3>
+      <p>A <strong>thermal reservoir</strong> (source or sink) is a body with such large heat capacity that it can absorb or reject finite amounts of heat without changing its temperature. Two classical, equivalent statements govern cyclic devices operating with thermal reservoirs:</p>
+
+      <div class="formula-box">
+        <ul>
+          <li><strong>Kelvin-Planck Statement:</strong> It is impossible to construct a device operating in a cycle whose sole effect is to absorb heat from a single thermal reservoir and convert it completely into mechanical work. (Equivalently, a heat engine cannot have \(100\%\) efficiency; it must reject some heat \(Q_C > 0\) to a colder sink.)</li>
+          <li><strong>Clausius Statement:</strong> It is impossible to construct a device operating in a cycle whose sole effect is to transfer heat from a colder body to a hotter body without external work input.</li>
+        </ul>
+      </div>
+      <p>These two statements are logically equivalent: a violation of the Kelvin-Planck statement could be used to drive a refrigerator without external net work (violating Clausius), and vice versa.</p>
+
+      <h3>4.4 Heat Engines, Refrigerators, and the Carnot Cycle</h3>
+      <p>A <strong>heat engine</strong> operates in a cycle, absorbing heat \(Q_H\) from a hot reservoir at \(T_H\), delivering net work \(W = Q_H - Q_C\), and rejecting waste heat \(Q_C\) to a cold reservoir at \(T_C\). Its thermal efficiency is:</p>
+      \[
+        \eta = \frac{W}{Q_H} = 1 - \frac{Q_C}{Q_H}
+      \]
+      <p>A <strong>refrigerator</strong> (or heat pump) operates in reverse: external work \(W\) is supplied to extract heat \(Q_C\) from a cold space at \(T_C\) and reject \(Q_H = Q_C + W\) to a warm environment at \(T_H\). Its Coefficient of Performance (COP, denoted \(\beta\)) is:</p>
+      \[
+        \beta = \frac{Q_C}{W} = \frac{Q_C}{Q_H - Q_C}
+      \]
+
+      <div class="diagram-figure">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" width="100%" height="auto" aria-label="Energy flow in a heat engine and a refrigerator">
+          <!-- Left: Heat Engine -->
+          <g transform="translate(20,10)">
+            <text x="130" y="16" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0F172A" text-anchor="middle">Heat Engine</text>
+            <rect x="45" y="26" width="170" height="34" rx="4" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+            <text x="130" y="48" font-family="sans-serif" font-size="13" font-weight="bold" fill="#991B1B" text-anchor="middle">Hot Source (T_H)</text>
+            <!-- Arrow down Q_H -->
+            <line x1="130" y1="60" x2="130" y2="88" stroke="#1E293B" stroke-width="2"/>
+            <polygon points="130,92 125,84 135,84" fill="#1E293B"/>
+            <text x="142" y="80" font-family="sans-serif" font-size="12" fill="#1E293B">Q_H</text>
+            <!-- Engine circle -->
+            <circle cx="130" cy="115" r="22" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+            <text x="130" y="120" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E3A8A" text-anchor="middle">HE</text>
+            <!-- Arrow right W -->
+            <line x1="152" y1="115" x2="215" y2="115" stroke="#0D9488" stroke-width="2.5"/>
+            <polygon points="220,115 212,110 212,120" fill="#0D9488"/>
+            <text x="225" y="119" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488">W = Q_H - Q_C</text>
+            <!-- Arrow down Q_C -->
+            <line x1="130" y1="137" x2="130" y2="165" stroke="#1E293B" stroke-width="2"/>
+            <polygon points="130,169 125,161 135,161" fill="#1E293B"/>
+            <text x="142" y="157" font-family="sans-serif" font-size="12" fill="#1E293B">Q_C</text>
+            <rect x="45" y="170" width="170" height="34" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+            <text x="130" y="192" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E3A8A" text-anchor="middle">Cold Sink (T_C)</text>
+          </g>
+          <!-- Right: Refrigerator -->
+          <g transform="translate(340,10)">
+            <text x="130" y="16" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0F172A" text-anchor="middle">Refrigerator</text>
+            <rect x="45" y="26" width="170" height="34" rx="4" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+            <text x="130" y="48" font-family="sans-serif" font-size="13" font-weight="bold" fill="#991B1B" text-anchor="middle">Hot Sink (T_H)</text>
+            <!-- Arrow up Q_H -->
+            <line x1="130" y1="92" x2="130" y2="64" stroke="#1E293B" stroke-width="2"/>
+            <polygon points="130,60 125,68 135,68" fill="#1E293B"/>
+            <text x="142" y="80" font-family="sans-serif" font-size="12" fill="#1E293B">Q_H = Q_C + W</text>
+            <!-- Ref circle -->
+            <circle cx="130" cy="115" r="22" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+            <text x="130" y="120" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F766E" text-anchor="middle">R</text>
+            <!-- Arrow left W (in) -->
+            <line x1="220" y1="115" x2="157" y2="115" stroke="#D97706" stroke-width="2.5"/>
+            <polygon points="152,115 160,110 160,120" fill="#D97706"/>
+            <text x="225" y="119" font-family="sans-serif" font-size="12" font-weight="bold" fill="#B45309">W (input)</text>
+            <!-- Arrow up Q_C -->
+            <line x1="130" y1="170" x2="130" y2="142" stroke="#1E293B" stroke-width="2"/>
+            <polygon points="130,137 125,145 135,145" fill="#1E293B"/>
+            <text x="142" y="157" font-family="sans-serif" font-size="12" fill="#1E293B">Q_C</text>
+            <rect x="45" y="170" width="170" height="34" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+            <text x="130" y="192" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E3A8A" text-anchor="middle">Cold Space (T_C)</text>
+          </g>
+        </svg>
+        <div class="diagram-caption">Figure 4: Energy flow diagrams for a cyclic heat engine (left) and a refrigerator (right) operating between temperatures T_H and T_C.</div>
+      </div>
+
+      <p><strong>Carnot's Theorem</strong> establishes the theoretical upper limit on efficiency:</p>
+      <ol>
+        <li>No irreversible engine operating between two reservoirs \(T_H\) and \(T_C\) can have a greater efficiency than a reversible (Carnot) engine operating between the same two reservoirs.</li>
+        <li>All reversible engines operating between the same two temperatures \(T_H\) and \(T_C\) have the exact same efficiency, independent of the working substance.</li>
+      </ol>
+      <p>The <strong>Carnot cycle</strong> consists of four reversible steps: (1) isothermal expansion at \(T_H\), (2) adiabatic expansion from \(T_H\) to \(T_C\), (3) isothermal compression at \(T_C\), and (4) adiabatic compression from \(T_C\) to \(T_H\). For a reversible Carnot cycle, \(\frac{Q_C}{Q_H} = \frac{T_C}{T_H}\), giving the maximum possible efficiency and COP (with \(T_H, T_C\) strictly in <strong>Kelvin</strong>):</p>
+      \[
+        \eta_C = 1 - \frac{T_C}{T_H}, \qquad \beta_C = \frac{T_C}{T_H - T_C}
+      \]
+
+      <div class="diagram-figure">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 220" width="100%" height="auto" aria-label="Carnot cycle P-V diagram">
+          <line x1="50" y1="190" x2="420" y2="190" stroke="#1E293B" stroke-width="2"/>
+          <line x1="50" y1="190" x2="50" y2="20" stroke="#1E293B" stroke-width="2"/>
+          <text x="426" y="194" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">V</text>
+          <text x="44" y="16" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B" text-anchor="end">P</text>
+          <!-- A to B: Isothermal expansion at T_H -->
+          <path d="M 95 45 Q 150 65 215 80" fill="none" stroke="#DC2626" stroke-width="2.5"/>
+          <text x="165" y="52" font-family="sans-serif" font-size="12" fill="#DC2626">1. Isothermal (T_H)</text>
+          <!-- B to C: Adiabatic expansion -->
+          <path d="M 215 80 Q 260 120 345 148" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <text x="295" y="105" font-family="sans-serif" font-size="12" fill="#2563EB">2. Adiabatic</text>
+          <!-- C to D: Isothermal compression at T_C -->
+          <path d="M 345 148 Q 270 138 195 118" fill="none" stroke="#0D9488" stroke-width="2.5"/>
+          <text x="255" y="165" font-family="sans-serif" font-size="12" fill="#0D9488">3. Isothermal (T_C)</text>
+          <!-- D to A: Adiabatic compression -->
+          <path d="M 195 118 Q 130 85 95 45" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <text x="80" y="108" font-family="sans-serif" font-size="12" fill="#2563EB">4. Adiabatic</text>
+          <!-- Vertices -->
+          <circle cx="95" cy="45" r="4" fill="#1E293B"/><text x="82" y="42" font-family="sans-serif" font-size="12" font-weight="bold">A</text>
+          <circle cx="215" cy="80" r="4" fill="#1E293B"/><text x="220" y="75" font-family="sans-serif" font-size="12" font-weight="bold">B</text>
+          <circle cx="345" cy="148" r="4" fill="#1E293B"/><text x="352" y="152" font-family="sans-serif" font-size="12" font-weight="bold">C</text>
+          <circle cx="195" cy="118" r="4" fill="#1E293B"/><text x="178" y="128" font-family="sans-serif" font-size="12" font-weight="bold">D</text>
+        </svg>
+        <div class="diagram-caption">Figure 5: P-V diagram of a reversible Carnot cycle (A → B → C → D → A) bounded by two isotherms (T_H, T_C) and two adiabats.</div>
+      </div>
+    </section>
+
+    <!-- WORKED EXAMPLES -->
+    <section>
+      <h2>5. Worked Examples</h2>
+
+      <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-zeroth-thermometer" data-tutorial-language="english">
+        <div class="card-header">Worked Example 1: Constant-Volume Gas Thermometry <span class="meta-tag">Item 1</span></div>
+        <p><strong>Problem:</strong> Suppose a constant-volume gas thermometer registers a pressure of \(P_0 = 80\,\mathrm{kPa}\) at the triple point of water (\(T_0 = 273.16\,\mathrm{K}\)) and \(P = 110\,\mathrm{kPa}\) when placed in thermal equilibrium with a heated oil bath. Assuming ideal gas behaviour, find the temperature of the oil bath in Kelvin and in degrees Celsius.</p>
+        <p><strong>Solution:</strong></p>
+        <p>By the Zeroth Law, the thermometer gas reaches the same temperature as the oil bath. At constant volume for an ideal gas, pressure is directly proportional to absolute temperature (\(P \propto T\)):</p>
+        \[
+          T = T_0 \left(\frac{P}{P_0}\right) = 273.16\,\mathrm{K} \times \left(\frac{110\,\mathrm{kPa}}{80\,\mathrm{kPa}}\right) = 273.16 \times 1.375 = 375.595\,\mathrm{K} \approx 375.6\,\mathrm{K}
+        \]
+        <p>Converting to the Celsius scale:</p>
+        \[
+          t = T - 273.15 = 375.60 - 273.15 = 102.45^\circ\mathrm{C}
+        \]
+      </article>
+
+      <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-first-law-pv-path" data-tutorial-language="english">
+        <div class="card-header">Worked Example 2: First Law Along a Two-Step \(P\)-\(V\) Path <span class="meta-tag">Item 2</span></div>
+        <p><strong>Problem:</strong> Assume \(2\,\mathrm{mol}\) of a monatomic ideal gas is taken from state \(A\) (\(P_A = 100\,\mathrm{kPa}\), \(V_A = 20\,\mathrm{L}\)) to state \(B\) (\(P_B = 200\,\mathrm{kPa}\), \(V_B = 20\,\mathrm{L}\)) at constant volume, and then to state \(C\) (\(P_C = 200\,\mathrm{kPa}\), \(V_C = 40\,\mathrm{L}\)) at constant pressure. Calculate the total work done by the gas, the change in internal energy, and the total heat absorbed.</p>
+        <p><strong>Solution:</strong></p>
+        <ol>
+          <li><strong>Work done (\(W\)):</strong>
+            <br>Process \(A \to B\) is isochoric (\(\Delta V = 0\)), so \(W_{AB} = 0\).
+            <br>Process \(B \to C\) is isobaric at \(P_B = 200 \times 10^3\,\mathrm{Pa}\) with \(\Delta V = (40 - 20)\,\mathrm{L} = 20 \times 10^{-3}\,\mathrm{m}^3\):
+            \[
+              W_{BC} = P_B (V_C - V_B) = (200 \times 10^3\,\mathrm{Pa})(20 \times 10^{-3}\,\mathrm{m}^3) = 4000\,\mathrm{J} = 4\,\mathrm{kJ}
+            \]
+            Total work done by the gas: \(W = W_{AB} + W_{BC} = 4\,\mathrm{kJ}\).</li>
+          <li><strong>Change in internal energy (\(\Delta U\)):</strong>
+            <br>For a monatomic ideal gas, \(C_V = \frac{3}{2}R\), so \(n C_V \Delta T = \frac{3}{2}(P_C V_C - P_A V_A)\):
+            \[
+              \Delta U = \frac{3}{2}\left[(200 \times 10^3)(40 \times 10^{-3}) - (100 \times 10^3)(20 \times 10^{-3})\right] = 1.5(8000 - 2000) = 9000\,\mathrm{J} = 9\,\mathrm{kJ}
+            \]</li>
+          <li><strong>Total heat absorbed (\(Q\)):</strong>
+            \[
+              Q = \Delta U + W = 9\,\mathrm{kJ} + 4\,\mathrm{kJ} = 13\,\mathrm{kJ}
+            \]</li>
+        </ol>
+      </article>
+
+      <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-isothermal-work" data-tutorial-language="english">
+        <div class="card-header">Worked Example 3: Isothermal Compression of an Ideal Gas <span class="meta-tag">Item 2</span></div>
+        <p><strong>Problem:</strong> Suppose \(1\,\mathrm{mol}\) of an ideal gas at \(T = 300\,\mathrm{K}\) is compressed isothermally and quasi-statically from \(V_1 = 10\,\mathrm{L}\) to \(V_2 = 5\,\mathrm{L}\). Find \(\Delta U\), \(W\), and \(Q\). (Use \(R = 8.314\,\mathrm{J\,mol^{-1}\,K^{-1}}\) and \(\ln 2 \approx 0.693\).)</p>
+        <p><strong>Solution:</strong></p>
+        <ul>
+          <li>Because the process is isothermal for an ideal gas, \(\Delta T = 0 \implies \Delta U = 0\).</li>
+          <li>Work done by the gas:
+            \[
+              W = nRT \ln\left(\frac{V_2}{V_1}\right) = (1)(8.314)(300)\ln\left(\frac{5}{10}\right) = -2494.2 \times 0.693 \approx -1728.5\,\mathrm{J} = -1.73\,\mathrm{kJ}
+            \]
+            The negative sign indicates work is done <em>on</em> the gas.</li>
+          <li>From the First Law, \(Q = \Delta U + W = 0 + (-1.73\,\mathrm{kJ}) = -1.73\,\mathrm{kJ}\). Thus \(1.73\,\mathrm{kJ}\) of heat is rejected to the surroundings.</li>
+        </ul>
+      </article>
+
+      <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-adiabatic-expansion" data-tutorial-language="english">
+        <div class="card-header">Worked Example 4: Adiabatic Expansion of a Monatomic Gas <span class="meta-tag">Item 2</span></div>
+        <p><strong>Problem:</strong> Assume \(2\,\mathrm{mol}\) of a monatomic ideal gas (\(\gamma = 5/3\)) initially at \(T_1 = 400\,\mathrm{K}\) and \(V_1 = 1\,\mathrm{L}\) expands adiabatically and quasi-statically to \(V_2 = 8\,\mathrm{L}\). Calculate the final temperature \(T_2\) and the work done by the gas. (Take \(R = 8.314\,\mathrm{J\,mol^{-1}\,K^{-1}}\).)</p>
+        <p><strong>Solution:</strong></p>
+        <ol>
+          <li>Using Poisson's relation \(T_1 V_1^{\gamma - 1} = T_2 V_2^{\gamma - 1}\) with \(\gamma - 1 = \frac{5}{3} - 1 = \frac{2}{3}\):
+            \[
+              T_2 = T_1 \left(\frac{V_1}{V_2}\right)^{\gamma - 1} = 400 \left(\frac{1}{8}\right)^{2/3} = 400 \times \frac{1}{4} = 100\,\mathrm{K}
+            \]</li>
+          <li>Since \(Q = 0\), \(W = -\Delta U = n C_V (T_1 - T_2)\). With \(C_V = \frac{3}{2}R\):
+            \[
+              W = 2 \times \frac{3}{2}(8.314) \times (400 - 100) = 3 \times 8.314 \times 300 = 7482.6\,\mathrm{J} \approx 7.48\,\mathrm{kJ}
+            \]</li>
+        </ol>
+      </article>
+
+      <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-isothermal-vs-adiabatic" data-tutorial-language="english">
+        <div class="card-header">Worked Example 5: Comparing Isothermal and Adiabatic Expansion <span class="meta-tag">Item 2</span></div>
+        <p><strong>Problem:</strong> Two identical samples of a diatomic ideal gas (\(\gamma = 1.4\)) are initially at pressure \(P_0\) and volume \(V_0\). Sample 1 expands isothermally to \(2V_0\), while Sample 2 expands adiabatically to \(2V_0\). Find the ratio of the final pressure of Sample 1 to that of Sample 2, and determine which sample does more work.</p>
+        <p><strong>Solution:</strong></p>
+        <ul>
+          <li>For Sample 1 (isothermal): \(P_1 (2V_0) = P_0 V_0 \implies P_1 = 0.5 P_0\).</li>
+          <li>For Sample 2 (adiabatic): \(P_2 (2V_0)^{1.4} = P_0 V_0^{1.4} \implies P_2 = P_0 (2)^{-1.4}\).</li>
+          <li>Ratio of final pressures:
+            \[
+              \frac{P_1}{P_2} = \frac{2^{-1}}{2^{-1.4}} = 2^{0.4} \approx 1.32
+            \]</li>
+          <li>Since the adiabatic \(P\)-\(V\) curve drops faster than the isothermal curve from \((P_0, V_0)\), the area under the isothermal curve between \(V_0\) and \(2V_0\) is larger. Hence, Sample 1 (isothermal) does more work.</li>
+        </ul>
+      </article>
+
+      <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-carnot-engine" data-tutorial-language="english">
+        <div class="card-header">Worked Example 6: Carnot Engine Efficiency and Reservoir Shifts <span class="meta-tag">Item 3</span></div>
+        <p><strong>Problem:</strong> A Carnot engine operates between a hot source at \(T_H = 600\,\mathrm{K}\) and a cold sink at \(T_C = 300\,\mathrm{K}\), absorbing \(2000\,\mathrm{J}\) of heat per cycle. (a) Find the work output and heat rejected per cycle. (b) To raise the efficiency to \(60\%\), how much must \(T_C\) be lowered (keeping \(T_H\) fixed) versus how much must \(T_H\) be raised (keeping \(T_C\) fixed)?</p>
+        <p><strong>Solution:</strong></p>
+        <p><strong>(a)</strong> Initial efficiency: \(\eta = 1 - \frac{300}{600} = 0.50\) (\(50\%\)).</p>
+        \[
+          W = \eta Q_H = 0.50 \times 2000 = 1000\,\mathrm{J}, \qquad Q_C = Q_H - W = 1000\,\mathrm{J}
+        \]
+        <p><strong>(b)</strong> Target efficiency \(\eta' = 0.60\):</p>
+        <ul>
+          <li>Lowering \(T_C\) with \(T_H = 600\,\mathrm{K}\): \(1 - \frac{T_C'}{600} = 0.60 \implies T_C' = 240\,\mathrm{K}\). Thus \(T_C\) must be lowered by \(60\,\mathrm{K}\).</li>
+          <li>Raising \(T_H\) with \(T_C = 300\,\mathrm{K}\): \(1 - \frac{300}{T_H'} = 0.60 \implies \frac{300}{T_H'} = 0.40 \implies T_H' = 750\,\mathrm{K}\). Thus \(T_H\) must be raised by \(150\,\mathrm{K}\).</li>
+        </ul>
+        <p>Notice that lowering the sink temperature by a given \(\Delta T\) increases Carnot efficiency more effectively than raising the source temperature by the same \(\Delta T\).</p>
+      </article>
+
+      <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-refrigerator-cop" data-tutorial-language="english">
+        <div class="card-header">Worked Example 7: Minimum Power for a Carnot Refrigerator <span class="meta-tag">Item 3</span></div>
+        <p><strong>Problem:</strong> A cold-storage room is maintained at \(-23^\circ\mathrm{C}\) while the outside ambient temperature is \(27^\circ\mathrm{C}\). If heat leaks into the cold room at a steady rate of \(500\,\mathrm{W}\), calculate the minimum electrical power required to run a refrigerator keeping the temperature constant.</p>
+        <p><strong>Solution:</strong></p>
+        <p>Convert temperatures to Kelvin: \(T_C = -23 + 273 = 250\,\mathrm{K}\), \(T_H = 27 + 273 = 300\,\mathrm{K}\).</p>
+        <p>Maximum COP corresponds to a reversible (Carnot) refrigerator:</p>
+        \[
+          \beta_C = \frac{T_C}{T_H - T_C} = \frac{250}{300 - 250} = 5
+        \]
+        <p>Since \(\beta_C = \frac{\dot{Q}_C}{P_{\text{min}}}\), the minimum power required is:</p>
+        \[
+          P_{\text{min}} = \frac{500\,\mathrm{W}}{5} = 100\,\mathrm{W}
+        \]
+      </article>
+    </section>
+
+    <!-- PRACTICE QUESTIONS -->
+    <section>
+      <h2>6. Exam-Style Practice Questions</h2>
+      <p>Questions 1–12 are single-correct MCQs; Questions 13–16 are numerical-answer questions. Solve each independently before checking the answer and solution.</p>
+
+      <!-- Q1 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-01" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="card-header">Question 1 <span class="meta-tag">MCQ &bull; Easy &bull; Item 1</span></div>
+        <p>System \(A\) is separated from system \(B\) by an adiabatic wall, while both \(A\) and \(B\) are separately in contact with a third system \(C\) through diathermic walls. Once the entire assembly reaches equilibrium, which statement is necessarily true?</p>
+        <ul class="options-list">
+          <li>(A) \(A\) and \(B\) have the same internal energy.</li>
+          <li>(B) \(A\) and \(B\) are in thermal equilibrium with each other.</li>
+          <li>(C) Heat continues to flow between \(A\) and \(C\) at a steady rate.</li>
+          <li>(D) \(A\) and \(B\) must have the same pressure and volume.</li>
+        </ul>
+        <div data-tutorial-part="answer" class="answer-box">Answer: (B)</div>
+        <div data-tutorial-part="solution" class="solution-box">
+          <strong>Solution:</strong> Since \(A\) and \(B\) are each in thermal equilibrium with \(C\) via diathermic walls, the Zeroth Law of Thermodynamics guarantees that \(A\) and \(B\) are in thermal equilibrium with each other (they share the same temperature). Equal temperature does not require equal internal energy, pressure, or volume.
+        </div>
+      </article>
+
+      <!-- Q2 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-02" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="card-header">Question 2 <span class="meta-tag">MCQ &bull; Medium &bull; Item 1</span></div>
+        <p>A faulty thermometer has its lower fixed point (ice point) marked at \(5^\circ\mathrm{X}\) and its upper fixed point (steam point) marked at \(95^\circ\mathrm{X}\). What is the correct temperature in degrees Celsius when this thermometer reads \(50^\circ\mathrm{X}\)?</p>
+        <ul class="options-list">
+          <li>(A) \(45^\circ\mathrm{C}\)</li>
+          <li>(B) \(50^\circ\mathrm{C}\)</li>
+          <li>(C) \(52.5^\circ\mathrm{C}\)</li>
+          <li>(D) \(55^\circ\mathrm{C}\)</li>
+        </ul>
+        <div data-tutorial-part="answer" class="answer-box">Answer: (B)</div>
+        <div data-tutorial-part="solution" class="solution-box">
+          <strong>Solution:</strong> Using linear interpolation between the ice and steam points:
+          \[
+            \frac{t - 0}{100 - 0} = \frac{50 - 5}{95 - 5} = \frac{45}{90} = \frac{1}{2} \implies t = 50^\circ\mathrm{C}
+          \]
+        </div>
+      </article>
+
+      <!-- Q3 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-03" data-tutorial-language="english" data-syllabus-items="2">
+        <div class="card-header">Question 3 <span class="meta-tag">MCQ &bull; Easy &bull; Item 2</span></div>
+        <p>A sample of \(2\,\mathrm{mol}\) of a diatomic ideal gas (\(C_V = \frac{5}{2}R\)) is taken from \(300\,\mathrm{K}\) to \(340\,\mathrm{K}\) along an arbitrary process. What is the change in its internal energy \(\Delta U\)?</p>
+        <ul class="options-list">
+          <li>(A) \(100 R\)</li>
+          <li>(B) \(150 R\)</li>
+          <li>(C) \(200 R\)</li>
+          <li>(D) Cannot be determined without knowing the path</li>
+        </ul>
+        <div data-tutorial-part="answer" class="answer-box">Answer: (C)</div>
+        <div data-tutorial-part="solution" class="solution-box">
+          <strong>Solution:</strong> Internal energy \(U\) of an ideal gas is a state function depending only on temperature. For any process:
+          \[
+            \Delta U = n C_V \Delta T = 2 \times \frac{5}{2}R \times (340 - 300) = 200 R
+          \]
+        </div>
+      </article>
+
+      <!-- Q4 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-04" data-tutorial-language="english" data-syllabus-items="2">
+        <div class="card-header">Question 4 <span class="meta-tag">MCQ &bull; Medium &bull; Item 2</span></div>
+        <p>An ideal gas undergoes a cyclic process \(A \to B \to C \to A\) on a \(P\)-\(V\) diagram with vertices \(A(100\,\mathrm{kPa}, 2\,\mathrm{L})\), \(B(300\,\mathrm{kPa}, 2\,\mathrm{L})\), and \(C(100\,\mathrm{kPa}, 6\,\mathrm{L})\). What is the net heat absorbed by the gas in one complete cycle?</p>
+        <ul class="options-list">
+          <li>(A) \(+400\,\mathrm{J}\)</li>
+          <li>(B) \(-400\,\mathrm{J}\)</li>
+          <li>(C) \(+800\,\mathrm{J}\)</li>
+          <li>(D) \(0\,\mathrm{J}\)</li>
+        </ul>
+        <div data-tutorial-part="answer" class="answer-box">Answer: (A)</div>
+        <div data-tutorial-part="solution" class="solution-box">
+          <strong>Solution:</strong> Plotting \(P\) on the vertical axis and \(V\) on the horizontal axis, \(A \to B \to C \to A\) forms a clockwise right triangle. Thus net work done by the gas is positive and equals the triangle's area:
+          \[
+            W = \frac{1}{2} \times (6 - 2) \times 10^{-3}\,\mathrm{m}^3 \times (300 - 100) \times 10^3\,\mathrm{Pa} = \frac{1}{2} \times 4 \times 200 = +400\,\mathrm{J}
+          \]
+          Since \(\Delta U = 0\) for a cycle, \(Q = W = +400\,\mathrm{J}\).
+        </div>
+      </article>
+
+      <!-- Q5 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-05" data-tutorial-language="english" data-syllabus-items="2">
+        <div class="card-header">Question 5 <span class="meta-tag">MCQ &bull; Medium &bull; Item 2</span></div>
+        <p>A monatomic ideal gas expands isobarically when heat \(Q\) is supplied to it. What fraction of \(Q\) is converted into mechanical work done by the gas?</p>
+        <ul class="options-list">
+          <li>(A) \(\frac{1}{5}\)</li>
+          <li>(B) \(\frac{2}{5}\)</li>
+          <li>(C) \(\frac{3}{5}\)</li>
+          <li>(D) \(\frac{2}{3}\)</li>
+        </ul>
+        <div data-tutorial-part="answer" class="answer-box">Answer: (B)</div>
+        <div data-tutorial-part="solution" class="solution-box">
+          <strong>Solution:</strong> In an isobaric process, \(W = nR\Delta T\) and \(Q = n C_P \Delta T\). For a monatomic gas, \(C_P = \frac{5}{2}R\). Therefore:
+          \[
+            \frac{W}{Q} = \frac{R}{C_P} = \frac{R}{\frac{5}{2}R} = \frac{2}{5}
+          \]
+        </div>
+      </article>
+
+      <!-- Q6 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-06" data-tutorial-language="english" data-syllabus-items="2">
+        <div class="card-header">Question 6 <span class="meta-tag">MCQ &bull; Medium &bull; Item 2</span></div>
+        <p>Starting from the same initial state \((P_0, V_0)\), an ideal gas is compressed to half its volume (\(V_0 / 2\)) first isothermally and then, in a separate experiment, adiabatically. Which statement is correct?</p>
+        <ul class="options-list">
+          <li>(A) Final pressure is higher in the isothermal compression, and more work is done on the gas.</li>
+          <li>(B) Final pressure is higher in the adiabatic compression, and more work is done on the gas.</li>
+          <li>(C) Final pressure is the same in both, but more work is done in adiabatic compression.</li>
+          <li>(D) Final pressure is higher in the adiabatic compression, but less work is done on the gas.</li>
+        </ul>
+        <div data-tutorial-part="answer" class="answer-box">Answer: (B)</div>
+        <div data-tutorial-part="solution" class="solution-box">
+          <strong>Solution:</strong> During compression from \(V_0\) to \(V_0/2\), the adiabatic curve rises more steeply than the isothermal curve (\(P_0 2^\gamma > 2 P_0\) since \(\gamma > 1\)). Because the adiabatic curve lies entirely above the isothermal curve for \(V < V_0\), the area under it—representing the magnitude of work done on the gas—is also larger.
+        </div>
+      </article>
+
+      <!-- Q7 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-07" data-tutorial-language="english" data-syllabus-items="2">
+        <div class="card-header">Question 7 <span class="meta-tag">MCQ &bull; Hard &bull; Item 2</span></div>
+        <p>\(1\,\mathrm{mol}\) of a monatomic ideal gas initially at \((P_0, V_0)\) is heated at constant volume until its pressure doubles to \(2P_0\), and is then expanded at constant pressure until its volume doubles to \(2V_0\). What is the total heat absorbed by the gas?</p>
+        <ul class="options-list">
+          <li>(A) \(\frac{9}{2} P_0 V_0\)</li>
+          <li>(B) \(\frac{11}{2} P_0 V_0\)</li>
+          <li>(C) \(\frac{13}{2} P_0 V_0\)</li>
+          <li>(D) \(\frac{15}{2} P_0 V_0\)</li>
+        </ul>
+        <div data-tutorial-part="answer" class="answer-box">Answer: (C)</div>
+        <div data-tutorial-part="solution" class="solution-box">
+          <strong>Solution:</strong>
+          <br>Total work done: \(W = W_1 + W_2 = 0 + 2P_0(2V_0 - V_0) = 2 P_0 V_0\).
+          <br>Net change in internal energy from \((P_0, V_0)\) to \((2P_0, 2V_0)\):
+          \[
+            \Delta U = \frac{3}{2}(P_f V_f - P_i V_i) = \frac{3}{2}(4 P_0 V_0 - P_0 V_0) = \frac{9}{2} P_0 V_0
+          \]
+          By the First Law:
+          \[
+            Q = \Delta U + W = \frac{9}{2} P_0 V_0 + 2 P_0 V_0 = \frac{13}{2} P_0 V_0
+          \]
+        </div>
+      </article>
+
+      <!-- Q8 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-08" data-tutorial-language="english" data-syllabus-items="2,3">
+        <div class="card-header">Question 8 <span class="meta-tag">MCQ &bull; Hard &bull; Items 2, 3</span></div>
+        <p>An ideal gas is confined to one half of a rigid, thermally insulated container, while the other half is evacuated. A thin partition separating the two halves is punctured, allowing the gas to fill the entire container. Which of the following correctly describes this process?</p>
+        <ul class="options-list">
+          <li>(A) Reversible; \(Q = 0\), \(W > 0\), \(\Delta U < 0\)</li>
+          <li>(B) Irreversible; \(Q = 0\), \(W = 0\), \(\Delta U = 0\)</li>
+          <li>(C) Reversible; \(Q = 0\), \(W = 0\), \(\Delta U = 0\)</li>
+          <li>(D) Irreversible; \(Q > 0\), \(W > 0\), \(\Delta U = 0\)</li>
+        </ul>
+        <div data-tutorial-part="answer" class="answer-box">Answer: (B)</div>
+        <div data-tutorial-part="solution" class="solution-box">
+          <strong>Solution:</strong> Because the container is thermally insulated, \(Q = 0\). Because the gas expands into vacuum against zero external pressure, \(W = 0\). By the First Law, \(\Delta U = Q - W = 0\) (so temperature stays constant for an ideal gas). Free expansion is a classic spontaneous, non-quasi-static process and is therefore irreversible.
+        </div>
+      </article>
+
+      <!-- Q9 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-09" data-tutorial-language="english" data-syllabus-items="3">
+        <div class="card-header">Question 9 <span class="meta-tag">MCQ &bull; Easy &bull; Item 3</span></div>
+        <p>Which of the following processes can be approximated as thermodynamically reversible?</p>
+        <ul class="options-list">
+          <li>(A) Rapid adiabatic expansion of a gas by suddenly pulling out a piston</li>
+          <li>(B) Heat conduction across a metal rod whose ends are at \(100^\circ\mathrm{C}\) and \(20^\circ\mathrm{C}\)</li>
+          <li>(C) Infinitely slow isothermal compression of an ideal gas in a frictionless cylinder</li>
+          <li>(D) Mixing of two different ideal gases at constant temperature and pressure</li>
+        </ul>
+        <div data-tutorial-part="answer" class="answer-box">Answer: (C)</div>
+        <div data-tutorial-part="solution" class="solution-box">
+          <strong>Solution:</strong> Reversibility requires a quasi-static process (no finite gradients) and absence of dissipative effects like friction. Only (C) satisfies both conditions; (A), (B), and (D) involve rapid non-equilibrium expansion, finite temperature gradient, and spontaneous mixing, all of which are irreversible.
+        </div>
+      </article>
+
+      <!-- Q10 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-10" data-tutorial-language="english" data-syllabus-items="3">
+        <div class="card-header">Question 10 <span class="meta-tag">MCQ &bull; Easy &bull; Item 3</span></div>
+        <p>An inventor proposes a cyclic engine that extracts \(400\,\mathrm{J}\) of heat per cycle from a single thermal reservoir at \(500\,\mathrm{K}\) and delivers \(400\,\mathrm{J}\) of mechanical work per cycle without rejecting any heat. This proposal is impossible because it violates:</p>
+        <ul class="options-list">
+          <li>(A) The Zeroth Law of Thermodynamics</li>
+          <li>(B) The First Law of Thermodynamics</li>
+          <li>(C) The Kelvin-Planck statement of the Second Law of Thermodynamics</li>
+          <li>(D) Only the ideal gas equation</li>
+        </ul>
+        <div data-tutorial-part="answer" class="answer-box">Answer: (C)</div>
+        <div data-tutorial-part="solution" class="solution-box">
+          <strong>Solution:</strong> The proposed device satisfies the First Law (\(Q = W = 400\,\mathrm{J}\), \(\Delta U = 0\)), but it converts heat from a single reservoir completely into work in a cycle, directly violating the Kelvin-Planck statement of the Second Law.
+        </div>
+      </article>
+
+      <!-- Q11 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-11" data-tutorial-language="english" data-syllabus-items="3">
+        <div class="card-header">Question 11 <span class="meta-tag">MCQ &bull; Medium &bull; Item 3</span></div>
+        <p>A Carnot engine operates between \(T_H = 500\,\mathrm{K}\) and \(T_C = 300\,\mathrm{K}\). In Case 1, \(T_C\) is lowered by \(50\,\mathrm{K}\) while keeping \(T_H\) fixed. In Case 2, \(T_H\) is raised by \(50\,\mathrm{K}\) while keeping \(T_C\) fixed. What are the new efficiencies \(\eta_1\) and \(\eta_2\)?</p>
+        <ul class="options-list">
+          <li>(A) \(\eta_1 = 50\%\), \(\eta_2 \approx 45.5\%\)</li>
+          <li>(B) \(\eta_1 \approx 45.5\%\), \(\eta_2 = 50\%\)</li>
+          <li>(C) \(\eta_1 = 50\%\), \(\eta_2 = 50\%\)</li>
+          <li>(D) \(\eta_1 = 40\%\), \(\eta_2 = 45\%\)</li>
+        </ul>
+        <div data-tutorial-part="answer" class="answer-box">Answer: (A)</div>
+        <div data-tutorial-part="solution" class="solution-box">
+          <strong>Solution:</strong>
+          <br>Case 1 (\(T_H = 500\,\mathrm{K}\), \(T_C = 250\,\mathrm{K}\)): \(\eta_1 = 1 - \frac{250}{500} = 0.50 = 50\%\).
+          <br>Case 2 (\(T_H = 550\,\mathrm{K}\), \(T_C = 300\,\mathrm{K}\)): \(\eta_2 = 1 - \frac{300}{550} = \frac{250}{550} = \frac{5}{11} \approx 45.45\% \approx 45.5\%\).
+        </div>
+      </article>
+
+      <!-- Q12 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-12" data-tutorial-language="english" data-syllabus-items="3">
+        <div class="card-header">Question 12 <span class="meta-tag">MCQ &bull; Hard &bull; Item 3</span></div>
+        <p>A Carnot engine operates between \(600\,\mathrm{K}\) and \(300\,\mathrm{K}\). Its entire work output drives a Carnot refrigerator operating between \(250\,\mathrm{K}\) and \(300\,\mathrm{K}\). If the engine absorbs \(1200\,\mathrm{J}\) of heat from the \(600\,\mathrm{K}\) reservoir, how much heat does the refrigerator extract from the \(250\,\mathrm{K}\) cold space?</p>
+        <ul class="options-list">
+          <li>(A) \(600\,\mathrm{J}\)</li>
+          <li>(B) \(1500\,\mathrm{J}\)</li>
+          <li>(C) \(2400\,\mathrm{J}\)</li>
+          <li>(D) \(3000\,\mathrm{J}\)</li>
+        </ul>
+        <div data-tutorial-part="answer" class="answer-box">Answer: (D)</div>
+        <div data-tutorial-part="solution" class="solution-box">
+          <strong>Solution:</strong>
+          <br>For the Carnot engine: \(\eta = 1 - \frac{300}{600} = 0.50\), so work output is \(W = 0.50 \times 1200\,\mathrm{J} = 600\,\mathrm{J}\).
+          <br>For the Carnot refrigerator: \(\beta = \frac{250}{300 - 250} = 5\).
+          <br>Heat extracted from the cold space: \(Q_C = \beta W = 5 \times 600\,\mathrm{J} = 3000\,\mathrm{J}\).
+        </div>
+      </article>
+
+      <!-- Q13 (Numerical) -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-13" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="card-header">Question 13 <span class="meta-tag">Numerical &bull; Easy &bull; Item 1</span></div>
+        <p>The temperature of a thermodynamic system is raised from \(27^\circ\mathrm{C}\) to \(127^\circ\mathrm{C}\). Find the change in temperature in Kelvin. (Give your answer as an exact integer.)</p>
+        <div data-tutorial-part="answer" class="answer-box">Answer: 100</div>
+        <div data-tutorial-part="solution" class="solution-box">
+          <strong>Solution:</strong> The size of one Kelvin equals the size of one degree Celsius. Thus \(\Delta T(\mathrm{K}) = (127 + 273.15) - (27 + 273.15) = 100\,\mathrm{K}\).
+        </div>
+      </article>
+
+      <!-- Q14 (Numerical) -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-14" data-tutorial-language="english" data-syllabus-items="2">
+        <div class="card-header">Question 14 <span class="meta-tag">Numerical &bull; Medium &bull; Item 2</span></div>
+        <p>\(2\,\mathrm{mol}\) of a monatomic ideal gas (\(\gamma = 5/3\)) expands adiabatically, doing \(2493\,\mathrm{J}\) of work. If its initial temperature is \(400\,\mathrm{K}\), find its final temperature in Kelvin. (Use \(R = 8.31\,\mathrm{J\,mol^{-1}\,K^{-1}}\); give your answer as an integer.)</p>
+        <div data-tutorial-part="answer" class="answer-box">Answer: 300</div>
+        <div data-tutorial-part="solution" class="solution-box">
+          <strong>Solution:</strong> In an adiabatic process, \(W = -\Delta U = n C_V (T_1 - T_2)\) with \(C_V = \frac{3}{2}R\):
+          \[
+            2493 = 2 \times \frac{3}{2} \times 8.31 \times (400 - T_2) = 24.93 (400 - T_2)
+          \]
+          Dividing both sides by \(24.93\) gives \(400 - T_2 = 100 \implies T_2 = 300\,\mathrm{K}\).
+        </div>
+      </article>
+
+      <!-- Q15 (Numerical) -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-15" data-tutorial-language="english" data-syllabus-items="2">
+        <div class="card-header">Question 15 <span class="meta-tag">Numerical &bull; Hard &bull; Item 2</span></div>
+        <p>\(2\,\mathrm{mol}\) of an ideal gas at \(300\,\mathrm{K}\) expands isothermally and reversibly until its pressure drops to one-fourth of its initial value. Calculate the heat absorbed by the gas in \(\mathrm{kJ}\). (Use \(R = 8.314\,\mathrm{J\,mol^{-1}\,K^{-1}}\) and \(\ln 2 = 0.693\); round to two decimal places.)</p>
+        <div data-tutorial-part="answer" class="answer-box">Answer: 6.91</div>
+        <div data-tutorial-part="solution" class="solution-box">
+          <strong>Solution:</strong> For an isothermal process, \(\Delta U = 0\), so \(Q = W\):
+          \[
+            Q = nRT \ln\left(\frac{P_1}{P_2}\right) = 2 \times 8.314 \times 300 \times \ln 4 = 4988.4 \times (2 \times 0.693) = 6913.92\,\mathrm{J} \approx 6.91\,\mathrm{kJ}
+          \]
+        </div>
+      </article>
+
+      <!-- Q16 (Numerical) -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-16" data-tutorial-language="english" data-syllabus-items="3">
+        <div class="card-header">Question 16 <span class="meta-tag">Numerical &bull; Medium &bull; Item 3</span></div>
+        <p>A Carnot refrigerator has a coefficient of performance \(\beta = 4\) and rejects \(1000\,\mathrm{J}\) of heat per cycle to the room. How much work (in \(\mathrm{J}\)) is supplied to the refrigerator per cycle? (Give your answer as an exact integer.)</p>
+        <div data-tutorial-part="answer" class="answer-box">Answer: 200</div>
+        <div data-tutorial-part="solution" class="solution-box">
+          <strong>Solution:</strong> Since \(\beta = \frac{Q_C}{W} = 4\), we have \(Q_C = 4W\). By energy conservation, heat rejected to the room is:
+          \[
+            Q_H = Q_C + W = 4W + W = 5W = 1000\,\mathrm{J} \implies W = 200\,\mathrm{J}
+          \]
+        </div>
+      </article>
+    </section>
+
+    <!-- COMMON PITFALLS & REVISION RECAP -->
+    <section>
+      <h2>7. Common Pitfalls &amp; Revision Recap</h2>
+      <div class="pitfall-box">
+        <h3>Common JEE Main Pitfalls to Avoid</h3>
+        <ul>
+          <li><strong>Temperature units:</strong> Never substitute Celsius temperatures into \(PV = nRT\), \(U = nC_V T\), or \(\eta_C = 1 - \frac{T_C}{T_H}\). Always convert to Kelvin first.</li>
+          <li><strong>Sign convention mix-up:</strong> In physics, \(\Delta Q = \Delta U + \Delta W\), where \(W > 0\) means expansion (work done <em>by</em> the gas). Do not confuse this with the chemistry convention where \(W > 0\) means compression.</li>
+          <li><strong>Swapped axes on \(P\)-\(V\) plots:</strong> Always check which axis is \(P\) and which is \(V\). If \(V\) is on the vertical axis and \(P\) is on the horizontal axis, a clockwise loop represents <em>negative</em> net work, and work is the area projected onto the \(V\)-axis!</li>
+          <li><strong>Over-restricting \(\Delta U = nC_V \Delta T\):</strong> This formula holds for <em>all</em> processes of an ideal gas, not just isochoric ones.</li>
+          <li><strong>Using \(W = P\Delta V\) for non-isobaric processes:</strong> \(W = P\Delta V\) applies only when pressure is constant. For isothermal or adiabatic processes, use their respective integral formulas.</li>
+        </ul>
+      </div>
+
+      <div class="recap-box">
+        <h3>Concise Formula Recap</h3>
+        <ul>
+          <li><strong>Temperature conversion:</strong> \(T(\mathrm{K}) = t(^\circ\mathrm{C}) + 273.15\); \(\Delta T(\mathrm{K}) = \Delta t(^\circ\mathrm{C})\).</li>
+          <li><strong>First Law:</strong> \(\Delta Q = \Delta U + \Delta W\), with \(\Delta U = n C_V \Delta T\) (ideal gas) and \(W = \int P\,dV\).</li>
+          <li><strong>Isothermal:</strong> \(PV = \text{const}\), \(\Delta U = 0\), \(Q = W = nRT\ln(V_2/V_1)\), slope \(= -P/V\).</li>
+          <li><strong>Adiabatic:</strong> \(Q = 0\), \(PV^\gamma = \text{const}\), \(TV^{\gamma-1} = \text{const}\), \(W = -\Delta U = \frac{P_1 V_1 - P_2 V_2}{\gamma - 1}\), slope \(= -\gamma P/V\).</li>
+          <li><strong>Carnot Engine &amp; Refrigerator:</strong> \(\eta_C = 1 - \frac{T_C}{T_H}\); \(\beta_C = \frac{T_C}{T_H - T_C}\).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- COVERAGE CHECKLIST -->
+    <section>
+      <h2>8. Syllabus Coverage Checklist</h2>
+      <p>Every concept from the syllabus—including individual components of compound items—is mapped below to its teaching section, worked examples, and practice questions.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Syllabus Item</th>
+            <th>Individual Concept</th>
+            <th>Teaching Section</th>
+            <th>Worked Examples &amp; Practice Questions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Item 1</td>
+            <td>Thermal equilibrium &amp; walls</td>
+            <td>Section 1 (1.1, 1.2)</td>
+            <td>Example 1; Questions 1, 2</td>
+          </tr>
+          <tr>
+            <td>Item 1</td>
+            <td>Concept of temperature &amp; scales</td>
+            <td>Section 1 (1.3)</td>
+            <td>Example 1; Questions 2, 13</td>
+          </tr>
+          <tr>
+            <td>Item 1</td>
+            <td>Zeroth law of thermodynamics</td>
+            <td>Section 1 (1.2)</td>
+            <td>Example 1; Question 1</td>
+          </tr>
+          <tr>
+            <td>Item 2</td>
+            <td>Heat, work, and internal energy</td>
+            <td>Section 2 (2.1, 2.2)</td>
+            <td>Example 2; Questions 3, 4, 5, 7, 8</td>
+          </tr>
+          <tr>
+            <td>Item 2</td>
+            <td>First law of thermodynamics</td>
+            <td>Section 2 (2.3, 2.4)</td>
+            <td>Examples 2, 3, 4; Questions 4, 5, 7, 8</td>
+          </tr>
+          <tr>
+            <td>Item 2</td>
+            <td>Isothermal processes</td>
+            <td>Section 3 (3.1, 3.3)</td>
+            <td>Examples 3, 5; Questions 6, 15</td>
+          </tr>
+          <tr>
+            <td>Item 2</td>
+            <td>Adiabatic processes</td>
+            <td>Section 3 (3.2, 3.3)</td>
+            <td>Examples 4, 5; Questions 6, 14</td>
+          </tr>
+          <tr>
+            <td>Item 3</td>
+            <td>Reversible &amp; irreversible processes</td>
+            <td>Section 4 (4.2)</td>
+            <td>Questions 8, 9</td>
+          </tr>
+          <tr>
+            <td>Item 3</td>
+            <td>Second law (Kelvin-Planck, Clausius, Carnot)</td>
+            <td>Section 4 (4.1, 4.3, 4.4)</td>
+            <td>Examples 6, 7; Questions 10, 11, 12, 16</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,2156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Limits and Derivatives — JEE Main Tutorial (English &amp; Hindi)</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: false
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'svg']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #FFFFFF;
+      color: #1E293B;
+      font-family: "Noto Sans Devanagari", "Kohinoor Devanagari", "Mangal", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 20px 48px 20px;
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 16px;
+      margin-bottom: 28px;
+    }
+
+    .exam-badge {
+      display: inline-block;
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      letter-spacing: 0.03em;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      line-height: 1.25;
+      margin: 0 0 8px 0;
+      color: #0F172A;
+    }
+
+    .subtitle-hi {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #334155;
+      margin: 0 0 12px 0;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      line-height: 1.3;
+      color: #0F172A;
+      border-left: 4px solid #2563EB;
+      padding-left: 12px;
+      margin: 32px 0 14px 0;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      line-height: 1.35;
+      color: #1E293B;
+      margin: 18px 0 10px 0;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .lang-card {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .lang-card.hi {
+      background-color: #F0FDF4;
+      border-color: #BBF7D0;
+    }
+
+    .lang-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      letter-spacing: 0.04em;
+    }
+
+    .lang-tag.en {
+      background-color: #DBEAFE;
+      color: #1E40AF;
+    }
+
+    .lang-tag.hi {
+      background-color: #CCFBF1;
+      color: #0F766E;
+    }
+
+    .formula-box {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #0D9488;
+      border-radius: 4px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      max-width: 100%;
+    }
+
+    .note-box {
+      background-color: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid #D97706;
+      border-radius: 4px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      max-width: 100%;
+    }
+
+    .example-card {
+      background-color: #FFFFFF;
+      border: 1px solid #94A3B8;
+      border-top: 4px solid #0D9488;
+      border-radius: 6px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .question-card {
+      background-color: #FFFFFF;
+      border: 1px solid #94A3B8;
+      border-top: 4px solid #2563EB;
+      border-radius: 6px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+
+    .q-meta {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 8px;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 10px 0 14px 0;
+    }
+
+    .options-list li {
+      padding: 4px 0;
+    }
+
+    .answer-box {
+      background-color: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin: 10px 0;
+      font-weight: 700;
+      color: #1E3A8A;
+    }
+
+    .solution-box {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 4px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+
+    .diagram-figure {
+      margin: 16px 0;
+      padding: 12px;
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .diagram-figure svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 520px;
+      width: 100%;
+      height: auto;
+    }
+
+    .diagram-caption {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+
+    th {
+      background-color: #F1F5F9;
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    mjx-container {
+      max-width: 100%;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 15mm;
+      }
+
+      html, body {
+        font-size: 11pt;
+        line-height: 1.5;
+        background: #FFFFFF;
+      }
+
+      .page-wrapper {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+
+      .lang-card, .example-card, .question-card, .diagram-figure, .formula-box, .note-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      table {
+        break-inside: auto;
+      }
+
+      tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+<div class="page-wrapper">
+
+  <header class="doc-header">
+    <div class="exam-badge">JEE MAIN TUTORIAL &bull; ENGLISH &amp; HINDI</div>
+    <h1>Limits and Derivatives</h1>
+    <div class="subtitle-hi">सीमाएँ और अवकलज</div>
+    <p><strong>Scope:</strong> Real-valued functions, elementary and inverse functions, simple graphs, limits, continuity, differentiability, differentiation rules, composite and implicit derivatives, and second-order derivatives.</p>
+    <p><strong>पाठ्यक्रम क्षेत्र:</strong> वास्तविक मान फलन, प्रारंभिक एवं प्रतिलोम फलन, सरल आलेख, सीमाएँ, सांतत्य, अवकलनीयता, अवकलन के नियम, संयुक्त एवं अस्पष्ट फलनों के अवकलज, तथा द्वितीय कोटि के अवकलज।</p>
+  </header>
+
+  <!-- SECTION: LEARNING OBJECTIVES -->
+  <section>
+    <h2>Learning Objectives / अधिगम उद्देश्य</h2>
+    <div class="lang-card">
+      <span class="lang-tag en">English</span>
+      <p>After studying this tutorial, you will be able to:</p>
+      <ul>
+        <li>Determine domains, ranges, and algebraic combinations (including compositions) of real-valued functions.</li>
+        <li>Analyze polynomial, rational, trigonometric, logarithmic, exponential, and inverse trigonometric functions along with their standard graphs.</li>
+        <li>Evaluate limits using algebraic manipulation, standard limit formulas, the Sandwich Theorem, and indeterminate-form reduction.</li>
+        <li>Test continuity and differentiability of piecewise and modulus functions at boundary points and across intervals.</li>
+        <li>Compute first- and second-order derivatives using sum, difference, product, quotient, chain, logarithmic, implicit, and parametric rules.</li>
+      </ul>
+    </div>
+    <div class="lang-card hi">
+      <span class="lang-tag hi">हिन्दी</span>
+      <p>इस ट्यूटोरियल का अध्ययन करने के बाद, आप निम्नलिखित में सक्षम होंगे:</p>
+      <ul>
+        <li>वास्तविक मान फलनों के प्रांत, परिसर और बीजीय संयोजन (संयोजन फलनों सहित) ज्ञात करना।</li>
+        <li>बहुपद, परिमेय, त्रिकोणमितीय, लघुगणकीय, चरघातांकी और प्रतिलोम त्रिकोणमितीय फलनों तथा उनके मानक आलेखों का विश्लेषण करना।</li>
+        <li>बीजीय रूपांतरण, मानक सीमा सूत्रों, सैंडविच प्रमेय और अनिर्धार्य रूपों के लघुकरण द्वारा सीमाओं का मूल्यांकन करना।</li>
+        <li>खंडशः और मापांक फलनों के सांतत्य तथा अवकलनीयता का सीमा बिंदुओं और अंतरालों पर परीक्षण करना।</li>
+        <li>योग, अंतर, गुणनफल, भागफल, श्रृंखला, लघुगणकीय, अस्पष्ट और प्राचलिक नियमों से प्रथम एवं द्वितीय कोटि के अवकलज ज्ञात करना।</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONCEPT 1 -->
+  <section>
+    <h2>1. Real-Valued Functions and Algebra of Functions / वास्तविक मान फलन और फलनों का बीजगणित</h2>
+
+    <article class="lang-card" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag en">English</span>
+      <h3>Real-Valued Functions: Domain, Codomain, and Range</h3>
+      <p>A function \(f: A \to B\) assigns to every element \(x \in A\) a unique element \(y = f(x) \in B\). When \(B \subseteq \mathbb{R}\), \(f\) is called a <strong>real-valued function</strong>. If both \(A \subseteq \mathbb{R}\) and \(B \subseteq \mathbb{R}\), \(f\) is a real function of a real variable.</p>
+      <ul>
+        <li><strong>Domain (\(D_f\)):</strong> The largest subset of \(\mathbb{R}\) for which \(f(x)\) produces a well-defined real number.</li>
+        <li><strong>Range (\(R_f\)):</strong> The set \(\{f(x) : x \in D_f\}\) of all output values actually attained.</li>
+      </ul>
+      <div class="formula-box">
+        <strong>Core Domain Restrictions in \(\mathbb{R}\):</strong>
+        <ul>
+          <li>Fraction \(\frac{P(x)}{Q(x)}\): requires \(Q(x) \neq 0\).</li>
+          <li>Even root \(\sqrt[2n]{g(x)}\): requires \(g(x) \ge 0\).</li>
+          <li>Logarithm \(\log_a g(x)\): requires \(g(x) &gt; 0\), with base \(a &gt; 0\) and \(a \neq 1\).</li>
+        </ul>
+      </div>
+      <h3>Algebra and Composition of Functions</h3>
+      <p>Let \(f\) and \(g\) be real-valued functions with domains \(D_f\) and \(D_g\). On the common domain \(D = D_f \cap D_g\), we define:</p>
+      <ul>
+        <li><strong>Sum and Difference:</strong> \((f \pm g)(x) = f(x) \pm g(x)\), with domain \(D_f \cap D_g\).</li>
+        <li><strong>Scalar Multiple:</strong> \((kf)(x) = k f(x)\) for any \(k \in \mathbb{R}\), with domain \(D_f\).</li>
+        <li><strong>Product:</strong> \((fg)(x) = f(x) g(x)\), with domain \(D_f \cap D_g\).</li>
+        <li><strong>Quotient:</strong> \(\left(\frac{f}{g}\right)(x) = \frac{f(x)}{g(x)}\), with domain \((D_f \cap D_g) \setminus \{x : g(x) = 0\}\).</li>
+      </ul>
+      <p><strong>Composition:</strong> The composite function \((f \circ g)(x) = f(g(x))\) is defined for all \(x \in D_g\) such that \(g(x) \in D_f\).</p>
+      <div class="note-box">
+        <strong>JEE Main Pitfall:</strong> Never simplify \(\frac{f(x)}{g(x)}\) algebraically before finding its domain. Even if a factor cancels out, points where \(g(x) = 0\) or where \(f\) or \(g\) is undefined remain excluded from the domain of \(f/g\).
+      </div>
+    </article>
+
+    <article class="lang-card hi" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-tag hi">हिन्दी</span>
+      <h3>वास्तविक मान फलन: प्रांत, सहप्रांत और परिसर</h3>
+      <p>एक फलन \(f: A \to B\) प्रत्येक अवयव \(x \in A\) को एक अद्वितीय अवयव \(y = f(x) \in B\) से संबद्ध करता है। जब \(B \subseteq \mathbb{R}\) होता है, तब \(f\) को <strong>वास्तविक मान फलन</strong> कहा जाता है। यदि \(A \subseteq \mathbb{R}\) और \(B \subseteq \mathbb{R}\) दोनों हों, तो \(f\) एक वास्तविक चर का वास्तविक फलन कहलाता है।</p>
+      <ul>
+        <li><strong>प्रांत (\(D_f\)):</strong> \(\mathbb{R}\) का वह सबसे बड़ा उपसमुच्चय जिसके लिए \(f(x)\) एक सुपरिभाषित वास्तविक संख्या देता है।</li>
+        <li><strong>परिसर (\(R_f\)):</strong> सभी प्राप्त निर्गत मानों का समुच्चय \(\{f(x) : x \in D_f\}\)।</li>
+      </ul>
+      <div class="formula-box">
+        <strong>\(\mathbb{R}\) में मुख्य प्रांत प्रतिबंध:</strong>
+        <ul>
+          <li>भिन्न \(\frac{P(x)}{Q(x)}\): इसके लिए \(Q(x) \neq 0\) आवश्यक है।</li>
+          <li>सम मूल \(\sqrt[2n]{g(x)}\): इसके लिए \(g(x) \ge 0\) आवश्यक है।</li>
+          <li>लघुगणक \(\log_a g(x)\): इसके लिए \(g(x) &gt; 0\), तथा आधार \(a &gt; 0\) और \(a \neq 1\) आवश्यक है।</li>
+        </ul>
+      </div>
+      <h3>फलनों का बीजगणित और संयोजन</h3>
+      <p>मान लीजिए \(f\) और \(g\) वास्तविक मान फलन हैं जिनके प्रांत क्रमशः \(D_f\) और \(D_g\) हैं। उभयनिष्ठ प्रांत \(D = D_f \cap D_g\) पर निम्नलिखित परिभाषित हैं:</p>
+      <ul>
+        <li><strong>योग और अंतर:</strong> \((f \pm g)(x) = f(x) \pm g(x)\), प्रांत \(D_f \cap D_g\)।</li>
+        <li><strong>अदिश गुणज:</strong> किसी भी \(k \in \mathbb{R}\) के लिए \((kf)(x) = k f(x)\), प्रांत \(D_f\)।</li>
+        <li><strong>गुणनफल:</strong> \((fg)(x) = f(x) g(x)\), प्रांत \(D_f \cap D_g\)।</li>
+        <li><strong>भागफल:</strong> \(\left(\frac{f}{g}\right)(x) = \frac{f(x)}{g(x)}\), प्रांत \((D_f \cap D_g) \setminus \{x : g(x) = 0\}\)।</li>
+      </ul>
+      <p><strong>संयोजन:</strong> संयुक्त फलन \((f \circ g)(x) = f(g(x))\) उन सभी \(x \in D_g\) के लिए परिभाषित होता है जिनके लिए \(g(x) \in D_f\) हो।</p>
+      <div class="note-box">
+        <strong>JEE Main सावधानी:</strong> प्रांत ज्ञात करने से पहले कभी भी \(\frac{f(x)}{g(x)}\) को बीजीय रूप से सरल न करें। यदि कोई गुणनखंड कट भी जाता है, तब भी वे बिंदु जहाँ \(g(x) = 0\) हो या जहाँ \(f\) या \(g\) अपरिभाषित हो, \(f/g\) के प्रांत से बाहर रहते हैं।
+      </div>
+    </article>
+  </section>
+
+  <!-- CONCEPT 2 -->
+  <section>
+    <h2>2. Polynomial, Rational, Trigonometric, Logarithmic, and Exponential Functions / बहुपद, परिमेय, त्रिकोणमितीय, लघुगणकीय और चरघातांकी फलन</h2>
+
+    <article class="lang-card" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-tag en">English</span>
+      <p>Standard elementary functions form the building blocks of calculus. Knowing their exact domains, ranges, and monotonicity helps immediately in limit and derivative problems.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Function Type</th>
+            <th>Standard Form</th>
+            <th>Domain</th>
+            <th>Range &amp; Key Properties</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Polynomial</td>
+            <td>\(P(x) = \sum_{k=0}^{n} a_k x^k\) (\(a_n \neq 0\))</td>
+            <td>\(\mathbb{R}\)</td>
+            <td>Continuous and differentiable everywhere on \(\mathbb{R}\). Odd-degree polynomials have range \(\mathbb{R}\).</td>
+          </tr>
+          <tr>
+            <td>Rational</td>
+            <td>\(R(x) = \frac{P(x)}{Q(x)}\)</td>
+            <td>\(\mathbb{R} \setminus \{x : Q(x) = 0\}\)</td>
+            <td>Continuous and differentiable on its domain; zeros of \(Q(x)\) (not cancelled by \(P\)) give vertical asymptotes.</td>
+          </tr>
+          <tr>
+            <td>Trigonometric</td>
+            <td>\(\sin x, \cos x\)<br>\(\tan x, \sec x\)<br>\(\cot x, \csc x\)</td>
+            <td>\(\mathbb{R}\)<br>\(\mathbb{R} \setminus \{(2n+1)\frac{\pi}{2}\}\)<br>\(\mathbb{R} \setminus \{n\pi\}\)</td>
+            <td>Range of \(\sin x, \cos x\) is \([-1, 1]\); \(\tan x, \cot x\) is \(\mathbb{R}\); \(\sec x, \csc x\) is \((-\infty, -1] \cup [1, \infty)\). Periodic with \(2\pi\) (or \(\pi\) for \(\tan, \cot\)).</td>
+          </tr>
+          <tr>
+            <td>Exponential</td>
+            <td>\(f(x) = a^x\) (\(a &gt; 0, a \neq 1\)), especially \(e^x\)</td>
+            <td>\(\mathbb{R}\)</td>
+            <td>Range \((0, \infty)\). Strictly increasing if \(a &gt; 1\); strictly decreasing if \(0 &lt; a &lt; 1\).</td>
+          </tr>
+          <tr>
+            <td>Logarithmic</td>
+            <td>\(f(x) = \log_a x\) (\(a &gt; 0, a \neq 1\)), especially \(\ln x\)</td>
+            <td>\((0, \infty)\)</td>
+            <td>Range \(\mathbb{R}\). Strictly increasing if \(a &gt; 1\); strictly decreasing if \(0 &lt; a &lt; 1\).</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="formula-box">
+        <strong>Essential Exponential &amp; Logarithmic Identities (for \(x, y &gt; 0\) and \(a, b &gt; 0, a, b \neq 1\)):</strong>
+        \[
+          \log_a(xy) = \log_a x + \log_a y, \qquad \log_a\left(\frac{x}{y}\right) = \log_a x - \log_a y, \qquad \log_a(x^k) = k \log_a x
+        \]
+        \[
+          \log_a x = \frac{\ln x}{\ln a}, \qquad a^{\log_a x} = x, \qquad \log_a(a^t) = t \quad (t \in \mathbb{R})
+        \]
+      </div>
+    </article>
+
+    <article class="lang-card hi" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="hindi" data-syllabus-items="2">
+      <span class="lang-tag hi">हिन्दी</span>
+      <p>मानक प्रारंभिक फलन कलन (calculus) के आधार स्तंभ हैं। इनके सटीक प्रांत, परिसर और एकदिष्टता (monotonicity) की जानकारी सीमा और अवकलज के प्रश्नों में तुरंत सहायता करती है।</p>
+      <table>
+        <thead>
+          <tr>
+            <th>फलन का प्रकार</th>
+            <th>मानक रूप</th>
+            <th>प्रांत</th>
+            <th>परिसर और मुख्य गुण</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>बहुपद</td>
+            <td>\(P(x) = \sum_{k=0}^{n} a_k x^k\) (\(a_n \neq 0\))</td>
+            <td>\(\mathbb{R}\)</td>
+            <td>\(\mathbb{R}\) पर सर्वत्र संतत और अवकलनीय। विषम घात के बहुपदों का परिसर \(\mathbb{R}\) होता है।</td>
+          </tr>
+          <tr>
+            <td>परिमेय</td>
+            <td>\(R(x) = \frac{P(x)}{Q(x)}\)</td>
+            <td>\(\mathbb{R} \setminus \{x : Q(x) = 0\}\)</td>
+            <td>अपने प्रांत पर संतत और अवकलनीय; \(Q(x)\) के शून्यक (जो \(P\) से न कटें) ऊर्ध्वाधर अनंतस्पर्शी देते हैं।</td>
+          </tr>
+          <tr>
+            <td>त्रिकोणमितीय</td>
+            <td>\(\sin x, \cos x\)<br>\(\tan x, \sec x\)<br>\(\cot x, \csc x\)</td>
+            <td>\(\mathbb{R}\)<br>\(\mathbb{R} \setminus \{(2n+1)\frac{\pi}{2}\}\)<br>\(\mathbb{R} \setminus \{n\pi\}\)</td>
+            <td>\(\sin x, \cos x\) का परिसर \([-1, 1]\); \(\tan x, \cot x\) का \(\mathbb{R}\); \(\sec x, \csc x\) का \((-\infty, -1] \cup [1, \infty)\)। आवर्तकाल \(2\pi\) (\(\tan, \cot\) के लिए \(\pi\))।</td>
+          </tr>
+          <tr>
+            <td>चरघातांकी</td>
+            <td>\(f(x) = a^x\) (\(a &gt; 0, a \neq 1\)), विशेषतः \(e^x\)</td>
+            <td>\(\mathbb{R}\)</td>
+            <td>परिसर \((0, \infty)\)। यदि \(a &gt; 1\) तो निरंतर वर्धमान; यदि \(0 &lt; a &lt; 1\) तो निरंतर ह्रासमान।</td>
+          </tr>
+          <tr>
+            <td>लघुगणकीय</td>
+            <td>\(f(x) = \log_a x\) (\(a &gt; 0, a \neq 1\)), विशेषतः \(\ln x\)</td>
+            <td>\((0, \infty)\)</td>
+            <td>परिसर \(\mathbb{R}\)। यदि \(a &gt; 1\) तो निरंतर वर्धमान; यदि \(0 &lt; a &lt; 1\) तो निरंतर ह्रासमान।</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="formula-box">
+        <strong>मुख्य चरघातांकी एवं लघुगणकीय सर्वसमिकाएँ (\(x, y &gt; 0\) तथा \(a, b &gt; 0, a, b \neq 1\) के लिए):</strong>
+        \[
+          \log_a(xy) = \log_a x + \log_a y, \qquad \log_a\left(\frac{x}{y}\right) = \log_a x - \log_a y, \qquad \log_a(x^k) = k \log_a x
+        \]
+        \[
+          \log_a x = \frac{\ln x}{\ln a}, \qquad a^{\log_a x} = x, \qquad \log_a(a^t) = t \quad (t \in \mathbb{R})
+        \]
+      </div>
+    </article>
+  </section>
+
+  <!-- CONCEPT 3 -->
+  <section>
+    <h2>3. Inverse Functions and Graphs of Simple Functions / प्रतिलोम फलन और सरल फलनों के आलेख</h2>
+
+    <article class="lang-card" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="lang-tag en">English</span>
+      <h3>Invertibility and Reflection Across \(y = x\)</h3>
+      <p>A function \(f: A \to B\) has an inverse \(f^{-1}: B \to A\) if and only if \(f\) is <strong>bijective</strong>—that is, both <strong>one-one (injective)</strong> and <strong>onto (surjective)</strong>. Graphically, \(f\) is one-one if every horizontal line intersects its graph at most once.</p>
+      <p>If \(y = f(x)\) is invertible, then \(f^{-1}(y) = x\). Swapping \(x\) and \(y\) shows that the graph of \(y = f^{-1}(x)\) is the mirror reflection of \(y = f(x)\) across the line \(y = x\). Consequently, the domain of \(f^{-1}\) equals the range of \(f\), and the range of \(f^{-1}\) equals the domain of \(f\).</p>
+
+      <figure class="diagram-figure">
+        <svg viewBox="0 0 500 280" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="500" height="280" fill="#F8FAFC" rx="6" />
+          <!-- Axes -->
+          <line x1="40" y1="180" x2="460" y2="180" stroke="#64748B" stroke-width="1.5" />
+          <line x1="210" y1="20" x2="210" y2="260" stroke="#64748B" stroke-width="1.5" />
+          <text x="452" y="196" font-family="sans-serif" font-size="13" fill="#1E293B">x</text>
+          <text x="218" y="30" font-family="sans-serif" font-size="13" fill="#1E293B">y</text>
+          <text x="195" y="196" font-family="sans-serif" font-size="12" fill="#475569">0</text>
+          <!-- Line y = x -->
+          <line x1="120" y1="270" x2="380" y2="10" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6,5" />
+          <text x="360" y="34" font-family="sans-serif" font-size="12" fill="#475569">y = x</text>
+          <!-- Curve y = e^x (scaled: 1 unit = 40px; origin (210, 180)) -->
+          <path d="M 90 178 Q 170 172 210 140 T 275 20" fill="none" stroke="#2563EB" stroke-width="2.5" />
+          <text x="278" y="34" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">y = eˣ</text>
+          <!-- Curve y = ln x -->
+          <path d="M 212 265 Q 218 205 250 180 T 410 118" fill="none" stroke="#0D9488" stroke-width="2.5" />
+          <text x="382" y="108" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">y = ln x</text>
+          <!-- Key points (0,1) and (1,0) -->
+          <circle cx="210" cy="140" r="4" fill="#2563EB" />
+          <text x="172" y="138" font-family="sans-serif" font-size="12" fill="#1E293B">(0, 1)</text>
+          <circle cx="250" cy="180" r="4" fill="#0D9488" />
+          <text x="248" y="198" font-family="sans-serif" font-size="12" fill="#1E293B">(1, 0)</text>
+        </svg>
+        <figcaption class="diagram-caption">Figure 1: Reflection of \(y = e^x\) and \(y = \ln x\) across the line \(y = x\).</figcaption>
+      </figure>
+
+      <h3>Principal Value Branches of Inverse Trigonometric Functions</h3>
+      <p>Because trigonometric functions are periodic, their domains are restricted to make them bijective:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Function</th>
+            <th>Domain</th>
+            <th>Principal Value Range</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>\(\sin^{-1} x\)</td><td>\([-1, 1]\)</td><td>\(\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]\)</td></tr>
+          <tr><td>\(\cos^{-1} x\)</td><td>\([-1, 1]\)</td><td>\([0, \pi]\)</td></tr>
+          <tr><td>\(\tan^{-1} x\)</td><td>\(\mathbb{R}\)</td><td>\(\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)\)</td></tr>
+          <tr><td>\(\cot^{-1} x\)</td><td>\(\mathbb{R}\)</td><td>\((0, \pi)\)</td></tr>
+          <tr><td>\(\sec^{-1} x\)</td><td>\((-\infty, -1] \cup [1, \infty)\)</td><td>\([0, \pi] \setminus \left\{\frac{\pi}{2}\right\}\)</td></tr>
+          <tr><td>\(\csc^{-1} x\)</td><td>\((-\infty, -1] \cup [1, \infty)\)</td><td>\(\left[-\frac{\pi}{2}, \frac{\pi}{2}\right] \setminus \{0\}\)</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Graphs of Simple Functions</h3>
+      <ul>
+        <li><strong>Modulus function \(|x|\):</strong> V-shaped graph with vertex at \((0, 0)\); slope \(-1\) for \(x &lt; 0\) and \(+1\) for \(x &gt; 0\).</li>
+        <li><strong>Greatest integer function \([x]\) (floor):</strong> Step graph with jump discontinuities at every integer \(n \in \mathbb{Z}\); constant \(n\) on \([n, n+1)\).</li>
+        <li><strong>Signum function:</strong> \(f(x) = |x|/x\) for \(x \neq 0\) and \(f(0) = 0\); takes values \(-1, 0, +1\).</li>
+        <li><strong>Reciprocal function \(1/x\):</strong> Rectangular hyperbola in quadrants I and III with asymptotes \(x = 0\) and \(y = 0\).</li>
+      </ul>
+    </article>
+
+    <article class="lang-card hi" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="hindi" data-syllabus-items="3">
+      <span class="lang-tag hi">हिन्दी</span>
+      <h3>व्युत्क्रमणीयता और \(y = x\) के सापेक्ष परावर्तन</h3>
+      <p>किसी फलन \(f: A \to B\) का प्रतिलोम \(f^{-1}: B \to A\) तभी अस्तित्व में होता है जब \(f\) <strong>एकैकी आच्छादक (bijective)</strong> हो—अर्थात् <strong>एकैकी (one-one)</strong> और <strong>आच्छादक (onto)</strong> दोनों हो। आलेखीय रूप से, यदि कोई भी क्षैतिज रेखा फलन के आलेख को अधिकतम एक बिंदु पर काटती है, तो फलन एकैकी होता है।</p>
+      <p>यदि \(y = f(x)\) व्युत्क्रमणीय है, तो \(f^{-1}(y) = x\)। \(x\) और \(y\) को परस्पर बदलने पर स्पष्ट होता है कि \(y = f^{-1}(x)\) का आलेख, रेखा \(y = x\) के सापेक्ष \(y = f(x)\) का दर्पण प्रतिबिंब होता है। अतः \(f^{-1}\) का प्रांत \(f\) के परिसर के बराबर और \(f^{-1}\) का परिसर \(f\) के प्रांत के बराबर होता है।</p>
+
+      <figure class="diagram-figure">
+        <svg viewBox="0 0 500 280" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="500" height="280" fill="#F8FAFC" rx="6" />
+          <line x1="40" y1="180" x2="460" y2="180" stroke="#64748B" stroke-width="1.5" />
+          <line x1="210" y1="20" x2="210" y2="260" stroke="#64748B" stroke-width="1.5" />
+          <text x="452" y="196" font-family="sans-serif" font-size="13" fill="#1E293B">x</text>
+          <text x="218" y="30" font-family="sans-serif" font-size="13" fill="#1E293B">y</text>
+          <text x="195" y="196" font-family="sans-serif" font-size="12" fill="#475569">0</text>
+          <line x1="120" y1="270" x2="380" y2="10" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6,5" />
+          <text x="360" y="34" font-family="sans-serif" font-size="12" fill="#475569">y = x</text>
+          <path d="M 90 178 Q 170 172 210 140 T 275 20" fill="none" stroke="#2563EB" stroke-width="2.5" />
+          <text x="278" y="34" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">y = eˣ</text>
+          <path d="M 212 265 Q 218 205 250 180 T 410 118" fill="none" stroke="#0D9488" stroke-width="2.5" />
+          <text x="382" y="108" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">y = ln x</text>
+          <circle cx="210" cy="140" r="4" fill="#2563EB" />
+          <text x="172" y="138" font-family="sans-serif" font-size="12" fill="#1E293B">(0, 1)</text>
+          <circle cx="250" cy="180" r="4" fill="#0D9488" />
+          <text x="248" y="198" font-family="sans-serif" font-size="12" fill="#1E293B">(1, 0)</text>
+        </svg>
+        <figcaption class="diagram-caption">चित्र 1: रेखा \(y = x\) के सापेक्ष \(y = e^x\) और \(y = \ln x\) का परावर्तन।</figcaption>
+      </figure>
+
+      <h3>प्रतिलोम त्रिकोणमितीय फलनों की मुख्य मान शाखाएँ</h3>
+      <p>चूँकि त्रिकोणमितीय फलन आवर्ती होते हैं, इसलिए उन्हें एकैकी आच्छादक बनाने हेतु उनके प्रांत को सीमित किया जाता है:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>फलन</th>
+            <th>प्रांत</th>
+            <th>मुख्य मान परिसर</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>\(\sin^{-1} x\)</td><td>\([-1, 1]\)</td><td>\(\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]\)</td></tr>
+          <tr><td>\(\cos^{-1} x\)</td><td>\([-1, 1]\)</td><td>\([0, \pi]\)</td></tr>
+          <tr><td>\(\tan^{-1} x\)</td><td>\(\mathbb{R}\)</td><td>\(\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)\)</td></tr>
+          <tr><td>\(\cot^{-1} x\)</td><td>\(\mathbb{R}\)</td><td>\((0, \pi)\)</td></tr>
+          <tr><td>\(\sec^{-1} x\)</td><td>\((-\infty, -1] \cup [1, \infty)\)</td><td>\([0, \pi] \setminus \left\{\frac{\pi}{2}\right\}\)</td></tr>
+          <tr><td>\(\csc^{-1} x\)</td><td>\((-\infty, -1] \cup [1, \infty)\)</td><td>\(\left[-\frac{\pi}{2}, \frac{\pi}{2}\right] \setminus \{0\}\)</td></tr>
+        </tbody>
+      </table>
+
+      <h3>सरल फलनों के आलेख</h3>
+      <ul>
+        <li><strong>मापांक फलन \(|x|\):</strong> शीर्ष \((0, 0)\) वाला V-आकार का आलेख; \(x &lt; 0\) के लिए ढाल \(-1\) और \(x &gt; 0\) के लिए \(+1\)।</li>
+        <li><strong>महत्तम पूर्णांक फलन \([x]\):</strong> प्रत्येक पूर्णांक \(n \in \mathbb{Z}\) पर प्लुति असांतत्य वाला सोपान (step) आलेख; \([n, n+1)\) पर मान \(n\)।</li>
+        <li><strong>चिह्न (Signum) फलन:</strong> \(x \neq 0\) के लिए \(f(x) = |x|/x\) तथा \(f(0) = 0\); मान \(-1, 0, +1\)।</li>
+        <li><strong>व्युत्क्रम फलन \(1/x\):</strong> प्रथम एवं तृतीय चतुर्थांश में आयताकार अतिपरवलय, जिसकी अनंतस्पर्शी \(x = 0\) और \(y = 0\) हैं।</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- CONCEPT 4 -->
+  <section>
+    <h2>4. Limits: Existence, Indeterminate Forms, and Evaluation / सीमाएँ: अस्तित्व, अनिर्धार्य रूप और मूल्यांकन</h2>
+
+    <article class="lang-card" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="lang-tag en">English</span>
+      <h3>Existence of a Limit</h3>
+      <p>The statement \(\lim_{x \to a} f(x) = L\) means that as \(x\) approaches \(a\) (from either side, without necessarily equaling \(a\)), \(f(x)\) approaches the finite real number \(L\).</p>
+      <ul>
+        <li><strong>Left-Hand Limit (LHL):</strong> \(\lim_{x \to a^-} f(x) = \lim_{h \to 0^+} f(a - h)\)</li>
+        <li><strong>Right-Hand Limit (RHL):</strong> \(\lim_{x \to a^+} f(x) = \lim_{h \to 0^+} f(a + h)\)</li>
+      </ul>
+      <p>A limit exists if and only if both LHL and RHL exist, are finite, and \(\lim_{x \to a^-} f(x) = \lim_{x \to a^+} f(x) = L\).</p>
+
+      <h3>Algebra of Limits and Indeterminate Forms</h3>
+      <p>If \(\lim_{x \to a} f(x) = L\) and \(\lim_{x \to a} g(x) = M\) (both finite), then the limit distributes over sums, differences, products, and quotients (provided \(M \neq 0\)). When direct substitution yields one of the seven <strong>indeterminate forms</strong>—\(\frac{0}{0}\), \(\frac{\infty}{\infty}\), \(0 \times \infty\), \(\infty - \infty\), \(1^\infty\), \(0^0\), or \(\infty^0\)—further simplification is required.</p>
+
+      <div class="formula-box">
+        <strong>Standard Limits (with \(x\) in radians):</strong>
+        \[
+          \lim_{x \to 0} \frac{\sin x}{x} = 1, \qquad \lim_{x \to 0} \frac{\tan x}{x} = 1, \qquad \lim_{x \to 0} \frac{1 - \cos x}{x^2} = \frac{1}{2}
+        \]
+        \[
+          \lim_{x \to 0} \frac{e^x - 1}{x} = 1, \qquad \lim_{x \to 0} \frac{a^x - 1}{x} = \ln a \; (a &gt; 0), \qquad \lim_{x \to 0} \frac{\ln(1 + x)}{x} = 1
+        \]
+        \[
+          \lim_{x \to 0} (1 + x)^{1/x} = e, \qquad \lim_{x \to \infty} \left(1 + \frac{1}{x}\right)^x = e
+        \]
+      </div>
+
+      <h3>Key Evaluation Methods</h3>
+      <ul>
+        <li><strong>Factorization &amp; Rationalization:</strong> Cancel common zero-producing factors or multiply by conjugates for radical expressions.</li>
+        <li><strong>Sandwich (Squeeze) Theorem:</strong> If \(g(x) \le f(x) \le h(x)\) near \(x = a\) and \(\lim_{x \to a} g(x) = \lim_{x \to a} h(x) = L\), then \(\lim_{x \to a} f(x) = L\).</li>
+        <li><strong>\(1^\infty\) Form Formula:</strong> If \(\lim_{x \to a} f(x) = 1\) and \(\lim_{x \to a} g(x) = \infty\), then
+          \[
+            \lim_{x \to a} [f(x)]^{g(x)} = e^{\lim_{x \to a} g(x)\,[f(x) - 1]}
+          \]
+          provided the exponent limit exists.
+        </li>
+        <li><strong>L'Hôpital's Rule:</strong> For \(\frac{0}{0}\) or \(\frac{\infty}{\infty}\) forms where \(f\) and \(g\) are differentiable near \(a\) with \(g'(x) \neq 0\), \(\lim_{x \to a} \frac{f(x)}{g(x)} = \lim_{x \to a} \frac{f'(x)}{g'(x)}\) if the latter limit exists.</li>
+      </ul>
+      <div class="note-box">
+        <strong>Caution:</strong> Do not apply L'Hôpital's rule unless the form is strictly \(\frac{0}{0}\) or \(\frac{\infty}{\infty}\). Also verify that \(f'(x)/g'(x)\) actually approaches a limit.
+      </div>
+    </article>
+
+    <article class="lang-card hi" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="hindi" data-syllabus-items="4">
+      <span class="lang-tag hi">हिन्दी</span>
+      <h3>सीमा का अस्तित्व</h3>
+      <p>कथन \(\lim_{x \to a} f(x) = L\) का अर्थ है कि जैसे-जैसे \(x\) दोनों में से किसी भी ओर से \(a\) की ओर अग्रसर होता है (बिना आवश्यक रूप से \(a\) के बराबर हुए), \(f(x)\) परिमित वास्तविक संख्या \(L\) की ओर अग्रसर होता है।</p>
+      <ul>
+        <li><strong>वाम-पक्ष सीमा (LHL):</strong> \(\lim_{x \to a^-} f(x) = \lim_{h \to 0^+} f(a - h)\)</li>
+        <li><strong>दक्षिण-पक्ष सीमा (RHL):</strong> \(\lim_{x \to a^+} f(x) = \lim_{h \to 0^+} f(a + h)\)</li>
+      </ul>
+      <p>सीमा का अस्तित्व तभी होता है जब LHL और RHL दोनों का अस्तित्व हो, दोनों परिमित हों, तथा \(\lim_{x \to a^-} f(x) = \lim_{x \to a^+} f(x) = L\) हो।</p>
+
+      <h3>सीमाओं का बीजगणित और अनिर्धार्य रूप</h3>
+      <p>यदि \(\lim_{x \to a} f(x) = L\) और \(\lim_{x \to a} g(x) = M\) (दोनों परिमित) हों, तो सीमा योग, अंतर, गुणनफल और भागफल (जब \(M \neq 0\)) पर वितरित होती है। जब प्रत्यक्ष प्रतिस्थापन से सात <strong>अनिर्धार्य रूपों</strong>—\(\frac{0}{0}\), \(\frac{\infty}{\infty}\), \(0 \times \infty\), \(\infty - \infty\), \(1^\infty\), \(0^0\), या \(\infty^0\)—में से कोई प्राप्त हो, तो आगे सरलीकरण आवश्यक होता है।</p>
+
+      <div class="formula-box">
+        <strong>मानक सीमाएँ (जहाँ \(x\) रेडियन में है):</strong>
+        \[
+          \lim_{x \to 0} \frac{\sin x}{x} = 1, \qquad \lim_{x \to 0} \frac{\tan x}{x} = 1, \qquad \lim_{x \to 0} \frac{1 - \cos x}{x^2} = \frac{1}{2}
+        \]
+        \[
+          \lim_{x \to 0} \frac{e^x - 1}{x} = 1, \qquad \lim_{x \to 0} \frac{a^x - 1}{x} = \ln a \; (a &gt; 0), \qquad \lim_{x \to 0} \frac{\ln(1 + x)}{x} = 1
+        \]
+        \[
+          \lim_{x \to 0} (1 + x)^{1/x} = e, \qquad \lim_{x \to \infty} \left(1 + \frac{1}{x}\right)^x = e
+        \]
+      </div>
+
+      <h3>मूल्यांकन की प्रमुख विधियाँ</h3>
+      <ul>
+        <li><strong>गुणनखंडन और परिमेयीकरण:</strong> शून्य बनाने वाले उभयनिष्ठ गुणनखंडों को काटें या करणी (radical) व्यंजकों के लिए संयुग्मी से गुणा करें।</li>
+        <li><strong>सैंडविच प्रमेय:</strong> यदि \(x = a\) के समीप \(g(x) \le f(x) \le h(x)\) तथा \(\lim_{x \to a} g(x) = \lim_{x \to a} h(x) = L\), तो \(\lim_{x \to a} f(x) = L\)।</li>
+        <li><strong>\(1^\infty\) रूप का सूत्र:</strong> यदि \(\lim_{x \to a} f(x) = 1\) और \(\lim_{x \to a} g(x) = \infty\), तो
+          \[
+            \lim_{x \to a} [f(x)]^{g(x)} = e^{\lim_{x \to a} g(x)\,[f(x) - 1]}
+          \]
+          बशर्ते घातांक की सीमा का अस्तित्व हो।
+        </li>
+        <li><strong>लॉपीताल (L'Hôpital) नियम:</strong> \(\frac{0}{0}\) या \(\frac{\infty}{\infty}\) रूपों के लिए, जहाँ \(f\) और \(g\), \(a\) के समीप अवकलनीय हैं और \(g'(x) \neq 0\), तो \(\lim_{x \to a} \frac{f(x)}{g(x)} = \lim_{x \to a} \frac{f'(x)}{g'(x)}\) यदि बाद वाली सीमा का अस्तित्व हो।</li>
+      </ul>
+      <div class="note-box">
+        <strong>सावधानी:</strong> जब तक रूप स्पष्टतः \(\frac{0}{0}\) या \(\frac{\infty}{\infty}\) न हो, लॉपीताल नियम का प्रयोग न करें। यह भी जाँचें कि \(f'(x)/g'(x)\) वास्तव में किसी सीमा की ओर अग्रसर है या नहीं।
+      </div>
+    </article>
+  </section>
+
+  <!-- CONCEPT 5 -->
+  <section>
+    <h2>5. Continuity and Differentiability / सांतत्य और अवकलनीयता</h2>
+
+    <article class="lang-card" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="lang-tag en">English</span>
+      <h3>Continuity at a Point and on an Interval</h3>
+      <p>A function \(f\) is <strong>continuous at \(x = a\)</strong> if all three conditions hold:</p>
+      <ol>
+        <li>\(f(a)\) is defined (finite).</li>
+        <li>\(\lim_{x \to a} f(x)\) exists (so \(\text{LHL} = \text{RHL}\), finite).</li>
+        <li>\(\lim_{x \to a^-} f(x) = \lim_{x \to a^+} f(x) = f(a)\).</li>
+      </ol>
+      <p>If any condition fails, \(f\) is discontinuous at \(a\):</p>
+      <ul>
+        <li><strong>Removable discontinuity:</strong> \(\lim_{x \to a} f(x)\) exists, but differs from \(f(a)\) (or \(f(a)\) is undefined).</li>
+        <li><strong>Jump discontinuity:</strong> LHL and RHL both exist finitely, but \(\text{LHL} \neq \text{RHL}\).</li>
+        <li><strong>Infinite / essential discontinuity:</strong> At least one one-sided limit is \(\pm \infty\) or fails to exist.</li>
+      </ul>
+      <p>A function is continuous on \([a, b]\) if it is continuous on \((a, b)\), right-continuous at \(a\) (\(\lim_{x \to a^+} f(x) = f(a)\)), and left-continuous at \(b\) (\(\lim_{x \to b^-} f(x) = f(b)\)).</p>
+
+      <figure class="diagram-figure">
+        <svg viewBox="0 0 520 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="520" height="210" fill="#F8FAFC" rx="6" />
+          <!-- Panel 1: Removable Discontinuity -->
+          <line x1="25" y1="165" x2="235" y2="165" stroke="#64748B" stroke-width="1.2" />
+          <line x1="60" y1="25" x2="60" y2="180" stroke="#64748B" stroke-width="1.2" />
+          <path d="M 45 140 Q 130 95 215 55" fill="none" stroke="#2563EB" stroke-width="2.5" />
+          <circle cx="130" cy="95" r="4.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" />
+          <circle cx="130" cy="52" r="4" fill="#DC2626" />
+          <line x1="130" y1="95" x2="130" y2="165" stroke="#94A3B8" stroke-dasharray="4,4" />
+          <text x="126" y="180" font-family="sans-serif" font-size="12" fill="#1E293B">a</text>
+          <text x="65" y="198" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Removable Discontinuity</text>
+
+          <!-- Panel 2: Jump Discontinuity -->
+          <line x1="280" y1="165" x2="495" y2="165" stroke="#64748B" stroke-width="1.2" />
+          <line x1="315" y1="25" x2="315" y2="180" stroke="#64748B" stroke-width="1.2" />
+          <path d="M 300 135 L 390 105" fill="none" stroke="#0D9488" stroke-width="2.5" />
+          <circle cx="390" cy="105" r="4.5" fill="#0D9488" />
+          <path d="M 390 60 L 475 45" fill="none" stroke="#0D9488" stroke-width="2.5" />
+          <circle cx="390" cy="60" r="4.5" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" />
+          <line x1="390" y1="60" x2="390" y2="165" stroke="#94A3B8" stroke-dasharray="4,4" />
+          <text x="386" y="180" font-family="sans-serif" font-size="12" fill="#1E293B">a</text>
+          <text x="332" y="198" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Jump Discontinuity</text>
+        </svg>
+        <figcaption class="diagram-caption">Figure 2: Removable discontinuity (limit exists but differs from \(f(a)\)) versus jump discontinuity (\(\text{LHL} \neq \text{RHL}\)).</figcaption>
+      </figure>
+
+      <h3>Differentiability at a Point</h3>
+      <p>A function \(f\) defined in an open interval containing \(a\) is <strong>differentiable at \(x = a\)</strong> if the limit</p>
+      \[
+        f'(a) = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h}
+      \]
+      <p>exists and is finite. Equivalently, the Left-Hand Derivative (LHD) and Right-Hand Derivative (RHD) must both exist finitely and be equal:</p>
+      \[
+        \text{LHD} = f'(a^-) = \lim_{h \to 0^+} \frac{f(a - h) - f(a)}{-h}, \qquad \text{RHD} = f'(a^+) = \lim_{h \to 0^+} \frac{f(a + h) - f(a)}{h}
+      \]
+      <p>Geometrically, differentiability at \(a\) means the secant line through \((a, f(a))\) and \((a+h, f(a+h))\) approaches a unique non-vertical tangent line as \(h \to 0\).</p>
+
+      <div class="formula-box">
+        <strong>Fundamental Relation:</strong>
+        <ul>
+          <li>If \(f\) is differentiable at \(x = a\), then \(f\) is necessarily continuous at \(x = a\).</li>
+          <li>The converse is false: \(f(x) = |x|\) is continuous at \(x = 0\), yet \(\text{LHD} = -1 \neq +1 = \text{RHD}\), so it is not differentiable at \(x = 0\) (sharp corner).</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="lang-card hi" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="hindi" data-syllabus-items="4">
+      <span class="lang-tag hi">हिन्दी</span>
+      <h3>एक बिंदु और अंतराल पर सांतत्य</h3>
+      <p>एक फलन \(f\), <strong>\(x = a\) पर संतत</strong> कहलाता है यदि निम्नलिखित तीनों शर्तें पूरी हों:</p>
+      <ol>
+        <li>\(f(a)\) परिभाषित (परिमित) हो।</li>
+        <li>\(\lim_{x \to a} f(x)\) का अस्तित्व हो (अर्थात् \(\text{LHL} = \text{RHL}\), परिमित)।</li>
+        <li>\(\lim_{x \to a^-} f(x) = \lim_{x \to a^+} f(x) = f(a)\)।</li>
+      </ol>
+      <p>यदि इनमें से कोई भी शर्त विफल हो, तो \(f\) बिंदु \(a\) पर असंतत होता है:</p>
+      <ul>
+        <li><strong>निराकरणीय असांतत्य:</strong> \(\lim_{x \to a} f(x)\) का अस्तित्व है, परंतु यह \(f(a)\) से भिन्न है (या \(f(a)\) अपरिभाषित है)।</li>
+        <li><strong>प्लुति असांतत्य:</strong> LHL और RHL दोनों परिमित रूप से विद्यमान हैं, परंतु \(\text{LHL} \neq \text{RHL}\)।</li>
+        <li><strong>अनंत / अनिवार्य असांतत्य:</strong> कम से कम एक एक-पक्षीय सीमा \(\pm \infty\) हो या अस्तित्व में न हो।</li>
+      </ul>
+      <p>कोई फलन \([a, b]\) पर संतत होता है यदि वह \((a, b)\) पर संतत हो, \(a\) पर दक्षिण-संतत (\(\lim_{x \to a^+} f(x) = f(a)\)) हो, और \(b\) पर वाम-संतत (\(\lim_{x \to b^-} f(x) = f(b)\)) हो।</p>
+
+      <figure class="diagram-figure">
+        <svg viewBox="0 0 520 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="520" height="210" fill="#F8FAFC" rx="6" />
+          <line x1="25" y1="165" x2="235" y2="165" stroke="#64748B" stroke-width="1.2" />
+          <line x1="60" y1="25" x2="60" y2="180" stroke="#64748B" stroke-width="1.2" />
+          <path d="M 45 140 Q 130 95 215 55" fill="none" stroke="#2563EB" stroke-width="2.5" />
+          <circle cx="130" cy="95" r="4.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" />
+          <circle cx="130" cy="52" r="4" fill="#DC2626" />
+          <line x1="130" y1="95" x2="130" y2="165" stroke="#94A3B8" stroke-dasharray="4,4" />
+          <text x="126" y="180" font-family="sans-serif" font-size="12" fill="#1E293B">a</text>
+          <text x="72" y="198" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">निराकरणीय असांतत्य</text>
+
+          <line x1="280" y1="165" x2="495" y2="165" stroke="#64748B" stroke-width="1.2" />
+          <line x1="315" y1="25" x2="315" y2="180" stroke="#64748B" stroke-width="1.2" />
+          <path d="M 300 135 L 390 105" fill="none" stroke="#0D9488" stroke-width="2.5" />
+          <circle cx="390" cy="105" r="4.5" fill="#0D9488" />
+          <path d="M 390 60 L 475 45" fill="none" stroke="#0D9488" stroke-width="2.5" />
+          <circle cx="390" cy="60" r="4.5" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" />
+          <line x1="390" y1="60" x2="390" y2="165" stroke="#94A3B8" stroke-dasharray="4,4" />
+          <text x="386" y="180" font-family="sans-serif" font-size="12" fill="#1E293B">a</text>
+          <text x="346" y="198" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">प्लुति असांतत्य</text>
+        </svg>
+        <figcaption class="diagram-caption">चित्र 2: निराकरणीय असांतत्य (सीमा विद्यमान है परंतु \(f(a)\) से भिन्न है) बनाम प्लुति असांतत्य (\(\text{LHL} \neq \text{RHL}\))।</figcaption>
+      </figure>
+
+      <h3>एक बिंदु पर अवकलनीयता</h3>
+      <p>बिंदु \(a\) को समाहित करने वाले किसी विवृत अंतराल में परिभाषित फलन \(f\), <strong>\(x = a\) पर अवकलनीय</strong> होता है यदि सीमा</p>
+      \[
+        f'(a) = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h}
+      \]
+      <p>का अस्तित्व हो और वह परिमित हो। समतुल्य रूप से, वाम-पक्ष अवकलज (LHD) और दक्षिण-पक्ष अवकलज (RHD) दोनों का परिमित रूप से अस्तित्व होना और बराबर होना आवश्यक है:</p>
+      \[
+        \text{LHD} = f'(a^-) = \lim_{h \to 0^+} \frac{f(a - h) - f(a)}{-h}, \qquad \text{RHD} = f'(a^+) = \lim_{h \to 0^+} \frac{f(a + h) - f(a)}{h}
+      \]
+      <p>ज्यामितीय रूप से, \(a\) पर अवकलनीयता का अर्थ है कि \((a, f(a))\) और \((a+h, f(a+h))\) से गुजरने वाली छेदक रेखा \(h \to 0\) पर एक अद्वितीय अ-ऊर्ध्वाधर स्पर्श रेखा की ओर अग्रसर होती है।</p>
+
+      <div class="formula-box">
+        <strong>मूलभूत संबंध:</strong>
+        <ul>
+          <li>यदि \(f\), \(x = a\) पर अवकलनीय है, तो \(f\) अनिवार्यतः \(x = a\) पर संतत होता है।</li>
+          <li>इसका विलोम असत्य है: \(f(x) = |x|\) बिंदु \(x = 0\) पर संतत है, फिर भी \(\text{LHD} = -1 \neq +1 = \text{RHD}\), अतः यह \(x = 0\) पर अवकलनीय नहीं है (तीक्ष्ण कोना)।</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <!-- CONCEPT 6 -->
+  <section>
+    <h2>6. Fundamental Rules of Differentiation / अवकलन के मूलभूत नियम</h2>
+
+    <article class="lang-card" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="english" data-syllabus-items="5">
+      <span class="lang-tag en">English</span>
+      <p>If \(u(x)\) and \(v(x)\) are differentiable functions at \(x\), and \(c, k \in \mathbb{R}\) are constants, the following rules hold:</p>
+      <div class="formula-box">
+        <ul>
+          <li><strong>Constant &amp; Power Rule:</strong> \(\frac{d}{dx}(c) = 0\), and \(\frac{d}{dx}(x^n) = n x^{n-1}\) for \(n \in \mathbb{R}\) (on the appropriate domain).</li>
+          <li><strong>Sum and Difference (Linearity):</strong> \(\frac{d}{dx}[a\,u(x) \pm b\,v(x)] = a\,u'(x) \pm b\,v'(x)\).</li>
+          <li><strong>Product Rule:</strong> \(\frac{d}{dx}[u(x) v(x)] = u'(x) v(x) + u(x) v'(x)\).<br>
+          For three functions: \((uvw)' = u'vw + uv'w + uvw'\).</li>
+          <li><strong>Quotient Rule:</strong> For \(v(x) \neq 0\),
+            \[
+              \frac{d}{dx}\left(\frac{u(x)}{v(x)}\right) = \frac{u'(x) v(x) - u(x) v'(x)}{[v(x)]^2}
+            \]
+          </li>
+        </ul>
+      </div>
+      <div class="note-box">
+        <strong>Common Error:</strong> The derivative of a product is <em>not</em> \(u'(x) v'(x)\), and the derivative of a quotient is <em>not</em> \(u'(x) / v'(x)\). Also pay strict attention to the minus sign order in the quotient rule: numerator derivative comes first!
+      </div>
+    </article>
+
+    <article class="lang-card hi" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="hindi" data-syllabus-items="5">
+      <span class="lang-tag hi">हिन्दी</span>
+      <p>यदि \(u(x)\) और \(v(x)\) बिंदु \(x\) पर अवकलनीय फलन हैं तथा \(c, k \in \mathbb{R}\) अचर हैं, तो निम्नलिखित नियम लागू होते हैं:</p>
+      <div class="formula-box">
+        <ul>
+          <li><strong>अचर और घात नियम:</strong> \(\frac{d}{dx}(c) = 0\), तथा \(n \in \mathbb{R}\) के लिए \(\frac{d}{dx}(x^n) = n x^{n-1}\) (उपयुक्त प्रांत पर)।</li>
+          <li><strong>योग और अंतर नियम (रैखिकता):</strong> \(\frac{d}{dx}[a\,u(x) \pm b\,v(x)] = a\,u'(x) \pm b\,v'(x)\)।</li>
+          <li><strong>गुणनफल नियम:</strong> \(\frac{d}{dx}[u(x) v(x)] = u'(x) v(x) + u(x) v'(x)\)।<br>
+          तीन फलनों के लिए: \((uvw)' = u'vw + uv'w + uvw'\)।</li>
+          <li><strong>भागफल नियम:</strong> \(v(x) \neq 0\) के लिए,
+            \[
+              \frac{d}{dx}\left(\frac{u(x)}{v(x)}\right) = \frac{u'(x) v(x) - u(x) v'(x)}{[v(x)]^2}
+            \]
+          </li>
+        </ul>
+      </div>
+      <div class="note-box">
+        <strong>सामान्य त्रुटि:</strong> गुणनफल का अवकलज \(u'(x) v'(x)\) <em>नहीं</em> होता, और भागफल का अवकलज \(u'(x) / v'(x)\) <em>नहीं</em> होता। भागफल नियम में ऋण चिह्न के क्रम पर विशेष ध्यान दें: अंश का अवकलज पहले आता है!
+      </div>
+    </article>
+  </section>
+
+  <!-- CONCEPT 7 -->
+  <section>
+    <h2>7. Derivatives of Standard, Composite, and Implicit Functions / मानक, संयुक्त और अस्पष्ट फलनों के अवकलज</h2>
+
+    <article class="lang-card" data-tutorial-kind="concept" data-tutorial-id="c7" data-tutorial-language="english" data-syllabus-items="6">
+      <span class="lang-tag en">English</span>
+      <h3>Standard Derivatives</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Function \(f(x)\)</th>
+            <th>Derivative \(f'(x)\)</th>
+            <th>Function \(f(x)\)</th>
+            <th>Derivative \(f'(x)\)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>\(\sin x\)</td><td>\(\cos x\)</td><td>\(\sin^{-1} x\) (\(|x| &lt; 1\))</td><td>\(\frac{1}{\sqrt{1 - x^2}}\)</td></tr>
+          <tr><td>\(\cos x\)</td><td>\(-\sin x\)</td><td>\(\cos^{-1} x\) (\(|x| &lt; 1\))</td><td>\(-\frac{1}{\sqrt{1 - x^2}}\)</td></tr>
+          <tr><td>\(\tan x\)</td><td>\(\sec^2 x\)</td><td>\(\tan^{-1} x\) (\(x \in \mathbb{R}\))</td><td>\(\frac{1}{1 + x^2}\)</td></tr>
+          <tr><td>\(\cot x\)</td><td>\(-\csc^2 x\)</td><td>\(\cot^{-1} x\) (\(x \in \mathbb{R}\))</td><td>\(-\frac{1}{1 + x^2}\)</td></tr>
+          <tr><td>\(\sec x\)</td><td>\(\sec x \tan x\)</td><td>\(\sec^{-1} x\) (\(|x| &gt; 1\))</td><td>\(\frac{1}{|x|\sqrt{x^2 - 1}}\)</td></tr>
+          <tr><td>\(\csc x\)</td><td>\(-\csc x \cot x\)</td><td>\(\csc^{-1} x\) (\(|x| &gt; 1\))</td><td>\(-\frac{1}{|x|\sqrt{x^2 - 1}}\)</td></tr>
+          <tr><td>\(e^x\)</td><td>\(e^x\)</td><td>\(\ln |x|\) (\(x \neq 0\))</td><td>\(\frac{1}{x}\)</td></tr>
+          <tr><td>\(a^x\) (\(a &gt; 0\))</td><td>\(a^x \ln a\)</td><td>\(\log_a x\) (\(x &gt; 0\))</td><td>\(\frac{1}{x \ln a}\)</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Chain Rule, Logarithmic Differentiation, and Implicit Differentiation</h3>
+      <ul>
+        <li><strong>Chain Rule (Composite Functions):</strong> If \(y = f(u)\) and \(u = g(x)\) are differentiable, then
+          \[
+            \frac{dy}{dx} = f'(g(x)) \cdot g'(x)
+          \]
+        </li>
+        <li><strong>Logarithmic Differentiation:</strong> For \(y = [f(x)]^{g(x)}\) with \(f(x) &gt; 0\), take natural logarithms first: \(\ln y = g(x) \ln f(x)\), then differentiate implicitly:
+          \[
+            \frac{1}{y}\frac{dy}{dx} = g'(x)\ln f(x) + g(x)\frac{f'(x)}{f(x)}
+          \]
+        </li>
+        <li><strong>Implicit Differentiation:</strong> When \(x\) and \(y\) satisfy \(F(x, y) = 0\), differentiate both sides with respect to \(x\), applying the chain rule \(\frac{d}{dx}[h(y)] = h'(y)\frac{dy}{dx}\), and solve for \(\frac{dy}{dx}\).</li>
+      </ul>
+      <div class="note-box">
+        <strong>JEE Main Alert:</strong> Notice \(|x|\) in \(\frac{d}{dx}(\sec^{-1} x) = \frac{1}{|x|\sqrt{x^2 - 1}}\). For \(x &lt; -1\), \(|x| = -x\), so the derivative remains positive!
+      </div>
+    </article>
+
+    <article class="lang-card hi" data-tutorial-kind="concept" data-tutorial-id="c7" data-tutorial-language="hindi" data-syllabus-items="6">
+      <span class="lang-tag hi">हिन्दी</span>
+      <h3>मानक अवकलज</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>फलन \(f(x)\)</th>
+            <th>अवकलज \(f'(x)\)</th>
+            <th>फलन \(f(x)\)</th>
+            <th>अवकलज \(f'(x)\)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>\(\sin x\)</td><td>\(\cos x\)</td><td>\(\sin^{-1} x\) (\(|x| &lt; 1\))</td><td>\(\frac{1}{\sqrt{1 - x^2}}\)</td></tr>
+          <tr><td>\(\cos x\)</td><td>\(-\sin x\)</td><td>\(\cos^{-1} x\) (\(|x| &lt; 1\))</td><td>\(-\frac{1}{\sqrt{1 - x^2}}\)</td></tr>
+          <tr><td>\(\tan x\)</td><td>\(\sec^2 x\)</td><td>\(\tan^{-1} x\) (\(x \in \mathbb{R}\))</td><td>\(\frac{1}{1 + x^2}\)</td></tr>
+          <tr><td>\(\cot x\)</td><td>\(-\csc^2 x\)</td><td>\(\cot^{-1} x\) (\(x \in \mathbb{R}\))</td><td>\(-\frac{1}{1 + x^2}\)</td></tr>
+          <tr><td>\(\sec x\)</td><td>\(\sec x \tan x\)</td><td>\(\sec^{-1} x\) (\(|x| &gt; 1\))</td><td>\(\frac{1}{|x|\sqrt{x^2 - 1}}\)</td></tr>
+          <tr><td>\(\csc x\)</td><td>\(-\csc x \cot x\)</td><td>\(\csc^{-1} x\) (\(|x| &gt; 1\))</td><td>\(-\frac{1}{|x|\sqrt{x^2 - 1}}\)</td></tr>
+          <tr><td>\(e^x\)</td><td>\(e^x\)</td><td>\(\ln |x|\) (\(x \neq 0\))</td><td>\(\frac{1}{x}\)</td></tr>
+          <tr><td>\(a^x\) (\(a &gt; 0\))</td><td>\(a^x \ln a\)</td><td>\(\log_a x\) (\(x &gt; 0\))</td><td>\(\frac{1}{x \ln a}\)</td></tr>
+        </tbody>
+      </table>
+
+      <h3>श्रृंखला नियम, लघुगणकीय अवकलन और अस्पष्ट अवकलन</h3>
+      <ul>
+        <li><strong>श्रृंखला नियम (संयुक्त फलन):</strong> यदि \(y = f(u)\) और \(u = g(x)\) अवकलनीय हैं, तो
+          \[
+            \frac{dy}{dx} = f'(g(x)) \cdot g'(x)
+          \]
+        </li>
+        <li><strong>लघुगणकीय अवकलन:</strong> \(y = [f(x)]^{g(x)}\) (जहाँ \(f(x) &gt; 0\)) के लिए पहले प्राकृतिक लघुगणक लें: \(\ln y = g(x) \ln f(x)\), फिर अस्पष्ट अवकलन करें:
+          \[
+            \frac{1}{y}\frac{dy}{dx} = g'(x)\ln f(x) + g(x)\frac{f'(x)}{f(x)}
+          \]
+        </li>
+        <li><strong>अस्पष्ट अवकलन:</strong> जब \(x\) और \(y\) समीकरण \(F(x, y) = 0\) को संतुष्ट करते हैं, तो दोनों पक्षों का \(x\) के सापेक्ष अवकलन करें (जहाँ \(\frac{d}{dx}[h(y)] = h'(y)\frac{dy}{dx}\) का प्रयोग होगा) और \(\frac{dy}{dx}\) का मान निकालें।</li>
+      </ul>
+      <div class="note-box">
+        <strong>JEE Main सतर्कता:</strong> \(\frac{d}{dx}(\sec^{-1} x) = \frac{1}{|x|\sqrt{x^2 - 1}}\) में \(|x|\) पर ध्यान दें। \(x &lt; -1\) के लिए \(|x| = -x\) होता है, जिससे अवकलज धनात्मक ही रहता है!
+      </div>
+    </article>
+  </section>
+
+  <!-- CONCEPT 8 -->
+  <section>
+    <h2>8. Second-Order Derivatives / द्वितीय कोटि के अवकलज</h2>
+
+    <article class="lang-card" data-tutorial-kind="concept" data-tutorial-id="c8" data-tutorial-language="english" data-syllabus-items="7">
+      <span class="lang-tag en">English</span>
+      <p>If \(y = f(x)\) is differentiable and its first derivative \(f'(x)\) is itself differentiable, the derivative of \(f'(x)\) is called the <strong>second-order derivative</strong> of \(f\) with respect to \(x\):</p>
+      \[
+        f''(x) = \frac{d^2 y}{dx^2} = \frac{d}{dx}\left(\frac{dy}{dx}\right) = y'' = y_2
+      \]
+      <h3>Parametric and Implicit Second Derivatives</h3>
+      <ul>
+        <li><strong>Parametric Form:</strong> If \(x = \phi(t)\) and \(y = \psi(t)\) with \(\phi'(t) \neq 0\), then \(\frac{dy}{dx} = \frac{\psi'(t)}{\phi'(t)}\). Differentiating with respect to \(x\) using the chain rule gives:
+          \[
+            \frac{d^2 y}{dx^2} = \frac{d}{dt}\left(\frac{dy}{dx}\right) \cdot \frac{dt}{dx} = \frac{\frac{d}{dt}\left(\frac{dy}{dx}\right)}{\frac{dx}{dt}}
+          \]
+        </li>
+        <li><strong>Differential Identities:</strong> When proving relations involving \(y''\), it is often cleaner to clear square roots or denominators after finding \(y'\) before differentiating a second time.</li>
+      </ul>
+      <div class="note-box">
+        <strong>Crucial Warning:</strong> In parametric form, \(\frac{d^2 y}{dx^2}\) is <strong>not</strong> equal to \(\frac{d^2 y / dt^2}{d^2 x / dt^2}\). Always divide \(\frac{d}{dt}(dy/dx)\) by \(\frac{dx}{dt}\).
+      </div>
+    </article>
+
+    <article class="lang-card hi" data-tutorial-kind="concept" data-tutorial-id="c8" data-tutorial-language="hindi" data-syllabus-items="7">
+      <span class="lang-tag hi">हिन्दी</span>
+      <p>यदि \(y = f(x)\) अवकलनीय है और इसका प्रथम अवकलज \(f'(x)\) स्वयं अवकलनीय है, तो \(f'(x)\) के अवकलज को \(x\) के सापेक्ष \(f\) का <strong>द्वितीय कोटि का अवकलज</strong> कहा जाता है:</p>
+      \[
+        f''(x) = \frac{d^2 y}{dx^2} = \frac{d}{dx}\left(\frac{dy}{dx}\right) = y'' = y_2
+      \]
+      <h3>प्राचलिक और अस्पष्ट द्वितीय अवकलज</h3>
+      <ul>
+        <li><strong>प्राचलिक रूप:</strong> यदि \(x = \phi(t)\) और \(y = \psi(t)\) जहाँ \(\phi'(t) \neq 0\), तो \(\frac{dy}{dx} = \frac{\psi'(t)}{\phi'(t)}\)। श्रृंखला नियम से \(x\) के सापेक्ष अवकलन करने पर:
+          \[
+            \frac{d^2 y}{dx^2} = \frac{d}{dt}\left(\frac{dy}{dx}\right) \cdot \frac{dt}{dx} = \frac{\frac{d}{dt}\left(\frac{dy}{dx}\right)}{\frac{dx}{dt}}
+          \]
+        </li>
+        <li><strong>अवकल सर्वसमिकाएँ:</strong> \(y''\) से संबंधित संबंध सिद्ध करते समय, द्वितीय अवकलन करने से पहले \(y'\) में आए वर्गमूल या हर को हटाना अक्सर अधिक सरल होता है।</li>
+      </ul>
+      <div class="note-box">
+        <strong>महत्वपूर्ण चेतावनी:</strong> प्राचलिक रूप में, \(\frac{d^2 y}{dx^2}\) का मान \(\frac{d^2 y / dt^2}{d^2 x / dt^2}\) के बराबर <strong>नहीं</strong> होता है। सदैव \(\frac{d}{dt}(dy/dx)\) को \(\frac{dx}{dt}\) से भाग दें।
+      </div>
+    </article>
+  </section>
+
+  <!-- WORKED EXAMPLES -->
+  <section>
+    <h2>Worked Examples / हल किए गए उदाहरण</h2>
+
+    <!-- Example 1 -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="english">
+      <span class="lang-tag en">English</span>
+      <h3>Example 1: Finding the Domain of a Function with Radical and Logarithm</h3>
+      <p><strong>Problem:</strong> Find the domain of the real-valued function \(f(x) = \frac{\sqrt{9 - x^2}}{\ln(x + 2)}\).</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li>For the square root in the numerator to be real: \(9 - x^2 \ge 0 \implies x^2 \le 9 \implies x \in [-3, 3]\).</li>
+        <li>For the logarithm in the denominator to be defined: \(x + 2 &gt; 0 \implies x &gt; -2\).</li>
+        <li>For the denominator to be non-zero: \(\ln(x + 2) \neq 0 \implies x + 2 \neq 1 \implies x \neq -1\).</li>
+      </ol>
+      <p>Taking the intersection of all three conditions gives the domain: \((-2, -1) \cup (-1, 3]\).</p>
+    </article>
+
+    <article class="example-card hi" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="hindi">
+      <span class="lang-tag hi">हिन्दी</span>
+      <h3>उदाहरण 1: करणी और लघुगणक वाले फलन का प्रांत ज्ञात करना</h3>
+      <p><strong>प्रश्न:</strong> वास्तविक मान फलन \(f(x) = \frac{\sqrt{9 - x^2}}{\ln(x + 2)}\) का प्रांत ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <ol>
+        <li>अंश में वर्गमूल के वास्तविक होने के लिए: \(9 - x^2 \ge 0 \implies x^2 \le 9 \implies x \in [-3, 3]\)।</li>
+        <li>हर में लघुगणक के परिभाषित होने के लिए: \(x + 2 &gt; 0 \implies x &gt; -2\)।</li>
+        <li>हर के शून्येतर होने के लिए: \(\ln(x + 2) \neq 0 \implies x + 2 \neq 1 \implies x \neq -1\)।</li>
+      </ol>
+      <p>तीनों शर्तों का सर्वनिष्ठ (intersection) लेने पर प्रांत प्राप्त होता है: \((-2, -1) \cup (-1, 3]\)।</p>
+    </article>
+
+    <!-- Example 2 -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="english">
+      <span class="lang-tag en">English</span>
+      <h3>Example 2: Finding the Inverse of a Rational Function</h3>
+      <p><strong>Problem:</strong> Let \(f: \mathbb{R} \setminus \{3\} \to \mathbb{R} \setminus \{2\}\) be defined by \(f(x) = \frac{2x + 1}{x - 3}\). Show that \(f\) is invertible and find \(f^{-1}(x)\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Set \(y = \frac{2x + 1}{x - 3}\) with \(x \neq 3\). Solving for \(x\) in terms of \(y\):</p>
+      \[
+        y(x - 3) = 2x + 1 \implies xy - 3y = 2x + 1 \implies x(y - 2) = 3y + 1
+      \]
+      <p>For every \(y \in \mathbb{R} \setminus \{2\}\), we obtain a unique \(x = \frac{3y + 1}{y - 2}\). Also, \(\frac{3y + 1}{y - 2} = 3\) would imply \(3y + 1 = 3y - 6\), which is impossible, so \(x \neq 3\). Hence \(f\) is bijective, and replacing \(y\) with \(x\) gives:</p>
+      \[
+        f^{-1}(x) = \frac{3x + 1}{x - 2}, \qquad x \in \mathbb{R} \setminus \{2\}
+      \]
+    </article>
+
+    <article class="example-card hi" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="hindi">
+      <span class="lang-tag hi">हिन्दी</span>
+      <h3>उदाहरण 2: एक परिमेय फलन का प्रतिलोम ज्ञात करना</h3>
+      <p><strong>प्रश्न:</strong> मान लीजिए \(f: \mathbb{R} \setminus \{3\} \to \mathbb{R} \setminus \{2\}\), \(f(x) = \frac{2x + 1}{x - 3}\) द्वारा परिभाषित है। दर्शाइए कि \(f\) व्युत्क्रमणीय है तथा \(f^{-1}(x)\) ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>\(x \neq 3\) के लिए \(y = \frac{2x + 1}{x - 3}\) रखिए। \(x\) को \(y\) के पदों में हल करने पर:</p>
+      \[
+        y(x - 3) = 2x + 1 \implies xy - 3y = 2x + 1 \implies x(y - 2) = 3y + 1
+      \]
+      <p>प्रत्येक \(y \in \mathbb{R} \setminus \{2\}\) के लिए एक अद्वितीय \(x = \frac{3y + 1}{y - 2}\) प्राप्त होता है। साथ ही, \(\frac{3y + 1}{y - 2} = 3\) से \(3y + 1 = 3y - 6\) प्राप्त होगा जो असंभव है, अतः \(x \neq 3\)। इसलिए \(f\) एकैकी आच्छादक है, और \(y\) को \(x\) से प्रतिस्थापित करने पर:</p>
+      \[
+        f^{-1}(x) = \frac{3x + 1}{x - 2}, \qquad x \in \mathbb{R} \setminus \{2\}
+      \]
+    </article>
+
+    <!-- Example 3 -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="english">
+      <span class="lang-tag en">English</span>
+      <h3>Example 3: Evaluating a \(1^\infty\) Indeterminate Limit</h3>
+      <p><strong>Problem:</strong> Evaluate \(L = \lim_{x \to 0} (\cos x)^{1/x^2}\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>As \(x \to 0\), \(\cos x \to 1\) and \(\frac{1}{x^2} \to \infty\), so the limit has the \(1^\infty\) indeterminate form. Applying the \(1^\infty\) formula with \(f(x) = \cos x\) and \(g(x) = \frac{1}{x^2}\):</p>
+      \[
+        L = \exp\left(\lim_{x \to 0} \frac{1}{x^2}(\cos x - 1)\right) = \exp\left(-\lim_{x \to 0} \frac{1 - \cos x}{x^2}\right)
+      \]
+      <p>Using the standard limit \(\lim_{x \to 0} \frac{1 - \cos x}{x^2} = \frac{1}{2}\), we obtain:</p>
+      \[
+        L = e^{-1/2} = \frac{1}{\sqrt{e}}
+      \]
+    </article>
+
+    <article class="example-card hi" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="hindi">
+      <span class="lang-tag hi">हिन्दी</span>
+      <h3>उदाहरण 3: \(1^\infty\) अनिर्धार्य रूप की सीमा का मूल्यांकन</h3>
+      <p><strong>प्रश्न:</strong> \(L = \lim_{x \to 0} (\cos x)^{1/x^2}\) का मान ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>जैसे-जैसे \(x \to 0\), \(\cos x \to 1\) और \(\frac{1}{x^2} \to \infty\), अतः सीमा \(1^\infty\) अनिर्धार्य रूप में है। \(f(x) = \cos x\) और \(g(x) = \frac{1}{x^2}\) के साथ \(1^\infty\) सूत्र लगाने पर:</p>
+      \[
+        L = \exp\left(\lim_{x \to 0} \frac{1}{x^2}(\cos x - 1)\right) = \exp\left(-\lim_{x \to 0} \frac{1 - \cos x}{x^2}\right)
+      \]
+      <p>मानक सीमा \(\lim_{x \to 0} \frac{1 - \cos x}{x^2} = \frac{1}{2}\) का उपयोग करने पर प्राप्त होता है:</p>
+      \[
+        L = e^{-1/2} = \frac{1}{\sqrt{e}}
+      \]
+    </article>
+
+    <!-- Example 4 -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="english">
+      <span class="lang-tag en">English</span>
+      <h3>Example 4: Continuity and Differentiability of a Piecewise Function</h3>
+      <p><strong>Problem:</strong> Find the real constants \(a\) and \(b\) such that the function</p>
+      \[
+        f(x) = \begin{cases} ax + b, &amp; x \le 1 \\ x^2 + 2, &amp; x &gt; 1 \end{cases}
+      \]
+      <p>is differentiable at \(x = 1\).</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li><strong>Continuity at \(x = 1\):</strong> Differentiability implies continuity, so \(\text{LHL} = \text{RHL} = f(1)\):
+          \[
+            a(1) + b = \lim_{x \to 1^+} (x^2 + 2) = 3 \implies a + b = 3
+          \]
+        </li>
+        <li><strong>Differentiability at \(x = 1\):</strong> Equate LHD and RHD:
+          \[
+            f'(1^-) = \lim_{h \to 0^+} \frac{[a(1 - h) + b] - (a + b)}{-h} = a
+          \]
+          \[
+            f'(1^+) = \lim_{h \to 0^+} \frac{[(1 + h)^2 + 2] - 3}{h} = \lim_{h \to 0^+} (2 + h) = 2
+          \]
+          Setting \(f'(1^-) = f'(1^+)\) gives \(a = 2\). Substituting into \(a + b = 3\) yields \(b = 1\).
+        </li>
+      </ol>
+    </article>
+
+    <article class="example-card hi" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="hindi">
+      <span class="lang-tag hi">हिन्दी</span>
+      <h3>उदाहरण 4: खंडशः फलन का सांतत्य और अवकलनीयता</h3>
+      <p><strong>प्रश्न:</strong> वास्तविक अचर \(a\) और \(b\) ज्ञात कीजिए ताकि फलन</p>
+      \[
+        f(x) = \begin{cases} ax + b, &amp; x \le 1 \\ x^2 + 2, &amp; x &gt; 1 \end{cases}
+      \]
+      <p>बिंदु \(x = 1\) पर अवकलनीय हो।</p>
+      <p><strong>हल:</strong></p>
+      <ol>
+        <li><strong>\(x = 1\) पर सांतत्य:</strong> अवकलनीयता से सांतत्य प्राप्त होता है, अतः \(\text{LHL} = \text{RHL} = f(1)\):
+          \[
+            a(1) + b = \lim_{x \to 1^+} (x^2 + 2) = 3 \implies a + b = 3
+          \]
+        </li>
+        <li><strong>\(x = 1\) पर अवकलनीयता:</strong> LHD और RHD को बराबर करने पर:
+          \[
+            f'(1^-) = \lim_{h \to 0^+} \frac{[a(1 - h) + b] - (a + b)}{-h} = a
+          \]
+          \[
+            f'(1^+) = \lim_{h \to 0^+} \frac{[(1 + h)^2 + 2] - 3}{h} = \lim_{h \to 0^+} (2 + h) = 2
+          \]
+          \(f'(1^-) = f'(1^+)\) रखने पर \(a = 2\) प्राप्त होता है। \(a + b = 3\) में रखने पर \(b = 1\) मिलता है।
+        </li>
+      </ol>
+    </article>
+
+    <!-- Example 5 -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="english">
+      <span class="lang-tag en">English</span>
+      <h3>Example 5: Applying Product and Quotient Rules</h3>
+      <p><strong>Problem:</strong> Differentiate \(y = \frac{x^3 \sin x}{1 + \cos x}\) with respect to \(x\) (where \(1 + \cos x \neq 0\)).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Let \(u = x^3 \sin x\) and \(v = 1 + \cos x\). By the product rule:</p>
+      \[
+        u' = 3x^2 \sin x + x^3 \cos x, \qquad v' = -\sin x
+      \]
+      <p>Applying the quotient rule \(\frac{dy}{dx} = \frac{u'v - uv'}{v^2}\):</p>
+      \[
+        \frac{dy}{dx} = \frac{(3x^2 \sin x + x^3 \cos x)(1 + \cos x) - (x^3 \sin x)(-\sin x)}{(1 + \cos x)^2}
+      \]
+      <p>Expanding the second and third terms in the numerator using \(\cos^2 x + \sin^2 x = 1\):</p>
+      \[
+        x^3 \cos x (1 + \cos x) + x^3 \sin^2 x = x^3 (\cos x + \cos^2 x + \sin^2 x) = x^3 (1 + \cos x)
+      \]
+      <p>Factoring out \((1 + \cos x)\) and cancelling gives:</p>
+      \[
+        \frac{dy}{dx} = \frac{3x^2 \sin x + x^3}{1 + \cos x}
+      \]
+    </article>
+
+    <article class="example-card hi" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="hindi">
+      <span class="lang-tag hi">हिन्दी</span>
+      <h3>उदाहरण 5: गुणनफल और भागफल नियमों का अनुप्रयोग</h3>
+      <p><strong>प्रश्न:</strong> \(x\) के सापेक्ष \(y = \frac{x^3 \sin x}{1 + \cos x}\) का अवकलन कीजिए (जहाँ \(1 + \cos x \neq 0\))।</p>
+      <p><strong>हल:</strong></p>
+      <p>मान लीजिए \(u = x^3 \sin x\) और \(v = 1 + \cos x\)। गुणनफल नियम से:</p>
+      \[
+        u' = 3x^2 \sin x + x^3 \cos x, \qquad v' = -\sin x
+      \]
+      <p>भागफल नियम \(\frac{dy}{dx} = \frac{u'v - uv'}{v^2}\) लगाने पर:</p>
+      \[
+        \frac{dy}{dx} = \frac{(3x^2 \sin x + x^3 \cos x)(1 + \cos x) - (x^3 \sin x)(-\sin x)}{(1 + \cos x)^2}
+      \]
+      <p>\(\cos^2 x + \sin^2 x = 1\) का उपयोग करके अंश के पदों को सरल करने पर:</p>
+      \[
+        x^3 \cos x (1 + \cos x) + x^3 \sin^2 x = x^3 (\cos x + \cos^2 x + \sin^2 x) = x^3 (1 + \cos x)
+      \]
+      <p>\((1 + \cos x)\) को उभयनिष्ठ लेकर काटने पर प्राप्त होता है:</p>
+      \[
+        \frac{dy}{dx} = \frac{3x^2 \sin x + x^3}{1 + \cos x}
+      \]
+    </article>
+
+    <!-- Example 6 -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="english">
+      <span class="lang-tag en">English</span>
+      <h3>Example 6: Logarithmic Differentiation</h3>
+      <p><strong>Problem:</strong> Find \(\frac{dy}{dx}\) for \(y = (\sin x)^x\), where \(x \in (0, \pi)\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Since \(\sin x &gt; 0\) on \((0, \pi)\), take the natural logarithm on both sides:</p>
+      \[
+        \ln y = x \ln(\sin x)
+      \]
+      <p>Differentiating both sides with respect to \(x\) using the product and chain rules:</p>
+      \[
+        \frac{1}{y}\frac{dy}{dx} = 1 \cdot \ln(\sin x) + x \cdot \frac{\cos x}{\sin x} = \ln(\sin x) + x \cot x
+      \]
+      <p>Multiplying both sides by \(y = (\sin x)^x\):</p>
+      \[
+        \frac{dy}{dx} = (\sin x)^x \left[\ln(\sin x) + x \cot x\right]
+      \]
+    </article>
+
+    <article class="example-card hi" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="hindi">
+      <span class="lang-tag hi">हिन्दी</span>
+      <h3>उदाहरण 6: लघुगणकीय अवकलन</h3>
+      <p><strong>प्रश्न:</strong> \(x \in (0, \pi)\) के लिए \(y = (\sin x)^x\) हेतु \(\frac{dy}{dx}\) ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>चूँकि \((0, \pi)\) पर \(\sin x &gt; 0\) है, दोनों पक्षों का प्राकृतिक लघुगणक लेने पर:</p>
+      \[
+        \ln y = x \ln(\sin x)
+      \]
+      <p>गुणनफल और श्रृंखला नियमों का प्रयोग करते हुए दोनों पक्षों का \(x\) के सापेक्ष अवकलन करने पर:</p>
+      \[
+        \frac{1}{y}\frac{dy}{dx} = 1 \cdot \ln(\sin x) + x \cdot \frac{\cos x}{\sin x} = \ln(\sin x) + x \cot x
+      \]
+      <p>दोनों पक्षों को \(y = (\sin x)^x\) से गुणा करने पर:</p>
+      \[
+        \frac{dy}{dx} = (\sin x)^x \left[\ln(\sin x) + x \cot x\right]
+      \]
+    </article>
+
+    <!-- Example 7 -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e7" data-tutorial-language="english">
+      <span class="lang-tag en">English</span>
+      <h3>Example 7: Implicit Differentiation at a Point</h3>
+      <p><strong>Problem:</strong> Find \(\frac{dy}{dx}\) at the point \((3, 3)\) on the curve \(x^3 + y^3 = 6xy\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>First verify \((3, 3)\) lies on the curve: \(3^3 + 3^3 = 54 = 6(3)(3)\). Differentiate both sides with respect to \(x\):</p>
+      \[
+        3x^2 + 3y^2 \frac{dy}{dx} = 6y + 6x \frac{dy}{dx}
+      \]
+      <p>Divide by \(3\) and group \(\frac{dy}{dx}\) terms:</p>
+      \[
+        (y^2 - 2x)\frac{dy}{dx} = 2y - x^2 \implies \frac{dy}{dx} = \frac{2y - x^2}{y^2 - 2x}
+      \]
+      <p>Substituting \(x = 3, y = 3\):</p>
+      \[
+        \left.\frac{dy}{dx}\right|_{(3,3)} = \frac{2(3) - 9}{9 - 2(3)} = \frac{-3}{3} = -1
+      \]
+    </article>
+
+    <article class="example-card hi" data-tutorial-kind="example" data-tutorial-id="e7" data-tutorial-language="hindi">
+      <span class="lang-tag hi">हिन्दी</span>
+      <h3>उदाहरण 7: एक बिंदु पर अस्पष्ट अवकलन</h3>
+      <p><strong>प्रश्न:</strong> वक्र \(x^3 + y^3 = 6xy\) के बिंदु \((3, 3)\) पर \(\frac{dy}{dx}\) ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>पहले जाँचें कि \((3, 3)\) वक्र पर स्थित है: \(3^3 + 3^3 = 54 = 6(3)(3)\)। दोनों पक्षों का \(x\) के सापेक्ष अवकलन करने पर:</p>
+      \[
+        3x^2 + 3y^2 \frac{dy}{dx} = 6y + 6x \frac{dy}{dx}
+      \]
+      <p>\(3\) से भाग देकर \(\frac{dy}{dx}\) के पदों को एक साथ करने पर:</p>
+      \[
+        (y^2 - 2x)\frac{dy}{dx} = 2y - x^2 \implies \frac{dy}{dx} = \frac{2y - x^2}{y^2 - 2x}
+      \]
+      <p>\(x = 3, y = 3\) रखने पर:</p>
+      \[
+        \left.\frac{dy}{dx}\right|_{(3,3)} = \frac{2(3) - 9}{9 - 2(3)} = \frac{-3}{3} = -1
+      \]
+    </article>
+
+    <!-- Example 8 -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e8" data-tutorial-language="english">
+      <span class="lang-tag en">English</span>
+      <h3>Example 8: Second-Order Derivative of a Parametric Curve</h3>
+      <p><strong>Problem:</strong> If \(x = a(t - \sin t)\) and \(y = a(1 - \cos t)\) with \(a &gt; 0\), find \(\frac{d^2 y}{dx^2}\) at \(t = \frac{\pi}{2}\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Compute the first derivatives with respect to \(t\):</p>
+      \[
+        \frac{dx}{dt} = a(1 - \cos t), \qquad \frac{dy}{dt} = a \sin t
+      \]
+      <p>Thus, for \(t \in (0, 2\pi)\):</p>
+      \[
+        \frac{dy}{dx} = \frac{a \sin t}{a(1 - \cos t)} = \frac{2 \sin(t/2)\cos(t/2)}{2\sin^2(t/2)} = \cot\left(\frac{t}{2}\right)
+      \]
+      <p>Now differentiate with respect to \(x\) using the chain rule:</p>
+      \[
+        \frac{d^2 y}{dx^2} = \frac{d}{dt}\left[\cot\left(\frac{t}{2}\right)\right] \cdot \frac{dt}{dx} = -\frac{1}{2}\csc^2\left(\frac{t}{2}\right) \cdot \frac{1}{a(1 - \cos t)}
+      \]
+      <p>Since \(1 - \cos t = 2\sin^2(t/2)\), this simplifies to \(-\frac{1}{4a}\csc^4\left(\frac{t}{2}\right)\). At \(t = \frac{\pi}{2}\), \(\csc(\pi/4) = \sqrt{2}\), so:</p>
+      \[
+        \left.\frac{d^2 y}{dx^2}\right|_{t = \pi/2} = -\frac{1}{4a}(\sqrt{2})^4 = -\frac{1}{a}
+      \]
+    </article>
+
+    <article class="example-card hi" data-tutorial-kind="example" data-tutorial-id="e8" data-tutorial-language="hindi">
+      <span class="lang-tag hi">हिन्दी</span>
+      <h3>उदाहरण 8: प्राचलिक वक्र का द्वितीय कोटि का अवकलज</h3>
+      <p><strong>प्रश्न:</strong> यदि \(x = a(t - \sin t)\) और \(y = a(1 - \cos t)\) जहाँ \(a &gt; 0\), तो \(t = \frac{\pi}{2}\) पर \(\frac{d^2 y}{dx^2}\) ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>\(t\) के सापेक्ष प्रथम अवकलज ज्ञात करने पर:</p>
+      \[
+        \frac{dx}{dt} = a(1 - \cos t), \qquad \frac{dy}{dt} = a \sin t
+      \]
+      <p>अतः \(t \in (0, 2\pi)\) के लिए:</p>
+      \[
+        \frac{dy}{dx} = \frac{a \sin t}{a(1 - \cos t)} = \frac{2 \sin(t/2)\cos(t/2)}{2\sin^2(t/2)} = \cot\left(\frac{t}{2}\right)
+      \]
+      <p>अब श्रृंखला नियम से \(x\) के सापेक्ष अवकलन करने पर:</p>
+      \[
+        \frac{d^2 y}{dx^2} = \frac{d}{dt}\left[\cot\left(\frac{t}{2}\right)\right] \cdot \frac{dt}{dx} = -\frac{1}{2}\csc^2\left(\frac{t}{2}\right) \cdot \frac{1}{a(1 - \cos t)}
+      \]
+      <p>चूँकि \(1 - \cos t = 2\sin^2(t/2)\), यह सरल होकर \(-\frac{1}{4a}\csc^4\left(\frac{t}{2}\right)\) हो जाता है। \(t = \frac{\pi}{2}\) पर \(\csc(\pi/4) = \sqrt{2}\), इसलिए:</p>
+      \[
+        \left.\frac{d^2 y}{dx^2}\right|_{t = \pi/2} = -\frac{1}{4a}(\sqrt{2})^4 = -\frac{1}{a}
+      \]
+    </article>
+  </section>
+
+  <!-- PRACTICE QUESTIONS -->
+  <section>
+    <h2>Practice Questions / अभ्यास प्रश्न</h2>
+
+    <!-- Q1 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag en">English</span>
+      <div class="q-meta">Question 1 &bull; Single-Correct MCQ &bull; Difficulty: Easy</div>
+      <p>The domain of the real-valued function \(f(x) = \frac{\sqrt{4 - x^2}}{\ln(x + 1)}\) is:</p>
+      <ul class="options-list">
+        <li>(A) \((-1, 2]\)</li>
+        <li>(B) \((-1, 0) \cup (0, 2]\)</li>
+        <li>(C) \([-2, 0) \cup (0, 2]\)</li>
+        <li>(D) \((-1, 0) \cup (0, 2)\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \((-1, 0) \cup (0, 2]\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> For \(\sqrt{4 - x^2}\) to be real, \(4 - x^2 \ge 0 \implies x \in [-2, 2]\). For \(\ln(x + 1)\) to be defined and non-zero, \(x + 1 &gt; 0\) and \(x + 1 \neq 1\), giving \(x &gt; -1\) and \(x \neq 0\). Taking the intersection yields \((-1, 0) \cup (0, 2]\).
+      </div>
+    </article>
+
+    <article class="question-card hi" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-tag hi">हिन्दी</span>
+      <div class="q-meta">प्रश्न 1 &bull; एकल-सही बहुविकल्पीय &bull; स्तर: सरल</div>
+      <p>वास्तविक मान फलन \(f(x) = \frac{\sqrt{4 - x^2}}{\ln(x + 1)}\) का प्रांत है:</p>
+      <ul class="options-list">
+        <li>(A) \((-1, 2]\)</li>
+        <li>(B) \((-1, 0) \cup (0, 2]\)</li>
+        <li>(C) \([-2, 0) \cup (0, 2]\)</li>
+        <li>(D) \((-1, 0) \cup (0, 2)\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \((-1, 0) \cup (0, 2]\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(\sqrt{4 - x^2}\) के वास्तविक होने के लिए \(4 - x^2 \ge 0 \implies x \in [-2, 2]\)। \(\ln(x + 1)\) के परिभाषित तथा शून्येतर होने के लिए \(x + 1 &gt; 0\) और \(x + 1 \neq 1\), जिससे \(x &gt; -1\) तथा \(x \neq 0\) प्राप्त होता है। सर्वनिष्ठ लेने पर \((-1, 0) \cup (0, 2]\) मिलता है।
+      </div>
+    </article>
+
+    <!-- Q2 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1,2">
+      <span class="lang-tag en">English</span>
+      <div class="q-meta">Question 2 &bull; Single-Correct MCQ &bull; Difficulty: Medium</div>
+      <p>Let \(f(x) = \sqrt{x - 1}\) and \(g(x) = \frac{1}{x - 3}\). Then the domain of the quotient function \(\left(\frac{f}{g}\right)(x)\) is:</p>
+      <ul class="options-list">
+        <li>(A) \([1, \infty)\)</li>
+        <li>(B) \((1, 3) \cup (3, \infty)\)</li>
+        <li>(C) \([1, 3) \cup (3, \infty)\)</li>
+        <li>(D) \(\mathbb{R} \setminus \{3\}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \([1, 3) \cup (3, \infty)\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The domain of \(f\) is \(D_f = [1, \infty)\) and the domain of \(g\) is \(D_g = \mathbb{R} \setminus \{3\}\). Note that \(g(x) = \frac{1}{x-3}\) is never zero. The domain of \(f/g\) is \(D_f \cap D_g \cap \{x : g(x) \neq 0\} = [1, 3) \cup (3, \infty)\). (One must not cancel \(g\) before finding the domain.)
+      </div>
+    </article>
+
+    <article class="question-card hi" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="hindi" data-syllabus-items="1,2">
+      <span class="lang-tag hi">हिन्दी</span>
+      <div class="q-meta">प्रश्न 2 &bull; एकल-सही बहुविकल्पीय &bull; स्तर: मध्यम</div>
+      <p>मान लीजिए \(f(x) = \sqrt{x - 1}\) तथा \(g(x) = \frac{1}{x - 3}\) हैं। तब भागफल फलन \(\left(\frac{f}{g}\right)(x)\) का प्रांत है:</p>
+      <ul class="options-list">
+        <li>(A) \([1, \infty)\)</li>
+        <li>(B) \((1, 3) \cup (3, \infty)\)</li>
+        <li>(C) \([1, 3) \cup (3, \infty)\)</li>
+        <li>(D) \(\mathbb{R} \setminus \{3\}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (C) \([1, 3) \cup (3, \infty)\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(f\) का प्रांत \(D_f = [1, \infty)\) है और \(g\) का प्रांत \(D_g = \mathbb{R} \setminus \{3\}\) है। ध्यान दें कि \(g(x) = \frac{1}{x-3}\) कभी शून्य नहीं होता। \(f/g\) का प्रांत \(D_f \cap D_g \cap \{x : g(x) \neq 0\} = [1, 3) \cup (3, \infty)\) है। (प्रांत निकालने से पहले \(g\) को सरल नहीं करना चाहिए।)
+      </div>
+    </article>
+
+    <!-- Q3 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="2,3">
+      <span class="lang-tag en">English</span>
+      <div class="q-meta">Question 3 &bull; Single-Correct MCQ &bull; Difficulty: Easy</div>
+      <p>If \(f: \mathbb{R} \setminus \{-2\} \to \mathbb{R} \setminus \{3\}\) is defined by \(f(x) = \frac{3x - 5}{x + 2}\), then \(f^{-1}(x)\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{2x + 5}{3 - x}\)</li>
+        <li>(B) \(\frac{2x - 5}{3 - x}\)</li>
+        <li>(C) \(\frac{x + 2}{3x - 5}\)</li>
+        <li>(D) \(\frac{3x + 5}{x - 2}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(\frac{2x + 5}{3 - x}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(y = \frac{3x - 5}{x + 2}\). Then \(xy + 2y = 3x - 5 \implies x(y - 3) = -(2y + 5) \implies x = \frac{2y + 5}{3 - y}\). Swapping \(y\) with \(x\) gives \(f^{-1}(x) = \frac{2x + 5}{3 - x}\) for \(x \neq 3\).
+      </div>
+    </article>
+
+    <article class="question-card hi" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="hindi" data-syllabus-items="2,3">
+      <span class="lang-tag hi">हिन्दी</span>
+      <div class="q-meta">प्रश्न 3 &bull; एकल-सही बहुविकल्पीय &bull; स्तर: सरल</div>
+      <p>यदि \(f: \mathbb{R} \setminus \{-2\} \to \mathbb{R} \setminus \{3\}\), \(f(x) = \frac{3x - 5}{x + 2}\) द्वारा परिभाषित है, तो \(f^{-1}(x)\) है:</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{2x + 5}{3 - x}\)</li>
+        <li>(B) \(\frac{2x - 5}{3 - x}\)</li>
+        <li>(C) \(\frac{x + 2}{3x - 5}\)</li>
+        <li>(D) \(\frac{3x + 5}{x - 2}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A) \(\frac{2x + 5}{3 - x}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> मान लीजिए \(y = \frac{3x - 5}{x + 2}\)। तब \(xy + 2y = 3x - 5 \implies x(y - 3) = -(2y + 5) \implies x = \frac{2y + 5}{3 - y}\)। \(y\) को \(x\) से प्रतिस्थापित करने पर \(x \neq 3\) के लिए \(f^{-1}(x) = \frac{2x + 5}{3 - x}\) प्राप्त होता है।
+      </div>
+    </article>
+
+    <!-- Q4 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="2,3">
+      <span class="lang-tag en">English</span>
+      <div class="q-meta">Question 4 &bull; Single-Correct MCQ &bull; Difficulty: Medium</div>
+      <p>The domain of the function \(h(x) = \sin^{-1}\left(\frac{x - 3}{2}\right) + \ln(4 - x)\) is:</p>
+      <ul class="options-list">
+        <li>(A) \([1, 5]\)</li>
+        <li>(B) \([1, 4]\)</li>
+        <li>(C) \([1, 4)\)</li>
+        <li>(D) \((1, 4)\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \([1, 4)\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> For \(\sin^{-1}\left(\frac{x - 3}{2}\right)\), we need \(-1 \le \frac{x - 3}{2} \le 1 \implies -2 \le x - 3 \le 2 \implies 1 \le x \le 5\). For \(\ln(4 - x)\), we need \(4 - x &gt; 0 \implies x &lt; 4\). The intersection is \([1, 4)\).
+      </div>
+    </article>
+
+    <article class="question-card hi" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="hindi" data-syllabus-items="2,3">
+      <span class="lang-tag hi">हिन्दी</span>
+      <div class="q-meta">प्रश्न 4 &bull; एकल-सही बहुविकल्पीय &bull; स्तर: मध्यम</div>
+      <p>फलन \(h(x) = \sin^{-1}\left(\frac{x - 3}{2}\right) + \ln(4 - x)\) का प्रांत है:</p>
+      <ul class="options-list">
+        <li>(A) \([1, 5]\)</li>
+        <li>(B) \([1, 4]\)</li>
+        <li>(C) \([1, 4)\)</li>
+        <li>(D) \((1, 4)\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (C) \([1, 4)\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(\sin^{-1}\left(\frac{x - 3}{2}\right)\) के लिए \(-1 \le \frac{x - 3}{2} \le 1 \implies -2 \le x - 3 \le 2 \implies 1 \le x \le 5\)। \(\ln(4 - x)\) के लिए \(4 - x &gt; 0 \implies x &lt; 4\)। दोनों का सर्वनिष्ठ \([1, 4)\) है।
+      </div>
+    </article>
+
+    <!-- Q5 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="lang-tag en">English</span>
+      <div class="q-meta">Question 5 &bull; Single-Correct MCQ &bull; Difficulty: Easy</div>
+      <p>The value of \(\lim_{x \to 0} \frac{1 - \cos(2x)}{x \tan(3x)}\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{1}{3}\)</li>
+        <li>(B) \(\frac{2}{3}\)</li>
+        <li>(C) \(\frac{3}{2}\)</li>
+        <li>(D) \(2\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\frac{2}{3}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Using \(1 - \cos(2x) = 2\sin^2 x\),
+        \[
+          \lim_{x \to 0} \frac{2\sin^2 x}{x \tan(3x)} = \lim_{x \to 0} \frac{2}{3} \cdot \left(\frac{\sin x}{x}\right)^2 \cdot \frac{3x}{\tan(3x)} = \frac{2}{3} \cdot 1^2 \cdot 1 = \frac{2}{3}
+        \]
+      </div>
+    </article>
+
+    <article class="question-card hi" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="hindi" data-syllabus-items="4">
+      <span class="lang-tag hi">हिन्दी</span>
+      <div class="q-meta">प्रश्न 5 &bull; एकल-सही बहुविकल्पीय &bull; स्तर: सरल</div>
+      <p>\(\lim_{x \to 0} \frac{1 - \cos(2x)}{x \tan(3x)}\) का मान है:</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{1}{3}\)</li>
+        <li>(B) \(\frac{2}{3}\)</li>
+        <li>(C) \(\frac{3}{2}\)</li>
+        <li>(D) \(2\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(\frac{2}{3}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(1 - \cos(2x) = 2\sin^2 x\) का प्रयोग करने पर,
+        \[
+          \lim_{x \to 0} \frac{2\sin^2 x}{x \tan(3x)} = \lim_{x \to 0} \frac{2}{3} \cdot \left(\frac{\sin x}{x}\right)^2 \cdot \frac{3x}{\tan(3x)} = \frac{2}{3} \cdot 1^2 \cdot 1 = \frac{2}{3}
+        \]
+      </div>
+    </article>
+
+    <!-- Q6 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="lang-tag en">English</span>
+      <div class="q-meta">Question 6 &bull; Single-Correct MCQ &bull; Difficulty: Medium</div>
+      <p>The value of \(\lim_{x \to \infty} \left(\frac{x + 3}{x - 1}\right)^{2x}\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(e^4\)</li>
+        <li>(B) \(e^6\)</li>
+        <li>(C) \(e^8\)</li>
+        <li>(D) \(e^2\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(e^8\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> As \(x \to \infty\), \(\frac{x+3}{x-1} \to 1\) and \(2x \to \infty\), giving a \(1^\infty\) indeterminate form. Thus:
+        \[
+          \lim_{x \to \infty} \left(\frac{x + 3}{x - 1}\right)^{2x} = \exp\left(\lim_{x \to \infty} 2x \left(\frac{x + 3}{x - 1} - 1\right)\right) = \exp\left(\lim_{x \to \infty} \frac{8x}{x - 1}\right) = e^8
+        \]
+      </div>
+    </article>
+
+    <article class="question-card hi" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="hindi" data-syllabus-items="4">
+      <span class="lang-tag hi">हिन्दी</span>
+      <div class="q-meta">प्रश्न 6 &bull; एकल-सही बहुविकल्पीय &bull; स्तर: मध्यम</div>
+      <p>\(\lim_{x \to \infty} \left(\frac{x + 3}{x - 1}\right)^{2x}\) का मान है:</p>
+      <ul class="options-list">
+        <li>(A) \(e^4\)</li>
+        <li>(B) \(e^6\)</li>
+        <li>(C) \(e^8\)</li>
+        <li>(D) \(e^2\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (C) \(e^8\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> जैसे-जैसे \(x \to \infty\), \(\frac{x+3}{x-1} \to 1\) और \(2x \to \infty\), जो \(1^\infty\) अनिर्धार्य रूप है। अतः:
+        \[
+          \lim_{x \to \infty} \left(\frac{x + 3}{x - 1}\right)^{2x} = \exp\left(\lim_{x \to \infty} 2x \left(\frac{x + 3}{x - 1} - 1\right)\right) = \exp\left(\lim_{x \to \infty} \frac{8x}{x - 1}\right) = e^8
+        \]
+      </div>
+    </article>
+
+    <!-- Q7 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="lang-tag en">English</span>
+      <div class="q-meta">Question 7 &bull; Single-Correct MCQ &bull; Difficulty: Hard</div>
+      <p>Let \(f(x) = \begin{cases} \frac{\sin(a+1)x + \sin x}{x}, &amp; x &lt; 0 \\ c, &amp; x = 0 \\ \frac{\sqrt{x + bx^2} - \sqrt{x}}{bx^{3/2}}, &amp; x &gt; 0 \end{cases}\) where \(b \neq 0\). If \(f\) is continuous at \(x = 0\), then \(a + c\) equals:</p>
+      <ul class="options-list">
+        <li>(A) \(-1\)</li>
+        <li>(B) \(0\)</li>
+        <li>(C) \(1\)</li>
+        <li>(D) \(-\frac{1}{2}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(-1\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        <br>LHL: \(\lim_{x \to 0^-} \left(\frac{\sin(a+1)x}{x} + \frac{\sin x}{x}\right) = (a + 1) + 1 = a + 2\).
+        <br>RHL: For \(x &gt; 0\), \(\frac{\sqrt{x}(\sqrt{1 + bx} - 1)}{bx\sqrt{x}} = \frac{\sqrt{1 + bx} - 1}{bx}\). Rationalizing the numerator:
+        \[
+          \lim_{x \to 0^+} \frac{bx}{bx(\sqrt{1 + bx} + 1)} = \frac{1}{2}
+        \]
+        For continuity at \(x = 0\), \(\text{LHL} = \text{RHL} = f(0)\), so \(c = \frac{1}{2}\) and \(a + 2 = \frac{1}{2} \implies a = -\frac{3}{2}\). Hence \(a + c = -\frac{3}{2} + \frac{1}{2} = -1\).
+      </div>
+    </article>
+
+    <article class="question-card hi" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="hindi" data-syllabus-items="4">
+      <span class="lang-tag hi">हिन्दी</span>
+      <div class="q-meta">प्रश्न 7 &bull; एकल-सही बहुविकल्पीय &bull; स्तर: कठिन</div>
+      <p>मान लीजिए \(f(x) = \begin{cases} \frac{\sin(a+1)x + \sin x}{x}, &amp; x &lt; 0 \\ c, &amp; x = 0 \\ \frac{\sqrt{x + bx^2} - \sqrt{x}}{bx^{3/2}}, &amp; x &gt; 0 \end{cases}\) जहाँ \(b \neq 0\) है। यदि \(f\), \(x = 0\) पर संतत है, तो \(a + c\) बराबर है:</p>
+      <ul class="options-list">
+        <li>(A) \(-1\)</li>
+        <li>(B) \(0\)</li>
+        <li>(C) \(1\)</li>
+        <li>(D) \(-\frac{1}{2}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A) \(-1\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong>
+        <br>LHL: \(\lim_{x \to 0^-} \left(\frac{\sin(a+1)x}{x} + \frac{\sin x}{x}\right) = (a + 1) + 1 = a + 2\)।
+        <br>RHL: \(x &gt; 0\) के लिए \(\frac{\sqrt{x}(\sqrt{1 + bx} - 1)}{bx\sqrt{x}} = \frac{\sqrt{1 + bx} - 1}{bx}\)। अंश का परिमेयीकरण करने पर:
+        \[
+          \lim_{x \to 0^+} \frac{bx}{bx(\sqrt{1 + bx} + 1)} = \frac{1}{2}
+        \]
+        \(x = 0\) पर सांतत्य के लिए \(\text{LHL} = \text{RHL} = f(0)\), अतः \(c = \frac{1}{2}\) और \(a + 2 = \frac{1}{2} \implies a = -\frac{3}{2}\)। इसलिए \(a + c = -\frac{3}{2} + \frac{1}{2} = -1\)।
+      </div>
+    </article>
+
+    <!-- Q8 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="lang-tag en">English</span>
+      <div class="q-meta">Question 8 &bull; Numerical Answer (Integer) &bull; Difficulty: Medium</div>
+      <p>Find the number of points in \(\mathbb{R}\) where the function \(f(x) = |x^2 - 3x + 2| + \cos|x|\) is <strong>not</strong> differentiable.</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 2</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since \(\cos(-x) = \cos x\), we have \(\cos|x| = \cos x\) for all \(x \in \mathbb{R}\), which is differentiable everywhere. Next, \(x^2 - 3x + 2 = (x - 1)(x - 2)\) has two distinct simple roots at \(x = 1\) and \(x = 2\), where \(|x^2 - 3x + 2|\) changes sign inside the modulus and forms sharp corners. Thus \(f(x)\) is non-differentiable at exactly \(2\) points (\(x = 1\) and \(x = 2\)).
+      </div>
+    </article>
+
+    <article class="question-card hi" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="hindi" data-syllabus-items="4">
+      <span class="lang-tag hi">हिन्दी</span>
+      <div class="q-meta">प्रश्न 8 &bull; संख्यात्मक उत्तर (पूर्णांक) &bull; स्तर: मध्यम</div>
+      <p>\(\mathbb{R}\) में उन बिंदुओं की संख्या ज्ञात कीजिए जहाँ फलन \(f(x) = |x^2 - 3x + 2| + \cos|x|\) अवकलनीय <strong>नहीं</strong> है।</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: 2</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> चूँकि \(\cos(-x) = \cos x\), सभी \(x \in \mathbb{R}\) के लिए \(\cos|x| = \cos x\) है, जो सर्वत्र अवकलनीय है। आगे, \(x^2 - 3x + 2 = (x - 1)(x - 2)\) के \(x = 1\) और \(x = 2\) पर दो भिन्न सरल मूल हैं, जहाँ \(|x^2 - 3x + 2|\) मापांक के भीतर चिह्न बदलता है और तीक्ष्ण कोने बनाता है। अतः \(f(x)\) ठीक \(2\) बिंदुओं (\(x = 1\) और \(x = 2\)) पर अवकलनीय नहीं है।
+      </div>
+    </article>
+
+    <!-- Q9 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="5">
+      <span class="lang-tag en">English</span>
+      <div class="q-meta">Question 9 &bull; Numerical Answer (Decimal to 1 decimal place) &bull; Difficulty: Easy</div>
+      <p>Let \(f\) and \(g\) be differentiable functions such that \(f(2) = 3\), \(f'(2) = -1\), \(g(2) = 1\), and \(g'(2) = 4\). Find the value of \(\left.\frac{d}{dx}\left(\frac{x f(x)}{g(x) + 1}\right)\right|_{x = 2}\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: -5.5</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(u(x) = x f(x)\) and \(v(x) = g(x) + 1\). At \(x = 2\):
+        <br>\(u(2) = 2 \cdot 3 = 6\), and by the product rule, \(u'(2) = f(2) + 2 f'(2) = 3 + 2(-1) = 1\).
+        <br>\(v(2) = 1 + 1 = 2\), and \(v'(2) = g'(2) = 4\).
+        <br>By the quotient rule:
+        \[
+          \frac{u'(2)v(2) - u(2)v'(2)}{[v(2)]^2} = \frac{1(2) - 6(4)}{2^2} = \frac{2 - 24}{4} = -\frac{22}{4} = -5.5
+        \]
+      </div>
+    </article>
+
+    <article class="question-card hi" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="hindi" data-syllabus-items="5">
+      <span class="lang-tag hi">हिन्दी</span>
+      <div class="q-meta">प्रश्न 9 &bull; संख्यात्मक उत्तर (दशमलव के 1 स्थान तक) &bull; स्तर: सरल</div>
+      <p>मान लीजिए \(f\) और \(g\) अवकलनीय फलन हैं जहाँ \(f(2) = 3\), \(f'(2) = -1\), \(g(2) = 1\), तथा \(g'(2) = 4\) हैं। \(\left.\frac{d}{dx}\left(\frac{x f(x)}{g(x) + 1}\right)\right|_{x = 2}\) का मान ज्ञात कीजिए।</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: -5.5</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> मान लीजिए \(u(x) = x f(x)\) और \(v(x) = g(x) + 1\)। \(x = 2\) पर:
+        <br>\(u(2) = 2 \cdot 3 = 6\), तथा गुणनफल नियम से \(u'(2) = f(2) + 2 f'(2) = 3 + 2(-1) = 1\)।
+        <br>\(v(2) = 1 + 1 = 2\), तथा \(v'(2) = g'(2) = 4\)।
+        <br>भागफल नियम से:
+        \[
+          \frac{u'(2)v(2) - u(2)v'(2)}{[v(2)]^2} = \frac{1(2) - 6(4)}{2^2} = \frac{2 - 24}{4} = -\frac{22}{4} = -5.5
+        \]
+      </div>
+    </article>
+
+    <!-- Q10 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="5,6">
+      <span class="lang-tag en">English</span>
+      <div class="q-meta">Question 10 &bull; Numerical Answer (Integer) &bull; Difficulty: Medium</div>
+      <p>If \(y = \frac{e^x \sin x}{1 + x^2}\), find the value of \(\left.\frac{dy}{dx}\right|_{x = 0}\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 1</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(u(x) = e^x \sin x\) and \(v(x) = 1 + x^2\). By the product rule, \(u'(x) = e^x(\sin x + \cos x)\), and \(v'(x) = 2x\). At \(x = 0\): \(u(0) = 0\), \(u'(0) = 1\), \(v(0) = 1\), \(v'(0) = 0\). By the quotient rule:
+        \[
+          y'(0) = \frac{u'(0)v(0) - u(0)v'(0)}{[v(0)]^2} = \frac{1(1) - 0(0)}{1^2} = 1
+        \]
+      </div>
+    </article>
+
+    <article class="question-card hi" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="hindi" data-syllabus-items="5,6">
+      <span class="lang-tag hi">हिन्दी</span>
+      <div class="q-meta">प्रश्न 10 &bull; संख्यात्मक उत्तर (पूर्णांक) &bull; स्तर: मध्यम</div>
+      <p>यदि \(y = \frac{e^x \sin x}{1 + x^2}\) है, तो \(\left.\frac{dy}{dx}\right|_{x = 0}\) का मान ज्ञात कीजिए।</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: 1</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> मान लीजिए \(u(x) = e^x \sin x\) और \(v(x) = 1 + x^2\)। गुणनफल नियम से \(u'(x) = e^x(\sin x + \cos x)\), तथा \(v'(x) = 2x\)। \(x = 0\) पर: \(u(0) = 0\), \(u'(0) = 1\), \(v(0) = 1\), \(v'(0) = 0\)। भागफल नियम से:
+        \[
+          y'(0) = \frac{u'(0)v(0) - u(0)v'(0)}{[v(0)]^2} = \frac{1(1) - 0(0)}{1^2} = 1
+        \]
+      </div>
+    </article>
+
+    <!-- Q11 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="6">
+      <span class="lang-tag en">English</span>
+      <div class="q-meta">Question 11 &bull; Single-Correct MCQ &bull; Difficulty: Medium</div>
+      <p>For \(|x| &lt; \frac{1}{\sqrt{3}}\), if \(y = \tan^{-1}\left(\frac{3x - x^3}{1 - 3x^2}\right)\), then \(\frac{dy}{dx}\) equals:</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{1}{1 + x^2}\)</li>
+        <li>(B) \(\frac{3}{1 + x^2}\)</li>
+        <li>(C) \(\frac{3}{1 - x^2}\)</li>
+        <li>(D) \(\frac{2}{1 + x^2}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\frac{3}{1 + x^2}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Substitute \(x = \tan \theta\) with \(\theta \in \left(-\frac{\pi}{6}, \frac{\pi}{6}\right)\). Then \(3\theta \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)\), which lies inside the principal branch of \(\tan^{-1}\). Since \(\frac{3\tan\theta - \tan^3\theta}{1 - 3\tan^2\theta} = \tan(3\theta)\), we get \(y = \tan^{-1}(\tan 3\theta) = 3\theta = 3\tan^{-1} x\). Differentiating gives \(\frac{dy}{dx} = \frac{3}{1 + x^2}\).
+      </div>
+    </article>
+
+    <article class="question-card hi" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="hindi" data-syllabus-items="6">
+      <span class="lang-tag hi">हिन्दी</span>
+      <div class="q-meta">प्रश्न 11 &bull; एकल-सही बहुविकल्पीय &bull; स्तर: मध्यम</div>
+      <p>\(|x| &lt; \frac{1}{\sqrt{3}}\) के लिए, यदि \(y = \tan^{-1}\left(\frac{3x - x^3}{1 - 3x^2}\right)\) है, तो \(\frac{dy}{dx}\) बराबर है:</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{1}{1 + x^2}\)</li>
+        <li>(B) \(\frac{3}{1 + x^2}\)</li>
+        <li>(C) \(\frac{3}{1 - x^2}\)</li>
+        <li>(D) \(\frac{2}{1 + x^2}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(\frac{3}{1 + x^2}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(x = \tan \theta\) रखिए जहाँ \(\theta \in \left(-\frac{\pi}{6}, \frac{\pi}{6}\right)\) है। तब \(3\theta \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)\), जो \(\tan^{-1}\) की मुख्य मान शाखा में है। चूँकि \(\frac{3\tan\theta - \tan^3\theta}{1 - 3\tan^2\theta} = \tan(3\theta)\), अतः \(y = \tan^{-1}(\tan 3\theta) = 3\theta = 3\tan^{-1} x\)। अवकलन करने पर \(\frac{dy}{dx} = \frac{3}{1 + x^2}\) प्राप्त होता है।
+      </div>
+    </article>
+
+    <!-- Q12 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="6">
+      <span class="lang-tag en">English</span>
+      <div class="q-meta">Question 12 &bull; Single-Correct MCQ &bull; Difficulty: Medium</div>
+      <p>If \(x^y = e^{x - y}\) for \(x &gt; 0\) (and \(x \neq e^{-1}\)), then \(\frac{dy}{dx}\) equals:</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{\ln x}{(1 + \ln x)^2}\)</li>
+        <li>(B) \(\frac{1 + \ln x}{(\ln x)^2}\)</li>
+        <li>(C) \(\frac{\ln x}{1 + \ln x}\)</li>
+        <li>(D) \(\frac{1 - \ln x}{(1 + \ln x)^2}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(\frac{\ln x}{(1 + \ln x)^2}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Taking natural logarithms: \(y \ln x = x - y \implies y(1 + \ln x) = x \implies y = \frac{x}{1 + \ln x}\). Differentiating using the quotient rule:
+        \[
+          \frac{dy}{dx} = \frac{(1 + \ln x)(1) - x(1/x)}{(1 + \ln x)^2} = \frac{\ln x}{(1 + \ln x)^2}
+        \]
+      </div>
+    </article>
+
+    <article class="question-card hi" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="hindi" data-syllabus-items="6">
+      <span class="lang-tag hi">हिन्दी</span>
+      <div class="q-meta">प्रश्न 12 &bull; एकल-सही बहुविकल्पीय &bull; स्तर: मध्यम</div>
+      <p>\(x &gt; 0\) (तथा \(x \neq e^{-1}\)) के लिए यदि \(x^y = e^{x - y}\) है, तो \(\frac{dy}{dx}\) बराबर है:</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{\ln x}{(1 + \ln x)^2}\)</li>
+        <li>(B) \(\frac{1 + \ln x}{(\ln x)^2}\)</li>
+        <li>(C) \(\frac{\ln x}{1 + \ln x}\)</li>
+        <li>(D) \(\frac{1 - \ln x}{(1 + \ln x)^2}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A) \(\frac{\ln x}{(1 + \ln x)^2}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> प्राकृतिक लघुगणक लेने पर: \(y \ln x = x - y \implies y(1 + \ln x) = x \implies y = \frac{x}{1 + \ln x}\)। भागफल नियम से अवकलन करने पर:
+        \[
+          \frac{dy}{dx} = \frac{(1 + \ln x)(1) - x(1/x)}{(1 + \ln x)^2} = \frac{\ln x}{(1 + \ln x)^2}
+        \]
+      </div>
+    </article>
+
+    <!-- Q13 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="6">
+      <span class="lang-tag en">English</span>
+      <div class="q-meta">Question 13 &bull; Single-Correct MCQ &bull; Difficulty: Easy</div>
+      <p>For the curve \(x^2 + xy + y^2 = 7\), the value of \(\frac{dy}{dx}\) at the point \((1, 2)\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(-\frac{4}{5}\)</li>
+        <li>(B) \(\frac{4}{5}\)</li>
+        <li>(C) \(-\frac{5}{4}\)</li>
+        <li>(D) \(-\frac{2}{5}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(-\frac{4}{5}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Differentiating implicitly with respect to \(x\):
+        \[
+          2x + y + x\frac{dy}{dx} + 2y\frac{dy}{dx} = 0 \implies \frac{dy}{dx} = -\frac{2x + y}{x + 2y}
+        \]
+        At \((1, 2)\), \(\frac{dy}{dx} = -\frac{2(1) + 2}{1 + 2(2)} = -\frac{4}{5}\).
+      </div>
+    </article>
+
+    <article class="question-card hi" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="hindi" data-syllabus-items="6">
+      <span class="lang-tag hi">हिन्दी</span>
+      <div class="q-meta">प्रश्न 13 &bull; एकल-सही बहुविकल्पीय &bull; स्तर: सरल</div>
+      <p>वक्र \(x^2 + xy + y^2 = 7\) के लिए बिंदु \((1, 2)\) पर \(\frac{dy}{dx}\) का मान है:</p>
+      <ul class="options-list">
+        <li>(A) \(-\frac{4}{5}\)</li>
+        <li>(B) \(\frac{4}{5}\)</li>
+        <li>(C) \(-\frac{5}{4}\)</li>
+        <li>(D) \(-\frac{2}{5}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A) \(-\frac{4}{5}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(x\) के सापेक्ष अस्पष्ट अवकलन करने पर:
+        \[
+          2x + y + x\frac{dy}{dx} + 2y\frac{dy}{dx} = 0 \implies \frac{dy}{dx} = -\frac{2x + y}{x + 2y}
+        \]
+        \((1, 2)\) पर, \(\frac{dy}{dx} = -\frac{2(1) + 2}{1 + 2(2)} = -\frac{4}{5}\)।
+      </div>
+    </article>
+
+    <!-- Q14 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="6,7">
+      <span class="lang-tag en">English</span>
+      <div class="q-meta">Question 14 &bull; Numerical Answer (Integer) &bull; Difficulty: Medium</div>
+      <p>If \(y = e^{2x} \cos(3x)\), find the value of \(y''(0)\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: -5</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Differentiating once: \(y' = e^{2x}[2\cos(3x) - 3\sin(3x)]\). Differentiating a second time:
+        \[
+          y'' = 2e^{2x}[2\cos(3x) - 3\sin(3x)] + e^{2x}[-6\sin(3x) - 9\cos(3x)] = e^{2x}[-5\cos(3x) - 12\sin(3x)]
+        \]
+        At \(x = 0\), \(y''(0) = e^0[-5(1) - 12(0)] = -5\).
+      </div>
+    </article>
+
+    <article class="question-card hi" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="hindi" data-syllabus-items="6,7">
+      <span class="lang-tag hi">हिन्दी</span>
+      <div class="q-meta">प्रश्न 14 &bull; संख्यात्मक उत्तर (पूर्णांक) &bull; स्तर: मध्यम</div>
+      <p>यदि \(y = e^{2x} \cos(3x)\) है, तो \(y''(0)\) का मान ज्ञात कीजिए।</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: -5</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> प्रथम अवकलन: \(y' = e^{2x}[2\cos(3x) - 3\sin(3x)]\)। द्वितीय अवकलन:
+        \[
+          y'' = 2e^{2x}[2\cos(3x) - 3\sin(3x)] + e^{2x}[-6\sin(3x) - 9\cos(3x)] = e^{2x}[-5\cos(3x) - 12\sin(3x)]
+        \]
+        \(x = 0\) पर, \(y''(0) = e^0[-5(1) - 12(0)] = -5\)।
+      </div>
+    </article>
+
+    <!-- Q15 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="7">
+      <span class="lang-tag en">English</span>
+      <div class="q-meta">Question 15 &bull; Single-Correct MCQ &bull; Difficulty: Medium</div>
+      <p>If \(y = (\sin^{-1} x)^2\) for \(|x| &lt; 1\), then \((1 - x^2)\frac{d^2 y}{dx^2} - x\frac{dy}{dx}\) is equal to:</p>
+      <ul class="options-list">
+        <li>(A) \(0\)</li>
+        <li>(B) \(1\)</li>
+        <li>(C) \(2\)</li>
+        <li>(D) \(4\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(2\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Differentiating gives \(y' = \frac{2\sin^{-1} x}{\sqrt{1 - x^2}}\). Squaring both sides yields \((1 - x^2)(y')^2 = 4(\sin^{-1} x)^2 = 4y\). Differentiating again with respect to \(x\):
+        \[
+          (1 - x^2)(2y' y'') - 2x(y')^2 = 4y'
+        \]
+        Dividing by \(2y'\) (for \(x \neq 0\)) gives \((1 - x^2)y'' - xy' = 2\). At \(x = 0\), \(y'(0) = 0\) and \(y''(0) = 2\), so the identity holds for all \(|x| &lt; 1\).
+      </div>
+    </article>
+
+    <article class="question-card hi" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="hindi" data-syllabus-items="7">
+      <span class="lang-tag hi">हिन्दी</span>
+      <div class="q-meta">प्रश्न 15 &bull; एकल-सही बहुविकल्पीय &bull; स्तर: मध्यम</div>
+      <p>\(|x| &lt; 1\) के लिए यदि \(y = (\sin^{-1} x)^2\) है, तो \((1 - x^2)\frac{d^2 y}{dx^2} - x\frac{dy}{dx}\) बराबर है:</p>
+      <ul class="options-list">
+        <li>(A) \(0\)</li>
+        <li>(B) \(1\)</li>
+        <li>(C) \(2\)</li>
+        <li>(D) \(4\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (C) \(2\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> अवकलन करने पर \(y' = \frac{2\sin^{-1} x}{\sqrt{1 - x^2}}\) प्राप्त होता है। दोनों पक्षों का वर्ग करने पर \((1 - x^2)(y')^2 = 4(\sin^{-1} x)^2 = 4y\)। पुनः \(x\) के सापेक्ष अवकलन करने पर:
+        \[
+          (1 - x^2)(2y' y'') - 2x(y')^2 = 4y'
+        \]
+        \(2y'\) से भाग देने पर (\(x \neq 0\) के लिए) \((1 - x^2)y'' - xy' = 2\) प्राप्त होता है। \(x = 0\) पर \(y'(0) = 0\) और \(y''(0) = 2\), अतः यह सर्वसमिका सभी \(|x| &lt; 1\) के लिए सत्य है।
+      </div>
+    </article>
+
+    <!-- Q16 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="english" data-syllabus-items="4,6,7">
+      <span class="lang-tag en">English</span>
+      <div class="q-meta">Question 16 &bull; Single-Correct MCQ &bull; Difficulty: Hard</div>
+      <p>Let \(f\) be a twice-differentiable function in a neighborhood of \(x = 0\) such that \(f(0) = 0\), \(f'(0) = 2\), and \(f''(0) = 6\). Then \(\lim_{x \to 0} \frac{f(x) - 2x}{x^2}\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(1\)</li>
+        <li>(B) \(2\)</li>
+        <li>(C) \(3\)</li>
+        <li>(D) \(6\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(3\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since \(f(0) = 0\), the limit has the \(\frac{0}{0}\) form. Applying L'Hôpital's rule once:
+        \[
+          \lim_{x \to 0} \frac{f(x) - 2x}{x^2} = \lim_{x \to 0} \frac{f'(x) - 2}{2x} = \frac{1}{2} \lim_{x \to 0} \frac{f'(x) - f'(0)}{x - 0} = \frac{1}{2} f''(0) = \frac{6}{2} = 3
+        \]
+      </div>
+    </article>
+
+    <article class="question-card hi" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="hindi" data-syllabus-items="4,6,7">
+      <span class="lang-tag hi">हिन्दी</span>
+      <div class="q-meta">प्रश्न 16 &bull; एकल-सही बहुविकल्पीय &bull; स्तर: कठिन</div>
+      <p>मान लीजिए \(f\), \(x = 0\) के सामीप्य में एक द्वितीय-अवकलनीय फलन है जहाँ \(f(0) = 0\), \(f'(0) = 2\), और \(f''(0) = 6\) हैं। तब \(\lim_{x \to 0} \frac{f(x) - 2x}{x^2}\) है:</p>
+      <ul class="options-list">
+        <li>(A) \(1\)</li>
+        <li>(B) \(2\)</li>
+        <li>(C) \(3\)</li>
+        <li>(D) \(6\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (C) \(3\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> चूँकि \(f(0) = 0\), सीमा \(\frac{0}{0}\) रूप में है। एक बार लॉपीताल नियम लगाने पर:
+        \[
+          \lim_{x \to 0} \frac{f(x) - 2x}{x^2} = \lim_{x \to 0} \frac{f'(x) - 2}{2x} = \frac{1}{2} \lim_{x \to 0} \frac{f'(x) - f'(0)}{x - 0} = \frac{1}{2} f''(0) = \frac{6}{2} = 3
+        \]
+      </div>
+    </article>
+  </section>
+
+  <!-- COMMON PITFALLS & REVISION RECAP -->
+  <section>
+    <h2>Common Pitfalls and Revision Recap / सामान्य त्रुटियाँ और पुनरावृत्ति सार</h2>
+    <div class="lang-card">
+      <span class="lang-tag en">English</span>
+      <ul>
+        <li><strong>Domain before simplification:</strong> Always determine \(D_f \cap D_g\) and \(g(x) \neq 0\) before cancelling factors in \(f(x)/g(x)\).</li>
+        <li><strong>\(1^\infty\) limit check:</strong> Only use \(\exp(\lim g(x)[f(x)-1])\) when \(f(x) \to 1\) and \(g(x) \to \infty\). If \(f(x) \to c \neq 1\), evaluate directly.</li>
+        <li><strong>Continuity vs. Differentiability:</strong> Differentiability guarantees continuity, but continuity does not guarantee differentiability (e.g., corners in modulus functions).</li>
+        <li><strong>Inverse Trig Derivatives:</strong> Remember the \(|x|\) in \(\frac{d}{dx}(\sec^{-1} x) = \frac{1}{|x|\sqrt{x^2 - 1}}\), and always check principal-value intervals before simplifying \(\tan^{-1}(\tan \theta)\).</li>
+        <li><strong>Parametric Second Derivative:</strong> \(\frac{d^2y}{dx^2} = \frac{d}{dt}\left(\frac{dy}{dx}\right) \div \frac{dx}{dt}\), never \(\frac{y''(t)}{x''(t)}\).</li>
+      </ul>
+    </div>
+    <div class="lang-card hi">
+      <span class="lang-tag hi">हिन्दी</span>
+      <ul>
+        <li><strong>सरलीकरण से पहले प्रांत:</strong> \(f(x)/g(x)\) में गुणनखंड काटने से पहले सदैव \(D_f \cap D_g\) और \(g(x) \neq 0\) ज्ञात करें।</li>
+        <li><strong>\(1^\infty\) सीमा की जाँच:</strong> \(\exp(\lim g(x)[f(x)-1])\) का प्रयोग केवल तभी करें जब \(f(x) \to 1\) और \(g(x) \to \infty\) हो।</li>
+        <li><strong>सांतत्य बनाम अवकलनीयता:</strong> अवकलनीयता सांतत्य सुनिश्चित करती है, परंतु सांतत्य अवकलनीयता सुनिश्चित नहीं करता (जैसे मापांक फलनों के कोने)।</li>
+        <li><strong>प्रतिलोम त्रिकोणमितीय अवकलज:</strong> \(\frac{d}{dx}(\sec^{-1} x) = \frac{1}{|x|\sqrt{x^2 - 1}}\) में \(|x|\) याद रखें, और \(\tan^{-1}(\tan \theta)\) को सरल करने से पहले मुख्य मान अंतराल जाँचें।</li>
+        <li><strong>प्राचलिक द्वितीय अवकलज:</strong> \(\frac{d^2y}{dx^2} = \frac{d}{dt}\left(\frac{dy}{dx}\right) \div \frac{dx}{dt}\) होता है, कभी भी \(\frac{y''(t)}{x''(t)}\) नहीं।</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- COVERAGE CHECKLIST -->
+  <section>
+    <h2>Syllabus Coverage Checklist / पाठ्यक्रम आवरण जाँच-सूची</h2>
+    <div class="lang-card">
+      <span class="lang-tag en">English</span>
+      <table>
+        <thead>
+          <tr>
+            <th>Syllabus Concept</th>
+            <th>Teaching Section</th>
+            <th>Worked Examples &amp; Practice Questions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1a. Real-valued functions (domain, range)</td><td>Section 1 (c1)</td><td>Example 1 (e1); Questions 1, 2 (q1, q2)</td></tr>
+          <tr><td>1b. Algebra and composition of functions</td><td>Section 1 (c1)</td><td>Question 2 (q2)</td></tr>
+          <tr><td>2a. Polynomial &amp; rational functions</td><td>Section 2 (c2)</td><td>Example 2 (e2); Questions 2, 3 (q2, q3)</td></tr>
+          <tr><td>2b. Trigonometric functions</td><td>Section 2 (c2)</td><td>Questions 5, 7, 10 (q5, q7, q10)</td></tr>
+          <tr><td>2c. Logarithmic &amp; exponential functions</td><td>Section 2 (c2)</td><td>Example 1 (e1); Questions 1, 4, 12 (q1, q4, q12)</td></tr>
+          <tr><td>3a. Inverse functions &amp; inverse trig branches</td><td>Section 3 (c3)</td><td>Example 2 (e2); Questions 3, 4 (q3, q4)</td></tr>
+          <tr><td>3b. Graphs of simple functions</td><td>Section 3 (c3)</td><td>Section 3 (Figure 1); Question 8 (q8)</td></tr>
+          <tr><td>4a. Limits (existence, standard limits, \(1^\infty\))</td><td>Section 4 (c4)</td><td>Example 3 (e3); Questions 5, 6, 16 (q5, q6, q16)</td></tr>
+          <tr><td>4b. Continuity &amp; differentiability</td><td>Section 5 (c5)</td><td>Example 4 (e4); Questions 7, 8 (q7, q8)</td></tr>
+          <tr><td>5. Sum, difference, product &amp; quotient rules</td><td>Section 6 (c6)</td><td>Example 5 (e5); Questions 9, 10 (q9, q10)</td></tr>
+          <tr><td>6a. Derivatives of trig, inverse trig, log &amp; exp</td><td>Section 7 (c7)</td><td>Examples 5, 6 (e5, e6); Questions 10, 11, 12 (q10, q11, q12)</td></tr>
+          <tr><td>6b. Composite (chain rule) &amp; implicit functions</td><td>Section 7 (c7)</td><td>Examples 6, 7 (e6, e7); Questions 11, 12, 13, 16 (q11, q12, q13, q16)</td></tr>
+          <tr><td>7. Derivatives up to order two</td><td>Section 8 (c8)</td><td>Example 8 (e8); Questions 14, 15, 16 (q14, q15, q16)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lang-card hi">
+      <span class="lang-tag hi">हिन्दी</span>
+      <table>
+        <thead>
+          <tr>
+            <th>पाठ्यक्रम अवधारणा</th>
+            <th>शिक्षण अनुभाग</th>
+            <th>हल किए गए उदाहरण एवं अभ्यास प्रश्न</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1a. वास्तविक मान फलन (प्रांत, परिसर)</td><td>अनुभाग 1 (c1)</td><td>उदाहरण 1 (e1); प्रश्न 1, 2 (q1, q2)</td></tr>
+          <tr><td>1b. फलनों का बीजगणित और संयोजन</td><td>अनुभाग 1 (c1)</td><td>प्रश्न 2 (q2)</td></tr>
+          <tr><td>2a. बहुपद और परिमेय फलन</td><td>अनुभाग 2 (c2)</td><td>उदाहरण 2 (e2); प्रश्न 2, 3 (q2, q3)</td></tr>
+          <tr><td>2b. त्रिकोणमितीय फलन</td><td>अनुभाग 2 (c2)</td><td>प्रश्न 5, 7, 10 (q5, q7, q10)</td></tr>
+          <tr><td>2c. लघुगणकीय और चरघातांकी फलन</td><td>अनुभाग 2 (c2)</td><td>उदाहरण 1 (e1); प्रश्न 1, 4, 12 (q1, q4, q12)</td></tr>
+          <tr><td>3a. प्रतिलोम फलन एवं प्रतिलोम त्रिकोणमितीय शाखाएँ</td><td>अनुभाग 3 (c3)</td><td>उदाहरण 2 (e2); प्रश्न 3, 4 (q3, q4)</td></tr>
+          <tr><td>3b. सरल फलनों के आलेख</td><td>अनुभाग 3 (c3)</td><td>अनुभाग 3 (चित्र 1); प्रश्न 8 (q8)</td></tr>
+          <tr><td>4a. सीमाएँ (अस्तित्व, मानक सीमाएँ, \(1^\infty\))</td><td>अनुभाग 4 (c4)</td><td>उदाहरण 3 (e3); प्रश्न 5, 6, 16 (q5, q6, q16)</td></tr>
+          <tr><td>4b. सांतत्य और अवकलनीयता</td><td>अनुभाग 5 (c5)</td><td>उदाहरण 4 (e4); प्रश्न 7, 8 (q7, q8)</td></tr>
+          <tr><td>5. योग, अंतर, गुणनफल और भागफल नियम</td><td>अनुभाग 6 (c6)</td><td>उदाहरण 5 (e5); प्रश्न 9, 10 (q9, q10)</td></tr>
+          <tr><td>6a. त्रिकोणमितीय, प्रतिलोम त्रिकोणमितीय, लघुगणकीय, चरघातांकी अवकलज</td><td>अनुभाग 7 (c7)</td><td>उदाहरण 5, 6 (e5, e6); प्रश्न 10, 11, 12 (q10, q11, q12)</td></tr>
+          <tr><td>6b. संयुक्त (श्रृंखला नियम) एवं अस्पष्ट फलन</td><td>अनुभाग 7 (c7)</td><td>उदाहरण 6, 7 (e6, e7); प्रश्न 11, 12, 13, 16 (q11, q12, q13, q16)</td></tr>
+          <tr><td>7. द्वितीय कोटि तक के अवकलज</td><td>अनुभाग 8 (c8)</td><td>उदाहरण 8 (e8); प्रश्न 14, 15, 16 (q14, q15, q16)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

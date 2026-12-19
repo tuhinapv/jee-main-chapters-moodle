@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Probability — JEE Main Tutorial (English &amp; Hindi)</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans', 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Mangal', 'Segoe UI', Roboto, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: #1E293B;
+      background-color: #FFFFFF;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 20px 48px 20px;
+    }
+
+    h1, h2, h3, h4 {
+      color: #0F172A;
+      line-height: 1.3;
+      margin-top: 1.4em;
+      margin-bottom: 0.5em;
+    }
+
+    h1 {
+      font-size: 2rem;
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 10px;
+      margin-top: 0;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      border-left: 4px solid #2563EB;
+      padding-left: 12px;
+      background-color: #F8FAFC;
+      padding-top: 6px;
+      padding-bottom: 6px;
+    }
+
+    h3 {
+      font-size: 1.18rem;
+      color: #1E3A8A;
+    }
+
+    p {
+      margin-top: 0.5em;
+      margin-bottom: 0.9em;
+    }
+
+    ul, ol {
+      margin-top: 0.4em;
+      margin-bottom: 1em;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 0.4em;
+    }
+
+    .lang-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .lang-en {
+      background-color: #DBEAFE;
+      color: #1E40AF;
+      border: 1px solid #93C5FD;
+    }
+
+    .lang-hi {
+      background-color: #CCFBF1;
+      color: #115E59;
+      border: 1px solid #5EEAD4;
+    }
+
+    .overview-box,
+    .concept-card,
+    .example-card,
+    .question-card,
+    .recap-box,
+    .checklist-box {
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      background-color: #FFFFFF;
+    }
+
+    .overview-box {
+      background-color: #F8FAFC;
+      border-left: 4px solid #0D9488;
+    }
+
+    .concept-card {
+      border-top: 3px solid #2563EB;
+    }
+
+    .example-card {
+      background-color: #F8FAFC;
+      border-left: 4px solid #0D9488;
+    }
+
+    .question-card {
+      border-left: 4px solid #2563EB;
+    }
+
+    .formula-box {
+      background-color: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+    }
+
+    .note-box {
+      background-color: #FEFCE8;
+      border-left: 4px solid #CA8A04;
+      padding: 10px 14px;
+      margin: 12px 0;
+      border-radius: 4px;
+    }
+
+    .svg-box {
+      margin: 16px 0;
+      padding: 12px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    .svg-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .svg-caption {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-top: 8px;
+      margin-bottom: 0;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 10px 0 14px 0;
+    }
+
+    .options-list li {
+      padding: 4px 0;
+    }
+
+    .answer-block {
+      background-color: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      border-radius: 5px;
+      padding: 8px 12px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+      font-weight: 600;
+      color: #065F46;
+    }
+
+    .solution-block {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 5px;
+      padding: 12px 14px;
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+
+    th {
+      background-color: #EFF6FF;
+      color: #1E3A8A;
+      font-weight: 700;
+    }
+
+    .meta-tag {
+      display: inline-block;
+      font-size: 0.82rem;
+      color: #475569;
+      background-color: #F1F5F9;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-left: 8px;
+      font-weight: 600;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 16mm;
+      }
+
+      body {
+        font-size: 11pt;
+        line-height: 1.5;
+        color: #000000;
+        background-color: #FFFFFF;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+
+      .concept-card,
+      .example-card,
+      .question-card,
+      .overview-box,
+      .recap-box,
+      .checklist-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        margin-bottom: 14px;
+      }
+
+      .svg-box,
+      .formula-box,
+      tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="container">
+
+    <!-- TITLE AND OVERVIEW: ENGLISH -->
+    <header class="overview-box">
+      <span class="lang-badge lang-en">English</span>
+      <h1>Probability — JEE Main Tutorial</h1>
+      <p><strong>Exam Standard:</strong> JEE Main &nbsp;|&nbsp; <strong>Scope:</strong> Probability of an event, mutually exclusive and exhaustive events, equally likely events, unions and intersections, set operations, and Venn diagrams.</p>
+      <h3>Learning Objectives</h3>
+      <ul>
+        <li>Formulate sample spaces and events for random experiments using set notation.</li>
+        <li>Apply the axiomatic and classical definitions of probability, including complementary events and odds.</li>
+        <li>Identify and test mutually exclusive and exhaustive event systems.</li>
+        <li>Compute probabilities of unions, intersections, and symmetric differences using the addition theorem and inclusion-exclusion principles.</li>
+        <li>Translate verbal probability conditions into set operations, apply De Morgan's laws, and solve multi-event problems using Venn diagrams.</li>
+      </ul>
+    </header>
+
+    <!-- TITLE AND OVERVIEW: HINDI -->
+    <section class="overview-box">
+      <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+      <h1>प्रायिकता — JEE Main ट्यूटोरियल</h1>
+      <p><strong>परीक्षा स्तर:</strong> JEE Main &nbsp;|&nbsp; <strong>पाठ्यक्रम क्षेत्र:</strong> किसी घटना की प्रायिकता, परस्पर अपवर्जी और निःशेष घटनाएँ, समप्रायिक घटनाएँ, सम्मिलन और सर्वनिष्ठ, समुच्चय संक्रियाएँ तथा वेन आरेख।</p>
+      <h3>अधिगम उद्देश्य</h3>
+      <ul>
+        <li>समुच्चय संकेतन का उपयोग करके यादृच्छिक प्रयोगों के लिए प्रतिदर्श समष्टि और घटनाएँ निर्मित करना।</li>
+        <li>पूरक घटनाओं और संयोगानुपात सहित प्रायिकता की अभिगृहीतीय तथा चिरसम्मत परिभाषाओं को लागू करना।</li>
+        <li>परस्पर अपवर्जी और निःशेष घटना निकायों की पहचान करना तथा उनकी जाँच करना।</li>
+        <li>योग प्रमेय और समावेशन-अपवर्जन सिद्धांत का उपयोग करके सम्मिलन, सर्वनिष्ठ और सममित अंतर की प्रायिकताएँ ज्ञात करना।</li>
+        <li>शाब्दिक प्रायिकता प्रतिबंधों को समुच्चय संक्रियाओं में बदलना, डी-मॉर्गन के नियमों को लागू करना और वेन आरेखों द्वारा बहु-घटना समस्याओं को हल करना।</li>
+      </ul>
+    </section>
+
+    <!-- SECTION 1: CORE CONCEPTS -->
+    <h2>1. Core Theory and Concepts / मुख्य सिद्धांत एवं अवधारणाएँ</h2>
+
+    <!-- CONCEPT 1: ENGLISH -->
+    <article class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-badge lang-en">English — Concept 1.1</span>
+      <h3>Random Experiments, Sample Space, and Events</h3>
+      <p><strong>Intuition:</strong> Whenever we perform an action whose outcome cannot be predicted with certainty beforehand—such as tossing a coin, rolling a die, or drawing a card—we are dealing with a <em>random experiment</em>. To measure uncertainty mathematically, we first list every possible outcome and then group outcomes of interest.</p>
+      <ul>
+        <li><strong>Random Experiment:</strong> An experiment whose set of all possible outcomes is known in advance, yet the exact outcome of any single trial cannot be predicted with certainty.</li>
+        <li><strong>Sample Space (\(S\)):</strong> The set of all possible outcomes of a random experiment. Each individual element \(\omega \in S\) is called a <em>sample point</em>. For example, tossing two fair coins gives \(S = \{HH, HT, TH, TT\}\), so \(n(S) = 4\).</li>
+        <li><strong>Event (\(E\)):</strong> Any subset of the sample space (\(E \subseteq S\)). An event \(E\) is said to occur if the outcome \(\omega\) of the experiment belongs to \(E\).</li>
+        <li><strong>Simple (Elementary) vs. Compound Event:</strong> An event containing exactly one sample point is a simple event. An event containing two or more sample points is a compound event.</li>
+        <li><strong>Sure Event and Impossible Event:</strong> The entire sample space \(S\) is the sure (certain) event because every trial yields an outcome in \(S\). The empty set \(\emptyset\) is the impossible event because it contains no outcome.</li>
+        <li><strong>Complementary Event (\(E'\) or \(\overline{E}\)):</strong> The event that \(E\) does not occur. In set notation, \(E' = S - E\). Every outcome in \(S\) belongs to either \(E\) or \(E'\), never both.</li>
+      </ul>
+    </article>
+
+    <!-- CONCEPT 1: HINDI -->
+    <article class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-badge lang-hi">हिन्दी — अवधारणा 1.1</span>
+      <h3>यादृच्छिक प्रयोग, प्रतिदर्श समष्टि और घटनाएँ</h3>
+      <p><strong>अंतर्ज्ञान:</strong> जब भी हम कोई ऐसा कार्य करते हैं जिसका परिणाम पहले से निश्चित रूप से नहीं बताया जा सकता—जैसे सिक्का उछालना, पासा फेंकना या ताश का पत्ता निकालना—तो वह एक <em>यादृच्छिक प्रयोग</em> कहलाता है। अनिश्चितता को गणितीय रूप से मापने के लिए हम पहले सभी संभावित परिणामों की सूची बनाते हैं और फिर वांछित परिणामों का समूह बनाते हैं।</p>
+      <ul>
+        <li><strong>यादृच्छिक प्रयोग:</strong> ऐसा प्रयोग जिसके सभी संभावित परिणामों का समुच्चय पहले से ज्ञात हो, परंतु किसी एक परीक्षण के सटीक परिणाम की भविष्यवाणी निश्चित रूप से न की जा सके।</li>
+        <li><strong>प्रतिदर्श समष्टि (\(S\)):</strong> किसी यादृच्छिक प्रयोग के सभी संभावित परिणामों का समुच्चय। इसका प्रत्येक अवयव \(\omega \in S\) एक <em>प्रतिदर्श बिंदु</em> कहलाता है। उदाहरण के लिए, दो निष्पक्ष सिक्के उछालने पर \(S = \{HH, HT, TH, TT\}\) प्राप्त होता है, अतः \(n(S) = 4\)।</li>
+        <li><strong>घटना (\(E\)):</strong> प्रतिदर्श समष्टि का कोई भी उपसमुच्चय (\(E \subseteq S\))। कोई घटना \(E\) घटित हुई मानी जाती है यदि प्रयोग का परिणाम \(\omega\), \(E\) में स्थित हो।</li>
+        <li><strong>सरल (प्रारंभिक) बनाम मिश्र घटना:</strong> केवल एक प्रतिदर्श बिंदु वाली घटना सरल घटना कहलाती है। दो या दो से अधिक प्रतिदर्श बिंदुओं वाली घटना मिश्र घटना कहलाती है।</li>
+        <li><strong>निश्चित घटना और असंभव घटना:</strong> संपूर्ण प्रतिदर्श समष्टि \(S\) निश्चित घटना है क्योंकि प्रत्येक परीक्षण में परिणाम \(S\) में ही आता है। रिक्त समुच्चय \(\emptyset\) असंभव घटना है क्योंकि इसमें कोई परिणाम नहीं होता।</li>
+        <li><strong>पूरक घटना (\(E'\) या \(\overline{E}\)):</strong> घटना \(E\) के घटित न होने की घटना। समुच्चय संकेतन में, \(E' = S - E\)। \(S\) का प्रत्येक परिणाम या तो \(E\) में होता है या \(E'\) में, दोनों में कभी नहीं।</li>
+      </ul>
+    </article>
+
+    <!-- CONCEPT 2: ENGLISH -->
+    <article class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-badge lang-en">English — Concept 1.2</span>
+      <h3>Axiomatic Definition of Probability of an Event</h3>
+      <p>In modern probability theory (Kolmogorov's axioms), probability is a real-valued function \(P\) assigning a number \(P(E)\) to every event \(E \subseteq S\) such that three fundamental axioms hold:</p>
+      <div class="formula-box">
+        <ol>
+          <li><strong>Non-negativity:</strong> \(P(E) \ge 0\) for every event \(E \subseteq S\).</li>
+          <li><strong>Normalization:</strong> \(P(S) = 1\).</li>
+          <li><strong>Additivity for Disjoint Events:</strong> If \(A\) and \(B\) are disjoint (\(A \cap B = \emptyset\)), then \(P(A \cup B) = P(A) + P(B)\).</li>
+        </ol>
+      </div>
+      <p>From these three axioms, several essential properties follow immediately:</p>
+      <ul>
+        <li><strong>Bounds on Probability:</strong> For any event \(E\), \(0 \le P(E) \le 1\).</li>
+        <li><strong>Impossible Event:</strong> Since \(S \cup \emptyset = S\) and \(S \cap \emptyset = \emptyset\), \(P(S) + P(\emptyset) = P(S) \implies P(\emptyset) = 0\).</li>
+        <li><strong>Complement Rule:</strong> Since \(E \cup E' = S\) and \(E \cap E' = \emptyset\), \(P(E) + P(E') = 1\), so:
+          \[P(E') = 1 - P(E)\]
+        </li>
+        <li><strong>Monotonicity:</strong> If \(A \subseteq B\), then \(B = A \cup (B -A)\) with \(A \cap (B - A) = \emptyset\), hence \(P(B) = P(A) + P(B - A) \ge P(A)\).</li>
+        <li><strong>Odds in Favour and Odds Against:</strong> If \(P(E) = p\) (where \(0 &lt; p &lt; 1\)), then the odds in favour of \(E\) are \(\dfrac{P(E)}{P(E')} = \dfrac{p}{1 - p}\), and the odds against \(E\) are \(\dfrac{P(E')}{P(E)} = \dfrac{1 - p}{p}\). Conversely, if odds in favour of \(E\) are \(a : b\), then \(P(E) = \dfrac{a}{a + b}\).</li>
+      </ul>
+    </article>
+
+    <!-- CONCEPT 2: HINDI -->
+    <article class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-badge lang-hi">हिन्दी — अवधारणा 1.2</span>
+      <h3>किसी घटना की प्रायिकता की अभिगृहीतीय परिभाषा</h3>
+      <p>आधुनिक प्रायिकता सिद्धांत (कोल्मोगोरोव के अभिगृहीत) में, प्रायिकता एक वास्तविक मान फलन \(P\) है जो प्रत्येक घटना \(E \subseteq S\) को एक संख्या \(P(E)\) प्रदान करता है ताकि तीन मूलभूत अभिगृहीत संतुष्ट हों:</p>
+      <div class="formula-box">
+        <ol>
+          <li><strong>ऋणेतरता:</strong> प्रत्येक घटना \(E \subseteq S\) के लिए \(P(E) \ge 0\)।</li>
+          <li><strong>प्रसामान्यीकरण:</strong> \(P(S) = 1\)।</li>
+          <li><strong>असंयुक्त घटनाओं के लिए योज्यता:</strong> यदि \(A\) और \(B\) असंयुक्त हैं (\(A \cap B = \emptyset\)), तो \(P(A \cup B) = P(A) + P(B)\)।</li>
+        </ol>
+      </div>
+      <p>इन तीन अभिगृहीतों से कई महत्वपूर्ण गुणधर्म तुरंत प्राप्त होते हैं:</p>
+      <ul>
+        <li><strong>प्रायिकता की सीमाएँ:</strong> किसी भी घटना \(E\) के लिए, \(0 \le P(E) \le 1\)।</li>
+        <li><strong>असंभव घटना:</strong> चूँकि \(S \cup \emptyset = S\) और \(S \cap \emptyset = \emptyset\), इसलिए \(P(S) + P(\emptyset) = P(S) \implies P(\emptyset) = 0\)।</li>
+        <li><strong>पूरक नियम:</strong> चूँकि \(E \cup E' = S\) और \(E \cap E' = \emptyset\), इसलिए \(P(E) + P(E') = 1\), अतः:
+          \[P(E') = 1 - P(E)\]
+        </li>
+        <li><strong>एकदिष्टता:</strong> यदि \(A \subseteq B\), तो \(B = A \cup (B - A)\) जहाँ \(A \cap (B - A) = \emptyset\), अतः \(P(B) = P(A) + P(B - A) \ge P(A)\)।</li>
+        <li><strong>अनुकूल संयोगानुपात और प्रतिकूल संयोगानुपात:</strong> यदि \(P(E) = p\) (जहाँ \(0 &lt; p &lt; 1\)), तो \(E\) के पक्ष में संयोगानुपात \(\dfrac{P(E)}{P(E')} = \dfrac{p}{1 - p}\) है, और \(E\) के विपक्ष में संयोगानुपात \(\dfrac{P(E')}{P(E)} = \dfrac{1 - p}{p}\) है। इसके विपरीत, यदि \(E\) के पक्ष में संयोगानुपात \(a : b\) है, तो \(P(E) = \dfrac{a}{a + b}\) होगा।</li>
+      </ul>
+    </article>
+
+    <!-- CONCEPT 3: ENGLISH -->
+    <article class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-badge lang-en">English — Concept 1.3</span>
+      <h3>Mutually Exclusive and Exhaustive Events</h3>
+      <p><strong>Intuition:</strong> Two ideas frequently govern how a sample space is partitioned into events: whether the events can happen together (exclusivity), and whether they cover all possibilities (exhaustiveness).</p>
+      <ul>
+        <li><strong>Mutually Exclusive (Disjoint) Events:</strong> Events \(A_1, A_2, \dots, A_n\) are said to be <em>pairwise mutually exclusive</em> if no two of them can occur simultaneously; that is,
+          \[A_i \cap A_j = \emptyset \quad \text{for all } i \neq j.\]
+          Wait—let us express that condition cleanly with symbols: \(A_i \cap A_j = \emptyset\) whenever \(i \neq j\). In probability terms, if \(A\) and \(B\) are mutually exclusive, then \(P(A \cap B) = 0\) and
+          \[P(A \cup B) = P(A) + P(B).\]
+        </li>
+        <li><strong>Exhaustive Events:</strong> Events \(A_1, A_2, \dots, A_n\) are said to be <em>exhaustive</em> if their union equals the entire sample space:
+          \[A_1 \cup A_2 \cup \dots \cup A_n = S.\]
+          Consequently, \(P(A_1 \cup A_2 \cup \dots \cup A_n) = P(S) = 1\). At least one of the exhaustive events must occur on every trial.</li>
+        <li><strong>Mutually Exclusive and Exhaustive System (Partition of \(S\)):</strong> When events \(A_1, A_2, \dots, A_n\) are both pairwise mutually exclusive and exhaustive, they partition \(S\). In this case:
+          \[\sum_{i=1}^{n} P(A_i) = 1.\]
+        </li>
+      </ul>
+      <div class="note-box">
+        <strong>Key Distinction &amp; Misconception:</strong> Mutually exclusive events need <em>not</em> be exhaustive (for example, rolling a \(1\) and rolling a \(2\) on a fair die are mutually exclusive, but their union is not all of \(\{1,2,3,4,5,6\}\)). Similarly, exhaustive events need <em>not</em> be mutually exclusive (for example, rolling \(\le 4\) and rolling \(\ge 3\) cover \(S\), yet overlap on \(\{3, 4\}\)). Also note: \(P(A \cap B) = 0\) does not automatically force \(A \cap B = \emptyset\) in continuous sample spaces, though for finite sample spaces with strictly positive point probabilities, they are equivalent.
+      </div>
+    </article>
+
+    <!-- CONCEPT 3: HINDI -->
+    <article class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-badge lang-hi">हिन्दी — अवधारणा 1.3</span>
+      <h3>परस्पर अपवर्जी और निःशेष घटनाएँ</h3>
+      <p><strong>अंतर्ज्ञान:</strong> दो विचार प्रायः यह निर्धारित करते हैं कि कोई प्रतिदर्श समष्टि घटनाओं में कैसे विभाजित होती है: क्या घटनाएँ एक साथ घटित हो सकती हैं (अपवर्जिता), और क्या वे सभी संभावनाओं को समेटती हैं (निःशेषता)।</p>
+      <ul>
+        <li><strong>परस्पर अपवर्जी (असंयुक्त) घटनाएँ:</strong> घटनाएँ \(A_1, A_2, \dots, A_n\) <em>युग्मशः परस्पर अपवर्जी</em> कहलाती हैं यदि उनमें से कोई भी दो एक साथ घटित न हो सकें; अर्थात् जब भी \(i \neq j\) हो, तब
+          \[A_i \cap A_j = \emptyset.\]
+          प्रायिकता के रूप में, यदि \(A\) और \(B\) परस्पर अपवर्जी हैं, तो \(P(A \cap B) = 0\) तथा
+          \[P(A \cup B) = P(A) + P(B).\]
+        </li>
+        <li><strong>निःशेष घटनाएँ:</strong> घटनाएँ \(A_1, A_2, \dots, A_n\) <em>निःशेष</em> कहलाती हैं यदि उनका सम्मिलन संपूर्ण प्रतिदर्श समष्टि के बराबर हो:
+          \[A_1 \cup A_2 \cup \dots \cup A_n = S.\]
+          फलस्वरूप, \(P(A_1 \cup A_2 \cup \dots \cup A_n) = P(S) = 1\)। प्रत्येक परीक्षण में निःशेष घटनाओं में से कम से कम एक घटना अवश्य घटित होती है।</li>
+        <li><strong>परस्पर अपवर्जी और निःशेष निकाय (\(S\) का विभाजन):</strong> जब घटनाएँ \(A_1, A_2, \dots, A_n\) युग्मशः परस्पर अपवर्जी और निःशेष दोनों होती हैं, तो वे \(S\) का विभाजन करती हैं। इस स्थिति में:
+          \[\sum_{i=1}^{n} P(A_i) = 1.\]
+        </li>
+      </ul>
+      <div class="note-box">
+        <strong>मुख्य अंतर एवं भ्रांति:</strong> परस्पर अपवर्जी घटनाओं का निःशेष होना आवश्यक <em>नहीं</em> है (उदाहरण के लिए, एक निष्पक्ष पासे पर \(1\) आना और \(2\) आना परस्पर अपवर्जी हैं, परंतु उनका सम्मिलन संपूर्ण \(\{1,2,3,4,5,6\}\) नहीं है)। इसी प्रकार, निःशेष घटनाओं का परस्पर अपवर्जी होना आवश्यक <em>नहीं</em> है (उदाहरण के लिए, \(\le 4\) आना और \(\ge 3\) आना \(S\) को पूरा करते हैं, फिर भी \(\{3, 4\}\) पर अतिव्याप्त हैं)। यह भी ध्यान रखें कि सतत प्रतिदर्श समष्टि में \(P(A \cap B) = 0\) होने से \(A \cap B = \emptyset\) होना स्वतः सिद्ध नहीं होता, यद्यपि धनात्मक बिंदु-प्रायिकता वाली परिमित प्रतिदर्श समष्टि में दोनों समतुल्य होते हैं।
+      </div>
+    </article>
+
+    <!-- CONCEPT 4: ENGLISH -->
+    <article class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-badge lang-en">English — Concept 2.1</span>
+      <h3>Equally Likely Events and Classical Probability</h3>
+      <p><strong>Intuition:</strong> When a random experiment has symmetry—such as a fair coin, an unbiased die, or a well-shuffled deck of cards—there is no physical reason for any single outcome to occur more often than any other.</p>
+      <ul>
+        <li><strong>Equally Likely Outcomes:</strong> Outcomes of a finite sample space \(S = \{\omega_1, \omega_2, \dots, \omega_N\}\) are <em>equally likely</em> if each elementary outcome has the exact same probability:
+          \[P(\{\omega_i\}) = \frac{1}{N} \quad (i = 1, 2, \dots, N).\]
+        </li>
+        <li><strong>Classical (Laplace) Definition of Probability:</strong> If \(S\) has \(n(S) = N\) finite, equally likely outcomes and an event \(E \subseteq S\) consists of \(n(E) = m\) favourable outcomes, then:
+          \[P(E) = \frac{n(E)}{n(S)} = \frac{m}{N}.\]
+        </li>
+        <li><strong>Equally Likely Events vs. Equally Likely Outcomes:</strong> Two events \(A\) and \(B\) are called <em>equally likely events</em> if \(P(A) = P(B)\). Note that \(A\) and \(B\) do not need to be elementary outcomes to be equally likely (for instance, on a fair die, getting an even number and getting an odd number are equally likely events with probability \(\frac{1}{2}\) each).</li>
+      </ul>
+      <div class="note-box">
+        <strong>Critical Pitfall — Non-Equally Likely Sample Spaces:</strong> Never apply \(\dfrac{n(E)}{n(S)}\) blindly without verifying that the chosen sample points are genuinely equally likely! For example, when rolling two fair dice and recording their sum \(X \in \{2, 3, \dots, 12\}\), there are \(11\) possible sums, yet \(P(X = 2) = \frac{1}{36} \neq \frac{1}{11}\) because the \(36\) ordered pairs \((d_1, d_2)\) are equally likely, whereas the sums are not.
+      </div>
+    </article>
+
+    <!-- CONCEPT 4: HINDI -->
+    <article class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="hindi" data-syllabus-items="2">
+      <span class="lang-badge lang-hi">हिन्दी — अवधारणा 2.1</span>
+      <h3>समप्रायिक घटनाएँ और चिरसम्मत प्रायिकता</h3>
+      <p><strong>अंतर्ज्ञान:</strong> जब किसी यादृच्छिक प्रयोग में सममिति होती है—जैसे निष्पक्ष सिक्का, अनभिनत पासा, या अच्छी तरह फेंटी गई ताश की गड्डी—तो किसी एक परिणाम के दूसरे की तुलना में अधिक बार आने का कोई भौतिक कारण नहीं होता।</p>
+      <ul>
+        <li><strong>समप्रायिक परिणाम:</strong> किसी परिमित प्रतिदर्श समष्टि \(S = \{\omega_1, \omega_2, \dots, \omega_N\}\) के परिणाम <em>समप्रायिक</em> कहलाते हैं यदि प्रत्येक प्रारंभिक परिणाम की प्रायिकता समान हो:
+          \[P(\{\omega_i\}) = \frac{1}{N} \quad (i = 1, 2, \dots, N).\]
+        </li>
+        <li><strong>प्रायिकता की चिरसम्मत (लाप्लास) परिभाषा:</strong> यदि \(S\) में \(n(S) = N\) परिमित, समप्रायिक परिणाम हैं और किसी घटना \(E \subseteq S\) में \(n(E) = m\) अनुकूल परिणाम हैं, तो:
+          \[P(E) = \frac{n(E)}{n(S)} = \frac{m}{N}.\]
+        </li>
+        <li><strong>समप्रायिक घटनाएँ बनाम समप्रायिक परिणाम:</strong> दो घटनाएँ \(A\) और \(B\) <em>समप्रायिक घटनाएँ</em> कहलाती हैं यदि \(P(A) = P(B)\) हो। ध्यान दें कि समप्रायिक होने के लिए \(A\) और \(B\) का प्रारंभिक परिणाम होना आवश्यक नहीं है (उदाहरण के लिए, एक निष्पक्ष पासे पर सम संख्या आना और विषम संख्या आना समप्रायिक घटनाएँ हैं, जिनमें से प्रत्येक की प्रायिकता \(\frac{1}{2}\) है)।</li>
+      </ul>
+      <div class="note-box">
+        <strong>महत्वपूर्ण त्रुटि — असमप्रायिक प्रतिदर्श समष्टि:</strong> यह सुनिश्चित किए बिना कि चुने गए प्रतिदर्श बिंदु वास्तव में समप्रायिक हैं, कभी भी आँख मूँदकर \(\dfrac{n(E)}{n(S)}\) लागू न करें! उदाहरण के लिए, दो निष्पक्ष पासे फेंकने और उनका योग \(X \in \{2, 3, \dots, 12\}\) लिखने पर \(11\) संभावित योग होते हैं, परंतु \(P(X = 2) = \frac{1}{36} \neq \frac{1}{11}\) होता है क्योंकि \(36\) क्रमित युग्म \((d_1, d_2)\) समप्रायिक हैं, जबकि योग समप्रायिक नहीं हैं।
+      </div>
+    </article>
+
+    <!-- CONCEPT 5: ENGLISH -->
+    <article class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-badge lang-en">English — Concept 2.2</span>
+      <h3>Unions, Intersections, and the Addition Theorem of Probability</h3>
+      <p><strong>Intuition:</strong> Suppose we want the probability that <em>at least one</em> of two events \(A\) or \(B\) occurs (\(A \cup B\)). If we simply add \(P(A) + P(B)\), any outcome lying in both \(A\) and \(B\) (the intersection \(A \cap B\)) is counted twice. Subtracting \(P(A \cap B)\) once corrects this double counting.</p>
+      <div class="formula-box">
+        <p><strong>Addition Theorem for Two Events:</strong> For any two events \(A\) and \(B\) in \(S\),</p>
+        \[P(A \cup B) = P(A) + P(B) - P(A \cap B).\]
+        <p><strong>Special Case:</strong> If \(A\) and \(B\) are mutually exclusive (\(A \cap B = \emptyset\)), then \(P(A \cap B) = 0\), giving \(P(A \cup B) = P(A) + P(B)\).</p>
+        <p><strong>Addition Theorem for Three Events:</strong> For any three events \(A, B, C\) in \(S\),</p>
+        \[P(A \cup B \cup C) = P(A) + P(B) + P(C) - P(A \cap B) - P(B \cap C) - P(C \cap A) + P(A \cap B \cap C).\]
+      </div>
+      <p><strong>Important Inequalities (Bonferroni / Boole's Bounds):</strong></p>
+      <ul>
+        <li><strong>Boole's Inequality (Union Bound):</strong> Since \(P(A \cap B) \ge 0\), we always have \(P(A \cup B) \le P(A) + P(B)\). More generally, \(P\left(\bigcup_{i=1}^n A_i\right) \le \sum_{i=1}^n P(A_i)\).</li>
+        <li><strong>Lower Bound on Intersection:</strong> Since \(P(A \cup B) \le 1\), rearranging the addition theorem yields:
+          \[P(A \cap B) = P(A) + P(B) - P(A \cup B) \ge P(A) + P(B) - 1.\]
+          Also, since \(A \cap B \subseteq A\) and \(A \cap B \subseteq B\), \(P(A \cap B) \le \min\{P(A), P(B)\}\). Combining both gives the sharp feasibility interval:
+          \[\max\{0,\, P(A) + P(B) - 1\} \le P(A \cap B) \le \min\{P(A), P(B)\}.\]
+        </li>
+      </ul>
+    </article>
+
+    <!-- CONCEPT 5: HINDI -->
+    <article class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="hindi" data-syllabus-items="2">
+      <span class="lang-badge lang-hi">हिन्दी — अवधारणा 2.2</span>
+      <h3>सम्मिलन, सर्वनिष्ठ और प्रायिकता का योग प्रमेय</h3>
+      <p><strong>अंतर्ज्ञान:</strong> मान लीजिए हम यह प्रायिकता ज्ञात करना चाहते हैं कि दो घटनाओं \(A\) या \(B\) में से <em>कम से कम एक</em> घटित हो (\(A \cup B\))। यदि हम केवल \(P(A) + P(B)\) जोड़ दें, तो कोई भी परिणाम जो \(A\) और \(B\) दोनों में स्थित है (सर्वनिष्ठ \(A \cap B\)), दो बार गिना जाता है। एक बार \(P(A \cap B)\) घटाने से यह दोहरी गिनती ठीक हो जाती है।</p>
+      <div class="formula-box">
+        <p><strong>दो घटनाओं के लिए योग प्रमेय:</strong> \(S\) में किन्हीं भी दो घटनाओं \(A\) और \(B\) के लिए,</p>
+        \[P(A \cup B) = P(A) + P(B) - P(A \cap B).\]
+        <p><strong>विशेष स्थिति:</strong> यदि \(A\) और \(B\) परस्पर अपवर्जी हैं (\(A \cap B = \emptyset\)), तो \(P(A \cap B) = 0\), जिससे \(P(A \cup B) = P(A) + P(B)\) प्राप्त होता है।</p>
+        <p><strong>तीन घटनाओं के लिए योग प्रमेय:</strong> \(S\) में किन्हीं भी तीन घटनाओं \(A, B, C\) के लिए,</p>
+        \[P(A \cup B \cup C) = P(A) + P(B) + P(C) - P(A \cap B) - P(B \cap C) - P(C \cap A) + P(A \cap B \cap C).\]
+      </div>
+      <p><strong>महत्वपूर्ण असमिकाएँ (बोनफेरोनी / बूल की सीमाएँ):</strong></p>
+      <ul>
+        <li><strong>बूल की असमिका (सम्मिलन सीमा):</strong> चूँकि \(P(A \cap B) \ge 0\), इसलिए सदैव \(P(A \cup B) \le P(A) + P(B)\) होता है। व्यापक रूप में, \(P\left(\bigcup_{i=1}^n A_i\right) \le \sum_{i=1}^n P(A_i)\)।</li>
+        <li><strong>सर्वनिष्ठ की निम्न सीमा:</strong> चूँकि \(P(A \cup B) \le 1\), योग प्रमेय को पुनर्व्यवस्थित करने पर प्राप्त होता है:
+          \[P(A \cap B) = P(A) + P(B) - P(A \cup B) \ge P(A) + P(B) - 1.\]
+          साथ ही, चूँकि \(A \cap B \subseteq A\) और \(A \cap B \subseteq B\), इसलिए \(P(A \cap B) \le \min\{P(A), P(B)\}\)। दोनों को मिलाने पर सटीक संभाव्यता अंतराल मिलता है:
+          \[\max\{0,\, P(A) + P(B) - 1\} \le P(A \cap B) \le \min\{P(A), P(B)\}.\]
+        </li>
+      </ul>
+    </article>
+
+    <!-- CONCEPT 6: ENGLISH -->
+    <article class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="lang-badge lang-en">English — Concept 3.1</span>
+      <h3>Set Operations, De Morgan's Laws, and Venn Diagrams in Probability</h3>
+      <p>Because events are subsets of the sample space \(S\), every verbal condition in a probability problem translates directly into set operations, which can be visualized cleanly using Venn diagrams.</p>
+      <div class="svg-box">
+        <svg viewBox="0 0 640 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Venn diagram of two overlapping events A and B inside sample space S">
+          <!-- Sample Space S -->
+          <rect x="20" y="15" width="600" height="220" rx="10" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.5"/>
+          <text x="38" y="42" font-family="sans-serif" font-size="18" font-weight="bold" fill="#1E293B">S</text>
+          <!-- Event A -->
+          <circle cx="255" cy="128" r="78" fill="#2563EB" fill-opacity="0.18" stroke="#2563EB" stroke-width="2.5"/>
+          <!-- Event B -->
+          <circle cx="385" cy="128" r="78" fill="#0D9488" fill-opacity="0.18" stroke="#0D9488" stroke-width="2.5"/>
+          <!-- Labels -->
+          <text x="195" y="122" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1E3A8A" text-anchor="middle">A ∩ B'</text>
+          <text x="195" y="144" font-family="sans-serif" font-size="13" fill="#334155" text-anchor="middle">(Only A)</text>
+          <text x="320" y="122" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0F172A" text-anchor="middle">A ∩ B</text>
+          <text x="320" y="144" font-family="sans-serif" font-size="13" fill="#334155" text-anchor="middle">(Both)</text>
+          <text x="445" y="122" font-family="sans-serif" font-size="16" font-weight="bold" fill="#115E59" text-anchor="middle">A' ∩ B</text>
+          <text x="445" y="144" font-family="sans-serif" font-size="13" fill="#334155" text-anchor="middle">(Only B)</text>
+          <text x="530" y="210" font-family="sans-serif" font-size="15" font-weight="bold" fill="#475569" text-anchor="middle">(A ∪ B)' = A' ∩ B'</text>
+          <text x="155" y="48" font-family="sans-serif" font-size="16" font-weight="bold" fill="#2563EB">A</text>
+          <text x="475" y="48" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0D9488">B</text>
+        </svg>
+        <p class="svg-caption">Partition of sample space \(S\) into four mutually exclusive regions for two events \(A\) and \(B\).</p>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Verbal Description</th>
+            <th>Set Expression</th>
+            <th>Probability Formula</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>At least one of \(A\) or \(B\) occurs</td>
+            <td>\(A \cup B\)</td>
+            <td>\(P(A) + P(B) - P(A \cap B)\)</td>
+          </tr>
+          <tr>
+            <td>Both \(A\) and \(B\) occur</td>
+            <td>\(A \cap B\)</td>
+            <td>\(P(A) + P(B) - P(A \cup B)\)</td>
+          </tr>
+          <tr>
+            <td>Only \(A\) occurs (\(A\) but not \(B\))</td>
+            <td>\(A \cap B' = A - B\)</td>
+            <td>\(P(A) - P(A \cap B)\)</td>
+          </tr>
+          <tr>
+            <td>Exactly one of \(A\) or \(B\) occurs (Symmetric difference)</td>
+            <td>\(A \Delta B = (A \cap B') \cup (A' \cap B)\)</td>
+            <td>\(P(A) + P(B) - 2P(A \cap B)\)</td>
+          </tr>
+          <tr>
+            <td>Neither \(A\) nor \(B\) occurs</td>
+            <td>\(A' \cap B' = (A \cup B)'\)</td>
+            <td>\(1 - P(A \cup B)\)</td>
+          </tr>
+          <tr>
+            <td>Not both \(A\) and \(B\) occur (At most one)</td>
+            <td>\((A \cap B)' = A' \cup B'\)</td>
+            <td>\(1 - P(A \cap B)\)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><strong>De Morgan's Laws:</strong> \((A \cup B)' = A' \cap B'\) and \((A \cap B)' = A' \cup B'\). These extend to three or more events: \(\left(\bigcup_{i=1}^n A_i\right)' = \bigcap_{i=1}^n A_i'\) and \(\left(\bigcap_{i=1}^n A_i\right)' = \bigcup_{i=1}^n A_i'\).</p>
+    </article>
+
+    <!-- CONCEPT 6: HINDI -->
+    <article class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="hindi" data-syllabus-items="3">
+      <span class="lang-badge lang-hi">हिन्दी — अवधारणा 3.1</span>
+      <h3>प्रायिकता में समुच्चय संक्रियाएँ, डी-मॉर्गन के नियम और वेन आरेख</h3>
+      <p>चूँकि घटनाएँ प्रतिदर्श समष्टि \(S\) के उपसमुच्चय होती हैं, इसलिए प्रायिकता की प्रत्येक शाब्दिक शर्त सीधे समुच्चय संक्रियाओं में बदल जाती है, जिसे वेन आरेखों द्वारा स्पष्ट रूप से दर्शाया जा सकता है।</p>
+      <div class="svg-box">
+        <svg viewBox="0 0 640 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="प्रतिदर्श समष्टि S में दो अतिव्यापी घटनाओं A और B का वेन आरेख">
+          <rect x="20" y="15" width="600" height="220" rx="10" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.5"/>
+          <text x="38" y="42" font-family="sans-serif" font-size="18" font-weight="bold" fill="#1E293B">S</text>
+          <circle cx="255" cy="128" r="78" fill="#2563EB" fill-opacity="0.18" stroke="#2563EB" stroke-width="2.5"/>
+          <circle cx="385" cy="128" r="78" fill="#0D9488" fill-opacity="0.18" stroke="#0D9488" stroke-width="2.5"/>
+          <text x="195" y="122" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1E3A8A" text-anchor="middle">A ∩ B'</text>
+          <text x="195" y="144" font-family="sans-serif" font-size="13" fill="#334155" text-anchor="middle">(केवल A)</text>
+          <text x="320" y="122" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0F172A" text-anchor="middle">A ∩ B</text>
+          <text x="320" y="144" font-family="sans-serif" font-size="13" fill="#334155" text-anchor="middle">(दोनों)</text>
+          <text x="445" y="122" font-family="sans-serif" font-size="16" font-weight="bold" fill="#115E59" text-anchor="middle">A' ∩ B</text>
+          <text x="445" y="144" font-family="sans-serif" font-size="13" fill="#334155" text-anchor="middle">(केवल B)</text>
+          <text x="530" y="210" font-family="sans-serif" font-size="15" font-weight="bold" fill="#475569" text-anchor="middle">(A ∪ B)' = A' ∩ B'</text>
+          <text x="155" y="48" font-family="sans-serif" font-size="16" font-weight="bold" fill="#2563EB">A</text>
+          <text x="475" y="48" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0D9488">B</text>
+        </svg>
+        <p class="svg-caption">दो घटनाओं \(A\) और \(B\) के लिए प्रतिदर्श समष्टि \(S\) का चार परस्पर अपवर्जी क्षेत्रों में विभाजन।</p>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>शाब्दिक विवरण</th>
+            <th>समुच्चय व्यंजक</th>
+            <th>प्रायिकता सूत्र</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>\(A\) या \(B\) में से कम से कम एक घटित हो</td>
+            <td>\(A \cup B\)</td>
+            <td>\(P(A) + P(B) - P(A \cap B)\)</td>
+          </tr>
+          <tr>
+            <td>\(A\) और \(B\) दोनों घटित हों</td>
+            <td>\(A \cap B\)</td>
+            <td>\(P(A) + P(B) - P(A \cup B)\)</td>
+          </tr>
+          <tr>
+            <td>केवल \(A\) घटित हो (\(A\) परंतु \(B\) नहीं)</td>
+            <td>\(A \cap B' = A - B\)</td>
+            <td>\(P(A) - P(A \cap B)\)</td>
+          </tr>
+          <tr>
+            <td>\(A\) या \(B\) में से ठीक एक घटित हो (सममित अंतर)</td>
+            <td>\(A \Delta B = (A \cap B') \cup (A' \cap B)\)</td>
+            <td>\(P(A) + P(B) - 2P(A \cap B)\)</td>
+          </tr>
+          <tr>
+            <td>न तो \(A\) और न ही \(B\) घटित हो</td>
+            <td>\(A' \cap B' = (A \cup B)'\)</td>
+            <td>\(1 - P(A \cup B)\)</td>
+          </tr>
+          <tr>
+            <td>\(A\) और \(B\) दोनों एक साथ घटित न हों (अधिकतम एक)</td>
+            <td>\((A \cap B)' = A' \cup B'\)</td>
+            <td>\(1 - P(A \cap B)\)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><strong>डी-मॉर्गन के नियम:</strong> \((A \cup B)' = A' \cap B'\) तथा \((A \cap B)' = A' \cup B'\)। ये तीन या अधिक घटनाओं पर भी लागू होते हैं: \(\left(\bigcup_{i=1}^n A_i\right)' = \bigcap_{i=1}^n A_i'\) और \(\left(\bigcap_{i=1}^n A_i\right)' = \bigcup_{i=1}^n A_i'\)।</p>
+    </article>
+
+    <!-- CONCEPT 7: ENGLISH -->
+    <article class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c7" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="lang-badge lang-en">English — Concept 3.2</span>
+      <h3>Three-Event Venn Diagrams: "Exactly One" and "Exactly Two"</h3>
+      <p>For three events \(A, B, C\), a Venn diagram partitions \(S\) into \(8\) mutually exclusive regions. Let us denote the probabilities of the innermost intersections as follows:</p>
+      <div class="svg-box">
+        <svg viewBox="0 0 640 290" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-event Venn diagram for events A, B, and C">
+          <rect x="20" y="10" width="600" height="270" rx="10" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.5"/>
+          <text x="38" y="36" font-family="sans-serif" font-size="18" font-weight="bold" fill="#1E293B">S</text>
+          <circle cx="275" cy="112" r="76" fill="#2563EB" fill-opacity="0.14" stroke="#2563EB" stroke-width="2.2"/>
+          <circle cx="365" cy="112" r="76" fill="#0D9488" fill-opacity="0.14" stroke="#0D9488" stroke-width="2.2"/>
+          <circle cx="320" cy="182" r="76" fill="#D97706" fill-opacity="0.14" stroke="#D97706" stroke-width="2.2"/>
+          <text x="200" y="60" font-family="sans-serif" font-size="16" font-weight="bold" fill="#2563EB">A</text>
+          <text x="435" y="60" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0D9488">B</text>
+          <text x="405" y="245" font-family="sans-serif" font-size="16" font-weight="bold" fill="#B45309">C</text>
+          <text x="242" y="95" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E3A8A" text-anchor="middle">r1</text>
+          <text x="398" y="95" font-family="sans-serif" font-size="13" font-weight="bold" fill="#115E59" text-anchor="middle">r2</text>
+          <text x="320" y="222" font-family="sans-serif" font-size="13" font-weight="bold" fill="#92400E" text-anchor="middle">r3</text>
+          <text x="320" y="88" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">r4</text>
+          <text x="276" y="156" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">r5</text>
+          <text x="364" y="156" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">r6</text>
+          <text x="320" y="136" font-family="sans-serif" font-size="13" font-weight="bold" fill="#DC2626" text-anchor="middle">r7</text>
+          <text x="530" y="255" font-family="sans-serif" font-size="13" font-weight="bold" fill="#475569" text-anchor="middle">r8 = (A∪B∪C)'</text>
+        </svg>
+        <p class="svg-caption">Eight disjoint regions of a three-event Venn diagram: \(r_1, r_2, r_3\) (exactly one), \(r_4, r_5, r_6\) (exactly two), \(r_7\) (all three), and \(r_8\) (none).</p>
+      </div>
+      <div class="formula-box">
+        <p>Let \(S_1 = P(A) + P(B) + P(C)\), \(S_2 = P(A \cap B) + P(B \cap C) + P(C \cap A)\), and \(S_3 = P(A \cap B \cap C)\). Then:</p>
+        <ul>
+          <li><strong>At least one of \(A, B, C\):</strong> \(P(A \cup B \cup C) = S_1 - S_2 + S_3\).</li>
+          <li><strong>Exactly two of \(A, B, C\):</strong> \(r_4 + r_5 + r_6 = S_2 - 3S_3\).</li>
+          <li><strong>At least two of \(A, B, C\):</strong> \(r_4 + r_5 + r_6 + r_7 = S_2 - 2S_3\).</li>
+          <li><strong>Exactly one of \(A, B, C\):</strong> \(r_1 + r_2 + r_3 = S_1 - 2S_2 + 3S_3\).</li>
+        </ul>
+      </div>
+      <p><strong>Why these coefficients appear:</strong> In \(S_2\), the triple intersection \(r_7 = A \cap B \cap C\) is included once in each of \(P(A \cap B)\), \(P(B \cap C)\), and \(P(C \cap A)\)—so \(3\) times in total. Subtracting \(3S_3\) leaves \(r_4 + r_5 + r_6\) (exactly two), whereas subtracting \(2S_3\) keeps \(r_7\) once (at least two).</p>
+    </article>
+
+    <!-- CONCEPT 7: HINDI -->
+    <article class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c7" data-tutorial-language="hindi" data-syllabus-items="3">
+      <span class="lang-badge lang-hi">हिन्दी — अवधारणा 3.2</span>
+      <h3>तीन घटनाओं के वेन आरेख: "ठीक एक" और "ठीक दो"</h3>
+      <p>तीन घटनाओं \(A, B, C\) के लिए एक वेन आरेख \(S\) को \(8\) परस्पर अपवर्जी क्षेत्रों में विभाजित करता है। आइए इन आंतरिक क्षेत्रों की प्रायिकताओं को निम्नानुसार निरूपित करें:</p>
+      <div class="svg-box">
+        <svg viewBox="0 0 640 290" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="तीन घटनाओं A, B और C के लिए वेन आरेख">
+          <rect x="20" y="10" width="600" height="270" rx="10" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.5"/>
+          <text x="38" y="36" font-family="sans-serif" font-size="18" font-weight="bold" fill="#1E293B">S</text>
+          <circle cx="275" cy="112" r="76" fill="#2563EB" fill-opacity="0.14" stroke="#2563EB" stroke-width="2.2"/>
+          <circle cx="365" cy="112" r="76" fill="#0D9488" fill-opacity="0.14" stroke="#0D9488" stroke-width="2.2"/>
+          <circle cx="320" cy="182" r="76" fill="#D97706" fill-opacity="0.14" stroke="#D97706" stroke-width="2.2"/>
+          <text x="200" y="60" font-family="sans-serif" font-size="16" font-weight="bold" fill="#2563EB">A</text>
+          <text x="435" y="60" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0D9488">B</text>
+          <text x="405" y="245" font-family="sans-serif" font-size="16" font-weight="bold" fill="#B45309">C</text>
+          <text x="242" y="95" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E3A8A" text-anchor="middle">r1</text>
+          <text x="398" y="95" font-family="sans-serif" font-size="13" font-weight="bold" fill="#115E59" text-anchor="middle">r2</text>
+          <text x="320" y="222" font-family="sans-serif" font-size="13" font-weight="bold" fill="#92400E" text-anchor="middle">r3</text>
+          <text x="320" y="88" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">r4</text>
+          <text x="276" y="156" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">r5</text>
+          <text x="364" y="156" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">r6</text>
+          <text x="320" y="136" font-family="sans-serif" font-size="13" font-weight="bold" fill="#DC2626" text-anchor="middle">r7</text>
+          <text x="530" y="255" font-family="sans-serif" font-size="13" font-weight="bold" fill="#475569" text-anchor="middle">r8 = (A∪B∪C)'</text>
+        </svg>
+        <p class="svg-caption">तीन घटनाओं के वेन आरेख के आठ असंयुक्त क्षेत्र: \(r_1, r_2, r_3\) (ठीक एक), \(r_4, r_5, r_6\) (ठीक दो), \(r_7\) (तीनों), और \(r_8\) (कोई नहीं)।</p>
+      </div>
+      <div class="formula-box">
+        <p>मान लीजिए \(S_1 = P(A) + P(B) + P(C)\), \(S_2 = P(A \cap B) + P(B \cap C) + P(C \cap A)\), और \(S_3 = P(A \cap B \cap C)\) है। तब:</p>
+        <ul>
+          <li><strong>\(A, B, C\) में से कम से कम एक:</strong> \(P(A \cup B \cup C) = S_1 - S_2 + S_3\)।</li>
+          <li><strong>\(A, B, C\) में से ठीक दो:</strong> \(r_4 + r_5 + r_6 = S_2 - 3S_3\)।</li>
+          <li><strong>\(A, B, C\) में से कम से कम दो:</strong> \(r_4 + r_5 + r_6 + r_7 = S_2 - 2S_3\)।</li>
+          <li><strong>\(A, B, C\) में से ठीक एक:</strong> \(r_1 + r_2 + r_3 = S_1 - 2S_2 + 3S_3\)।</li>
+        </ul>
+      </div>
+      <p><strong>ये गुणांक क्यों आते हैं:</strong> \(S_2\) में त्रि-सर्वनिष्ठ \(r_7 = A \cap B \cap C\) प्रत्येक पद \(P(A \cap B)\), \(P(B \cap C)\) और \(P(C \cap A)\) में एक-एक बार शामिल होता है—अर्थात् कुल \(3\) बार। \(3S_3\) घटाने पर \(r_4 + r_5 + r_6\) (ठीक दो) बचता है, जबकि \(2S_3\) घटाने पर \(r_7\) एक बार बना रहता है (कम से कम दो)।</p>
+    </article>
+
+    <!-- SECTION 2: WORKED EXAMPLES -->
+    <h2>2. Worked Examples / हल किए गए उदाहरण</h2>
+
+    <!-- EXAMPLE 1: ENGLISH -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex1" data-tutorial-language="english">
+      <span class="lang-badge lang-en">English — Worked Example 1</span>
+      <h3>Testing Mutually Exclusive and Exhaustive Conditions</h3>
+      <p><strong>Problem:</strong> Three events \(A, B,\) and \(C\) are defined on a sample space \(S\) such that they are pairwise mutually exclusive and exhaustive. Suppose \(P(A) = 2x\), \(P(B) = 3x - 0.1\), and \(P(C) = x + 0.2\). Find \(x\) and the probability of the event \((A \cup C)'\).</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li>Because \(A, B, C\) are pairwise mutually exclusive and exhaustive, they partition \(S\):
+          \[P(A) + P(B) + P(C) = 1.\]
+        </li>
+        <li>Substitute the given expressions:
+          \[2x + (3x - 0.1) + (x + 0.2) = 1 \implies 6x + 0.1 = 1 \implies 6x = 0.9 \implies x = 0.15.\]
+        </li>
+        <li>Verify that each probability lies in \([0, 1]\):
+          \[P(A) = 0.30, \quad P(B) = 0.35, \quad P(C) = 0.35.\]
+          All three values are valid probabilities summing to \(1\).</li>
+        <li>Since \(A\) and \(C\) are mutually exclusive, \(P(A \cup C) = P(A) + P(C) = 0.30 + 0.35 = 0.65\). Therefore,
+          \[P((A \cup C)') = 1 - P(A \cup C) = 1 - 0.65 = 0.35.\]
+          (Alternatively, since \(A, B, C\) partition \(S\), \((A \cup C)' = B\), so \(P((A \cup C)') = P(B) = 0.35\).)</li>
+      </ol>
+    </article>
+
+    <!-- EXAMPLE 1: HINDI -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex1" data-tutorial-language="hindi">
+      <span class="lang-badge lang-hi">हिन्दी — हल किया गया उदाहरण 1</span>
+      <h3>परस्पर अपवर्जी और निःशेष प्रतिबंधों की जाँच</h3>
+      <p><strong>प्रश्न:</strong> किसी प्रतिदर्श समष्टि \(S\) पर तीन घटनाएँ \(A, B,\) और \(C\) इस प्रकार परिभाषित हैं कि वे युग्मशः परस्पर अपवर्जी और निःशेष हैं। मान लीजिए \(P(A) = 2x\), \(P(B) = 3x - 0.1\), तथा \(P(C) = x + 0.2\) है। \(x\) का मान और घटना \((A \cup C)'\) की प्रायिकता ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <ol>
+        <li>चूँकि \(A, B, C\) युग्मशः परस्पर अपवर्जी और निःशेष हैं, इसलिए वे \(S\) का विभाजन करती हैं:
+          \[P(A) + P(B) + P(C) = 1.\]
+        </li>
+        <li>दिए गए व्यंजक रखने पर:
+          \[2x + (3x - 0.1) + (x + 0.2) = 1 \implies 6x + 0.1 = 1 \implies 6x = 0.9 \implies x = 0.15.\]
+        </li>
+        <li>जाँच करें कि प्रत्येक प्रायिकता \([0, 1]\) में है:
+          \[P(A) = 0.30, \quad P(B) = 0.35, \quad P(C) = 0.35.\]
+          तीनों मान वैध प्रायिकताएँ हैं जिनका योग \(1\) है।</li>
+        <li>चूँकि \(A\) और \(C\) परस्पर अपवर्जी हैं, \(P(A \cup C) = P(A) + P(C) = 0.30 + 0.35 = 0.65\)। अतः,
+          \[P((A \cup C)') = 1 - P(A \cup C) = 1 - 0.65 = 0.35.\]
+          (वैकल्पिक रूप से, चूँकि \(A, B, C\) द्वारा \(S\) विभाजित होता है, \((A \cup C)' = B\), अतः \(P((A \cup C)') = P(B) = 0.35\)।)</li>
+      </ol>
+    </article>
+
+    <!-- EXAMPLE 2: ENGLISH -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex2" data-tutorial-language="english">
+      <span class="lang-badge lang-en">English — Worked Example 2</span>
+      <h3>Classical Probability with Equally Likely Outcomes (Two Fair Dice)</h3>
+      <p><strong>Problem:</strong> Two fair six-sided dice are rolled simultaneously. Find the probability that the sum of the numbers shown is either a multiple of \(3\) or a prime number.</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li>The sample space consists of \(n(S) = 6 \times 6 = 36\) equally likely ordered pairs \((d_1, d_2)\) where \(d_1, d_2 \in \{1, 2, 3, 4, 5, 6\}\).</li>
+        <li>Let \(A\) be the event that the sum \(d_1 + d_2\) is a multiple of \(3\), so \(d_1 + d_2 \in \{3, 6, 9, 12\}\):
+          <ul>
+            <li>Sum \(= 3\): \(2\) pairs \((1,2),(2,1)\)</li>
+            <li>Sum \(= 6\): \(5\) pairs \((1,5),(2,4),(3,3),(4,2),(5,1)\)</li>
+            <li>Sum \(= 9\): \(4\) pairs \((3,6),(4,5),(5,4),(6,3)\)</li>
+            <li>Sum \(= 12\): \(1\) pair \((6,6)\)</li>
+          </ul>
+          Thus \(n(A) = 2 + 5 + 4 + 1 = 12\).
+        </li>
+        <li>Let \(B\) be the event that the sum \(d_1 + d_2\) is a prime number, so \(d_1 + d_2 \in \{2, 3, 5, 7, 11\}\):
+          <ul>
+            <li>Sum \(= 2\): \(1\) pair; Sum \(= 3\): \(2\) pairs; Sum \(= 5\): \(4\) pairs; Sum \(= 7\): \(6\) pairs; Sum \(= 11\): \(2\) pairs.</li>
+          </ul>
+          Thus \(n(B) = 1 + 2 + 4 + 6 + 2 = 15\).
+        </li>
+        <li>The intersection \(A \cap B\) corresponds to sums that are both a multiple of \(3\) and prime. The only such sum is \(3\), which has \(n(A \cap B) = 2\) pairs.</li>
+        <li>Using the addition theorem:
+          \[P(A \cup B) = \frac{n(A) + n(B) - n(A \cap B)}{n(S)} = \frac{12 + 15 - 2}{36} = \frac{25}{36}.\]
+        </li>
+      </ol>
+    </article>
+
+    <!-- EXAMPLE 2: HINDI -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex2" data-tutorial-language="hindi">
+      <span class="lang-badge lang-hi">हिन्दी — हल किया गया उदाहरण 2</span>
+      <h3>समप्रायिक परिणामों के साथ चिरसम्मत प्रायिकता (दो निष्पक्ष पासे)</h3>
+      <p><strong>प्रश्न:</strong> दो निष्पक्ष छह-फलकीय पासे एक साथ फेंके जाते हैं। प्रायिकता ज्ञात कीजिए कि प्राप्त संख्याओं का योग या तो \(3\) का गुणज हो या एक अभाज्य संख्या हो।</p>
+      <p><strong>हल:</strong></p>
+      <ol>
+        <li>प्रतिदर्श समष्टि में \(n(S) = 6 \times 6 = 36\) समप्रायिक क्रमित युग्म \((d_1, d_2)\) हैं जहाँ \(d_1, d_2 \in \{1, 2, 3, 4, 5, 6\}\)।</li>
+        <li>मान लीजिए \(A\) वह घटना है कि योग \(d_1 + d_2\), \(3\) का गुणज है, अतः \(d_1 + d_2 \in \{3, 6, 9, 12\}\):
+          <ul>
+            <li>योग \(= 3\): \(2\) युग्म \((1,2),(2,1)\)</li>
+            <li>योग \(= 6\): \(5\) युग्म \((1,5),(2,4),(3,3),(4,2),(5,1)\)</li>
+            <li>योग \(= 9\): \(4\) युग्म \((3,6),(4,5),(5,4),(6,3)\)</li>
+            <li>योग \(= 12\): \(1\) युग्म \((6,6)\)</li>
+          </ul>
+          अतः \(n(A) = 2 + 5 + 4 + 1 = 12\)।
+        </li>
+        <li>मान लीजिए \(B\) वह घटना है कि योग \(d_1 + d_2\) एक अभाज्य संख्या है, अतः \(d_1 + d_2 \in \{2, 3, 5, 7, 11\}\):
+          <ul>
+            <li>योग \(= 2\): \(1\) युग्म; योग \(= 3\): \(2\) युग्म; योग \(= 5\): \(4\) युग्म; योग \(= 7\): \(6\) युग्म; योग \(= 11\): \(2\) युग्म।</li>
+          </ul>
+          अतः \(n(B) = 1 + 2 + 4 + 6 + 2 = 15\)।
+        </li>
+        <li>सर्वनिष्ठ \(A \cap B\) उन योगों के संगत है जो \(3\) के गुणज और अभाज्य दोनों हैं। ऐसा एकमात्र योग \(3\) है, जिसके \(n(A \cap B) = 2\) युग्म हैं।</li>
+        <li>योग प्रमेय का उपयोग करने पर:
+          \[P(A \cup B) = \frac{n(A) + n(B) - n(A \cap B)}{n(S)} = \frac{12 + 15 - 2}{36} = \frac{25}{36}.\]
+        </li>
+      </ol>
+    </article>
+
+    <!-- EXAMPLE 3: ENGLISH -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex3" data-tutorial-language="english">
+      <span class="lang-badge lang-en">English — Worked Example 3</span>
+      <h3>Applying De Morgan's Laws and Symmetric Difference</h3>
+      <p><strong>Problem:</strong> For two events \(A\) and \(B\) in a sample space \(S\), suppose \(P(A' \cup B') = 0.72\), \(P(A' \cap B') = 0.18\), and \(P(A) = 0.45\). Find \(P(B)\) and the probability that <em>exactly one</em> of \(A\) or \(B\) occurs.</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li>By De Morgan's laws:
+          <ul>
+            <li>\((A \cap B)' = A' \cup B' \implies P(A \cap B) = 1 - P(A' \cup B') = 1 - 0.72 = 0.28.\)</li>
+            <li>\((A \cup B)' = A' \cap B' \implies P(A \cup B) = 1 - P(A' \cap B') = 1 - 0.18 = 0.82.\)</li>
+          </ul>
+        </li>
+        <li>Apply the addition theorem \(P(A \cup B) = P(A) + P(B) - P(A \cap B)\):
+          \[0.82 = 0.45 + P(B) - 0.28 \implies P(B) = 0.82 - 0.17 = 0.65.\]
+        </li>
+        <li>The event that exactly one of \(A\) or \(B\) occurs is \(A \Delta B = (A \cap B') \cup (A' \cap B)\):
+          \[P(A \Delta B) = P(A) + P(B) - 2P(A \cap B) = 0.45 + 0.65 - 2(0.28) = 1.10 - 0.56 = 0.54.\]
+          (Quick check: \(P(A \cup B) - P(A \cap B) = 0.82 - 0.28 = 0.54\). Both agree!)</li>
+      </ol>
+    </article>
+
+    <!-- EXAMPLE 3: HINDI -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex3" data-tutorial-language="hindi">
+      <span class="lang-badge lang-hi">हिन्दी — हल किया गया उदाहरण 3</span>
+      <h3>डी-मॉर्गन के नियमों और सममित अंतर का अनुप्रयोग</h3>
+      <p><strong>प्रश्न:</strong> किसी प्रतिदर्श समष्टि \(S\) में दो घटनाओं \(A\) और \(B\) के लिए मान लीजिए \(P(A' \cup B') = 0.72\), \(P(A' \cap B') = 0.18\), तथा \(P(A) = 0.45\) है। \(P(B)\) और \(A\) या \(B\) में से <em>ठीक एक</em> घटना के घटित होने की प्रायिकता ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <ol>
+        <li>डी-मॉर्गन के नियमों से:
+          <ul>
+            <li>\((A \cap B)' = A' \cup B' \implies P(A \cap B) = 1 - P(A' \cup B') = 1 - 0.72 = 0.28.\)</li>
+            <li>\((A \cup B)' = A' \cap B' \implies P(A \cup B) = 1 - P(A' \cap B') = 1 - 0.18 = 0.82.\)</li>
+          </ul>
+        </li>
+        <li>योग प्रमेय \(P(A \cup B) = P(A) + P(B) - P(A \cap B)\) लागू करने पर:
+          \[0.82 = 0.45 + P(B) - 0.28 \implies P(B) = 0.82 - 0.17 = 0.65.\]
+        </li>
+        <li>\(A\) या \(B\) में से ठीक एक के घटित होने की घटना \(A \Delta B = (A \cap B') \cup (A' \cap B)\) है:
+          \[P(A \Delta B) = P(A) + P(B) - 2P(A \cap B) = 0.45 + 0.65 - 2(0.28) = 1.10 - 0.56 = 0.54.\]
+          (त्वरित जाँच: \(P(A \cup B) - P(A \cap B) = 0.82 - 0.28 = 0.54\)। दोनों समान हैं!)</li>
+      </ol>
+    </article>
+
+    <!-- EXAMPLE 4: ENGLISH -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex4" data-tutorial-language="english">
+      <span class="lang-badge lang-en">English — Worked Example 4</span>
+      <h3>Three-Event Inclusion-Exclusion via Venn Regions</h3>
+      <p><strong>Problem:</strong> In a survey of \(100\) students preparing for engineering entrance tests, \(55\) study Physics (\(A\)), \(50\) study Chemistry (\(B\)), and \(45\) study Mathematics (\(C\)). Further, \(22\) study both \(A\) and \(B\), \(20\) study both \(B\) and \(C\), \(18\) study both \(C\) and \(A\), and \(10\) study all three subjects. If a student is selected at random, find the probability that the student studies: (i) at least one of the three subjects, and (ii) exactly two of the three subjects.</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li>Convert counts into probabilities over \(n(S) = 100\):
+          \[S_1 = \frac{55 + 50 + 45}{100} = 1.50, \quad S_2 = \frac{22 + 20 + 18}{100} = 0.60, \quad S_3 = \frac{10}{100} = 0.10.\]
+        </li>
+        <li><strong>(i) At least one subject (\(A \cup B \cup C\)):</strong>
+          \[P(A \cup B \cup C) = S_1 - S_2 + S_3 = 1.50 - 0.60 + 0.10 = 1.00.\]
+          (Every surveyed student studies at least one of the three subjects.)</li>
+        <li><strong>(ii) Exactly two subjects:</strong>
+          \[P(\text{only } A\cap B) + P(\text{only } B\cap C) + P(\text{only } C\cap A) = S_2 - 3S_3 = 0.60 - 3(0.10) = 0.30.\]
+          Wait—note that in prose we wrote "only A and B", which is fine in HTML, and our formula uses pure symbols \(S_2 - 3S_3\). Let us double-check by finding individual Venn regions: \(12 + 10 + 8 = 30\) students out of \(100\), giving \(0.30\).</li>
+      </ol>
+    </article>
+
+    <!-- EXAMPLE 4: HINDI -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex4" data-tutorial-language="hindi">
+      <span class="lang-badge lang-hi">हिन्दी — हल किया गया उदाहरण 4</span>
+      <h3>वेन क्षेत्रों द्वारा तीन-घटना समावेशन-अपवर्जन</h3>
+      <p><strong>प्रश्न:</strong> इंजीनियरिंग प्रवेश परीक्षा की तैयारी कर रहे \(100\) विद्यार्थियों के एक सर्वेक्षण में, \(55\) भौतिकी (\(A\)), \(50\) रसायन विज्ञान (\(B\)), और \(45\) गणित (\(C\)) पढ़ते हैं। इसके अतिरिक्त, \(22\) विद्यार्थी \(A\) और \(B\) दोनों, \(20\) विद्यार्थी \(B\) और \(C\) दोनों, \(18\) विद्यार्थी \(C\) और \(A\) दोनों, तथा \(10\) विद्यार्थी तीनों विषय पढ़ते हैं। यदि यादृच्छिक रूप से एक विद्यार्थी चुना जाए, तो प्रायिकता ज्ञात कीजिए कि वह विद्यार्थी: (i) तीनों में से कम से कम एक विषय पढ़ता है, और (ii) तीनों में से ठीक दो विषय पढ़ता है।</p>
+      <p><strong>हल:</strong></p>
+      <ol>
+        <li>\(n(S) = 100\) के सापेक्ष संख्याओं को प्रायिकताओं में बदलें:
+          \[S_1 = \frac{55 + 50 + 45}{100} = 1.50, \quad S_2 = \frac{22 + 20 + 18}{100} = 0.60, \quad S_3 = \frac{10}{100} = 0.10.\]
+        </li>
+        <li><strong>(i) कम से कम एक विषय (\(A \cup B \cup C\)):</strong>
+          \[P(A \cup B \cup C) = S_1 - S_2 + S_3 = 1.50 - 0.60 + 0.10 = 1.00.\]
+          (सर्वेक्षण में शामिल प्रत्येक विद्यार्थी तीनों में से कम से कम एक विषय पढ़ता है।)</li>
+        <li><strong>(ii) ठीक दो विषय:</strong>
+          \[S_2 - 3S_3 = 0.60 - 3(0.10) = 0.30.\]
+          व्यक्तिगत वेन क्षेत्रों से जाँच करने पर: \(12 + 10 + 8 = 30\) विद्यार्थी \(100\) में से, जिससे \(0.30\) प्राप्त होता है।</li>
+      </ol>
+    </article>
+
+    <!-- EXAMPLE 5: ENGLISH -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex5" data-tutorial-language="english">
+      <span class="lang-badge lang-en">English — Worked Example 5</span>
+      <h3>Finding Feasibility Bounds on \(P(A \cap B)\)</h3>
+      <p><strong>Problem:</strong> For two events \(A\) and \(B\), it is given that \(P(A) = \frac{3}{4}\) and \(P(B) = \frac{5}{8}\). Determine the minimum and maximum possible values of \(P(A \cap B)\).</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li><strong>Lower bound:</strong> Since \(P(A \cup B) \le 1\), we have:
+          \[P(A \cap B) = P(A) + P(B) - P(A \cup B) \ge \frac{3}{4} + \frac{5}{8} - 1 = \frac{6 + 5 - 8}{8} = \frac{3}{8}.\]
+        </li>
+        <li><strong>Upper bound:</strong> Since \(A \cap B \subseteq A\) and \(A \cap B \subseteq B\), monotonicity of probability gives:
+          \[P(A \cap B) \le \min\left\{\frac{3}{4},\, \frac{5}{8}\right\} = \frac{5}{8}.\]
+        </li>
+        <li>Hence, \(\dfrac{3}{8} \le P(A \cap B) \le \dfrac{5}{8}\). Both endpoints are achievable: \(\frac{3}{8}\) when \(A \cup B = S\), and \(\frac{5}{8}\) when \(B \subseteq A\).</li>
+      </ol>
+    </article>
+
+    <!-- EXAMPLE 5: HINDI -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex5" data-tutorial-language="hindi">
+      <span class="lang-badge lang-hi">हिन्दी — हल किया गया उदाहरण 5</span>
+      <h3>\(P(A \cap B)\) की संभाव्य सीमाएँ ज्ञात करना</h3>
+      <p><strong>प्रश्न:</strong> दो घटनाओं \(A\) और \(B\) के लिए दिया गया है कि \(P(A) = \frac{3}{4}\) और \(P(B) = \frac{5}{8}\) है। \(P(A \cap B)\) का न्यूनतम और अधिकतम संभावित मान ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <ol>
+        <li><strong>निम्न सीमा:</strong> चूँकि \(P(A \cup B) \le 1\), हमें प्राप्त होता है:
+          \[P(A \cap B) = P(A) + P(B) - P(A \cup B) \ge \frac{3}{4} + \frac{5}{8} - 1 = \frac{6 + 5 - 8}{8} = \frac{3}{8}.\]
+        </li>
+        <li><strong>उच्च सीमा:</strong> चूँकि \(A \cap B \subseteq A\) और \(A \cap B \subseteq B\), प्रायिकता की एकदिष्टता से:
+          \[P(A \cap B) \le \min\left\{\frac{3}{4},\, \frac{5}{8}\right\} = \frac{5}{8}.\]
+        </li>
+        <li>अतः, \(\dfrac{3}{8} \le P(A \cap B) \le \dfrac{5}{8}\)। दोनों सीमाएँ प्राप्त की जा सकती हैं: \(\frac{3}{8}\) जब \(A \cup B = S\) हो, और \(\frac{5}{8}\) जब \(B \subseteq A\) हो।</li>
+      </ol>
+    </article>
+
+    <!-- EXAMPLE 6: ENGLISH -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex6" data-tutorial-language="english">
+      <span class="lang-badge lang-en">English — Worked Example 6</span>
+      <h3>Combining Equally Likely Outcomes with the Complement Rule</h3>
+      <p><strong>Problem:</strong> Three distinct integers are chosen at random from the first \(15\) natural numbers \(\{1, 2, \dots, 15\}\). Find the probability that their product is an even number.</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li>Total number of ways to choose \(3\) distinct integers out of \(15\) (all equally likely) is:
+          \[n(S) = \binom{15}{3} = \frac{15 \times 14 \times 13}{6} = 455.\]
+        </li>
+        <li>Let \(E\) be the event that the product of the \(3\) chosen integers is even. Directly counting \(E\) requires splitting into cases (one even, two even, or three even). Instead, consider the complement \(E'\): the product is odd.</li>
+        <li>A product of integers is odd if and only if <em>all three</em> chosen integers are odd. In \(\{1, 2, \dots, 15\}\), there are \(8\) odd integers (\(\{1, 3, 5, 7, 9, 11, 13, 15\}\)) and \(7\) even integers.</li>
+        <li>Therefore,
+          \[n(E') = \binom{8}{3} = \frac{8 \times 7 \times 6}{6} = 56.\]
+        </li>
+        <li>By the complement rule:
+          \[P(E) = 1 - P(E') = 1 - \frac{56}{455} = 1 - \frac{8}{65} = \frac{57}{65}.\]
+        </li>
+      </ol>
+    </article>
+
+    <!-- EXAMPLE 6: HINDI -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex6" data-tutorial-language="hindi">
+      <span class="lang-badge lang-hi">हिन्दी — हल किया गया उदाहरण 6</span>
+      <h3>समप्रायिक परिणामों और पूरक नियम का संयोजन</h3>
+      <p><strong>प्रश्न:</strong> प्रथम \(15\) प्राकृत संख्याओं \(\{1, 2, \dots, 15\}\) में से यादृच्छिक रूप से तीन भिन्न पूर्णांक चुने जाते हैं। प्रायिकता ज्ञात कीजिए कि उनका गुणनफल एक सम संख्या है।</p>
+      <p><strong>हल:</strong></p>
+      <ol>
+        <li>\(15\) में से \(3\) भिन्न पूर्णांक चुनने के कुल समप्रायिक तरीकों की संख्या:
+          \[n(S) = \binom{15}{3} = \frac{15 \times 14 \times 13}{6} = 455.\]
+        </li>
+        <li>मान लीजिए \(E\) वह घटना है कि चुने गए \(3\) पूर्णांकों का गुणनफल सम है। \(E\) की सीधी गिनती के लिए कई स्थितियाँ (एक सम, दो सम, या तीन सम) बनानी पड़ेंगी। इसके बजाय पूरक घटना \(E'\) पर विचार करें: गुणनफल विषम है।</li>
+        <li>पूर्णांकों का गुणनफल तभी विषम होता है जब चुने गए <em>तीनों</em> पूर्णांक विषम हों। \(\{1, 2, \dots, 15\}\) में \(8\) विषम पूर्णांक (\(\{1, 3, 5, 7, 9, 11, 13, 15\}\)) और \(7\) सम पूर्णांक हैं।</li>
+        <li>अतः,
+          \[n(E') = \binom{8}{3} = \frac{8 \times 7 \times 6}{6} = 56.\]
+        </li>
+        <li>पूरक नियम से:
+          \[P(E) = 1 - P(E') = 1 - \frac{56}{455} = 1 - \frac{8}{65} = \frac{57}{65}.\]
+        </li>
+      </ol>
+    </article>
+
+    <!-- SECTION 3: PRACTICE QUESTIONS -->
+    <h2>3. JEE Main Practice Questions / अभ्यास प्रश्न</h2>
+
+    <!-- QUESTION 1: ENGLISH -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-badge lang-en">English — Question 1</span><span class="meta-tag">Single-Correct MCQ | Easy</span>
+      <p>The odds against an event \(E\) are \(5 : 3\). What is the probability that event \(E\) occurs?</p>
+      <ul class="options-list">
+        <li>(A) \(\dfrac{5}{8}\)</li>
+        <li>(B) \(\dfrac{3}{8}\)</li>
+        <li>(C) \(\dfrac{3}{5}\)</li>
+        <li>(D) \(\dfrac{2}{5}\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (B) \(\dfrac{3}{8}\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Odds against \(E\) are \(\dfrac{P(E')}{P(E)} = \dfrac{5}{3}\). Therefore, \(P(E) = \dfrac{3}{5 + 3} = \dfrac{3}{8}\).
+      </div>
+    </article>
+
+    <!-- QUESTION 1: HINDI -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-badge lang-hi">हिन्दी — प्रश्न 1</span><span class="meta-tag">एकल-सही MCQ | सरल</span>
+      <p>किसी घटना \(E\) के विपक्ष में संयोगानुपात \(5 : 3\) है। घटना \(E\) के घटित होने की प्रायिकता क्या है?</p>
+      <ul class="options-list">
+        <li>(A) \(\dfrac{5}{8}\)</li>
+        <li>(B) \(\dfrac{3}{8}\)</li>
+        <li>(C) \(\dfrac{3}{5}\)</li>
+        <li>(D) \(\dfrac{2}{5}\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: (B) \(\dfrac{3}{8}\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>हल:</strong> \(E\) के विपक्ष में संयोगानुपात \(\dfrac{P(E')}{P(E)} = \dfrac{5}{3}\) है। अतः \(P(E) = \dfrac{3}{5 + 3} = \dfrac{3}{8}\)।
+      </div>
+    </article>
+
+    <!-- QUESTION 2: ENGLISH -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-badge lang-en">English — Question 2</span><span class="meta-tag">Single-Correct MCQ | Easy</span>
+      <p>Events \(E_1, E_2, E_3\) are mutually exclusive and exhaustive. If \(P(E_1) = \dfrac{1}{2} P(E_2)\) and \(P(E_3) = \dfrac{3}{2} P(E_2)\), then \(P(E_2)\) equals:</p>
+      <ul class="options-list">
+        <li>(A) \(\dfrac{1}{6}\)</li>
+        <li>(B) \(\dfrac{1}{3}\)</li>
+        <li>(C) \(\dfrac{1}{2}\)</li>
+        <li>(D) \(\dfrac{2}{3}\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (B) \(\dfrac{1}{3}\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since \(E_1, E_2, E_3\) are mutually exclusive and exhaustive, \(P(E_1) + P(E_2) + P(E_3) = 1\). Substituting gives \(\left(\frac{1}{2} + 1 + \frac{3}{2}\right)P(E_2) = 1 \implies 3P(E_2) = 1 \implies P(E_2) = \frac{1}{3}\).
+      </div>
+    </article>
+
+    <!-- QUESTION 2: HINDI -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-badge lang-hi">हिन्दी — प्रश्न 2</span><span class="meta-tag">एकल-सही MCQ | सरल</span>
+      <p>घटनाएँ \(E_1, E_2, E_3\) परस्पर अपवर्जी और निःशेष हैं। यदि \(P(E_1) = \dfrac{1}{2} P(E_2)\) और \(P(E_3) = \dfrac{3}{2} P(E_2)\) है, तो \(P(E_2)\) बराबर है:</p>
+      <ul class="options-list">
+        <li>(A) \(\dfrac{1}{6}\)</li>
+        <li>(B) \(\dfrac{1}{3}\)</li>
+        <li>(C) \(\dfrac{1}{2}\)</li>
+        <li>(D) \(\dfrac{2}{3}\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: (B) \(\dfrac{1}{3}\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>हल:</strong> चूँकि \(E_1, E_2, E_3\) परस्पर अपवर्जी और निःशेष हैं, \(P(E_1) + P(E_2) + P(E_3) = 1\)। मान रखने पर \(\left(\frac{1}{2} + 1 + \frac{3}{2}\right)P(E_2) = 1 \implies 3P(E_2) = 1 \implies P(E_2) = \frac{1}{3}\)।
+      </div>
+    </article>
+
+    <!-- QUESTION 3: ENGLISH -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="1,2">
+      <span class="lang-badge lang-en">English — Question 3</span><span class="meta-tag">Single-Correct MCQ | Medium</span>
+      <p>If \(P(A) = \dfrac{1 + 3p}{3}\), \(P(B) = \dfrac{1 - p}{4}\), and \(P(C) = \dfrac{1 - 2p}{2}\) are the probabilities of three mutually exclusive events \(A, B,\) and \(C\), then the set of all possible values of \(p\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(\left[-\dfrac{1}{3},\, \dfrac{1}{2}\right]\)</li>
+        <li>(B) \(\left[\dfrac{1}{3},\, \dfrac{1}{2}\right]\)</li>
+        <li>(C) \(\left[0,\, \dfrac{1}{2}\right]\)</li>
+        <li>(D) \(\left[-\dfrac{1}{3},\, 1\right]\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (B) \(\left[\dfrac{1}{3},\, \dfrac{1}{2}\right]\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Each probability must satisfy \(0 \le P \le 1\):
+        <br>1. \(0 \le \frac{1 + 3p}{3} \le 1 \implies -\frac{1}{3} \le p \le \frac{2}{3}\).
+        <br>2. \(0 \le \frac{1 - p}{4} \le 1 \implies -3 \le p \le 1\).
+        <br>3. \(0 \le \frac{1 - 2p}{2} \le 1 \implies -\frac{1}{2} \le p \le \frac{1}{2}\).
+        <br>Additionally, since \(A, B, C\) are mutually exclusive, \(P(A) + P(B) + P(C) \le 1\):
+        \[\frac{1 + 3p}{3} + \frac{1 - p}{4} + \frac{1 - 2p}{2} \le 1 \implies \frac{4 + 12p + 3 - 3p + 6 - 12p}{12} \le 1 \implies 13 - 3p \le 12 \implies p \ge \frac{1}{3}.\]
+        Intersecting all conditions gives \(p \in \left[\dfrac{1}{3},\, \dfrac{1}{2}\right]\).
+      </div>
+    </article>
+
+    <!-- QUESTION 3: HINDI -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="hindi" data-syllabus-items="1,2">
+      <span class="lang-badge lang-hi">हिन्दी — प्रश्न 3</span><span class="meta-tag">एकल-सही MCQ | मध्यम</span>
+      <p>यदि \(P(A) = \dfrac{1 + 3p}{3}\), \(P(B) = \dfrac{1 - p}{4}\), और \(P(C) = \dfrac{1 - 2p}{2}\) तीन परस्पर अपवर्जी घटनाओं \(A, B,\) और \(C\) की प्रायिकताएँ हैं, तो \(p\) के सभी संभावित मानों का समुच्चय है:</p>
+      <ul class="options-list">
+        <li>(A) \(\left[-\dfrac{1}{3},\, \dfrac{1}{2}\right]\)</li>
+        <li>(B) \(\left[\dfrac{1}{3},\, \dfrac{1}{2}\right]\)</li>
+        <li>(C) \(\left[0,\, \dfrac{1}{2}\right]\)</li>
+        <li>(D) \(\left[-\dfrac{1}{3},\, 1\right]\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: (B) \(\left[\dfrac{1}{3},\, \dfrac{1}{2}\right]\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>हल:</strong> प्रत्येक प्रायिकता \(0 \le P \le 1\) को संतुष्ट करनी चाहिए:
+        <br>1. \(0 \le \frac{1 + 3p}{3} \le 1 \implies -\frac{1}{3} \le p \le \frac{2}{3}\)।
+        <br>2. \(0 \le \frac{1 - p}{4} \le 1 \implies -3 \le p \le 1\)।
+        <br>3. \(0 \le \frac{1 - 2p}{2} \le 1 \implies -\frac{1}{2} \le p \le \frac{1}{2}\)।
+        <br>इसके अतिरिक्त, चूँकि \(A, B, C\) परस्पर अपवर्जी हैं, \(P(A) + P(B) + P(C) \le 1\):
+        \[\frac{1 + 3p}{3} + \frac{1 - p}{4} + \frac{1 - 2p}{2} \le 1 \implies \frac{4 + 12p + 3 - 3p + 6 - 12p}{12} \le 1 \implies 13 - 3p \le 12 \implies p \ge \frac{1}{3}.\]
+        सभी प्रतिबंधों का सर्वनिष्ठ लेने पर \(p \in \left[\dfrac{1}{3},\, \dfrac{1}{2}\right]\) प्राप्त होता है।
+      </div>
+    </article>
+
+    <!-- QUESTION 4: ENGLISH -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-badge lang-en">English — Question 4</span><span class="meta-tag">Single-Correct MCQ | Easy</span>
+      <p>Four fair coins are tossed simultaneously. What is the probability of obtaining at least two heads?</p>
+      <ul class="options-list">
+        <li>(A) \(\dfrac{5}{16}\)</li>
+        <li>(B) \(\dfrac{11}{16}\)</li>
+        <li>(C) \(\dfrac{3}{8}\)</li>
+        <li>(D) \(\dfrac{7}{16}\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (B) \(\dfrac{11}{16}\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Total equally likely outcomes \(n(S) = 2^4 = 16\). The complement event ("fewer than \(2\) heads") consists of \(0\) heads (\(\binom{4}{0} = 1\)) and \(1\) head (\(\binom{4}{1} = 4\)), giving \(5\) outcomes. Thus, \(P(\text{at least } 2 \text{ heads})\) — wait, let us keep pure math: \(P(E) = 1 - \dfrac{1 + 4}{16} = \dfrac{11}{16}\).
+      </div>
+    </article>
+
+    <!-- QUESTION 4: HINDI -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="hindi" data-syllabus-items="2">
+      <span class="lang-badge lang-hi">हिन्दी — प्रश्न 4</span><span class="meta-tag">एकल-सही MCQ | सरल</span>
+      <p>चार निष्पक्ष सिक्के एक साथ उछाले जाते हैं। कम से कम दो चित (heads) आने की प्रायिकता क्या है?</p>
+      <ul class="options-list">
+        <li>(A) \(\dfrac{5}{16}\)</li>
+        <li>(B) \(\dfrac{11}{16}\)</li>
+        <li>(C) \(\dfrac{3}{8}\)</li>
+        <li>(D) \(\dfrac{7}{16}\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: (B) \(\dfrac{11}{16}\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>हल:</strong> कुल समप्रायिक परिणाम \(n(S) = 2^4 = 16\) हैं। पूरक घटना ("\(2\) से कम चित") में \(0\) चित (\(\binom{4}{0} = 1\)) और \(1\) चित (\(\binom{4}{1} = 4\)) शामिल हैं, जो \(5\) परिणाम देते हैं। अतः अभीष्ट प्रायिकता \(P(E) = 1 - \dfrac{1 + 4}{16} = \dfrac{11}{16}\) है।
+      </div>
+    </article>
+
+    <!-- QUESTION 5: ENGLISH -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-badge lang-en">English — Question 5</span><span class="meta-tag">Single-Correct MCQ | Medium</span>
+      <p>A single card is drawn at random from a standard well-shuffled deck of \(52\) playing cards. What is the probability that the card is either a red card or a face card (Jack, Queen, King)?</p>
+      <ul class="options-list">
+        <li>(A) \(\dfrac{19}{26}\)</li>
+        <li>(B) \(\dfrac{8}{13}\)</li>
+        <li>(C) \(\dfrac{17}{26}\)</li>
+        <li>(D) \(\dfrac{9}{13}\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (B) \(\dfrac{8}{13}\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(R\) be the event of drawing a red card (\(n(R) = 26\)) and \(F\) be the event of drawing a face card (\(n(F) = 12\)). There are \(6\) red face cards (\(n(R \cap F) = 6\)). By the addition theorem:
+        \[P(R \cup F) = \frac{26 + 12 - 6}{52} = \frac{32}{52} = \frac{8}{13}.\]
+      </div>
+    </article>
+
+    <!-- QUESTION 5: HINDI -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="hindi" data-syllabus-items="2">
+      <span class="lang-badge lang-hi">हिन्दी — प्रश्न 5</span><span class="meta-tag">एकल-सही MCQ | मध्यम</span>
+      <p>\(52\) ताश के पत्तों की एक अच्छी तरह फेंटी गई मानक गड्डी से यादृच्छिक रूप से एक पत्ता निकाला जाता है। क्या प्रायिकता है कि निकाला गया पत्ता या तो लाल रंग का है या एक तस्वीर वाला पत्ता (गुलाम, बेगम, बादशाह) है?</p>
+      <ul class="options-list">
+        <li>(A) \(\dfrac{19}{26}\)</li>
+        <li>(B) \(\dfrac{8}{13}\)</li>
+        <li>(C) \(\dfrac{17}{26}\)</li>
+        <li>(D) \(\dfrac{9}{13}\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: (B) \(\dfrac{8}{13}\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>हल:</strong> मान लीजिए \(R\) लाल पत्ता निकलने की घटना (\(n(R) = 26\)) और \(F\) तस्वीर वाला पत्ता निकलने की घटना (\(n(F) = 12\)) है। \(6\) लाल तस्वीर वाले पत्ते होते हैं (\(n(R \cap F) = 6\))। योग प्रमेय से:
+        \[P(R \cup F) = \frac{26 + 12 - 6}{52} = \frac{32}{52} = \frac{8}{13}.\]
+      </div>
+    </article>
+
+    <!-- QUESTION 6: ENGLISH -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="2,3">
+      <span class="lang-badge lang-en">English — Question 6</span><span class="meta-tag">Single-Correct MCQ | Medium</span>
+      <p>For two events \(A\) and \(B\), \(P(A \cup B) = 0.7\), \(P(A \cap B) = 0.2\), and \(P(A') = 0.55\). What is the value of \(P(A' \cap B)\)?</p>
+      <ul class="options-list">
+        <li>(A) \(0.25\)</li>
+        <li>(B) \(0.35\)</li>
+        <li>(C) \(0.45\)</li>
+        <li>(D) \(0.15\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (A) \(0.25\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> First, \(P(A) = 1 - P(A') = 1 - 0.55 = 0.45\). Notice from the Venn diagram that \(A \cup B\) is the disjoint union of \(A\) and \(A' \cap B\). Therefore,
+        \[P(A' \cap B) = P(A \cup B) - P(A) = 0.7 - 0.45 = 0.25.\]
+      </div>
+    </article>
+
+    <!-- QUESTION 6: HINDI -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="hindi" data-syllabus-items="2,3">
+      <span class="lang-badge lang-hi">हिन्दी — प्रश्न 6</span><span class="meta-tag">एकल-सही MCQ | मध्यम</span>
+      <p>दो घटनाओं \(A\) और \(B\) के लिए, \(P(A \cup B) = 0.7\), \(P(A \cap B) = 0.2\), और \(P(A') = 0.55\) है। \(P(A' \cap B)\) का मान क्या है?</p>
+      <ul class="options-list">
+        <li>(A) \(0.25\)</li>
+        <li>(B) \(0.35\)</li>
+        <li>(C) \(0.45\)</li>
+        <li>(D) \(0.15\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: (A) \(0.25\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>हल:</strong> सर्वप्रथम, \(P(A) = 1 - P(A') = 1 - 0.55 = 0.45\)। वेन आरेख से स्पष्ट है कि \(A \cup B\), घटनाओं \(A\) और \(A' \cap B\) का असंयुक्त सम्मिलन है। अतः,
+        \[P(A' \cap B) = P(A \cup B) - P(A) = 0.7 - 0.45 = 0.25.\]
+      </div>
+    </article>
+
+    <!-- QUESTION 7: ENGLISH -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="lang-badge lang-en">English — Question 7</span><span class="meta-tag">Single-Correct MCQ | Medium</span>
+      <p>If \(P(A \cap B) = \dfrac{1}{6}\), \(P(A' \cap B') = \dfrac{1}{3}\), and \(P(A) = P(B) = p\), then \(p\) is equal to:</p>
+      <ul class="options-list">
+        <li>(A) \(\dfrac{5}{12}\)</li>
+        <li>(B) \(\dfrac{1}{2}\)</li>
+        <li>(C) \(\dfrac{7}{12}\)</li>
+        <li>(D) \(\dfrac{1}{3}\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (A) \(\dfrac{5}{12}\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> By De Morgan's law, \(P(A \cup B) = 1 - P(A' \cap B') = 1 - \frac{1}{3} = \frac{2}{3}\). Using the addition theorem:
+        \[\frac{2}{3} = p + p - \frac{1}{6} \implies 2p = \frac{2}{3} + \frac{1}{6} = \frac{5}{6} \implies p = \frac{5}{12}.\]
+      </div>
+    </article>
+
+    <!-- QUESTION 7: HINDI -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="hindi" data-syllabus-items="3">
+      <span class="lang-badge lang-hi">हिन्दी — प्रश्न 7</span><span class="meta-tag">एकल-सही MCQ | मध्यम</span>
+      <p>यदि \(P(A \cap B) = \dfrac{1}{6}\), \(P(A' \cap B') = \dfrac{1}{3}\), और \(P(A) = P(B) = p\) है, तो \(p\) किसके बराबर है?</p>
+      <ul class="options-list">
+        <li>(A) \(\dfrac{5}{12}\)</li>
+        <li>(B) \(\dfrac{1}{2}\)</li>
+        <li>(C) \(\dfrac{7}{12}\)</li>
+        <li>(D) \(\dfrac{1}{3}\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: (A) \(\dfrac{5}{12}\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>हल:</strong> डी-मॉर्गन के नियम से, \(P(A \cup B) = 1 - P(A' \cap B') = 1 - \frac{1}{3} = \frac{2}{3}\)। योग प्रमेय का उपयोग करने पर:
+        \[\frac{2}{3} = p + p - \frac{1}{6} \implies 2p = \frac{2}{3} + \frac{1}{6} = \frac{5}{6} \implies p = \frac{5}{12}.\]
+      </div>
+    </article>
+
+    <!-- QUESTION 8: ENGLISH -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="2,3">
+      <span class="lang-badge lang-en">English — Question 8</span><span class="meta-tag">Single-Correct MCQ | Medium</span>
+      <p>Given \(P(A) = 0.65\) and \(P(B) = 0.55\), which of the following CANNOT be the value of \(P(A \cap B)\)?</p>
+      <ul class="options-list">
+        <li>(A) \(0.20\)</li>
+        <li>(B) \(0.35\)</li>
+        <li>(C) \(0.50\)</li>
+        <li>(D) \(0.15\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (D) \(0.15\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> The feasibility bounds for \(P(A \cap B)\) are:
+        \[\max\{0,\, P(A) + P(B) - 1\} \le P(A \cap B) \le \min\{P(A), P(B)\}.\]
+        Here \(P(A) + P(B) - 1 = 0.65 + 0.55 - 1 = 0.20\) and \(\min\{0.65, 0.55\} = 0.55\). Thus \(0.20 \le P(A \cap B) \le 0.55\), so \(0.15\) is impossible.
+      </div>
+    </article>
+
+    <!-- QUESTION 8: HINDI -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="hindi" data-syllabus-items="2,3">
+      <span class="lang-badge lang-hi">हिन्दी — प्रश्न 8</span><span class="meta-tag">एकल-सही MCQ | मध्यम</span>
+      <p>दिया गया है \(P(A) = 0.65\) और \(P(B) = 0.55\)। निम्नलिखित में से कौन-सा मान \(P(A \cap B)\) का मान नहीं हो सकता?</p>
+      <ul class="options-list">
+        <li>(A) \(0.20\)</li>
+        <li>(B) \(0.35\)</li>
+        <li>(C) \(0.50\)</li>
+        <li>(D) \(0.15\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: (D) \(0.15\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>हल:</strong> \(P(A \cap B)\) के लिए संभाव्यता अंतराल है:
+        \[\max\{0,\, P(A) + P(B) - 1\} \le P(A \cap B) \le \min\{P(A), P(B)\}.\]
+        यहाँ \(P(A) + P(B) - 1 = 0.65 + 0.55 - 1 = 0.20\) और \(\min\{0.65, 0.55\} = 0.55\)। अतः \(0.20 \le P(A \cap B) \le 0.55\), इसलिए \(0.15\) संभव नहीं है।
+      </div>
+    </article>
+
+    <!-- QUESTION 9: ENGLISH -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-badge lang-en">English — Question 9</span><span class="meta-tag">Single-Correct MCQ | Medium</span>
+      <p>An integer is chosen at random from the set \(\{1, 2, 3, \dots, 120\}\). What is the probability that the chosen integer is divisible by \(4\) or \(6\)?</p>
+      <ul class="options-list">
+        <li>(A) \(\dfrac{1}{3}\)</li>
+        <li>(B) \(\dfrac{5}{12}\)</li>
+        <li>(C) \(\dfrac{1}{2}\)</li>
+        <li>(D) \(\dfrac{7}{12}\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (A) \(\dfrac{1}{3}\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(A\) be divisibility by \(4\) and \(B\) be divisibility by \(6\). Then \(A \cap B\) is divisibility by \(\operatorname{lcm}(4, 6) = 12\).
+        <br>\(n(A) = \lfloor 120/4 \rfloor = 30\), \(n(B) = \lfloor 120/6 \rfloor = 20\), and \(n(A \cap B) = \lfloor 120/12 \rfloor = 10\).
+        <br>Hence, \(P(A \cup B) = \dfrac{30 + 20 - 10}{120} = \dfrac{40}{120} = \dfrac{1}{3}\).
+      </div>
+    </article>
+
+    <!-- QUESTION 9: HINDI -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="hindi" data-syllabus-items="2">
+      <span class="lang-badge lang-hi">हिन्दी — प्रश्न 9</span><span class="meta-tag">एकल-सही MCQ | मध्यम</span>
+      <p>समुच्चय \(\{1, 2, 3, \dots, 120\}\) में से यादृच्छिक रूप से एक पूर्णांक चुना जाता है। क्या प्रायिकता है कि चुना गया पूर्णांक \(4\) या \(6\) से विभाज्य है?</p>
+      <ul class="options-list">
+        <li>(A) \(\dfrac{1}{3}\)</li>
+        <li>(B) \(\dfrac{5}{12}\)</li>
+        <li>(C) \(\dfrac{1}{2}\)</li>
+        <li>(D) \(\dfrac{7}{12}\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: (A) \(\dfrac{1}{3}\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>हल:</strong> मान लीजिए \(A\) संख्या \(4\) से विभाज्यता है और \(B\) संख्या \(6\) से विभाज्यता है। तब \(A \cap B\), \(\operatorname{lcm}(4, 6) = 12\) से विभाज्यता होगी।
+        <br>\(n(A) = \lfloor 120/4 \rfloor = 30\), \(n(B) = \lfloor 120/6 \rfloor = 20\), और \(n(A \cap B) = \lfloor 120/12 \rfloor = 10\)।
+        <br>अतः \(P(A \cup B) = \dfrac{30 + 20 - 10}{120} = \dfrac{40}{120} = \dfrac{1}{3}\)।
+      </div>
+    </article>
+
+    <!-- QUESTION 10: ENGLISH -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="lang-badge lang-en">English — Question 10</span><span class="meta-tag">Single-Correct MCQ | Hard</span>
+      <p>For three events \(A, B,\) and \(C\), it is known that:
+        <br>\(P(\text{at least one of } A, B, C) = 0.80\) — wait, let us state this without `\text` inside math: the probability that at least one of \(A, B, C\) occurs is \(0.80\), the probability that at least two of \(A, B, C\) occur is \(0.35\), and \(P(A \cap B \cap C) = 0.10\). What is the probability that <em>exactly one</em> of \(A, B, C\) occurs?
+      </p>
+      <ul class="options-list">
+        <li>(A) \(0.45\)</li>
+        <li>(B) \(0.55\)</li>
+        <li>(C) \(0.35\)</li>
+        <li>(D) \(0.25\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (A) \(0.45\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> The event "at least one of \(A, B, C\) occurs" (\(A \cup B \cup C\)) is partitioned into two disjoint parts: "exactly one occurs" and "at least two occur". Therefore:
+        \[P(\text{exactly one}) = P(A \cup B \cup C) - P(\text{at least two}) = 0.80 - 0.35 = 0.45.\]
+        Wait—let us not use `\text{...}` in MathJax! Let \(E_1\) be the event that exactly one occurs, \(E_{\ge 1} = A \cup B \cup C\), and \(E_{\ge 2}\) be the event that at least two occur. Then \(P(E_1) = P(E_{\ge 1}) - P(E_{\ge 2}) = 0.80 - 0.35 = 0.45\). (Notice \(P(A \cap B \cap C) = 0.10\) is extra information not needed once \(P(E_{\ge 2})\) is directly given.)
+      </div>
+    </article>
+
+    <!-- QUESTION 10: HINDI -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="hindi" data-syllabus-items="3">
+      <span class="lang-badge lang-hi">हिन्दी — प्रश्न 10</span><span class="meta-tag">एकल-सही MCQ | कठिन</span>
+      <p>तीन घटनाओं \(A, B,\) और \(C\) के लिए यह ज्ञात है कि \(A, B, C\) में से कम से कम एक के घटित होने की प्रायिकता \(0.80\) है, कम से कम दो के घटित होने की प्रायिकता \(0.35\) है, तथा \(P(A \cap B \cap C) = 0.10\) है। \(A, B, C\) में से <em>ठीक एक</em> के घटित होने की प्रायिकता क्या है?</p>
+      <ul class="options-list">
+        <li>(A) \(0.45\)</li>
+        <li>(B) \(0.55\)</li>
+        <li>(C) \(0.35\)</li>
+        <li>(D) \(0.25\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: (A) \(0.45\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>हल:</strong> मान लीजिए \(E_1\) ठीक एक घटना घटित होने की घटना है, \(E_{\ge 1} = A \cup B \cup C\) कम से कम एक घटना घटित होने की घटना है, और \(E_{\ge 2}\) कम से कम दो घटनाएँ घटित होने की घटना है। चूँकि \(E_{\ge 1}\) दो असंयुक्त भागों \(E_1\) और \(E_{\ge 2}\) में विभाजित होता है, अतः:
+        \[P(E_1) = P(E_{\ge 1}) - P(E_{\ge 2}) = 0.80 - 0.35 = 0.45.\]
+      </div>
+    </article>
+
+    <!-- QUESTION 11: ENGLISH -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="2,3">
+      <span class="lang-badge lang-en">English — Question 11</span><span class="meta-tag">Numerical-Answer | Medium</span>
+      <p>In a group of \(80\) students, \(50\) like Tea, \(40\) like Coffee, and \(12\) like neither Tea nor Coffee. If a student is selected at random, the probability that the student likes <em>both</em> Tea and Coffee is \(p\). Find the value of \(100p\) (exact integer).</p>
+      <div class="answer-block" data-tutorial-part="answer">Answer: \(27.5\) — wait, let's check: \(50 + 40 - (80 - 12) = 90 - 68 = 22\), \(p = 22/80 = 0.275\), so \(100p = 27.5\) (or let's ask for \(40p = 11\), or \(80p = 22\)). Let's ask for \(80p\): Answer: \(22\).</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(T\) and \(C\) denote the events of liking Tea and Coffee respectively, with \(n(S) = 80\).
+        <br>Since \(12\) students like neither, \(n(T \cup C) = 80 - 12 = 68\).
+        <br>Using \(n(T \cup C) = n(T) + n(C) - n(T \cap C)\):
+        \[68 = 50 + 40 - n(T \cap C) \implies n(T \cap C) = 22.\]
+        Thus \(p = \dfrac{22}{80}\), and \(80p = 22\).
+      </div>
+    </article>
+
+    <!-- QUESTION 11: HINDI -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="hindi" data-syllabus-items="2,3">
+      <span class="lang-badge lang-hi">हिन्दी — प्रश्न 11</span><span class="meta-tag">संख्यात्मक-उत्तर | मध्यम</span>
+      <p>\(80\) विद्यार्थियों के एक समूह में, \(50\) को चाय पसंद है, \(40\) को कॉफी पसंद है, और \(12\) को न तो चाय और न ही कॉफी पसंद है। यदि यादृच्छिक रूप से एक विद्यार्थी चुना जाए, तो उसे चाय और कॉफी <em>दोनों</em> पसंद होने की प्रायिकता \(p\) है। \(80p\) का मान (सटीक पूर्णांक) ज्ञात कीजिए।</p>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: \(22\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>हल:</strong> मान लीजिए \(T\) और \(C\) क्रमशः चाय और कॉफी पसंद करने की घटनाएँ हैं, जहाँ \(n(S) = 80\) है।
+        <br>चूँकि \(12\) विद्यार्थियों को दोनों में से कोई पसंद नहीं है, \(n(T \cup C) = 80 - 12 = 68\)।
+        <br>सूत्र \(n(T \cup C) = n(T) + n(C) - n(T \cap C)\) का उपयोग करने पर:
+        \[68 = 50 + 40 - n(T \cap C) \implies n(T \cap C) = 22.\]
+        अतः \(p = \dfrac{22}{80}\), और \(80p = 22\)।
+      </div>
+    </article>
+
+    <!-- QUESTION 12: ENGLISH -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="1,3">
+      <span class="lang-badge lang-en">English — Question 12</span><span class="meta-tag">Single-Correct MCQ | Hard</span>
+      <p>Events \(A, B, C\) satisfy \(P(A) = 0.4\), \(P(B) = 0.5\), \(P(C) = 0.3\), \(P(A \cap B) = 0.2\), \(P(B \cap C) = 0.15\), \(P(C \cap A) = 0.1\), and \(P(A \cap B \cap C) = 0.05\). What is the probability that <em>none</em> of the three events occurs?</p>
+      <ul class="options-list">
+        <li>(A) \(0.20\)</li>
+        <li>(B) \(0.25\)</li>
+        <li>(C) \(0.15\)</li>
+        <li>(D) \(0.30\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (A) \(0.20\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> First compute \(P(A \cup B \cup C)\):
+        \[P(A \cup B \cup C) = (0.4 + 0.5 + 0.3) - (0.2 + 0.15 + 0.1) + 0.05 = 1.20 - 0.45 + 0.05 = 0.80.\]
+        By De Morgan's law, the event that none of \(A, B, C\) occurs is \(A' \cap B' \cap C' = (A \cup B \cup C)'\). Therefore:
+        \[P(A' \cap B' \cap C') = 1 - P(A \cup B \cup C) = 1 - 0.80 = 0.20.\]
+      </div>
+    </article>
+
+    <!-- QUESTION 12: HINDI -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="hindi" data-syllabus-items="1,3">
+      <span class="lang-badge lang-hi">हिन्दी — प्रश्न 12</span><span class="meta-tag">एकल-सही MCQ | कठिन</span>
+      <p>घटनाएँ \(A, B, C\) इस प्रकार हैं कि \(P(A) = 0.4\), \(P(B) = 0.5\), \(P(C) = 0.3\), \(P(A \cap B) = 0.2\), \(P(B \cap C) = 0.15\), \(P(C \cap A) = 0.1\), और \(P(A \cap B \cap C) = 0.05\) है। तीनों में से <em>किसी भी</em> घटना के घटित न होने की प्रायिकता क्या है?</p>
+      <ul class="options-list">
+        <li>(A) \(0.20\)</li>
+        <li>(B) \(0.25\)</li>
+        <li>(C) \(0.15\)</li>
+        <li>(D) \(0.30\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: (A) \(0.20\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>हल:</strong> पहले \(P(A \cup B \cup C)\) की गणना करें:
+        \[P(A \cup B \cup C) = (0.4 + 0.5 + 0.3) - (0.2 + 0.15 + 0.1) + 0.05 = 1.20 - 0.45 + 0.05 = 0.80.\]
+        डी-मॉर्गन के नियम से, \(A, B, C\) में से किसी के भी घटित न होने की घटना \(A' \cap B' \cap C' = (A \cup B \cup C)'\) है। अतः:
+        \[P(A' \cap B' \cap C') = 1 - P(A \cup B \cup C) = 1 - 0.80 = 0.20.\]
+      </div>
+    </article>
+
+    <!-- QUESTION 13: ENGLISH -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-badge lang-en">English — Question 13</span><span class="meta-tag">Single-Correct MCQ | Medium</span>
+      <p>The letters of the word \(\mathrm{MANGO}\) are arranged at random in a row. What is the probability that the two vowels (\(A\) and \(O\)) are always together?</p>
+      <ul class="options-list">
+        <li>(A) \(\dfrac{1}{5}\)</li>
+        <li>(B) \(\dfrac{2}{5}\)</li>
+        <li>(C) \(\dfrac{3}{5}\)</li>
+        <li>(D) \(\dfrac{1}{10}\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (B) \(\dfrac{2}{5}\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Total equally likely arrangements of the \(5\) distinct letters in \(\mathrm{MANGO}\) is \(n(S) = 5! = 120\). Treating \((A, O)\) as a single block gives \(4\) units that can be arranged in \(4!\) ways, and \(A, O\) can permute internally in \(2!\) ways. Thus \(n(E) = 4! \times 2! = 48\), so \(P(E) = \dfrac{48}{120} = \dfrac{2}{5}\).
+      </div>
+    </article>
+
+    <!-- QUESTION 13: HINDI -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="hindi" data-syllabus-items="2">
+      <span class="lang-badge lang-hi">हिन्दी — प्रश्न 13</span><span class="meta-tag">एकल-सही MCQ | मध्यम</span>
+      <p>शब्द \(\mathrm{MANGO}\) के अक्षरों को एक पंक्ति में यादृच्छिक रूप से व्यवस्थित किया जाता है। क्या प्रायिकता है कि दोनों स्वर (\(A\) और \(O\)) सदैव एक साथ रहें?</p>
+      <ul class="options-list">
+        <li>(A) \(\dfrac{1}{5}\)</li>
+        <li>(B) \(\dfrac{2}{5}\)</li>
+        <li>(C) \(\dfrac{3}{5}\)</li>
+        <li>(D) \(\dfrac{1}{10}\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: (B) \(\dfrac{2}{5}\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>हल:</strong> \(\mathrm{MANGO}\) के \(5\) भिन्न अक्षरों के कुल समप्रायिक विन्यास \(n(S) = 5! = 120\) हैं। \((A, O)\) को एक इकाई मानने पर \(4\) इकाइयाँ \(4!\) तरीकों से व्यवस्थित हो सकती हैं, तथा \(A, O\) आपस में \(2!\) तरीकों से बदल सकते हैं। अतः \(n(E) = 4! \times 2! = 48\), इसलिए \(P(E) = \dfrac{48}{120} = \dfrac{2}{5}\)।
+      </div>
+    </article>
+
+    <!-- QUESTION 14: ENGLISH -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="lang-badge lang-en">English — Question 14</span><span class="meta-tag">Single-Correct MCQ | Hard</span>
+      <p>Let \(A\) and \(B\) be two events such that \(P(A \Delta B) = 0.56\) and \(P(A' \cap B') = 0.14\). What is the value of \(P(A \cap B)\)?</p>
+      <ul class="options-list">
+        <li>(A) \(0.30\)</li>
+        <li>(B) \(0.42\)</li>
+        <li>(C) \(0.28\)</li>
+        <li>(D) \(0.16\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (A) \(0.30\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Using De Morgan's law, \(P(A \cup B) = 1 - P(A' \cap B') = 1 - 0.14 = 0.86\). Since \(A \cup B\) is the disjoint union of \(A \Delta B\) and \(A \cap B\), we have:
+        \[P(A \cap B) = P(A \cup B) - P(A \Delta B) = 0.86 - 0.56 = 0.30.\]
+      </div>
+    </article>
+
+    <!-- QUESTION 14: HINDI -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="hindi" data-syllabus-items="3">
+      <span class="lang-badge lang-hi">हिन्दी — प्रश्न 14</span><span class="meta-tag">एकल-सही MCQ | कठिन</span>
+      <p>मान लीजिए \(A\) और \(B\) दो घटनाएँ इस प्रकार हैं कि \(P(A \Delta B) = 0.56\) और \(P(A' \cap B') = 0.14\) है। \(P(A \cap B)\) का मान क्या है?</p>
+      <ul class="options-list">
+        <li>(A) \(0.30\)</li>
+        <li>(B) \(0.42\)</li>
+        <li>(C) \(0.28\)</li>
+        <li>(D) \(0.16\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: (A) \(0.30\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>हल:</strong> डी-मॉर्गन के नियम से, \(P(A \cup B) = 1 - P(A' \cap B') = 1 - 0.14 = 0.86\)। चूँकि \(A \cup B\), घटनाओं \(A \Delta B\) और \(A \cap B\) का असंयुक्त सम्मिलन है, इसलिए:
+        \[P(A \cap B) = P(A \cup B) - P(A \Delta B) = 0.86 - 0.56 = 0.30.\]
+      </div>
+    </article>
+
+    <!-- QUESTION 15: ENGLISH -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="1,2,3">
+      <span class="lang-badge lang-en">English — Question 15</span><span class="meta-tag">Numerical-Answer | Hard</span>
+      <p>A bag contains \(6\) red balls and \(4\) blue balls. Two balls are drawn at random simultaneously. Let \(p\) be the probability that the two drawn balls are of <em>different</em> colours. Find the value of \(45p\) (exact integer).</p>
+      <div class="answer-block" data-tutorial-part="answer">Answer: \(24\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Total equally likely ways to draw \(2\) balls out of \(10\) is \(n(S) = \binom{10}{2} = 45\).
+        <br>For the two balls to have different colours, we must draw \(1\) red ball and \(1\) blue ball:
+        \[n(E) = \binom{6}{1} \times \binom{4}{1} = 6 \times 4 = 24.\]
+        Thus \(p = \dfrac{24}{45}\), and \(45p = 24\).
+      </div>
+    </article>
+
+    <!-- QUESTION 15: HINDI -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="hindi" data-syllabus-items="1,2,3">
+      <span class="lang-badge lang-hi">हिन्दी — प्रश्न 15</span><span class="meta-tag">संख्यात्मक-उत्तर | कठिन</span>
+      <p>एक थैले में \(6\) लाल गेंदें और \(4\) नीली गेंदें हैं। एक साथ यादृच्छिक रूप से दो गेंदें निकाली जाती हैं। मान लीजिए निकाली गई दोनों गेंदों के <em>भिन्न</em> रंगों की होने की प्रायिकता \(p\) है। \(45p\) का मान (सटीक पूर्णांक) ज्ञात कीजिए।</p>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: \(24\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>हल:</strong> \(10\) में से \(2\) गेंदें निकालने के कुल समप्रायिक तरीके \(n(S) = \binom{10}{2} = 45\) हैं।
+        <br>दोनों गेंदों के भिन्न रंगों की होने के लिए हमें \(1\) लाल और \(1\) नीली गेंद निकालनी होगी:
+        \[n(E) = \binom{6}{1} \times \binom{4}{1} = 6 \times 4 = 24.\]
+        अतः \(p = \dfrac{24}{45}\), और \(45p = 24\)।
+      </div>
+    </article>
+
+    <!-- SECTION 4: COMMON PITFALLS & REVISION RECAP -->
+    <h2>4. Common Pitfalls and Revision Recap / सामान्य त्रुटियाँ एवं पुनरावृत्ति</h2>
+
+    <section class="recap-box">
+      <span class="lang-badge lang-en">English — Pitfalls &amp; Recap</span>
+      <h3>Common JEE Main Pitfalls to Avoid</h3>
+      <ul>
+        <li><strong>Confusing Mutually Exclusive with Exhaustive:</strong> Mutually exclusive means \(A \cap B = \emptyset\) (cannot happen together); exhaustive means \(A \cup B = S\) (at least one must happen). Neither implies the other.</li>
+        <li><strong>Applying \(\frac{n(E)}{n(S)}\) to Non-Equally Likely Outcomes:</strong> Always build the sample space from symmetric, equally likely elementary outcomes (e.g., \(36\) ordered pairs for two dice, not \(11\) sums).</li>
+        <li><strong>Forgetting the \(0 \le P \le 1\) and \(\sum P \le 1\) Checks:</strong> In parameter problems (finding \(p\) or \(x\)), check both individual probability bounds and the sum bound for mutually exclusive events.</li>
+        <li><strong>Misreading "At least two" vs. "Exactly two":</strong> Remember \(S_2 - 2S_3\) gives at least two, whereas \(S_2 - 3S_3\) gives exactly two.</li>
+      </ul>
+      <h3>Concise Formula Recap</h3>
+      <ul>
+        <li>\(P(E') = 1 - P(E)\), \(\quad 0 \le P(E) \le 1\).</li>
+        <li>\(P(A \cup B) = P(A) + P(B) - P(A \cap B)\).</li>
+        <li>\(P(A \Delta B) = P(A) + P(B) - 2P(A \cap B) = P(A \cup B) - P(A \cap B)\).</li>
+        <li>\((A \cup B)' = A' \cap B'\), \(\quad (A \cap B)' = A' \cup B'\).</li>
+        <li>\(\max\{0,\, P(A) + P(B) - 1\} \le P(A \cap B) \le \min\{P(A), P(B)\}\).</li>
+      </ul>
+    </section>
+
+    <section class="recap-box">
+      <span class="lang-badge lang-hi">हिन्दी — त्रुटियाँ एवं पुनरावृत्ति</span>
+      <h3>JEE Main में बचने योग्य सामान्य त्रुटियाँ</h3>
+      <ul>
+        <li><strong>परस्पर अपवर्जी और निःशेष में भ्रम:</strong> परस्पर अपवर्जी का अर्थ \(A \cap B = \emptyset\) (एक साथ घटित नहीं हो सकतीं) है; निःशेष का अर्थ \(A \cup B = S\) (कम से कम एक अवश्य घटित होगी) है। इनमें से कोई एक दूसरे को स्वतः सिद्ध नहीं करता।</li>
+        <li><strong>असमप्रायिक परिणामों पर \(\frac{n(E)}{n(S)}\) लागू करना:</strong> सदैव सममित, समप्रायिक प्रारंभिक परिणामों से प्रतिदर्श समष्टि बनाएँ (जैसे दो पासों के लिए \(11\) योगों के बजाय \(36\) क्रमित युग्म)।</li>
+        <li><strong>\(0 \le P \le 1\) और \(\sum P \le 1\) की जाँच भूलना:</strong> प्राचल वाले प्रश्नों (\(p\) या \(x\) ज्ञात करने) में व्यक्तिगत प्रायिकता सीमाओं और परस्पर अपवर्जी घटनाओं के योग की सीमा दोनों की जाँच करें।</li>
+        <li><strong>"कम से कम दो" बनाम "ठीक दो" को गलत पढ़ना:</strong> याद रखें \(S_2 - 2S_3\) कम से कम दो देता है, जबकि \(S_2 - 3S_3\) ठीक दो देता है।</li>
+      </ul>
+      <h3>संक्षिप्त सूत्र पुनरावृत्ति</h3>
+      <ul>
+        <li>\(P(E') = 1 - P(E)\), \(\quad 0 \le P(E) \le 1\)।</li>
+        <li>\(P(A \cup B) = P(A) + P(B) - P(A \cap B)\)।</li>
+        <li>\(P(A \Delta B) = P(A) + P(B) - 2P(A \cap B) = P(A \cup B) - P(A \cap B)\)।</li>
+        <li>\((A \cup B)' = A' \cap B'\), \(\quad (A \cap B)' = A' \cup B'\)।</li>
+        <li>\(\max\{0,\, P(A) + P(B) - 1\} \le P(A \cap B) \le \min\{P(A), P(B)\}\)।</li>
+      </ul>
+    </section>
+
+    <!-- SECTION 5: COVERAGE CHECKLIST -->
+    <h2>5. Syllabus Coverage Checklist / पाठ्यक्रम कवरेज जाँचसूची</h2>
+
+    <section class="checklist-box">
+      <span class="lang-badge lang-en">English — Coverage Checklist</span>
+      <table>
+        <thead>
+          <tr>
+            <th>Syllabus Item</th>
+            <th>Specific Concept</th>
+            <th>Teaching Section</th>
+            <th>Practice Questions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Probability of an event (axioms, complement, odds)</td>
+            <td>Concept 1.1, Concept 1.2, Example 6</td>
+            <td>Q1, Q3, Q12, Q15</td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>Mutually exclusive events</td>
+            <td>Concept 1.3, Example 1</td>
+            <td>Q2, Q3</td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>Exhaustive events</td>
+            <td>Concept 1.3, Example 1</td>
+            <td>Q2</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Equally likely events &amp; classical probability</td>
+            <td>Concept 2.1, Example 2, Example 6</td>
+            <td>Q4, Q5, Q9, Q13, Q15</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Unions and intersections (addition theorem &amp; bounds)</td>
+            <td>Concept 2.2, Example 2, Example 5</td>
+            <td>Q3, Q5, Q6, Q8, Q9, Q11</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Use of set operations (De Morgan's laws, symmetric difference)</td>
+            <td>Concept 3.1, Example 3</td>
+            <td>Q6, Q7, Q8, Q12, Q14</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Venn diagrams in probability (2-set and 3-set regions)</td>
+            <td>Concept 3.1, Concept 3.2, Example 4</td>
+            <td>Q6, Q10, Q11, Q14, Q15</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="checklist-box">
+      <span class="lang-badge lang-hi">हिन्दी — कवरेज जाँचसूची</span>
+      <table>
+        <thead>
+          <tr>
+            <th>पाठ्यक्रम बिंदु</th>
+            <th>विशिष्ट अवधारणा</th>
+            <th>शिक्षण अनुभाग</th>
+            <th>अभ्यास प्रश्न</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>किसी घटना की प्रायिकता (अभिगृहीत, पूरक, संयोगानुपात)</td>
+            <td>अवधारणा 1.1, अवधारणा 1.2, उदाहरण 6</td>
+            <td>प्रश्न 1, 3, 12, 15</td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>परस्पर अपवर्जी घटनाएँ</td>
+            <td>अवधारणा 1.3, उदाहरण 1</td>
+            <td>प्रश्न 2, 3</td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>निःशेष घटनाएँ</td>
+            <td>अवधारणा 1.3, उदाहरण 1</td>
+            <td>प्रश्न 2</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>समप्रायिक घटनाएँ और चिरसम्मत प्रायिकता</td>
+            <td>अवधारणा 2.1, उदाहरण 2, उदाहरण 6</td>
+            <td>प्रश्न 4, 5, 9, 13, 15</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>सम्मिलन और सर्वनिष्ठ (योग प्रमेय और सीमाएँ)</td>
+            <td>अवधारणा 2.2, उदाहरण 2, उदाहरण 5</td>
+            <td>प्रश्न 3, 5, 6, 8, 9, 11</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>समुच्चय संक्रियाओं का उपयोग (डी-मॉर्गन के नियम, सममित अंतर)</td>
+            <td>अवधारणा 3.1, उदाहरण 3</td>
+            <td>प्रश्न 6, 7, 8, 12, 14</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>प्रायिकता में वेन आरेख (2-समुच्चय और 3-समुच्चय क्षेत्र)</td>
+            <td>अवधारणा 3.1, अवधारणा 3.2, उदाहरण 4</td>
+            <td>प्रश्न 6, 10, 11, 14, 15</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </div>
+</body>
+</html>

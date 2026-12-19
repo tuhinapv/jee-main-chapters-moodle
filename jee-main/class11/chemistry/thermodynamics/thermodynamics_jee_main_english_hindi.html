@@ -1,0 +1,2031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chemical Thermodynamics — JEE Main Tutorial (English &amp; Hindi)</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: false
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --ink: #1E293B;
+      --muted: #475569;
+      --primary: #2563EB;
+      --primary-soft: #EFF6FF;
+      --teal: #0D9488;
+      --teal-soft: #F0FDFA;
+      --amber: #B45309;
+      --amber-soft: #FFFBEB;
+      --border: #CBD5E1;
+      --surface: #F8FAFC;
+      --white: #FFFFFF;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--white);
+      color: var(--ink);
+      font-family: "Noto Sans", "Noto Sans Devanagari", "Kohinoor Devanagari", "Mangal", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.65;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    .container {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 16px;
+      margin-bottom: 28px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border-radius: 4px;
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #BFDBFE;
+    }
+
+    .badge.teal {
+      background-color: var(--teal-soft);
+      color: var(--teal);
+      border-color: #99F6E4;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      line-height: 1.25;
+      margin: 6px 0 8px;
+      color: var(--ink);
+    }
+
+    h2.section-title {
+      font-size: 1.4rem;
+      line-height: 1.3;
+      margin: 34px 0 14px;
+      padding: 8px 12px;
+      background-color: var(--surface);
+      border-left: 5px solid var(--primary);
+      color: var(--ink);
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      line-height: 1.35;
+      margin: 18px 0 8px;
+      color: var(--primary);
+    }
+
+    h4 {
+      font-size: 1.02rem;
+      line-height: 1.35;
+      margin: 14px 0 6px;
+      color: var(--ink);
+    }
+
+    p {
+      margin: 8px 0 12px;
+    }
+
+    ul, ol {
+      margin: 8px 0 14px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .lang-block {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      background-color: var(--white);
+      max-width: 100%;
+    }
+
+    .lang-block[data-tutorial-language="hindi"] {
+      background-color: #FCFDFF;
+      border-left: 4px solid var(--teal);
+    }
+
+    .lang-block[data-tutorial-language="english"] {
+      border-left: 4px solid var(--primary);
+    }
+
+    .lang-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 3px;
+      margin-bottom: 8px;
+      background-color: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .lang-block[data-tutorial-language="hindi"] .lang-tag {
+      background-color: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    .formula-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      max-width: 100%;
+    }
+
+    .callout {
+      background-color: var(--amber-soft);
+      border: 1px solid #FDE68A;
+      border-left: 4px solid var(--amber);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+    }
+
+    .callout.teal {
+      background-color: var(--teal-soft);
+      border-color: #99F6E4;
+      border-left-color: var(--teal);
+    }
+
+    .diagram-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin: 14px 0;
+      background-color: var(--surface);
+      max-width: 100%;
+    }
+
+    .diagram-box svg {
+      display: block;
+      max-width: 100%;
+      width: 100%;
+      height: auto;
+    }
+
+    .diagram-caption {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.94rem;
+      table-layout: fixed;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    th {
+      background-color: var(--surface);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .example-card {
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--teal);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      background-color: var(--white);
+      max-width: 100%;
+    }
+
+    .question-card {
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      background-color: var(--white);
+      max-width: 100%;
+    }
+
+    .q-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 10px 0 12px;
+    }
+
+    .options-list li {
+      padding: 6px 10px;
+      margin-bottom: 6px;
+      background-color: var(--surface);
+      border: 1px solid #E2E8F0;
+      border-radius: 5px;
+    }
+
+    .answer-box {
+      background-color: var(--teal-soft);
+      border: 1px solid #99F6E4;
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin: 10px 0 8px;
+      font-weight: 700;
+      color: #115E59;
+    }
+
+    .solution-box {
+      background-color: var(--surface);
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin-top: 8px;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 15mm;
+      }
+
+      body {
+        font-size: 11pt;
+        line-height: 1.5;
+        color: #000000;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .lang-block, .example-card, .question-card, .diagram-box, .formula-box, .callout {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      h2.section-title {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+<div class="container">
+
+  <!-- HEADER & OVERVIEW (ENGLISH) -->
+  <header class="doc-header">
+    <div class="badge-row">
+      <span class="badge">JEE Main</span>
+      <span class="badge teal">English &amp; हिन्दी (Bilingual)</span>
+      <span class="badge">Physical Chemistry</span>
+    </div>
+    <h1>Chemical Thermodynamics / रासायनिक ऊष्मागतिकी</h1>
+  </header>
+
+  <section class="lang-block" data-tutorial-language="english">
+    <span class="lang-tag">English — Overview</span>
+    <h3>Exam Context and Learning Objectives</h3>
+    <p>Chemical thermodynamics studies energy transformations, heat flow, work, and the direction of physical and chemical processes. For JEE Main, mastery requires clear conceptual understanding of sign conventions, state versus path functions, First Law calculations for ideal gases, thermochemical cycles via Hess's law, and Second Law spontaneity criteria using entropy and Gibbs free energy.</p>
+    <h4>Learning Objectives</h4>
+    <ul>
+      <li>Distinguish between system, surroundings, extensive and intensive properties, state functions, and thermodynamic processes.</li>
+      <li>Apply the First Law of Thermodynamics to calculate heat, work, internal energy change, and enthalpy change under isothermal, adiabatic, isobaric, and isochoric conditions.</li>
+      <li>Use heat capacities, calorimetry, Hess's law, and standard enthalpies (formation, combustion, bond dissociation, atomization, sublimation, phase transition, hydration, ionization, and solution) to compute reaction enthalpies.</li>
+      <li>Predict spontaneity using total entropy change and system Gibbs energy change, and relate standard Gibbs energy change to the equilibrium constant.</li>
+    </ul>
+  </section>
+
+  <section class="lang-block" data-tutorial-language="hindi">
+    <span class="lang-tag">हिन्दी — परिचय</span>
+    <h3>परीक्षा संदर्भ और अधिगम उद्देश्य</h3>
+    <p>रासायनिक ऊष्मागतिकी भौतिक और रासायनिक प्रक्रमों में ऊर्जा रूपांतरण, ऊष्मा प्रवाह, कार्य तथा प्रक्रम की दिशा का अध्ययन करती है। JEE Main के लिए चिह्न परिपाटी, अवस्था फलन बनाम पथ फलन, आदर्श गैसों के लिए प्रथम नियम की गणनाएँ, हेस के नियम पर आधारित ऊष्मारसायन चक्र, तथा एन्ट्रॉपी व गिब्स मुक्त ऊर्जा द्वारा स्वतःप्रवर्तिता की कसौटी की स्पष्ट समझ आवश्यक है।</p>
+    <h4>अधिगम उद्देश्य</h4>
+    <ul>
+      <li>निकाय, परिवेश, मात्रात्मक (विस्तीर्ण) एवं गहन गुणों, अवस्था फलनों तथा ऊष्मागतिक प्रक्रमों के प्रकारों में अंतर करना।</li>
+      <li>समतापी, रुद्धोष्म, समदाबी और समआयतनी परिस्थितियों में ऊष्मा, कार्य, आंतरिक ऊर्जा परिवर्तन और एन्थैल्पी परिवर्तन की गणना के लिए ऊष्मागतिकी के प्रथम नियम का अनुप्रयोग करना।</li>
+      <li>अभिक्रिया एन्थैल्पी ज्ञात करने के लिए ऊष्मा धारिता, कैलोरीमिति, हेस का नियम तथा मानक एन्थैल्पी (संभवन, दहन, आबंध वियोजन, कणन, ऊर्ध्वपातन, प्रावस्था रूपांतरण, जलयोजन, आयनन और विलयन) का उपयोग करना।</li>
+      <li>कुल एन्ट्रॉपी परिवर्तन और निकाय के गिब्स ऊर्जा परिवर्तन का उपयोग करके स्वतःप्रवर्तिता का पूर्वानुमान लगाना तथा मानक गिब्स ऊर्जा परिवर्तन को साम्य स्थिरांक से संबद्ध करना।</li>
+    </ul>
+  </section>
+
+  <!-- SECTION 1: FUNDAMENTALS -->
+  <h2 class="section-title">1. Fundamentals of Chemical Thermodynamics / रासायनिक ऊष्मागतिकी के मूल सिद्धांत</h2>
+
+  <!-- CONCEPT 1 (EN) -->
+  <section class="lang-block" data-tutorial-kind="concept" data-tutorial-id="concept-1" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-tag">English — Concept 1</span>
+    <h3>System, Surroundings, and Types of Systems</h3>
+    <p>In thermodynamics, the universe is divided into two parts separated by a real or imaginary <strong>boundary</strong>:</p>
+    <ul>
+      <li><strong>System:</strong> The specific portion of the universe chosen for thermodynamic investigation (for example, reactants inside a reaction flask).</li>
+      <li><strong>Surroundings:</strong> Everything outside the boundary that can interact with the system. The system and surroundings together constitute the universe.</li>
+    </ul>
+    <p>Depending on whether matter and energy can cross the boundary, systems are classified into three types:</p>
+    <ul>
+      <li><strong>Open System:</strong> Exchanges both matter and energy with the surroundings (e.g., boiling water in an open beaker).</li>
+      <li><strong>Closed System:</strong> Exchanges energy (heat or work) but not matter with the surroundings (e.g., gas trapped inside a cylinder with a movable piston).</li>
+      <li><strong>Isolated System:</strong> Exchanges neither matter nor energy with the surroundings (e.g., a reaction inside a perfectly insulated rigid thermos flask).</li>
+    </ul>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 720 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Open, Closed, and Isolated Systems">
+        <rect x="0" y="0" width="720" height="220" fill="#F8FAFC" rx="8"/>
+        <!-- Open System -->
+        <rect x="30" y="45" width="180" height="130" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5" stroke-dasharray="6,4" rx="6"/>
+        <text x="120" y="30" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">Open System</text>
+        <text x="120" y="105" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">Matter + Energy</text>
+        <text x="120" y="125" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">Exchange Allowed</text>
+        <line x1="120" y1="45" x2="120" y2="75" stroke="#0D9488" stroke-width="2"/>
+        <polygon points="115,70 125,70 120,80" fill="#0D9488"/>
+
+        <!-- Closed System -->
+        <rect x="270" y="45" width="180" height="130" fill="#F0FDFA" stroke="#0D9488" stroke-width="2.5" rx="6"/>
+        <text x="360" y="30" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">Closed System</text>
+        <text x="360" y="105" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">Energy Only</text>
+        <text x="360" y="125" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">No Matter Exchange</text>
+        <line x1="250" y1="110" x2="285" y2="110" stroke="#2563EB" stroke-width="2"/>
+        <polygon points="280,105 280,115 290,110" fill="#2563EB"/>
+
+        <!-- Isolated System -->
+        <rect x="510" y="45" width="180" height="130" fill="#FFFFFF" stroke="#1E293B" stroke-width="5" rx="6"/>
+        <text x="600" y="30" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">Isolated System</text>
+        <text x="600" y="105" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">Neither Matter</text>
+        <text x="600" y="125" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">Nor Energy</text>
+        <text x="600" y="200" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">Surroundings lie outside each system boundary</text>
+      </svg>
+      <div class="diagram-caption">Classification of thermodynamic systems based on boundary permeability to matter and energy.</div>
+    </div>
+  </section>
+
+  <!-- CONCEPT 1 (HI) -->
+  <section class="lang-block" data-tutorial-kind="concept" data-tutorial-id="concept-1" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-tag">हिन्दी — अवधारणा 1</span>
+    <h3>निकाय, परिवेश और निकायों के प्रकार</h3>
+    <p>ऊष्मागतिकी में ब्रह्मांड को एक वास्तविक या काल्पनिक <strong>परिसीमा</strong> द्वारा दो भागों में विभाजित किया जाता है:</p>
+    <ul>
+      <li><strong>निकाय (System):</strong> ब्रह्मांड का वह विशिष्ट भाग जिसे ऊष्मागतिक अध्ययन के लिए चुना जाता है (उदाहरण के लिए, अभिक्रिया फ्लास्क के भीतर स्थित अभिकारक)।</li>
+      <li><strong>परिवेश (Surroundings):</strong> परिसीमा के बाहर का वह समस्त भाग जो निकाय के साथ अन्योन्यक्रिया कर सकता है। निकाय और परिवेश मिलकर ब्रह्मांड का निर्माण करते हैं।</li>
+    </ul>
+    <p>परिसीमा के आर-पार द्रव्य और ऊर्जा के विनिमय के आधार पर निकाय तीन प्रकार के होते हैं:</p>
+    <ul>
+      <li><strong>खुला निकाय (Open System):</strong> परिवेश के साथ द्रव्य तथा ऊर्जा दोनों का विनिमय करता है (उदा., खुले बीकर में उबलता जल)।</li>
+      <li><strong>बंद निकाय (Closed System):</strong> परिवेश के साथ केवल ऊर्जा (ऊष्मा या कार्य) का विनिमय करता है, द्रव्य का नहीं (उदा., चलायमान पिस्टन युक्त बेलन में बंद गैस)।</li>
+      <li><strong>विलगित निकाय (Isolated System):</strong> परिवेश के साथ न तो द्रव्य का और न ही ऊर्जा का विनिमय करता है (उदा., पूर्णतः ऊष्मारोधी दृढ़ थर्मस फ्लास्क में होने वाली अभिक्रिया)।</li>
+    </ul>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 720 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="खुला, बंद और विलगित निकाय">
+        <rect x="0" y="0" width="720" height="220" fill="#F8FAFC" rx="8"/>
+        <!-- खुला निकाय -->
+        <rect x="30" y="45" width="180" height="130" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5" stroke-dasharray="6,4" rx="6"/>
+        <text x="120" y="30" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">खुला निकाय</text>
+        <text x="120" y="105" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">द्रव्य + ऊर्जा</text>
+        <text x="120" y="125" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">दोनों का विनिमय</text>
+        <line x1="120" y1="45" x2="120" y2="75" stroke="#0D9488" stroke-width="2"/>
+        <polygon points="115,70 125,70 120,80" fill="#0D9488"/>
+
+        <!-- बंद निकाय -->
+        <rect x="270" y="45" width="180" height="130" fill="#F0FDFA" stroke="#0D9488" stroke-width="2.5" rx="6"/>
+        <text x="360" y="30" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">बंद निकाय</text>
+        <text x="360" y="105" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">केवल ऊर्जा</text>
+        <text x="360" y="125" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">द्रव्य विनिमय नहीं</text>
+        <line x1="250" y1="110" x2="285" y2="110" stroke="#2563EB" stroke-width="2"/>
+        <polygon points="280,105 280,115 290,110" fill="#2563EB"/>
+
+        <!-- विलगित निकाय -->
+        <rect x="510" y="45" width="180" height="130" fill="#FFFFFF" stroke="#1E293B" stroke-width="5" rx="6"/>
+        <text x="600" y="30" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">विलगित निकाय</text>
+        <text x="600" y="105" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">न द्रव्य और न ही</text>
+        <text x="600" y="125" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">ऊर्जा का विनिमय</text>
+        <text x="600" y="200" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">प्रत्येक निकाय परिसीमा के बाहर परिवेश स्थित है</text>
+      </svg>
+      <div class="diagram-caption">परिसीमा के आर-पार द्रव्य और ऊर्जा की पारगम्यता के आधार पर ऊष्मागतिक निकायों का वर्गीकरण।</div>
+    </div>
+  </section>
+
+  <!-- CONCEPT 2 (EN) -->
+  <section class="lang-block" data-tutorial-kind="concept" data-tutorial-id="concept-2" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-tag">English — Concept 2</span>
+    <h3>Extensive &amp; Intensive Properties, State Functions, and Types of Processes</h3>
+    <h4>1. Extensive vs. Intensive Properties</h4>
+    <ul>
+      <li><strong>Extensive Properties:</strong> Depend on the quantity or size of matter in the system. Examples: mass (\(m\)), volume (\(V\)), number of moles (\(n\)), internal energy (\(U\)), enthalpy (\(H\)), entropy (\(S\)), Gibbs energy (\(G\)), heat capacity (\(C\)).</li>
+      <li><strong>Intensive Properties:</strong> Independent of the quantity of matter. Examples: temperature (\(T\)), pressure (\(P\)), density (\(\rho\)), molar volume (\(V_m\)), molar heat capacity (\(C_m\)), specific heat capacity, refractive index, surface tension, viscosity, concentration (molarity), electrode potential (\(E^\circ\)), and \(\mathrm{pH}\).</li>
+    </ul>
+    <div class="callout teal">
+      <strong>Key Principle:</strong> The ratio of two extensive properties is always an intensive property. For example, molar enthalpy \(H_m = H/n\) and density \(\rho = m/V\) are intensive.
+    </div>
+
+    <h4>2. State Functions vs. Path Functions</h4>
+    <p>A <strong>state function</strong> depends only on the current state of the system (specified by state variables such as \(P, V, T, n\)) and is completely independent of the path taken to reach that state. Examples: \(P, V, T, U, H, S, G\). For any cyclic process, the net change in a state function is zero (\(\oint dX = 0\)).</p>
+    <p>A <strong>path function</strong> depends on the specific path or manner in which the process is carried out. Heat (\(q\)) and work (\(w\)) are path functions; however, their sum \(q + w = \Delta U\) is a state function.</p>
+
+    <h4>3. Types of Thermodynamic Processes</h4>
+    <table>
+      <thead>
+        <tr>
+          <th>Process</th>
+          <th>Defining Condition</th>
+          <th>Key Consequence (Ideal Gas)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Isothermal</strong></td>
+          <td>Constant temperature (\(\Delta T = 0\))</td>
+          <td>\(\Delta U = 0\), \(\Delta H = 0\), \(q = -w\)</td>
+        </tr>
+        <tr>
+          <td><strong>Adiabatic</strong></td>
+          <td>No heat exchange (\(q = 0\))</td>
+          <td>\(\Delta U = w\), \(PV^\gamma\) is constant (only for reversible)</td>
+        </tr>
+        <tr>
+          <td><strong>Isobaric</strong></td>
+          <td>Constant pressure (\(\Delta P = 0\))</td>
+          <td>\(w = -P\Delta V\), \(q_p = \Delta H\)</td>
+        </tr>
+        <tr>
+          <td><strong>Isochoric</strong></td>
+          <td>Constant volume (\(\Delta V = 0\))</td>
+          <td>\(w = 0\), \(q_V = \Delta U\)</td>
+        </tr>
+        <tr>
+          <td><strong>Cyclic</strong></td>
+          <td>Initial state equals final state</td>
+          <td>\(\Delta U = 0\), \(\Delta H = 0\), \(\Delta S = 0\), \(\Delta G = 0\)</td>
+        </tr>
+      </tbody>
+    </table>
+    <p><strong>Reversible vs. Irreversible Process:</strong> A <em>reversible</em> process proceeds infinitely slowly through a continuous sequence of equilibrium states, where the driving force differs from the opposing force by an infinitesimal amount (\(dP\)). Any finite-rate process with a finite pressure or temperature gradient is <em>irreversible</em>. All natural processes are irreversible.</p>
+  </section>
+
+  <!-- CONCEPT 2 (HI) -->
+  <section class="lang-block" data-tutorial-kind="concept" data-tutorial-id="concept-2" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-tag">हिन्दी — अवधारणा 2</span>
+    <h3>मात्रात्मक एवं गहन गुण, अवस्था फलन और प्रक्रमों के प्रकार</h3>
+    <h4>1. मात्रात्मक (विस्तीर्ण) बनाम गहन गुण</h4>
+    <ul>
+      <li><strong>मात्रात्मक गुण (Extensive Properties):</strong> ये निकाय में उपस्थित द्रव्य की मात्रा या आकार पर निर्भर करते हैं। उदाहरण: द्रव्यमान (\(m\)), आयतन (\(V\)), मोलों की संख्या (\(n\)), आंतरिक ऊर्जा (\(U\)), एन्थैल्पी (\(H\)), एन्ट्रॉपी (\(S\)), गिब्स ऊर्जा (\(G\)), ऊष्मा धारिता (\(C\))।</li>
+      <li><strong>गहन गुण (Intensive Properties):</strong> ये द्रव्य की मात्रा पर निर्भर नहीं करते। उदाहरण: ताप (\(T\)), दाब (\(P\)), घनत्व (\(\rho\)), मोलर आयतन (\(V_m\)), मोलर ऊष्मा धारिता (\(C_m\)), विशिष्ट ऊष्मा धारिता, अपवर्तनांक, पृष्ठ तनाव, श्यानता, मोलरता, इलेक्ट्रोड विभव (\(E^\circ\)) और \(\mathrm{pH}\)।</li>
+    </ul>
+    <div class="callout teal">
+      <strong>मुख्य सिद्धांत:</strong> दो मात्रात्मक गुणों का अनुपात सदैव एक गहन गुण होता है। उदाहरण के लिए, मोलर एन्थैल्पी \(H_m = H/n\) तथा घनत्व \(\rho = m/V\) गहन गुण हैं।
+    </div>
+
+    <h4>2. अवस्था फलन बनाम पथ फलन</h4>
+    <p><strong>अवस्था फलन (State Function)</strong> केवल निकाय की वर्तमान अवस्था (जिसे \(P, V, T, n\) जैसे अवस्था चरों द्वारा व्यक्त किया जाता है) पर निर्भर करता है और उस अवस्था तक पहुँचने के पथ से पूर्णतः स्वतंत्र होता है। उदाहरण: \(P, V, T, U, H, S, G\)। किसी चक्रीय प्रक्रम में किसी भी अवस्था फलन का कुल परिवर्तन शून्य होता है (\(\oint dX = 0\))।</p>
+    <p><strong>पथ फलन (Path Function)</strong> प्रक्रम के संपन्न होने के विशिष्ट पथ पर निर्भर करता है। ऊष्मा (\(q\)) और कार्य (\(w\)) पथ फलन हैं; परंतु उनका योग \(q + w = \Delta U\) एक अवस्था फलन है।</p>
+
+    <h4>3. ऊष्मागतिक प्रक्रमों के प्रकार</h4>
+    <table>
+      <thead>
+        <tr>
+          <th>प्रक्रम</th>
+          <th>परिभाषित शर्त</th>
+          <th>मुख्य परिणाम (आदर्श गैस)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>समतापी (Isothermal)</strong></td>
+          <td>स्थिर ताप (\(\Delta T = 0\))</td>
+          <td>\(\Delta U = 0\), \(\Delta H = 0\), \(q = -w\)</td>
+        </tr>
+        <tr>
+          <td><strong>रुद्धोष्म (Adiabatic)</strong></td>
+          <td>कोई ऊष्मा विनिमय नहीं (\(q = 0\))</td>
+          <td>\(\Delta U = w\), \(PV^\gamma\) स्थिर (केवल उत्क्रमणीय प्रक्रम में)</td>
+        </tr>
+        <tr>
+          <td><strong>समदाबी (Isobaric)</strong></td>
+          <td>स्थिर दाब (\(\Delta P = 0\))</td>
+          <td>\(w = -P\Delta V\), \(q_p = \Delta H\)</td>
+        </tr>
+        <tr>
+          <td><strong>समआयतनी (Isochoric)</strong></td>
+          <td>स्थिर आयतन (\(\Delta V = 0\))</td>
+          <td>\(w = 0\), \(q_V = \Delta U\)</td>
+        </tr>
+        <tr>
+          <td><strong>चक्रीय (Cyclic)</strong></td>
+          <td>प्रारंभिक अवस्था = अंतिम अवस्था</td>
+          <td>\(\Delta U = 0\), \(\Delta H = 0\), \(\Delta S = 0\), \(\Delta G = 0\)</td>
+        </tr>
+      </tbody>
+    </table>
+    <p><strong>उत्क्रमणीय बनाम अनुत्क्रमणीय प्रक्रम:</strong> <em>उत्क्रमणीय</em> प्रक्रम साम्यावस्थाओं की एक सतत श्रृंखला से होते हुए अनंत रूप से धीमी गति से संपन्न होता है, जहाँ प्रेरक बल और विरोधी बल में अनंतसूक्ष्म (\(dP\)) अंतर होता है। परिमित दाब या ताप प्रवणता के साथ सीमित वेग से होने वाला कोई भी प्रक्रम <em>अनुत्क्रमणीय</em> होता है। सभी प्राकृतिक प्रक्रम अनुत्क्रमणीय होते हैं।</p>
+  </section>
+
+  <!-- CONCEPT 3 (EN) -->
+  <section class="lang-block" data-tutorial-kind="concept" data-tutorial-id="concept-3" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-tag">English — Concept 3</span>
+    <h3>Entropy (\(S\)) as a Fundamental State Function</h3>
+    <p><strong>Entropy (\(S\))</strong> is an extensive state function that measures the degree of molecular randomness or energy dispersal in a system. Greater freedom of molecular motion corresponds to higher entropy: \(S_{\mathrm{g}} \gg S_{\mathrm{l}} > S_{\mathrm{s}}\) (gas, liquid, solid).</p>
+    <div class="formula-box">
+      \[ \Delta S = \int \frac{dq_r}{T} \]
+      <p>Here \(q_r\) is the heat absorbed <em>reversibly</em> at absolute temperature \(T\) (in \(\mathrm{K}\)). Even if a process is carried out irreversibly between two states, \(\Delta S\) is calculated along a hypothetical reversible path connecting the same initial and final states because \(S\) is a state function.</p>
+    </div>
+    <h4>Key Entropy Change Formulas</h4>
+    <ul>
+      <li><strong>Isothermal phase transition at constant \(T\) and \(P\):</strong>
+        \[ \Delta S = \frac{\Delta H}{T} \]
+        where \(\Delta H\) is the enthalpy of fusion or vaporization at the equilibrium transition temperature \(T\).</li>
+      <li><strong>Ideal gas changing from \((T_1, V_1)\) to \((T_2, V_2)\):</strong>
+        \[ \Delta S = n C_{V,m} \ln\left(\frac{T_2}{T_1}\right) + n R \ln\left(\frac{V_2}{V_1}\right) \]
+        or in terms of \((T, P)\):
+        \[ \Delta S = n C_{p,m} \ln\left(\frac{T_2}{T_1}\right) - n R \ln\left(\frac{P_2}{P_1}\right) \]
+        Here \(n\) is moles, \(C_{V,m}\) and \(C_{p,m}\) are molar heat capacities, and \(R = 8.314\,\mathrm{J\,K^{-1}\,mol^{-1}}\).</li>
+    </ul>
+  </section>
+
+  <!-- CONCEPT 3 (HI) -->
+  <section class="lang-block" data-tutorial-kind="concept" data-tutorial-id="concept-3" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-tag">हिन्दी — अवधारणा 3</span>
+    <h3>एन्ट्रॉपी (\(S\)): एक मूलभूत अवस्था फलन</h3>
+    <p><strong>एन्ट्रॉपी (\(S\))</strong> एक मात्रात्मक अवस्था फलन है जो निकाय में आण्विक अव्यवस्था या ऊर्जा के फैलाव की माप करता है। अणुओं की गति की अधिक स्वतंत्रता उच्च एन्ट्रॉपी के संगत होती है: गैस की एन्ट्रॉपी द्रव से बहुत अधिक और द्रव की ठोस से अधिक होती है।</p>
+    <div class="formula-box">
+      \[ \Delta S = \int \frac{dq_r}{T} \]
+      <p>यहाँ \(q_r\) परम ताप \(T\) (\(\mathrm{K}\) में) पर <em>उत्क्रमणीय</em> रूप से अवशोषित ऊष्मा है। यदि कोई प्रक्रम दो अवस्थाओं के बीच अनुत्क्रमणीय रूप से भी संपन्न हो, तो भी \(\Delta S\) की गणना उन्हीं प्रारंभिक और अंतिम अवस्थाओं को जोड़ने वाले एक काल्पनिक उत्क्रमणीय पथ के अनुदिश की जाती है, क्योंकि \(S\) एक अवस्था फलन है।</p>
+    </div>
+    <h4>प्रमुख एन्ट्रॉपी परिवर्तन सूत्र</h4>
+    <ul>
+      <li><strong>स्थिर \(T\) और \(P\) पर समतापी प्रावस्था रूपांतरण:</strong>
+        \[ \Delta S = \frac{\Delta H}{T} \]
+        जहाँ \(\Delta H\) साम्य रूपांतरण ताप \(T\) पर गलन या वाष्पन की एन्थैल्पी है।</li>
+      <li><strong>आदर्श गैस का \((T_1, V_1)\) से \((T_2, V_2)\) में परिवर्तन:</strong>
+        \[ \Delta S = n C_{V,m} \ln\left(\frac{T_2}{T_1}\right) + n R \ln\left(\frac{V_2}{V_1}\right) \]
+        अथवा \((T, P)\) के पदों में:
+        \[ \Delta S = n C_{p,m} \ln\left(\frac{T_2}{T_1}\right) - n R \ln\left(\frac{P_2}{P_1}\right) \]
+        यहाँ \(n\) मोलों की संख्या, \(C_{V,m}\) व \(C_{p,m}\) मोलर ऊष्मा धारिताएँ, तथा \(R = 8.314\,\mathrm{J\,K^{-1}\,mol^{-1}}\) है।</li>
+    </ul>
+  </section>
+
+  <!-- SECTION 2: FIRST LAW & THERMOCHEMISTRY -->
+  <h2 class="section-title">2. First Law of Thermodynamics &amp; Thermochemistry / ऊष्मागतिकी का प्रथम नियम और ऊष्मारसायन</h2>
+
+  <!-- CONCEPT 4 (EN) -->
+  <section class="lang-block" data-tutorial-kind="concept" data-tutorial-id="concept-4" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-tag">English — Concept 4</span>
+    <h3>Heat, Work, Internal Energy, and the First Law</h3>
+    <p><strong>Internal Energy (\(U\))</strong> is the total energy stored within a system (translational, rotational, vibrational, electronic, and intermolecular potential energies). Its absolute value cannot be measured, only its change \(\Delta U = U_2 - U_1\).</p>
+    <p><strong>IUPAC Sign Convention:</strong> Any energy entering the system is positive, and any energy leaving the system is negative:</p>
+    <ul>
+      <li>Heat absorbed by the system: \(q &gt; 0\); heat released by the system: \(q &lt; 0\).</li>
+      <li>Work done <em>on</em> the system (compression): \(w &gt; 0\); work done <em>by</em> the system (expansion): \(w &lt; 0\).</li>
+    </ul>
+    <div class="formula-box">
+      \[ \Delta U = q + w \]
+      <p>This is the <strong>First Law of Thermodynamics</strong> (conservation of energy). For an isolated system, \(q = 0\) and \(w = 0\), so \(\Delta U = 0\).</p>
+    </div>
+
+    <h4>Pressure–Volume (\(P\)–\(V\)) Work Formulas</h4>
+    <p>Mechanical work against an external pressure \(P_e\) is \(w = -\int_{V_1}^{V_2} P_e\,dV\).</p>
+    <ul>
+      <li><strong>Irreversible process against constant \(P_e\):</strong> \(w = -P_e (V_2 - V_1) = -P_e \Delta V\). (For free expansion into vacuum, \(P_e = 0 \implies w = 0\).)</li>
+      <li><strong>Reversible isothermal expansion/compression of an ideal gas:</strong> Since \(P_e = P = nRT/V\),
+        \[ w_r = -nRT \ln\left(\frac{V_2}{V_1}\right) = -2.303\,nRT \log_{10}\left(\frac{V_2}{V_1}\right) = -2.303\,nRT \log_{10}\left(\frac{P_1}{P_2}\right) \]
+        Because \(w_r\) is the area under the reversible \(P\)–\(V\) curve, the magnitude of work done by the gas in reversible expansion is always greater than in irreversible expansion between the same \(V_1\) and \(V_2\): \(|w_r| &gt; |w_i|\).</li>
+      <li><strong>Adiabatic process (\(q = 0\)):</strong> \(\Delta U = w = n C_{V,m} (T_2 - T_1)\). For a reversible adiabatic process of an ideal gas, \(P_1 V_1^\gamma = P_2 V_2^\gamma\) and \(T_1 V_1^{\gamma - 1} = T_2 V_2^{\gamma - 1}\), where \(\gamma = C_{p,m} / C_{V,m}\).</li>
+    </ul>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 680 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="P-V Indicator Diagram for Isothermal vs Adiabatic Expansion">
+        <rect x="0" y="0" width="680" height="250" fill="#F8FAFC" rx="8"/>
+        <!-- Axes -->
+        <line x1="80" y1="205" x2="620" y2="205" stroke="#1E293B" stroke-width="2"/>
+        <line x1="80" y1="205" x2="80" y2="25" stroke="#1E293B" stroke-width="2"/>
+        <text x="630" y="209" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">V</text>
+        <text x="75" y="18" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">P</text>
+
+        <!-- Shaded work region under isothermal -->
+        <path d="M 150,60 Q 260,115 480,145 L 480,205 L 150,205 Z" fill="#EFF6FF"/>
+        <!-- Isothermal Curve -->
+        <path d="M 150,60 Q 260,115 480,145" fill="none" stroke="#2563EB" stroke-width="3"/>
+        <!-- Adiabatic Curve -->
+        <path d="M 150,60 Q 240,145 480,178" fill="none" stroke="#0D9488" stroke-width="3" stroke-dasharray="7,4"/>
+
+        <!-- Vertical guides -->
+        <line x1="150" y1="60" x2="150" y2="205" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="3,3"/>
+        <line x1="480" y1="145" x2="480" y2="205" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="3,3"/>
+        <text x="150" y="225" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">V1</text>
+        <text x="480" y="225" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">V2</text>
+
+        <!-- Points & Labels -->
+        <circle cx="150" cy="60" r="4.5" fill="#1E293B"/>
+        <text x="160" y="55" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">(P1, V1, T1)</text>
+        <text x="380" y="118" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">Isothermal (T = const.)</text>
+        <text x="380" y="168" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">Adiabatic (q = 0, steeper)</text>
+      </svg>
+      <div class="diagram-caption">Reversible isothermal vs. adiabatic expansion from the same initial state: the adiabatic curve is steeper by a factor of &gamma;, yielding smaller expansion work.</div>
+    </div>
+  </section>
+
+  <!-- CONCEPT 4 (HI) -->
+  <section class="lang-block" data-tutorial-kind="concept" data-tutorial-id="concept-4" data-tutorial-language="hindi" data-syllabus-items="2">
+    <span class="lang-tag">हिन्दी — अवधारणा 4</span>
+    <h3>ऊष्मा, कार्य, आंतरिक ऊर्जा और ऊष्मागतिकी का प्रथम नियम</h3>
+    <p><strong>आंतरिक ऊर्जा (\(U\))</strong> किसी निकाय में संचित कुल ऊर्जा (स्थानांतरीय, घूर्णी, कंपनिक, इलेक्ट्रॉनिक तथा अंतराआण्विक स्थितिज ऊर्जा) है। इसका निरपेक्ष मान मापा नहीं जा सकता, केवल इसका परिवर्तन \(\Delta U = U_2 - U_1\) मापा जा सकता है।</p>
+    <p><strong>IUPAC चिह्न परिपाटी:</strong> निकाय में प्रवेश करने वाली ऊर्जा धनात्मक और निकाय से बाहर निकलने वाली ऊर्जा ऋणात्मक ली जाती है:</p>
+    <ul>
+      <li>निकाय द्वारा अवशोषित ऊष्मा: \(q &gt; 0\); निकाय द्वारा उत्सर्जित ऊष्मा: \(q &lt; 0\)।</li>
+      <li>निकाय <em>पर</em> किया गया कार्य (संपीडन): \(w &gt; 0\); निकाय <em>द्वारा</em> किया गया कार्य (प्रसार): \(w &lt; 0\)।</li>
+    </ul>
+    <div class="formula-box">
+      \[ \Delta U = q + w \]
+      <p>यह <strong>ऊष्मागतिकी का प्रथम नियम</strong> (ऊर्जा संरक्षण का नियम) है। विलगित निकाय के लिए \(q = 0\) और \(w = 0\), अतः \(\Delta U = 0\) होता है।</p>
+    </div>
+
+    <h4>दाब–आयतन (\(P\)–\(V\)) कार्य के सूत्र</h4>
+    <p>बाह्य दाब \(P_e\) के विरुद्ध यांत्रिक कार्य \(w = -\int_{V_1}^{V_2} P_e\,dV\) होता है।</p>
+    <ul>
+      <li><strong>स्थिर \(P_e\) के विरुद्ध अनुत्क्रमणीय प्रक्रम:</strong> \(w = -P_e (V_2 - V_1) = -P_e \Delta V\)। (निर्वात में मुक्त प्रसार के लिए \(P_e = 0 \implies w = 0\)।)</li>
+      <li><strong>आदर्श गैस का उत्क्रमणीय समतापी प्रसार/संपीडन:</strong> चूँकि \(P_e = P = nRT/V\),
+        \[ w_r = -nRT \ln\left(\frac{V_2}{V_1}\right) = -2.303\,nRT \log_{10}\left(\frac{V_2}{V_1}\right) = -2.303\,nRT \log_{10}\left(\frac{P_1}{P_2}\right) \]
+        चूँकि \(w_r\) उत्क्रमणीय \(P\)–\(V\) वक्र के नीचे का क्षेत्रफल है, अतः समान \(V_1\) और \(V_2\) के बीच उत्क्रमणीय प्रसार में गैस द्वारा किए गए कार्य का परिमाण अनुत्क्रमणीय प्रसार की तुलना में सदैव अधिक होता है: \(|w_r| &gt; |w_i|\)।</li>
+      <li><strong>रुद्धोष्म प्रक्रम (\(q = 0\)):</strong> \(\Delta U = w = n C_{V,m} (T_2 - T_1)\)। आदर्श गैस के उत्क्रमणीय रुद्धोष्म प्रक्रम के लिए \(P_1 V_1^\gamma = P_2 V_2^\gamma\) तथा \(T_1 V_1^{\gamma - 1} = T_2 V_2^{\gamma - 1}\), जहाँ \(\gamma = C_{p,m} / C_{V,m}\) है।</li>
+    </ul>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 680 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="समतापी बनाम रुद्धोष्म प्रसार के लिए P-V सूचक आरेख">
+        <rect x="0" y="0" width="680" height="250" fill="#F8FAFC" rx="8"/>
+        <line x1="80" y1="205" x2="620" y2="205" stroke="#1E293B" stroke-width="2"/>
+        <line x1="80" y1="205" x2="80" y2="25" stroke="#1E293B" stroke-width="2"/>
+        <text x="630" y="209" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">V</text>
+        <text x="75" y="18" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">P</text>
+
+        <path d="M 150,60 Q 260,115 480,145 L 480,205 L 150,205 Z" fill="#EFF6FF"/>
+        <path d="M 150,60 Q 260,115 480,145" fill="none" stroke="#2563EB" stroke-width="3"/>
+        <path d="M 150,60 Q 240,145 480,178" fill="none" stroke="#0D9488" stroke-width="3" stroke-dasharray="7,4"/>
+
+        <line x1="150" y1="60" x2="150" y2="205" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="3,3"/>
+        <line x1="480" y1="145" x2="480" y2="205" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="3,3"/>
+        <text x="150" y="225" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">V1</text>
+        <text x="480" y="225" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">V2</text>
+
+        <circle cx="150" cy="60" r="4.5" fill="#1E293B"/>
+        <text x="160" y="55" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">(P1, V1, T1)</text>
+        <text x="370" y="118" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">समतापी (T स्थिर)</text>
+        <text x="370" y="168" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">रुद्धोष्म (q = 0, अधिक तीव्र ढाल)</text>
+      </svg>
+      <div class="diagram-caption">समान प्रारंभिक अवस्था से उत्क्रमणीय समतापी बनाम रुद्धोष्म प्रसार: रुद्धोष्म वक्र &gamma; गुना अधिक तीव्र ढाल वाला होता है, जिससे प्रसार कार्य कम प्राप्त होता है।</div>
+    </div>
+  </section>
+
+  <!-- CONCEPT 5 (EN) -->
+  <section class="lang-block" data-tutorial-kind="concept" data-tutorial-id="concept-5" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-tag">English — Concept 5</span>
+    <h3>Enthalpy, Heat Capacity, Molar Heat Capacity, and Calorimetry</h3>
+    <p><strong>Enthalpy (\(H\))</strong> is an extensive state function defined as \(H = U + PV\). At constant pressure (with only \(P\)–\(V\) work), \(\Delta H = q_p\), whereas at constant volume, \(\Delta U = q_V\).</p>
+    <div class="formula-box">
+      \[ \Delta H = \Delta U + \Delta(PV) = \Delta U + \Delta n_g R T \]
+      <p>Here \(\Delta n_g\) is the change in the number of moles of <strong>gaseous</strong> products minus gaseous reactants (at constant \(T\)). Solids and liquids contribute negligibly to \(\Delta(PV)\) compared to gases.</p>
+    </div>
+
+    <h4>Heat Capacity and Molar Heat Capacity</h4>
+    <ul>
+      <li><strong>Heat Capacity (\(C\)):</strong> Heat required to raise the temperature of the entire system by \(1\,\mathrm{K}\) (or \(1\,^\circ\mathrm{C}\)): \(C = dq/dT\) (extensive).</li>
+      <li><strong>Molar Heat Capacity (\(C_m\)):</strong> Heat capacity per mole: \(C_m = C/n\) (intensive). At constant volume, \(dq_V = dU = n C_{V,m} dT\); at constant pressure, \(dq_p = dH = n C_{p,m} dT\).</li>
+      <li><strong>Mayer's Relation (Ideal Gas):</strong>
+        \[ C_{p,m} - C_{V,m} = R \]
+        For a monoatomic gas (\(\mathrm{He, Ne}\)), \(C_{V,m} = \frac{3}{2}R\), \(C_{p,m} = \frac{5}{2}R\), \(\gamma = \frac{5}{3} \approx 1.67\). For a linear/diatomic gas at room temperature (\(\mathrm{N_2, O_2}\)), \(C_{V,m} = \frac{5}{2}R\), \(C_{p,m} = \frac{7}{2}R\), \(\gamma = \frac{7}{5} = 1.40\).</li>
+    </ul>
+    <p><strong>Calorimetry:</strong> A <em>bomb calorimeter</em> operates at constant volume and measures \(q_V = \Delta U\). A <em>coffee-cup calorimeter</em> operates at constant atmospheric pressure and measures \(q_p = \Delta H\).</p>
+  </section>
+
+  <!-- CONCEPT 5 (HI) -->
+  <section class="lang-block" data-tutorial-kind="concept" data-tutorial-id="concept-5" data-tutorial-language="hindi" data-syllabus-items="2">
+    <span class="lang-tag">हिन्दी — अवधारणा 5</span>
+    <h3>एन्थैल्पी, ऊष्मा धारिता, मोलर ऊष्मा धारिता और कैलोरीमिति</h3>
+    <p><strong>एन्थैल्पी (\(H\))</strong> एक मात्रात्मक अवस्था फलन है जिसे \(H = U + PV\) से परिभाषित किया जाता है। स्थिर दाब पर (केवल \(P\)–\(V\) कार्य के साथ) \(\Delta H = q_p\) होता है, जबकि स्थिर आयतन पर \(\Delta U = q_V\) होता है।</p>
+    <div class="formula-box">
+      \[ \Delta H = \Delta U + \Delta(PV) = \Delta U + \Delta n_g R T \]
+      <p>यहाँ \(\Delta n_g\) स्थिर ताप \(T\) पर <strong>गैसीय</strong> उत्पादों के मोलों की संख्या तथा गैसीय अभिकारकों के मोलों की संख्या का अंतर है। गैसों की तुलना में ठोसों और द्रवों का \(\Delta(PV)\) में योगदान नगण्य होता है।</p>
+    </div>
+
+    <h4>ऊष्मा धारिता और मोलर ऊष्मा धारिता</h4>
+    <ul>
+      <li><strong>ऊष्मा धारिता (\(C\)):</strong> संपूर्ण निकाय का ताप \(1\,\mathrm{K}\) (या \(1\,^\circ\mathrm{C}\)) बढ़ाने के लिए आवश्यक ऊष्मा: \(C = dq/dT\) (मात्रात्मक गुण)।</li>
+      <li><strong>मोलर ऊष्मा धारिता (\(C_m\)):</strong> प्रति मोल ऊष्मा धारिता: \(C_m = C/n\) (गहन गुण)। स्थिर आयतन पर \(dq_V = dU = n C_{V,m} dT\); स्थिर दाब पर \(dq_p = dH = n C_{p,m} dT\)।</li>
+      <li><strong>मेयर का संबंध (आदर्श गैस):</strong>
+        \[ C_{p,m} - C_{V,m} = R \]
+        एकपरमाणुक गैस (\(\mathrm{He, Ne}\)) के लिए \(C_{V,m} = \frac{3}{2}R\), \(C_{p,m} = \frac{5}{2}R\), \(\gamma = \frac{5}{3} \approx 1.67\)। कक्ष ताप पर द्विपरमाणुक/रैखिक गैस (\(\mathrm{N_2, O_2}\)) के लिए \(C_{V,m} = \frac{5}{2}R\), \(C_{p,m} = \frac{7}{2}R\), \(\gamma = \frac{7}{5} = 1.40\)।</li>
+    </ul>
+    <p><strong>कैलोरीमिति:</strong> <em>बम कैलोरीमीटर</em> स्थिर आयतन पर कार्य करता है और \(q_V = \Delta U\) मापता है। <em>कॉफी-कप कैलोरीमीटर</em> स्थिर वायुमंडलीय दाब पर कार्य करता है और \(q_p = \Delta H\) मापता है।</p>
+  </section>
+
+  <!-- CONCEPT 6 (EN) -->
+  <section class="lang-block" data-tutorial-kind="concept" data-tutorial-id="concept-6" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-tag">English — Concept 6</span>
+    <h3>Hess's Law and Standard Enthalpy Changes</h3>
+    <p><strong>Hess's Law of Constant Heat Summation:</strong> Because enthalpy \(H\) is a state function, the total enthalpy change of a chemical reaction is identical whether the reaction occurs in a single step or in a series of steps. Consequently, thermochemical equations can be added, subtracted, or multiplied by constants just like algebraic equations.</p>
+    <p>Standard thermodynamic state corresponds to \(1\,\mathrm{bar}\) pressure and a specified temperature (usually \(298\,\mathrm{K}\)), denoted by the superscript \(^\circ\).</p>
+
+    <h4>Types of Standard Enthalpy Changes</h4>
+    <table>
+      <thead>
+        <tr>
+          <th>Enthalpy Type &amp; Symbol</th>
+          <th>Definition (Per Mole Basis) &amp; Sign</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Formation (\(\Delta_f H^\circ\))</strong></td>
+          <td>Enthalpy change when \(1\,\mathrm{mol}\) of a compound is formed from its constituent elements in their most stable reference states (e.g., \(\mathrm{C(graphite)}\), \(\mathrm{O_2(g)}\), \(\mathrm{Br_2(l)}\)). For reference elements, \(\Delta_f H^\circ = 0\).</td>
+        </tr>
+        <tr>
+          <td><strong>Combustion (\(\Delta_c H^\circ\))</strong></td>
+          <td>Enthalpy change when \(1\,\mathrm{mol}\) of a substance is completely burnt in excess \(\mathrm{O_2(g)}\). Always exothermic (\(\Delta_c H^\circ &lt; 0\)).</td>
+        </tr>
+        <tr>
+          <td><strong>Bond Dissociation (\(\Delta_b H^\circ\))</strong></td>
+          <td>Enthalpy required to break \(1\,\mathrm{mol}\) of a specific bond in the gaseous state. Always endothermic (\(\Delta_b H^\circ &gt; 0\)). For polyatomic molecules, mean bond enthalpy is used.</td>
+        </tr>
+        <tr>
+          <td><strong>Atomization (\(\Delta_a H^\circ\))</strong></td>
+          <td>Enthalpy required to dissociate \(1\,\mathrm{mol}\) of a substance completely into gaseous atoms (e.g., \(\mathrm{CH_4(g)} \rightarrow \mathrm{C(g)} + 4\mathrm{H(g)}\)). Always positive.</td>
+        </tr>
+        <tr>
+          <td><strong>Sublimation (\(\Delta_s H^\circ\))</strong></td>
+          <td>Enthalpy required to convert \(1\,\mathrm{mol}\) of a solid directly into gas below its melting point. \(\Delta_s H^\circ = \Delta_{\mathrm{fus}} H^\circ + \Delta_{\mathrm{vap}} H^\circ\) at the same \(T\), where \(\Delta_{\mathrm{fus}} H^\circ\) is the enthalpy of fusion and \(\Delta_{\mathrm{vap}} H^\circ\) is the enthalpy of vaporization.</td>
+        </tr>
+        <tr>
+          <td><strong>Phase Transition</strong></td>
+          <td>Enthalpy change for solid \(\rightarrow\) liquid (fusion), liquid \(\rightarrow\) gas (vaporization), or one allotrope to another (e.g., \(\mathrm{C(graphite)} \rightarrow \mathrm{C(diamond)}\)).</td>
+        </tr>
+        <tr>
+          <td><strong>Ionization (\(\Delta_i H^\circ\))</strong></td>
+          <td>Enthalpy required to remove \(1\,\mathrm{mol}\) of electrons from \(1\,\mathrm{mol}\) of isolated gaseous atoms (or ions). Always positive.</td>
+        </tr>
+        <tr>
+          <td><strong>Hydration (\(\Delta_h H^\circ\))</strong></td>
+          <td>Enthalpy change when \(1\,\mathrm{mol}\) of gaseous ions is hydrated in infinite excess of water. Always exothermic (\(\Delta_h H^\circ &lt; 0\)).</td>
+        </tr>
+        <tr>
+          <td><strong>Solution (\(\Delta_d H^\circ\))</strong></td>
+          <td>Enthalpy change when \(1\,\mathrm{mol}\) of solute dissolves in a specified (or infinite) amount of solvent. For ionic solids: \(\Delta_d H^\circ = \Delta_l H^\circ + \Delta_h H^\circ\), where \(\Delta_l H^\circ\) is lattice enthalpy (energy needed to separate \(1\,\mathrm{mol}\) of ionic solid into gaseous ions, \(&gt; 0\)).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="formula-box">
+      <p><strong>Key Reaction Enthalpy Relations:</strong></p>
+      \[ \Delta_r H^\circ = \sum \nu_i \Delta_f H^\circ(\text{P}) - \sum \nu_j \Delta_f H^\circ(\text{R}) \]
+      \[ \Delta_r H^\circ = \sum \nu_j \Delta_c H^\circ(\text{R}) - \sum \nu_i \Delta_c H^\circ(\text{P}) \]
+      \[ \Delta_r H^\circ \approx \sum \Delta_b H^\circ(\text{R}) - \sum \Delta_b H^\circ(\text{P}) \]
+      <p>Here \(\text{R}\) denotes reactants, \(\text{P}\) denotes products, and \(\nu\) are stoichiometric coefficients. Note that the formula using \(\Delta_f H^\circ\) is products minus reactants, whereas formulas using \(\Delta_c H^\circ\) or \(\Delta_b H^\circ\) are reactants minus products!</p>
+    </div>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 680 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hess's Law Cycle for Enthalpy of Solution">
+        <rect x="0" y="0" width="680" height="220" fill="#F8FAFC" rx="8"/>
+        <!-- Boxes -->
+        <rect x="40" y="130" width="170" height="50" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" rx="6"/>
+        <text x="125" y="160" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">MX(s) + aq</text>
+
+        <rect x="255" y="25" width="170" height="50" fill="#FFFFFF" stroke="#1E293B" stroke-width="2" rx="6"/>
+        <text x="340" y="55" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">M+(g) + X-(g) + aq</text>
+
+        <rect x="470" y="130" width="170" height="50" fill="#F0FDFA" stroke="#0D9488" stroke-width="2" rx="6"/>
+        <text x="555" y="160" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">M+(aq) + X-(aq)</text>
+
+        <!-- Arrows -->
+        <line x1="160" y1="130" x2="275" y2="75" stroke="#2563EB" stroke-width="2.5"/>
+        <polygon points="267,73 278,74 272,83" fill="#2563EB"/>
+        <text x="180" y="92" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">Lattice Enthalpy (&gt; 0)</text>
+
+        <line x1="405" y1="75" x2="520" y2="130" stroke="#0D9488" stroke-width="2.5"/>
+        <polygon points="512,132 523,131 517,122" fill="#0D9488"/>
+        <text x="480" y="92" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488">Hydration Enthalpy (&lt; 0)</text>
+
+        <line x1="210" y1="155" x2="465" y2="155" stroke="#1E293B" stroke-width="2.5"/>
+        <polygon points="460,150 460,160 470,155" fill="#1E293B"/>
+        <text x="340" y="146" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">Enthalpy of Solution</text>
+        <text x="340" y="176" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">Solution = Lattice + Hydration</text>
+      </svg>
+      <div class="diagram-caption">Application of Hess's law to the dissolution of an ionic solid MX(s).</div>
+    </div>
+  </section>
+
+  <!-- CONCEPT 6 (HI) -->
+  <section class="lang-block" data-tutorial-kind="concept" data-tutorial-id="concept-6" data-tutorial-language="hindi" data-syllabus-items="2">
+    <span class="lang-tag">हिन्दी — अवधारणा 6</span>
+    <h3>हेस का स्थिर ऊष्मा योग नियम और मानक एन्थैल्पी परिवर्तन</h3>
+    <p><strong>हेस का स्थिर ऊष्मा योग नियम:</strong> चूँकि एन्थैल्पी \(H\) एक अवस्था फलन है, इसलिए किसी रासायनिक अभिक्रिया का कुल एन्थैल्पी परिवर्तन समान रहता है, चाहे अभिक्रिया एक पद में हो या अनेक पदों में। अतः ऊष्मारसायन समीकरणों को बीजगणितीय समीकरणों की भाँति जोड़ा, घटाया या अचरों से गुणा किया जा सकता है।</p>
+    <p>मानक ऊष्मागतिक अवस्था \(1\,\mathrm{bar}\) दाब तथा एक निर्दिष्ट ताप (सामान्यतः \(298\,\mathrm{K}\)) के संगत होती है, जिसे मूर्धांक \(^\circ\) द्वारा दर्शाया जाता है।</p>
+
+    <h4>मानक एन्थैल्पी परिवर्तनों के प्रकार</h4>
+    <table>
+      <thead>
+        <tr>
+          <th>एन्थैल्पी प्रकार व प्रतीक</th>
+          <th>परिभाषा (प्रति मोल आधार) एवं चिह्न</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>संभवन (\(\Delta_f H^\circ\))</strong></td>
+          <td>जब किसी यौगिक का \(1\,\mathrm{mol}\) उसके अवयवी तत्वों की सर्वाधिक स्थायी मानक अवस्थाओं (जैसे \(\mathrm{C(graphite)}\), \(\mathrm{O_2(g)}\), \(\mathrm{Br_2(l)}\)) से बनता है। संदर्भ तत्वों के लिए \(\Delta_f H^\circ = 0\)।</td>
+        </tr>
+        <tr>
+          <td><strong>दहन (\(\Delta_c H^\circ\))</strong></td>
+          <td>जब किसी पदार्थ का \(1\,\mathrm{mol}\) आधिक्य \(\mathrm{O_2(g)}\) में पूर्णतः दहन होता है। सदैव ऊष्माक्षेपी (\(\Delta_c H^\circ &lt; 0\))।</td>
+        </tr>
+        <tr>
+          <td><strong>आबंध वियोजन (\(\Delta_b H^\circ\))</strong></td>
+          <td>गैसीय अवस्था में किसी विशिष्ट आबंध के \(1\,\mathrm{mol}\) को तोड़ने के लिए आवश्यक एन्थैल्पी। सदैव ऊष्माशोषी (\(\Delta_b H^\circ &gt; 0\))। बहुपरमाणुक अणुओं के लिए औसत आबंध एन्थैल्पी प्रयुक्त होती है।</td>
+        </tr>
+        <tr>
+          <td><strong>कणन (\(\Delta_a H^\circ\))</strong></td>
+          <td>किसी पदार्थ के \(1\,\mathrm{mol}\) को पूर्णतः गैसीय परमाणुओं में वियोजित करने के लिए आवश्यक एन्थैल्पी (जैसे \(\mathrm{CH_4(g)} \rightarrow \mathrm{C(g)} + 4\mathrm{H(g)}\))। सदैव धनात्मक।</td>
+        </tr>
+        <tr>
+          <td><strong>ऊर्ध्वपातन (\(\Delta_s H^\circ\))</strong></td>
+          <td>गलनांक से नीचे \(1\,\mathrm{mol}\) ठोस को सीधे गैस में परिवर्तित करने के लिए आवश्यक एन्थैल्पी। समान \(T\) पर \(\Delta_s H^\circ = \Delta_{\mathrm{fus}} H^\circ + \Delta_{\mathrm{vap}} H^\circ\), जहाँ \(\Delta_{\mathrm{fus}} H^\circ\) गलन एन्थैल्पी और \(\Delta_{\mathrm{vap}} H^\circ\) वाष्पन एन्थैल्पी है।</td>
+        </tr>
+        <tr>
+          <td><strong>प्रावस्था रूपांतरण</strong></td>
+          <td>ठोस \(\rightarrow\) द्रव (गलन), द्रव \(\rightarrow\) गैस (वाष्पन), या एक अपररूप से दूसरे में रूपांतरण (जैसे \(\mathrm{C(graphite)} \rightarrow \mathrm{C(diamond)}\)) में एन्थैल्पी परिवर्तन।</td>
+        </tr>
+        <tr>
+          <td><strong>आयनन (\(\Delta_i H^\circ\))</strong></td>
+          <td>\(1\,\mathrm{mol}\) विलगित गैसीय परमाणुओं (या आयनों) से \(1\,\mathrm{mol}\) इलेक्ट्रॉन निकालने के लिए आवश्यक एन्थैल्पी। सदैव धनात्मक।</td>
+        </tr>
+        <tr>
+          <td><strong>जलयोजन (\(\Delta_h H^\circ\))</strong></td>
+          <td>जब \(1\,\mathrm{mol}\) गैसीय आयन अनंत आधिक्य जल में जलयोजित होते हैं। सदैव ऊष्माक्षेपी (\(\Delta_h H^\circ &lt; 0\))।</td>
+        </tr>
+        <tr>
+          <td><strong>विलयन (\(\Delta_d H^\circ\))</strong></td>
+          <td>जब \(1\,\mathrm{mol}\) विलेय निर्दिष्ट (या अनंत) विलायक में घुलता है। आयनिक ठोसों के लिए: \(\Delta_d H^\circ = \Delta_l H^\circ + \Delta_h H^\circ\), जहाँ \(\Delta_l H^\circ\) जालक एन्थैल्पी है (\(1\,\mathrm{mol}\) आयनिक ठोस को गैसीय आयनों में पृथक करने की ऊर्जा, \(&gt; 0\))।</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="formula-box">
+      <p><strong>प्रमुख अभिक्रिया एन्थैल्पी संबंध:</strong> (यहाँ \(\text{R}\) अभिकारक, \(\text{P}\) उत्पाद और \(\nu\) रससमीकरणमितीय गुणांक हैं)</p>
+      \[ \Delta_r H^\circ = \sum \nu_i \Delta_f H^\circ(\text{P}) - \sum \nu_j \Delta_f H^\circ(\text{R}) \]
+      \[ \Delta_r H^\circ = \sum \nu_j \Delta_c H^\circ(\text{R}) - \sum \nu_i \Delta_c H^\circ(\text{P}) \]
+      \[ \Delta_r H^\circ \approx \sum \Delta_b H^\circ(\text{R}) - \sum \Delta_b H^\circ(\text{P}) \]
+      <p>ध्यान दें कि \(\Delta_f H^\circ\) वाला सूत्र (उत्पाद − अभिकारक) है, जबकि \(\Delta_c H^\circ\) और \(\Delta_b H^\circ\) वाले सूत्र (अभिकारक − उत्पाद) हैं!</p>
+    </div>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 680 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="विलयन एन्थैल्पी के लिए हेस का नियम चक्र">
+        <rect x="0" y="0" width="680" height="220" fill="#F8FAFC" rx="8"/>
+        <rect x="40" y="130" width="170" height="50" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" rx="6"/>
+        <text x="125" y="160" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">MX(s) + aq</text>
+
+        <rect x="255" y="25" width="170" height="50" fill="#FFFFFF" stroke="#1E293B" stroke-width="2" rx="6"/>
+        <text x="340" y="55" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">M+(g) + X-(g) + aq</text>
+
+        <rect x="470" y="130" width="170" height="50" fill="#F0FDFA" stroke="#0D9488" stroke-width="2" rx="6"/>
+        <text x="555" y="160" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">M+(aq) + X-(aq)</text>
+
+        <line x1="160" y1="130" x2="275" y2="75" stroke="#2563EB" stroke-width="2.5"/>
+        <polygon points="267,73 278,74 272,83" fill="#2563EB"/>
+        <text x="175" y="92" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">जालक एन्थैल्पी (&gt; 0)</text>
+
+        <line x1="405" y1="75" x2="520" y2="130" stroke="#0D9488" stroke-width="2.5"/>
+        <polygon points="512,132 523,131 517,122" fill="#0D9488"/>
+        <text x="480" y="92" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488">जलयोजन एन्थैल्पी (&lt; 0)</text>
+
+        <line x1="210" y1="155" x2="465" y2="155" stroke="#1E293B" stroke-width="2.5"/>
+        <polygon points="460,150 460,160 470,155" fill="#1E293B"/>
+        <text x="340" y="146" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">विलयन एन्थैल्पी</text>
+        <text x="340" y="176" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">विलयन = जालक + जलयोजन</text>
+      </svg>
+      <div class="diagram-caption">आयनिक ठोस MX(s) के विलयन के लिए हेस के नियम का अनुप्रयोग।</div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: SECOND LAW & SPONTANEITY -->
+  <h2 class="section-title">3. Second Law of Thermodynamics, Spontaneity &amp; Equilibrium / ऊष्मागतिकी का द्वितीय नियम, स्वतःप्रवर्तिता और साम्य</h2>
+
+  <!-- CONCEPT 7 (EN) -->
+  <section class="lang-block" data-tutorial-kind="concept" data-tutorial-id="concept-7" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-tag">English — Concept 7</span>
+    <h3>Spontaneity, \(\Delta S_u\), and Gibbs Energy Change (\(\Delta G\))</h3>
+    <p>A <strong>spontaneous process</strong> is an irreversible process that has a natural tendency to proceed in a given direction without continuous external driving work (e.g., heat flowing from hot to cold, or gas expanding into vacuum). Note that spontaneity tells us <em>whether</em> a process can occur, not <em>how fast</em> it occurs (kinetics).</p>
+    <div class="formula-box">
+      <p><strong>Second Law of Thermodynamics (Total Entropy Criterion):</strong> For any spontaneous process, the total entropy of the universe increases:</p>
+      \[ \Delta S_u = \Delta S_s + \Delta S_e &gt; 0 \]
+      <p>Here \(\Delta S_s\) is the entropy change of the system and \(\Delta S_e = -q_p / T = -\Delta H / T\) is the entropy change of the surroundings at constant \(T\) and \(P\). At equilibrium, \(\Delta S_u = 0\).</p>
+    </div>
+
+    <h4>Gibbs Free Energy (\(G\)) as a System Criterion</h4>
+    <p>To avoid calculating \(\Delta S_e\) every time, we define <strong>Gibbs energy</strong> \(G = H - TS\) (an extensive state function). At constant \(T\) and \(P\):</p>
+    \[ \Delta G = \Delta H - T\Delta S = -T \Delta S_u \]
+    <ul>
+      <li>\(\Delta G &lt; 0\): Spontaneous process (forward direction).</li>
+      <li>\(\Delta G = 0\): System is at equilibrium.</li>
+      <li>\(\Delta G &gt; 0\): Non-spontaneous in the forward direction (spontaneous in reverse).</li>
+    </ul>
+
+    <table>
+      <thead>
+        <tr>
+          <th>\(\Delta H\)</th>
+          <th>\(\Delta S\)</th>
+          <th>\(\Delta G = \Delta H - T\Delta S\)</th>
+          <th>Spontaneity Condition</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>\(&lt; 0\) (Exothermic)</td>
+          <td>\(&gt; 0\)</td>
+          <td>Always \(&lt; 0\)</td>
+          <td>Spontaneous at all temperatures</td>
+        </tr>
+        <tr>
+          <td>\(&gt; 0\) (Endothermic)</td>
+          <td>\(&lt; 0\)</td>
+          <td>Always \(&gt; 0\)</td>
+          <td>Non-spontaneous at all temperatures</td>
+        </tr>
+        <tr>
+          <td>\(&lt; 0\) (Exothermic)</td>
+          <td>\(&lt; 0\)</td>
+          <td>\(&lt; 0\) at low \(T\)</td>
+          <td>Spontaneous when \(T &lt; \Delta H / \Delta S\)</td>
+        </tr>
+        <tr>
+          <td>\(&gt; 0\) (Endothermic)</td>
+          <td>\(&gt; 0\)</td>
+          <td>\(&lt; 0\) at high \(T\)</td>
+          <td>Spontaneous when \(T &gt; \Delta H / \Delta S\)</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- CONCEPT 7 (HI) -->
+  <section class="lang-block" data-tutorial-kind="concept" data-tutorial-id="concept-7" data-tutorial-language="hindi" data-syllabus-items="3">
+    <span class="lang-tag">हिन्दी — अवधारणा 7</span>
+    <h3>स्वतःप्रवर्तिता, \(\Delta S_u\), और गिब्स ऊर्जा परिवर्तन (\(\Delta G\))</h3>
+    <p><strong>स्वतःप्रवर्तित प्रक्रम (Spontaneous Process)</strong> एक अनुत्क्रमणीय प्रक्रम है जिसमें निरंतर बाह्य कार्य के बिना किसी निश्चित दिशा में आगे बढ़ने की स्वाभाविक प्रवृत्ति होती है (उदा., गर्म से ठंडे पिंड की ओर ऊष्मा का प्रवाह, या निर्वात में गैस का प्रसार)। ध्यान दें कि स्वतःप्रवर्तिता केवल यह बताती है कि प्रक्रम <em>हो सकता है या नहीं</em>, न कि यह <em>कितनी तेजी से</em> होगा (बलगतिकी)।</p>
+    <div class="formula-box">
+      <p><strong>ऊष्मागतिकी का द्वितीय नियम (कुल एन्ट्रॉपी कसौटी):</strong> किसी भी स्वतःप्रवर्तित प्रक्रम के लिए ब्रह्मांड की कुल एन्ट्रॉपी बढ़ती है:</p>
+      \[ \Delta S_u = \Delta S_s + \Delta S_e &gt; 0 \]
+      <p>यहाँ \(\Delta S_s\) निकाय का एन्ट्रॉपी परिवर्तन है और स्थिर \(T\) तथा \(P\) पर \(\Delta S_e = -q_p / T = -\Delta H / T\) परिवेश का एन्ट्रॉपी परिवर्तन है। साम्यावस्था पर \(\Delta S_u = 0\) होता है।</p>
+    </div>
+
+    <h4>निकाय की कसौटी के रूप में गिब्स मुक्त ऊर्जा (\(G\))</h4>
+    <p>हर बार \(\Delta S_e\) की गणना से बचने के लिए हम <strong>गिब्स ऊर्जा</strong> \(G = H - TS\) (एक मात्रात्मक अवस्था फलन) परिभाषित करते हैं। स्थिर \(T\) और \(P\) पर:</p>
+    \[ \Delta G = \Delta H - T\Delta S = -T \Delta S_u \]
+    <ul>
+      <li>\(\Delta G &lt; 0\): स्वतःप्रवर्तित प्रक्रम (अग्र दिशा में)।</li>
+      <li>\(\Delta G = 0\): निकाय साम्यावस्था में है।</li>
+      <li>\(\Delta G &gt; 0\): अग्र दिशा में अस्वतःप्रवर्तित (प्रतीप दिशा में स्वतःप्रवर्तित)।</li>
+    </ul>
+
+    <table>
+      <thead>
+        <tr>
+          <th>\(\Delta H\)</th>
+          <th>\(\Delta S\)</th>
+          <th>\(\Delta G = \Delta H - T\Delta S\)</th>
+          <th>स्वतःप्रवर्तिता की शर्त</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>\(&lt; 0\) (ऊष्माक्षेपी)</td>
+          <td>\(&gt; 0\)</td>
+          <td>सदैव \(&lt; 0\)</td>
+          <td>सभी तापों पर स्वतःप्रवर्तित</td>
+        </tr>
+        <tr>
+          <td>\(&gt; 0\) (ऊष्माशोषी)</td>
+          <td>\(&lt; 0\)</td>
+          <td>सदैव \(&gt; 0\)</td>
+          <td>सभी तापों पर अस्वतःप्रवर्तित</td>
+        </tr>
+        <tr>
+          <td>\(&lt; 0\) (ऊष्माक्षेपी)</td>
+          <td>\(&lt; 0\)</td>
+          <td>निम्न \(T\) पर \(&lt; 0\)</td>
+          <td>\(T &lt; \Delta H / \Delta S\) होने पर स्वतःप्रवर्तित</td>
+        </tr>
+        <tr>
+          <td>\(&gt; 0\) (ऊष्माशोषी)</td>
+          <td>\(&gt; 0\)</td>
+          <td>उच्च \(T\) पर \(&lt; 0\)</td>
+          <td>\(T &gt; \Delta H / \Delta S\) होने पर स्वतःप्रवर्तित</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- CONCEPT 8 (EN) -->
+  <section class="lang-block" data-tutorial-kind="concept" data-tutorial-id="concept-8" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-tag">English — Concept 8</span>
+    <h3>Standard Gibbs Energy Change (\(\Delta_r G^\circ\)) and Equilibrium Constant (\(K\))</h3>
+    <p>For a reversible chemical reaction at temperature \(T\), the instantaneous reaction Gibbs energy change \(\Delta_r G\) is related to the standard Gibbs energy change \(\Delta_r G^\circ\) and the reaction quotient \(Q\) by:</p>
+    <div class="formula-box">
+      \[ \Delta_r G = \Delta_r G^\circ + RT \ln Q \]
+      <p>At chemical equilibrium, \(\Delta_r G = 0\) and \(Q = K\) (the thermodynamic equilibrium constant, \(K_p\) or \(K_c\)), giving:</p>
+      \[ \Delta_r G^\circ = -RT \ln K = -2.303\,RT \log_{10} K \]
+    </div>
+    <ul>
+      <li>If \(\Delta_r G^\circ &lt; 0\), then \(\ln K &gt; 0 \implies K &gt; 1\) (products are favored at equilibrium).</li>
+      <li>If \(\Delta_r G^\circ &gt; 0\), then \(\ln K &lt; 0 \implies K &lt; 1\) (reactants are favored at equilibrium).</li>
+      <li>If \(\Delta_r G^\circ = 0\), then \(K = 1\).</li>
+      <li>Also, \(\Delta_r G^\circ = \Delta_r H^\circ - T\Delta_r S^\circ\), and \(\Delta_r G^\circ\) represents the maximum useful non-expansion work obtainable from a process at constant \(T\) and \(P\) (\(\Delta G = w_{\mathrm{max,non-}PV}\)).</li>
+    </ul>
+  </section>
+
+  <!-- CONCEPT 8 (HI) -->
+  <section class="lang-block" data-tutorial-kind="concept" data-tutorial-id="concept-8" data-tutorial-language="hindi" data-syllabus-items="3">
+    <span class="lang-tag">हिन्दी — अवधारणा 8</span>
+    <h3>मानक गिब्स ऊर्जा परिवर्तन (\(\Delta_r G^\circ\)) और साम्य स्थिरांक (\(K\))</h3>
+    <p>ताप \(T\) पर किसी उत्क्रमणीय रासायनिक अभिक्रिया के लिए तात्क्षणिक अभिक्रिया गिब्स ऊर्जा परिवर्तन \(\Delta_r G\), मानक गिब्स ऊर्जा परिवर्तन \(\Delta_r G^\circ\) और अभिक्रिया भागफल \(Q\) से निम्न प्रकार संबद्ध होता है:</p>
+    <div class="formula-box">
+      \[ \Delta_r G = \Delta_r G^\circ + RT \ln Q \]
+      <p>रासायनिक साम्यावस्था पर \(\Delta_r G = 0\) तथा \(Q = K\) (ऊष्मागतिक साम्य स्थिरांक, \(K_p\) या \(K_c\)) होता है, जिससे प्राप्त होता है:</p>
+      \[ \Delta_r G^\circ = -RT \ln K = -2.303\,RT \log_{10} K \]
+    </div>
+    <ul>
+      <li>यदि \(\Delta_r G^\circ &lt; 0\), तो \(\ln K &gt; 0 \implies K &gt; 1\) (साम्य पर उत्पाद प्रमुख होते हैं)।</li>
+      <li>यदि \(\Delta_r G^\circ &gt; 0\), तो \(\ln K &lt; 0 \implies K &lt; 1\) (साम्य पर अभिकारक प्रमुख होते हैं)।</li>
+      <li>यदि \(\Delta_r G^\circ = 0\), तो \(K = 1\)।</li>
+      <li>साथ ही, \(\Delta_r G^\circ = \Delta_r H^\circ - T\Delta_r S^\circ\) होता है, तथा स्थिर \(T\) और \(P\) पर \(\Delta G\) किसी प्रक्रम से प्राप्त अधिकतम उपयोगी अ-प्रसार (non-\(PV\)) कार्य के बराबर होता है।</li>
+    </ul>
+  </section>
+
+  <!-- SECTION 4: WORKED EXAMPLES -->
+  <h2 class="section-title">4. Worked Examples / हल किए गए उदाहरण</h2>
+
+  <!-- EXAMPLE 1 (EN) -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-1" data-tutorial-language="english">
+    <span class="lang-tag">English — Worked Example 1</span>
+    <h3>Example 1: Identifying Intensive Properties and Calculating Isothermal Entropy Change</h3>
+    <p><strong>Problem:</strong> (a) Identify which of the following are intensive properties: molar heat capacity, enthalpy, density, and entropy. (b) Calculate the entropy change when \(2.0\,\mathrm{mol}\) of an ideal gas expands isothermally from \(10\,\mathrm{L}\) to \(40\,\mathrm{L}\) at \(300\,\mathrm{K}\). (Assume \(R = 8.314\,\mathrm{J\,K^{-1}\,mol^{-1}}\), \(\ln 2 = 0.693\).)</p>
+    <p><strong>Solution:</strong></p>
+    <p>(a) Enthalpy (\(H\)) and entropy (\(S\)) depend on the amount of substance, so they are <strong>extensive</strong>. Molar heat capacity (\(C_m = C/n\)) and density (\(\rho = m/V\)) are ratios of extensive properties, so they are <strong>intensive</strong>.</p>
+    <p>(b) For an isothermal process of an ideal gas, \(T_1 = T_2\), so \(\ln(T_2/T_1) = 0\). Using the entropy change formula:</p>
+    \[ \Delta S = n R \ln\left(\frac{V_2}{V_1}\right) = (2.0\,\mathrm{mol})(8.314\,\mathrm{J\,K^{-1}\,mol^{-1}})\ln\left(\frac{40}{10}\right) \]
+    \[ \Delta S = 16.628 \times \ln(4) = 16.628 \times 2 \times 0.693 = +23.05\,\mathrm{J\,K^{-1}} \]
+  </article>
+
+  <!-- EXAMPLE 1 (HI) -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-1" data-tutorial-language="hindi">
+    <span class="lang-tag">हिन्दी — हल किया गया उदाहरण 1</span>
+    <h3>उदाहरण 1: गहन गुणों की पहचान और समतापी एन्ट्रॉपी परिवर्तन की गणना</h3>
+    <p><strong>प्रश्न:</strong> (a) निम्नलिखित में से गहन गुणों की पहचान कीजिए: मोलर ऊष्मा धारिता, एन्थैल्पी, घनत्व और एन्ट्रॉपी। (b) \(300\,\mathrm{K}\) पर \(2.0\,\mathrm{mol}\) आदर्श गैस के \(10\,\mathrm{L}\) से \(40\,\mathrm{L}\) तक समतापी प्रसार में एन्ट्रॉपी परिवर्तन की गणना कीजिए। (मान लें \(R = 8.314\,\mathrm{J\,K^{-1}\,mol^{-1}}\), \(\ln 2 = 0.693\)।)</p>
+    <p><strong>हल:</strong></p>
+    <p>(a) एन्थैल्पी (\(H\)) और एन्ट्रॉपी (\(S\)) पदार्थ की मात्रा पर निर्भर करते हैं, अतः वे <strong>मात्रात्मक</strong> हैं। मोलर ऊष्मा धारिता (\(C_m = C/n\)) और घनत्व (\(\rho = m/V\)) दो मात्रात्मक गुणों के अनुपात हैं, अतः वे <strong>गहन</strong> हैं।</p>
+    <p>(b) आदर्श गैस के समतापी प्रक्रम के लिए \(T_1 = T_2\), अतः \(\ln(T_2/T_1) = 0\)। एन्ट्रॉपी परिवर्तन सूत्र से:</p>
+    \[ \Delta S = n R \ln\left(\frac{V_2}{V_1}\right) = (2.0\,\mathrm{mol})(8.314\,\mathrm{J\,K^{-1}\,mol^{-1}})\ln\left(\frac{40}{10}\right) \]
+    \[ \Delta S = 16.628 \times \ln(4) = 16.628 \times 2 \times 0.693 = +23.05\,\mathrm{J\,K^{-1}} \]
+  </article>
+
+  <!-- EXAMPLE 2 (EN) -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-2" data-tutorial-language="english">
+    <span class="lang-tag">English — Worked Example 2</span>
+    <h3>Example 2: Comparing Reversible and Irreversible Isothermal Expansion Work</h3>
+    <p><strong>Problem:</strong> \(2.0\,\mathrm{mol}\) of an ideal gas at \(300\,\mathrm{K}\) expands isothermally from \(10\,\mathrm{L}\) to \(20\,\mathrm{L}\). Calculate \(q\), \(w\), and \(\Delta U\) if the expansion is carried out (i) reversibly, and (ii) irreversibly against a constant external pressure of \(1.5\,\mathrm{bar}\). (Use \(R = 8.314\,\mathrm{J\,K^{-1}\,mol^{-1}}\), \(1\,\mathrm{L\,bar} = 100\,\mathrm{J}\), \(\ln 2 = 0.693\).)</p>
+    <p><strong>Solution:</strong></p>
+    <p>Since the process is isothermal for an ideal gas, \(\Delta U = 0\) in both cases, and by the First Law, \(q = -w\).</p>
+    <p><strong>(i) Reversible expansion:</strong></p>
+    \[ w_r = -nRT \ln\left(\frac{V_2}{V_1}\right) = -2.0 \times 8.314 \times 300 \times 0.693 = -3457.0\,\mathrm{J} \]
+    <p>Therefore, \(q_r = -w_r = +3457.0\,\mathrm{J}\) and \(\Delta U = 0\).</p>
+    <p><strong>(ii) Irreversible expansion against \(P_e = 1.5\,\mathrm{bar}\):</strong></p>
+    \[ w_i = -P_e(V_2 - V_1) = -1.5\,\mathrm{bar} \times (20 - 10)\,\mathrm{L} = -15.0\,\mathrm{L\,bar} = -1500\,\mathrm{J} \]
+    <p>Therefore, \(q_i = +1500\,\mathrm{J}\) and \(\Delta U = 0\). Notice that \(|w_r| &gt; |w_i|\).</p>
+  </article>
+
+  <!-- EXAMPLE 2 (HI) -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-2" data-tutorial-language="hindi">
+    <span class="lang-tag">हिन्दी — हल किया गया उदाहरण 2</span>
+    <h3>उदाहरण 2: उत्क्रमणीय और अनुत्क्रमणीय समतापी प्रसार कार्य की तुलना</h3>
+    <p><strong>प्रश्न:</strong> \(300\,\mathrm{K}\) पर \(2.0\,\mathrm{mol}\) आदर्श गैस का \(10\,\mathrm{L}\) से \(20\,\mathrm{L}\) तक समतापी प्रसार होता है। यदि प्रसार (i) उत्क्रमणीय रूप से, तथा (ii) \(1.5\,\mathrm{bar}\) के स्थिर बाह्य दाब के विरुद्ध अनुत्क्रमणीय रूप से किया जाए, तो दोनों स्थितियों में \(q\), \(w\) और \(\Delta U\) की गणना कीजिए। (\(R = 8.314\,\mathrm{J\,K^{-1}\,mol^{-1}}\), \(1\,\mathrm{L\,bar} = 100\,\mathrm{J}\), \(\ln 2 = 0.693\) उपयोग करें।)</p>
+    <p><strong>हल:</strong></p>
+    <p>चूँकि आदर्श गैस के लिए प्रक्रम समतापी है, अतः दोनों स्थितियों में \(\Delta U = 0\) होगा और प्रथम नियम से \(q = -w\) होगा।</p>
+    <p><strong>(i) उत्क्रमणीय प्रसार:</strong></p>
+    \[ w_r = -nRT \ln\left(\frac{V_2}{V_1}\right) = -2.0 \times 8.314 \times 300 \times 0.693 = -3457.0\,\mathrm{J} \]
+    <p>अतः \(q_r = -w_r = +3457.0\,\mathrm{J}\) तथा \(\Delta U = 0\)।</p>
+    <p><strong>(ii) \(P_e = 1.5\,\mathrm{bar}\) के विरुद्ध अनुत्क्रमणीय प्रसार:</strong></p>
+    \[ w_i = -P_e(V_2 - V_1) = -1.5\,\mathrm{bar} \times (20 - 10)\,\mathrm{L} = -15.0\,\mathrm{L\,bar} = -1500\,\mathrm{J} \]
+    <p>अतः \(q_i = +1500\,\mathrm{J}\) तथा \(\Delta U = 0\)। ध्यान दें कि \(|w_r| &gt; |w_i|\)।</p>
+  </article>
+
+  <!-- EXAMPLE 3 (EN) -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-3" data-tutorial-language="english">
+    <span class="lang-tag">English — Worked Example 3</span>
+    <h3>Example 3: Relating \(\Delta H\) and \(\Delta U\) from Bomb Calorimetry</h3>
+    <p><strong>Problem:</strong> The complete combustion of \(1\,\mathrm{mol}\) of ethane gas, \(\mathrm{C_2H_6(g)}\), in a bomb calorimeter at \(300\,\mathrm{K}\) releases \(1553.8\,\mathrm{kJ}\) of heat at constant volume. Calculate \(\Delta_c H\) for this reaction at \(300\,\mathrm{K}\). (Assume \(R = 8.314\,\mathrm{J\,K^{-1}\,mol^{-1}}\).)</p>
+    <p><strong>Solution:</strong></p>
+    <p>Write the balanced combustion equation with water in the liquid state at \(300\,\mathrm{K}\):</p>
+    \[ \mathrm{C_2H_6(g)} + \frac{7}{2}\mathrm{O_2(g)} \rightarrow 2\mathrm{CO_2(g)} + 3\mathrm{H_2O(l)} \]
+    <p>Since the bomb calorimeter operates at constant volume, \(\Delta U = q_V = -1553.8\,\mathrm{kJ\,mol^{-1}}\).</p>
+    <p>Compute \(\Delta n_g\) (gaseous products minus gaseous reactants):</p>
+    \[ \Delta n_g = 2 - \left(1 + \frac{7}{2}\right) = -2.5\,\mathrm{mol} \]
+    <p>Now apply \(\Delta H = \Delta U + \Delta n_g R T\):</p>
+    \[ \Delta H = -1553.8\,\mathrm{kJ\,mol^{-1}} + \frac{(-2.5)(8.314)(300)}{1000}\,\mathrm{kJ\,mol^{-1}} \]
+    \[ \Delta H = -1553.8 - 6.24 = -1560.04\,\mathrm{kJ\,mol^{-1}} \]
+  </article>
+
+  <!-- EXAMPLE 3 (HI) -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-3" data-tutorial-language="hindi">
+    <span class="lang-tag">हिन्दी — हल किया गया उदाहरण 3</span>
+    <h3>उदाहरण 3: बम कैलोरीमिति से \(\Delta H\) और \(\Delta U\) का संबंध</h3>
+    <p><strong>प्रश्न:</strong> \(300\,\mathrm{K}\) पर एक बम कैलोरीमीटर में \(1\,\mathrm{mol}\) एथेन गैस, \(\mathrm{C_2H_6(g)}\), के पूर्ण दहन से स्थिर आयतन पर \(1553.8\,\mathrm{kJ}\) ऊष्मा मुक्त होती है। \(300\,\mathrm{K}\) पर इस अभिक्रिया के लिए \(\Delta_c H\) की गणना कीजिए। (\(R = 8.314\,\mathrm{J\,K^{-1}\,mol^{-1}}\) मान लें।)</p>
+    <p><strong>हल:</strong></p>
+    <p>\(300\,\mathrm{K}\) पर द्रव अवस्था में जल के साथ संतुलित दहन समीकरण लिखिए:</p>
+    \[ \mathrm{C_2H_6(g)} + \frac{7}{2}\mathrm{O_2(g)} \rightarrow 2\mathrm{CO_2(g)} + 3\mathrm{H_2O(l)} \]
+    <p>चूँकि बम कैलोरीमीटर स्थिर आयतन पर कार्य करता है, \(\Delta U = q_V = -1553.8\,\mathrm{kJ\,mol^{-1}}\)।</p>
+    <p>\(\Delta n_g\) (गैसीय उत्पाद − गैसीय अभिकारक) की गणना कीजिए:</p>
+    \[ \Delta n_g = 2 - \left(1 + \frac{7}{2}\right) = -2.5\,\mathrm{mol} \]
+    <p>अब \(\Delta H = \Delta U + \Delta n_g R T\) लागू कीजिए:</p>
+    \[ \Delta H = -1553.8\,\mathrm{kJ\,mol^{-1}} + \frac{(-2.5)(8.314)(300)}{1000}\,\mathrm{kJ\,mol^{-1}} \]
+    \[ \Delta H = -1553.8 - 6.24 = -1560.04\,\mathrm{kJ\,mol^{-1}} \]
+  </article>
+
+  <!-- EXAMPLE 4 (EN) -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-4" data-tutorial-language="english">
+    <span class="lang-tag">English — Worked Example 4</span>
+    <h3>Example 4: Applying Hess's Law Using Standard Enthalpies of Combustion</h3>
+    <p><strong>Problem:</strong> At \(298\,\mathrm{K}\), the standard enthalpies of combustion of \(\mathrm{C(graphite)}\), \(\mathrm{H_2(g)}\), and \(\mathrm{CH_4(g)}\) are \(-393.5\,\mathrm{kJ\,mol^{-1}}\), \(-285.8\,\mathrm{kJ\,mol^{-1}}\), and \(-890.3\,\mathrm{kJ\,mol^{-1}}\), respectively. Calculate the standard enthalpy of formation \(\Delta_f H^\circ\) of \(\mathrm{CH_4(g)}\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>The target reaction for the formation of \(1\,\mathrm{mol}\) of \(\mathrm{CH_4(g)}\) is:</p>
+    \[ \mathrm{C(graphite)} + 2\mathrm{H_2(g)} \rightarrow \mathrm{CH_4(g)} \]
+    <p>Using \(\Delta_r H^\circ = \sum \nu_j \Delta_c H^\circ(\text{R}) - \sum \nu_i \Delta_c H^\circ(\text{P})\):</p>
+    \[ \Delta_f H^\circ(\mathrm{CH_4}) = \left[\Delta_c H^\circ(\mathrm{C}) + 2\Delta_c H^\circ(\mathrm{H_2})\right] - \left[\Delta_c H^\circ(\mathrm{CH_4})\right] \]
+    \[ \Delta_f H^\circ(\mathrm{CH_4}) = [-393.5 + 2(-285.8)] - (-890.3) = -965.1 + 890.3 = -74.8\,\mathrm{kJ\,mol^{-1}} \]
+  </article>
+
+  <!-- EXAMPLE 4 (HI) -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-4" data-tutorial-language="hindi">
+    <span class="lang-tag">हिन्दी — हल किया गया उदाहरण 4</span>
+    <h3>उदाहरण 4: मानक दहन एन्थैल्पी का उपयोग करके हेस के नियम का अनुप्रयोग</h3>
+    <p><strong>प्रश्न:</strong> \(298\,\mathrm{K}\) पर \(\mathrm{C(graphite)}\), \(\mathrm{H_2(g)}\) और \(\mathrm{CH_4(g)}\) की मानक दहन एन्थैल्पी क्रमशः \(-393.5\,\mathrm{kJ\,mol^{-1}}\), \(-285.8\,\mathrm{kJ\,mol^{-1}}\) और \(-890.3\,\mathrm{kJ\,mol^{-1}}\) हैं। \(\mathrm{CH_4(g)}\) की मानक संभवन एन्थैल्पी \(\Delta_f H^\circ\) की गणना कीजिए।</p>
+    <p><strong>हल:</strong></p>
+    <p>\(1\,\mathrm{mol}\) \(\mathrm{CH_4(g)}\) के संभवन की लक्षित अभिक्रिया है:</p>
+    \[ \mathrm{C(graphite)} + 2\mathrm{H_2(g)} \rightarrow \mathrm{CH_4(g)} \]
+    <p>\(\Delta_r H^\circ = \sum \nu_j \Delta_c H^\circ(\text{R}) - \sum \nu_i \Delta_c H^\circ(\text{P})\) का उपयोग करने पर:</p>
+    \[ \Delta_f H^\circ(\mathrm{CH_4}) = \left[\Delta_c H^\circ(\mathrm{C}) + 2\Delta_c H^\circ(\mathrm{H_2})\right] - \left[\Delta_c H^\circ(\mathrm{CH_4})\right] \]
+    \[ \Delta_f H^\circ(\mathrm{CH_4}) = [-393.5 + 2(-285.8)] - (-890.3) = -965.1 + 890.3 = -74.8\,\mathrm{kJ\,mol^{-1}} \]
+  </article>
+
+  <!-- EXAMPLE 5 (EN) -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-5" data-tutorial-language="english">
+    <span class="lang-tag">English — Worked Example 5</span>
+    <h3>Example 5: Reaction Enthalpy from Bond Dissociation Enthalpies</h3>
+    <p><strong>Problem:</strong> Calculate the enthalpy change for the gas-phase reaction \(\mathrm{H_2(g)} + \mathrm{Cl_2(g)} \rightarrow 2\mathrm{HCl(g)}\) given the bond dissociation enthalpies: \(\mathrm{H–H} = 436\,\mathrm{kJ\,mol^{-1}}\), \(\mathrm{Cl–Cl} = 242\,\mathrm{kJ\,mol^{-1}}\), and \(\mathrm{H–Cl} = 431\,\mathrm{kJ\,mol^{-1}}\). Also find \(\Delta_f H^\circ\) of \(\mathrm{HCl(g)}\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>Using \(\Delta_r H^\circ = \sum \Delta_b H^\circ(\text{R}) - \sum \Delta_b H^\circ(\text{P})\):</p>
+    \[ \Delta_r H^\circ = [436 + 242] - [2 \times 431] = 678 - 862 = -184\,\mathrm{kJ} \]
+    <p>Since this reaction forms \(2\,\mathrm{mol}\) of \(\mathrm{HCl(g)}\) from elements in their standard states, the standard enthalpy of formation per mole of \(\mathrm{HCl(g)}\) is:</p>
+    \[ \Delta_f H^\circ(\mathrm{HCl}) = \frac{-184}{2} = -92\,\mathrm{kJ\,mol^{-1}} \]
+  </article>
+
+  <!-- EXAMPLE 5 (HI) -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-5" data-tutorial-language="hindi">
+    <span class="lang-tag">हिन्दी — हल किया गया उदाहरण 5</span>
+    <h3>उदाहरण 5: आबंध वियोजन एन्थैल्पी से अभिक्रिया एन्थैल्पी की गणना</h3>
+    <p><strong>प्रश्न:</strong> गैसीय अभिक्रिया \(\mathrm{H_2(g)} + \mathrm{Cl_2(g)} \rightarrow 2\mathrm{HCl(g)}\) के लिए एन्थैल्पी परिवर्तन की गणना कीजिए, यदि आबंध वियोजन एन्थैल्पी क्रमशः \(\mathrm{H–H} = 436\,\mathrm{kJ\,mol^{-1}}\), \(\mathrm{Cl–Cl} = 242\,\mathrm{kJ\,mol^{-1}}\) तथा \(\mathrm{H–Cl} = 431\,\mathrm{kJ\,mol^{-1}}\) हैं। \(\mathrm{HCl(g)}\) की \(\Delta_f H^\circ\) भी ज्ञात कीजिए।</p>
+    <p><strong>हल:</strong></p>
+    <p>\(\Delta_r H^\circ = \sum \Delta_b H^\circ(\text{R}) - \sum \Delta_b H^\circ(\text{P})\) का उपयोग करने पर:</p>
+    \[ \Delta_r H^\circ = [436 + 242] - [2 \times 431] = 678 - 862 = -184\,\mathrm{kJ} \]
+    <p>चूँकि यह अभिक्रिया मानक अवस्थाओं में तत्वों से \(2\,\mathrm{mol}\) \(\mathrm{HCl(g)}\) बनाती है, इसलिए \(\mathrm{HCl(g)}\) की प्रति मोल मानक संभवन एन्थैल्पी होगी:</p>
+    \[ \Delta_f H^\circ(\mathrm{HCl}) = \frac{-184}{2} = -92\,\mathrm{kJ\,mol^{-1}} \]
+  </article>
+
+  <!-- EXAMPLE 6 (EN) -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-6" data-tutorial-language="english">
+    <span class="lang-tag">English — Worked Example 6</span>
+    <h3>Example 6: Spontaneity Temperature Threshold and Equilibrium Constant</h3>
+    <p><strong>Problem:</strong> For the decomposition \(\mathrm{CaCO_3(s)} \rightarrow \mathrm{CaO(s)} + \mathrm{CO_2(g)}\), assume \(\Delta_r H^\circ = +178.0\,\mathrm{kJ\,mol^{-1}}\) and \(\Delta_r S^\circ = +160.4\,\mathrm{J\,K^{-1}\,mol^{-1}}\) are temperature-independent. (a) Above what temperature does the reaction become spontaneous under standard conditions? (b) Calculate \(\Delta_r G^\circ\) and \(\log_{10} K_p\) at \(1200\,\mathrm{K}\). (Use \(R = 8.314\,\mathrm{J\,K^{-1}\,mol^{-1}}\).)</p>
+    <p><strong>Solution:</strong></p>
+    <p>(a) Since \(\Delta_r H^\circ &gt; 0\) and \(\Delta_r S^\circ &gt; 0\), the reaction is spontaneous (\(\Delta_r G^\circ &lt; 0\)) when \(T &gt; \Delta_r H^\circ / \Delta_r S^\circ\):</p>
+    \[ T_{\mathrm{eq}} = \frac{178.0 \times 1000\,\mathrm{J\,mol^{-1}}}{160.4\,\mathrm{J\,K^{-1}\,mol^{-1}}} = 1109.7\,\mathrm{K} \]
+    <p>Thus, it is spontaneous above \(1109.7\,\mathrm{K}\).</p>
+    <p>(b) At \(T = 1200\,\mathrm{K}\):</p>
+    \[ \Delta_r G^\circ = 178.0 - 1200 \times 0.1604 = 178.0 - 192.48 = -14.48\,\mathrm{kJ\,mol^{-1}} \]
+    <p>Using \(\Delta_r G^\circ = -2.303\,RT \log_{10} K_p\):</p>
+    \[ \log_{10} K_p = \frac{-\Delta_r G^\circ}{2.303\,RT} = \frac{14480}{2.303 \times 8.314 \times 1200} = \frac{14480}{22976.6} \approx +0.63 \]
+  </article>
+
+  <!-- EXAMPLE 6 (HI) -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-6" data-tutorial-language="hindi">
+    <span class="lang-tag">हिन्दी — हल किया गया उदाहरण 6</span>
+    <h3>उदाहरण 6: स्वतःप्रवर्तिता का ताप देहली मान और साम्य स्थिरांक</h3>
+    <p><strong>प्रश्न:</strong> अपघटन \(\mathrm{CaCO_3(s)} \rightarrow \mathrm{CaO(s)} + \mathrm{CO_2(g)}\) के लिए मान लें कि \(\Delta_r H^\circ = +178.0\,\mathrm{kJ\,mol^{-1}}\) और \(\Delta_r S^\circ = +160.4\,\mathrm{J\,K^{-1}\,mol^{-1}}\) ताप-स्वतंत्र हैं। (a) मानक परिस्थितियों में किस ताप से ऊपर अभिक्रिया स्वतःप्रवर्तित हो जाएगी? (b) \(1200\,\mathrm{K}\) पर \(\Delta_r G^\circ\) और \(\log_{10} K_p\) की गणना कीजिए। (\(R = 8.314\,\mathrm{J\,K^{-1}\,mol^{-1}}\) मान लें।)</p>
+    <p><strong>हल:</strong></p>
+    <p>(a) चूँकि \(\Delta_r H^\circ &gt; 0\) और \(\Delta_r S^\circ &gt; 0\), अभिक्रिया तब स्वतःप्रवर्तित (\(\Delta_r G^\circ &lt; 0\)) होगी जब \(T &gt; \Delta_r H^\circ / \Delta_r S^\circ\):</p>
+    \[ T_{\mathrm{eq}} = \frac{178.0 \times 1000\,\mathrm{J\,mol^{-1}}}{160.4\,\mathrm{J\,K^{-1}\,mol^{-1}}} = 1109.7\,\mathrm{K} \]
+    <p>अतः यह \(1109.7\,\mathrm{K}\) से ऊपर स्वतःप्रवर्तित है।</p>
+    <p>(b) \(T = 1200\,\mathrm{K}\) पर:</p>
+    \[ \Delta_r G^\circ = 178.0 - 1200 \times 0.1604 = 178.0 - 192.48 = -14.48\,\mathrm{kJ\,mol^{-1}} \]
+    <p>\(\Delta_r G^\circ = -2.303\,RT \log_{10} K_p\) का उपयोग करने पर:</p>
+    \[ \log_{10} K_p = \frac{-\Delta_r G^\circ}{2.303\,RT} = \frac{14480}{2.303 \times 8.314 \times 1200} = \frac{14480}{22976.6} \approx +0.63 \]
+  </article>
+
+  <!-- SECTION 5: PRACTICE QUESTIONS -->
+  <h2 class="section-title">5. JEE Main Practice Questions / JEE Main अभ्यास प्रश्न</h2>
+
+  <!-- Q1 (EN) -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-1" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-tag">English — Practice Question 1</span>
+    <div class="q-meta">Single-Correct MCQ | Difficulty: Easy</div>
+    <p>Which of the following sets consists <em>only</em> of intensive state functions?</p>
+    <ol class="options-list">
+      <li>(A) Enthalpy, density, temperature</li>
+      <li>(B) Pressure, molar heat capacity, refractive index</li>
+      <li>(C) Entropy, volume, specific heat capacity</li>
+      <li>(D) Gibbs energy, work, molar volume</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) Pressure, molar heat capacity, refractive index</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Pressure, molar heat capacity (\(C_m = C/n\)), and refractive index are all independent of system size (intensive) and depend only on the state of the system (state functions). Enthalpy, entropy, volume, and Gibbs energy are extensive; work is a path function.
+    </div>
+  </article>
+
+  <!-- Q1 (HI) -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-1" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-tag">हिन्दी — अभ्यास प्रश्न 1</span>
+    <div class="q-meta">एकल-सही बहुविकल्पीय | कठिनाई: सरल</div>
+    <p>निम्नलिखित में से किस समूह में <em>केवल</em> गहन अवस्था फलन सम्मिलित हैं?</p>
+    <ol class="options-list">
+      <li>(A) एन्थैल्पी, घनत्व, ताप</li>
+      <li>(B) दाब, मोलर ऊष्मा धारिता, अपवर्तनांक</li>
+      <li>(C) एन्ट्रॉपी, आयतन, विशिष्ट ऊष्मा धारिता</li>
+      <li>(D) गिब्स ऊर्जा, कार्य, मोलर आयतन</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) दाब, मोलर ऊष्मा धारिता, अपवर्तनांक</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> दाब, मोलर ऊष्मा धारिता (\(C_m = C/n\)) और अपवर्तनांक सभी निकाय के आकार से स्वतंत्र (गहन) हैं और केवल निकाय की अवस्था पर निर्भर करते हैं (अवस्था फलन)। एन्थैल्पी, एन्ट्रॉपी, आयतन और गिब्स ऊर्जा मात्रात्मक गुण हैं; कार्य एक पथ फलन है।
+    </div>
+  </article>
+
+  <!-- Q2 (EN) -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-2" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-tag">English — Practice Question 2</span>
+    <div class="q-meta">Single-Correct MCQ | Difficulty: Medium</div>
+    <p>An ideal gas undergoes a reversible adiabatic expansion from volume \(V_1\) to \(V_2\). Which statement regarding the entropy change of the gas (\(\Delta S_s\)) and temperature change (\(\Delta T\)) is correct?</p>
+    <ol class="options-list">
+      <li>(A) \(\Delta S_s &gt; 0\) and \(\Delta T &lt; 0\)</li>
+      <li>(B) \(\Delta S_s = 0\) and \(\Delta T &lt; 0\)</li>
+      <li>(C) \(\Delta S_s = 0\) and \(\Delta T = 0\)</li>
+      <li>(D) \(\Delta S_s &lt; 0\) and \(\Delta T &gt; 0\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\Delta S_s = 0\) and \(\Delta T &lt; 0\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> For a reversible adiabatic process, \(dq_r = 0\), so \(\Delta S_s = \int dq_r / T = 0\) (isentropic). Since the gas expands against external pressure, \(w &lt; 0\) and \(q = 0\), hence \(\Delta U = n C_{V,m} \Delta T = w &lt; 0\), meaning \(\Delta T &lt; 0\) (cooling occurs).
+    </div>
+  </article>
+
+  <!-- Q2 (HI) -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-2" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-tag">हिन्दी — अभ्यास प्रश्न 2</span>
+    <div class="q-meta">एकल-सही बहुविकल्पीय | कठिनाई: मध्यम</div>
+    <p>एक आदर्श गैस का आयतन \(V_1\) से \(V_2\) तक उत्क्रमणीय रुद्धोष्म प्रसार होता है। गैस के एन्ट्रॉपी परिवर्तन (\(\Delta S_s\)) और ताप परिवर्तन (\(\Delta T\)) के संबंध में कौन-सा कथन सही है?</p>
+    <ol class="options-list">
+      <li>(A) \(\Delta S_s &gt; 0\) और \(\Delta T &lt; 0\)</li>
+      <li>(B) \(\Delta S_s = 0\) और \(\Delta T &lt; 0\)</li>
+      <li>(C) \(\Delta S_s = 0\) और \(\Delta T = 0\)</li>
+      <li>(D) \(\Delta S_s &lt; 0\) और \(\Delta T &gt; 0\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(\Delta S_s = 0\) और \(\Delta T &lt; 0\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> उत्क्रमणीय रुद्धोष्म प्रक्रम के लिए \(dq_r = 0\), अतः \(\Delta S_s = \int dq_r / T = 0\) (समएन्ट्रॉपिक)। चूँकि गैस बाह्य दाब के विरुद्ध प्रसारित होती है, \(w &lt; 0\) और \(q = 0\), अतः \(\Delta U = n C_{V,m} \Delta T = w &lt; 0\), जिसका अर्थ है \(\Delta T &lt; 0\) (शीतलन होता है)।
+    </div>
+  </article>
+
+  <!-- Q3 (EN) -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-3" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-tag">English — Practice Question 3</span>
+    <div class="q-meta">Single-Correct MCQ | Difficulty: Medium</div>
+    <p>The enthalpy of vaporization of a liquid at its normal boiling point of \(373\,\mathrm{K}\) is \(40.66\,\mathrm{kJ\,mol^{-1}}\). What is the entropy change (in \(\mathrm{J\,K^{-1}}\)) when \(2.0\,\mathrm{mol}\) of this liquid vaporizes reversibly at \(373\,\mathrm{K}\)?</p>
+    <ol class="options-list">
+      <li>(A) \(109.0\)</li>
+      <li>(B) \(218.0\)</li>
+      <li>(C) \(-218.0\)</li>
+      <li>(D) \(436.0\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(218.0\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> For \(2.0\,\mathrm{mol}\), total enthalpy absorbed is \(q_r = 2.0 \times 40.66\,\mathrm{kJ} = 81320\,\mathrm{J}\). At constant \(T = 373\,\mathrm{K}\):
+      \[ \Delta S = \frac{q_r}{T} = \frac{81320\,\mathrm{J}}{373\,\mathrm{K}} = +218.0\,\mathrm{J\,K^{-1}} \]
+    </div>
+  </article>
+
+  <!-- Q3 (HI) -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-3" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-tag">हिन्दी — अभ्यास प्रश्न 3</span>
+    <div class="q-meta">एकल-सही बहुविकल्पीय | कठिनाई: मध्यम</div>
+    <p>एक द्रव के सामान्य क्वथनांक \(373\,\mathrm{K}\) पर वाष्पन की एन्थैल्पी \(40.66\,\mathrm{kJ\,mol^{-1}}\) है। \(373\,\mathrm{K}\) पर इस द्रव के \(2.0\,\mathrm{mol}\) के उत्क्रमणीय वाष्पन पर एन्ट्रॉपी परिवर्तन (\(\mathrm{J\,K^{-1}}\) में) क्या होगा?</p>
+    <ol class="options-list">
+      <li>(A) \(109.0\)</li>
+      <li>(B) \(218.0\)</li>
+      <li>(C) \(-218.0\)</li>
+      <li>(D) \(436.0\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(218.0\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> \(2.0\,\mathrm{mol}\) के लिए अवशोषित कुल ऊष्मा \(q_r = 2.0 \times 40.66\,\mathrm{kJ} = 81320\,\mathrm{J}\)। स्थिर ताप \(T = 373\,\mathrm{K}\) पर:
+      \[ \Delta S = \frac{q_r}{T} = \frac{81320\,\mathrm{J}}{373\,\mathrm{K}} = +218.0\,\mathrm{J\,K^{-1}} \]
+    </div>
+  </article>
+
+  <!-- Q4 (EN) -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-4" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-tag">English — Practice Question 4</span>
+    <div class="q-meta">Single-Correct MCQ | Difficulty: Easy</div>
+    <p>A gas absorbs \(250\,\mathrm{J}\) of heat and expands against an external pressure, doing \(110\,\mathrm{J}\) of work on the surroundings. What is the change in internal energy (\(\Delta U\)) of the gas?</p>
+    <ol class="options-list">
+      <li>(A) \(+360\,\mathrm{J}\)</li>
+      <li>(B) \(+140\,\mathrm{J}\)</li>
+      <li>(C) \(-140\,\mathrm{J}\)</li>
+      <li>(D) \(-360\,\mathrm{J}\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(+140\,\mathrm{J}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> By IUPAC sign convention, heat absorbed by the system is \(q = +250\,\mathrm{J}\), and work done <em>by</em> the system is \(w = -110\,\mathrm{J}\). From the First Law:
+      \[ \Delta U = q + w = +250 + (-110) = +140\,\mathrm{J} \]
+    </div>
+  </article>
+
+  <!-- Q4 (HI) -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-4" data-tutorial-language="hindi" data-syllabus-items="2">
+    <span class="lang-tag">हिन्दी — अभ्यास प्रश्न 4</span>
+    <div class="q-meta">एकल-सही बहुविकल्पीय | कठिनाई: सरल</div>
+    <p>एक गैस \(250\,\mathrm{J}\) ऊष्मा अवशोषित करती है और बाह्य दाब के विरुद्ध प्रसारित होकर परिवेश पर \(110\,\mathrm{J}\) कार्य करती है। गैस की आंतरिक ऊर्जा में परिवर्तन (\(\Delta U\)) क्या है?</p>
+    <ol class="options-list">
+      <li>(A) \(+360\,\mathrm{J}\)</li>
+      <li>(B) \(+140\,\mathrm{J}\)</li>
+      <li>(C) \(-140\,\mathrm{J}\)</li>
+      <li>(D) \(-360\,\mathrm{J}\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(+140\,\mathrm{J}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> IUPAC चिह्न परिपाटी के अनुसार, निकाय द्वारा अवशोषित ऊष्मा \(q = +250\,\mathrm{J}\) और निकाय <em>द्वारा</em> किया गया कार्य \(w = -110\,\mathrm{J}\) है। प्रथम नियम से:
+      \[ \Delta U = q + w = +250 + (-110) = +140\,\mathrm{J} \]
+    </div>
+  </article>
+
+  <!-- Q5 (EN) -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-5" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-tag">English — Practice Question 5</span>
+    <div class="q-meta">Single-Correct MCQ | Difficulty: Medium</div>
+    <p>\(3.0\,\mathrm{mol}\) of an ideal gas at \(300\,\mathrm{K}\) expands isothermally and reversibly from \(2.0\,\mathrm{L}\) to \(6.0\,\mathrm{L}\). What is the heat absorbed by the gas? (Use \(R = 8.314\,\mathrm{J\,K^{-1}\,mol^{-1}}\), \(\ln 3 = 1.10\).)</p>
+    <ol class="options-list">
+      <li>(A) \(+8.23\,\mathrm{kJ}\)</li>
+      <li>(B) \(-8.23\,\mathrm{kJ}\)</li>
+      <li>(C) \(+2.74\,\mathrm{kJ}\)</li>
+      <li>(D) \(-2.74\,\mathrm{kJ}\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(+8.23\,\mathrm{kJ}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> For isothermal reversible expansion of an ideal gas, \(\Delta U = 0\), so \(q = -w_r\):
+      \[ q = +nRT \ln\left(\frac{V_2}{V_1}\right) = 3.0 \times 8.314 \times 300 \times 1.10 = 8230.9\,\mathrm{J} \approx +8.23\,\mathrm{kJ} \]
+    </div>
+  </article>
+
+  <!-- Q5 (HI) -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-5" data-tutorial-language="hindi" data-syllabus-items="2">
+    <span class="lang-tag">हिन्दी — अभ्यास प्रश्न 5</span>
+    <div class="q-meta">एकल-सही बहुविकल्पीय | कठिनाई: मध्यम</div>
+    <p>\(300\,\mathrm{K}\) पर \(3.0\,\mathrm{mol}\) आदर्श गैस का \(2.0\,\mathrm{L}\) से \(6.0\,\mathrm{L}\) तक समतापी एवं उत्क्रमणीय प्रसार होता है। गैस द्वारा अवशोषित ऊष्मा कितनी है? (\(R = 8.314\,\mathrm{J\,K^{-1}\,mol^{-1}}\), \(\ln 3 = 1.10\) उपयोग करें।)</p>
+    <ol class="options-list">
+      <li>(A) \(+8.23\,\mathrm{kJ}\)</li>
+      <li>(B) \(-8.23\,\mathrm{kJ}\)</li>
+      <li>(C) \(+2.74\,\mathrm{kJ}\)</li>
+      <li>(D) \(-2.74\,\mathrm{kJ}\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A) \(+8.23\,\mathrm{kJ}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> आदर्श गैस के समतापी उत्क्रमणीय प्रसार के लिए \(\Delta U = 0\), अतः \(q = -w_r\):
+      \[ q = +nRT \ln\left(\frac{V_2}{V_1}\right) = 3.0 \times 8.314 \times 300 \times 1.10 = 8230.9\,\mathrm{J} \approx +8.23\,\mathrm{kJ} \]
+    </div>
+  </article>
+
+  <!-- Q6 (EN) -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-6" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-tag">English — Practice Question 6</span>
+    <div class="q-meta">Numerical-Answer Question | Difficulty: Medium</div>
+    <p>\(2.0\,\mathrm{mol}\) of a monoatomic ideal gas (\(\gamma = 5/3\), \(C_{V,m} = 12.5\,\mathrm{J\,K^{-1}\,mol^{-1}}\)) at \(400\,\mathrm{K}\) expands adiabatically and reversibly from \(2.0\,\mathrm{L}\) to \(16.0\,\mathrm{L}\). Calculate the magnitude of work done by the gas in \(\mathrm{J}\) (nearest integer).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: 7500</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> For a reversible adiabatic process, \(T_1 V_1^{\gamma - 1} = T_2 V_2^{\gamma - 1}\) with \(\gamma - 1 = 2/3\):
+      \[ T_2 = 400 \left(\frac{2.0}{16.0}\right)^{2/3} = 400 \left(\frac{1}{8}\right)^{2/3} = \frac{400}{4} = 100\,\mathrm{K} \]
+      Since \(q = 0\), \(w = \Delta U = n C_{V,m}(T_2 - T_1) = 2.0 \times 12.5 \times (100 - 400) = -7500\,\mathrm{J}\). Magnitude is \(7500\,\mathrm{J}\).
+    </div>
+  </article>
+
+  <!-- Q6 (HI) -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-6" data-tutorial-language="hindi" data-syllabus-items="2">
+    <span class="lang-tag">हिन्दी — अभ्यास प्रश्न 6</span>
+    <div class="q-meta">संख्यात्मक-उत्तर प्रश्न | कठिनाई: मध्यम</div>
+    <p>\(400\,\mathrm{K}\) पर एक एकपरमाणुक आदर्श गैस (\(\gamma = 5/3\), \(C_{V,m} = 12.5\,\mathrm{J\,K^{-1}\,mol^{-1}}\)) के \(2.0\,\mathrm{mol}\) का \(2.0\,\mathrm{L}\) से \(16.0\,\mathrm{L}\) तक रुद्धोष्म एवं उत्क्रमणीय प्रसार होता है। गैस द्वारा किए गए कार्य का परिमाण \(\mathrm{J}\) में (निकटतम पूर्णांक तक) ज्ञात कीजिए।</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: 7500</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> उत्क्रमणीय रुद्धोष्म प्रक्रम के लिए \(T_1 V_1^{\gamma - 1} = T_2 V_2^{\gamma - 1}\), जहाँ \(\gamma - 1 = 2/3\):
+      \[ T_2 = 400 \left(\frac{2.0}{16.0}\right)^{2/3} = 400 \left(\frac{1}{8}\right)^{2/3} = \frac{400}{4} = 100\,\mathrm{K} \]
+      चूँकि \(q = 0\), \(w = \Delta U = n C_{V,m}(T_2 - T_1) = 2.0 \times 12.5 \times (100 - 400) = -7500\,\mathrm{J}\)। परिमाण \(7500\,\mathrm{J}\) है।
+    </div>
+  </article>
+
+  <!-- Q7 (EN) -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-7" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-tag">English — Practice Question 7</span>
+    <div class="q-meta">Single-Correct MCQ | Difficulty: Medium</div>
+    <p>For the reaction \(\mathrm{N_2(g)} + 3\mathrm{H_2(g)} \rightarrow 2\mathrm{NH_3(g)}\) at \(500\,\mathrm{K}\), what is the value of \(\Delta H - \Delta U\)? (Take \(R = 8.3\,\mathrm{J\,K^{-1}\,mol^{-1}}\).)</p>
+    <ol class="options-list">
+      <li>(A) \(+8.3\,\mathrm{kJ}\)</li>
+      <li>(B) \(-8.3\,\mathrm{kJ}\)</li>
+      <li>(C) \(-4.15\,\mathrm{kJ}\)</li>
+      <li>(D) \(+4.15\,\mathrm{kJ}\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(-8.3\,\mathrm{kJ}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Here \(\Delta n_g = 2 - (1 + 3) = -2\). Therefore:
+      \[ \Delta H - \Delta U = \Delta n_g R T = (-2)(8.3\,\mathrm{J\,K^{-1}\,mol^{-1}})(500\,\mathrm{K}) = -8300\,\mathrm{J} = -8.3\,\mathrm{kJ} \]
+    </div>
+  </article>
+
+  <!-- Q7 (HI) -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-7" data-tutorial-language="hindi" data-syllabus-items="2">
+    <span class="lang-tag">हिन्दी — अभ्यास प्रश्न 7</span>
+    <div class="q-meta">एकल-सही बहुविकल्पीय | कठिनाई: मध्यम</div>
+    <p>\(500\,\mathrm{K}\) पर अभिक्रिया \(\mathrm{N_2(g)} + 3\mathrm{H_2(g)} \rightarrow 2\mathrm{NH_3(g)}\) के लिए \(\Delta H - \Delta U\) का मान क्या है? (\(R = 8.3\,\mathrm{J\,K^{-1}\,mol^{-1}}\) लें।)</p>
+    <ol class="options-list">
+      <li>(A) \(+8.3\,\mathrm{kJ}\)</li>
+      <li>(B) \(-8.3\,\mathrm{kJ}\)</li>
+      <li>(C) \(-4.15\,\mathrm{kJ}\)</li>
+      <li>(D) \(+4.15\,\mathrm{kJ}\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(-8.3\,\mathrm{kJ}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> यहाँ \(\Delta n_g = 2 - (1 + 3) = -2\)। अतः:
+      \[ \Delta H - \Delta U = \Delta n_g R T = (-2)(8.3\,\mathrm{J\,K^{-1}\,mol^{-1}})(500\,\mathrm{K}) = -8300\,\mathrm{J} = -8.3\,\mathrm{kJ} \]
+    </div>
+  </article>
+
+  <!-- Q8 (EN) -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-8" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-tag">English — Practice Question 8</span>
+    <div class="q-meta">Single-Correct MCQ | Difficulty: Medium</div>
+    <p>An equimolar mixture consists of \(1\,\mathrm{mol}\) of \(\mathrm{He(g)}\) (monoatomic) and \(1\,\mathrm{mol}\) of \(\mathrm{O_2(g)}\) (diatomic) at \(300\,\mathrm{K}\). What is the ratio \(\gamma = C_{p,m} / C_{V,m}\) of this ideal gas mixture?</p>
+    <ol class="options-list">
+      <li>(A) \(1.33\)</li>
+      <li>(B) \(1.40\)</li>
+      <li>(C) \(1.50\)</li>
+      <li>(D) \(1.67\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(1.50\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> For \(\mathrm{He}\), \(C_{V,m} = \frac{3}{2}R\); for \(\mathrm{O_2}\), \(C_{V,m} = \frac{5}{2}R\). The molar heat capacity of the mixture at constant volume is:
+      \[ C_{V,m} = \frac{1(\frac{3}{2}R) + 1(\frac{5}{2}R)}{1 + 1} = 2R \]
+      By Mayer's relation, \(C_{p,m} = C_{V,m} + R = 3R\). Thus \(\gamma = 3R / 2R = 1.50\).
+    </div>
+  </article>
+
+  <!-- Q8 (HI) -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-8" data-tutorial-language="hindi" data-syllabus-items="2">
+    <span class="lang-tag">हिन्दी — अभ्यास प्रश्न 8</span>
+    <div class="q-meta">एकल-सही बहुविकल्पीय | कठिनाई: मध्यम</div>
+    <p>\(300\,\mathrm{K}\) पर एक सममोलर मिश्रण में \(1\,\mathrm{mol}\) \(\mathrm{He(g)}\) (एकपरमाणुक) और \(1\,\mathrm{mol}\) \(\mathrm{O_2(g)}\) (द्विपरमाणुक) उपस्थित हैं। इस आदर्श गैस मिश्रण के लिए अनुपात \(\gamma = C_{p,m} / C_{V,m}\) कितना होगा?</p>
+    <ol class="options-list">
+      <li>(A) \(1.33\)</li>
+      <li>(B) \(1.40\)</li>
+      <li>(C) \(1.50\)</li>
+      <li>(D) \(1.67\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (C) \(1.50\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> \(\mathrm{He}\) के लिए \(C_{V,m} = \frac{3}{2}R\) और \(\mathrm{O_2}\) के लिए \(C_{V,m} = \frac{5}{2}R\)। स्थिर आयतन पर मिश्रण की मोलर ऊष्मा धारिता:
+      \[ C_{V,m} = \frac{1(\frac{3}{2}R) + 1(\frac{5}{2}R)}{1 + 1} = 2R \]
+      मेयर के संबंध से \(C_{p,m} = C_{V,m} + R = 3R\)। अतः \(\gamma = 3R / 2R = 1.50\)।
+    </div>
+  </article>
+
+  <!-- Q9 (EN) -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-9" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-tag">English — Practice Question 9</span>
+    <div class="q-meta">Numerical-Answer Question | Difficulty: Medium</div>
+    <p>Given the standard enthalpies of combustion at \(298\,\mathrm{K}\): \(\mathrm{C_2H_4(g)} = -1411\,\mathrm{kJ\,mol^{-1}}\), \(\mathrm{H_2(g)} = -286\,\mathrm{kJ\,mol^{-1}}\), and \(\mathrm{C_2H_6(g)} = -1560\,\mathrm{kJ\,mol^{-1}}\). Calculate the magnitude of \(\Delta_r H^\circ\) (in \(\mathrm{kJ\,mol^{-1}}\)) for the hydrogenation \(\mathrm{C_2H_4(g)} + \mathrm{H_2(g)} \rightarrow \mathrm{C_2H_6(g)}\).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: 137</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Using \(\Delta_r H^\circ = \sum \nu_j \Delta_c H^\circ(\text{R}) - \sum \nu_i \Delta_c H^\circ(\text{P})\):
+      \[ \Delta_r H^\circ = [-1411 + (-286)] - (-1560) = -1697 + 1560 = -137\,\mathrm{kJ\,mol^{-1}} \]
+      The magnitude is \(137\,\mathrm{kJ\,mol^{-1}}\).
+    </div>
+  </article>
+
+  <!-- Q9 (HI) -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-9" data-tutorial-language="hindi" data-syllabus-items="2">
+    <span class="lang-tag">हिन्दी — अभ्यास प्रश्न 9</span>
+    <div class="q-meta">संख्यात्मक-उत्तर प्रश्न | कठिनाई: मध्यम</div>
+    <p>\(298\,\mathrm{K}\) पर मानक दहन एन्थैल्पी दी गई हैं: \(\mathrm{C_2H_4(g)} = -1411\,\mathrm{kJ\,mol^{-1}}\), \(\mathrm{H_2(g)} = -286\,\mathrm{kJ\,mol^{-1}}\), तथा \(\mathrm{C_2H_6(g)} = -1560\,\mathrm{kJ\,mol^{-1}}\)। हाइड्रोजनीकरण अभिक्रिया \(\mathrm{C_2H_4(g)} + \mathrm{H_2(g)} \rightarrow \mathrm{C_2H_6(g)}\) के लिए \(\Delta_r H^\circ\) का परिमाण (\(\mathrm{kJ\,mol^{-1}}\) में) ज्ञात कीजिए।</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: 137</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> \(\Delta_r H^\circ = \sum \nu_j \Delta_c H^\circ(\text{R}) - \sum \nu_i \Delta_c H^\circ(\text{P})\) का उपयोग करने पर:
+      \[ \Delta_r H^\circ = [-1411 + (-286)] - (-1560) = -1697 + 1560 = -137\,\mathrm{kJ\,mol^{-1}} \]
+      अतः परिमाण \(137\,\mathrm{kJ\,mol^{-1}}\) है।
+    </div>
+  </article>
+
+  <!-- Q10 (EN) -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-10" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-tag">English — Practice Question 10</span>
+    <div class="q-meta">Single-Correct MCQ | Difficulty: Hard</div>
+    <p>Estimate \(\Delta_r H^\circ\) for \(\mathrm{C_2H_4(g)} + \mathrm{H_2(g)} \rightarrow \mathrm{C_2H_6(g)}\) using the following average bond dissociation enthalpies (in \(\mathrm{kJ\,mol^{-1}}\)): \(\mathrm{C=C} = 614\), \(\mathrm{C–C} = 348\), \(\mathrm{C–H} = 413\), and \(\mathrm{H–H} = 436\).</p>
+    <ol class="options-list">
+      <li>(A) \(-124\,\mathrm{kJ\,mol^{-1}}\)</li>
+      <li>(B) \(+124\,\mathrm{kJ\,mol^{-1}}\)</li>
+      <li>(C) \(-248\,\mathrm{kJ\,mol^{-1}}\)</li>
+      <li>(D) \(-170\,\mathrm{kJ\,mol^{-1}}\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(-124\,\mathrm{kJ\,mol^{-1}}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Reactants contain \(4\) \(\mathrm{C–H}\) bonds, \(1\) \(\mathrm{C=C}\) bond, and \(1\) \(\mathrm{H–H}\) bond:
+      \[ \sum \Delta_b H^\circ(\text{R}) = 4(413) + 614 + 436 = 1652 + 1050 = 2702\,\mathrm{kJ} \]
+      Products contain \(6\) \(\mathrm{C–H}\) bonds and \(1\) \(\mathrm{C–C}\) bond:
+      \[ \sum \Delta_b H^\circ(\text{P}) = 6(413) + 348 = 2478 + 348 = 2826\,\mathrm{kJ} \]
+      Thus \(\Delta_r H^\circ = 2702 - 2826 = -124\,\mathrm{kJ\,mol^{-1}}\).
+    </div>
+  </article>
+
+  <!-- Q10 (HI) -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-10" data-tutorial-language="hindi" data-syllabus-items="2">
+    <span class="lang-tag">हिन्दी — अभ्यास प्रश्न 10</span>
+    <div class="q-meta">एकल-सही बहुविकल्पीय | कठिनाई: कठिन</div>
+    <p>निम्नलिखित औसत आबंध वियोजन एन्थैल्पी (\(\mathrm{kJ\,mol^{-1}}\) में) का उपयोग करके \(\mathrm{C_2H_4(g)} + \mathrm{H_2(g)} \rightarrow \mathrm{C_2H_6(g)}\) के लिए \(\Delta_r H^\circ\) का आकलन कीजिए: \(\mathrm{C=C} = 614\), \(\mathrm{C–C} = 348\), \(\mathrm{C–H} = 413\), तथा \(\mathrm{H–H} = 436\)।</p>
+    <ol class="options-list">
+      <li>(A) \(-124\,\mathrm{kJ\,mol^{-1}}\)</li>
+      <li>(B) \(+124\,\mathrm{kJ\,mol^{-1}}\)</li>
+      <li>(C) \(-248\,\mathrm{kJ\,mol^{-1}}\)</li>
+      <li>(D) \(-170\,\mathrm{kJ\,mol^{-1}}\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A) \(-124\,\mathrm{kJ\,mol^{-1}}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> अभिकारकों में \(4\) \(\mathrm{C–H}\) आबंध, \(1\) \(\mathrm{C=C}\) आबंध और \(1\) \(\mathrm{H–H}\) आबंध हैं:
+      \[ \sum \Delta_b H^\circ(\text{R}) = 4(413) + 614 + 436 = 1652 + 1050 = 2702\,\mathrm{kJ} \]
+      उत्पादों में \(6\) \(\mathrm{C–H}\) आबंध और \(1\) \(\mathrm{C–C}\) आबंध हैं:
+      \[ \sum \Delta_b H^\circ(\text{P}) = 6(413) + 348 = 2478 + 348 = 2826\,\mathrm{kJ} \]
+      अतः \(\Delta_r H^\circ = 2702 - 2826 = -124\,\mathrm{kJ\,mol^{-1}}\)।
+    </div>
+  </article>
+
+  <!-- Q11 (EN) -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-11" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-tag">English — Practice Question 11</span>
+    <div class="q-meta">Single-Correct MCQ | Difficulty: Medium</div>
+    <p>An ionic solid \(\mathrm{MX(s)}\) has a lattice enthalpy of \(+780\,\mathrm{kJ\,mol^{-1}}\) and an enthalpy of solution of \(+4\,\mathrm{kJ\,mol^{-1}}\). What is the enthalpy of hydration of \(\mathrm{M^+(g)}\) and \(\mathrm{X^-(g)}\) together, and which of the following enthalpy terms is <em>always</em> negative?</p>
+    <ol class="options-list">
+      <li>(A) \(-776\,\mathrm{kJ\,mol^{-1}}\); enthalpy of atomization</li>
+      <li>(B) \(-776\,\mathrm{kJ\,mol^{-1}}\); enthalpy of hydration</li>
+      <li>(C) \(-784\,\mathrm{kJ\,mol^{-1}}\); enthalpy of ionization</li>
+      <li>(D) \(+776\,\mathrm{kJ\,mol^{-1}}\); enthalpy of sublimation</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(-776\,\mathrm{kJ\,mol^{-1}}\); enthalpy of hydration</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Using \(\Delta_d H^\circ = \Delta_l H^\circ + \Delta_h H^\circ\):
+      \[ \Delta_h H^\circ = 4 - 780 = -776\,\mathrm{kJ\,mol^{-1}} \]
+      Enthalpies of atomization, ionization, and sublimation are always endothermic (\(&gt; 0\)), whereas enthalpy of hydration is always exothermic (\(&lt; 0\)).
+    </div>
+  </article>
+
+  <!-- Q11 (HI) -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-11" data-tutorial-language="hindi" data-syllabus-items="2">
+    <span class="lang-tag">हिन्दी — अभ्यास प्रश्न 11</span>
+    <div class="q-meta">एकल-सही बहुविकल्पीय | कठिनाई: मध्यम</div>
+    <p>एक आयनिक ठोस \(\mathrm{MX(s)}\) की जालक एन्थैल्पी \(+780\,\mathrm{kJ\,mol^{-1}}\) और विलयन एन्थैल्पी \(+4\,\mathrm{kJ\,mol^{-1}}\) है। \(\mathrm{M^+(g)}\) और \(\mathrm{X^-(g)}\) की संयुक्त जलयोजन एन्थैल्पी कितनी है, तथा निम्नलिखित में से कौन-सा एन्थैल्पी पद <em>सदैव</em> ऋणात्मक होता है?</p>
+    <ol class="options-list">
+      <li>(A) \(-776\,\mathrm{kJ\,mol^{-1}}\); कणन एन्थैल्पी</li>
+      <li>(B) \(-776\,\mathrm{kJ\,mol^{-1}}\); जलयोजन एन्थैल्पी</li>
+      <li>(C) \(-784\,\mathrm{kJ\,mol^{-1}}\); आयनन एन्थैल्पी</li>
+      <li>(D) \(+776\,\mathrm{kJ\,mol^{-1}}\); ऊर्ध्वपातन एन्थैल्पी</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(-776\,\mathrm{kJ\,mol^{-1}}\); जलयोजन एन्थैल्पी</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> \(\Delta_d H^\circ = \Delta_l H^\circ + \Delta_h H^\circ\) का उपयोग करने पर:
+      \[ \Delta_h H^\circ = 4 - 780 = -776\,\mathrm{kJ\,mol^{-1}} \]
+      कणन, आयनन और ऊर्ध्वपातन की एन्थैल्पी सदैव ऊष्माशोषी (\(&gt; 0\)) होती हैं, जबकि जलयोजन एन्थैल्पी सदैव ऊष्माक्षेपी (\(&lt; 0\)) होती है।
+    </div>
+  </article>
+
+  <!-- Q12 (EN) -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-12" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-tag">English — Practice Question 12</span>
+    <div class="q-meta">Single-Correct MCQ | Difficulty: Easy</div>
+    <p>A chemical reaction has \(\Delta H &lt; 0\) and \(\Delta S &lt; 0\). Under constant temperature and pressure, the reaction is spontaneous:</p>
+    <ol class="options-list">
+      <li>(A) At all temperatures</li>
+      <li>(B) Never, at any temperature</li>
+      <li>(C) Only at high temperatures where \(T &gt; \Delta H / \Delta S\)</li>
+      <li>(D) Only at low temperatures where \(T &lt; \Delta H / \Delta S\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (D) Only at low temperatures where \(T &lt; \Delta H / \Delta S\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Since \(\Delta G = \Delta H - T\Delta S\), when \(\Delta H &lt; 0\) and \(\Delta S &lt; 0\), the \(-T\Delta S\) term is positive. For \(\Delta G &lt; 0\), we need \(|\Delta H| &gt; |T\Delta S|\), which occurs at sufficiently low temperatures (\(T &lt; \Delta H / \Delta S\)).
+    </div>
+  </article>
+
+  <!-- Q12 (HI) -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-12" data-tutorial-language="hindi" data-syllabus-items="3">
+    <span class="lang-tag">हिन्दी — अभ्यास प्रश्न 12</span>
+    <div class="q-meta">एकल-सही बहुविकल्पीय | कठिनाई: सरल</div>
+    <p>किसी रासायनिक अभिक्रिया के लिए \(\Delta H &lt; 0\) और \(\Delta S &lt; 0\) है। स्थिर ताप और दाब पर, यह अभिक्रिया स्वतःप्रवर्तित होगी:</p>
+    <ol class="options-list">
+      <li>(A) सभी तापों पर</li>
+      <li>(B) किसी भी ताप पर कभी नहीं</li>
+      <li>(C) केवल उच्च तापों पर जहाँ \(T &gt; \Delta H / \Delta S\)</li>
+      <li>(D) केवल निम्न तापों पर जहाँ \(T &lt; \Delta H / \Delta S\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (D) केवल निम्न तापों पर जहाँ \(T &lt; \Delta H / \Delta S\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> चूँकि \(\Delta G = \Delta H - T\Delta S\), जब \(\Delta H &lt; 0\) और \(\Delta S &lt; 0\) हों, तो \(-T\Delta S\) पद धनात्मक होता है। \(\Delta G &lt; 0\) होने के लिए \(|\Delta H| &gt; |T\Delta S|\) होना आवश्यक है, जो पर्याप्त निम्न ताप (\(T &lt; \Delta H / \Delta S\)) पर प्राप्त होता है।
+    </div>
+  </article>
+
+  <!-- Q13 (EN) -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-13" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-tag">English — Practice Question 13</span>
+    <div class="q-meta">Single-Correct MCQ | Difficulty: Medium</div>
+    <p>For a process occurring at \(300\,\mathrm{K}\) and constant pressure, \(\Delta H = -50.0\,\mathrm{kJ}\) and \(\Delta S_s = -100\,\mathrm{J\,K^{-1}}\). What is the total entropy change of the universe (\(\Delta S_u\)), and is the process spontaneous?</p>
+    <ol class="options-list">
+      <li>(A) \(+66.7\,\mathrm{J\,K^{-1}}\); spontaneous</li>
+      <li>(B) \(-66.7\,\mathrm{J\,K^{-1}}\); non-spontaneous</li>
+      <li>(C) \(-266.7\,\mathrm{J\,K^{-1}}\); non-spontaneous</li>
+      <li>(D) \(+266.7\,\mathrm{J\,K^{-1}}\); spontaneous</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(+66.7\,\mathrm{J\,K^{-1}}\); spontaneous</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> The entropy change of the surroundings is:
+      \[ \Delta S_e = -\frac{\Delta H}{T} = -\frac{-50000\,\mathrm{J}}{300\,\mathrm{K}} = +166.7\,\mathrm{J\,K^{-1}} \]
+      Thus \(\Delta S_u = \Delta S_s + \Delta S_e = -100 + 166.7 = +66.7\,\mathrm{J\,K^{-1}} &gt; 0\), so the process is spontaneous.
+    </div>
+  </article>
+
+  <!-- Q13 (HI) -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-13" data-tutorial-language="hindi" data-syllabus-items="3">
+    <span class="lang-tag">हिन्दी — अभ्यास प्रश्न 13</span>
+    <div class="q-meta">एकल-सही बहुविकल्पीय | कठिनाई: मध्यम</div>
+    <p>\(300\,\mathrm{K}\) और स्थिर दाब पर होने वाले एक प्रक्रम के लिए \(\Delta H = -50.0\,\mathrm{kJ}\) तथा \(\Delta S_s = -100\,\mathrm{J\,K^{-1}}\) है। ब्रह्मांड का कुल एन्ट्रॉपी परिवर्तन (\(\Delta S_u\)) कितना है, और क्या प्रक्रम स्वतःप्रवर्तित है?</p>
+    <ol class="options-list">
+      <li>(A) \(+66.7\,\mathrm{J\,K^{-1}}\); स्वतःप्रवर्तित</li>
+      <li>(B) \(-66.7\,\mathrm{J\,K^{-1}}\); अस्वतःप्रवर्तित</li>
+      <li>(C) \(-266.7\,\mathrm{J\,K^{-1}}\); अस्वतःप्रवर्तित</li>
+      <li>(D) \(+266.7\,\mathrm{J\,K^{-1}}\); स्वतःप्रवर्तित</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A) \(+66.7\,\mathrm{J\,K^{-1}}\); स्वतःप्रवर्तित</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> परिवेश का एन्ट्रॉपी परिवर्तन:
+      \[ \Delta S_e = -\frac{\Delta H}{T} = -\frac{-50000\,\mathrm{J}}{300\,\mathrm{K}} = +166.7\,\mathrm{J\,K^{-1}} \]
+      अतः \(\Delta S_u = \Delta S_s + \Delta S_e = -100 + 166.7 = +66.7\,\mathrm{J\,K^{-1}} &gt; 0\), इसलिए प्रक्रम स्वतःप्रवर्तित है।
+    </div>
+  </article>
+
+  <!-- Q14 (EN) -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-14" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-tag">English — Practice Question 14</span>
+    <div class="q-meta">Numerical-Answer Question | Difficulty: Hard</div>
+    <p>For a reversible reaction at \(300\,\mathrm{K}\), \(\Delta_r G^\circ = -17.22\,\mathrm{kJ\,mol^{-1}}\). Calculate the equilibrium constant \(K\) (nearest integer). (Given \(2.303\,RT = 5.74\,\mathrm{kJ\,mol^{-1}}\) at \(300\,\mathrm{K}\)).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: 1000</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Using \(\Delta_r G^\circ = -2.303\,RT \log_{10} K\):
+      \[ \log_{10} K = \frac{-\Delta_r G^\circ}{2.303\,RT} = \frac{17.22}{5.74} = 3.0 \]
+      Therefore, \(K = 10^3 = 1000\).
+    </div>
+  </article>
+
+  <!-- Q14 (HI) -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-14" data-tutorial-language="hindi" data-syllabus-items="3">
+    <span class="lang-tag">हिन्दी — अभ्यास प्रश्न 14</span>
+    <div class="q-meta">संख्यात्मक-उत्तर प्रश्न | कठिनाई: कठिन</div>
+    <p>\(300\,\mathrm{K}\) पर एक उत्क्रमणीय अभिक्रिया के लिए \(\Delta_r G^\circ = -17.22\,\mathrm{kJ\,mol^{-1}}\) है। साम्य स्थिरांक \(K\) (निकटतम पूर्णांक तक) ज्ञात कीजिए। (\(300\,\mathrm{K}\) पर \(2.303\,RT = 5.74\,\mathrm{kJ\,mol^{-1}}\) दिया है।)</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: 1000</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> \(\Delta_r G^\circ = -2.303\,RT \log_{10} K\) का उपयोग करने पर:
+      \[ \log_{10} K = \frac{-\Delta_r G^\circ}{2.303\,RT} = \frac{17.22}{5.74} = 3.0 \]
+      अतः \(K = 10^3 = 1000\)।
+    </div>
+  </article>
+
+  <!-- Q15 (EN) -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-15" data-tutorial-language="english" data-syllabus-items="1,2,3">
+    <span class="lang-tag">English — Practice Question 15</span>
+    <div class="q-meta">Single-Correct MCQ | Difficulty: Hard</div>
+    <p>An ideal gas undergoes a free expansion into an evacuated vessel inside a thermally insulated (adiabatic) rigid container. Which set of thermodynamic quantities is completely accurate for this process?</p>
+    <ol class="options-list">
+      <li>(A) \(q = 0\), \(w = 0\), \(\Delta U = 0\), \(\Delta S_s &gt; 0\), \(\Delta G &lt; 0\)</li>
+      <li>(B) \(q = 0\), \(w &lt; 0\), \(\Delta U &lt; 0\), \(\Delta S_s = 0\), \(\Delta G = 0\)</li>
+      <li>(C) \(q &gt; 0\), \(w = 0\), \(\Delta U &gt; 0\), \(\Delta S_s &gt; 0\), \(\Delta G &lt; 0\)</li>
+      <li>(D) \(q = 0\), \(w = 0\), \(\Delta U = 0\), \(\Delta S_s = 0\), \(\Delta G = 0\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(q = 0\), \(w = 0\), \(\Delta U = 0\), \(\Delta S_s &gt; 0\), \(\Delta G &lt; 0\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Because the container is adiabatic, \(q = 0\). Because expansion is into vacuum (\(P_e = 0\)), \(w = 0\). By the First Law, \(\Delta U = q + w = 0\), so \(\Delta T = 0\) for an ideal gas (and \(\Delta H = 0\)). Since volume increases at constant \(T\), \(\Delta S_s = nR \ln(V_2/V_1) &gt; 0\). Consequently, \(\Delta G = \Delta H - T\Delta S_s = -T\Delta S_s &lt; 0\) (spontaneous irreversible process).
+    </div>
+  </article>
+
+  <!-- Q15 (HI) -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-15" data-tutorial-language="hindi" data-syllabus-items="1,2,3">
+    <span class="lang-tag">हिन्दी — अभ्यास प्रश्न 15</span>
+    <div class="q-meta">एकल-सही बहुविकल्पीय | कठिनाई: कठिन</div>
+    <p>एक ऊष्मारोधी (रुद्धोष्म) दृढ़ पात्र के भीतर एक निर्वातित बर्तन में एक आदर्श गैस का मुक्त प्रसार होता है। इस प्रक्रम के लिए ऊष्मागतिक राशियों का कौन-सा समूह पूर्णतः सटीक है?</p>
+    <ol class="options-list">
+      <li>(A) \(q = 0\), \(w = 0\), \(\Delta U = 0\), \(\Delta S_s &gt; 0\), \(\Delta G &lt; 0\)</li>
+      <li>(B) \(q = 0\), \(w &lt; 0\), \(\Delta U &lt; 0\), \(\Delta S_s = 0\), \(\Delta G = 0\)</li>
+      <li>(C) \(q &gt; 0\), \(w = 0\), \(\Delta U &gt; 0\), \(\Delta S_s &gt; 0\), \(\Delta G &lt; 0\)</li>
+      <li>(D) \(q = 0\), \(w = 0\), \(\Delta U = 0\), \(\Delta S_s = 0\), \(\Delta G = 0\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A) \(q = 0\), \(w = 0\), \(\Delta U = 0\), \(\Delta S_s &gt; 0\), \(\Delta G &lt; 0\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> चूँकि पात्र रुद्धोष्म है, \(q = 0\)। चूँकि प्रसार निर्वात में (\(P_e = 0\)) हो रहा है, \(w = 0\)। प्रथम नियम से \(\Delta U = q + w = 0\), अतः आदर्श गैस के लिए \(\Delta T = 0\) (और \(\Delta H = 0\))। स्थिर \(T\) पर आयतन बढ़ने से \(\Delta S_s = nR \ln(V_2/V_1) &gt; 0\)। फलतः \(\Delta G = \Delta H - T\Delta S_s = -T\Delta S_s &lt; 0\) (स्वतःप्रवर्तित अनुत्क्रमणीय प्रक्रम)।
+    </div>
+  </article>
+
+  <!-- SECTION 6: COMMON PITFALLS & REVISION RECAP -->
+  <h2 class="section-title">6. Common Pitfalls &amp; Revision Recap / सामान्य त्रुटियाँ और संक्षिप्त पुनरावृत्ति</h2>
+
+  <section class="lang-block" data-tutorial-language="english">
+    <span class="lang-tag">English — Pitfalls &amp; Recap</span>
+    <h3>Common JEE Main Pitfalls</h3>
+    <ul>
+      <li><strong>Sign of work:</strong> Always check IUPAC convention: expansion gives \(w &lt; 0\) and compression gives \(w &gt; 0\).</li>
+      <li><strong>Adiabatic \(\Delta U = 0\) trap:</strong> In free expansion into vacuum, \(q = 0\) and \(w = 0\), so \(\Delta T = 0\) and \(\Delta U = 0\). In adiabatic expansion against nonzero \(P_e\), \(w &lt; 0\), so \(\Delta U &lt; 0\) and temperature drops!</li>
+      <li><strong>\(\Delta n_g\) errors:</strong> Count <em>only gaseous</em> species when computing \(\Delta H = \Delta U + \Delta n_g RT\), and convert \(R\) to \(\mathrm{kJ}\) when \(\Delta U\) is in \(\mathrm{kJ}\).</li>
+      <li><strong>Hess's Law direction:</strong> \(\Delta_r H^\circ = \sum \Delta_f H^\circ(\text{P}) - \sum \Delta_f H^\circ(\text{R})\), whereas for combustion or bond enthalpies it is \(\text{R} - \text{P}\).</li>
+      <li><strong>Units in \(\Delta G = \Delta H - T\Delta S\):</strong> \(\Delta H\) is usually in \(\mathrm{kJ\,mol^{-1}}\) while \(\Delta S\) is in \(\mathrm{J\,K^{-1}\,mol^{-1}}\). Always match units before subtracting.</li>
+    </ul>
+  </section>
+
+  <section class="lang-block" data-tutorial-language="hindi">
+    <span class="lang-tag">हिन्दी — त्रुटियाँ और पुनरावृत्ति</span>
+    <h3>JEE Main में होने वाली सामान्य त्रुटियाँ</h3>
+    <ul>
+      <li><strong>कार्य का चिह्न:</strong> सदैव IUPAC परिपाटी की जाँच करें: प्रसार में \(w &lt; 0\) और संपीडन में \(w &gt; 0\) होता है।</li>
+      <li><strong>रुद्धोष्म \(\Delta U = 0\) का भ्रम:</strong> निर्वात में मुक्त प्रसार में \(q = 0\) और \(w = 0\), अतः \(\Delta T = 0\) और \(\Delta U = 0\)। अशून्य \(P_e\) के विरुद्ध रुद्धोष्म प्रसार में \(w &lt; 0\), अतः \(\Delta U &lt; 0\) और ताप गिरता है!</li>
+      <li><strong>\(\Delta n_g\) की त्रुटियाँ:</strong> \(\Delta H = \Delta U + \Delta n_g RT\) की गणना में <em>केवल गैसीय</em> स्पीशीज़ गिनें, तथा यदि \(\Delta U\) \(\mathrm{kJ}\) में हो तो \(R\) को \(\mathrm{kJ}\) में बदलें।</li>
+      <li><strong>हेस के नियम की दिशा:</strong> \(\Delta_r H^\circ = \sum \Delta_f H^\circ(\text{P}) - \sum \Delta_f H^\circ(\text{R})\), जबकि दहन या आबंध एन्थैल्पी के लिए यह \(\text{R} - \text{P}\) होता है।</li>
+      <li><strong>\(\Delta G = \Delta H - T\Delta S\) में मात्रक:</strong> \(\Delta H\) सामान्यतः \(\mathrm{kJ\,mol^{-1}}\) में और \(\Delta S\) \(\mathrm{J\,K^{-1}\,mol^{-1}}\) में होता है। घटाने से पहले मात्रक समान करें।</li>
+    </ul>
+  </section>
+
+  <!-- SECTION 7: SYLLABUS COVERAGE CHECKLIST -->
+  <h2 class="section-title">7. Syllabus Coverage Checklist / पाठ्यक्रम आच्छादन जाँच-सूची</h2>
+
+  <section class="lang-block" data-tutorial-language="english">
+    <span class="lang-tag">English — Coverage Checklist</span>
+    <table>
+      <thead>
+        <tr>
+          <th>Syllabus Concept</th>
+          <th>Teaching Section</th>
+          <th>Worked Examples &amp; Practice Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>System and surroundings</td><td>Concept 1</td><td>Q15</td></tr>
+        <tr><td>Extensive and intensive properties</td><td>Concept 2</td><td>Example 1, Q1</td></tr>
+        <tr><td>State functions</td><td>Concept 2</td><td>Q1, Q15</td></tr>
+        <tr><td>Entropy (\(S\))</td><td>Concept 3</td><td>Example 1, Q2, Q3, Q15</td></tr>
+        <tr><td>Types of processes</td><td>Concept 2</td><td>Example 2, Q2, Q5, Q6, Q15</td></tr>
+        <tr><td>Concept of work and heat</td><td>Concept 4</td><td>Example 2, Q4, Q5, Q6</td></tr>
+        <tr><td>Internal energy (\(U\)) and enthalpy (\(H\))</td><td>Concepts 4 &amp; 5</td><td>Example 3, Q4, Q7, Q15</td></tr>
+        <tr><td>Heat capacity and molar heat capacity</td><td>Concept 5</td><td>Q6, Q8</td></tr>
+        <tr><td>Hess's law of constant heat summation</td><td>Concept 6</td><td>Example 4, Q9</td></tr>
+        <tr><td>Enthalpies of bond dissociation &amp; atomization</td><td>Concept 6</td><td>Example 5, Q10, Q11</td></tr>
+        <tr><td>Enthalpies of combustion &amp; formation</td><td>Concept 6</td><td>Examples 3 &amp; 4, Q9</td></tr>
+        <tr><td>Enthalpies of sublimation &amp; phase transition</td><td>Concept 6</td><td>Q3, Q11</td></tr>
+        <tr><td>Enthalpies of hydration, ionization, &amp; solution</td><td>Concept 6</td><td>Q11</td></tr>
+        <tr><td>Spontaneity, \(\Delta S_u\), and \(\Delta G\) of system</td><td>Concept 7</td><td>Example 6, Q12, Q13, Q15</td></tr>
+        <tr><td>Standard Gibbs energy (\(\Delta G^\circ\)) &amp; equilibrium constant</td><td>Concept 8</td><td>Example 6, Q14</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="lang-block" data-tutorial-language="hindi">
+    <span class="lang-tag">हिन्दी — आच्छादन जाँच-सूची</span>
+    <table>
+      <thead>
+        <tr>
+          <th>पाठ्यक्रम अवधारणा</th>
+          <th>शिक्षण खंड</th>
+          <th>उदाहरण एवं अभ्यास प्रश्न</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>निकाय और परिवेश</td><td>अवधारणा 1</td><td>Q15</td></tr>
+        <tr><td>मात्रात्मक और गहन गुण</td><td>अवधारणा 2</td><td>उदाहरण 1, Q1</td></tr>
+        <tr><td>अवस्था फलन</td><td>अवधारणा 2</td><td>Q1, Q15</td></tr>
+        <tr><td>एन्ट्रॉपी (\(S\))</td><td>अवधारणा 3</td><td>उदाहरण 1, Q2, Q3, Q15</td></tr>
+        <tr><td>प्रक्रमों के प्रकार</td><td>अवधारणा 2</td><td>उदाहरण 2, Q2, Q5, Q6, Q15</td></tr>
+        <tr><td>कार्य और ऊष्मा की अवधारणा</td><td>अवधारणा 4</td><td>उदाहरण 2, Q4, Q5, Q6</td></tr>
+        <tr><td>आंतरिक ऊर्जा (\(U\)) और एन्थैल्पी (\(H\))</td><td>अवधारणा 4 व 5</td><td>उदाहरण 3, Q4, Q7, Q15</td></tr>
+        <tr><td>ऊष्मा धारिता और मोलर ऊष्मा धारिता</td><td>अवधारणा 5</td><td>Q6, Q8</td></tr>
+        <tr><td>हेस का स्थिर ऊष्मा योग नियम</td><td>अवधारणा 6</td><td>उदाहरण 4, Q9</td></tr>
+        <tr><td>आबंध वियोजन और कणन एन्थैल्पी</td><td>अवधारणा 6</td><td>उदाहरण 5, Q10, Q11</td></tr>
+        <tr><td>दहन और संभवन एन्थैल्पी</td><td>अवधारणा 6</td><td>उदाहरण 3 व 4, Q9</td></tr>
+        <tr><td>ऊर्ध्वपातन और प्रावस्था रूपांतरण एन्थैल्पी</td><td>अवधारणा 6</td><td>Q3, Q11</td></tr>
+        <tr><td>जलयोजन, आयनन और विलयन एन्थैल्पी</td><td>अवधारणा 6</td><td>Q11</td></tr>
+        <tr><td>स्वतःप्रवर्तिता, \(\Delta S_u\), और निकाय की \(\Delta G\)</td><td>अवधारणा 7</td><td>उदाहरण 6, Q12, Q13, Q15</td></tr>
+        <tr><td>मानक गिब्स ऊर्जा (\(\Delta G^\circ\)) और साम्य स्थिरांक</td><td>अवधारणा 8</td><td>उदाहरण 6, Q14</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+</div>
+</body>
+</html>

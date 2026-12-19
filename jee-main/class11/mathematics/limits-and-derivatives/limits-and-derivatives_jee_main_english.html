@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Limits and Derivatives — JEE Main Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'svg']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --ink: #1E293B;
+      --muted: #475569;
+      --accent: #2563EB;
+      --accent-soft: #EFF6FF;
+      --teal: #0D9488;
+      --teal-soft: #F0FDFA;
+      --amber: #B45309;
+      --amber-soft: #FFFBEB;
+      --border: #CBD5E1;
+      --bg: #FFFFFF;
+      --surface: #F8FAFC;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .page-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 28px 24px 48px 24px;
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 18px;
+      margin-bottom: 28px;
+    }
+
+    .badge-row {
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #BFDBFE;
+      border-radius: 4px;
+      padding: 2px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-right: 8px;
+    }
+
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 2rem;
+      line-height: 1.25;
+      color: #0F172A;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    h2 {
+      margin: 34px 0 14px 0;
+      font-size: 1.45rem;
+      line-height: 1.3;
+      color: #0F172A;
+      border-left: 4px solid var(--accent);
+      padding-left: 12px;
+    }
+
+    h3 {
+      margin: 20px 0 10px 0;
+      font-size: 1.15rem;
+      line-height: 1.35;
+      color: #1E293B;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .overview-box,
+    .concept-block,
+    .example-block,
+    .question-block,
+    .recap-box,
+    .checklist-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      max-width: 100%;
+    }
+
+    .overview-box {
+      background: var(--surface);
+    }
+
+    .concept-block {
+      border-top: 3px solid var(--accent);
+    }
+
+    .example-block {
+      border-left: 4px solid var(--teal);
+      background: #FCFFFE;
+    }
+
+    .question-block {
+      border-left: 4px solid var(--accent);
+    }
+
+    .formula-card {
+      background: var(--accent-soft);
+      border: 1px solid #BFDBFE;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      max-width: 100%;
+    }
+
+    .pitfall-card {
+      background: var(--amber-soft);
+      border: 1px solid #FDE68A;
+      border-left: 4px solid var(--amber);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      max-width: 100%;
+    }
+
+    .pitfall-title {
+      font-weight: 700;
+      color: #92400E;
+      margin-bottom: 4px;
+    }
+
+    .example-label {
+      display: inline-block;
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid #99F6E4;
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .q-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 10px 0 14px 0;
+    }
+
+    .options-list li {
+      padding: 4px 8px;
+      margin-bottom: 4px;
+      background: var(--surface);
+      border: 1px solid #E2E8F0;
+      border-radius: 4px;
+    }
+
+    .answer-box {
+      background: var(--teal-soft);
+      border: 1px solid #99F6E4;
+      border-radius: 5px;
+      padding: 8px 12px;
+      margin: 10px 0;
+      font-weight: 700;
+      color: #115E59;
+    }
+
+    .solution-box {
+      background: var(--surface);
+      border: 1px solid #E2E8F0;
+      border-radius: 5px;
+      padding: 12px 14px;
+      margin-top: 8px;
+    }
+
+    .figure-wrap {
+      margin: 18px 0;
+      padding: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .figure-wrap svg {
+      max-width: 100%;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .figure-caption {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.93rem;
+      table-layout: auto;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+
+    th {
+      background: var(--surface);
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    .math-display {
+      margin: 10px 0;
+      max-width: 100%;
+    }
+
+    mjx-container {
+      max-width: 100%;
+      white-space: normal;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    @media print {
+      body {
+        font-size: 10.5pt;
+        line-height: 1.5;
+        background: #FFFFFF;
+        color: #000000;
+      }
+
+      .page-container {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .concept-block,
+      .example-block,
+      .question-block,
+      .figure-wrap,
+      .formula-card,
+      .pitfall-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="page-container">
+    <header class="doc-header">
+      <div class="badge-row">
+        <span class="badge">JEE Main</span>
+        <span class="badge">Differential Calculus</span>
+      </div>
+      <h1>Limits and Derivatives</h1>
+      <p class="subtitle">Foundational theory, graphical intuition, differentiation rules, and exam-oriented practice for JEE Main.</p>
+    </header>
+
+    <section class="overview-box">
+      <h2>Exam Context and Learning Objectives</h2>
+      <p>Differential calculus begins with the behavior of real-valued functions, builds precision through the concept of limits, and culminates in rates of change via derivatives. In JEE Main, questions from this chapter routinely test domain-range interactions, piecewise continuity and differentiability, indeterminate limits, and multi-rule differentiation (including implicit, inverse, and second-order derivatives).</p>
+      <p>By working through this tutorial, you will be able to:</p>
+      <ul>
+        <li>Determine domains, ranges, compositions, and algebraic combinations of real-valued functions.</li>
+        <li>Analyze polynomial, rational, trigonometric, logarithmic, exponential, and simple piecewise/inverse functions along with their graphs.</li>
+        <li>Evaluate limits using algebraic manipulation, standard forms, the Squeeze Theorem, and L'Hôpital's Rule while respecting validity conditions.</li>
+        <li>Test continuity and differentiability at transition points using one-sided limits and one-sided derivatives.</li>
+        <li>Compute first- and second-order derivatives across sum, product, quotient, chain, implicit, parametric, and inverse function settings.</li>
+      </ul>
+    </section>
+
+    <h2>Detailed Theory and Concepts</h2>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-1" data-tutorial-language="english" data-syllabus-items="1">
+      <h3>1. Real-Valued Functions and Algebra of Functions</h3>
+      <p>A <strong>real-valued function</strong> \(f: D \to \mathbb{R}\) assigns to each input \(x\) in a non-empty subset \(D \subseteq \mathbb{R}\) (the <strong>domain</strong>) a unique real output \(f(x)\). The set of all possible outputs \(\{f(x) : x \in D\}\) is the <strong>range</strong> of \(f\). Geometrically, a curve in the \(xy\)-plane represents a function \(y = f(x)\) if and only if every vertical line \(x = c\) intersects the curve at most once (the vertical line test).</p>
+      <p>When a function is defined by a formula without an explicitly stated domain, its <strong>natural domain</strong> is the largest subset of \(\mathbb{R}\) for which the formula yields a real, finite value: denominators must be nonzero, expressions under even roots must be non-negative, and logarithmic arguments must be strictly positive.</p>
+
+      <div class="formula-card">
+        <strong>Algebra of Functions:</strong> Let \(f: D_f \to \mathbb{R}\) and \(g: D_g \to \mathbb{R}\) be two real-valued functions, and let \(c \in \mathbb{R}\).
+        <ul>
+          <li>Sum and difference: \((f \pm g)(x) = f(x) \pm g(x)\), with domain \(D_f \cap D_g\).</li>
+          <li>Scalar multiple: \((cf)(x) = c \cdot f(x)\), with domain \(D_f\).</li>
+          <li>Product: \((fg)(x) = f(x)g(x)\), with domain \(D_f \cap D_g\).</li>
+          <li>Quotient: \(\left(\frac{f}{g}\right)(x) = \frac{f(x)}{g(x)}\), with domain \((D_f \cap D_g) \setminus \{x \in D_g : g(x) = 0\}\).</li>
+        </ul>
+      </div>
+
+      <p><strong>Composition of Functions:</strong> Given \(f: D_f \to \mathbb{R}\) and \(g: D_g \to \mathbb{R}\), the composite function \((f \circ g)(x) = f(g(x))\) applies \(g\) first and then \(f\). Its domain is:</p>
+      <div class="math-display">\[D_{f \circ g} = \{x \in D_g : g(x) \in D_f\}\]</div>
+      <p>In general, composition is not commutative: \((f \circ g)(x) \neq (g \circ f)(x)\).</p>
+
+      <div class="pitfall-card">
+        <div class="pitfall-title">Common Pitfall: Premature Simplification</div>
+        Never cancel common factors before finding the domain. For example, \(h(x) = \frac{x^2 - 4}{x - 2}\) has domain \(\mathbb{R} \setminus \{2\}\), whereas \(k(x) = x + 2\) has domain \(\mathbb{R}\). They are equal everywhere except at \(x = 2\), where \(h(2)\) is undefined.
+      </div>
+    </section>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-2" data-tutorial-language="english" data-syllabus-items="2">
+      <h3>2. Polynomial, Rational, Trigonometric, Logarithmic, and Exponential Functions</h3>
+      <p>Exam problems frequently combine five core families of elementary functions. Understanding their domains, ranges, and monotonicity prevents subtle errors in limits and differentiation.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Function Family</th>
+            <th>Standard Form</th>
+            <th>Domain</th>
+            <th>Range &amp; Key Properties</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Polynomial</strong></td>
+            <td>\(P(x) = a_n x^n + \dots + a_1 x + a_0\) (\(a_n \neq 0\))</td>
+            <td>\(\mathbb{R}\)</td>
+            <td>Continuous and differentiable everywhere; odd-degree polynomials always have range \(\mathbb{R}\).</td>
+          </tr>
+          <tr>
+            <td><strong>Rational</strong></td>
+            <td>\(R(x) = \frac{P(x)}{Q(x)}\)</td>
+            <td>\(\mathbb{R} \setminus \{x : Q(x) = 0\}\)</td>
+            <td>Continuous and differentiable on its domain; zeros of \(Q(x)\) produce vertical asymptotes or removable holes.</td>
+          </tr>
+          <tr>
+            <td><strong>Trigonometric</strong></td>
+            <td>\(\sin x, \cos x, \tan x, \cot x, \sec x, \csc x\)</td>
+            <td>\(\mathbb{R}\) for \(\sin x, \cos x\); restricted where denominator is \(0\)</td>
+            <td>\(\sin x, \cos x \in [-1, 1]\) with period \(2\pi\); \(\tan x, \cot x \in \mathbb{R}\) with period \(\pi\).</td>
+          </tr>
+          <tr>
+            <td><strong>Exponential</strong></td>
+            <td>\(f(x) = a^x\) (\(a &gt; 0, a \neq 1\))</td>
+            <td>\(\mathbb{R}\)</td>
+            <td>Range \((0, \infty)\); strictly increasing if \(a &gt; 1\), strictly decreasing if \(0 &lt; a &lt; 1\). Natural base \(e \approx 2.718\).</td>
+          </tr>
+          <tr>
+            <td><strong>Logarithmic</strong></td>
+            <td>\(f(x) = \log_a x\) (\(a &gt; 0, a \neq 1\))</td>
+            <td>\((0, \infty)\)</td>
+            <td>Range \(\mathbb{R}\); strictly increasing if \(a &gt; 1\), strictly decreasing if \(0 &lt; a &lt; 1\). Natural log is \(\ln x = \log_e x\).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>Key logarithmic identities for calculus (valid for \(x, y &gt; 0\) and \(a, b &gt; 0\) with \(a, b \neq 1\)):</p>
+      <div class="math-display">\[\log_a(xy) = \log_a x + \log_a y, \qquad \log_a\!\left(\frac{x}{y}\right) = \log_a x - \log_a y, \qquad \log_a x = \frac{\ln x}{\ln a}\]</div>
+      <p>The change-of-base identity \(\log_a x = \frac{\ln x}{\ln a}\) is essential when differentiating logarithms with bases other than \(e\).</p>
+
+      <div class="figure-wrap">
+        <svg viewBox="0 0 640 240" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="640" height="240" fill="#F8FAFC" rx="6"/>
+          <!-- Panel 1: Exponential & Log -->
+          <line x1="30" y1="130" x2="290" y2="130" stroke="#94A3B8" stroke-width="1.5"/>
+          <line x1="140" y1="20" x2="140" y2="220" stroke="#94A3B8" stroke-width="1.5"/>
+          <text x="275" y="146" font-family="sans-serif" font-size="12" fill="#475569">x</text>
+          <text x="146" y="32" font-family="sans-serif" font-size="12" fill="#475569">y</text>
+          <!-- y = e^x -->
+          <path d="M 45 127 Q 105 124 140 95 T 195 25" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <circle cx="140" cy="95" r="3.5" fill="#2563EB"/>
+          <text x="198" y="36" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">y = eˣ</text>
+          <text x="108" y="92" font-family="sans-serif" font-size="11" fill="#1E293B">(0, 1)</text>
+          <!-- y = ln x -->
+          <path d="M 145 215 Q 152 150 175 130 T 275 88" fill="none" stroke="#0D9488" stroke-width="2.5"/>
+          <circle cx="175" cy="130" r="3.5" fill="#0D9488"/>
+          <text x="225" y="82" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488">y = ln x</text>
+          <text x="172" y="148" font-family="sans-serif" font-size="11" fill="#1E293B">(1, 0)</text>
+
+          <!-- Divider -->
+          <line x1="320" y1="15" x2="320" y2="225" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4,4"/>
+
+          <!-- Panel 2: sin x & cos x -->
+          <line x1="340" y1="120" x2="620" y2="120" stroke="#94A3B8" stroke-width="1.5"/>
+          <line x1="480" y1="20" x2="480" y2="220" stroke="#94A3B8" stroke-width="1.5"/>
+          <text x="605" y="136" font-family="sans-serif" font-size="12" fill="#475569">x</text>
+          <text x="486" y="32" font-family="sans-serif" font-size="12" fill="#475569">y</text>
+          <!-- y = sin x -->
+          <path d="M 355 120 Q 386 180 417 120 T 480 120 T 542 120 T 605 120" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <!-- y = cos x -->
+          <path d="M 355 60 Q 386 60 417 120 T 480 60 T 542 120 T 605 60" fill="none" stroke="#D97706" stroke-width="2" stroke-dasharray="5,3"/>
+          <text x="355" y="38" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">— y = sin x</text>
+          <text x="515" y="38" font-family="sans-serif" font-size="12" font-weight="bold" fill="#D97706">-- y = cos x</text>
+          <text x="456" y="64" font-family="sans-serif" font-size="11" fill="#1E293B">1</text>
+          <text x="452" y="182" font-family="sans-serif" font-size="11" fill="#1E293B">-1</text>
+        </svg>
+        <div class="figure-caption">Figure 1: Standard profiles of exponential, logarithmic, and trigonometric functions.</div>
+      </div>
+    </section>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-3" data-tutorial-language="english" data-syllabus-items="3">
+      <h3>3. Inverse Functions and Graphs of Simple Functions</h3>
+      <p>A function \(f: A \to B\) has an <strong>inverse function</strong> \(f^{-1}: B \to A\) if and only if \(f\) is a <strong>bijection</strong>—that is, both <strong>one-one (injective)</strong> (distinct inputs give distinct outputs: \(f(x_1) = f(x_2) \implies x_1 = x_2\)) and <strong>onto (surjective)</strong> (every \(y \in B\) equals \(f(x)\) for some \(x \in A\), so \(B\) is the range of \(f\)).</p>
+      <ul>
+        <li><strong>Horizontal Line Test:</strong> A function is one-one if no horizontal line intersects its graph more than once. Any strictly increasing or strictly decreasing continuous function on an interval is automatically one-one.</li>
+        <li><strong>Inverse Identities:</strong> \(f(f^{-1}(y)) = y\) for all \(y \in B\), and \(f^{-1}(f(x)) = x\) for all \(x \in A\).</li>
+        <li><strong>Graphical Symmetry:</strong> If \((a, b)\) lies on \(y = f(x)\), then \((b, a)\) lies on \(y = f^{-1}(x)\). Therefore, the graph of \(y = f^{-1}(x)\) is the reflection of the graph of \(y = f(x)\) across the line \(y = x\).</li>
+      </ul>
+
+      <div class="figure-wrap">
+        <svg viewBox="0 0 420 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="420" height="230" fill="#F8FAFC" rx="6"/>
+          <line x1="60" y1="185" x2="360" y2="185" stroke="#94A3B8" stroke-width="1.5"/>
+          <line x1="120" y1="20" x2="120" y2="210" stroke="#94A3B8" stroke-width="1.5"/>
+          <!-- y = x line -->
+          <line x1="90" y1="215" x2="290" y2="15" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5,4"/>
+          <text x="275" y="34" font-family="sans-serif" font-size="12" fill="#475569">y = x</text>
+          <!-- y = x^2 (x >= 0) -->
+          <path d="M 120 185 Q 165 185 205 60" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <text x="165" y="48" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">y = x² (x ≥ 0)</text>
+          <!-- y = sqrt(x) -->
+          <path d="M 120 185 Q 120 140 245 100" fill="none" stroke="#0D9488" stroke-width="2.5"/>
+          <text x="252" y="105" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488">y = √x</text>
+          <!-- Symmetric points (1,1) and (1/2, 1/4) vs (1/4, 1/2) -->
+          <circle cx="170" cy="135" r="3.5" fill="#1E293B"/>
+          <text x="176" y="148" font-family="sans-serif" font-size="11" fill="#1E293B">(1, 1)</text>
+        </svg>
+        <div class="figure-caption">Figure 2: Reflection symmetry of a function and its inverse about the line y = x.</div>
+      </div>
+
+      <p><strong>Graphs of Simple Functions and Transformations:</strong> Mastering basic building-block graphs allows rapid sketching and range/continuity analysis:</p>
+      <ul>
+        <li><strong>Modulus function:</strong> \(|x| = x\) for \(x \ge 0\) and \(-x\) for \(x &lt; 0\). V-shaped with vertex at \((0, 0)\); continuous everywhere, not differentiable at \(x = 0\).</li>
+        <li><strong>Greatest integer (floor) function:</strong> \(\lfloor x \rfloor\) is the largest integer \(\le x\). Step graph with jump discontinuities at every integer \(n \in \mathbb{Z}\).</li>
+        <li><strong>Fractional part function:</strong> \(\{x\} = x - \lfloor x \rfloor \in [0, 1)\), periodic with period \(1\) and jump discontinuities at every integer.</li>
+        <li><strong>Signum function:</strong> \(\mathrm{sgn}(x) = 1\) for \(x &gt; 0\), \(0\) for \(x = 0\), and \(-1\) for \(x &lt; 0\).</li>
+        <li><strong>Elementary transformations:</strong> \(f(x - a)\) shifts right by \(a\); \(f(x) + b\) shifts up by \(b\); \(-f(x)\) reflects across the \(x\)-axis; \(f(-x)\) reflects across the \(y\)-axis; \(|f(x)|\) reflects all portions below the \(x\)-axis upward.</li>
+      </ul>
+    </section>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-4" data-tutorial-language="english" data-syllabus-items="4">
+      <h3>4. Limits: Intuition, Algebra, Standard Forms, and Evaluation Techniques</h3>
+      <p>The limit \(\lim_{x \to a} f(x) = L\) describes the value that \(f(x)\) approaches as \(x\) gets arbitrarily close to \(a\) from both sides, <em>without</em> requiring \(x = a\). Whether \(f(a)\) is defined, or what value \(f(a)\) takes, does not affect the limit.</p>
+      <div class="formula-card">
+        <strong>Existence of a Limit:</strong> \(\lim_{x \to a} f(x) = L\) exists if and only if both one-sided limits exist, are finite, and are equal:
+        \[\mathrm{LHL} = \lim_{x \to a^-} f(x) = \lim_{h \to 0^+} f(a - h) = L = \lim_{h \to 0^+} f(a + h) = \lim_{x \to a^+} f(x) = \mathrm{RHL}\]
+      </div>
+
+      <p><strong>Algebra of Limits:</strong> If \(\lim_{x \to a} f(x) = L\) and \(\lim_{x \to a} g(x) = M\) (both finite), then:</p>
+      <ul>
+        <li>\(\lim_{x \to a} [f(x) \pm g(x)] = L \pm M\), and \(\lim_{x \to a} [f(x)g(x)] = LM\).</li>
+        <li>\(\lim_{x \to a} \frac{f(x)}{g(x)} = \frac{L}{M}\), provided \(M \neq 0\).</li>
+        <li><strong>Squeeze (Sandwich) Theorem:</strong> If \(g(x) \le f(x) \le h(x)\) near \(x = a\) (except possibly at \(a\)) and \(\lim_{x \to a} g(x) = \lim_{x \to a} h(x) = L\), then \(\lim_{x \to a} f(x) = L\).</li>
+      </ul>
+
+      <p><strong>Indeterminate Forms and Standard Limits:</strong> Direct substitution can produce indeterminate forms: \(\frac{0}{0}, \frac{\infty}{\infty}, \infty - \infty, 0 \times \infty, 1^\infty, 0^0, \infty^0\). (By contrast, \(0^\infty = 0\) and \(\infty + \infty = \infty\) are determinate.) To resolve indeterminate forms, use factorization, rationalization, dividing by the highest power for \(x \to \infty\), or the standard limits below:</p>
+      <div class="formula-card">
+        <div class="math-display">\[\lim_{x \to 0} \frac{\sin x}{x} = 1, \qquad \lim_{x \to 0} \frac{\tan x}{x} = 1, \qquad \lim_{x \to 0} \frac{1 - \cos x}{x^2} = \frac{1}{2}\]</div>
+        <div class="math-display">\[\lim_{x \to 0} \frac{e^x - 1}{x} = 1, \qquad \lim_{x \to 0} \frac{a^x - 1}{x} = \ln a \ (a &gt; 0), \qquad \lim_{x \to 0} \frac{\ln(1 + x)}{x} = 1\]</div>
+        <div class="math-display">\[\lim_{x \to a} \frac{x^n - a^n}{x - a} = n a^{n-1} \ (n \in \mathbb{Q}, \ a &gt; 0 \text{ when } n \notin \mathbb{Z})\]</div>
+        Wait: let us state the domain condition cleanly in prose outside math: for \(n \in \mathbb{Q}\) (with \(a &gt; 0\) if \(n\) is not an integer), \(\lim_{x \to a} \frac{x^n - a^n}{x - a} = n a^{n-1}\).
+      </div>
+
+      <p><strong>The \(1^\infty\) Form:</strong> If \(\lim_{x \to a} u(x) = 0\) and \(\lim_{x \to a} v(x) = \pm \infty\), then:</p>
+      <div class="math-display">\[\lim_{x \to a} (1 + u(x))^{v(x)} = \exp\!\left(\lim_{x \to a} u(x)v(x)\right)\]</div>
+      <p><strong>L'Hôpital's Rule:</strong> If \(\lim_{x \to a} \frac{f(x)}{g(x)}\) is of the form \(\frac{0}{0}\) or \(\frac{\infty}{\infty}\), \(f\) and \(g\) are differentiable near \(a\) with \(g'(x) \neq 0\), and \(\lim_{x \to a} \frac{f'(x)}{g'(x)}\) exists (finitely or as \(\pm\infty\)), then \(\lim_{x \to a} \frac{f(x)}{g(x)} = \lim_{x \to a} \frac{f'(x)}{g'(x)}\).</p>
+
+      <div class="pitfall-card">
+        <div class="pitfall-title">Common Pitfall: Misapplying L'Hôpital's Rule</div>
+        L'Hôpital's Rule applies <strong>only</strong> to \(\frac{0}{0}\) and \(\frac{\infty}{\infty}\) forms. Applying it to \(\lim_{x \to 0} \frac{\cos x}{x + 1}\) gives the wrong answer because the form is \(\frac{1}{1} = 1\), not indeterminate. Also, for trigonometric/exponential products, standard limits or series intuition are often faster and safer than repeated differentiation.
+      </div>
+    </section>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-5" data-tutorial-language="english" data-syllabus-items="4">
+      <h3>5. Continuity and Differentiability</h3>
+      <p>A function \(f\) is <strong>continuous at \(x = a\)</strong> if its graph has no break, hole, or jump at \(a\). Formally, three conditions must hold simultaneously:</p>
+      <ol>
+        <li>\(f(a)\) is defined (finite).</li>
+        <li>\(\lim_{x \to a} f(x)\) exists finitely (so \(\mathrm{LHL} = \mathrm{RHL}\)).</li>
+        <li>\(\lim_{x \to a} f(x) = f(a)\).</li>
+      </ol>
+      <p>If \(\lim_{x \to a} f(x)\) exists finitely but differs from \(f(a)\) (or \(f(a)\) is undefined), \(f\) has a <strong>removable discontinuity</strong>. If \(\mathrm{LHL} \neq \mathrm{RHL}\) (both finite), it has a <strong>jump discontinuity</strong>. A function is continuous on \([a, b]\) if it is continuous on \((a, b)\), right-continuous at \(a\), and left-continuous at \(b\). Sums, products, compositions, and quotients (where the denominator is nonzero) of continuous functions are continuous.</p>
+
+      <p><strong>Differentiability at \(x = a\):</strong> A function \(f\) is differentiable at \(x = a\) if the slope of the secant line through \((a, f(a))\) and \((a + h, f(a + h))\) approaches a unique finite limit as \(h \to 0\):</p>
+      <div class="formula-card">
+        \[\mathrm{LHD} = f'(a^-) = \lim_{h \to 0^+} \frac{f(a - h) - f(a)}{-h}, \qquad \mathrm{RHD} = f'(a^+) = \lim_{h \to 0^+} \frac{f(a + h) - f(a)}{h}\]
+        \(f\) is differentiable at \(x = a\) if and only if \(\mathrm{LHD}\) and \(\mathrm{RHD}\) both exist finitely and \(\mathrm{LHD} = \mathrm{RHD}\).
+      </div>
+
+      <p><strong>Continuity vs. Differentiability:</strong> Every function that is differentiable at \(x = a\) is necessarily continuous at \(x = a\). However, the converse is false: a continuous function can fail to be differentiable if it has a sharp corner (like \(|x|\) at \(x = 0\), where \(\mathrm{LHD} = -1 \neq 1 = \mathrm{RHD}\)), a cusp, or a vertical tangent (like \(x^{1/3}\) at \(x = 0\), where the derivative limit is \(\infty\)).</p>
+
+      <div class="figure-wrap">
+        <svg viewBox="0 0 640 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="640" height="210" fill="#F8FAFC" rx="6"/>
+          <!-- Panel 1: Sharp corner |x| -->
+          <line x1="25" y1="160" x2="195" y2="160" stroke="#94A3B8" stroke-width="1.2"/>
+          <line x1="110" y1="30" x2="110" y2="180" stroke="#94A3B8" stroke-width="1.2"/>
+          <polyline points="45,55 110,160 175,55" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <circle cx="110" cy="160" r="3.5" fill="#2563EB"/>
+          <text x="35" y="198" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#1E293B">Continuous, Not Diff. (Corner)</text>
+
+          <!-- Panel 2: Jump Discontinuity -->
+          <line x1="230" y1="160" x2="400" y2="160" stroke="#94A3B8" stroke-width="1.2"/>
+          <line x1="315" y1="30" x2="315" y2="180" stroke="#94A3B8" stroke-width="1.2"/>
+          <line x1="245" y1="130" x2="315" y2="115" stroke="#0D9488" stroke-width="2.5"/>
+          <circle cx="315" cy="115" r="4" fill="#F8FAFC" stroke="#0D9488" stroke-width="2"/>
+          <line x1="315" y1="65" x2="385" y2="50" stroke="#0D9488" stroke-width="2.5"/>
+          <circle cx="315" cy="65" r="4" fill="#0D9488"/>
+          <text x="242" y="198" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#1E293B">Jump Discontinuity (LHL ≠ RHL)</text>
+
+          <!-- Panel 3: Secant approaching Tangent -->
+          <line x1="435" y1="160" x2="615" y2="160" stroke="#94A3B8" stroke-width="1.2"/>
+          <line x1="460" y1="30" x2="460" y2="180" stroke="#94A3B8" stroke-width="1.2"/>
+          <path d="M 455 150 Q 520 135 595 45" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <!-- Tangent at P -->
+          <line x1="470" y1="158" x2="585" y2="75" stroke="#0D9488" stroke-width="2"/>
+          <!-- Secant P to Q -->
+          <line x1="485" y1="145" x2="590" y2="48" stroke="#D97706" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <circle cx="515" cy="125" r="3.5" fill="#1E293B"/>
+          <circle cx="572" cy="65" r="3.5" fill="#D97706"/>
+          <text x="506" y="142" font-family="sans-serif" font-size="11" fill="#1E293B">P</text>
+          <text x="578" y="68" font-family="sans-serif" font-size="11" fill="#D97706">Q</text>
+          <text x="455" y="198" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#1E293B">Secant PQ → Tangent at P</text>
+        </svg>
+        <div class="figure-caption">Figure 3: Sharp corner (non-differentiable), jump discontinuity, and the geometric meaning of the derivative.</div>
+      </div>
+    </section>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-6" data-tutorial-language="english" data-syllabus-items="5">
+      <h3>6. Sum, Difference, Product, and Quotient Rules</h3>
+      <p>From the first-principle definition \(f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}\), we obtain the basic algebraic rules of differentiation whenever \(f\) and \(g\) are differentiable at \(x\):</p>
+      <div class="formula-card">
+        <ul>
+          <li><strong>Constant &amp; Linearity:</strong> \(\frac{d}{dx}[c] = 0\), and \(\frac{d}{dx}[a f(x) \pm b g(x)] = a f'(x) \pm b g'(x)\) for constants \(a, b \in \mathbb{R}\).</li>
+          <li><strong>Power Rule:</strong> \(\frac{d}{dx}(x^n) = n x^{n-1}\) for \(n \in \mathbb{R}\) (within the domain where both sides are defined).</li>
+          <li><strong>Product Rule:</strong> \(\frac{d}{dx}[f(x)g(x)] = f'(x)g(x) + f(x)g'(x)\).</li>
+          <li><strong>Three-Factor Product Rule:</strong> \((fgh)' = f'gh + fg'h + fgh'\).</li>
+          <li><strong>Quotient Rule:</strong> \(\frac{d}{dx}\!\left[\frac{f(x)}{g(x)}\right] = \frac{f'(x)g(x) - f(x)g'(x)}{[g(x)]^2}\), provided \(g(x) \neq 0\).</li>
+        </ul>
+      </div>
+      <p><strong>Why the Product Rule Works:</strong> Adding and subtracting \(f(x)g(x+h)\) in the difference quotient gives:</p>
+      <div class="math-display">\[\frac{f(x+h)g(x+h) - f(x)g(x)}{h} = \frac{f(x+h) - f(x)}{h}g(x+h) + f(x)\frac{g(x+h) - g(x)}{h}\]</div>
+      <p>Taking \(h \to 0\) (and using continuity of \(g\) at \(x\), so \(g(x+h) \to g(x)\)) yields \(f'(x)g(x) + f(x)g'(x)\).</p>
+    </section>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-7" data-tutorial-language="english" data-syllabus-items="6">
+      <h3>7. Derivatives of Trigonometric, Inverse Trigonometric, Logarithmic, Exponential, Composite, and Implicit Functions</h3>
+      <p>Every standard derivative below can be derived from first principles and combined with the <strong>Chain Rule</strong> for composite functions.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Function \(f(x)\)</th>
+            <th>Derivative \(f'(x)\)</th>
+            <th>Domain / Condition</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>\(\sin x, \ \cos x\)</td>
+            <td>\(\cos x, \ -\sin x\)</td>
+            <td>\(x \in \mathbb{R}\)</td>
+          </tr>
+          <tr>
+            <td>\(\tan x, \ \cot x\)</td>
+            <td>\(\sec^2 x, \ -\csc^2 x\)</td>
+            <td>\(x \neq (2k+1)\frac{\pi}{2}; \ x \neq k\pi\)</td>
+          </tr>
+          <tr>
+            <td>\(\sec x, \ \csc x\)</td>
+            <td>\(\sec x \tan x, \ -\csc x \cot x\)</td>
+            <td>\(x \neq (2k+1)\frac{\pi}{2}; \ x \neq k\pi\)</td>
+          </tr>
+          <tr>
+            <td>\(\arcsin x, \ \arccos x\)</td>
+            <td>\(\frac{1}{\sqrt{1 - x^2}}, \ -\frac{1}{\sqrt{1 - x^2}}\)</td>
+            <td>\(x \in (-1, 1)\)</td>
+          </tr>
+          <tr>
+            <td>\(\arctan x, \ \mathrm{arccot}\, x\)</td>
+            <td>\(\frac{1}{1 + x^2}, \ -\frac{1}{1 + x^2}\)</td>
+            <td>\(x \in \mathbb{R}\)</td>
+          </tr>
+          <tr>
+            <td>\(\mathrm{arcsec}\, x, \ \mathrm{arccsc}\, x\)</td>
+            <td>\(\frac{1}{|x|\sqrt{x^2 - 1}}, \ -\frac{1}{|x|\sqrt{x^2 - 1}}\)</td>
+            <td>\(|x| &gt; 1\)</td>
+          </tr>
+          <tr>
+            <td>\(e^x, \ a^x\)</td>
+            <td>\(e^x, \ a^x \ln a\)</td>
+            <td>\(x \in \mathbb{R}, \ a &gt; 0\)</td>
+          </tr>
+          <tr>
+            <td>\(\ln x, \ \log_a x\)</td>
+            <td>\(\frac{1}{x}, \ \frac{1}{x \ln a}\)</td>
+            <td>\(x &gt; 0, \ a &gt; 0, \ a \neq 1\)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <ul>
+        <li><strong>Composite Functions (Chain Rule):</strong> If \(g\) is differentiable at \(x\) and \(f\) is differentiable at \(g(x)\), then \(\frac{d}{dx}[f(g(x))] = f'(g(x)) \cdot g'(x)\). In Leibniz notation, if \(y = f(u)\) and \(u = g(x)\), then \(\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx}\).</li>
+        <li><strong>Logarithmic Differentiation:</strong> For variable-base, variable-exponent functions \(y = [u(x)]^{v(x)}\) with \(u(x) &gt; 0\), take natural logarithms first: \(\ln y = v(x)\ln u(x)\), then differentiate implicitly to get \(\frac{1}{y}\frac{dy}{dx} = v'(x)\ln u(x) + v(x)\frac{u'(x)}{u(x)}\).</li>
+        <li><strong>Implicit Differentiation:</strong> When \(x\) and \(y\) satisfy \(F(x, y) = 0\) without solving explicitly for \(y\), differentiate both sides with respect to \(x\), applying the Chain Rule to every \(y\)-term (for instance, \(\frac{d}{dx}(y^3) = 3y^2 \frac{dy}{dx}\)), and then isolate \(\frac{dy}{dx}\).</li>
+        <li><strong>Parametric Differentiation:</strong> If \(x = x(t)\) and \(y = y(t)\) are differentiable with \(x'(t) \neq 0\), then \(\frac{dy}{dx} = \frac{dy/dt}{dx/dt}\).</li>
+        <li><strong>Derivative of an Inverse Function:</strong> If \(f\) is invertible and differentiable at \(x_0\) with \(f'(x_0) \neq 0\), and \(y_0 = f(x_0)\), then \((f^{-1})'(y_0) = \frac{1}{f'(x_0)}\).</li>
+      </ul>
+    </section>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-8" data-tutorial-language="english" data-syllabus-items="7">
+      <h3>8. Derivatives up to Order Two</h3>
+      <p>The <strong>second-order derivative</strong> of \(y = f(x)\) is the derivative of the first derivative:</p>
+      <div class="math-display">\[f''(x) = \frac{d^2y}{dx^2} = \frac{d}{dx}\!\left(\frac{dy}{dx}\right)\]</div>
+      <p>Geometrically, \(f''(x)\) measures the rate of change of the tangent slope (concavity: \(f''(x) &gt; 0\) indicates upward concavity, \(f''(x) &lt; 0\) indicates downward concavity). Physically, if \(s(t)\) is position, \(s'(t)\) is velocity and \(s''(t)\) is acceleration.</p>
+
+      <div class="pitfall-card">
+        <div class="pitfall-title">Common Pitfall: Second Derivative in Parametric Form</div>
+        Given \(x = x(t)\) and \(y = y(t)\), the second derivative with respect to \(x\) is <strong>not</strong> \(\frac{d^2y/dt^2}{d^2x/dt^2}\). Instead, differentiate \(\frac{dy}{dx}\) with respect to \(t\) and divide by \(\frac{dx}{dt}\):
+        \[\frac{d^2y}{dx^2} = \frac{d}{dt}\!\left(\frac{dy}{dx}\right) \cdot \frac{1}{dx/dt}\]
+      </div>
+
+      <p><strong>Second Derivative of an Inverse Function:</strong> Using \(\frac{dx}{dy} = \left(\frac{dy}{dx}\right)^{-1}\) and differentiating with respect to \(y\) via the Chain Rule gives:</p>
+      <div class="math-display">\[\frac{d^2x}{dy^2} = -\frac{d^2y/dx^2}{(dy/dx)^3}, \qquad \frac{dy}{dx} \neq 0\]</div>
+    </section>
+
+    <h2>Worked Examples</h2>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-1" data-tutorial-language="english">
+      <div class="example-label">Worked Example 1</div>
+      <h3>Finding the Domain of a Composite Rational-Logarithmic Function</h3>
+      <p><strong>Problem:</strong> Find the natural domain of the real-valued function \(h(x) = \frac{\ln(x^2 - 4)}{\sqrt{9 - x^2}}\).</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li>For the numerator \(\ln(x^2 - 4)\) to be defined and real, its argument must be strictly positive:
+          \[x^2 - 4 &gt; 0 \implies (x - 2)(x + 2) &gt; 0 \implies x \in (-\infty, -2) \cup (2, \infty)\]
+        </li>
+        <li>For the denominator \(\sqrt{9 - x^2}\) to be real and nonzero, the expression inside the square root must be strictly positive:
+          \[9 - x^2 &gt; 0 \implies x^2 &lt; 9 \implies x \in (-3, 3)\]
+        </li>
+        <li>The domain of \(h\) is the intersection of both conditions:
+          \[D_h = \big((-\infty, -2) \cup (2, \infty)\big) \cap (-3, 3) = (-3, -2) \cup (2, 3)\]
+        </li>
+      </ol>
+      <p><strong>Answer:</strong> \((-3, -2) \cup (2, 3)\).</p>
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-2" data-tutorial-language="english">
+      <div class="example-label">Worked Example 2</div>
+      <h3>Determining the Range and Inverse of an Exponential-Rational Function</h3>
+      <p><strong>Problem:</strong> Let \(f: \mathbb{R} \to B\) be defined by \(f(x) = \frac{3e^x - 1}{e^x + 2}\). Find the range \(B\) so that \(f\) is onto, and determine \(f^{-1}(x)\).</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li>Set \(y = \frac{3e^x - 1}{e^x + 2}\) and solve for \(e^x\) in terms of \(y\):
+          \[y(e^x + 2) = 3e^x - 1 \implies e^x(3 - y) = 2y + 1 \implies e^x = \frac{2y + 1}{3 - y}\]
+        </li>
+        <li>Since \(e^x &gt; 0\) for all \(x \in \mathbb{R}\) and \(e^x\) takes every positive real value, a real \(x\) exists if and only if:
+          \[\frac{2y + 1}{3 - y} &gt; 0 \implies \frac{2y + 1}{y - 3} &lt; 0 \implies y \in \left(-\frac{1}{2}, 3\right)\]
+          Thus, the range is \(B = \left(-\frac{1}{2}, 3\right)\).
+        </li>
+        <li>Taking natural logarithms gives \(x = \ln\!\left(\frac{2y + 1}{3 - y}\right)\). Interchanging \(x\) and \(y\):
+          \[f^{-1}(x) = \ln\!\left(\frac{2x + 1}{3 - x}\right), \qquad x \in \left(-\frac{1}{2}, 3\right)\]
+        </li>
+      </ol>
+      <p><strong>Answer:</strong> Range \(B = \left(-\frac{1}{2}, 3\right)\); \(f^{-1}(x) = \ln\!\left(\frac{2x + 1}{3 - x}\right)\).</p>
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-3" data-tutorial-language="english">
+      <div class="example-label">Worked Example 3</div>
+      <h3>Evaluating a \(1^\infty\) Indeterminate Limit</h3>
+      <p><strong>Problem:</strong> Evaluate \(L = \lim_{x \to 0} \left(\frac{1 + \tan x}{1 + \sin x}\right)^{1/x^3}\).</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li>As \(x \to 0\), \(\frac{1 + \tan x}{1 + \sin x} \to 1\) and \(\frac{1}{x^3} \to \pm\infty\), so this is a \(1^\infty\) form.</li>
+        <li>Using the exponential formula \(\lim (1 + u)^v = \exp(\lim u v)\):
+          \[L = \exp\!\left(\lim_{x \to 0} \frac{1}{x^3}\left(\frac{1 + \tan x}{1 + \sin x} - 1\right)\right) = \exp\!\left(\lim_{x \to 0} \frac{\tan x - \sin x}{x^3(1 + \sin x)}\right)\]
+        </li>
+        <li>Factor \(\tan x - \sin x = \frac{\sin x(1 - \cos x)}{\cos x}\) and apply standard limits:
+          \[\lim_{x \to 0} \left[\frac{\sin x}{x} \cdot \frac{1 - \cos x}{x^2} \cdot \frac{1}{\cos x(1 + \sin x)}\right] = 1 \cdot \frac{1}{2} \cdot \frac{1}{1 \cdot 1} = \frac{1}{2}\]
+        </li>
+        <li>Hence \(L = e^{1/2} = \sqrt{e}\).</li>
+      </ol>
+      <p><strong>Answer:</strong> \(\sqrt{e}\).</p>
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-4" data-tutorial-language="english">
+      <div class="example-label">Worked Example 4</div>
+      <h3>Finding Parameters for Continuity and Differentiability of a Piecewise Function</h3>
+      <p><strong>Problem:</strong> Find the values of \(a\) and \(b\) such that \(f(x) = \begin{cases} a x^2 + b, &amp; x \le 1 \\ \frac{1}{x}, &amp; x &gt; 1 \end{cases}\) is differentiable at \(x = 1\).</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li>Differentiability at \(x = 1\) implies continuity at \(x = 1\). Compute \(f(1)\), LHL, and RHL:
+          \[f(1) = a + b, \qquad \mathrm{LHL} = \lim_{x \to 1^-} (ax^2 + b) = a + b, \qquad \mathrm{RHL} = \lim_{x \to 1^+} \frac{1}{x} = 1\]
+          Continuity requires \(a + b = 1\).
+        </li>
+        <li>Compute the one-sided derivatives at \(x = 1\) (using \(a + b = 1\)):
+          \[\mathrm{LHD} = \lim_{h \to 0^+} \frac{a(1 - h)^2 + b - 1}{-h} = \lim_{h \to 0^+} \frac{(a + b - 1) - 2ah + ah^2}{-h} = 2a\]
+          \[\mathrm{RHD} = \lim_{h \to 0^+} \frac{\frac{1}{1 + h} - 1}{h} = \lim_{h \to 0^+} \frac{-h}{h(1 + h)} = -1\]
+        </li>
+        <li>Equating \(\mathrm{LHD} = \mathrm{RHD}\) gives \(2a = -1 \implies a = -\frac{1}{2}\). Substituting into \(a + b = 1\) yields \(b = \frac{3}{2}\).</li>
+      </ol>
+      <p><strong>Answer:</strong> \(a = -\frac{1}{2}\), \(b = \frac{3}{2}\).</p>
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-5" data-tutorial-language="english">
+      <div class="example-label">Worked Example 5</div>
+      <h3>Combining Product and Quotient Rules</h3>
+      <p><strong>Problem:</strong> Find the derivative of \(y = \frac{x^2 e^x}{x + 1}\) at \(x = 1\).</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li>Write \(y = \frac{u(x)}{v(x)}\) where \(u(x) = x^2 e^x\) and \(v(x) = x + 1\).</li>
+        <li>Differentiate \(u(x)\) using the Product Rule:
+          \[u'(x) = (2x)e^x + x^2(e^x) = (x^2 + 2x)e^x\]
+          At \(x = 1\): \(u(1) = e\) and \(u'(1) = 3e\). Also \(v(1) = 2\) and \(v'(1) = 1\).
+        </li>
+        <li>Apply the Quotient Rule at \(x = 1\):
+          \[y'(1) = \frac{u'(1)v(1) - u(1)v'(1)}{[v(1)]^2} = \frac{(3e)(2) - (e)(1)}{2^2} = \frac{5e}{4}\]
+        </li>
+      </ol>
+      <p><strong>Answer:</strong> \(\frac{5e}{4}\).</p>
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-6" data-tutorial-language="english">
+      <div class="example-label">Worked Example 6</div>
+      <h3>Implicit and Logarithmic Differentiation of a Coupled Relation</h3>
+      <p><strong>Problem:</strong> If \(x^y = e^{x - y}\) for \(x &gt; 0\), find \(\frac{dy}{dx}\) at the point \((e, e/2)\).</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li>First verify that \((e, e/2)\) lies on the curve: \(e^{e/2} = e^{e - e/2}\), which holds.</li>
+        <li>Take natural logarithms on both sides:
+          \[y \ln x = x - y\]
+        </li>
+        <li>Differentiate implicitly with respect to \(x\):
+          \[y \cdot \frac{1}{x} + \ln x \cdot \frac{dy}{dx} = 1 - \frac{dy}{dx}\]
+        </li>
+        <li>Group \(\frac{dy}{dx}\) terms:
+          \[(1 + \ln x)\frac{dy}{dx} = 1 - \frac{y}{x} \implies \frac{dy}{dx} = \frac{x - y}{x(1 + \ln x)}\]
+        </li>
+        <li>Evaluate at \((e, e/2)\):
+          \[\left.\frac{dy}{dx}\right|_{(e, e/2)} = \frac{e - e/2}{e(1 + \ln e)} = \frac{e/2}{2e} = \frac{1}{4}\]
+        </li>
+      </ol>
+      <p><strong>Answer:</strong> \(\frac{1}{4}\).</p>
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-7" data-tutorial-language="english">
+      <div class="example-label">Worked Example 7</div>
+      <h3>Computing the Second Derivative in Parametric Form</h3>
+      <p><strong>Problem:</strong> Given \(x = a(\theta - \sin\theta)\) and \(y = a(1 - \cos\theta)\) with \(a &gt; 0\), find \(\frac{d^2y}{dx^2}\) at \(\theta = \frac{\pi}{2}\).</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li>Compute \(\frac{dx}{d\theta} = a(1 - \cos\theta)\) and \(\frac{dy}{d\theta} = a\sin\theta\).</li>
+        <li>Find the first derivative:
+          \[\frac{dy}{dx} = \frac{a\sin\theta}{a(1 - \cos\theta)} = \frac{2\sin(\theta/2)\cos(\theta/2)}{2\sin^2(\theta/2)} = \cot\!\left(\frac{\theta}{2}\right)\]
+        </li>
+        <li>Differentiate \(\frac{dy}{dx}\) with respect to \(\theta\) and divide by \(\frac{dx}{d\theta}\):
+          \[\frac{d^2y}{dx^2} = \frac{d}{d\theta}\!\left(\cot\frac{\theta}{2}\right) \cdot \frac{1}{dx/d\theta} = \left(-\frac{1}{2}\csc^2\frac{\theta}{2}\right) \cdot \frac{1}{2a\sin^2(\theta/2)} = -\frac{1}{4a\sin^4(\theta/2)}\]
+        </li>
+        <li>At \(\theta = \frac{\pi}{2}\), \(\sin(\pi/4) = \frac{1}{\sqrt{2}}\), so \(\sin^4(\pi/4) = \frac{1}{4}\), giving:
+          \[\left.\frac{d^2y}{dx^2}\right|_{\theta = \pi/2} = -\frac{1}{4a(1/4)} = -\frac{1}{a}\]
+        </li>
+      </ol>
+      <p><strong>Answer:</strong> \(-\frac{1}{a}\).</p>
+    </article>
+
+    <h2>Practice Questions</h2>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-1" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">Question 1 | Single-Correct MCQ | Difficulty: Easy</div>
+      <p>Let \(f(x) = \sqrt{9 - x^2}\) and \(g(x) = \frac{1}{x - 2}\). What is the natural domain of \((f + g)(x)\)?</p>
+      <ul class="options-list">
+        <li>(A) \([-3, 3]\)</li>
+        <li>(B) \([-3, 2) \cup (2, 3]\)</li>
+        <li>(C) \((-3, 2) \cup (2, 3)\)</li>
+        <li>(D) \(\mathbb{R} \setminus \{2\}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \([-3, 2) \cup (2, 3]\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The domain of \(f\) is \(D_f = \{x : 9 - x^2 \ge 0\} = [-3, 3]\), and the domain of \(g\) is \(D_g = \mathbb{R} \setminus \{2\}\). The domain of \(f + g\) is \(D_f \cap D_g = [-3, 2) \cup (2, 3]\).
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-2" data-tutorial-language="english" data-syllabus-items="1,2">
+      <div class="q-meta">Question 2 | Single-Correct MCQ | Difficulty: Medium</div>
+      <p>Let \(f(x) = \ln(x - 1)\) and \(g(x) = x^2 - 3\). What is the domain of the composite function \((f \circ g)(x)\)?</p>
+      <ul class="options-list">
+        <li>(A) \((1, \infty)\)</li>
+        <li>(B) \((-2, 2)\)</li>
+        <li>(C) \((-\infty, -2) \cup (2, \infty)\)</li>
+        <li>(D) \((-\infty, -2] \cup [2, \infty)\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \((-\infty, -2) \cup (2, \infty)\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Here \(D_g = \mathbb{R}\) and \(D_f = (1, \infty)\). For \(x \in D_{f \circ g}\), we require \(g(x) \in D_f\), which means \(x^2 - 3 &gt; 1 \implies x^2 &gt; 4 \implies x \in (-\infty, -2) \cup (2, \infty)\).
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-3" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-meta">Question 3 | Single-Correct MCQ | Difficulty: Easy</div>
+      <p>What is the range of the function \(f(x) = \frac{1}{3 - 2\sin x}\) for \(x \in \mathbb{R}\)?</p>
+      <ul class="options-list">
+        <li>(A) \(\left[\frac{1}{5}, 1\right]\)</li>
+        <li>(B) \((-1, 1)\)</li>
+        <li>(C) \(\left[\frac{1}{3}, 1\right]\)</li>
+        <li>(D) \((0, 1]\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(\left[\frac{1}{5}, 1\right]\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since \(-1 \le \sin x \le 1\) for all \(x \in \mathbb{R}\), we have \(-2 \le -2\sin x \le 2\), so \(1 \le 3 - 2\sin x \le 5\). Because all values in \([1, 5]\) are positive, taking reciprocals reverses the inequalities: \(\frac{1}{5} \le \frac{1}{3 - 2\sin x} \le 1\).
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-4" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="q-meta">Question 4 | Single-Correct MCQ | Difficulty: Medium</div>
+      <p>Let \(f: \mathbb{R} \setminus \{3\} \to \mathbb{R} \setminus \{2\}\) be defined by \(f(x) = \frac{2x + 5}{x - 3}\). Which expression gives \(f^{-1}(x)\)?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{3x + 5}{x - 2}\)</li>
+        <li>(B) \(\frac{2x - 5}{x + 3}\)</li>
+        <li>(C) \(\frac{3x - 5}{x + 2}\)</li>
+        <li>(D) \(\frac{x - 3}{2x + 5}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(\frac{3x + 5}{x - 2}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Set \(y = \frac{2x + 5}{x - 3}\). Cross-multiplying gives \(xy - 3y = 2x + 5 \implies x(y - 2) = 3y + 5 \implies x = \frac{3y + 5}{y - 2}\) for \(y \neq 2\). Interchanging \(x\) and \(y\) gives \(f^{-1}(x) = \frac{3x + 5}{x - 2}\).
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-5" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="q-meta">Question 5 | Numerical Answer (Integer) | Difficulty: Medium</div>
+      <p>Find the minimum value of the function \(f(x) = |x - 1| + |x - 3| + |x - 6|\) for \(x \in \mathbb{R}\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 5</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The graph of \(f(x)\) is piecewise linear with corners at \(x = 1, 3, 6\):
+        for \(x &lt; 1\), the slope is \(-3\); for \(1 &lt; x &lt; 3\), the slope is \(-1\); for \(3 &lt; x &lt; 6\), the slope is \(+1\); and for \(x &gt; 6\), the slope is \(+3\). Hence \(f(x)\) decreases up to \(x = 3\) and increases thereafter, attaining its minimum at \(x = 3\):
+        \[f(3) = |3 - 1| + |3 - 3| + |3 - 6| = 2 + 0 + 3 = 5\]
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-6" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="q-meta">Question 6 | Single-Correct MCQ | Difficulty: Easy</div>
+      <p>Evaluate \(\lim_{x \to 0} \frac{\sqrt{1 + 4x} - \sqrt{1 - 2x}}{x}\).</p>
+      <ul class="options-list">
+        <li>(A) \(1\)</li>
+        <li>(B) \(2\)</li>
+        <li>(C) \(3\)</li>
+        <li>(D) \(6\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(3\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Rationalizing the numerator:
+        \[\lim_{x \to 0} \frac{(1 + 4x) - (1 - 2x)}{x(\sqrt{1 + 4x} + \sqrt{1 - 2x})} = \lim_{x \to 0} \frac{6}{\sqrt{1 + 4x} + \sqrt{1 - 2x}} = \frac{6}{1 + 1} = 3\]
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-7" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="q-meta">Question 7 | Numerical Answer (Integer) | Difficulty: Medium</div>
+      <p>Evaluate \(\lim_{x \to 0} \frac{1 - \cos(6x)}{x \sin(3x)}\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 6</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Using \(1 - \cos(6x) = 2\sin^2(3x)\):
+        \[\lim_{x \to 0} \frac{2\sin^2(3x)}{x \sin(3x)} = \lim_{x \to 0} 2 \cdot \frac{\sin(3x)}{x} = \lim_{x \to 0} 6 \cdot \frac{\sin(3x)}{3x} = 6 \cdot 1 = 6\]
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-8" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="q-meta">Question 8 | Single-Correct MCQ | Difficulty: Hard</div>
+      <p>Evaluate \(\lim_{x \to \infty} \left(\frac{x^2 + 5x + 2}{x^2 + 2x + 7}\right)^x\).</p>
+      <ul class="options-list">
+        <li>(A) \(e\)</li>
+        <li>(B) \(e^2\)</li>
+        <li>(C) \(e^3\)</li>
+        <li>(D) \(e^5\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(e^3\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> As \(x \to \infty\), the base approaches \(1\) and the exponent approaches \(\infty\), giving a \(1^\infty\) form. Using the exponential formula:
+        \[\lim_{x \to \infty} x\left(\frac{x^2 + 5x + 2}{x^2 + 2x + 7} - 1\right) = \lim_{x \to \infty} \frac{x(3x - 5)}{x^2 + 2x + 7} = \lim_{x \to \infty} \frac{3 - 5/x}{1 + 2/x + 7/x^2} = 3\]
+        Therefore, the limit is \(e^3\).
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-9" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="q-meta">Question 9 | Numerical Answer (Integer) | Difficulty: Medium</div>
+      <p>If the function \(f(x) = \begin{cases} \frac{e^{3x} - 1}{x}, &amp; x &lt; 0 \\ k, &amp; x = 0 \\ \frac{\ln(1 + ax)}{x}, &amp; x &gt; 0 \end{cases}\) is continuous at \(x = 0\), find the value of \(k + a\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 6</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Compute the one-sided limits at \(x = 0\):
+        \[\mathrm{LHL} = \lim_{x \to 0^-} \frac{e^{3x} - 1}{x} = \lim_{x \to 0^-} 3 \cdot \frac{e^{3x} - 1}{3x} = 3\]
+        \[\mathrm{RHL} = \lim_{x \to 0^+} \frac{\ln(1 + ax)}{x} = a \cdot \lim_{x \to 0^+} \frac{\ln(1 + ax)}{ax} = a\]
+        (Note: if \(a = 0\), \(\mathrm{RHL} = 0 \neq 3\).) For continuity at \(x = 0\), \(\mathrm{LHL} = \mathrm{RHL} = f(0)\), so \(a = 3\) and \(k = 3\). Thus \(k + a = 6\).
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-10" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="q-meta">Question 10 | Single-Correct MCQ | Difficulty: Hard</div>
+      <p>Let \(f(x) = |x - 1| + |x^2 - 4|\) for \(x \in \mathbb{R}\). At how many points in \(\mathbb{R}\) is \(f(x)\) <strong>not</strong> differentiable?</p>
+      <ul class="options-list">
+        <li>(A) \(0\)</li>
+        <li>(B) \(1\)</li>
+        <li>(C) \(2\)</li>
+        <li>(D) \(3\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (D) \(3\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The term \(|x - 1|\) fails to be differentiable at \(x = 1\) (where \(x^2 - 4 = -3 \neq 0\), so \(|x^2 - 4|\) is smooth at \(x = 1\)). The term \(|x^2 - 4| = |x - 2||x + 2|\) fails to be differentiable at \(x = 2\) and \(x = -2\) (at both points, \(x - 1 \neq 0\), so \(|x - 1|\) is smooth). Since the sum of a differentiable function and a non-differentiable function at a point is non-differentiable, \(f\) is not differentiable at \(x = -2, 1, 2\)—a total of \(3\) points.
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-11" data-tutorial-language="english" data-syllabus-items="5">
+      <div class="q-meta">Question 11 | Single-Correct MCQ | Difficulty: Easy</div>
+      <p>Suppose \(f\) and \(g\) are differentiable at \(x = 2\) with \(f(2) = 3\), \(f'(2) = -1\), \(g(2) = 2\), and \(g'(2) = 4\). Find the value of \(\left.\frac{d}{dx}\left(\frac{f(x)}{g(x)}\right)\right|_{x=2}\).</p>
+      <ul class="options-list">
+        <li>(A) \(-\frac{7}{2}\)</li>
+        <li>(B) \(\frac{5}{2}\)</li>
+        <li>(C) \(-\frac{1}{4}\)</li>
+        <li>(D) \(\frac{7}{2}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(-\frac{7}{2}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> By the Quotient Rule:
+        \[\left.\frac{d}{dx}\left(\frac{f(x)}{g(x)}\right)\right|_{x=2} = \frac{f'(2)g(2) - f(2)g'(2)}{[g(2)]^2} = \frac{(-1)(2) - (3)(4)}{2^2} = \frac{-14}{4} = -\frac{7}{2}\]
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-12" data-tutorial-language="english" data-syllabus-items="5">
+      <div class="q-meta">Question 12 | Numerical Answer (Integer) | Difficulty: Medium</div>
+      <p>Let \(h(x) = (x^2 + 1)(\sqrt{x} + 2)(3x - 5)\) for \(x &gt; 0\). Find \(h'(1)\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 4</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Applying the three-factor Product Rule:
+        \[h'(x) = (2x)(\sqrt{x} + 2)(3x - 5) + (x^2 + 1)\left(\frac{1}{2\sqrt{x}}\right)(3x - 5) + (x^2 + 1)(\sqrt{x} + 2)(3)\]
+        Evaluating at \(x = 1\):
+        \[h'(1) = (2)(3)(-2) + (2)\left(\frac{1}{2}\right)(-2) + (2)(3)(3) = -12 - 2 + 18 = 4\]
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-13" data-tutorial-language="english" data-syllabus-items="6">
+      <div class="q-meta">Question 13 | Single-Correct MCQ | Difficulty: Medium</div>
+      <p>For \(x \in (-1, 1)\), what is \(\frac{d}{dx}\left[\arctan\!\left(\frac{2x}{1 - x^2}\right)\right]\)?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{1}{1 + x^2}\)</li>
+        <li>(B) \(\frac{2}{1 + x^2}\)</li>
+        <li>(C) \(\frac{2}{1 - x^2}\)</li>
+        <li>(D) \(\frac{1}{\sqrt{1 - x^2}}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\frac{2}{1 + x^2}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Substitute \(x = \tan\theta\) with \(\theta \in \left(-\frac{\pi}{4}, \frac{\pi}{4}\right)\). Then \(2\theta \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)\), so:
+        \[\arctan\!\left(\frac{2\tan\theta}{1 - \tan^2\theta}\right) = \arctan(\tan(2\theta)) = 2\theta = 2\arctan x\]
+        Differentiating with respect to \(x\) gives \(\frac{2}{1 + x^2}\).
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-14" data-tutorial-language="english" data-syllabus-items="6">
+      <div class="q-meta">Question 14 | Numerical Answer (Integer) | Difficulty: Medium</div>
+      <p>If \(y = x^{2x}\) for \(x &gt; 0\), find \(\left.\frac{dy}{dx}\right|_{x=1}\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 2</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Taking natural logarithms gives \(\ln y = 2x \ln x\). Differentiating implicitly with respect to \(x\):
+        \[\frac{1}{y}\frac{dy}{dx} = 2\ln x + 2x \cdot \frac{1}{x} = 2(\ln x + 1)\]
+        At \(x = 1\), \(y(1) = 1^2 = 1\), so \(\left.\frac{dy}{dx}\right|_{x=1} = 1 \cdot 2(0 + 1) = 2\).
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-15" data-tutorial-language="english" data-syllabus-items="6">
+      <div class="q-meta">Question 15 | Single-Correct MCQ | Difficulty: Hard</div>
+      <p>Let \(f(x) = x^3 + 3x + 2\) for \(x \in \mathbb{R}\). If \(g = f^{-1}\), find \(g'(6)\).</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{1}{3}\)</li>
+        <li>(B) \(\frac{1}{6}\)</li>
+        <li>(C) \(\frac{1}{12}\)</li>
+        <li>(D) \(6\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\frac{1}{6}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since \(f'(x) = 3x^2 + 3 &gt; 0\), \(f\) is strictly increasing and invertible. Find \(x_0\) such that \(f(x_0) = 6\):
+        \[x_0^3 + 3x_0 + 2 = 6 \implies x_0^3 + 3x_0 - 4 = 0\]
+        By inspection, \(x_0 = 1\) satisfies \(1 + 3 - 4 = 0\). By the inverse derivative formula:
+        \[g'(6) = \frac{1}{f'(1)} = \frac{1}{3(1)^2 + 3} = \frac{1}{6}\]
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-16" data-tutorial-language="english" data-syllabus-items="7">
+      <div class="q-meta">Question 16 | Numerical Answer (Integer) | Difficulty: Medium</div>
+      <p>If \(y = e^{2x}\sin(3x)\), find the value of \(\left.\frac{d^2y}{dx^2}\right|_{x=0}\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 12</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Differentiate twice using the Product and Chain Rules:
+        \[y' = 2e^{2x}\sin(3x) + 3e^{2x}\cos(3x)\]
+        \[y'' = 4e^{2x}\sin(3x) + 6e^{2x}\cos(3x) + 6e^{2x}\cos(3x) - 9e^{2x}\sin(3x) = e^{2x}\big(12\cos(3x) - 5\sin(3x)\big)\]
+        At \(x = 0\): \(y''(0) = e^0(12 \cdot 1 - 5 \cdot 0) = 12\).
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-17" data-tutorial-language="english" data-syllabus-items="6,7">
+      <div class="q-meta">Question 17 | Single-Correct MCQ | Difficulty: Hard</div>
+      <p>If \(y = (\arcsin x)^2\) for \(x \in (-1, 1)\), then \((1 - x^2)\frac{d^2y}{dx^2} - x\frac{dy}{dx}\) equals:</p>
+      <ul class="options-list">
+        <li>(A) \(0\)</li>
+        <li>(B) \(1\)</li>
+        <li>(C) \(2\)</li>
+        <li>(D) \(4\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(2\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Differentiating \(y = (\arcsin x)^2\) gives:
+        \[y' = \frac{2\arcsin x}{\sqrt{1 - x^2}} \implies \sqrt{1 - x^2}\,y' = 2\arcsin x\]
+        Squaring both sides yields \((1 - x^2)(y')^2 = 4(\arcsin x)^2 = 4y\). Differentiating again with respect to \(x\):
+        \[(1 - x^2)(2y' y'') - 2x(y')^2 = 4y'\]
+        For \(x \neq 0\) (where \(y' \neq 0\)), dividing by \(2y'\) gives \((1 - x^2)y'' - x y' = 2\) (which also holds at \(x = 0\) by continuity, since \(y'(0) = 0\) and \(y''(0) = 2\)).
+      </div>
+    </article>
+
+    <section class="recap-box">
+      <h2>Common Pitfalls and Concise Revision Recap</h2>
+      <ul>
+        <li><strong>Domain before simplification:</strong> Always determine \(D_f \cap D_g\) (and exclude \(g(x) = 0\) for \(f/g\)) before cancelling common factors.</li>
+        <li><strong>Limit vs. Function Value:</strong> \(\lim_{x \to a} f(x)\) depends only on values near \(a\), never on \(f(a)\). Continuity requires \(\mathrm{LHL} = \mathrm{RHL} = f(a)\).</li>
+        <li><strong>Differentiability vs. Continuity:</strong> Differentiable implies continuous; continuous does <em>not</em> imply differentiable (check sharp corners like \(|x - a|\) and vertical tangents).</li>
+        <li><strong>L'Hôpital's Rule Guardrail:</strong> Verify the indeterminate form is \(\frac{0}{0}\) or \(\frac{\infty}{\infty}\) before each application.</li>
+        <li><strong>Parametric Second Derivative:</strong> Compute \(\frac{d^2y}{dx^2} = \frac{d(dy/dx)/dt}{dx/dt}\), never \(\frac{d^2y/dt^2}{d^2x/dt^2}\).</li>
+      </ul>
+    </section>
+
+    <section class="checklist-box">
+      <h2>Syllabus Coverage Checklist</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Syllabus Item</th>
+            <th>Individual Concept</th>
+            <th>Concept Section</th>
+            <th>Practice Question(s)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Real-valued functions, domain, and range</td>
+            <td>Section 1</td>
+            <td>Q1, Q2</td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>Algebra of functions (sum, difference, product, quotient, composition)</td>
+            <td>Section 1</td>
+            <td>Q1, Q2</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Polynomial and rational functions</td>
+            <td>Section 2</td>
+            <td>Q2, Q4, Q8</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Trigonometric functions</td>
+            <td>Section 2</td>
+            <td>Q3, Q7, Q13</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Logarithmic and exponential functions</td>
+            <td>Section 2</td>
+            <td>Q2, Q9, Q14</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Inverse functions (bijectivity, domain/range swap, \(y=x\) symmetry)</td>
+            <td>Section 3</td>
+            <td>Q4, Q15</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Graphs of simple functions and transformations</td>
+            <td>Section 3</td>
+            <td>Q5, Q10</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Limits (one-sided limits, standard forms, \(1^\infty\), L'Hôpital)</td>
+            <td>Section 4</td>
+            <td>Q6, Q7, Q8</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Continuity at a point and on an interval</td>
+            <td>Section 5</td>
+            <td>Q9</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Differentiability (LHD, RHD, corners, continuity relation)</td>
+            <td>Section 5</td>
+            <td>Q10</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Sum, difference, product, and quotient rules</td>
+            <td>Section 6</td>
+            <td>Q11, Q12</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>Derivatives of trigonometric and inverse trigonometric functions</td>
+            <td>Section 7</td>
+            <td>Q13, Q16, Q17</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>Derivatives of logarithmic and exponential functions</td>
+            <td>Section 7</td>
+            <td>Q14, Q16</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>Composite (Chain Rule), implicit, and inverse differentiation</td>
+            <td>Section 7</td>
+            <td>Q13, Q14, Q15, Q17</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>Derivatives up to order two (explicit, implicit, parametric)</td>
+            <td>Section 8</td>
+            <td>Q16, Q17</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</body>
+</html>

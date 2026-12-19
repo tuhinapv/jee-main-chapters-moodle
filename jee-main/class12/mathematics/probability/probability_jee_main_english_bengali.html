@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Probability — JEE Main Tutorial (English &amp; Bengali)</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #FFFFFF;
+      color: #1E293B;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Bengali", "Kohinoor Bangla", "Bangla Sangam MN", "Vrinda", "SolaimanLipi", sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+    h1, h2, h3, h4 {
+      color: #0F172A;
+      line-height: 1.3;
+      margin-top: 1.4em;
+      margin-bottom: 0.5em;
+    }
+    h1 {
+      font-size: 1.9rem;
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 8px;
+      margin-top: 0;
+    }
+    h2 {
+      font-size: 1.45rem;
+      border-left: 4px solid #2563EB;
+      padding-left: 10px;
+    }
+    h3 {
+      font-size: 1.18rem;
+      color: #1E3A8A;
+    }
+    h4 {
+      font-size: 1.04rem;
+      color: #0D9488;
+    }
+    p {
+      margin: 0.6em 0;
+    }
+    ul, ol {
+      margin: 0.5em 0 0.8em 1.4em;
+      padding: 0;
+    }
+    li {
+      margin-bottom: 0.35em;
+    }
+    .lang-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+    .lang-en {
+      background-color: #DBEAFE;
+      color: #1E40AF;
+    }
+    .lang-bn {
+      background-color: #CCFBF1;
+      color: #0F766E;
+    }
+    .intro-block, .concept-card, .example-card, .question-card, .recap-card, .checklist-card {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      max-width: 100%;
+    }
+    .concept-card {
+      border-left: 4px solid #2563EB;
+    }
+    .example-card {
+      border-left: 4px solid #0D9488;
+      background-color: #FFFFFF;
+    }
+    .question-card {
+      border-left: 4px solid #1E293B;
+      background-color: #FFFFFF;
+    }
+    .formula-box {
+      background-color: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 5px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      max-width: 100%;
+    }
+    .pitfall-box {
+      background-color: #FEF2F2;
+      border: 1px solid #FECACA;
+      border-left: 4px solid #DC2626;
+      border-radius: 5px;
+      padding: 10px 14px;
+      margin: 10px 0;
+    }
+    .answer-box {
+      background-color: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin-top: 10px;
+      font-weight: 600;
+    }
+    .solution-box {
+      background-color: #F8FAFC;
+      border-top: 1px dashed #94A3B8;
+      padding: 10px 12px 4px 12px;
+      margin-top: 8px;
+    }
+    .diagram-wrap {
+      margin: 12px 0;
+      padding: 10px;
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 5px;
+      max-width: 100%;
+    }
+    .diagram-wrap svg {
+      display: block;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .diagram-caption {
+      text-align: center;
+      font-size: 0.88rem;
+      color: #475569;
+      margin-top: 6px;
+    }
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 7px 10px;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+    th {
+      background-color: #E2E8F0;
+      color: #0F172A;
+      font-weight: 700;
+    }
+    .options-list {
+      list-style-type: none;
+      margin-left: 0;
+      padding-left: 4px;
+    }
+    .options-list li {
+      margin-bottom: 4px;
+    }
+    .q-meta {
+      font-size: 0.84rem;
+      color: #475569;
+      margin-bottom: 6px;
+    }
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+    @media print {
+      body {
+        font-size: 11pt;
+        background-color: #FFFFFF;
+      }
+      main {
+        max-width: 100%;
+        padding: 0;
+      }
+      .concept-card, .example-card, .question-card, .recap-card, .checklist-card, .formula-box, .diagram-wrap {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+<main>
+
+  <!-- TITLE & OVERVIEW -->
+  <header>
+    <h1>Probability — JEE Main Study Tutorial</h1>
+    <div class="intro-block" lang="en">
+      <span class="lang-badge lang-en">English</span>
+      <p><strong>Exam Context &amp; Scope:</strong> Probability is a high-yield, scoring chapter in JEE Main Mathematics. Problems typically test logical modeling of random experiments, careful selection of theorems, and accurate calculation rather than heavy algebraic manipulation. This tutorial covers the complete JEE Main scope: (1) addition and multiplication theorems of probability (including conditional probability and independence), (2) the law of total probability and Bayes' theorem, and (3) probability distribution of a discrete random variable (mean, variance, and the binomial distribution).</p>
+      <p><strong>Prerequisites:</strong> Familiarity with set operations (union, intersection, complement), basic counting principles (permutations and combinations), and equally likely outcomes in a finite sample space.</p>
+      <p><strong>Learning Objectives:</strong> After completing this tutorial, you will be able to:</p>
+      <ul>
+        <li>Compute probabilities of combined and conditional events using the addition and multiplication theorems.</li>
+        <li>Distinguish between mutually exclusive events and independent events without confusion.</li>
+        <li>Apply the law of total probability and Bayes' theorem to multi-stage and inverse-probability problems.</li>
+        <li>Construct probability distributions of discrete random variables, compute their mean and variance, and model independent repeated trials using the binomial distribution.</li>
+      </ul>
+    </div>
+
+    <h1>সম্ভাবনা (Probability) — JEE Main পাঠ্য সহায়িকা</h1>
+    <div class="intro-block" lang="bn">
+      <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+      <p><strong>পরীক্ষার প্রেক্ষাপট ও পরিধি:</strong> JEE Main গণিতে 'সম্ভাবনা' একটি অত্যন্ত গুরুত্বপূর্ণ এবং নম্বর তোলার জন্য উপযোগী অধ্যায়। এই অধ্যায়ের প্রশ্নগুলিতে সাধারণত জটিল বীজগণিতের পরিবর্তে দৈব পরীক্ষার সঠিক যুক্তিভিত্তিক মডেল তৈরি, উপযুক্ত উপপাদ্য নির্বাচন এবং নির্ভুল গণনার দক্ষতা পরীক্ষা করা হয়। এই সহায়িকায় JEE Main-এর সম্পূর্ণ পাঠ্যক্রম অন্তর্ভুক্ত করা হয়েছে: (১) সম্ভাবনার যোগ ও গুণন উপপাদ্য (শর্তাধীন সম্ভাবনা এবং স্বাধীন ঘটনা সহ), (২) সম্পূর্ণ সম্ভাবনার সূত্র ও বেইজের উপপাদ্য (Bayes' theorem), এবং (৩) বিচ্ছিন্ন দৈব চলকের সম্ভাবনা বিভাজন (গড়, ভেদমান ও দ্বিপদ বিভাজন)।</p>
+      <p><strong>পূর্বজ্ঞান:</strong> সেট তত্ত্বের মৌলিক প্রক্রিয়া (সংযোগ, ছেদ, পূরক), গণনার মৌলিক নীতি (বিন্যাস ও সমবায়) এবং সসীম নমুনা দেশে সমসম্ভব ফলাফল সম্পর্কে প্রাথমিক ধারণা থাকা প্রয়োজন।</p>
+      <p><strong>শিখন উদ্দেশ্য:</strong> এই সহায়িকাটি সম্পন্ন করার পর আপনি সক্ষম হবেন:</p>
+      <ul>
+        <li>যোগ ও গুণন উপপাদ্য ব্যবহার করে যৌগিক ও শর্তাধীন ঘটনার সম্ভাবনা নির্ণয় করতে।</li>
+        <li>পরস্পর বিচ্ছিন্ন (mutually exclusive) এবং স্বাধীন (independent) ঘটনার মধ্যে পার্থক্য সঠিকভাবে বুঝতে।</li>
+        <li>বহু-স্তরীয় এবং বিপরীত-সম্ভাবনা সমস্যায় সম্পূর্ণ সম্ভাবনার সূত্র ও বেইজের উপপাদ্য প্রয়োগ করতে।</li>
+        <li>বিচ্ছিন্ন দৈব চলকের সম্ভাবনা বিভাজন গঠন করতে, তার গড় ও ভেদমান নির্ণয় করতে এবং স্বাধীন পুনরাবৃত্ত চেষ্টায় দ্বিপদ বিভাজন প্রয়োগ করতে।</li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- SECTION 1: ADDITION AND MULTIPLICATION THEOREMS -->
+  <section>
+    <h2>1. Addition and Multiplication Theorems of Probability</h2>
+    <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-badge lang-en">English</span>
+      <h3>1.1 Foundations and the Addition Theorem of Probability</h3>
+      <p>A <strong>random experiment</strong> is an action whose outcome cannot be predicted with certainty. The set of all possible outcomes is the <strong>sample space</strong> \(S\), and any subset \(A \subseteq S\) is an <strong>event</strong>. For a finite sample space with equally likely outcomes, the probability of event \(A\) is \(P(A) = \frac{n(A)}{n(S)}\), satisfying \(0 \le P(A) \le 1\), \(P(\emptyset) = 0\), and \(P(S) = 1\).</p>
+      <p>Two events \(A\) and \(B\) are <strong>mutually exclusive</strong> (disjoint) if they cannot occur together, meaning \(A \cap B = \emptyset\). A collection of events \(E_1, E_2, \dots, E_n\) is <strong>exhaustive</strong> if their union equals the entire sample space: \(\bigcup_{i=1}^n E_i = S\).</p>
+      <div class="formula-box">
+        <p><strong>Addition Theorem (Two Events):</strong></p>
+        \[P(A \cup B) = P(A) + P(B) - P(A \cap B)\]
+        <p><strong>Special Case (Mutually Exclusive Events):</strong> If \(A \cap B = \emptyset\), then \(P(A \cap B) = 0\), so:</p>
+        \[P(A \cup B) = P(A) + P(B)\]
+        <p><strong>Addition Theorem (Three Events):</strong></p>
+        \[P(A \cup B \cup C) = P(A) + P(B) + P(C) - P(A \cap B) - P(B \cap C) - P(C \cap A) + P(A \cap B \cap C)\]
+      </div>
+      <p><strong>Reasoning:</strong> When adding \(P(A)\) and \(P(B)\), the overlapping region \(A \cap B\) is counted twice, so subtracting \(P(A \cap B)\) once corrects the double count. Similarly, for three events, subtracting the pairwise intersections removes the triple overlap \(A \cap B \cap C\) three times after it was added three times, so \(P(A \cap B \cap C)\) is added back once.</p>
+      <p><strong>Derived Identities (Complements and De Morgan's Laws):</strong></p>
+      <ul>
+        <li>Probability that event \(A\) does not occur: \(P(A') = 1 - P(A)\).</li>
+        <li>Probability that neither \(A\) nor \(B\) occurs: \(P(A' \cap B') = P((A \cup B)') = 1 - P(A \cup B)\).</li>
+        <li>Probability that \(A\) occurs but \(B\) does not: \(P(A \cap B') = P(A) - P(A \cap B)\).</li>
+        <li>Probability that <em>exactly one</em> of \(A\) or \(B\) occurs: \(P(A \cap B') + P(A' \cap B) = P(A) + P(B) - 2P(A \cap B) = P(A \cup B) - P(A \cap B)\).</li>
+      </ul>
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 520 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Venn diagram for two overlapping events A and B">
+          <rect x="10" y="10" width="500" height="200" rx="8" fill="#F8FAFC" stroke="#1E293B" stroke-width="2"/>
+          <text x="24" y="34" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1E293B">Sample Space S</text>
+          <circle cx="205" cy="115" r="72" fill="#2563EB" fill-opacity="0.18" stroke="#2563EB" stroke-width="2.5"/>
+          <circle cx="315" cy="115" r="72" fill="#0D9488" fill-opacity="0.18" stroke="#0D9488" stroke-width="2.5"/>
+          <text x="150" y="110" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E3A8A" text-anchor="middle">A ∩ B'</text>
+          <text x="150" y="130" font-family="sans-serif" font-size="12" fill="#1E3A8A" text-anchor="middle">(Only A)</text>
+          <text x="260" y="110" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0F172A" text-anchor="middle">A ∩ B</text>
+          <text x="260" y="130" font-family="sans-serif" font-size="12" fill="#0F172A" text-anchor="middle">(Both)</text>
+          <text x="370" y="110" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0F766E" text-anchor="middle">A' ∩ B</text>
+          <text x="370" y="130" font-family="sans-serif" font-size="12" fill="#0F766E" text-anchor="middle">(Only B)</text>
+          <text x="440" y="190" font-family="sans-serif" font-size="13" fill="#475569" text-anchor="middle">A' ∩ B' (Neither)</text>
+        </svg>
+        <div class="diagram-caption">Venn diagram showing disjoint regions of two overlapping events \(A\) and \(B\) inside sample space \(S\).</div>
+      </div>
+    </section>
+
+    <h2>১. সম্ভাবনার যোগ ও গুণন উপপাদ্য</h2>
+    <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="bengali" data-syllabus-items="1">
+      <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+      <h3>১.১ মৌলিক ধারণা এবং সম্ভাবনার যোগ উপপাদ্য</h3>
+      <p>একটি <strong>দৈব পরীক্ষা (random experiment)</strong> হলো এমন একটি পরীক্ষা যার ফলাফল আগে থেকে নিশ্চিতভাবে বলা যায় না। সমস্ত সম্ভাব্য ফলাফলের সেটকে <strong>নমুনা দেশ (sample space)</strong> \(S\) বলা হয় এবং এর যেকোনো উপসেট \(A \subseteq S\) হলো একটি <strong>ঘটনা (event)</strong>। সসীম সংখ্যক সমসম্ভব ফলাফল বিশিষ্ট নমুনা দেশে ঘটনা \(A\)-এর সম্ভাবনা \(P(A) = \frac{n(A)}{n(S)}\), যেখানে \(0 \le P(A) \le 1\), \(P(\emptyset) = 0\) এবং \(P(S) = 1\)।</p>
+      <p>দুটি ঘটনা \(A\) এবং \(B\)-কে <strong>পরস্পর বিচ্ছিন্ন (mutually exclusive)</strong> বলা হয় যদি তারা একসাথে ঘটতে না পারে, অর্থাৎ \(A \cap B = \emptyset\)। একগুচ্ছ ঘটনা \(E_1, E_2, \dots, E_n\)-কে <strong>সম্পূর্ণ বা নিঃশেষক (exhaustive)</strong> বলা হয় যদি তাদের সংযোগ সম্পূর্ণ নমুনা দেশের সমান হয়: \(\bigcup_{i=1}^n E_i = S\)।</p>
+      <div class="formula-box">
+        <p><strong>যোগ উপপাদ্য (দুটি ঘটনার জন্য):</strong></p>
+        \[P(A \cup B) = P(A) + P(B) - P(A \cap B)\]
+        <p><strong>বিশেষ ক্ষেত্র (পরস্পর বিচ্ছিন্ন ঘটনা):</strong> যদি \(A \cap B = \emptyset\) হয়, তবে \(P(A \cap B) = 0\), সুতরাং:</p>
+        \[P(A \cup B) = P(A) + P(B)\]
+        <p><strong>যোগ উপপাদ্য (তিনটি ঘটনার জন্য):</strong></p>
+        \[P(A \cup B \cup C) = P(A) + P(B) + P(C) - P(A \cap B) - P(B \cap C) - P(C \cap A) + P(A \cap B \cap C)\]
+      </div>
+      <p><strong>যুক্তি:</strong> \(P(A)\) এবং \(P(B)\) যোগ করার সময় সাধারণ অংশ \(A \cap B\) দুবার গণনা হয়ে যায়, তাই একবার \(P(A \cap B)\) বিয়োগ করে তা সংশোধন করা হয়। একইভাবে, তিনটি ঘটনার ক্ষেত্রে জোড়ায় জোড়ায় ছেদগুলি বিয়োগ করলে তিনটির সাধারণ অংশ \(A \cap B \cap C\) তিনবার যোগ হওয়ার পর তিনবার বাদ পড়ে যায়, তাই \(P(A \cap B \cap C)\) একবার যোগ করতে হয়।</p>
+      <p><strong>আনুষঙ্গিক অভেদসমূহ (পূরক ও ডি-মর্গানের সূত্র):</strong></p>
+      <ul>
+        <li>ঘটনা \(A\) না ঘটার সম্ভাবনা: \(P(A') = 1 - P(A)\)।</li>
+        <li>\(A\) এবং \(B\) কোনোটিই না ঘটার সম্ভাবনা: \(P(A' \cap B') = P((A \cup B)') = 1 - P(A \cup B)\)।</li>
+        <li>\(A\) ঘটে কিন্তু \(B\) ঘটে না তার সম্ভাবনা: \(P(A \cap B') = P(A) - P(A \cap B)\)।</li>
+        <li>\(A\) অথবা \(B\)-এর মধ্যে <em>ঠিক একটি</em> ঘটার সম্ভাবনা: \(P(A \cap B') + P(A' \cap B) = P(A) + P(B) - 2P(A \cap B) = P(A \cup B) - P(A \cap B)\)।</li>
+      </ul>
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 520 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="দুটি ঘটনা A এবং B এর ভেন চিত্র">
+          <rect x="10" y="10" width="500" height="200" rx="8" fill="#F8FAFC" stroke="#1E293B" stroke-width="2"/>
+          <text x="24" y="34" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1E293B">নমুনা দেশ S</text>
+          <circle cx="205" cy="115" r="72" fill="#2563EB" fill-opacity="0.18" stroke="#2563EB" stroke-width="2.5"/>
+          <circle cx="315" cy="115" r="72" fill="#0D9488" fill-opacity="0.18" stroke="#0D9488" stroke-width="2.5"/>
+          <text x="150" y="110" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E3A8A" text-anchor="middle">A ∩ B'</text>
+          <text x="150" y="130" font-family="sans-serif" font-size="12" fill="#1E3A8A" text-anchor="middle">(শুধু A)</text>
+          <text x="260" y="110" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0F172A" text-anchor="middle">A ∩ B</text>
+          <text x="260" y="130" font-family="sans-serif" font-size="12" fill="#0F172A" text-anchor="middle">(উভয়ই)</text>
+          <text x="370" y="110" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0F766E" text-anchor="middle">A' ∩ B</text>
+          <text x="370" y="130" font-family="sans-serif" font-size="12" fill="#0F766E" text-anchor="middle">(শুধু B)</text>
+          <text x="435" y="190" font-family="sans-serif" font-size="13" fill="#475569" text-anchor="middle">A' ∩ B' (কোনোটিই নয়)</text>
+        </svg>
+        <div class="diagram-caption">নমুনা দেশ \(S\)-এর ভেতরে দুটি পরস্পরছেদী ঘটনা \(A\) ও \(B\)-এর বিচ্ছিন্ন অংশগুলির ভেন চিত্র।</div>
+      </div>
+    </section>
+
+    <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-badge lang-en">English</span>
+      <h3>1.2 Conditional Probability, Multiplication Theorem, and Independence</h3>
+      <p><strong>Conditional Probability:</strong> Suppose we know that event \(B\) has already occurred, where \(P(B) > 0\). This restricts our effective sample space from \(S\) to \(B\). The conditional probability of \(A\) given \(B\), denoted \(P(A \mid B)\), is the fraction of \(B\) in which \(A\) also occurs:</p>
+      <div class="formula-box">
+        \[P(A \mid B) = \frac{P(A \cap B)}{P(B)}, \quad P(B) > 0\]
+        <p><strong>Multiplication Theorem:</strong> Rearranging the definition gives the probability that both \(A\) and \(B\) occur:</p>
+        \[P(A \cap B) = P(B)\,P(A \mid B) = P(A)\,P(B \mid A)\]
+        <p><strong>Chain Rule (Three Events):</strong></p>
+        \[P(A \cap B \cap C) = P(A)\,P(B \mid A)\,P(C \mid A \cap B)\]
+      </div>
+      <p><strong>Independent Events:</strong> Two events \(A\) and \(B\) are <strong>independent</strong> if the occurrence of one does not alter the probability of the other, i.e., \(P(A \mid B) = P(A)\) (for \(P(B) > 0\)). Substituting this into the multiplication theorem yields the symmetric definition valid even if \(P(A)=0\) or \(P(B)=0\):</p>
+      <div class="formula-box">
+        \[P(A \cap B) = P(A)\,P(B)\]
+      </div>
+      <p><strong>Key Properties of Independence:</strong></p>
+      <ul>
+        <li>If \(A\) and \(B\) are independent, then \((A, B')\), \((A', B)\), and \((A', B')\) are also independent pairs.</li>
+        <li>For three events \(A, B, C\) to be <strong>mutually independent</strong>, all four conditions must hold:
+          \(P(A \cap B) = P(A)P(B)\), \(P(B \cap C) = P(B)P(C)\), \(P(C \cap A) = P(C)P(A)\), <strong>and</strong> \(P(A \cap B \cap C) = P(A)P(B)P(C)\). Pairwise independence alone does not guarantee mutual independence.</li>
+      </ul>
+      <div class="pitfall-box">
+        <p><strong>Crucial Distinction — Mutually Exclusive vs. Independent:</strong> Students frequently confuse these two concepts. If \(P(A) > 0\) and \(P(B) > 0\) and \(A, B\) are <em>mutually exclusive</em>, then \(P(A \cap B) = 0 \neq P(A)P(B)\). Thus, two non-impossible mutually exclusive events are <strong>never</strong> independent—in fact, knowing one occurred guarantees the other did not!</p>
+      </div>
+    </section>
+
+    <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="bengali" data-syllabus-items="1">
+      <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+      <h3>১.২ শর্তাধীন সম্ভাবনা, গুণন উপপাদ্য এবং স্বাধীন ঘটনা</h3>
+      <p><strong>শর্তাধীন সম্ভাবনা (Conditional Probability):</strong> ধরা যাক ঘটনা \(B\) ইতিমধ্যেই ঘটেছে, যেখানে \(P(B) > 0\)। এর ফলে আমাদের কার্যকর নমুনা দেশ \(S\) থেকে সংকুচিত হয়ে \(B\)-তে পরিণত হয়। \(B\) ঘটার শর্তে \(A\) ঘটার শর্তাধীন সম্ভাবনা \(P(A \mid B)\) হলো \(B\)-এর সেই অংশ যেখানে \(A\)-ও ঘটে:</p>
+      <div class="formula-box">
+        \[P(A \mid B) = \frac{P(A \cap B)}{P(B)}, \quad P(B) > 0\]
+        <p><strong>গুণন উপপাদ্য (Multiplication Theorem):</strong> সংজ্ঞাটি সাজিয়ে লিখলে \(A\) এবং \(B\) উভয়ই ঘটার সম্ভাবনা পাওয়া যায়:</p>
+        \[P(A \cap B) = P(B)\,P(A \mid B) = P(A)\,P(B \mid A)\]
+        <p><strong>শৃঙ্খল নিয়ম (তিনটি ঘটনার জন্য):</strong></p>
+        \[P(A \cap B \cap C) = P(A)\,P(B \mid A)\,P(C \mid A \cap B)\]
+      </div>
+      <p><strong>স্বাধীন ঘটনা (Independent Events):</strong> দুটি ঘটনা \(A\) এবং \(B\)-কে <strong>স্বাধীন</strong> বলা হয় যদি একটির ঘটা বা না ঘটা অন্যটির সম্ভাবনাকে প্রভাবিত না করে, অর্থাৎ \(P(A \mid B) = P(A)\) (যখন \(P(B) > 0\))। এটি গুণন উপপাদ্যে বসালে প্রতিসম সংজ্ঞাটি পাওয়া যায় (যা \(P(A)=0\) বা \(P(B)=0\) হলেও প্রযোজ্য):</p>
+      <div class="formula-box">
+        \[P(A \cap B) = P(A)\,P(B)\]
+      </div>
+      <p><strong>স্বাধীন ঘটনার মূল বৈশিষ্ট্য:</strong></p>
+      <ul>
+        <li>যদি \(A\) এবং \(B\) স্বাধীন হয়, তবে \((A, B')\), \((A', B)\) এবং \((A', B')\) জোড়াগুলিও স্বাধীন হবে।</li>
+        <li>তিনটি ঘটনা \(A, B, C\) <strong>পারস্পরিকভাবে স্বাধীন (mutually independent)</strong> হওয়ার জন্য চারটি শর্তই পূরণ হতে হবে:
+          \(P(A \cap B) = P(A)P(B)\), \(P(B \cap C) = P(B)P(C)\), \(P(C \cap A) = P(C)P(A)\), <strong>এবং</strong> \(P(A \cap B \cap C) = P(A)P(B)P(C)\)। কেবল জোড়ায় জোড়ায় স্বাধীন হলেই পারস্পরিক স্বাধীনতা নিশ্চিত হয় না।</li>
+      </ul>
+      <div class="pitfall-box">
+        <p><strong>গুরুত্বপূর্ণ পার্থক্য — পরস্পর বিচ্ছিন্ন বনাম স্বাধীন ঘটনা:</strong> শিক্ষার্থীরা প্রায়ই এই দুটি ধারণাকে গুলিয়ে ফেলে। যদি \(P(A) > 0\) এবং \(P(B) > 0\) হয় এবং \(A, B\) <em>পরস্পর বিচ্ছিন্ন</em> হয়, তবে \(P(A \cap B) = 0 \neq P(A)P(B)\)। অর্থাৎ, অশূন্য সম্ভাবনাবিশিষ্ট দুটি পরস্পর বিচ্ছিন্ন ঘটনা <strong>কখনই</strong> স্বাধীন হতে পারে না—বরং একটি ঘটলে অন্যটি নিশ্চিতভাবে ঘটবে না!</p>
+      </div>
+    </section>
+  </section>
+
+  <!-- SECTION 2: LAW OF TOTAL PROBABILITY AND BAYES' THEOREM -->
+  <section>
+    <h2>2. Law of Total Probability and Bayes' Theorem</h2>
+    <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-badge lang-en">English</span>
+      <h3>2.1 Partition of a Sample Space and Law of Total Probability</h3>
+      <p>A collection of events \(\{E_1, E_2, \dots, E_n\}\) forms a <strong>partition</strong> of the sample space \(S\) if:</p>
+      <ol>
+        <li>They are pairwise mutually exclusive: \(E_i \cap E_j = \emptyset\) for all \(i \neq j\).</li>
+        <li>They are exhaustive: \(E_1 \cup E_2 \cup \dots \cup E_n = S\).</li>
+        <li>Each event has positive probability: \(P(E_i) > 0\) for all \(i\).</li>
+      </ol>
+      <p>Any event \(A \subseteq S\) can be decomposed into disjoint pieces \(A = (A \cap E_1) \cup (A \cap E_2) \cup \dots \cup (A \cap E_n)\). Applying the addition theorem for disjoint events and the multiplication theorem to each piece yields the <strong>Law of Total Probability</strong>:</p>
+      <div class="formula-box">
+        \[P(A) = \sum_{i=1}^{n} P(E_i)\,P(A \mid E_i)\]
+      </div>
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 520 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Probability tree illustrating Law of Total Probability">
+          <circle cx="45" cy="110" r="6" fill="#1E293B"/>
+          <text x="38" y="96" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="middle">S</text>
+          <!-- Branches to E1, E2, E3 -->
+          <line x1="51" y1="107" x2="185" y2="42" stroke="#2563EB" stroke-width="2"/>
+          <line x1="51" y1="110" x2="185" y2="110" stroke="#2563EB" stroke-width="2"/>
+          <line x1="51" y1="113" x2="185" y2="178" stroke="#2563EB" stroke-width="2"/>
+          <text x="112" y="64" font-family="sans-serif" font-size="12" fill="#1E3A8A">P(E₁)</text>
+          <text x="115" y="103" font-family="sans-serif" font-size="12" fill="#1E3A8A">P(E₂)</text>
+          <text x="112" y="162" font-family="sans-serif" font-size="12" fill="#1E3A8A">P(E₃)</text>
+          <!-- Nodes E1, E2, E3 -->
+          <rect x="185" y="26" width="44" height="30" rx="5" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="207" y="46" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E3A8A" text-anchor="middle">E₁</text>
+          <rect x="185" y="95" width="44" height="30" rx="5" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="207" y="115" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E3A8A" text-anchor="middle">E₂</text>
+          <rect x="185" y="164" width="44" height="30" rx="5" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="207" y="184" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E3A8A" text-anchor="middle">E₃</text>
+          <!-- Branches to A and A' -->
+          <line x1="229" y1="36" x2="365" y2="26" stroke="#0D9488" stroke-width="2"/>
+          <line x1="229" y1="46" x2="365" y2="56" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line x1="229" y1="105" x2="365" y2="95" stroke="#0D9488" stroke-width="2"/>
+          <line x1="229" y1="115" x2="365" y2="125" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line x1="229" y1="174" x2="365" y2="164" stroke="#0D9488" stroke-width="2"/>
+          <line x1="229" y1="184" x2="365" y2="194" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <text x="295" y="23" font-family="sans-serif" font-size="11.5" fill="#0F766E" text-anchor="middle">P(A | E₁)</text>
+          <text x="295" y="92" font-family="sans-serif" font-size="11.5" fill="#0F766E" text-anchor="middle">P(A | E₂)</text>
+          <text x="295" y="161" font-family="sans-serif" font-size="11.5" fill="#0F766E" text-anchor="middle">P(A | E₃)</text>
+          <!-- Outcomes -->
+          <text x="374" y="30" font-family="sans-serif" font-size="12.5" font-weight="bold" fill="#0F766E">A → P(E₁)P(A | E₁)</text>
+          <text x="374" y="60" font-family="sans-serif" font-size="12" fill="#64748B">A'</text>
+          <text x="374" y="99" font-family="sans-serif" font-size="12.5" font-weight="bold" fill="#0F766E">A → P(E₂)P(A | E₂)</text>
+          <text x="374" y="129" font-family="sans-serif" font-size="12" fill="#64748B">A'</text>
+          <text x="374" y="168" font-family="sans-serif" font-size="12.5" font-weight="bold" fill="#0F766E">A → P(E₃)P(A | E₃)</text>
+          <text x="374" y="198" font-family="sans-serif" font-size="12" fill="#64748B">A'</text>
+        </svg>
+        <div class="diagram-caption">Probability tree for a three-way partition \(\{E_1, E_2, E_3\}\): \(P(A)\) is the sum of the three solid teal paths.</div>
+      </div>
+    </section>
+
+    <h2>২. সম্পূর্ণ সম্ভাবনার সূত্র ও বেইজের উপপাদ্য</h2>
+    <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="bengali" data-syllabus-items="2">
+      <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+      <h3>২.১ নমুনা দেশের বিভাজন এবং সম্পূর্ণ সম্ভাবনার সূত্র</h3>
+      <p>একগুচ্ছ ঘটনা \(\{E_1, E_2, \dots, E_n\}\) নমুনা দেশ \(S\)-এর একটি <strong>বিভাজন (partition)</strong> গঠন করে যদি:</p>
+      <ol>
+        <li>তারা জোড়ায় জোড়ায় পরস্পর বিচ্ছিন্ন হয়: সকল \(i \neq j\)-এর জন্য \(E_i \cap E_j = \emptyset\)।</li>
+        <li>তারা সম্পূর্ণ (exhaustive) হয়: \(E_1 \cup E_2 \cup \dots \cup E_n = S\)।</li>
+        <li>প্রতিটি ঘটনার সম্ভাবনা ধনাত্মক হয়: সকল \(i\)-এর জন্য \(P(E_i) > 0\)।</li>
+      </ol>
+      <p>যেকোনো ঘটনা \(A \subseteq S\)-কে পরস্পর বিচ্ছিন্ন অংশে ভাঙা যায়: \(A = (A \cap E_1) \cup (A \cap E_2) \cup \dots \cup (A \cap E_n)\)। বিচ্ছিন্ন ঘটনার যোগ উপপাদ্য ও গুণন উপপাদ্য প্রয়োগ করলে <strong>সম্পূর্ণ সম্ভাবনার সূত্র (Law of Total Probability)</strong> পাওয়া যায়:</p>
+      <div class="formula-box">
+        \[P(A) = \sum_{i=1}^{n} P(E_i)\,P(A \mid E_i)\]
+      </div>
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 520 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="সম্পূর্ণ সম্ভাবনার সূত্রের বৃক্ষচিত্র">
+          <circle cx="45" cy="110" r="6" fill="#1E293B"/>
+          <text x="38" y="96" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="middle">S</text>
+          <line x1="51" y1="107" x2="185" y2="42" stroke="#2563EB" stroke-width="2"/>
+          <line x1="51" y1="110" x2="185" y2="110" stroke="#2563EB" stroke-width="2"/>
+          <line x1="51" y1="113" x2="185" y2="178" stroke="#2563EB" stroke-width="2"/>
+          <text x="112" y="64" font-family="sans-serif" font-size="12" fill="#1E3A8A">P(E₁)</text>
+          <text x="115" y="103" font-family="sans-serif" font-size="12" fill="#1E3A8A">P(E₂)</text>
+          <text x="112" y="162" font-family="sans-serif" font-size="12" fill="#1E3A8A">P(E₃)</text>
+          <rect x="185" y="26" width="44" height="30" rx="5" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="207" y="46" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E3A8A" text-anchor="middle">E₁</text>
+          <rect x="185" y="95" width="44" height="30" rx="5" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="207" y="115" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E3A8A" text-anchor="middle">E₂</text>
+          <rect x="185" y="164" width="44" height="30" rx="5" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="207" y="184" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E3A8A" text-anchor="middle">E₃</text>
+          <line x1="229" y1="36" x2="365" y2="26" stroke="#0D9488" stroke-width="2"/>
+          <line x1="229" y1="46" x2="365" y2="56" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line x1="229" y1="105" x2="365" y2="95" stroke="#0D9488" stroke-width="2"/>
+          <line x1="229" y1="115" x2="365" y2="125" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line x1="229" y1="174" x2="365" y2="164" stroke="#0D9488" stroke-width="2"/>
+          <line x1="229" y1="184" x2="365" y2="194" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <text x="295" y="23" font-family="sans-serif" font-size="11.5" fill="#0F766E" text-anchor="middle">P(A | E₁)</text>
+          <text x="295" y="92" font-family="sans-serif" font-size="11.5" fill="#0F766E" text-anchor="middle">P(A | E₂)</text>
+          <text x="295" y="161" font-family="sans-serif" font-size="11.5" fill="#0F766E" text-anchor="middle">P(A | E₃)</text>
+          <text x="374" y="30" font-family="sans-serif" font-size="12.5" font-weight="bold" fill="#0F766E">A → P(E₁)P(A | E₁)</text>
+          <text x="374" y="60" font-family="sans-serif" font-size="12" fill="#64748B">A'</text>
+          <text x="374" y="99" font-family="sans-serif" font-size="12.5" font-weight="bold" fill="#0F766E">A → P(E₂)P(A | E₂)</text>
+          <text x="374" y="129" font-family="sans-serif" font-size="12" fill="#64748B">A'</text>
+          <text x="374" y="168" font-family="sans-serif" font-size="12.5" font-weight="bold" fill="#0F766E">A → P(E₃)P(A | E₃)</text>
+          <text x="374" y="198" font-family="sans-serif" font-size="12" fill="#64748B">A'</text>
+        </svg>
+        <div class="diagram-caption">ত্রিমুখী বিভাজন \(\{E_1, E_2, E_3\}\)-এর জন্য সম্ভাবনা বৃক্ষচিত্র: \(P(A)\) হলো তিনটি গাঢ় সবুজ পথের যোগফল।</div>
+      </div>
+    </section>
+
+    <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-badge lang-en">English</span>
+      <h3>2.2 Bayes' Theorem (Inverse Probability)</h3>
+      <p>While the Law of Total Probability moves forward from causes \(E_i\) to an observed outcome \(A\), <strong>Bayes' Theorem</strong> reverses the direction: given that outcome \(A\) (with \(P(A) > 0\)) has occurred, what is the updated probability that it originated from a specific cause \(E_k\)?</p>
+      <p><strong>Derivation:</strong> By definition of conditional probability, \(P(E_k \mid A) = \frac{P(E_k \cap A)}{P(A)}\). Using the multiplication theorem in the numerator and the law of total probability in the denominator gives:</p>
+      <div class="formula-box">
+        \[P(E_k \mid A) = \frac{P(E_k)\,P(A \mid E_k)}{\sum_{i=1}^{n} P(E_i)\,P(A \mid E_i)}\]
+      </div>
+      <p><strong>Terminology:</strong></p>
+      <ul>
+        <li>\(P(E_k)\) is the <strong>prior probability</strong> of hypothesis \(E_k\) before observing \(A\).</li>
+        <li>\(P(A \mid E_k)\) is the <strong>likelihood</strong> of observing \(A\) under hypothesis \(E_k\).</li>
+        <li>\(P(E_k \mid A)\) is the <strong>posterior probability</strong> of \(E_k\) after observing \(A\).</li>
+      </ul>
+      <div class="pitfall-box">
+        <p><strong>Common Pitfalls:</strong> (1) Never confuse \(P(A \mid E_k)\) with \(P(E_k \mid A)\). For instance, the probability of testing positive given a disease is rarely equal to the probability of having the disease given a positive test—ignoring the prior \(P(E_k)\) is called <em>base-rate neglect</em>. (2) Always verify that the denominator sums over <em>all</em> mutually exclusive and exhaustive hypotheses \(E_1, \dots, E_n\).</p>
+      </div>
+    </section>
+
+    <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="bengali" data-syllabus-items="2">
+      <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+      <h3>২.২ বেইজের উপপাদ্য (বিপরীত সম্ভাবনা)</h3>
+      <p>সম্পূর্ণ সম্ভাবনার সূত্র যেখানে কারণ \(E_i\) থেকে ফলাফল \(A\)-এর দিকে অগ্রসর হয়, <strong>বেইজের উপপাদ্য (Bayes' Theorem)</strong> সেখানে বিপরীত দিকে কাজ করে: ফলাফল \(A\) (যেখানে \(P(A) > 0\)) ঘটেছে বলে জানা থাকলে, সেটি একটি নির্দিষ্ট কারণ \(E_k\) থেকে উদ্ভূত হওয়ার সংশোধিত সম্ভাবনা কত?</p>
+      <p><strong>প্রতিপাদন:</strong> শর্তাধীন সম্ভাবনার সংজ্ঞা অনুযায়ী, \(P(E_k \mid A) = \frac{P(E_k \cap A)}{P(A)}\)। লবে গুণন উপপাদ্য এবং হরে সম্পূর্ণ সম্ভাবনার সূত্র প্রয়োগ করলে পাওয়া যায়:</p>
+      <div class="formula-box">
+        \[P(E_k \mid A) = \frac{P(E_k)\,P(A \mid E_k)}{\sum_{i=1}^{n} P(E_i)\,P(A \mid E_i)}\]
+      </div>
+      <p><strong>পরিভাষা:</strong></p>
+      <ul>
+        <li>\(P(E_k)\) হলো ফলাফল \(A\) পর্যবেক্ষণের আগের <strong>পূর্ব সম্ভাবনা (prior probability)</strong>।</li>
+        <li>\(P(A \mid E_k)\) হলো \(E_k\) অনুকল্পের অধীনে \(A\) ঘটার <strong>সম্ভাব্যতা বা লাইকলিহুড (likelihood)</strong>।</li>
+        <li>\(P(E_k \mid A)\) হলো \(A\) পর্যবেক্ষণের পর \(E_k\)-এর <strong>পশ্চাৎ সম্ভাবনা (posterior probability)</strong>।</li>
+      </ul>
+      <div class="pitfall-box">
+        <p><strong>সাধারণ ভুল:</strong> (১) \(P(A \mid E_k)\) এবং \(P(E_k \mid A)\)-কে কখনোই এক মনে করবেন না। যেমন, রোগ থাকলে টেস্ট পজিটিভ হওয়ার সম্ভাবনা এবং টেস্ট পজিটিভ হলে রোগ থাকার সম্ভাবনা এক নয়—পূর্ব সম্ভাবনা \(P(E_k)\) উপেক্ষা করা একটি বড় ভুল। (২) সর্বদা নিশ্চিত করুন যে হরের যোগফলে পরস্পর বিচ্ছিন্ন ও সম্পূর্ণ <em>সকল</em> অনুকল্প \(E_1, \dots, E_n\) অন্তর্ভুক্ত হয়েছে।</p>
+      </div>
+    </section>
+  </section>
+
+  <!-- SECTION 3: PROBABILITY DISTRIBUTION OF A RANDOM VARIABLE -->
+  <section>
+    <h2>3. Probability Distribution of a Random Variable</h2>
+    <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="lang-badge lang-en">English</span>
+      <h3>3.1 Discrete Random Variable, PMF, Mean, and Variance</h3>
+      <p>A <strong>random variable</strong> \(X\) is a real-valued function \(X: S \to \mathbb{R}\) that assigns a numerical value to each outcome of a random experiment. A <strong>discrete random variable</strong> takes a finite or countably infinite set of distinct values \(x_1, x_2, \dots, x_n\) with probabilities \(p_i = P(X = x_i)\).</p>
+      <div class="formula-box">
+        <p><strong>Conditions for a Valid Probability Mass Function (PMF):</strong></p>
+        \[p_i \ge 0 \quad \text{for all } i, \qquad \sum_{i} p_i = 1\]
+        <p><strong>Mean (Expected Value):</strong></p>
+        \[\mu = E(X) = \sum_{i} x_i p_i\]
+        <p><strong>Variance and Standard Deviation:</strong></p>
+        \[\sigma^2 = V(X) = E[(X - \mu)^2] = \sum_{i} (x_i - \mu)^2 p_i = E(X^2) - [E(X)]^2, \qquad \sigma = \sqrt{V(X)}\]
+        <p>where \(E(X^2) = \sum_{i} x_i^2 p_i\).</p>
+      </div>
+      <p><strong>Linearity and Scaling Properties (for constants \(a, b \in \mathbb{R}\)):</strong></p>
+      <ul>
+        <li>\(E(aX + b) = aE(X) + b\)</li>
+        <li>\(V(aX + b) = a^2 V(X)\) (adding a constant \(b\) shifts the distribution without changing its spread, so \(b\) disappears in variance).</li>
+        <li>Note that \(V(X) \ge 0\) always, which implies \(E(X^2) \ge [E(X)]^2\).</li>
+      </ul>
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 500 200" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bar chart of a discrete probability mass function">
+          <!-- Axes -->
+          <line x1="60" y1="160" x2="460" y2="160" stroke="#1E293B" stroke-width="2"/>
+          <line x1="60" y1="25" x2="60" y2="160" stroke="#1E293B" stroke-width="2"/>
+          <!-- Y-axis ticks -->
+          <text x="50" y="164" font-family="sans-serif" font-size="11" fill="#475569" text-anchor="end">0</text>
+          <line x1="55" y1="110" x2="60" y2="110" stroke="#1E293B" stroke-width="1.5"/>
+          <text x="50" y="114" font-family="sans-serif" font-size="11" fill="#475569" text-anchor="end">0.2</text>
+          <line x1="55" y1="60" x2="60" y2="60" stroke="#1E293B" stroke-width="1.5"/>
+          <text x="50" y="64" font-family="sans-serif" font-size="11" fill="#475569" text-anchor="end">0.4</text>
+          <text x="24" y="95" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">pᵢ</text>
+          <!-- Bars: x = -1 (0.1), 0 (0.2), 1 (0.3), 2 (0.4) -->
+          <rect x="95" y="135" width="44" height="25" fill="#2563EB" rx="2"/>
+          <text x="117" y="129" font-family="sans-serif" font-size="11" fill="#1E3A8A" text-anchor="middle">0.1</text>
+          <text x="117" y="178" font-family="sans-serif" font-size="12" fill="#1E293B" text-anchor="middle">-1</text>
+
+          <rect x="185" y="110" width="44" height="50" fill="#2563EB" rx="2"/>
+          <text x="207" y="104" font-family="sans-serif" font-size="11" fill="#1E3A8A" text-anchor="middle">0.2</text>
+          <text x="207" y="178" font-family="sans-serif" font-size="12" fill="#1E293B" text-anchor="middle">0</text>
+
+          <rect x="275" y="85" width="44" height="75" fill="#2563EB" rx="2"/>
+          <text x="297" y="79" font-family="sans-serif" font-size="11" fill="#1E3A8A" text-anchor="middle">0.3</text>
+          <text x="297" y="178" font-family="sans-serif" font-size="12" fill="#1E293B" text-anchor="middle">1</text>
+
+          <rect x="365" y="60" width="44" height="100" fill="#2563EB" rx="2"/>
+          <text x="387" y="54" font-family="sans-serif" font-size="11" fill="#1E3A8A" text-anchor="middle">0.4</text>
+          <text x="387" y="178" font-family="sans-serif" font-size="12" fill="#1E293B" text-anchor="middle">2</text>
+
+          <!-- Mean line at x = 1 -->
+          <line x1="297" y1="30" x2="297" y2="160" stroke="#0D9488" stroke-width="2" stroke-dasharray="5,3"/>
+          <text x="303" y="42" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F766E">μ = 1.0</text>
+          <text x="455" y="178" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">xᵢ</text>
+        </svg>
+        <div class="diagram-caption">Discrete PMF for \(X \in \{-1, 0, 1, 2\}\) with probabilities \(0.1, 0.2, 0.3, 0.4\) (sum \(= 1\)) and mean \(\mu = 1.0\).</div>
+      </div>
+    </section>
+
+    <h2>৩. দৈব চলকের সম্ভাবনা বিভাজন</h2>
+    <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="bengali" data-syllabus-items="3">
+      <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+      <h3>৩.১ বিচ্ছিন্ন দৈব চলক, সম্ভাবনা ভর অপেক্ষক (PMF), গড় এবং ভেদমান</h3>
+      <p>একটি <strong>দৈব চলক (random variable)</strong> \(X\) হলো একটি বাস্তব মানবিশিষ্ট অপেক্ষক \(X: S \to \mathbb{R}\), যা একটি দৈব পরীক্ষার প্রতিটি ফলাফলের সাথে একটি বাস্তব সংখ্যা যুক্ত করে। একটি <strong>বিচ্ছিন্ন দৈব চলক (discrete random variable)</strong> সসীম বা গণনাযোগ্য অসীম সংখ্যক পৃথক মান \(x_1, x_2, \dots, x_n\) গ্রহণ করে, যাদের নিজস্ব সম্ভাবনা \(p_i = P(X = x_i)\)।</p>
+      <div class="formula-box">
+        <p><strong>বৈধ সম্ভাবনা ভর অপেক্ষকের (PMF) শর্তসমূহ:</strong></p>
+        \[p_i \ge 0 \quad (\forall i), \qquad \sum_{i} p_i = 1\]
+        <p><strong>গড় বা প্রত্যাশিত মান (Mean / Expected Value):</strong></p>
+        \[\mu = E(X) = \sum_{i} x_i p_i\]
+        <p><strong>ভেদমান (Variance) ও সমক পার্থক্য (Standard Deviation):</strong></p>
+        \[\sigma^2 = V(X) = E[(X - \mu)^2] = \sum_{i} (x_i - \mu)^2 p_i = E(X^2) - [E(X)]^2, \qquad \sigma = \sqrt{V(X)}\]
+        <p>যেখানে \(E(X^2) = \sum_{i} x_i^2 p_i\)।</p>
+      </div>
+      <p><strong>রৈখিকতা ও স্কেলিং ধর্ম (ধ্রুবক \(a, b \in \mathbb{R}\)-এর জন্য):</strong></p>
+      <ul>
+        <li>\(E(aX + b) = aE(X) + b\)</li>
+        <li>\(V(aX + b) = a^2 V(X)\) (কোনো ধ্রুবক \(b\) যোগ করলে বিভাজনটি কেবল সরে যায়, এর বিস্তৃতি বা ভেদমান পরিবর্তিত হয় না, তাই ভেদমানে \(b\) থাকে না)।</li>
+        <li>মনে রাখবেন সর্বদা \(V(X) \ge 0\), যা নির্দেশ করে \(E(X^2) \ge [E(X)]^2\)।</li>
+      </ul>
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 500 200" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="বিচ্ছিন্ন সম্ভাবনা ভর অপেক্ষকের স্তম্ভচিত্র">
+          <line x1="60" y1="160" x2="460" y2="160" stroke="#1E293B" stroke-width="2"/>
+          <line x1="60" y1="25" x2="60" y2="160" stroke="#1E293B" stroke-width="2"/>
+          <text x="50" y="164" font-family="sans-serif" font-size="11" fill="#475569" text-anchor="end">0</text>
+          <line x1="55" y1="110" x2="60" y2="110" stroke="#1E293B" stroke-width="1.5"/>
+          <text x="50" y="114" font-family="sans-serif" font-size="11" fill="#475569" text-anchor="end">0.2</text>
+          <line x1="55" y1="60" x2="60" y2="60" stroke="#1E293B" stroke-width="1.5"/>
+          <text x="50" y="64" font-family="sans-serif" font-size="11" fill="#475569" text-anchor="end">0.4</text>
+          <text x="24" y="95" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">pᵢ</text>
+          <rect x="95" y="135" width="44" height="25" fill="#2563EB" rx="2"/>
+          <text x="117" y="129" font-family="sans-serif" font-size="11" fill="#1E3A8A" text-anchor="middle">0.1</text>
+          <text x="117" y="178" font-family="sans-serif" font-size="12" fill="#1E293B" text-anchor="middle">-1</text>
+
+          <rect x="185" y="110" width="44" height="50" fill="#2563EB" rx="2"/>
+          <text x="207" y="104" font-family="sans-serif" font-size="11" fill="#1E3A8A" text-anchor="middle">0.2</text>
+          <text x="207" y="178" font-family="sans-serif" font-size="12" fill="#1E293B" text-anchor="middle">0</text>
+
+          <rect x="275" y="85" width="44" height="75" fill="#2563EB" rx="2"/>
+          <text x="297" y="79" font-family="sans-serif" font-size="11" fill="#1E3A8A" text-anchor="middle">0.3</text>
+          <text x="297" y="178" font-family="sans-serif" font-size="12" fill="#1E293B" text-anchor="middle">1</text>
+
+          <rect x="365" y="60" width="44" height="100" fill="#2563EB" rx="2"/>
+          <text x="387" y="54" font-family="sans-serif" font-size="11" fill="#1E3A8A" text-anchor="middle">0.4</text>
+          <text x="387" y="178" font-family="sans-serif" font-size="12" fill="#1E293B" text-anchor="middle">2</text>
+
+          <line x1="297" y1="30" x2="297" y2="160" stroke="#0D9488" stroke-width="2" stroke-dasharray="5,3"/>
+          <text x="303" y="42" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F766E">গড় μ = 1.0</text>
+          <text x="455" y="178" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">xᵢ</text>
+        </svg>
+        <div class="diagram-caption">\(X \in \{-1, 0, 1, 2\}\)-এর বিচ্ছিন্ন সম্ভাবনা ভর অপেক্ষক, যেখানে সম্ভাবনাগুলি \(0.1, 0.2, 0.3, 0.4\) (যোগফল \(= 1\)) এবং গড় \(\mu = 1.0\)।</div>
+      </div>
+    </section>
+
+    <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="lang-badge lang-en">English</span>
+      <h3>3.2 Bernoulli Trials and the Binomial Distribution</h3>
+      <p>A sequence of \(n\) experiments is called a set of <strong>Bernoulli trials</strong> if four conditions hold:</p>
+      <ol>
+        <li>The number of trials \(n\) is fixed and finite.</li>
+        <li>The trials are mutually independent.</li>
+        <li>Each trial has exactly two outcomes: "success" or "failure".</li>
+        <li>The probability of success \(p\) remains constant across every trial (so failure probability is \(q = 1 - p\)).</li>
+      </ol>
+      <p>Let \(X\) denote the total number of successes in \(n\) Bernoulli trials. Since any specific sequence with \(r\) successes and \(n - r\) failures has probability \(p^r q^{n-r}\) and there are \(\binom{n}{r}\) such sequences, \(X\) follows a <strong>Binomial Distribution</strong>, written \(X \sim B(n, p)\):</p>
+      <div class="formula-box">
+        \[P(X = r) = \binom{n}{r} p^r q^{n-r}, \quad r = 0, 1, 2, \dots, n \quad (p + q = 1)\]
+        \[\mu = E(X) = np, \qquad \sigma^2 = V(X) = npq, \qquad \sigma = \sqrt{npq}\]
+      </div>
+      <div class="pitfall-box">
+        <p><strong>Validity Check &amp; Common Errors:</strong> (1) Since \(0 \le q \le 1\), for any binomial distribution we must have \(V(X) \le E(X)\) (strictly \(V(X) &lt; E(X)\) when \(p &gt; 0\)). If a problem gives \(V(X) &gt; E(X)\), a binomial model is impossible! (2) Do not apply the binomial formula to sampling <em>without replacement</em> from a finite population, because the probability of success changes from draw to draw (trials are dependent).</p>
+      </div>
+    </section>
+
+    <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="bengali" data-syllabus-items="3">
+      <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+      <h3>৩.২ বার্নৌলি চেষ্টা এবং দ্বিপদ বিভাজন (Binomial Distribution)</h3>
+      <p>\(n\)-সংখ্যক পরীক্ষার একটি ক্রমকে <strong>বার্নৌলি চেষ্টা (Bernoulli trials)</strong> বলা হয় যদি নিচের চারটি শর্ত পূরণ হয়:</p>
+      <ol>
+        <li>চেষ্টার সংখ্যা \(n\) নির্দিষ্ট ও সসীম।</li>
+        <li>চেষ্টাগুলি পরস্পর স্বাধীন।</li>
+        <li>প্রতিটি চেষ্টায় ঠিক দুটি ফলাফল থাকে: "সাফল্য" বা "ব্যর্থতা"।</li>
+        <li>প্রতিটি চেষ্টায় সাফল্যের সম্ভাবনা \(p\) ধ্রুবক থাকে (ফলে ব্যর্থতার সম্ভাবনা \(q = 1 - p\))।</li>
+      </ol>
+      <p>ধরা যাক \(n\)-টি বার্নৌলি চেষ্টায় মোট সাফল্যের সংখ্যা \(X\)। যেহেতু \(r\)-টি সাফল্য ও \(n - r\)-টি ব্যর্থতার যেকোনো একটি নির্দিষ্ট ক্রমের সম্ভাবনা \(p^r q^{n-r}\) এবং এরূপ মোট \(\binom{n}{r}\)-টি ক্রম সম্ভব, তাই \(X\) একটি <strong>দ্বিপদ বিভাজন (Binomial Distribution)</strong> মেনে চলে, যাকে \(X \sim B(n, p)\) লেখা হয়:</p>
+      <div class="formula-box">
+        \[P(X = r) = \binom{n}{r} p^r q^{n-r}, \quad r = 0, 1, 2, \dots, n \quad (p + q = 1)\]
+        \[\mu = E(X) = np, \qquad \sigma^2 = V(X) = npq, \qquad \sigma = \sqrt{npq}\]
+      </div>
+      <div class="pitfall-box">
+        <p><strong>সতর্কতা ও সাধারণ ভুল:</strong> (১) যেহেতু \(0 \le q \le 1\), তাই যেকোনো দ্বিপদ বিভাজনের জন্য সর্বদা \(V(X) \le E(X)\) হতে হবে (\(p &gt; 0\) হলে \(V(X) &lt; E(X)\))। কোনো প্রশ্নে \(V(X) &gt; E(X)\) থাকলে দ্বিপদ মডেল অসম্ভব! (২) সসীম সমষ্টি থেকে <em>পুনরায় না রেখে (without replacement)</em> নমুনা তোলার ক্ষেত্রে দ্বিপদ সূত্র প্রয়োগ করবেন না, কারণ প্রতিবার তোলার পর সাফল্যের সম্ভাবনা পরিবর্তিত হয় (চেষ্টাগুলি স্বাধীন নয়)।</p>
+      </div>
+    </section>
+  </section>
+
+  <!-- SECTION 4: WORKED EXAMPLES -->
+  <section>
+    <h2>4. Worked Examples</h2>
+    <!-- Example 1 -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex1" data-tutorial-language="english">
+      <span class="lang-badge lang-en">English</span>
+      <h3>Example 1: Computing Intersection, Exclusive-One, and Conditional Probabilities</h3>
+      <p><strong>Problem:</strong> For two events \(A\) and \(B\) in a sample space, it is given that \(P(A) = 0.5\), \(P(B) = 0.4\), and \(P(A \cup B) = 0.7\). Find: (i) \(P(A \cap B)\), (ii) the probability that exactly one of \(A\) or \(B\) occurs, and (iii) \(P(A \mid B')\).</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li>By the addition theorem, \(P(A \cup B) = P(A) + P(B) - P(A \cap B)\). Substituting the given values:
+          \[0.7 = 0.5 + 0.4 - P(A \cap B) \implies P(A \cap B) = 0.9 - 0.7 = 0.2 = \frac{1}{5}.\]</li>
+        <li>The probability that exactly one of \(A\) or \(B\) occurs is:
+          \[P(A) + P(B) - 2P(A \cap B) = 0.5 + 0.4 - 2(0.2) = 0.5 = \frac{1}{2}.\]</li>
+        <li>We have \(P(B') = 1 - P(B) = 1 - 0.4 = 0.6\), and \(P(A \cap B') = P(A) - P(A \cap B) = 0.5 - 0.2 = 0.3\). Therefore:
+          \[P(A \mid B') = \frac{P(A \cap B')}{P(B')} = \frac{0.3}{0.6} = \frac{1}{2}.\]</li>
+      </ol>
+    </article>
+
+    <h2>৪. সমাধানসহ উদাহরণ (Worked Examples)</h2>
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex1" data-tutorial-language="bengali">
+      <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+      <h3>উদাহরণ ১: ছেদ, ঠিক একটি ঘটনা ঘটা এবং শর্তাধীন সম্ভাবনা নির্ণয়</h3>
+      <p><strong>সমস্যা:</strong> একটি নমুনা দেশে দুটি ঘটনা \(A\) এবং \(B\)-এর জন্য দেওয়া আছে \(P(A) = 0.5\), \(P(B) = 0.4\), এবং \(P(A \cup B) = 0.7\)। নির্ণয় করুন: (i) \(P(A \cap B)\), (ii) \(A\) অথবা \(B\)-এর মধ্যে ঠিক একটি ঘটার সম্ভাবনা, এবং (iii) \(P(A \mid B')\)।</p>
+      <p><strong>সমাধান:</strong></p>
+      <ol>
+        <li>যোগ উপপাদ্য অনুযায়ী, \(P(A \cup B) = P(A) + P(B) - P(A \cap B)\)। প্রদত্ত মানগুলি বসিয়ে পাই:
+          \[0.7 = 0.5 + 0.4 - P(A \cap B) \implies P(A \cap B) = 0.9 - 0.7 = 0.2 = \frac{1}{5}।\]</li>
+        <li>\(A\) অথবা \(B\)-এর মধ্যে ঠিক একটি ঘটার সম্ভাবনা হলো:
+          \[P(A) + P(B) - 2P(A \cap B) = 0.5 + 0.4 - 2(0.2) = 0.5 = \frac{1}{2}।\]</li>
+        <li>এখানে \(P(B') = 1 - P(B) = 1 - 0.4 = 0.6\), এবং \(P(A \cap B') = P(A) - P(A \cap B) = 0.5 - 0.2 = 0.3\)। অতএব:
+          \[P(A \mid B') = \frac{P(A \cap B')}{P(B')} = \frac{0.3}{0.6} = \frac{1}{2}।\]</li>
+      </ol>
+    </article>
+
+    <!-- Example 2 -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex2" data-tutorial-language="english">
+      <span class="lang-badge lang-en">English</span>
+      <h3>Example 2: Applying the Multiplication Theorem Without Replacement</h3>
+      <p><strong>Problem:</strong> An urn contains \(5\) white and \(4\) black balls. Three balls are drawn sequentially one by one without replacement. Find the probability that the first two balls drawn are white and the third ball is black.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Let \(W_1\) be the event that the first ball is white, \(W_2\) that the second ball is white, and \(B_3\) that the third ball is black. Since draws are without replacement, the events are dependent. By the chain rule of the multiplication theorem:</p>
+      \[P(W_1 \cap W_2 \cap B_3) = P(W_1)\,P(W_2 \mid W_1)\,P(B_3 \mid W_1 \cap W_2)\]
+      <ul>
+        <li>\(P(W_1) = \frac{5}{9}\) (5 white out of 9 total).</li>
+        <li>Given \(W_1\), 4 white and 4 black balls remain (8 total), so \(P(W_2 \mid W_1) = \frac{4}{8} = \frac{1}{2}\).</li>
+        <li>Given \(W_1 \cap W_2\), 3 white and 4 black balls remain (7 total), so \(P(B_3 \mid W_1 \cap W_2) = \frac{4}{7}\).</li>
+      </ul>
+      <p>Multiplying these together:</p>
+      \[P(W_1 \cap W_2 \cap B_3) = \frac{5}{9} \times \frac{1}{2} \times \frac{4}{7} = \frac{10}{63}.\]
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex2" data-tutorial-language="bengali">
+      <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+      <h3>উদাহরণ ২: প্রতিস্থাপন ছাড়া ক্রমিক নির্বাচনে গুণন উপপাদ্যের প্রয়োগ</h3>
+      <p><strong>সমস্যা:</strong> একটি পাত্রে \(5\)-টি সাদা এবং \(4\)-টি কালো বল আছে। প্রতিস্থাপন ছাড়া একের পর এক তিনটি বল তোলা হলো। প্রথম দুটি বল সাদা এবং তৃতীয় বলটি কালো হওয়ার সম্ভাবনা নির্ণয় করুন।</p>
+      <p><strong>সমাধান:</strong></p>
+      <p>ধরা যাক প্রথম বল সাদা হওয়ার ঘটনা \(W_1\), দ্বিতীয় বল সাদা হওয়ার ঘটনা \(W_2\) এবং তৃতীয় বল কালো হওয়ার ঘটনা \(B_3\)। যেহেতু বলগুলি ফেরত রাখা হচ্ছে না, তাই ঘটনাগুলি পরস্পর নির্ভরশীল। গুণন উপপাদ্যের শৃঙ্খল নিয়ম অনুযায়ী:</p>
+      \[P(W_1 \cap W_2 \cap B_3) = P(W_1)\,P(W_2 \mid W_1)\,P(B_3 \mid W_1 \cap W_2)\]
+      <ul>
+        <li>\(P(W_1) = \frac{5}{9}\) (মোট ৯টি বলের মধ্যে ৫টি সাদা)।</li>
+        <li>\(W_1\) ঘটার পর ৪টি সাদা ও ৪টি কালো বল অবশিষ্ট থাকে (মোট ৮টি), তাই \(P(W_2 \mid W_1) = \frac{4}{8} = \frac{1}{2}\)।</li>
+        <li>\(W_1 \cap W_2\) ঘটার পর ৩টি সাদা ও ৪টি কালো বল অবশিষ্ট থাকে (মোট ৭টি), তাই \(P(B_3 \mid W_1 \cap W_2) = \frac{4}{7}\)।</li>
+      </ul>
+      <p>মানগুলি গুণ করে পাই:</p>
+      \[P(W_1 \cap W_2 \cap B_3) = \frac{5}{9} \times \frac{1}{2} \times \frac{4}{7} = \frac{10}{63}।\]
+    </article>
+
+    <!-- Example 3 -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex3" data-tutorial-language="english">
+      <span class="lang-badge lang-en">English</span>
+      <h3>Example 3: Using the Law of Total Probability in a Two-Stage Transfer</h3>
+      <p><strong>Problem:</strong> Urn I contains \(3\) red and \(2\) blue balls, while Urn II contains \(2\) red and \(4\) blue balls. One ball is drawn at random from Urn I and transferred to Urn II without observing its color. Then one ball is drawn at random from Urn II. Find the probability that the ball drawn from Urn II is red.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Let \(E_1\) be the event that the transferred ball is red, and \(E_2\) be the event that the transferred ball is blue. Clearly \(\{E_1, E_2\}\) partitions the sample space of the transfer, with \(P(E_1) = \frac{3}{5}\) and \(P(E_2) = \frac{2}{5}\). Let \(R\) be the event that the ball drawn from Urn II is red.</p>
+      <ul>
+        <li>If \(E_1\) occurs, Urn II now has \(3\) red and \(4\) blue balls (7 total), so \(P(R \mid E_1) = \frac{3}{7}\).</li>
+        <li>If \(E_2\) occurs, Urn II now has \(2\) red and \(5\) blue balls (7 total), so \(P(R \mid E_2) = \frac{2}{7}\).</li>
+      </ul>
+      <p>By the Law of Total Probability:</p>
+      \[P(R) = P(E_1)\,P(R \mid E_1) + P(E_2)\,P(R \mid E_2) = \frac{3}{5} \cdot \frac{3}{7} + \frac{2}{5} \cdot \frac{2}{7} = \frac{9 + 4}{35} = \frac{13}{35}.\]
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex3" data-tutorial-language="bengali">
+      <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+      <h3>উদাহরণ ৩: দুই-ধাপের স্থানান্তরে সম্পূর্ণ সম্ভাবনার সূত্রের প্রয়োগ</h3>
+      <p><strong>সমস্যা:</strong> প্রথম পাত্রে \(3\)-টি লাল ও \(2\)-টি নীল বল এবং দ্বিতীয় পাত্রে \(2\)-টি লাল ও \(4\)-টি নীল বল আছে। প্রথম পাত্র থেকে দৈবভাবে একটি বল তুলে রঙ না দেখে দ্বিতীয় পাত্রে রাখা হলো। এরপর দ্বিতীয় পাত্র থেকে দৈবভাবে একটি বল তোলা হলো। দ্বিতীয় পাত্র থেকে তোলা বলটি লাল হওয়ার সম্ভাবনা নির্ণয় করুন।</p>
+      <p><strong>সমাধান:</strong></p>
+      <p>ধরা যাক স্থানান্তরিত বলটি লাল হওয়ার ঘটনা \(E_1\) এবং নীল হওয়ার ঘটনা \(E_2\)। স্পষ্টত \(\{E_1, E_2\}\) একটি বিভাজন গঠন করে, যেখানে \(P(E_1) = \frac{3}{5}\) এবং \(P(E_2) = \frac{2}{5}\)। ধরি, দ্বিতীয় পাত্র থেকে তোলা বলটি লাল হওয়ার ঘটনা \(R\)।</p>
+      <ul>
+        <li>যদি \(E_1\) ঘটে, তবে দ্বিতীয় পাত্রে \(3\)-টি লাল ও \(4\)-টি নীল বল (মোট ৭টি) থাকে, তাই \(P(R \mid E_1) = \frac{3}{7}\)।</li>
+        <li>যদি \(E_2\) ঘটে, তবে দ্বিতীয় পাত্রে \(2\)-টি লাল ও \(5\)-টি নীল বল (মোট ৭টি) থাকে, তাই \(P(R \mid E_2) = \frac{2}{7}\)।</li>
+      </ul>
+      <p>সম্পূর্ণ সম্ভাবনার সূত্র অনুযায়ী:</p>
+      \[P(R) = P(E_1)\,P(R \mid E_1) + P(E_2)\,P(R \mid E_2) = \frac{3}{5} \cdot \frac{3}{7} + \frac{2}{5} \cdot \frac{2}{7} = \frac{9 + 4}{35} = \frac{13}{35}।\]
+    </article>
+
+    <!-- Example 4 -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex4" data-tutorial-language="english">
+      <span class="lang-badge lang-en">English</span>
+      <h3>Example 4: Applying Bayes' Theorem to Factory Quality Control</h3>
+      <p><strong>Problem:</strong> In a manufacturing plant, machines \(M_1, M_2,\) and \(M_3\) produce \(25\%\), \(35\%\), and \(40\%\) of the total output of bolts, respectively. Of their outputs, \(2\%\), \(3\%\), and \(5\%\) respectively are defective. A bolt is drawn at random from the combined production and is found to be defective. What is the probability that it was manufactured by machine \(M_3\)?</p>
+      <p><strong>Solution:</strong></p>
+      <p>Let \(E_1, E_2, E_3\) be the events that the selected bolt is produced by \(M_1, M_2, M_3\) respectively, and \(D\) be the event that the bolt is defective. From the given data:</p>
+      <ul>
+        <li>\(P(E_1) = 0.25\), \(P(E_2) = 0.35\), \(P(E_3) = 0.40\).</li>
+        <li>\(P(D \mid E_1) = 0.02\), \(P(D \mid E_2) = 0.03\), \(P(D \mid E_3) = 0.05\).</li>
+      </ul>
+      <p>By Bayes' Theorem:</p>
+      \[P(E_3 \mid D) = \frac{P(E_3)\,P(D \mid E_3)}{P(E_1)\,P(D \mid E_1) + P(E_2)\,P(D \mid E_2) + P(E_3)\,P(D \mid E_3)}\]
+      \[P(E_3 \mid D) = \frac{0.40 \times 0.05}{0.25 \times 0.02 + 0.35 \times 0.03 + 0.40 \times 0.05} = \frac{0.0200}{0.0050 + 0.0105 + 0.0200} = \frac{0.0200}{0.0355} = \frac{200}{355} = \frac{40}{71}.\]
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex4" data-tutorial-language="bengali">
+      <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+      <h3>উদাহরণ ৪: কারখানার গুণমান নিয়ন্ত্রণে বেইজের উপপাদ্যের প্রয়োগ</h3>
+      <p><strong>সমস্যা:</strong> একটি কারখানায় \(M_1, M_2\) এবং \(M_3\) মেশিন তিনটি যথাক্রমে মোট উৎপাদিত বল্টুর \(25\%\), \(35\%\) এবং \(40\%\) তৈরি করে। তাদের উৎপাদনের যথাক্রমে \(2\%\), \(3\%\) এবং \(5\%\) ত্রুটিপূর্ণ। মোট উৎপাদন থেকে দৈবভাবে একটি বল্টু তুলে দেখা গেল সেটি ত্রুটিপূর্ণ। বল্টুটি \(M_3\) মেশিনে তৈরি হওয়ার সম্ভাবনা কত?</p>
+      <p><strong>সমাধান:</strong></p>
+      <p>ধরা যাক নির্বাচিত বল্টুটি \(M_1, M_2, M_3\) মেশিনে তৈরি হওয়ার ঘটনা যথাক্রমে \(E_1, E_2, E_3\) এবং বল্টুটি ত্রুটিপূর্ণ হওয়ার ঘটনা \(D\)। প্রদত্ত তথ্য অনুযায়ী:</p>
+      <ul>
+        <li>\(P(E_1) = 0.25\), \(P(E_2) = 0.35\), \(P(E_3) = 0.40\)।</li>
+        <li>\(P(D \mid E_1) = 0.02\), \(P(D \mid E_2) = 0.03\), \(P(D \mid E_3) = 0.05\)।</li>
+      </ul>
+      <p>বেইজের উপপাদ্য অনুযায়ী:</p>
+      \[P(E_3 \mid D) = \frac{P(E_3)\,P(D \mid E_3)}{P(E_1)\,P(D \mid E_1) + P(E_2)\,P(D \mid E_2) + P(E_3)\,P(D \mid E_3)}\]
+      \[P(E_3 \mid D) = \frac{0.40 \times 0.05}{0.25 \times 0.02 + 0.35 \times 0.03 + 0.40 \times 0.05} = \frac{0.0200}{0.0050 + 0.0105 + 0.0200} = \frac{0.0200}{0.0355} = \frac{200}{355} = \frac{40}{71}।\]
+    </article>
+
+    <!-- Example 5 -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex5" data-tutorial-language="english">
+      <span class="lang-badge lang-en">English</span>
+      <h3>Example 5: Finding an Unknown Parameter, Mean, and Variance of a PMF</h3>
+      <p><strong>Problem:</strong> A discrete random variable \(X\) takes values \(-1, 0, 1, 2\) with probabilities \(k, 2k, 3k, 4k\) respectively. Find the value of \(k\), \(E(X)\), \(V(X)\), and \(E(2X - 3)\).</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li>Since \(\sum p_i = 1\), we have \(k + 2k + 3k + 4k = 10k = 1 \implies k = \frac{1}{10} = 0.1\) (and \(k > 0\) ensures all probabilities are non-negative).</li>
+        <li>Mean:
+          \[E(X) = (-1)(0.1) + 0(0.2) + 1(0.3) + 2(0.4) = -0.1 + 0 + 0.3 + 0.8 = 1.\]</li>
+        <li>Second moment:
+          \[E(X^2) = (-1)^2(0.1) + 0^2(0.2) + 1^2(0.3) + 2^2(0.4) = 0.1 + 0 + 0.3 + 1.6 = 2.\]</li>
+        <li>Variance:
+          \[V(X) = E(X^2) - [E(X)]^2 = 2 - 1^2 = 1.\]</li>
+        <li>Using linearity of expectation:
+          \[E(2X - 3) = 2E(X) - 3 = 2(1) - 3 = -1.\]</li>
+      </ol>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex5" data-tutorial-language="bengali">
+      <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+      <h3>উদাহরণ ৫: অজানা ধ্রুবক, গড় এবং ভেদমান নির্ণয়</h3>
+      <p><strong>সমস্যা:</strong> একটি বিচ্ছিন্ন দৈব চলক \(X\)-এর মানগুলি \(-1, 0, 1, 2\) এবং তাদের সম্ভাবনা যথাক্রমে \(k, 2k, 3k, 4k\)। \(k\)-এর মান, \(E(X)\), \(V(X)\) এবং \(E(2X - 3)\) নির্ণয় করুন।</p>
+      <p><strong>সমাধান:</strong></p>
+      <ol>
+        <li>যেহেতু \(\sum p_i = 1\), তাই \(k + 2k + 3k + 4k = 10k = 1 \implies k = \frac{1}{10} = 0.1\) (এবং \(k > 0\) হওয়ায় সকল সম্ভাবনা অঋণাত্মক)।</li>
+        <li>গড়:
+          \[E(X) = (-1)(0.1) + 0(0.2) + 1(0.3) + 2(0.4) = -0.1 + 0 + 0.3 + 0.8 = 1।\]</li>
+        <li>দ্বিতীয় পরিঘাত:
+          \[E(X^2) = (-1)^2(0.1) + 0^2(0.2) + 1^2(0.3) + 2^2(0.4) = 0.1 + 0 + 0.3 + 1.6 = 2।\]</li>
+        <li>ভেদমান:
+          \[V(X) = E(X^2) - [E(X)]^2 = 2 - 1^2 = 1।\]</li>
+        <li>প্রত্যাশিত মানের রৈখিকতা ধর্ম ব্যবহার করে:
+          \[E(2X - 3) = 2E(X) - 3 = 2(1) - 3 = -1।\]</li>
+      </ol>
+    </article>
+
+    <!-- Example 6 -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex6" data-tutorial-language="english">
+      <span class="lang-badge lang-en">English</span>
+      <h3>Example 6: Determining Parameters and Tail Probability of a Binomial Distribution</h3>
+      <p><strong>Problem:</strong> A binomial random variable \(X \sim B(n, p)\) has mean \(2\) and variance \(\frac{4}{3}\). Find \(n\), \(p\), and \(P(X \ge 2)\).</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li>We are given \(np = 2\) and \(npq = \frac{4}{3}\). Dividing the variance by the mean:
+          \[q = \frac{npq}{np} = \frac{4/3}{2} = \frac{2}{3}.\]</li>
+        <li>Since \(p + q = 1\), we get \(p = 1 - \frac{2}{3} = \frac{1}{3}\). Substituting into \(np = 2\) gives \(n\left(\frac{1}{3}\right) = 2 \implies n = 6\).</li>
+        <li>Using the complement is faster than summing \(r = 2, 3, 4, 5, 6\):
+          \[P(X \ge 2) = 1 - P(X = 0) - P(X = 1)\]
+          \[P(X = 0) = \binom{6}{0}\left(\frac{1}{3}\right)^0\left(\frac{2}{3}\right)^6 = \frac{64}{729}, \qquad P(X = 1) = \binom{6}{1}\left(\frac{1}{3}\right)^1\left(\frac{2}{3}\right)^5 = 6 \cdot \frac{32}{729} = \frac{192}{729}.\]
+          Therefore:
+          \[P(X \ge 2) = 1 - \frac{64 + 192}{729} = 1 - \frac{256}{729} = \frac{473}{729}.\]</li>
+      </ol>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex6" data-tutorial-language="bengali">
+      <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+      <h3>উদাহরণ ৬: দ্বিপদ বিভাজনের প্যারামিটার এবং সম্ভাবনা নির্ণয়</h3>
+      <p><strong>সমস্যা:</strong> একটি দ্বিপদ দৈব চলক \(X \sim B(n, p)\)-এর গড় \(2\) এবং ভেদমান \(\frac{4}{3}\)। \(n\), \(p\) এবং \(P(X \ge 2)\) নির্ণয় করুন।</p>
+      <p><strong>সমাধান:</strong></p>
+      <ol>
+        <li>প্রদত্ত আছে \(np = 2\) এবং \(npq = \frac{4}{3}\)। ভেদমানকে গড় দিয়ে ভাগ করে পাই:
+          \[q = \frac{npq}{np} = \frac{4/3}{2} = \frac{2}{3}।\]</li>
+        <li>যেহেতু \(p + q = 1\), তাই \(p = 1 - \frac{2}{3} = \frac{1}{3}\)। \(np = 2\) সমীকরণে বসিয়ে পাই \(n\left(\frac{1}{3}\right) = 2 \implies n = 6\)।</li>
+        <li>\(r = 2, 3, 4, 5, 6\) যোগ করার চেয়ে পূরক ঘটনা ব্যবহার করা দ্রুততর:
+          \[P(X \ge 2) = 1 - P(X = 0) - P(X = 1)\]
+          \[P(X = 0) = \binom{6}{0}\left(\frac{1}{3}\right)^0\left(\frac{2}{3}\right)^6 = \frac{64}{729}, \qquad P(X = 1) = \binom{6}{1}\left(\frac{1}{3}\right)^1\left(\frac{2}{3}\right)^5 = 6 \cdot \frac{32}{729} = \frac{192}{729}।\]
+          অতএব:
+          \[P(X \ge 2) = 1 - \frac{64 + 192}{729} = 1 - \frac{256}{729} = \frac{473}{729}।\]</li>
+      </ol>
+    </article>
+  </section>
+
+  <!-- SECTION 5: PRACTICE QUESTIONS -->
+  <section>
+    <h2>5. JEE Main Practice Questions</h2>
+    <p><em>Note: The following are original practice questions designed at the JEE Main level, including single-correct MCQs and numerical-value problems.</em></p>
+
+    <!-- Q1 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-badge lang-en">English</span>
+      <div class="q-meta">Question 1 | Single-Correct MCQ | Difficulty: Easy</div>
+      <p>For two events \(A\) and \(B\), it is given that \(P(A) = 0.45\), \(P(B) = 0.35\), and \(P(A \cap B) = 0.15\). What is the value of \(P(A' \cap B')\)?</p>
+      <ul class="options-list">
+        <li>(A) \(0.25\)</li>
+        <li>(B) \(0.35\)</li>
+        <li>(C) \(0.55\)</li>
+        <li>(D) \(0.65\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(0.35\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> By De Morgan's Law, \(P(A' \cap B') = 1 - P(A \cup B)\). Using the addition theorem, \(P(A \cup B) = P(A) + P(B) - P(A \cap B) = 0.45 + 0.35 - 0.15 = 0.65\). Hence, \(P(A' \cap B') = 1 - 0.65 = 0.35\).</p>
+      </div>
+    </article>
+
+    <h2>৫. অনুশীলনী প্রশ্নাবলী (JEE Main Practice Questions)</h2>
+    <p><em>দ্রষ্টব্য: নিচের প্রশ্নগুলি JEE Main মানের অনুশীলনী প্রশ্ন, যেখানে একক-সঠিক MCQ এবং সংখ্যাসূচক-মান (Numerical Value) উভয় ধরনের প্রশ্ন রয়েছে।</em></p>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="bengali" data-syllabus-items="1">
+      <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ১ | একক-সঠিক MCQ | স্তর: সহজ</div>
+      <p>দুটি ঘটনা \(A\) এবং \(B\)-এর জন্য দেওয়া আছে \(P(A) = 0.45\), \(P(B) = 0.35\), এবং \(P(A \cap B) = 0.15\)। \(P(A' \cap B')\)-এর মান কত?</p>
+      <ul class="options-list">
+        <li>(A) \(0.25\)</li>
+        <li>(B) \(0.35\)</li>
+        <li>(C) \(0.55\)</li>
+        <li>(D) \(0.65\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \(0.35\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>সমাধান:</strong> ডি-মর্গানের সূত্র অনুযায়ী, \(P(A' \cap B') = 1 - P(A \cup B)\)। যোগ উপপাদ্য ব্যবহার করে, \(P(A \cup B) = P(A) + P(B) - P(A \cap B) = 0.45 + 0.35 - 0.15 = 0.65\)। সুতরাং, \(P(A' \cap B') = 1 - 0.65 = 0.35\)।</p>
+      </div>
+    </article>
+
+    <!-- Q2 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-badge lang-en">English</span>
+      <div class="q-meta">Question 2 | Single-Correct MCQ | Difficulty: Medium</div>
+      <p>A problem in Mathematics is given to three students \(A, B,\) and \(C\) whose chances of solving it independently are \(\frac{1}{3}, \frac{1}{4},\) and \(\frac{1}{5}\) respectively. What is the probability that the problem will be solved by at least one of them?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{2}{5}\)</li>
+        <li>(B) \(\frac{3}{5}\)</li>
+        <li>(C) \(\frac{47}{60}\)</li>
+        <li>(D) \(\frac{13}{60}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\frac{3}{5}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> The probability that none of them solves the problem is \(P(A' \cap B' \cap C') = P(A')P(B')P(C')\) by independence. Here \(P(A') = \frac{2}{3}\), \(P(B') = \frac{3}{4}\), and \(P(C') = \frac{4}{5}\). Thus \(P(A' \cap B' \cap C') = \frac{2}{3} \times \frac{3}{4} \times \frac{4}{5} = \frac{2}{5}\). Therefore, the probability that at least one solves it is \(1 - \frac{2}{5} = \frac{3}{5}\).</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="bengali" data-syllabus-items="1">
+      <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ২ | একক-সঠিক MCQ | স্তর: মাঝারি</div>
+      <p>গণিতের একটি সমস্যা তিনজন শিক্ষার্থী \(A, B\) এবং \(C\)-কে সমাধানের জন্য দেওয়া হলো, যাদের স্বাধীনভাবে সমস্যাটি সমাধান করার সম্ভাবনা যথাক্রমে \(\frac{1}{3}, \frac{1}{4}\) এবং \(\frac{1}{5}\)। তাদের মধ্যে অন্তত একজনের দ্বারা সমস্যাটি সমাধান হওয়ার সম্ভাবনা কত?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{2}{5}\)</li>
+        <li>(B) \(\frac{3}{5}\)</li>
+        <li>(C) \(\frac{47}{60}\)</li>
+        <li>(D) \(\frac{13}{60}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \(\frac{3}{5}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>সমাধান:</strong> স্বাধীনতার কারণে কেউই সমাধান করতে না পারার সম্ভাবনা হলো \(P(A' \cap B' \cap C') = P(A')P(B')P(C')\)। এখানে \(P(A') = \frac{2}{3}\), \(P(B') = \frac{3}{4}\) এবং \(P(C') = \frac{4}{5}\)। ফলে \(P(A' \cap B' \cap C') = \frac{2}{3} \times \frac{3}{4} \times \frac{4}{5} = \frac{2}{5}\)। অতএব, অন্তত একজনের দ্বারা সমাধান হওয়ার সম্ভাবনা \(1 - \frac{2}{5} = \frac{3}{5}\)।</p>
+      </div>
+    </article>
+
+    <!-- Q3 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-badge lang-en">English</span>
+      <div class="q-meta">Question 3 | Numerical Value | Difficulty: Medium</div>
+      <p>Let \(A\) and \(B\) be two independent events such that \(P(A) = 0.4\) and \(P(A \cup B) = 0.7\). Find the value of \(P(B)\). (Enter your answer as an exact decimal to one decimal place.)</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(0.5\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Since \(A\) and \(B\) are independent, \(P(A \cap B) = P(A)P(B)\). By the addition theorem, \(P(A \cup B) = P(A) + P(B) - P(A)P(B)\). Substituting the given values: \(0.7 = 0.4 + P(B) - 0.4\,P(B) \implies 0.3 = 0.6\,P(B) \implies P(B) = \frac{0.3}{0.6} = 0.5\).</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="bengali" data-syllabus-items="1">
+      <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ৩ | সংখ্যাসূচক মান (Numerical Value) | স্তর: মাঝারি</div>
+      <p>ধরা যাক \(A\) এবং \(B\) দুটি স্বাধীন ঘটনা যেখানে \(P(A) = 0.4\) এবং \(P(A \cup B) = 0.7\)। \(P(B)\)-এর মান নির্ণয় করুন। (এক দশমিক স্থান পর্যন্ত সঠিক দশমিক সংখ্যায় উত্তর দিন।)</p>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: \(0.5\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>সমাধান:</strong> যেহেতু \(A\) এবং \(B\) স্বাধীন, তাই \(P(A \cap B) = P(A)P(B)\)। যোগ উপপাদ্য অনুসারে, \(P(A \cup B) = P(A) + P(B) - P(A)P(B)\)। প্রদত্ত মান বসিয়ে পাই: \(0.7 = 0.4 + P(B) - 0.4\,P(B) \implies 0.3 = 0.6\,P(B) \implies P(B) = \frac{0.3}{0.6} = 0.5\)।</p>
+      </div>
+    </article>
+
+    <!-- Q4 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-badge lang-en">English</span>
+      <div class="q-meta">Question 4 | Single-Correct MCQ | Difficulty: Medium</div>
+      <p>Two fair six-sided dice are rolled simultaneously. Given that the sum of the numbers appearing on the two dice is \(7\), what is the conditional probability that at least one die shows the number \(4\)?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{1}{6}\)</li>
+        <li>(B) \(\frac{1}{3}\)</li>
+        <li>(C) \(\frac{1}{2}\)</li>
+        <li>(D) \(\frac{2}{9}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\frac{1}{3}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Let \(B\) be the event that the sum is \(7\), and \(A\) be the event that at least one die shows \(4\). The outcomes in \(B\) are \(\{(1,6), (2,5), (3,4), (4,3), (5,2), (6,1)\}\), so \(n(B) = 6\). Among these, the outcomes with at least one \(4\) are \((3,4)\) and \((4,3)\), so \(n(A \cap B) = 2\). Thus, \(P(A \mid B) = \frac{n(A \cap B)}{n(B)} = \frac{2}{6} = \frac{1}{3}\).</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="bengali" data-syllabus-items="1">
+      <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ৪ | একক-সঠিক MCQ | স্তর: মাঝারি</div>
+      <p>দুটি নিরপেক্ষ ছক্কা একসাথে নিক্ষেপ করা হলো। ছক্কা দুটিতে প্রাপ্ত সংখ্যাদ্বয়ের যোগফল \(7\) হলে, অন্তত একটি ছক্কায় \(4\) আসার শর্তাধীন সম্ভাবনা কত?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{1}{6}\)</li>
+        <li>(B) \(\frac{1}{3}\)</li>
+        <li>(C) \(\frac{1}{2}\)</li>
+        <li>(D) \(\frac{2}{9}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \(\frac{1}{3}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>সমাধান:</strong> ধরি যোগফল \(7\) হওয়ার ঘটনা \(B\) এবং অন্তত একটি ছক্কায় \(4\) আসার ঘটনা \(A\)। \(B\)-এর অনুকূল ফলাফলগুলি হলো \(\{(1,6), (2,5), (3,4), (4,3), (5,2), (6,1)\}\), অর্থাৎ \(n(B) = 6\)। এদের মধ্যে অন্তত একটি \(4\) আছে \((3,4)\) ও \((4,3)\)-তে, তাই \(n(A \cap B) = 2\)। সুতরাং, \(P(A \mid B) = \frac{n(A \cap B)}{n(B)} = \frac{2}{6} = \frac{1}{3}\)।</p>
+      </div>
+    </article>
+
+    <!-- Q5 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-badge lang-en">English</span>
+      <div class="q-meta">Question 5 | Single-Correct MCQ | Difficulty: Hard</div>
+      <p>Three critics \(A, B,\) and \(C\) independently review a manuscript. The odds in favour of \(A, B,\) and \(C\) giving a positive review are \(5:2\), \(4:3\), and \(3:4\) respectively. What is the probability that a majority of the three critics give a positive review?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{149}{343}\)</li>
+        <li>(B) \(\frac{180}{343}\)</li>
+        <li>(C) \(\frac{209}{343}\)</li>
+        <li>(D) \(\frac{225}{343}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(\frac{209}{343}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> From the given odds, \(P(A) = \frac{5}{7}\), \(P(B) = \frac{4}{7}\), and \(P(C) = \frac{3}{7}\). Their complements are \(P(A') = \frac{2}{7}\), \(P(B') = \frac{3}{7}\), and \(P(C') = \frac{4}{7}\). A majority means at least two positive reviews (either exactly two or all three). By independence:
+        \[P(A \cap B \cap C') + P(A \cap B' \cap C) + P(A' \cap B \cap C) + P(A \cap B \cap C)\]
+        \[= \frac{5\cdot 4\cdot 4 + 5\cdot 3\cdot 3 + 2\cdot 4\cdot 3 + 5\cdot 4\cdot 3}{7^3} = \frac{80 + 45 + 24 + 60}{343} = \frac{209}{343}.\]</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="bengali" data-syllabus-items="1">
+      <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ৫ | একক-সঠিক MCQ | স্তর: কঠিন</div>
+      <p>তিনজন সমালোচক \(A, B\) এবং \(C\) স্বাধীনভাবে একটি পাণ্ডুলিপি পর্যালোচনা করেন। \(A, B\) এবং \(C\)-এর ইতিবাচক মতামত দেওয়ার অনুকূল অনুপাত (odds in favour) যথাক্রমে \(5:2\), \(4:3\) এবং \(3:4\)। সংখ্যাগরিষ্ঠ সমালোচক ইতিবাচক মতামত দেওয়ার সম্ভাবনা কত?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{149}{343}\)</li>
+        <li>(B) \(\frac{180}{343}\)</li>
+        <li>(C) \(\frac{209}{343}\)</li>
+        <li>(D) \(\frac{225}{343}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (C) \(\frac{209}{343}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>সমাধান:</strong> প্রদত্ত অনুপাত থেকে পাই \(P(A) = \frac{5}{7}\), \(P(B) = \frac{4}{7}\) এবং \(P(C) = \frac{3}{7}\)। তাদের পূরক সম্ভাবনাগুলি হলো \(P(A') = \frac{2}{7}\), \(P(B') = \frac{3}{7}\) এবং \(P(C') = \frac{4}{7}\)। সংখ্যাগরিষ্ঠতা বলতে অন্তত দুজন (ঠিক দুজন অথবা তিনজনই) ইতিবাচক মতামত দেওয়াকে বোঝায়। স্বাধীনতার নিয়ম অনুযায়ী:
+        \[P(A \cap B \cap C') + P(A \cap B' \cap C) + P(A' \cap B \cap C) + P(A \cap B \cap C)\]
+        \[= \frac{5\cdot 4\cdot 4 + 5\cdot 3\cdot 3 + 2\cdot 4\cdot 3 + 5\cdot 4\cdot 3}{7^3} = \frac{80 + 45 + 24 + 60}{343} = \frac{209}{343}।\]</p>
+      </div>
+    </article>
+
+    <!-- Q6 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-badge lang-en">English</span>
+      <div class="q-meta">Question 6 | Single-Correct MCQ | Difficulty: Easy</div>
+      <p>Bag I contains \(4\) white and \(3\) black balls, and Bag II contains \(2\) white and \(5\) black balls. One bag is chosen at random and a single ball is drawn from it. What is the probability that the ball drawn is white?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{2}{7}\)</li>
+        <li>(B) \(\frac{3}{7}\)</li>
+        <li>(C) \(\frac{4}{7}\)</li>
+        <li>(D) \(\frac{6}{7}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\frac{3}{7}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Let \(E_1, E_2\) be the events of choosing Bag I and Bag II, so \(P(E_1) = P(E_2) = \frac{1}{2}\). Let \(W\) be the event of drawing a white ball. Then \(P(W \mid E_1) = \frac{4}{7}\) and \(P(W \mid E_2) = \frac{2}{7}\). By the Law of Total Probability, \(P(W) = \frac{1}{2}\left(\frac{4}{7} + \frac{2}{7}\right) = \frac{3}{7}\).</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="bengali" data-syllabus-items="2">
+      <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ৬ | একক-সঠিক MCQ | স্তর: সহজ</div>
+      <p>প্রথম থলিতে \(4\)-টি সাদা ও \(3\)-টি কালো বল এবং দ্বিতীয় থলিতে \(2\)-টি সাদা ও \(5\)-টি কালো বল আছে। দৈবভাবে একটি থলি নির্বাচন করে তা থেকে একটি বল তোলা হলো। তোলা বলটি সাদা হওয়ার সম্ভাবনা কত?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{2}{7}\)</li>
+        <li>(B) \(\frac{3}{7}\)</li>
+        <li>(C) \(\frac{4}{7}\)</li>
+        <li>(D) \(\frac{6}{7}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \(\frac{3}{7}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>সমাধান:</strong> ধরি প্রথম ও দ্বিতীয় থলি নির্বাচনের ঘটনা যথাক্রমে \(E_1\) ও \(E_2\), ফলে \(P(E_1) = P(E_2) = \frac{1}{2}\)। সাদা বল তোলার ঘটনা \(W\) হলে, \(P(W \mid E_1) = \frac{4}{7}\) এবং \(P(W \mid E_2) = \frac{2}{7}\)। সম্পূর্ণ সম্ভাবনার সূত্র অনুযায়ী, \(P(W) = \frac{1}{2}\left(\frac{4}{7} + \frac{2}{7}\right) = \frac{3}{7}\)।</p>
+      </div>
+    </article>
+
+    <!-- Q7 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-badge lang-en">English</span>
+      <div class="q-meta">Question 7 | Single-Correct MCQ | Difficulty: Medium</div>
+      <p>There are three coins in a box: \(C_1\) is a fair coin, \(C_2\) is a two-headed coin, and \(C_3\) is a biased coin that shows heads with probability \(\frac{3}{4}\). One coin is selected at random and tossed, and it shows heads. What is the probability that the selected coin was the two-headed coin \(C_2\)?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{1}{3}\)</li>
+        <li>(B) \(\frac{4}{9}\)</li>
+        <li>(C) \(\frac{5}{9}\)</li>
+        <li>(D) \(\frac{2}{9}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\frac{4}{9}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Each coin has prior probability \(P(C_i) = \frac{1}{3}\). The likelihoods of heads event \(H\) are \(P(H \mid C_1) = \frac{1}{2}\), \(P(H \mid C_2) = 1\), and \(P(H \mid C_3) = \frac{3}{4}\). By Bayes' Theorem:
+        \[P(C_2 \mid H) = \frac{\frac{1}{3} \cdot 1}{\frac{1}{3}\left(\frac{1}{2} + 1 + \frac{3}{4}\right)} = \frac{1}{\frac{9}{4}} = \frac{4}{9}.\]</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="bengali" data-syllabus-items="2">
+      <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ৭ | একক-সঠিক MCQ | স্তর: মাঝারি</div>
+      <p>একটি বাক্সে তিনটি মুদ্রা আছে: \(C_1\) একটি নিরপেক্ষ মুদ্রা, \(C_2\) একটি দুই-পিঠ-হেড যুক্ত মুদ্রা, এবং \(C_3\) একটি পক্ষপাতদুষ্ট মুদ্রা যার হেড পড়ার সম্ভাবনা \(\frac{3}{4}\)। দৈবভাবে একটি মুদ্রা তুলে নিক্ষেপ করলে হেড দেখা যায়। নির্বাচিত মুদ্রাটি দুই-পিঠ-হেড যুক্ত মুদ্রা \(C_2\) হওয়ার সম্ভাবনা কত?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{1}{3}\)</li>
+        <li>(B) \(\frac{4}{9}\)</li>
+        <li>(C) \(\frac{5}{9}\)</li>
+        <li>(D) \(\frac{2}{9}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \(\frac{4}{9}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>সমাধান:</strong> প্রতিটি মুদ্রার পূর্ব সম্ভাবনা \(P(C_i) = \frac{1}{3}\)। হেড পড়ার ঘটনা \(H\) হলে, \(P(H \mid C_1) = \frac{1}{2}\), \(P(H \mid C_2) = 1\) এবং \(P(H \mid C_3) = \frac{3}{4}\)। বেইজের উপপাদ্য অনুযায়ী:
+        \[P(C_2 \mid H) = \frac{\frac{1}{3} \cdot 1}{\frac{1}{3}\left(\frac{1}{2} + 1 + \frac{3}{4}\right)} = \frac{1}{\frac{9}{4}} = \frac{4}{9}।\]</p>
+      </div>
+    </article>
+
+    <!-- Q8 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-badge lang-en">English</span>
+      <div class="q-meta">Question 8 | Numerical Value | Difficulty: Medium</div>
+      <p>A certain medical condition affects \(2\%\) of a population. A diagnostic test correctly identifies the condition \(95\%\) of the time when it is present, and gives a false positive \(5\%\) of the time when it is absent. A randomly chosen person tests positive. If the probability that this person actually has the condition is expressed in lowest terms as \(\frac{p}{q}\) (with \(\gcd(p, q) = 1\)), find the integer value of \(p + q\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(87\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Let \(D\) be the event of having the condition and \(T\) be testing positive. We have \(P(D) = 0.02\), \(P(D') = 0.98\), \(P(T \mid D) = 0.95\), and \(P(T \mid D') = 0.05\). By Bayes' Theorem:
+        \[P(D \mid T) = \frac{0.02 \times 0.95}{0.02 \times 0.95 + 0.98 \times 0.05} = \frac{190}{190 + 490} = \frac{190}{680} = \frac{19}{68}.\]
+        Here \(p = 19\) and \(q = 68\), so \(p + q = 19 + 68 = 87\).</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="bengali" data-syllabus-items="2">
+      <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ৮ | সংখ্যাসূচক মান (Numerical Value) | স্তর: মাঝারি</div>
+      <p>একটি নির্দিষ্ট রোগ জনসংখ্যার \(2\%\) মানুষের মধ্যে দেখা যায়। একটি ডায়াগনস্টিক টেস্ট রোগটি থাকলে \(95\%\) ক্ষেত্রে পজিটিভ ফল দেয় এবং রোগটি না থাকলে \(5\%\) ক্ষেত্রে ভুলবশত পজিটিভ ফল দেয়। দৈবভাবে নির্বাচিত এক ব্যক্তির টেস্ট পজিটিভ এসেছে। ওই ব্যক্তির প্রকৃতপক্ষে রোগটি থাকার সম্ভাবনা লঘিষ্ঠ আকারে \(\frac{p}{q}\) (যেখানে \(\gcd(p, q) = 1\)) হলে, \(p + q\)-এর পূর্ণসংখ্যার মান নির্ণয় করুন।</p>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: \(87\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>সমাধান:</strong> ধরি রোগ থাকার ঘটনা \(D\) এবং টেস্ট পজিটিভ হওয়ার ঘটনা \(T\)। প্রদত্ত আছে \(P(D) = 0.02\), \(P(D') = 0.98\), \(P(T \mid D) = 0.95\), এবং \(P(T \mid D') = 0.05\)। বেইজের উপপাদ্য অনুযায়ী:
+        \[P(D \mid T) = \frac{0.02 \times 0.95}{0.02 \times 0.95 + 0.98 \times 0.05} = \frac{190}{190 + 490} = \frac{190}{680} = \frac{19}{68}।\]
+        এখানে \(p = 19\) এবং \(q = 68\), সুতরাং \(p + q = 19 + 68 = 87\)।</p>
+      </div>
+    </article>
+
+    <!-- Q9 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-badge lang-en">English</span>
+      <div class="q-meta">Question 9 | Single-Correct MCQ | Difficulty: Hard</div>
+      <p>Box I contains \(3\) red and \(5\) blue balls, while Box II contains \(4\) red and \(2\) blue balls. One ball is transferred at random from Box I to Box II, and then a ball is drawn from Box II and found to be red. What is the probability that the transferred ball was blue?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{3}{7}\)</li>
+        <li>(B) \(\frac{4}{7}\)</li>
+        <li>(C) \(\frac{5}{8}\)</li>
+        <li>(D) \(\frac{15}{35}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\frac{4}{7}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Let \(R_1\) and \(B_1\) be the events that the transferred ball is red or blue, respectively, with \(P(R_1) = \frac{3}{8}\) and \(P(B_1) = \frac{5}{8}\). Let \(R_2\) be the event of drawing a red ball from Box II. Then \(P(R_2 \mid R_1) = \frac{5}{7}\) and \(P(R_2 \mid B_1) = \frac{4}{7}\). By Bayes' Theorem:
+        \[P(B_1 \mid R_2) = \frac{\frac{5}{8} \cdot \frac{4}{7}}{\frac{3}{8} \cdot \frac{5}{7} + \frac{5}{8} \cdot \frac{4}{7}} = \frac{20}{15 + 20} = \frac{20}{35} = \frac{4}{7}.\]</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="bengali" data-syllabus-items="2">
+      <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ৯ | একক-সঠিক MCQ | স্তর: কঠিন</div>
+      <p>প্রথম বাক্সে \(3\)-টি লাল ও \(5\)-টি নীল বল এবং দ্বিতীয় বাক্সে \(4\)-টি লাল ও \(2\)-টি নীল বল আছে। প্রথম বাক্স থেকে দৈবভাবে একটি বল দ্বিতীয় বাক্সে স্থানান্তরিত করা হলো এবং তারপর দ্বিতীয় বাক্স থেকে একটি বল তুলে দেখা গেল সেটি লাল। স্থানান্তরিত বলটি নীল হওয়ার সম্ভাবনা কত?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{3}{7}\)</li>
+        <li>(B) \(\frac{4}{7}\)</li>
+        <li>(C) \(\frac{5}{8}\)</li>
+        <li>(D) \(\frac{15}{35}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \(\frac{4}{7}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>সমাধান:</strong> ধরি স্থানান্তরিত বলটি লাল বা নীল হওয়ার ঘটনা যথাক্রমে \(R_1\) এবং \(B_1\), যেখানে \(P(R_1) = \frac{3}{8}\) এবং \(P(B_1) = \frac{5}{8}\)। দ্বিতীয় বাক্স থেকে লাল বল তোলার ঘটনা \(R_2\) হলে, \(P(R_2 \mid R_1) = \frac{5}{7}\) এবং \(P(R_2 \mid B_1) = \frac{4}{7}\)। বেইজের উপপাদ্য অনুযায়ী:
+        \[P(B_1 \mid R_2) = \frac{\frac{5}{8} \cdot \frac{4}{7}}{\frac{3}{8} \cdot \frac{5}{7} + \frac{5}{8} \cdot \frac{4}{7}} = \frac{20}{15 + 20} = \frac{20}{35} = \frac{4}{7}।\]</p>
+      </div>
+    </article>
+
+    <!-- Q10 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="1,2">
+      <span class="lang-badge lang-en">English</span>
+      <div class="q-meta">Question 10 | Single-Correct MCQ | Difficulty: Hard</div>
+      <p>A person is known to speak the truth \(3\) out of \(4\) times. He throws a fair six-sided die and reports that it is a \(6\). What is the probability that the die actually showed a \(6\)?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{3}{8}\)</li>
+        <li>(B) \(\frac{5}{8}\)</li>
+        <li>(C) \(\frac{3}{4}\)</li>
+        <li>(D) \(\frac{1}{4}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(\frac{3}{8}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Let \(E_1\) be the event that \(6\) actually occurs, so \(P(E_1) = \frac{1}{6}\), and \(E_2 = E_1'\) that \(6\) does not occur, so \(P(E_2) = \frac{5}{6}\). Let \(A\) be the event that the person reports a \(6\). Given \(P(A \mid E_1) = \frac{3}{4}\) (speaks truth) and \(P(A \mid E_2) = \frac{1}{4}\) (lies by reporting \(6\) when it is not \(6\)). By Bayes' Theorem:
+        \[P(E_1 \mid A) = \frac{\frac{1}{6} \cdot \frac{3}{4}}{\frac{1}{6} \cdot \frac{3}{4} + \frac{5}{6} \cdot \frac{1}{4}} = \frac{3}{3 + 5} = \frac{3}{8}.\]</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="bengali" data-syllabus-items="1,2">
+      <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ১০ | একক-সঠিক MCQ | স্তর: কঠিন</div>
+      <p>একজন ব্যক্তি \(4\) বারের মধ্যে \(3\) বার সত্য কথা বলে। সে একটি নিরপেক্ষ ছক্কা নিক্ষেপ করে বলে যে ছক্কায় \(6\) এসেছে। প্রকৃতপক্ষে ছক্কায় \(6\) আসার সম্ভাবনা কত?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{3}{8}\)</li>
+        <li>(B) \(\frac{5}{8}\)</li>
+        <li>(C) \(\frac{3}{4}\)</li>
+        <li>(D) \(\frac{1}{4}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (A) \(\frac{3}{8}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>সমাধান:</strong> ধরি প্রকৃতপক্ষে \(6\) আসার ঘটনা \(E_1\), ফলে \(P(E_1) = \frac{1}{6}\), এবং \(6\) না আসার ঘটনা \(E_2 = E_1'\), ফলে \(P(E_2) = \frac{5}{6}\)। ব্যক্তিটি \(6\) এসেছে বলে জানানোর ঘটনা \(A\) হলে, \(P(A \mid E_1) = \frac{3}{4}\) (সত্য বলে) এবং \(P(A \mid E_2) = \frac{1}{4}\) (\(6\) না এলেও মিথ্যা বলে \(6\) জানায়)। বেইজের উপপাদ্য অনুযায়ী:
+        \[P(E_1 \mid A) = \frac{\frac{1}{6} \cdot \frac{3}{4}}{\frac{1}{6} \cdot \frac{3}{4} + \frac{5}{6} \cdot \frac{1}{4}} = \frac{3}{3 + 5} = \frac{3}{8}।\]</p>
+      </div>
+    </article>
+
+    <!-- Q11 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="lang-badge lang-en">English</span>
+      <div class="q-meta">Question 11 | Numerical Value | Difficulty: Easy</div>
+      <p>A discrete random variable \(X\) takes values \(0, 1, 2, 3\) with probability mass function \(P(X = x) = k(x + 1)\), where \(k\) is a constant. Find the exact integer value of \(10\,P(X \ge 2)\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(7\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Since \(\sum_{x=0}^{3} P(X = x) = 1\), we have \(k(1 + 2 + 3 + 4) = 10k = 1 \implies k = \frac{1}{10}\). Then \(P(X \ge 2) = P(X = 2) + P(X = 3) = k(3 + 4) = \frac{7}{10}\). Hence, \(10\,P(X \ge 2) = 7\).</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="bengali" data-syllabus-items="3">
+      <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ১১ | সংখ্যাসূচক মান (Numerical Value) | স্তর: সহজ</div>
+      <p>একটি বিচ্ছিন্ন দৈব চলক \(X\)-এর মানগুলি \(0, 1, 2, 3\) এবং এর সম্ভাবনা ভর অপেক্ষক \(P(X = x) = k(x + 1)\), যেখানে \(k\) একটি ধ্রুবক। \(10\,P(X \ge 2)\)-এর সঠিক পূর্ণসংখ্যার মান নির্ণয় করুন।</p>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: \(7\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>সমাধান:</strong> যেহেতু \(\sum_{x=0}^{3} P(X = x) = 1\), তাই \(k(1 + 2 + 3 + 4) = 10k = 1 \implies k = \frac{1}{10}\)। অতএব \(P(X \ge 2) = P(X = 2) + P(X = 3) = k(3 + 4) = \frac{7}{10}\)। সুতরাং, \(10\,P(X \ge 2) = 7\)।</p>
+      </div>
+    </article>
+
+    <!-- Q12 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="lang-badge lang-en">English</span>
+      <div class="q-meta">Question 12 | Single-Correct MCQ | Difficulty: Medium</div>
+      <p>Three balls are drawn simultaneously at random from an urn containing \(4\) white and \(3\) red balls. Let \(X\) denote the number of red balls drawn. What is the variance \(V(X)\) of \(X\)?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{9}{7}\)</li>
+        <li>(B) \(\frac{24}{49}\)</li>
+        <li>(C) \(\frac{12}{49}\)</li>
+        <li>(D) \(\frac{36}{49}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\frac{24}{49}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Total ways to draw \(3\) balls from \(7\) is \(\binom{7}{3} = 35\). The PMF of \(X \in \{0, 1, 2, 3\}\) is:
+        \(P(X = 0) = \frac{\binom{4}{3}}{35} = \frac{4}{35}\), \(P(X = 1) = \frac{\binom{4}{2}\binom{3}{1}}{35} = \frac{18}{35}\), \(P(X = 2) = \frac{\binom{4}{1}\binom{3}{2}}{35} = \frac{12}{35}\), and \(P(X = 3) = \frac{\binom{3}{3}}{35} = \frac{1}{35}\).
+        Then \(E(X) = \frac{0(4) + 1(18) + 2(12) + 3(1)}{35} = \frac{45}{35} = \frac{9}{7}\), and \(E(X^2) = \frac{0(4) + 1(18) + 4(12) + 9(1)}{35} = \frac{75}{35} = \frac{15}{7}\).
+        Therefore, \(V(X) = E(X^2) - [E(X)]^2 = \frac{15}{7} - \left(\frac{9}{7}\right)^2 = \frac{105 - 81}{49} = \frac{24}{49}\).</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="bengali" data-syllabus-items="3">
+      <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ১২ | একক-সঠিক MCQ | স্তর: মাঝারি</div>
+      <p>\(4\)-টি সাদা এবং \(3\)-টি লাল বল থাকা একটি পাত্র থেকে একসাথে \(3\)-টি বল দৈবভাবে তোলা হলো। তোলা লাল বলের সংখ্যাকে \(X\) দ্বারা সূচিত করলে, \(X\)-এর ভেদমান \(V(X)\) কত?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{9}{7}\)</li>
+        <li>(B) \(\frac{24}{49}\)</li>
+        <li>(C) \(\frac{12}{49}\)</li>
+        <li>(D) \(\frac{36}{49}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \(\frac{24}{49}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>সমাধান:</strong> \(7\)-টি বল থেকে \(3\)-টি বল তোলার মোট উপায় \(\binom{7}{3} = 35\)। \(X \in \{0, 1, 2, 3\}\)-এর PMF হলো:
+        \(P(X = 0) = \frac{\binom{4}{3}}{35} = \frac{4}{35}\), \(P(X = 1) = \frac{\binom{4}{2}\binom{3}{1}}{35} = \frac{18}{35}\), \(P(X = 2) = \frac{\binom{4}{1}\binom{3}{2}}{35} = \frac{12}{35}\), এবং \(P(X = 3) = \frac{\binom{3}{3}}{35} = \frac{1}{35}\)।
+        অতএব \(E(X) = \frac{0(4) + 1(18) + 2(12) + 3(1)}{35} = \frac{45}{35} = \frac{9}{7}\), এবং \(E(X^2) = \frac{0(4) + 1(18) + 4(12) + 9(1)}{35} = \frac{75}{35} = \frac{15}{7}\)।
+        সুতরাং, \(V(X) = E(X^2) - [E(X)]^2 = \frac{15}{7} - \left(\frac{9}{7}\right)^2 = \frac{105 - 81}{49} = \frac{24}{49}\)।</p>
+      </div>
+    </article>
+
+    <!-- Q13 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="lang-badge lang-en">English</span>
+      <div class="q-meta">Question 13 | Single-Correct MCQ | Difficulty: Medium</div>
+      <p>For a binomial random variable \(X \sim B(5, p)\), the sum of its mean and variance is \(\frac{24}{5}\). What is the value of \(P(X = 2)\)?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{16}{625}\)</li>
+        <li>(B) \(\frac{32}{625}\)</li>
+        <li>(C) \(\frac{64}{625}\)</li>
+        <li>(D) \(\frac{128}{625}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\frac{32}{625}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Here \(n = 5\), \(E(X) = 5p\), and \(V(X) = 5p(1 - p)\). Given \(5p + 5p(1 - p) = \frac{24}{5}\), we get \(5p(2 - p) = \frac{24}{5} \implies 25p^2 - 50p + 24 = 0 \implies (5p - 4)(5p - 6) = 0\). Since \(0 \le p \le 1\), we must have \(p = \frac{4}{5}\) and \(q = \frac{1}{5}\). Therefore:
+        \[P(X = 2) = \binom{5}{2}\left(\frac{4}{5}\right)^2\left(\frac{1}{5}\right)^3 = 10 \cdot \frac{16}{25} \cdot \frac{1}{125} = \frac{160}{3125} = \frac{32}{625}.\]</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="bengali" data-syllabus-items="3">
+      <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ১৩ | একক-সঠিক MCQ | স্তর: মাঝারি</div>
+      <p>একটি দ্বিপদ দৈব চলক \(X \sim B(5, p)\)-এর গড় ও ভেদমানের যোগফল \(\frac{24}{5}\)। \(P(X = 2)\)-এর মান কত?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{16}{625}\)</li>
+        <li>(B) \(\frac{32}{625}\)</li>
+        <li>(C) \(\frac{64}{625}\)</li>
+        <li>(D) \(\frac{128}{625}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \(\frac{32}{625}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>সমাধান:</strong> এখানে \(n = 5\), \(E(X) = 5p\) এবং \(V(X) = 5p(1 - p)\)। শর্ত অনুযায়ী \(5p + 5p(1 - p) = \frac{24}{5}\), অর্থাৎ \(5p(2 - p) = \frac{24}{5} \implies 25p^2 - 50p + 24 = 0 \implies (5p - 4)(5p - 6) = 0\)। যেহেতু \(0 \le p \le 1\), তাই \(p = \frac{4}{5}\) এবং \(q = \frac{1}{5}\)। অতএব:
+        \[P(X = 2) = \binom{5}{2}\left(\frac{4}{5}\right)^2\left(\frac{1}{5}\right)^3 = 10 \cdot \frac{16}{25} \cdot \frac{1}{125} = \frac{160}{3125} = \frac{32}{625}।\]</p>
+      </div>
+    </article>
+
+    <!-- Q14 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="lang-badge lang-en">English</span>
+      <div class="q-meta">Question 14 | Numerical Value | Difficulty: Medium</div>
+      <p>A fair coin is tossed \(n\) times independently. What is the minimum integer value of \(n\) such that the probability of getting at least one head is strictly greater than \(0.95\)?</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(5\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> The number of heads \(X \sim B\left(n, \frac{1}{2}\right)\). We require \(P(X \ge 1) = 1 - P(X = 0) = 1 - \left(\frac{1}{2}\right)^n > 0.95\). This simplifies to \(\left(\frac{1}{2}\right)^n < 0.05 = \frac{1}{20}\), or \(2^n > 20\). Since \(2^4 = 16 \le 20\) and \(2^5 = 32 > 20\), the minimum integer is \(n = 5\).</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="bengali" data-syllabus-items="3">
+      <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ১৪ | সংখ্যাসূচক মান (Numerical Value) | স্তর: মাঝারি</div>
+      <p>একটি নিরপেক্ষ মুদ্রা স্বাধীনভাবে \(n\) বার নিক্ষেপ করা হলো। অন্তত একবার হেড পাওয়ার সম্ভাবনা \(0.95\)-এর চেয়ে বেশি হওয়ার জন্য \(n\)-এর ন্যূনতম পূর্ণসংখ্যার মান কত?</p>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: \(5\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>সমাধান:</strong> হেডের সংখ্যা \(X \sim B\left(n, \frac{1}{2}\right)\)। শর্তানুযায়ী \(P(X \ge 1) = 1 - P(X = 0) = 1 - \left(\frac{1}{2}\right)^n > 0.95\)। এটি সরল করলে পাই \(\left(\frac{1}{2}\right)^n < 0.05 = \frac{1}{20}\), অর্থাৎ \(2^n > 20\)। যেহেতু \(2^4 = 16 \le 20\) এবং \(2^5 = 32 > 20\), তাই ন্যূনতম পূর্ণসংখ্যা \(n = 5\)।</p>
+      </div>
+    </article>
+
+    <!-- Q15 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="1,3">
+      <span class="lang-badge lang-en">English</span>
+      <div class="q-meta">Question 15 | Single-Correct MCQ | Difficulty: Hard</div>
+      <p>A bag contains \(3\) red and \(2\) blue balls. Balls are drawn one by one without replacement until a blue ball is drawn. Let \(X\) be the total number of balls drawn. What is the expected value \(E(X)\)?</p>
+      <ul class="options-list">
+        <li>(A) \(1.5\)</li>
+        <li>(B) \(2.0\)</li>
+        <li>(C) \(2.5\)</li>
+        <li>(D) \(3.0\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(2.0\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Since there are \(3\) red balls, at most \(4\) draws can occur before a blue ball is drawn, so \(X \in \{1, 2, 3, 4\}\). Using the multiplication theorem without replacement:
+        <ul>
+          <li>\(P(X = 1) = \frac{2}{5} = 0.4\) (first ball is blue).</li>
+          <li>\(P(X = 2) = \frac{3}{5} \cdot \frac{2}{4} = \frac{3}{10} = 0.3\) (red, then blue).</li>
+          <li>\(P(X = 3) = \frac{3}{5} \cdot \frac{2}{4} \cdot \frac{2}{3} = \frac{1}{5} = 0.2\) (red, red, then blue).</li>
+          <li>\(P(X = 4) = \frac{3}{5} \cdot \frac{2}{4} \cdot \frac{1}{3} \cdot \frac{2}{2} = \frac{1}{10} = 0.1\) (three reds, then blue).</li>
+        </ul>
+        Check: \(0.4 + 0.3 + 0.2 + 0.1 = 1\). Thus, \(E(X) = 1(0.4) + 2(0.3) + 3(0.2) + 4(0.1) = 0.4 + 0.6 + 0.6 + 0.4 = 2.0\).</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="bengali" data-syllabus-items="1,3">
+      <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ১৫ | একক-সঠিক MCQ | স্তর: কঠিন</div>
+      <p>একটি থলিতে \(3\)-টি লাল এবং \(2\)-টি নীল বল আছে। প্রতিস্থাপন ছাড়া একের পর এক বল তোলা হচ্ছে যতক্ষণ না একটি নীল বল ওঠে। মোট তোলা বলের সংখ্যা \(X\) হলে, \(E(X)\)-এর মান কত?</p>
+      <ul class="options-list">
+        <li>(A) \(1.5\)</li>
+        <li>(B) \(2.0\)</li>
+        <li>(C) \(2.5\)</li>
+        <li>(D) \(3.0\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \(2.0\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>সমাধান:</strong> যেহেতু \(3\)-টি লাল বল আছে, তাই নীল বল ওঠার আগে সর্বোচ্চ \(4\) বার বল তোলা যেতে পারে, অর্থাৎ \(X \in \{1, 2, 3, 4\}\)। প্রতিস্থাপন ছাড়া গুণন উপপাদ্য ব্যবহার করে:
+        <ul>
+          <li>\(P(X = 1) = \frac{2}{5} = 0.4\) (প্রথম বলটি নীল)।</li>
+          <li>\(P(X = 2) = \frac{3}{5} \cdot \frac{2}{4} = \frac{3}{10} = 0.3\) (লাল, তারপর নীল)।</li>
+          <li>\(P(X = 3) = \frac{3}{5} \cdot \frac{2}{4} \cdot \frac{2}{3} = \frac{1}{5} = 0.2\) (লাল, লাল, তারপর নীল)।</li>
+          <li>\(P(X = 4) = \frac{3}{5} \cdot \frac{2}{4} \cdot \frac{1}{3} \cdot \frac{2}{2} = \frac{1}{10} = 0.1\) (তিনটি লাল, তারপর নীল)।</li>
+        </ul>
+        যাচাই: \(0.4 + 0.3 + 0.2 + 0.1 = 1\)। অতএব, \(E(X) = 1(0.4) + 2(0.3) + 3(0.2) + 4(0.1) = 0.4 + 0.6 + 0.6 + 0.4 = 2.0\)।</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- SECTION 6: COMMON PITFALLS AND REVISION RECAP -->
+  <section>
+    <h2>6. Common Pitfalls and Concise Revision Recap</h2>
+    <div class="recap-card" lang="en">
+      <span class="lang-badge lang-en">English</span>
+      <h3>Key Formula Summary &amp; Exam Pitfalls</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Concept</th>
+            <th>Core Formula / Condition</th>
+            <th>Key Watch-Out</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Addition Theorem</td>
+            <td>\(P(A \cup B) = P(A) + P(B) - P(A \cap B)\)</td>
+            <td>Do not forget to subtract \(P(A \cap B)\) unless events are disjoint.</td>
+          </tr>
+          <tr>
+            <td>Multiplication &amp; Independence</td>
+            <td>\(P(A \cap B) = P(B)P(A \mid B)\); Independent: \(P(A \cap B) = P(A)P(B)\)</td>
+            <td>Mutually exclusive (\(\cap = \emptyset\)) with \(P > 0\) is never independent.</td>
+          </tr>
+          <tr>
+            <td>Total Probability &amp; Bayes</td>
+            <td>\(P(E_k \mid A) = \frac{P(E_k)P(A \mid E_k)}{\sum_i P(E_i)P(A \mid E_i)}\)</td>
+            <td>Do not swap \(P(A \mid E_k)\) and \(P(E_k \mid A)\); include all partition cases.</td>
+          </tr>
+          <tr>
+            <td>Discrete RV Mean &amp; Variance</td>
+            <td>\(\mu = \sum x_i p_i\), \(V(X) = \sum x_i^2 p_i - \mu^2\), \(V(aX+b) = a^2 V(X)\)</td>
+            <td>Always check \(\sum p_i = 1\) and \(p_i \ge 0\); constant \(b\) drops out of variance.</td>
+          </tr>
+          <tr>
+            <td>Binomial Distribution</td>
+            <td>\(P(X=r) = \binom{n}{r}p^r q^{n-r}\), \(\mu = np\), \(\sigma^2 = npq\)</td>
+            <td>Requires independent trials with constant \(p\); always \(V(X) \le E(X)\).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>৬. সাধারণ ভুল এবং সংক্ষিপ্ত পুনরালোচনা</h2>
+    <div class="recap-card" lang="bn">
+      <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+      <h3>মূল সূত্রের সারসংক্ষেপ ও পরীক্ষার সতর্কতা</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>বিষয়বস্তু</th>
+            <th>মূল সূত্র / শর্ত</th>
+            <th>সতর্কতা</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>যোগ উপপাদ্য</td>
+            <td>\(P(A \cup B) = P(A) + P(B) - P(A \cap B)\)</td>
+            <td>ঘটনা দুটি বিচ্ছিন্ন না হলে \(P(A \cap B)\) বিয়োগ করতে ভুলবেন না।</td>
+          </tr>
+          <tr>
+            <td>গুণন ও স্বাধীন ঘটনা</td>
+            <td>\(P(A \cap B) = P(B)P(A \mid B)\); স্বাধীন: \(P(A \cap B) = P(A)P(B)\)</td>
+            <td>অশূন্য সম্ভাবনাবিশিষ্ট পরস্পর বিচ্ছিন্ন ঘটনা কখনই স্বাধীন নয়।</td>
+          </tr>
+          <tr>
+            <td>সম্পূর্ণ সম্ভাবনা ও বেইজ</td>
+            <td>\(P(E_k \mid A) = \frac{P(E_k)P(A \mid E_k)}{\sum_i P(E_i)P(A \mid E_i)}\)</td>
+            <td>\(P(A \mid E_k)\) এবং \(P(E_k \mid A)\) গুলিয়ে ফেলবেন না; হরে সকল অংশ নিন।</td>
+          </tr>
+          <tr>
+            <td>দৈব চলকের গড় ও ভেদমান</td>
+            <td>\(\mu = \sum x_i p_i\), \(V(X) = \sum x_i^2 p_i - \mu^2\), \(V(aX+b) = a^2 V(X)\)</td>
+            <td>সর্বদা \(\sum p_i = 1\) ও \(p_i \ge 0\) যাচাই করুন; ভেদমানে ধ্রুবক \(b\) থাকে না।</td>
+          </tr>
+          <tr>
+            <td>দ্বিপদ বিভাজন</td>
+            <td>\(P(X=r) = \binom{n}{r}p^r q^{n-r}\), \(\mu = np\), \(\sigma^2 = npq\)</td>
+            <td>স্বাধীন চেষ্টা ও ধ্রুবক \(p\) আবশ্যক; সর্বদা \(V(X) \le E(X)\) হতে হবে।</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 7: SYLLABUS COVERAGE CHECKLIST -->
+  <section>
+    <h2>7. Syllabus Coverage Checklist</h2>
+    <div class="checklist-card" lang="en">
+      <span class="lang-badge lang-en">English</span>
+      <table>
+        <thead>
+          <tr>
+            <th>Syllabus Item</th>
+            <th>Specific Concept</th>
+            <th>Teaching Section</th>
+            <th>Worked Examples &amp; Practice Questions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1. Addition and multiplication theorems of probability</td>
+            <td>Addition theorem (2 &amp; 3 events), complements, De Morgan's laws</td>
+            <td>Section 1.1 (`c1`)</td>
+            <td>Example 1 (`ex1`), Questions 1, 2 (`q1`, `q2`)</td>
+          </tr>
+          <tr>
+            <td>1. Addition and multiplication theorems of probability</td>
+            <td>Conditional probability, multiplication theorem, independent events</td>
+            <td>Section 1.2 (`c2`)</td>
+            <td>Example 2 (`ex2`), Questions 3, 4, 5, 10, 15 (`q3`–`q5`, `q10`, `q15`)</td>
+          </tr>
+          <tr>
+            <td>2. Bayes' theorem</td>
+            <td>Partition of sample space &amp; Law of Total Probability</td>
+            <td>Section 2.1 (`c3`)</td>
+            <td>Example 3 (`ex3`), Question 6 (`q6`)</td>
+          </tr>
+          <tr>
+            <td>2. Bayes' theorem</td>
+            <td>Bayes' theorem (inverse / posterior probability)</td>
+            <td>Section 2.2 (`c4`)</td>
+            <td>Example 4 (`ex4`), Questions 7, 8, 9, 10 (`q7`–`q10`)</td>
+          </tr>
+          <tr>
+            <td>3. Probability distribution of a random variable</td>
+            <td>Discrete random variable, PMF, mean, variance, linear scaling</td>
+            <td>Section 3.1 (`c5`)</td>
+            <td>Example 5 (`ex5`), Questions 11, 12, 15 (`q11`, `q12`, `q15`)</td>
+          </tr>
+          <tr>
+            <td>3. Probability distribution of a random variable</td>
+            <td>Bernoulli trials &amp; Binomial distribution (PMF, mean, variance)</td>
+            <td>Section 3.2 (`c6`)</td>
+            <td>Example 6 (`ex6`), Questions 13, 14 (`q13`, `q14`)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>৭. পাঠ্যক্রম অন্তর্ভুক্তি তালিকা (Coverage Checklist)</h2>
+    <div class="checklist-card" lang="bn">
+      <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+      <table>
+        <thead>
+          <tr>
+            <th>পাঠ্যক্রম আইটেম</th>
+            <th>নির্দিষ্ট ধারণা</th>
+            <th>শিক্ষণ অংশ</th>
+            <th>উদাহরণ ও অনুশীলনী প্রশ্ন</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>১. সম্ভাবনার যোগ ও গুণন উপপাদ্য</td>
+            <td>যোগ উপপাদ্য (২ ও ৩ ঘটনা), পূরক, ডি-মর্গানের সূত্র</td>
+            <td>অংশ ১.১ (`c1`)</td>
+            <td>উদাহরণ ১ (`ex1`), প্রশ্ন ১, ২ (`q1`, `q2`)</td>
+          </tr>
+          <tr>
+            <td>১. সম্ভাবনার যোগ ও গুণন উপপাদ্য</td>
+            <td>শর্তাধীন সম্ভাবনা, গুণন উপপাদ্য, স্বাধীন ঘটনা</td>
+            <td>অংশ ১.২ (`c2`)</td>
+            <td>উদাহরণ ২ (`ex2`), প্রশ্ন ৩, ৪, ৫, ১০, ১৫ (`q3`–`q5`, `q10`, `q15`)</td>
+          </tr>
+          <tr>
+            <td>২. বেইজের উপপাদ্য</td>
+            <td>নমুনা দেশের বিভাজন ও সম্পূর্ণ সম্ভাবনার সূত্র</td>
+            <td>অংশ ২.১ (`c3`)</td>
+            <td>উদাহরণ ৩ (`ex3`), প্রশ্ন ৬ (`q6`)</td>
+          </tr>
+          <tr>
+            <td>২. বেইজের উপপাদ্য</td>
+            <td>বেইজের উপপাদ্য (বিপরীত / পশ্চাৎ সম্ভাবনা)</td>
+            <td>অংশ ২.২ (`c4`)</td>
+            <td>উদাহরণ ৪ (`ex4`), প্রশ্ন ৭, ৮, ৯, ১০ (`q7`–`q10`)</td>
+          </tr>
+          <tr>
+            <td>৩. দৈব চলকের সম্ভাবনা বিভাজন</td>
+            <td>বিচ্ছিন্ন দৈব চলক, PMF, গড়, ভেদমান, রৈখিক স্কেলিং</td>
+            <td>অংশ ৩.১ (`c5`)</td>
+            <td>উদাহরণ ৫ (`ex5`), প্রশ্ন ১১, ১২, ১৫ (`q11`, `q12`, `q15`)</td>
+          </tr>
+          <tr>
+            <td>৩. দৈব চলকের সম্ভাবনা বিভাজন</td>
+            <td>বার্নৌলি চেষ্টা ও দ্বিপদ বিভাজন (PMF, গড়, ভেদমান)</td>
+            <td>অংশ ৩.২ (`c6`)</td>
+            <td>উদাহরণ ৬ (`ex6`), প্রশ্ন ১৩, ১৪ (`q13`, `q14`)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

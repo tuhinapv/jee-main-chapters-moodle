@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matrices — JEE Main Tutorial (English &amp; Hindi)</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      line-height: 1.65;
+      color: #1E293B;
+      background-color: #FFFFFF;
+    }
+
+    body {
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+      max-width: 960px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Kohinoor Devanagari", "Mangal", sans-serif;
+      background-color: #FFFFFF;
+      color: #1E293B;
+    }
+
+    h1, h2, h3, h4 {
+      color: #0F172A;
+      line-height: 1.3;
+      margin-top: 1.4em;
+      margin-bottom: 0.5em;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    h1 {
+      font-size: 1.95rem;
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 0.35em;
+      margin-top: 0.2em;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      border-left: 4px solid #2563EB;
+      padding-left: 12px;
+      margin-top: 2em;
+    }
+
+    h3 {
+      font-size: 1.18rem;
+      color: #1E3A8A;
+    }
+
+    h4 {
+      font-size: 1.05rem;
+      color: #0F766E;
+    }
+
+    p {
+      margin: 0.6em 0 0.9em;
+    }
+
+    ul, ol {
+      margin: 0.5em 0 1em;
+      padding-left: 1.5em;
+    }
+
+    li {
+      margin-bottom: 0.45em;
+    }
+
+    .doc-header {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-top: 5px solid #2563EB;
+      border-radius: 6px;
+      padding: 20px 22px;
+      margin-bottom: 24px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background-color: #DBEAFE;
+      color: #1E40AF;
+      border: 1px solid #93C5FD;
+    }
+
+    .badge-hi {
+      background-color: #CCFBF1;
+      color: #115E59;
+      border-color: #5EEAD4;
+    }
+
+    .lang-block {
+      margin-bottom: 18px;
+      padding: 16px 18px;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      background-color: #FFFFFF;
+    }
+
+    .lang-block[data-tutorial-language="hindi"] {
+      background-color: #FAFCFF;
+      border-left: 4px solid #0D9488;
+    }
+
+    .lang-block[data-tutorial-language="english"] {
+      border-left: 4px solid #2563EB;
+    }
+
+    .lang-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .lang-tag-en {
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+    }
+
+    .lang-tag-hi {
+      background-color: #F0FDFA;
+      color: #0F766E;
+      border: 1px solid #99F6E4;
+    }
+
+    .formula-box {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #0D9488;
+      border-radius: 5px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      max-width: 100%;
+    }
+
+    .note-box {
+      background-color: #FEFCE8;
+      border: 1px solid #FDE047;
+      border-left: 4px solid #CA8A04;
+      border-radius: 5px;
+      padding: 12px 16px;
+      margin: 12px 0;
+    }
+
+    .example-card {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin: 16px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .question-card {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin: 16px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .q-meta {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 6px;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 10px 0 12px;
+    }
+
+    .options-list li {
+      padding: 4px 8px;
+      margin-bottom: 4px;
+      border-radius: 4px;
+      background-color: #F8FAFC;
+    }
+
+    .answer-box {
+      background-color: #ECFDF5;
+      border: 1px solid #6EE7B7;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin: 10px 0 8px;
+      font-weight: 600;
+      color: #065F46;
+    }
+
+    .solution-box {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 4px;
+      padding: 10px 14px;
+      margin-top: 6px;
+    }
+
+    .diagram-figure {
+      margin: 16px 0;
+      padding: 12px;
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      text-align: center;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      max-width: 100%;
+    }
+
+    .diagram-figure svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+
+    th {
+      background-color: #EFF6FF;
+      color: #1E3A8A;
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #F8FAFC;
+    }
+
+    mjx-container {
+      max-width: 100%;
+      white-space: normal;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 14mm;
+      }
+
+      body {
+        padding: 0;
+        max-width: 100%;
+        font-size: 10.5pt;
+      }
+
+      .lang-block, .example-card, .question-card, .diagram-figure, .formula-box, .note-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      h1, h2, h3, h4 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+
+  <header class="doc-header">
+    <div class="badge-row">
+      <span class="badge">JEE Main Mathematics</span>
+      <span class="badge">Chapter: Matrices</span>
+      <span class="badge badge-hi">Bilingual: English &amp; हिन्दी</span>
+    </div>
+    <h1>Matrices | आव्यूह</h1>
+
+    <div class="lang-block" data-tutorial-language="english">
+      <span class="lang-tag lang-tag-en">English</span>
+      <p><strong>Exam Context:</strong> In JEE Main, Matrices is a high-yield algebra chapter. Questions frequently test order compatibility, trace properties, symmetric and skew-symmetric decomposition, non-commutativity of matrix multiplication, zero divisors, and powers or polynomials of matrices.</p>
+      <p><strong>Learning Objectives:</strong> After completing this tutorial, you will be able to:</p>
+      <ul>
+        <li>Identify the order of a matrix, construct matrices from element rules, and classify standard matrix types.</li>
+        <li>Compute the trace and transpose of a matrix, and decompose any square matrix into symmetric and skew-symmetric parts.</li>
+        <li>Perform matrix addition, subtraction, scalar multiplication, and matrix multiplication accurately while respecting conformability and non-commutativity.</li>
+        <li>Solve JEE Main-level algebraic equations and power/polynomial problems involving matrices.</li>
+      </ul>
+    </div>
+
+    <div class="lang-block" data-tutorial-language="hindi">
+      <span class="lang-tag lang-tag-hi">हिन्दी</span>
+      <p><strong>परीक्षा संदर्भ:</strong> JEE Main में 'आव्यूह' (Matrices) बीजगणित का एक अत्यंत महत्वपूर्ण अध्याय है। प्रश्न प्रायः कोटि संगतता, अनुरेख (trace) के गुणधर्मों, सममित एवं विषम सममित अपघटन, आव्यूह गुणन की अक्रमविनिमेयता, शून्य भाजकों तथा आव्यूह की घातों एवं बहुपदों पर आधारित होते हैं।</p>
+      <p><strong>अधिगम उद्देश्य:</strong> इस ट्यूटोरियल को पूरा करने के बाद आप निम्न में सक्षम होंगे:</p>
+      <ul>
+        <li>आव्यूह की कोटि पहचानना, अवयव नियम से आव्यूह की रचना करना तथा आव्यूह के मानक प्रकारों का वर्गीकरण करना।</li>
+        <li>आव्यूह का अनुरेख (trace) और परिवर्त (transpose) ज्ञात करना तथा किसी वर्ग आव्यूह को सममित और विषम सममित भागों में विघटित करना।</li>
+        <li>संगतता और अक्रमविनिमेयता का ध्यान रखते हुए आव्यूह योग, व्यवकलन, अदिश गुणन और आव्यूह गुणन का शुद्धता से प्रयोग करना।</li>
+        <li>आव्यूह से संबंधित JEE Main स्तर के बीजीय समीकरणों तथा घात/बहुपद प्रश्नों को हल करना।</li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- SECTION 1: CONCEPT 1 -->
+  <h2>1. Matrices: Definition, Order, and Notation | आव्यूह: परिभाषा, कोटि और संकेतन</h2>
+
+  <section class="lang-block" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-tag lang-tag-en">English — Concept 1</span>
+    <h3>1.1 What Is a Matrix?</h3>
+    <p>A <strong>matrix</strong> is a rectangular array of numbers (real or complex) or functions arranged in horizontal lines called <strong>rows</strong> and vertical lines called <strong>columns</strong>. A matrix itself does not have a numerical value; it is a structured mathematical object used to store and transform data.</p>
+    <p>We denote matrices by capital letters such as \(A, B, C\), and their entries (elements) by lowercase letters with two subscripts, such as \(a_{ij}\). Here, the first subscript \(i\) specifies the row number and the second subscript \(j\) specifies the column number.</p>
+
+    <div class="formula-box">
+      <p><strong>Order of a Matrix:</strong> A matrix having \(m\) rows and \(n\) columns is said to be of <strong>order</strong> \(m \times n\) (read as "\(m\) by \(n\)"). It is written compactly as:</p>
+      \[ A = [a_{ij}]_{m \times n}, \quad 1 \le i \le m, \quad 1 \le j \le n \]
+      <p>The total number of elements in an \(m \times n\) matrix is \(mn\).</p>
+    </div>
+
+    <figure class="diagram-figure">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="100%" height="auto" role="img" aria-label="Anatomy of a 3 by 4 matrix">
+        <rect x="0" y="0" width="640" height="240" fill="#F8FAFC" rx="6"/>
+        <!-- Column headers -->
+        <text x="195" y="34" font-family="sans-serif" font-size="13" font-weight="700" fill="#2563EB" text-anchor="middle">Col 1</text>
+        <text x="265" y="34" font-family="sans-serif" font-size="13" font-weight="700" fill="#2563EB" text-anchor="middle">Col 2</text>
+        <text x="335" y="34" font-family="sans-serif" font-size="13" font-weight="700" fill="#0D9488" text-anchor="middle">Col 3 (j=3)</text>
+        <text x="405" y="34" font-family="sans-serif" font-size="13" font-weight="700" fill="#2563EB" text-anchor="middle">Col 4</text>
+
+        <!-- Row labels -->
+        <text x="115" y="80" font-family="sans-serif" font-size="13" font-weight="700" fill="#2563EB" text-anchor="end">Row 1</text>
+        <text x="115" y="130" font-family="sans-serif" font-size="13" font-weight="700" fill="#0D9488" text-anchor="end">Row 2 (i=2)</text>
+        <text x="115" y="180" font-family="sans-serif" font-size="13" font-weight="700" fill="#2563EB" text-anchor="end">Row 3</text>
+
+        <!-- Highlight Row 2 and Col 3 -->
+        <rect x="160" y="106" width="280" height="38" fill="#CCFBF1" opacity="0.65" rx="4"/>
+        <rect x="305" y="54" width="60" height="146" fill="#CCFBF1" opacity="0.65" rx="4"/>
+        <rect x="305" y="106" width="60" height="38" fill="#0D9488" opacity="0.28" stroke="#0D9488" stroke-width="2" rx="4"/>
+
+        <!-- Matrix brackets -->
+        <path d="M 155 50 L 142 50 L 142 204 L 155 204" fill="none" stroke="#1E293B" stroke-width="3"/>
+        <path d="M 445 50 L 458 50 L 458 204 L 445 204" fill="none" stroke="#1E293B" stroke-width="3"/>
+
+        <!-- Entries -->
+        <text x="195" y="80" font-family="sans-serif" font-size="16" fill="#1E293B" text-anchor="middle">a₁₁</text>
+        <text x="265" y="80" font-family="sans-serif" font-size="16" fill="#1E293B" text-anchor="middle">a₁₂</text>
+        <text x="335" y="80" font-family="sans-serif" font-size="16" fill="#1E293B" text-anchor="middle">a₁₃</text>
+        <text x="405" y="80" font-family="sans-serif" font-size="16" fill="#1E293B" text-anchor="middle">a₁₄</text>
+
+        <text x="195" y="130" font-family="sans-serif" font-size="16" fill="#1E293B" text-anchor="middle">a₂₁</text>
+        <text x="265" y="130" font-family="sans-serif" font-size="16" fill="#1E293B" text-anchor="middle">a₂₂</text>
+        <text x="335" y="130" font-family="sans-serif" font-size="17" font-weight="700" fill="#0F766E" text-anchor="middle">a₂₃</text>
+        <text x="405" y="130" font-family="sans-serif" font-size="16" fill="#1E293B" text-anchor="middle">a₂₄</text>
+
+        <text x="195" y="180" font-family="sans-serif" font-size="16" fill="#1E293B" text-anchor="middle">a₃₁</text>
+        <text x="265" y="180" font-family="sans-serif" font-size="16" fill="#1E293B" text-anchor="middle">a₃₂</text>
+        <text x="335" y="180" font-family="sans-serif" font-size="16" fill="#1E293B" text-anchor="middle">a₃₃</text>
+        <text x="405" y="180" font-family="sans-serif" font-size="16" fill="#1E293B" text-anchor="middle">a₃₄</text>
+
+        <!-- Order label and leader -->
+        <text x="480" y="218" font-family="sans-serif" font-size="14" font-weight="700" fill="#2563EB">Order: 3 × 4 (12 elements)</text>
+        <line x1="458" y1="196" x2="476" y2="212" stroke="#2563EB" stroke-width="1.5"/>
+        <text x="480" y="128" font-family="sans-serif" font-size="13" fill="#0F766E">Entry a₂₃ lies in Row 2, Col 3</text>
+        <line x1="365" y1="125" x2="476" y2="125" stroke="#0D9488" stroke-width="1.5"/>
+      </svg>
+      <figcaption class="diagram-caption">Figure 1: Structure of a 3 × 4 matrix showing rows, columns, and element indexing.</figcaption>
+    </figure>
+
+    <p><strong>Possible Orders for a Given Element Count:</strong> If a matrix has \(N\) elements, its possible orders are all ordered pairs \((m, n)\) of positive integers such that \(mn = N\). For example, if \(N = 12\), the possible orders are \(1 \times 12, 2 \times 6, 3 \times 4, 4 \times 3, 6 \times 2,\) and \(12 \times 1\) (6 distinct orders).</p>
+  </section>
+
+  <section class="lang-block" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-tag lang-tag-hi">हिन्दी — अवधारणा 1</span>
+    <h3>1.1 आव्यूह क्या है?</h3>
+    <p><strong>आव्यूह (Matrix)</strong> संख्याओं (वास्तविक या सम्मिश्र) अथवा फलनों का एक आयताकार क्रमविन्यास है, जिसमें क्षैतिज रेखाओं को <strong>पंक्तियाँ (rows)</strong> और ऊर्ध्वाधर रेखाओं को <strong>स्तंभ (columns)</strong> कहा जाता है। आव्यूह का स्वयं कोई संख्यात्मक मान नहीं होता; यह आँकड़ों को व्यवस्थित करने और रूपांतरित करने की एक गणितीय संरचना है।</p>
+    <p>आव्यूहों को प्रायः बड़े अक्षरों जैसे \(A, B, C\) से तथा उनके अवयवों को दो पादांकों वाले छोटे अक्षरों जैसे \(a_{ij}\) से निरूपित किया जाता है। यहाँ पहला पादांक \(i\) पंक्ति संख्या तथा दूसरा पादांक \(j\) स्तंभ संख्या को दर्शाता है।</p>
+
+    <div class="formula-box">
+      <p><strong>आव्यूह की कोटि (Order):</strong> यदि किसी आव्यूह में \(m\) पंक्तियाँ और \(n\) स्तंभ हों, तो उसकी <strong>कोटि</strong> \(m \times n\) ("\(m\) गुणा \(n\)") कहलाती है। इसे संक्षेप में इस प्रकार लिखा जाता है:</p>
+      \[ A = [a_{ij}]_{m \times n}, \quad 1 \le i \le m, \quad 1 \le j \le n \]
+      <p>\(m \times n\) कोटि के आव्यूह में कुल अवयवों की संख्या \(mn\) होती है।</p>
+    </div>
+
+    <figure class="diagram-figure">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="100%" height="auto" role="img" aria-label="3 गुणा 4 आव्यूह की संरचना">
+        <rect x="0" y="0" width="640" height="240" fill="#F8FAFC" rx="6"/>
+        <text x="195" y="34" font-family="sans-serif" font-size="13" font-weight="700" fill="#2563EB" text-anchor="middle">स्तंभ 1</text>
+        <text x="265" y="34" font-family="sans-serif" font-size="13" font-weight="700" fill="#2563EB" text-anchor="middle">स्तंभ 2</text>
+        <text x="335" y="34" font-family="sans-serif" font-size="13" font-weight="700" fill="#0D9488" text-anchor="middle">स्तंभ 3 (j=3)</text>
+        <text x="405" y="34" font-family="sans-serif" font-size="13" font-weight="700" fill="#2563EB" text-anchor="middle">स्तंभ 4</text>
+
+        <text x="115" y="80" font-family="sans-serif" font-size="13" font-weight="700" fill="#2563EB" text-anchor="end">पंक्ति 1</text>
+        <text x="115" y="130" font-family="sans-serif" font-size="13" font-weight="700" fill="#0D9488" text-anchor="end">पंक्ति 2 (i=2)</text>
+        <text x="115" y="180" font-family="sans-serif" font-size="13" font-weight="700" fill="#2563EB" text-anchor="end">पंक्ति 3</text>
+
+        <rect x="160" y="106" width="280" height="38" fill="#CCFBF1" opacity="0.65" rx="4"/>
+        <rect x="305" y="54" width="60" height="146" fill="#CCFBF1" opacity="0.65" rx="4"/>
+        <rect x="305" y="106" width="60" height="38" fill="#0D9488" opacity="0.28" stroke="#0D9488" stroke-width="2" rx="4"/>
+
+        <path d="M 155 50 L 142 50 L 142 204 L 155 204" fill="none" stroke="#1E293B" stroke-width="3"/>
+        <path d="M 445 50 L 458 50 L 458 204 L 445 204" fill="none" stroke="#1E293B" stroke-width="3"/>
+
+        <text x="195" y="80" font-family="sans-serif" font-size="16" fill="#1E293B" text-anchor="middle">a₁₁</text>
+        <text x="265" y="80" font-family="sans-serif" font-size="16" fill="#1E293B" text-anchor="middle">a₁₂</text>
+        <text x="335" y="80" font-family="sans-serif" font-size="16" fill="#1E293B" text-anchor="middle">a₁₃</text>
+        <text x="405" y="80" font-family="sans-serif" font-size="16" fill="#1E293B" text-anchor="middle">a₁₄</text>
+
+        <text x="195" y="130" font-family="sans-serif" font-size="16" fill="#1E293B" text-anchor="middle">a₂₁</text>
+        <text x="265" y="130" font-family="sans-serif" font-size="16" fill="#1E293B" text-anchor="middle">a₂₂</text>
+        <text x="335" y="130" font-family="sans-serif" font-size="17" font-weight="700" fill="#0F766E" text-anchor="middle">a₂₃</text>
+        <text x="405" y="130" font-family="sans-serif" font-size="16" fill="#1E293B" text-anchor="middle">a₂₄</text>
+
+        <text x="195" y="180" font-family="sans-serif" font-size="16" fill="#1E293B" text-anchor="middle">a₃₁</text>
+        <text x="265" y="180" font-family="sans-serif" font-size="16" fill="#1E293B" text-anchor="middle">a₃₂</text>
+        <text x="335" y="180" font-family="sans-serif" font-size="16" fill="#1E293B" text-anchor="middle">a₃₃</text>
+        <text x="405" y="180" font-family="sans-serif" font-size="16" fill="#1E293B" text-anchor="middle">a₃₄</text>
+
+        <text x="480" y="218" font-family="sans-serif" font-size="14" font-weight="700" fill="#2563EB">कोटि: 3 × 4 (12 अवयव)</text>
+        <line x1="458" y1="196" x2="476" y2="212" stroke="#2563EB" stroke-width="1.5"/>
+        <text x="480" y="128" font-family="sans-serif" font-size="13" fill="#0F766E">अवयव a₂₃ पंक्ति 2, स्तंभ 3 में है</text>
+        <line x1="365" y1="125" x2="476" y2="125" stroke="#0D9488" stroke-width="1.5"/>
+      </svg>
+      <figcaption class="diagram-caption">चित्र 1: 3 × 4 कोटि के आव्यूह की संरचना, जिसमें पंक्तियाँ, स्तंभ और अवयव संकेतन दर्शाए गए हैं।</figcaption>
+    </figure>
+
+    <p><strong>दिए गए अवयवों की संख्या के लिए संभावित कोटियाँ:</strong> यदि किसी आव्यूह में \(N\) अवयव हैं, तो उसकी संभावित कोटियाँ धनात्मक पूर्णांकों के वे सभी क्रमित युग्म \((m, n)\) होती हैं जिनके लिए \(mn = N\) हो। उदाहरण के लिए, यदि \(N = 12\), तो संभावित कोटियाँ \(1 \times 12, 2 \times 6, 3 \times 4, 4 \times 3, 6 \times 2,\) तथा \(12 \times 1\) (कुल 6 भिन्न कोटियाँ) होंगी।</p>
+  </section>
+
+  <!-- SECTION 2: CONCEPT 2 -->
+  <h2>2. Types of Matrices and Trace | आव्यूह के प्रकार और अनुरेख</h2>
+
+  <section class="lang-block" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-tag lang-tag-en">English — Concept 2</span>
+    <h3>2.1 Standard Types of Matrices</h3>
+    <p>Matrices are classified according to their dimensions and the pattern of their entries. Let \(A = [a_{ij}]_{m \times n}\).</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Matrix Type</th>
+          <th>Defining Condition</th>
+          <th>Illustrative Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Row Matrix</strong></td>
+          <td>Only one row: \(m = 1\), order \(1 \times n\).</td>
+          <td>\(\begin{bmatrix} 3 & -1 & 7 \end{bmatrix}\)</td>
+        </tr>
+        <tr>
+          <td><strong>Column Matrix</strong></td>
+          <td>Only one column: \(n = 1\), order \(m \times 1\).</td>
+          <td>\(\begin{bmatrix} 2 \\ 5 \end{bmatrix}\)</td>
+        </tr>
+        <tr>
+          <td><strong>Zero (Null) Matrix</strong></td>
+          <td>All entries are zero: \(a_{ij} = 0\) for all \(i, j\); denoted by \(O_{m \times n}\) or \(O\).</td>
+          <td>\(\begin{bmatrix} 0 & 0 \\ 0 & 0 \end{bmatrix}\)</td>
+        </tr>
+        <tr>
+          <td><strong>Square Matrix</strong></td>
+          <td>Number of rows equals number of columns: \(m = n\) (order \(n\)).</td>
+          <td>\(\begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}\)</td>
+        </tr>
+        <tr>
+          <td><strong>Diagonal Matrix</strong></td>
+          <td>Square matrix with all off-diagonal entries zero: \(a_{ij} = 0\) for \(i \neq j\).</td>
+          <td>\(\begin{bmatrix} 4 & 0 & 0 \\ 0 & -2 & 0 \\ 0 & 0 & 0 \end{bmatrix}\)</td>
+        </tr>
+        <tr>
+          <td><strong>Scalar Matrix</strong></td>
+          <td>Diagonal matrix with all principal diagonal entries equal: \(a_{ij} = k\) for \(i = j\), and \(0\) for \(i \neq j\).</td>
+          <td>\(\begin{bmatrix} 5 & 0 \\ 0 & 5 \end{bmatrix}\)</td>
+        </tr>
+        <tr>
+          <td><strong>Identity (Unit) Matrix</strong></td>
+          <td>Scalar matrix with \(k = 1\), denoted \(I_n\): \(a_{ij} = 1\) for \(i = j\), and \(0\) for \(i \neq j\).</td>
+          <td>\(I_2 = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}\)</td>
+        </tr>
+        <tr>
+          <td><strong>Upper Triangular Matrix</strong></td>
+          <td>Square matrix with all entries below the principal diagonal equal to zero: \(a_{ij} = 0\) for \(i > j\).</td>
+          <td>\(\begin{bmatrix} 2 & 3 \\ 0 & 5 \end{bmatrix}\)</td>
+        </tr>
+        <tr>
+          <td><strong>Lower Triangular Matrix</strong></td>
+          <td>Square matrix with all entries above the principal diagonal equal to zero: \(a_{ij} = 0\) for \(i < j\).</td>
+          <td>\(\begin{bmatrix} 2 & 0 \\ -1 & 5 \end{bmatrix}\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note-box">
+      <p><strong>Key Hierarchy &amp; Counting Check:</strong> Every identity matrix is a scalar matrix, every scalar matrix is a diagonal matrix, and every diagonal matrix is both upper and lower triangular. In a diagonal matrix of order \(n\), the <em>minimum</em> number of zeros is \(n^2 - n = n(n - 1)\) (diagonal entries themselves may also be zero). In a triangular matrix of order \(n\), the minimum number of zeros is \(\frac{n(n - 1)}{2}\).</p>
+    </div>
+
+    <h3>2.2 Trace of a Square Matrix</h3>
+    <p>For a square matrix \(A = [a_{ij}]_{n \times n}\), the entries \(a_{11}, a_{22}, \dots, a_{nn}\) form the <strong>principal (main) diagonal</strong>. The <strong>trace</strong> of \(A\), denoted \(\mathrm{tr}(A)\), is the sum of its principal diagonal entries:</p>
+    <div class="formula-box">
+      \[ \mathrm{tr}(A) = \sum_{i=1}^{n} a_{ii} = a_{11} + a_{22} + \dots + a_{nn} \]
+      <p><strong>Properties of Trace</strong> (for square matrices \(A, B\) of order \(n\) and scalar \(k\)):</p>
+      <ul>
+        <li>\(\mathrm{tr}(A \pm B) = \mathrm{tr}(A) \pm \mathrm{tr}(B)\)</li>
+        <li>\(\mathrm{tr}(kA) = k\,\mathrm{tr}(A)\)</li>
+        <li>\(\mathrm{tr}(A^T) = \mathrm{tr}(A)\)</li>
+        <li>\(\mathrm{tr}(AB) = \mathrm{tr}(BA)\) (even when \(AB \neq BA\), provided both products are defined and square!)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="lang-block" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-tag lang-tag-hi">हिन्दी — अवधारणा 2</span>
+    <h3>2.1 आव्यूह के मानक प्रकार</h3>
+    <p>आव्यूहों का वर्गीकरण उनकी विमाओं और अवयवों के पैटर्न के आधार पर किया जाता है। मान लीजिए \(A = [a_{ij}]_{m \times n}\) है।</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>आव्यूह का प्रकार</th>
+          <th>परिभाषित करने वाली शर्त</th>
+          <th>उदाहरण</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>पंक्ति आव्यूह</strong></td>
+          <td>केवल एक पंक्ति: \(m = 1\), कोटि \(1 \times n\)।</td>
+          <td>\(\begin{bmatrix} 3 & -1 & 7 \end{bmatrix}\)</td>
+        </tr>
+        <tr>
+          <td><strong>स्तंभ आव्यूह</strong></td>
+          <td>केवल एक स्तंभ: \(n = 1\), कोटि \(m \times 1\)।</td>
+          <td>\(\begin{bmatrix} 2 \\ 5 \end{bmatrix}\)</td>
+        </tr>
+        <tr>
+          <td><strong>शून्य (रिक्त) आव्यूह</strong></td>
+          <td>सभी अवयव शून्य हों: प्रत्येक \(i, j\) के लिए \(a_{ij} = 0\); इसे \(O_{m \times n}\) या \(O\) से लिखते हैं।</td>
+          <td>\(\begin{bmatrix} 0 & 0 \\ 0 & 0 \end{bmatrix}\)</td>
+        </tr>
+        <tr>
+          <td><strong>वर्ग आव्यूह</strong></td>
+          <td>पंक्तियों और स्तंभों की संख्या बराबर हो: \(m = n\) (कोटि \(n\))।</td>
+          <td>\(\begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}\)</td>
+        </tr>
+        <tr>
+          <td><strong>विकर्ण आव्यूह</strong></td>
+          <td>वह वर्ग आव्यूह जिसके सभी गैर-विकर्ण अवयव शून्य हों: \(i \neq j\) के लिए \(a_{ij} = 0\)।</td>
+          <td>\(\begin{bmatrix} 4 & 0 & 0 \\ 0 & -2 & 0 \\ 0 & 0 & 0 \end{bmatrix}\)</td>
+        </tr>
+        <tr>
+          <td><strong>अदिश आव्यूह</strong></td>
+          <td>वह विकर्ण आव्यूह जिसके मुख्य विकर्ण के सभी अवयव समान हों: \(i = j\) के लिए \(a_{ij} = k\) तथा \(i \neq j\) के लिए \(0\)।</td>
+          <td>\(\begin{bmatrix} 5 & 0 \\ 0 & 5 \end{bmatrix}\)</td>
+        </tr>
+        <tr>
+          <td><strong>तत्समक (इकाई) आव्यूह</strong></td>
+          <td>\(k = 1\) वाला अदिश आव्यूह, जिसे \(I_n\) से दर्शाते हैं: \(i = j\) के लिए \(a_{ij} = 1\) तथा \(i \neq j\) के लिए \(0\)।</td>
+          <td>\(I_2 = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}\)</td>
+        </tr>
+        <tr>
+          <td><strong>उपरि त्रिभुजीय आव्यूह</strong></td>
+          <td>वह वर्ग आव्यूह जिसमें मुख्य विकर्ण के नीचे के सभी अवयव शून्य हों: \(i > j\) के लिए \(a_{ij} = 0\)।</td>
+          <td>\(\begin{bmatrix} 2 & 3 \\ 0 & 5 \end{bmatrix}\)</td>
+        </tr>
+        <tr>
+          <td><strong>निम्न त्रिभुजीय आव्यूह</strong></td>
+          <td>वह वर्ग आव्यूह जिसमें मुख्य विकर्ण के ऊपर के सभी अवयव शून्य हों: \(i < j\) के लिए \(a_{ij} = 0\)।</td>
+          <td>\(\begin{bmatrix} 2 & 0 \\ -1 & 5 \end{bmatrix}\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note-box">
+      <p><strong>महत्वपूर्ण पदानुक्रम एवं गणना:</strong> प्रत्येक तत्समक आव्यूह एक अदिश आव्यूह होता है, प्रत्येक अदिश आव्यूह एक विकर्ण आव्यूह होता है, तथा प्रत्येक विकर्ण आव्यूह उपरि और निम्न दोनों प्रकार का त्रिभुजीय आव्यूह होता है। कोटि \(n\) के विकर्ण आव्यूह में शून्यों की <em>न्यूनतम</em> संख्या \(n^2 - n = n(n - 1)\) होती है (विकर्ण अवयव भी शून्य हो सकते हैं)। कोटि \(n\) के त्रिभुजीय आव्यूह में शून्यों की न्यूनतम संख्या \(\frac{n(n - 1)}{2}\) होती है।</p>
+    </div>
+
+    <h3>2.2 वर्ग आव्यूह का अनुरेख (Trace)</h3>
+    <p>किसी वर्ग आव्यूह \(A = [a_{ij}]_{n \times n}\) के लिए अवयव \(a_{11}, a_{22}, \dots, a_{nn}\) उसका <strong>मुख्य विकर्ण</strong> बनाते हैं। आव्यूह \(A\) का <strong>अनुरेख</strong>, जिसे \(\mathrm{tr}(A)\) से दर्शाया जाता है, इसके मुख्य विकर्ण के अवयवों का योग होता है:</p>
+    <div class="formula-box">
+      \[ \mathrm{tr}(A) = \sum_{i=1}^{n} a_{ii} = a_{11} + a_{22} + \dots + a_{nn} \]
+      <p><strong>अनुरेख के गुणधर्म</strong> (कोटि \(n\) के वर्ग आव्यूहों \(A, B\) तथा अदिश \(k\) के लिए):</p>
+      <ul>
+        <li>\(\mathrm{tr}(A \pm B) = \mathrm{tr}(A) \pm \mathrm{tr}(B)\)</li>
+        <li>\(\mathrm{tr}(kA) = k\,\mathrm{tr}(A)\)</li>
+        <li>\(\mathrm{tr}(A^T) = \mathrm{tr}(A)\)</li>
+        <li>\(\mathrm{tr}(AB) = \mathrm{tr}(BA)\) (तब भी जब \(AB \neq BA\), बशर्ते दोनों गुणनफल परिभाषित और वर्ग आव्यूह हों!)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SECTION 3: CONCEPT 3 -->
+  <h2>3. Equality, Transpose, Symmetric &amp; Skew-Symmetric Matrices | आव्यूहों की समानता, परिवर्त, सममित एवं विषम सममित आव्यूह</h2>
+
+  <section class="lang-block" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-tag lang-tag-en">English — Concept 3</span>
+    <h3>3.1 Equality of Matrices</h3>
+    <p>Two matrices \(A = [a_{ij}]\) and \(B = [b_{ij}]\) are said to be <strong>equal</strong> (\(A = B\)) if and only if:</p>
+    <ol>
+      <li>They have the <strong>same order</strong> (same number of rows and same number of columns), and</li>
+      <li>Every corresponding pair of entries is equal: \(a_{ij} = b_{ij}\) for all \(i\) and \(j\).</li>
+    </ol>
+
+    <h3>3.2 Transpose of a Matrix</h3>
+    <p>The <strong>transpose</strong> of an \(m \times n\) matrix \(A = [a_{ij}]\), denoted by \(A^T\) or \(A'\), is the \(n \times m\) matrix obtained by interchanging its rows and columns: \((A^T)_{ij} = a_{ji}\).</p>
+    <div class="formula-box">
+      <p><strong>Properties of Transpose:</strong></p>
+      <ul>
+        <li>\((A^T)^T = A\)</li>
+        <li>\((A \pm B)^T = A^T \pm B^T\) (for matrices of the same order)</li>
+        <li>\((kA)^T = kA^T\) (for any scalar \(k\))</li>
+        <li><strong>Reversal Law:</strong> \((AB)^T = B^T A^T\) (whenever \(AB\) is defined)</li>
+      </ul>
+    </div>
+
+    <h3>3.3 Symmetric and Skew-Symmetric Matrices</h3>
+    <p>Let \(A = [a_{ij}]_{n \times n}\) be a square matrix.</p>
+    <ul>
+      <li><strong>Symmetric Matrix:</strong> \(A^T = A\), meaning \(a_{ij} = a_{ji}\) for all \(i, j\). A symmetric matrix of order \(n\) has at most \(\frac{n(n+1)}{2}\) independent entries.</li>
+      <li><strong>Skew-Symmetric Matrix:</strong> \(A^T = -A\), meaning \(a_{ij} = -a_{ji}\) for all \(i, j\). Setting \(i = j\) gives \(a_{ii} = -a_{ii} \implies 2a_{ii} = 0 \implies a_{ii} = 0\). Thus, <strong>every principal diagonal entry of a skew-symmetric matrix is zero</strong>, and it has at most \(\frac{n(n-1)}{2}\) independent entries.</li>
+    </ul>
+
+    <div class="formula-box">
+      <p><strong>Unique Decomposition Theorem:</strong> Every square matrix \(A\) can be expressed uniquely as the sum of a symmetric matrix \(P\) and a skew-symmetric matrix \(Q\):</p>
+      \[ A = P + Q, \quad P = \frac{1}{2}(A + A^T), \quad Q = \frac{1}{2}(A - A^T) \]
+      <p>Here \(P^T = P\) and \(Q^T = -Q\). Also, for any square matrix \(A\), \(AA^T\) and \(A^T A\) are always symmetric.</p>
+    </div>
+
+    <h3>3.4 Special Algebraic Types of Square Matrices</h3>
+    <ul>
+      <li><strong>Idempotent:</strong> \(A^2 = A\) (e.g., \(I_n\) and \(O\)).</li>
+      <li><strong>Involutory:</strong> \(A^2 = I_n\) (e.g., \(I_n\) and \(\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}\)).</li>
+      <li><strong>Nilpotent:</strong> \(A^k = O\) for some positive integer \(k\); the least such \(k\) is its index.</li>
+      <li><strong>Orthogonal:</strong> \(A A^T = A^T A = I_n\) (note that \(\mathrm{tr}(A^T A) = \sum_{i,j} a_{ij}^2\); in particular, \(\mathrm{tr}(A^T A) = 0 \iff A = O\) for real matrices).</li>
+    </ul>
+  </section>
+
+  <section class="lang-block" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-tag lang-tag-hi">हिन्दी — अवधारणा 3</span>
+    <h3>3.1 आव्यूहों की समानता</h3>
+    <p>दो आव्यूह \(A = [a_{ij}]\) तथा \(B = [b_{ij}]\) <strong>समान</strong> (\(A = B\)) कहलाते हैं यदि और केवल यदि:</p>
+    <ol>
+      <li>दोनों की <strong>कोटि समान</strong> हो (पंक्तियों की संख्या और स्तंभों की संख्या बराबर हो), तथा</li>
+      <li>प्रत्येक संगत अवयव बराबर हो: सभी \(i\) और \(j\) के लिए \(a_{ij} = b_{ij}\)।</li>
+    </ol>
+
+    <h3>3.2 आव्यूह का परिवर्त (Transpose)</h3>
+    <p>\(m \times n\) कोटि के आव्यूह \(A = [a_{ij}]\) की पंक्तियों और स्तंभों को परस्पर बदलने पर प्राप्त \(n \times m\) कोटि का आव्यूह \(A\) का <strong>परिवर्त</strong> कहलाता है। इसे \(A^T\) या \(A'\) से दर्शाया जाता है, जहाँ \((A^T)_{ij} = a_{ji}\) होता है।</p>
+    <div class="formula-box">
+      <p><strong>परिवर्त के गुणधर्म:</strong></p>
+      <ul>
+        <li>\((A^T)^T = A\)</li>
+        <li>\((A \pm B)^T = A^T \pm B^T\) (समान कोटि के आव्यूहों के लिए)</li>
+        <li>\((kA)^T = kA^T\) (किसी भी अदिश \(k\) के लिए)</li>
+        <li><strong>उत्क्रमण नियम:</strong> \((AB)^T = B^T A^T\) (जब भी \(AB\) परिभाषित हो)</li>
+      </ul>
+    </div>
+
+    <h3>3.3 सममित तथा विषम सममित आव्यूह</h3>
+    <p>मान लीजिए \(A = [a_{ij}]_{n \times n}\) एक वर्ग आव्यूह है।</p>
+    <ul>
+      <li><strong>सममित आव्यूह (Symmetric Matrix):</strong> \(A^T = A\), अर्थात् सभी \(i, j\) के लिए \(a_{ij} = a_{ji}\)। कोटि \(n\) के सममित आव्यूह में अधिकतम \(\frac{n(n+1)}{2}\) स्वतंत्र अवयव होते हैं।</li>
+      <li><strong>विषम सममित आव्यूह (Skew-Symmetric Matrix):</strong> \(A^T = -A\), अर्थात् सभी \(i, j\) के लिए \(a_{ij} = -a_{ji}\)। इसमें \(i = j\) रखने पर \(a_{ii} = -a_{ii} \implies 2a_{ii} = 0 \implies a_{ii} = 0\) प्राप्त होता है। अतः <strong>विषम सममित आव्यूह के मुख्य विकर्ण के सभी अवयव शून्य होते हैं</strong>, और इसमें अधिकतम \(\frac{n(n-1)}{2}\) स्वतंत्र अवयव होते हैं।</li>
+    </ul>
+
+    <div class="formula-box">
+      <p><strong>अद्वितीय अपघटन प्रमेय:</strong> प्रत्येक वर्ग आव्यूह \(A\) को अद्वितीय रूप से एक सममित आव्यूह \(P\) और एक विषम सममित आव्यूह \(Q\) के योग के रूप में लिखा जा सकता है:</p>
+      \[ A = P + Q, \quad P = \frac{1}{2}(A + A^T), \quad Q = \frac{1}{2}(A - A^T) \]
+      <p>यहाँ \(P^T = P\) और \(Q^T = -Q\) है। साथ ही, किसी भी आव्यूह \(A\) के लिए \(AA^T\) और \(A^T A\) सदैव सममित होते हैं।</p>
+    </div>
+
+    <h3>3.4 वर्ग आव्यूहों के विशेष बीजीय प्रकार</h3>
+    <ul>
+      <li><strong>वर्गसम (Idempotent):</strong> \(A^2 = A\) (जैसे \(I_n\) और \(O\))।</li>
+      <li><strong>अंतर्वलनी (Involutory):</strong> \(A^2 = I_n\) (जैसे \(I_n\) और \(\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}\))।</li>
+      <li><strong>शून्यंभावी (Nilpotent):</strong> किसी धनात्मक पूर्णांक \(k\) के लिए \(A^k = O\); ऐसा न्यूनतम \(k\) इसका सूचकांक कहलाता है।</li>
+      <li><strong>लांबिक (Orthogonal):</strong> \(A A^T = A^T A = I_n\) (ध्यान दें कि \(\mathrm{tr}(A^T A) = \sum_{i,j} a_{ij}^2\); विशेष रूप से वास्तविक आव्यूहों के लिए \(\mathrm{tr}(A^T A) = 0 \iff A = O\))।</li>
+    </ul>
+  </section>
+
+  <!-- SECTION 4: CONCEPT 4 -->
+  <h2>4. Addition, Subtraction, and Scalar Multiplication | आव्यूहों का योग, व्यवकलन और अदिश गुणन</h2>
+
+  <section class="lang-block" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-tag lang-tag-en">English — Concept 4</span>
+    <h3>4.1 Matrix Addition and Subtraction</h3>
+    <p>Matrix addition and subtraction are defined <strong>only when the matrices have the exact same order</strong>. If \(A = [a_{ij}]_{m \times n}\) and \(B = [b_{ij}]_{m \times n}\), then their sum \(A + B\) and difference \(A - B\) are \(m \times n\) matrices obtained entrywise:</p>
+    <div class="formula-box">
+      \[ A + B = [a_{ij} + b_{ij}]_{m \times n}, \qquad A - B = [a_{ij} - b_{ij}]_{m \times n} \]
+    </div>
+    <p>If \(A\) and \(B\) have different orders, then \(A + B\) and \(A - B\) are <strong>undefined</strong>.</p>
+
+    <h3>4.2 Scalar Multiplication</h3>
+    <p>Multiplying a matrix \(A = [a_{ij}]_{m \times n}\) by a scalar (real or complex number) \(k\) multiplies <strong>every entry</strong> of \(A\) by \(k\):</p>
+    <div class="formula-box">
+      \[ kA = [k\,a_{ij}]_{m \times n} \]
+    </div>
+    <p>In particular, \(-A = (-1)A = [-a_{ij}]_{m \times n}\) is the additive inverse of \(A\).</p>
+
+    <h3>4.3 Algebraic Properties</h3>
+    <p>For matrices \(A, B, C\) of the same order \(m \times n\) and scalars \(k, l\):</p>
+    <ul>
+      <li><strong>Commutative Law:</strong> \(A + B = B + A\)</li>
+      <li><strong>Associative Law:</strong> \((A + B) + C = A + (B + C)\)</li>
+      <li><strong>Additive Identity:</strong> \(A + O_{m \times n} = O_{m \times n} + A = A\)</li>
+      <li><strong>Additive Inverse:</strong> \(A + (-A) = O_{m \times n}\)</li>
+      <li><strong>Distributive Laws:</strong> \(k(A + B) = kA + kB\) and \((k + l)A = kA + lA\)</li>
+      <li><strong>Scalar Associativity:</strong> \(k(lA) = (kl)A\)</li>
+    </ul>
+  </section>
+
+  <section class="lang-block" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="hindi" data-syllabus-items="2">
+    <span class="lang-tag lang-tag-hi">हिन्दी — अवधारणा 4</span>
+    <h3>4.1 आव्यूहों का योग और व्यवकलन</h3>
+    <p>आव्यूहों का योग और व्यवकलन <strong>केवल तभी परिभाषित होता है जब दोनों आव्यूहों की कोटि बिल्कुल समान हो</strong>। यदि \(A = [a_{ij}]_{m \times n}\) तथा \(B = [b_{ij}]_{m \times n}\) हैं, तो उनका योग \(A + B\) और अंतर \(A - B\) भी \(m \times n\) कोटि के आव्यूह होते हैं, जो संगत अवयवों को जोड़ने या घटाने से प्राप्त होते हैं:</p>
+    <div class="formula-box">
+      \[ A + B = [a_{ij} + b_{ij}]_{m \times n}, \qquad A - B = [a_{ij} - b_{ij}]_{m \times n} \]
+    </div>
+    <p>यदि \(A\) और \(B\) की कोटियाँ भिन्न हैं, तो \(A + B\) और \(A - B\) <strong>अपरिभाषित</strong> होते हैं।</p>
+
+    <h3>4.2 आव्यूह का अदिश गुणन (Scalar Multiplication)</h3>
+    <p>किसी आव्यूह \(A = [a_{ij}]_{m \times n}\) को किसी अदिश (वास्तविक या सम्मिश्र संख्या) \(k\) से गुणा करने पर \(A\) का <strong>प्रत्येक अवयव</strong> \(k\) से गुणा हो जाता है:</p>
+    <div class="formula-box">
+      \[ kA = [k\,a_{ij}]_{m \times n} \]
+    </div>
+    <p>विशेष रूप से, \(-A = (-1)A = [-a_{ij}]_{m \times n}\) आव्यूह \(A\) का योज्य प्रतिलोम (additive inverse) कहलाता है।</p>
+
+    <h3>4.3 बीजीय गुणधर्म</h3>
+    <p>समान कोटि \(m \times n\) के आव्यूहों \(A, B, C\) तथा अदिशों \(k, l\) के लिए:</p>
+    <ul>
+      <li><strong>क्रमविनिमेय नियम:</strong> \(A + B = B + A\)</li>
+      <li><strong>साहचर्य नियम:</strong> \((A + B) + C = A + (B + C)\)</li>
+      <li><strong>योज्य तत्समक:</strong> \(A + O_{m \times n} = O_{m \times n} + A = A\)</li>
+      <li><strong>योज्य प्रतिलोम:</strong> \(A + (-A) = O_{m \times n}\)</li>
+      <li><strong>बंटन नियम:</strong> \(k(A + B) = kA + kB\) तथा \((k + l)A = kA + lA\)</li>
+      <li><strong>अदिश साहचर्यता:</strong> \(k(lA) = (kl)A\)</li>
+    </ul>
+  </section>
+
+  <!-- SECTION 5: CONCEPT 5 -->
+  <h2>5. Matrix Multiplication and Its Algebra | आव्यूह गुणन और इसका बीजगणित</h2>
+
+  <section class="lang-block" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-tag lang-tag-en">English — Concept 5</span>
+    <h3>5.1 Conformability and the Row-by-Column Rule</h3>
+    <p>The product \(AB\) is defined if and only if the <strong>number of columns of \(A\) equals the number of rows of \(B\)</strong>. Specifically, if \(A = [a_{ij}]_{m \times n}\) and \(B = [b_{jk}]_{n \times p}\), then \(C = AB\) is an \(m \times p\) matrix whose \((i, k)\)-th entry is the dot product of the \(i\)-th row of \(A\) and the \(k\)-th column of \(B\):</p>
+    <div class="formula-box">
+      \[ c_{ik} = \sum_{j=1}^{n} a_{ij} b_{jk} = a_{i1}b_{1k} + a_{i2}b_{2k} + \dots + a_{in}b_{nk} \]
+    </div>
+
+    <figure class="diagram-figure">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 210" width="100%" height="auto" role="img" aria-label="Matrix multiplication conformability and row-by-column rule">
+        <rect x="0" y="0" width="640" height="210" fill="#F8FAFC" rx="6"/>
+        <!-- Matrix A -->
+        <rect x="35" y="42" width="130" height="90" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" rx="4"/>
+        <rect x="35" y="72" width="130" height="26" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+        <text x="100" y="30" font-family="sans-serif" font-size="14" font-weight="700" fill="#1E293B" text-anchor="middle">A (m × n)</text>
+        <text x="100" y="89" font-family="sans-serif" font-size="13" font-weight="700" fill="#1E40AF" text-anchor="middle">Row i</text>
+
+        <!-- Multiply symbol -->
+        <text x="195" y="92" font-family="sans-serif" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">×</text>
+
+        <!-- Matrix B -->
+        <rect x="225" y="32" width="105" height="110" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" rx="4"/>
+        <rect x="275" y="32" width="30" height="110" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5"/>
+        <text x="277" y="22" font-family="sans-serif" font-size="14" font-weight="700" fill="#1E293B" text-anchor="middle">B (n × p)</text>
+        <text x="290" y="90" font-family="sans-serif" font-size="12" font-weight="700" fill="#0F766E" text-anchor="middle">Col k</text>
+
+        <!-- Equals symbol -->
+        <text x="362" y="92" font-family="sans-serif" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">=</text>
+
+        <!-- Matrix C -->
+        <rect x="395" y="42" width="110" height="90" fill="#FFFFFF" stroke="#1E293B" stroke-width="2" rx="4"/>
+        <rect x="445" y="72" width="28" height="26" fill="#FEF08A" stroke="#CA8A04" stroke-width="2" rx="2"/>
+        <text x="450" y="30" font-family="sans-serif" font-size="14" font-weight="700" fill="#1E293B" text-anchor="middle">C (m × p)</text>
+        <text x="459" y="89" font-family="sans-serif" font-size="13" font-weight="700" fill="#854D0E" text-anchor="middle">cᵢₖ</text>
+
+        <!-- Bottom rule summary -->
+        <rect x="35" y="158" width="570" height="38" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5" rx="4"/>
+        <text x="320" y="182" font-family="sans-serif" font-size="13" font-weight="600" fill="#1E3A8A" text-anchor="middle">Inner dimensions (n) must match; outer dimensions give product order (m × p).</text>
+      </svg>
+      <figcaption class="diagram-caption">Figure 2: Conformability condition and row-by-column dot product for matrix multiplication.</figcaption>
+    </figure>
+
+    <h3>5.2 Crucial Algebraic Properties &amp; Non-Commutativity</h3>
+    <ul>
+      <li><strong>Not Commutative in General:</strong> Even if both \(AB\) and \(BA\) are defined and have the same order, \(AB \neq BA\) in general. (If \(AB = BA\), \(A\) and \(B\) are said to <em>commute</em>.)</li>
+      <li><strong>Zero Divisors Exist:</strong> \(AB = O\) does <em>not</em> imply \(A = O\) or \(B = O\). Two non-zero matrices can multiply to give a zero matrix.</li>
+      <li><strong>Cancellation Law Fails:</strong> \(AB = AC\) (with \(A \neq O\)) does <em>not</em> necessarily imply \(B = C\).</li>
+      <li><strong>Associative Law:</strong> \((AB)C = A(BC)\) whenever both sides are defined.</li>
+      <li><strong>Distributive Laws:</strong> \(A(B + C) = AB + AC\) and \((A + B)C = AC + BC\).</li>
+      <li><strong>Multiplicative Identity:</strong> For an \(m \times n\) matrix \(A\), \(I_m A = A = A I_n\).</li>
+      <li><strong>Positive Integer Powers:</strong> For a square matrix \(A\), \(A^1 = A\), \(A^2 = AA\), \(A^{r+s} = A^r A^s\), and \((A^r)^s = A^{rs}\).</li>
+    </ul>
+
+    <div class="note-box">
+      <p><strong>Warning on Algebraic Identities:</strong> Because \(AB \neq BA\) in general, \((A + B)^2 = A^2 + AB + BA + B^2\) (NOT \(A^2 + 2AB + B^2\)), and \((A + B)(A - B) = A^2 - AB + BA - B^2\) (NOT \(A^2 - B^2\)). The standard binomial formulas hold <strong>only if \(A\) and \(B\) commute</strong> (\(AB = BA\)). Note that \(A\) always commutes with \(I\) and with powers of \(A\).</p>
+    </div>
+  </section>
+
+  <section class="lang-block" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="hindi" data-syllabus-items="2">
+    <span class="lang-tag lang-tag-hi">हिन्दी — अवधारणा 5</span>
+    <h3>5.1 गुणन संगतता और पंक्ति-स्तंभ नियम</h3>
+    <p>आव्यूह गुणनफल \(AB\) केवल तभी परिभाषित होता है जब <strong>\(A\) के स्तंभों की संख्या, \(B\) की पंक्तियों की संख्या के बराबर हो</strong>। विशेष रूप से, यदि \(A = [a_{ij}]_{m \times n}\) तथा \(B = [b_{jk}]_{n \times p}\) हैं, तो \(C = AB\) एक \(m \times p\) कोटि का आव्यूह होता है, जिसका \((i, k)\)-वाँ अवयव \(A\) की \(i\)-वीं पंक्ति और \(B\) के \(k\)-वें स्तंभ का अदिश गुणनफल होता है:</p>
+    <div class="formula-box">
+      \[ c_{ik} = \sum_{j=1}^{n} a_{ij} b_{jk} = a_{i1}b_{1k} + a_{i2}b_{2k} + \dots + a_{in}b_{nk} \]
+    </div>
+
+    <figure class="diagram-figure">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 210" width="100%" height="auto" role="img" aria-label="आव्यूह गुणन की संगतता और पंक्ति-स्तंभ नियम">
+        <rect x="0" y="0" width="640" height="210" fill="#F8FAFC" rx="6"/>
+        <rect x="35" y="42" width="130" height="90" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" rx="4"/>
+        <rect x="35" y="72" width="130" height="26" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+        <text x="100" y="30" font-family="sans-serif" font-size="14" font-weight="700" fill="#1E293B" text-anchor="middle">A (m × n)</text>
+        <text x="100" y="89" font-family="sans-serif" font-size="13" font-weight="700" fill="#1E40AF" text-anchor="middle">पंक्ति i</text>
+
+        <text x="195" y="92" font-family="sans-serif" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">×</text>
+
+        <rect x="225" y="32" width="105" height="110" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" rx="4"/>
+        <rect x="275" y="32" width="30" height="110" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5"/>
+        <text x="277" y="22" font-family="sans-serif" font-size="14" font-weight="700" fill="#1E293B" text-anchor="middle">B (n × p)</text>
+        <text x="290" y="90" font-family="sans-serif" font-size="12" font-weight="700" fill="#0F766E" text-anchor="middle">स्तंभ k</text>
+
+        <text x="362" y="92" font-family="sans-serif" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">=</text>
+
+        <rect x="395" y="42" width="110" height="90" fill="#FFFFFF" stroke="#1E293B" stroke-width="2" rx="4"/>
+        <rect x="445" y="72" width="28" height="26" fill="#FEF08A" stroke="#CA8A04" stroke-width="2" rx="2"/>
+        <text x="450" y="30" font-family="sans-serif" font-size="14" font-weight="700" fill="#1E293B" text-anchor="middle">C (m × p)</text>
+        <text x="459" y="89" font-family="sans-serif" font-size="13" font-weight="700" fill="#854D0E" text-anchor="middle">cᵢₖ</text>
+
+        <rect x="35" y="158" width="570" height="38" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5" rx="4"/>
+        <text x="320" y="182" font-family="sans-serif" font-size="13" font-weight="600" fill="#1E3A8A" text-anchor="middle">आंतरिक विमाएँ (n) समान होनी चाहिए; बाह्य विमाएँ गुणनफल की कोटि (m × p) देती हैं।</text>
+      </svg>
+      <figcaption class="diagram-caption">चित्र 2: आव्यूह गुणन के लिए संगतता की शर्त और पंक्ति-स्तंभ अदिश गुणनफल नियम।</figcaption>
+    </figure>
+
+    <h3>5.2 महत्वपूर्ण बीजीय गुणधर्म और अक्रमविनिमेयता</h3>
+    <ul>
+      <li><strong>सामान्यतः क्रमविनिमेय नहीं:</strong> भले ही \(AB\) और \(BA\) दोनों परिभाषित हों और समान कोटि के हों, फिर भी सामान्यतः \(AB \neq BA\) होता है। (यदि \(AB = BA\) हो, तो \(A\) और \(B\) <em>क्रमविनिमेय</em> कहलाते हैं।)</li>
+      <li><strong>शून्य भाजकों का अस्तित्व:</strong> \(AB = O\) होने से यह आवश्यक नहीं कि \(A = O\) या \(B = O\) हो। दो शून्येतर आव्यूहों का गुणनफल भी शून्य आव्यूह हो सकता है।</li>
+      <li><strong>निरसन नियम लागू नहीं होता:</strong> \(AB = AC\) (जहाँ \(A \neq O\)) से यह आवश्यक नहीं कि \(B = C\) हो।</li>
+      <li><strong>साहचर्य नियम:</strong> \((AB)C = A(BC)\), जब भी दोनों पक्ष परिभाषित हों।</li>
+      <li><strong>बंटन नियम:</strong> \(A(B + C) = AB + AC\) तथा \((A + B)C = AC + BC\)।</li>
+      <li><strong>गुणन तत्समक:</strong> \(m \times n\) कोटि के आव्यूह \(A\) के लिए \(I_m A = A = A I_n\)।</li>
+      <li><strong>धनात्मक पूर्णांक घातें:</strong> वर्ग आव्यूह \(A\) के लिए \(A^1 = A\), \(A^2 = AA\), \(A^{r+s} = A^r A^s\), तथा \((A^r)^s = A^{rs}\)।</li>
+    </ul>
+
+    <div class="note-box">
+      <p><strong>बीजीय सर्वसमिकाओं पर चेतावनी:</strong> चूँकि सामान्यतः \(AB \neq BA\) होता है, इसलिए \((A + B)^2 = A^2 + AB + BA + B^2\) (न कि \(A^2 + 2AB + B^2\)), तथा \((A + B)(A - B) = A^2 - AB + BA - B^2\) (न कि \(A^2 - B^2\))। मानक द्विपद सूत्र <strong>केवल तभी लागू होते हैं जब \(A\) और \(B\) क्रमविनिमेय हों</strong> (\(AB = BA\))। ध्यान रखें कि \(A\) सदैव \(I\) तथा \(A\) की घातों के साथ क्रमविनिमेय होता है।</p>
+    </div>
+  </section>
+
+  <!-- SECTION 6: WORKED EXAMPLES -->
+  <h2>6. Worked Examples | हल किए गए उदाहरण</h2>
+
+  <!-- Example 1 -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="english">
+    <span class="lang-tag lang-tag-en">English — Worked Example 1</span>
+    <h3>Constructing a Matrix from an Element Rule and Finding Its Trace</h3>
+    <p><strong>Problem:</strong> Construct a \(3 \times 3\) matrix \(A = [a_{ij}]\) whose elements are given by \(a_{ij} = \frac{|2i - 3j|}{2}\) for \(i \neq j\) and \(a_{ii} = i^2 - 1\) for \(i = j\). Also find \(\mathrm{tr}(A)\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>For the diagonal entries (\(i = j\)):</p>
+    \[ a_{11} = 1^2 - 1 = 0, \quad a_{22} = 2^2 - 1 = 3, \quad a_{33} = 3^2 - 1 = 8 \]
+    <p>For the off-diagonal entries (\(i \neq j\)):</p>
+    \[ a_{12} = \frac{|2(1) - 3(2)|}{2} = 2, \quad a_{13} = \frac{|2(1) - 3(3)|}{2} = \frac{7}{2} \]
+    \[ a_{21} = \frac{|2(2) - 3(1)|}{2} = \frac{1}{2}, \quad a_{23} = \frac{|2(2) - 3(3)|}{2} = \frac{5}{2} \]
+    \[ a_{31} = \frac{|2(3) - 3(1)|}{2} = \frac{3}{2}, \quad a_{32} = \frac{|2(3) - 3(2)|}{2} = 0 \]
+    <p>Therefore, the required matrix and its trace are:</p>
+    \[ A = \begin{bmatrix} 0 & 2 & 7/2 \\ 1/2 & 3 & 5/2 \\ 3/2 & 0 & 8 \end{bmatrix}, \qquad \mathrm{tr}(A) = 0 + 3 + 8 = 11 \]
+  </article>
+
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="hindi">
+    <span class="lang-tag lang-tag-hi">हिन्दी — हल किया गया उदाहरण 1</span>
+    <h3>अवयव नियम से आव्यूह की रचना और उसका अनुरेख ज्ञात करना</h3>
+    <p><strong>प्रश्न:</strong> एक \(3 \times 3\) आव्यूह \(A = [a_{ij}]\) की रचना कीजिए जिसके अवयव \(i \neq j\) के लिए \(a_{ij} = \frac{|2i - 3j|}{2}\) तथा \(i = j\) के लिए \(a_{ii} = i^2 - 1\) द्वारा दिए गए हैं। \(\mathrm{tr}(A)\) भी ज्ञात कीजिए।</p>
+    <p><strong>हल:</strong></p>
+    <p>विकर्ण अवयवों (\(i = j\)) के लिए:</p>
+    \[ a_{11} = 1^2 - 1 = 0, \quad a_{22} = 2^2 - 1 = 3, \quad a_{33} = 3^2 - 1 = 8 \]
+    <p>गैर-विकर्ण अवयवों (\(i \neq j\)) के लिए:</p>
+    \[ a_{12} = \frac{|2(1) - 3(2)|}{2} = 2, \quad a_{13} = \frac{|2(1) - 3(3)|}{2} = \frac{7}{2} \]
+    \[ a_{21} = \frac{|2(2) - 3(1)|}{2} = \frac{1}{2}, \quad a_{23} = \frac{|2(2) - 3(3)|}{2} = \frac{5}{2} \]
+    \[ a_{31} = \frac{|2(3) - 3(1)|}{2} = \frac{3}{2}, \quad a_{32} = \frac{|2(3) - 3(2)|}{2} = 0 \]
+    <p>अतः अभीष्ट आव्यूह और उसका अनुरेख है:</p>
+    \[ A = \begin{bmatrix} 0 & 2 & 7/2 \\ 1/2 & 3 & 5/2 \\ 3/2 & 0 & 8 \end{bmatrix}, \qquad \mathrm{tr}(A) = 0 + 3 + 8 = 11 \]
+  </article>
+
+  <!-- Example 2 -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="english">
+    <span class="lang-tag lang-tag-en">English — Worked Example 2</span>
+    <h3>Solving for Unknowns Using Matrix Equality</h3>
+    <p><strong>Problem:</strong> Find \(x + y + z + w\) if \(\begin{bmatrix} x + y & 2z - 1 \\ 3x - y & w^2 - 4w \end{bmatrix} = \begin{bmatrix} 7 & 5 \\ 5 & -4 \end{bmatrix}\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>Both matrices have order \(2 \times 2\). Equating corresponding entries gives:</p>
+    <ol>
+      <li>\(x + y = 7\) and \(3x - y = 5\). Adding these two equations: \(4x = 12 \implies x = 3\), and thus \(y = 7 - 3 = 4\).</li>
+      <li>\(2z - 1 = 5 \implies 2z = 6 \implies z = 3\).</li>
+      <li>\(w^2 - 4w = -4 \implies w^2 - 4w + 4 = 0 \implies (w - 2)^2 = 0 \implies w = 2\).</li>
+    </ol>
+    <p>Hence, \(x + y + z + w = 3 + 4 + 3 + 2 = 12\).</p>
+  </article>
+
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="hindi">
+    <span class="lang-tag lang-tag-hi">हिन्दी — हल किया गया उदाहरण 2</span>
+    <h3>आव्यूह समानता के उपयोग से अज्ञात राशियाँ ज्ञात करना</h3>
+    <p><strong>प्रश्न:</strong> यदि \(\begin{bmatrix} x + y & 2z - 1 \\ 3x - y & w^2 - 4w \end{bmatrix} = \begin{bmatrix} 7 & 5 \\ 5 & -4 \end{bmatrix}\) हो, तो \(x + y + z + w\) का मान ज्ञात कीजिए।</p>
+    <p><strong>हल:</strong></p>
+    <p>दोनों आव्यूहों की कोटि \(2 \times 2\) है। संगत अवयवों को बराबर रखने पर:</p>
+    <ol>
+      <li>\(x + y = 7\) तथा \(3x - y = 5\)। दोनों समीकरणों को जोड़ने पर: \(4x = 12 \implies x = 3\), जिससे \(y = 7 - 3 = 4\) प्राप्त होता है।</li>
+      <li>\(2z - 1 = 5 \implies 2z = 6 \implies z = 3\)।</li>
+      <li>\(w^2 - 4w = -4 \implies w^2 - 4w + 4 = 0 \implies (w - 2)^2 = 0 \implies w = 2\)।</li>
+    </ol>
+    <p>अतः \(x + y + z + w = 3 + 4 + 3 + 2 = 12\)।</p>
+  </article>
+
+  <!-- Example 3 -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="english">
+    <span class="lang-tag lang-tag-en">English — Worked Example 3</span>
+    <h3>Symmetric and Skew-Symmetric Decomposition</h3>
+    <p><strong>Problem:</strong> Express the matrix \(A = \begin{bmatrix} 2 & -3 & 5 \\ 1 & 4 & -2 \\ -1 & 6 & 0 \end{bmatrix}\) as the sum of a symmetric matrix \(P\) and a skew-symmetric matrix \(Q\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>First compute the transpose \(A^T\):</p>
+    \[ A^T = \begin{bmatrix} 2 & 1 & -1 \\ -3 & 4 & 6 \\ 5 & -2 & 0 \end{bmatrix} \]
+    <p>Now compute \(P = \frac{1}{2}(A + A^T)\) and \(Q = \frac{1}{2}(A - A^T)\):</p>
+    \[ P = \frac{1}{2}\begin{bmatrix} 4 & -2 & 4 \\ -2 & 8 & 4 \\ 4 & 4 & 0 \end{bmatrix} = \begin{bmatrix} 2 & -1 & 2 \\ -1 & 4 & 2 \\ 2 & 2 & 0 \end{bmatrix}, \qquad Q = \frac{1}{2}\begin{bmatrix} 0 & -4 & 6 \\ 4 & 0 & -8 \\ -6 & 8 & 0 \end{bmatrix} = \begin{bmatrix} 0 & -2 & 3 \\ 2 & 0 & -4 \\ -3 & 4 & 0 \end{bmatrix} \]
+    <p>Verification: \(P^T = P\) (symmetric), \(Q^T = -Q\) (skew-symmetric, with zero diagonal), and \(P + Q = A\).</p>
+  </article>
+
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="hindi">
+    <span class="lang-tag lang-tag-hi">हिन्दी — हल किया गया उदाहरण 3</span>
+    <h3>सममित और विषम सममित आव्यूहों में अपघटन</h3>
+    <p><strong>प्रश्न:</strong> आव्यूह \(A = \begin{bmatrix} 2 & -3 & 5 \\ 1 & 4 & -2 \\ -1 & 6 & 0 \end{bmatrix}\) को एक सममित आव्यूह \(P\) और एक विषम सममित आव्यूह \(Q\) के योग के रूप में व्यक्त कीजिए।</p>
+    <p><strong>हल:</strong></p>
+    <p>सर्वप्रथम परिवर्त \(A^T\) ज्ञात करते हैं:</p>
+    \[ A^T = \begin{bmatrix} 2 & 1 & -1 \\ -3 & 4 & 6 \\ 5 & -2 & 0 \end{bmatrix} \]
+    <p>अब \(P = \frac{1}{2}(A + A^T)\) और \(Q = \frac{1}{2}(A - A^T)\) ज्ञात करते हैं:</p>
+    \[ P = \frac{1}{2}\begin{bmatrix} 4 & -2 & 4 \\ -2 & 8 & 4 \\ 4 & 4 & 0 \end{bmatrix} = \begin{bmatrix} 2 & -1 & 2 \\ -1 & 4 & 2 \\ 2 & 2 & 0 \end{bmatrix}, \qquad Q = \frac{1}{2}\begin{bmatrix} 0 & -4 & 6 \\ 4 & 0 & -8 \\ -6 & 8 & 0 \end{bmatrix} = \begin{bmatrix} 0 & -2 & 3 \\ 2 & 0 & -4 \\ -3 & 4 & 0 \end{bmatrix} \]
+    <p>सत्यापन: \(P^T = P\) (सममित), \(Q^T = -Q\) (विषम सममित, शून्य विकर्ण सहित), तथा \(P + Q = A\)।</p>
+  </article>
+
+  <!-- Example 4 -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="english">
+    <span class="lang-tag lang-tag-en">English — Worked Example 4</span>
+    <h3>Linear Matrix Equations Using Addition and Scalar Multiplication</h3>
+    <p><strong>Problem:</strong> Find matrices \(X\) and \(Y\) if \(2X + 3Y = \begin{bmatrix} 7 & 5 \\ -1 & 12 \end{bmatrix}\) and \(3X + 2Y = \begin{bmatrix} 8 & 5 \\ 1 & 13 \end{bmatrix}\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>Adding the two matrix equations gives:</p>
+    \[ 5(X + Y) = \begin{bmatrix} 15 & 10 \\ 0 & 25 \end{bmatrix} \implies X + Y = \begin{bmatrix} 3 & 2 \\ 0 & 5 \end{bmatrix} \]
+    <p>Subtracting the first equation from the second gives:</p>
+    \[ X - Y = \begin{bmatrix} 1 & 0 \\ 2 & 1 \end{bmatrix} \]
+    <p>Adding \(X + Y\) and \(X - Y\):</p>
+    \[ 2X = \begin{bmatrix} 4 & 2 \\ 2 & 6 \end{bmatrix} \implies X = \begin{bmatrix} 2 & 1 \\ 1 & 3 \end{bmatrix} \]
+    <p>Subtracting \(X\) from \(X + Y\) gives \(Y = \begin{bmatrix} 1 & 1 \\ -1 & 2 \end{bmatrix}\).</p>
+  </article>
+
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="hindi">
+    <span class="lang-tag lang-tag-hi">हिन्दी — हल किया गया उदाहरण 4</span>
+    <h3>योग और अदिश गुणन द्वारा रैखिक आव्यूह समीकरण हल करना</h3>
+    <p><strong>प्रश्न:</strong> आव्यूह \(X\) और \(Y\) ज्ञात कीजिए यदि \(2X + 3Y = \begin{bmatrix} 7 & 5 \\ -1 & 12 \end{bmatrix}\) तथा \(3X + 2Y = \begin{bmatrix} 8 & 5 \\ 1 & 13 \end{bmatrix}\) हो।</p>
+    <p><strong>हल:</strong></p>
+    <p>दोनों आव्यूह समीकरणों को जोड़ने पर:</p>
+    \[ 5(X + Y) = \begin{bmatrix} 15 & 10 \\ 0 & 25 \end{bmatrix} \implies X + Y = \begin{bmatrix} 3 & 2 \\ 0 & 5 \end{bmatrix} \]
+    <p>दूसरे समीकरण में से पहला समीकरण घटाने पर:</p>
+    \[ X - Y = \begin{bmatrix} 1 & 0 \\ 2 & 1 \end{bmatrix} \]
+    <p>\(X + Y\) और \(X - Y\) को जोड़ने पर:</p>
+    \[ 2X = \begin{bmatrix} 4 & 2 \\ 2 & 6 \end{bmatrix} \implies X = \begin{bmatrix} 2 & 1 \\ 1 & 3 \end{bmatrix} \]
+    <p>\(X + Y\) में से \(X\) घटाने पर \(Y = \begin{bmatrix} 1 & 1 \\ -1 & 2 \end{bmatrix}\) प्राप्त होता है।</p>
+  </article>
+
+  <!-- Example 5 -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="english">
+    <span class="lang-tag lang-tag-en">English — Worked Example 5</span>
+    <h3>Matrix Multiplication, Non-Commutativity, and Zero Divisors</h3>
+    <p><strong>Problem:</strong> Let \(A = \begin{bmatrix} 2 & -1 \\ 4 & -2 \end{bmatrix}\) and \(B = \begin{bmatrix} 1 & 3 \\ 2 & 6 \end{bmatrix}\). Compute \(AB\) and \(BA\), and state what this illustrates.</p>
+    <p><strong>Solution:</strong></p>
+    \[ AB = \begin{bmatrix} 2(1) + (-1)(2) & 2(3) + (-1)(6) \\ 4(1) + (-2)(2) & 4(3) + (-2)(6) \end{bmatrix} = \begin{bmatrix} 0 & 0 \\ 0 & 0 \end{bmatrix} = O \]
+    \[ BA = \begin{bmatrix} 1(2) + 3(4) & 1(-1) + 3(-2) \\ 2(2) + 6(4) & 2(-1) + 6(-2) \end{bmatrix} = \begin{bmatrix} 14 & -7 \\ 28 & -14 \end{bmatrix} \neq O \]
+    <p>This example illustrates two key facts: (1) matrix multiplication is <strong>not commutative</strong> (\(AB \neq BA\)), and (2) \(AB = O\) even though neither \(A\) nor \(B\) is the zero matrix (existence of <strong>zero divisors</strong>).</p>
+  </article>
+
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="hindi">
+    <span class="lang-tag lang-tag-hi">हिन्दी — हल किया गया उदाहरण 5</span>
+    <h3>आव्यूह गुणन, अक्रमविनिमेयता और शून्य भाजक</h3>
+    <p><strong>प्रश्न:</strong> यदि \(A = \begin{bmatrix} 2 & -1 \\ 4 & -2 \end{bmatrix}\) तथा \(B = \begin{bmatrix} 1 & 3 \\ 2 & 6 \end{bmatrix}\) हों, तो \(AB\) और \(BA\) ज्ञात कीजिए तथा बताइए कि यह क्या दर्शाता है।</p>
+    <p><strong>हल:</strong></p>
+    \[ AB = \begin{bmatrix} 2(1) + (-1)(2) & 2(3) + (-1)(6) \\ 4(1) + (-2)(2) & 4(3) + (-2)(6) \end{bmatrix} = \begin{bmatrix} 0 & 0 \\ 0 & 0 \end{bmatrix} = O \]
+    \[ BA = \begin{bmatrix} 1(2) + 3(4) & 1(-1) + 3(-2) \\ 2(2) + 6(4) & 2(-1) + 6(-2) \end{bmatrix} = \begin{bmatrix} 14 & -7 \\ 28 & -14 \end{bmatrix} \neq O \]
+    <p>यह उदाहरण दो महत्वपूर्ण तथ्य दर्शाता है: (1) आव्यूह गुणन <strong>क्रमविनिमेय नहीं</strong> है (\(AB \neq BA\)), तथा (2) \(A \neq O\) और \(B \neq O\) होने पर भी \(AB = O\) हो सकता है (अर्थात् <strong>शून्य भाजकों</strong> का अस्तित्व है)।</p>
+  </article>
+
+  <!-- Example 6 -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="english">
+    <span class="lang-tag lang-tag-en">English — Worked Example 6</span>
+    <h3>Powers of a Matrix and Matrix Polynomials</h3>
+    <p><strong>Problem:</strong> Let \(A = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix}\). Find a general formula for \(A^n\) (for positive integer \(n\)), and evaluate \(A^{10} - 2A^5 + I_2\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>Compute the first few powers of \(A\):</p>
+    \[ A^2 = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix}\begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} 1 & 4 \\ 0 & 1 \end{bmatrix}, \qquad A^3 = A^2 A = \begin{bmatrix} 1 & 6 \\ 0 & 1 \end{bmatrix} \]
+    <p>By pattern (and mathematical induction), \(A^n = \begin{bmatrix} 1 & 2n \\ 0 & 1 \end{bmatrix}\) for every positive integer \(n\).</p>
+    <p>Now substitute \(n = 10\) and \(n = 5\):</p>
+    \[ A^{10} - 2A^5 + I_2 = \begin{bmatrix} 1 & 20 \\ 0 & 1 \end{bmatrix} - 2\begin{bmatrix} 1 & 10 \\ 0 & 1 \end{bmatrix} + \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} 1 - 2 + 1 & 20 - 20 + 0 \\ 0 & 1 - 2 + 1 \end{bmatrix} = O \]
+  </article>
+
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="hindi">
+    <span class="lang-tag lang-tag-hi">हिन्दी — हल किया गया उदाहरण 6</span>
+    <h3>आव्यूह की घातें और आव्यूह बहुपद</h3>
+    <p><strong>प्रश्न:</strong> यदि \(A = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix}\) हो, तो धनात्मक पूर्णांक \(n\) के लिए \(A^n\) का सामान्य सूत्र ज्ञात कीजिए और \(A^{10} - 2A^5 + I_2\) का मान निकालिए।</p>
+    <p><strong>हल:</strong></p>
+    <p>\(A\) की प्रारंभिक घातें ज्ञात करते हैं:</p>
+    \[ A^2 = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix}\begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} 1 & 4 \\ 0 & 1 \end{bmatrix}, \qquad A^3 = A^2 A = \begin{bmatrix} 1 & 6 \\ 0 & 1 \end{bmatrix} \]
+    <p>प्रतिरूप (तथा गणितीय आगमन) से प्रत्येक धनात्मक पूर्णांक \(n\) के लिए \(A^n = \begin{bmatrix} 1 & 2n \\ 0 & 1 \end{bmatrix}\) है।</p>
+    <p>अब \(n = 10\) और \(n = 5\) रखने पर:</p>
+    \[ A^{10} - 2A^5 + I_2 = \begin{bmatrix} 1 & 20 \\ 0 & 1 \end{bmatrix} - 2\begin{bmatrix} 1 & 10 \\ 0 & 1 \end{bmatrix} + \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} 1 - 2 + 1 & 20 - 20 + 0 \\ 0 & 1 - 2 + 1 \end{bmatrix} = O \]
+  </article>
+
+  <!-- SECTION 7: PRACTICE QUESTIONS -->
+  <h2>7. JEE Main Practice Questions | JEE Main अभ्यास प्रश्न</h2>
+
+  <!-- Q1 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-tag lang-tag-en">English — Practice Question 1</span>
+    <div class="q-meta">Type: Single-Correct MCQ | Difficulty: Easy</div>
+    <p>How many different orders are possible for a matrix having \(24\) elements?</p>
+    <ul class="options-list">
+      <li>(A) \(4\)</li>
+      <li>(B) \(6\)</li>
+      <li>(C) \(8\)</li>
+      <li>(D) \(12\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">Answer: (C) \(8\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <p><strong>Solution:</strong> The possible orders \(m \times n\) correspond to positive integer factor pairs \((m, n)\) such that \(mn = 24\). The positive divisors of \(24\) are \(1, 2, 3, 4, 6, 8, 12,\) and \(24\). Each divisor \(m\) gives a unique order \(m \times (24/m)\), namely \(1 \times 24, 2 \times 12, 3 \times 8, 4 \times 6, 6 \times 4, 8 \times 3, 12 \times 2,\) and \(24 \times 1\). Hence, there are \(8\) possible orders.</p>
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-tag lang-tag-hi">हिन्दी — अभ्यास प्रश्न 1</span>
+    <div class="q-meta">प्रकार: एकल-सही बहुविकल्पीय | कठिनाई: सरल</div>
+    <p>\(24\) अवयवों वाले किसी आव्यूह की कितनी भिन्न कोटियाँ संभव हैं?</p>
+    <ul class="options-list">
+      <li>(A) \(4\)</li>
+      <li>(B) \(6\)</li>
+      <li>(C) \(8\)</li>
+      <li>(D) \(12\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">उत्तर: (C) \(8\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <p><strong>हल:</strong> संभावित कोटियाँ \(m \times n\) उन धनात्मक पूर्णांक गुणनखंड युग्मों \((m, n)\) के संगत होती हैं जिनके लिए \(mn = 24\) हो। \(24\) के धनात्मक भाजक \(1, 2, 3, 4, 6, 8, 12,\) तथा \(24\) हैं। प्रत्येक भाजक \(m\) एक अद्वितीय कोटि \(m \times (24/m)\) देता है, अर्थात् \(1 \times 24, 2 \times 12, 3 \times 8, 4 \times 6, 6 \times 4, 8 \times 3, 12 \times 2,\) और \(24 \times 1\)। अतः कुल \(8\) कोटियाँ संभव हैं।</p>
+    </div>
+  </article>
+
+  <!-- Q2 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-tag lang-tag-en">English — Practice Question 2</span>
+    <div class="q-meta">Type: Single-Correct MCQ | Difficulty: Easy</div>
+    <p>If \(A = [a_{ij}]\) is a skew-symmetric matrix of order \(3 \times 3\) with \(a_{12} = 5\), \(a_{13} = -2\), and \(a_{23} = 4\), then what is the value of \(a_{21} + a_{31} + a_{32} + a_{11} + a_{22} + a_{33}\)?</p>
+    <ul class="options-list">
+      <li>(A) \(7\)</li>
+      <li>(B) \(-7\)</li>
+      <li>(C) \(-3\)</li>
+      <li>(D) \(0\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">Answer: (B) \(-7\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <p><strong>Solution:</strong> For a skew-symmetric matrix, \(a_{ii} = 0\) and \(a_{ji} = -a_{ij}\). Thus \(a_{11} = a_{22} = a_{33} = 0\), \(a_{21} = -5\), \(a_{31} = 2\), and \(a_{32} = -4\). The required sum is \(-5 + 2 - 4 + 0 + 0 + 0 = -7\).</p>
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-tag lang-tag-hi">हिन्दी — अभ्यास प्रश्न 2</span>
+    <div class="q-meta">प्रकार: एकल-सही बहुविकल्पीय | कठिनाई: सरल</div>
+    <p>यदि \(A = [a_{ij}]\) कोटि \(3 \times 3\) का एक विषम सममित आव्यूह है जिसमें \(a_{12} = 5\), \(a_{13} = -2\), तथा \(a_{23} = 4\) है, तो \(a_{21} + a_{31} + a_{32} + a_{11} + a_{22} + a_{33}\) का मान क्या है?</p>
+    <ul class="options-list">
+      <li>(A) \(7\)</li>
+      <li>(B) \(-7\)</li>
+      <li>(C) \(-3\)</li>
+      <li>(D) \(0\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">उत्तर: (B) \(-7\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <p><strong>हल:</strong> विषम सममित आव्यूह के लिए \(a_{ii} = 0\) तथा \(a_{ji} = -a_{ij}\) होता है। अतः \(a_{11} = a_{22} = a_{33} = 0\), \(a_{21} = -5\), \(a_{31} = 2\), तथा \(a_{32} = -4\)। अभीष्ट योग \(-5 + 2 - 4 + 0 + 0 + 0 = -7\) है।</p>
+    </div>
+  </article>
+
+  <!-- Q3 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-tag lang-tag-en">English — Practice Question 3</span>
+    <div class="q-meta">Type: Single-Correct MCQ | Difficulty: Easy</div>
+    <p>If \(A = \begin{bmatrix} 2 & -1 \\ 3 & 4 \end{bmatrix}\) and \(B = \begin{bmatrix} -1 & 5 \\ 2 & 0 \end{bmatrix}\), then the \((2, 1)\) entry of \(3A - 2B\) is:</p>
+    <ul class="options-list">
+      <li>(A) \(5\)</li>
+      <li>(B) \(13\)</li>
+      <li>(C) \(-13\)</li>
+      <li>(D) \(8\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">Answer: (A) \(5\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <p><strong>Solution:</strong> The \((2, 1)\) entry of \(3A - 2B\) is \(3a_{21} - 2b_{21} = 3(3) - 2(2) = 9 - 4 = 5\).</p>
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="hindi" data-syllabus-items="2">
+    <span class="lang-tag lang-tag-hi">हिन्दी — अभ्यास प्रश्न 3</span>
+    <div class="q-meta">प्रकार: एकल-सही बहुविकल्पीय | कठिनाई: सरल</div>
+    <p>यदि \(A = \begin{bmatrix} 2 & -1 \\ 3 & 4 \end{bmatrix}\) तथा \(B = \begin{bmatrix} -1 & 5 \\ 2 & 0 \end{bmatrix}\) हों, तो \(3A - 2B\) का \((2, 1)\)-वाँ अवयव है:</p>
+    <ul class="options-list">
+      <li>(A) \(5\)</li>
+      <li>(B) \(13\)</li>
+      <li>(C) \(-13\)</li>
+      <li>(D) \(8\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">उत्तर: (A) \(5\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <p><strong>हल:</strong> \(3A - 2B\) का \((2, 1)\)-वाँ अवयव \(3a_{21} - 2b_{21} = 3(3) - 2(2) = 9 - 4 = 5\) है।</p>
+    </div>
+  </article>
+
+  <!-- Q4 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-tag lang-tag-en">English — Practice Question 4</span>
+    <div class="q-meta">Type: Numerical-Answer (Exact Integer) | Difficulty: Easy</div>
+    <p>If \(\begin{bmatrix} 2x - 1 & y + 3 \\ 0 & z^2 - 1 \end{bmatrix} = \begin{bmatrix} 5 & 2y - 1 \\ 0 & 8 \end{bmatrix}\) with \(z > 0\), find the exact integer value of \(x + y + z\).</p>
+    <div data-tutorial-part="answer" class="answer-box">Answer: \(10\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <p><strong>Solution:</strong> Equating corresponding entries gives \(2x - 1 = 5 \implies x = 3\), \(y + 3 = 2y - 1 \implies y = 4\), and \(z^2 - 1 = 8 \implies z^2 = 9\). Since \(z > 0\), \(z = 3\). Therefore, \(x + y + z = 3 + 4 + 3 = 10\).</p>
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-tag lang-tag-hi">हिन्दी — अभ्यास प्रश्न 4</span>
+    <div class="q-meta">प्रकार: संख्यात्मक-उत्तर (यथार्थ पूर्णांक) | कठिनाई: सरल</div>
+    <p>यदि \(\begin{bmatrix} 2x - 1 & y + 3 \\ 0 & z^2 - 1 \end{bmatrix} = \begin{bmatrix} 5 & 2y - 1 \\ 0 & 8 \end{bmatrix}\) जहाँ \(z > 0\) है, तो \(x + y + z\) का यथार्थ पूर्णांक मान ज्ञात कीजिए।</p>
+    <div data-tutorial-part="answer" class="answer-box">उत्तर: \(10\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <p><strong>हल:</strong> संगत अवयवों को बराबर रखने पर \(2x - 1 = 5 \implies x = 3\), \(y + 3 = 2y - 1 \implies y = 4\), तथा \(z^2 - 1 = 8 \implies z^2 = 9\)। चूँकि \(z > 0\), अतः \(z = 3\)। इसलिए \(x + y + z = 3 + 4 + 3 = 10\)।</p>
+    </div>
+  </article>
+
+  <!-- Q5 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="1,2">
+    <span class="lang-tag lang-tag-en">English — Practice Question 5</span>
+    <div class="q-meta">Type: Single-Correct MCQ | Difficulty: Medium</div>
+    <p>Let \(A\) and \(B\) be two \(3 \times 3\) matrices such that \(\mathrm{tr}(A) = 4\) and \(\mathrm{tr}(B) = -2\). What is \(\mathrm{tr}(3A^T - 5B + 2I_3)\)?</p>
+    <ul class="options-list">
+      <li>(A) \(24\)</li>
+      <li>(B) \(8\)</li>
+      <li>(C) \(22\)</li>
+      <li>(D) \(28\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">Answer: (D) \(28\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <p><strong>Solution:</strong> Using linearity of trace, \(\mathrm{tr}(A^T) = \mathrm{tr}(A) = 4\), and \(\mathrm{tr}(I_3) = 3\):</p>
+      \[ \mathrm{tr}(3A^T - 5B + 2I_3) = 3\,\mathrm{tr}(A^T) - 5\,\mathrm{tr}(B) + 2\,\mathrm{tr}(I_3) = 3(4) - 5(-2) + 2(3) = 12 + 10 + 6 = 28 \]
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="hindi" data-syllabus-items="1,2">
+    <span class="lang-tag lang-tag-hi">हिन्दी — अभ्यास प्रश्न 5</span>
+    <div class="q-meta">प्रकार: एकल-सही बहुविकल्पीय | कठिनाई: मध्यम</div>
+    <p>मान लीजिए \(A\) और \(B\) दो \(3 \times 3\) आव्यूह हैं जिनके लिए \(\mathrm{tr}(A) = 4\) और \(\mathrm{tr}(B) = -2\) है। \(\mathrm{tr}(3A^T - 5B + 2I_3)\) का मान क्या है?</p>
+    <ul class="options-list">
+      <li>(A) \(24\)</li>
+      <li>(B) \(8\)</li>
+      <li>(C) \(22\)</li>
+      <li>(D) \(28\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">उत्तर: (D) \(28\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <p><strong>हल:</strong> अनुरेख की रैखिकता, \(\mathrm{tr}(A^T) = \mathrm{tr}(A) = 4\) तथा \(\mathrm{tr}(I_3) = 3\) का उपयोग करने पर:</p>
+      \[ \mathrm{tr}(3A^T - 5B + 2I_3) = 3\,\mathrm{tr}(A^T) - 5\,\mathrm{tr}(B) + 2\,\mathrm{tr}(I_3) = 3(4) - 5(-2) + 2(3) = 12 + 10 + 6 = 28 \]
+    </div>
+  </article>
+
+  <!-- Q6 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-tag lang-tag-en">English — Practice Question 6</span>
+    <div class="q-meta">Type: Single-Correct MCQ | Difficulty: Medium</div>
+    <p>Matrix \(A\) has order \(2 \times 3\), \(B\) has order \(3 \times 4\), and \(C\) has order \(2 \times 4\). Which of the following matrix expressions is defined, and what is its order?</p>
+    <ul class="options-list">
+      <li>(A) \(ABC\), order \(2 \times 4\)</li>
+      <li>(B) \(A^T B + C\), order \(3 \times 4\)</li>
+      <li>(C) \((AB)C^T\), order \(2 \times 2\)</li>
+      <li>(D) \(B^T A + C\), order \(4 \times 3\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">Answer: (C) \((AB)C^T\), order \(2 \times 2\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <p><strong>Solution:</strong> \(AB\) has order \((2 \times 3)(3 \times 4) = 2 \times 4\). Since \(C\) is \(2 \times 4\), \(C^T\) has order \(4 \times 2\). Thus \((AB)C^T\) is defined with order \((2 \times 4)(4 \times 2) = 2 \times 2\). All other options fail conformability for multiplication or addition.</p>
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="hindi" data-syllabus-items="2">
+    <span class="lang-tag lang-tag-hi">हिन्दी — अभ्यास प्रश्न 6</span>
+    <div class="q-meta">प्रकार: एकल-सही बहुविकल्पीय | कठिनाई: मध्यम</div>
+    <p>आव्यूह \(A\) की कोटि \(2 \times 3\), \(B\) की कोटि \(3 \times 4\), और \(C\) की कोटि \(2 \times 4\) है। निम्नलिखित में से कौन-सा आव्यूह व्यंजक परिभाषित है और उसकी कोटि क्या है?</p>
+    <ul class="options-list">
+      <li>(A) \(ABC\), कोटि \(2 \times 4\)</li>
+      <li>(B) \(A^T B + C\), कोटि \(3 \times 4\)</li>
+      <li>(C) \((AB)C^T\), कोटि \(2 \times 2\)</li>
+      <li>(D) \(B^T A + C\), कोटि \(4 \times 3\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">उत्तर: (C) \((AB)C^T\), कोटि \(2 \times 2\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <p><strong>हल:</strong> \(AB\) की कोटि \((2 \times 3)(3 \times 4) = 2 \times 4\) है। चूँकि \(C\) की कोटि \(2 \times 4\) है, इसलिए \(C^T\) की कोटि \(4 \times 2\) होगी। अतः \((AB)C^T\) परिभाषित है और इसकी कोटि \((2 \times 4)(4 \times 2) = 2 \times 2\) है। अन्य सभी विकल्प गुणन या योग की संगतता शर्त पूरी नहीं करते।</p>
+    </div>
+  </article>
+
+  <!-- Q7 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-tag lang-tag-en">English — Practice Question 7</span>
+    <div class="q-meta">Type: Numerical-Answer (Exact Integer) | Difficulty: Medium</div>
+    <p>What is the maximum number of distinct independent entries that can be chosen arbitrarily to completely determine a \(4 \times 4\) real symmetric matrix?</p>
+    <div data-tutorial-part="answer" class="answer-box">Answer: \(10\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <p><strong>Solution:</strong> In a \(4 \times 4\) symmetric matrix, \(a_{ij} = a_{ji}\). Once the \(4\) diagonal entries and the \(\frac{4 \times 3}{2} = 6\) entries above the diagonal are chosen, all remaining entries below the diagonal are fixed. Total independent entries \(= \frac{4(4 + 1)}{2} = 10\).</p>
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-tag lang-tag-hi">हिन्दी — अभ्यास प्रश्न 7</span>
+    <div class="q-meta">प्रकार: संख्यात्मक-उत्तर (यथार्थ पूर्णांक) | कठिनाई: मध्यम</div>
+    <p>एक \(4 \times 4\) वास्तविक सममित आव्यूह को पूर्णतः निर्धारित करने के लिए स्वेच्छा से चुने जा सकने वाले स्वतंत्र अवयवों की अधिकतम संख्या कितनी है?</p>
+    <div data-tutorial-part="answer" class="answer-box">उत्तर: \(10\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <p><strong>हल:</strong> एक \(4 \times 4\) सममित आव्यूह में \(a_{ij} = a_{ji}\) होता है। मुख्य विकर्ण के \(4\) अवयव तथा विकर्ण के ऊपर के \(\frac{4 \times 3}{2} = 6\) अवयव चुन लेने पर विकर्ण के नीचे के सभी अवयव स्वतः निर्धारित हो जाते हैं। स्वतंत्र अवयवों की कुल संख्या \(= \frac{4(4 + 1)}{2} = 10\)।</p>
+    </div>
+  </article>
+
+  <!-- Q8 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-tag lang-tag-en">English — Practice Question 8</span>
+    <div class="q-meta">Type: Single-Correct MCQ | Difficulty: Medium</div>
+    <p>If \(A = \begin{bmatrix} 1 & 2 \\ -1 & 3 \end{bmatrix}\) satisfies \(A^2 - kA + 5I_2 = O\), then what is the value of \(k\)?</p>
+    <ul class="options-list">
+      <li>(A) \(2\)</li>
+      <li>(B) \(4\)</li>
+      <li>(C) \(5\)</li>
+      <li>(D) \(-4\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">Answer: (B) \(4\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <p><strong>Solution:</strong> Compute \(A^2\):</p>
+      \[ A^2 = \begin{bmatrix} 1 & 2 \\ -1 & 3 \end{bmatrix}\begin{bmatrix} 1 & 2 \\ -1 & 3 \end{bmatrix} = \begin{bmatrix} -1 & 8 \\ -4 & 7 \end{bmatrix} \]
+      <p>Then \(A^2 + 5I_2 = \begin{bmatrix} 4 & 8 \\ -4 & 12 \end{bmatrix} = 4\begin{bmatrix} 1 & 2 \\ -1 & 3 \end{bmatrix} = 4A\). Comparing with \(A^2 + 5I_2 = kA\) gives \(k = 4\).</p>
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="hindi" data-syllabus-items="2">
+    <span class="lang-tag lang-tag-hi">हिन्दी — अभ्यास प्रश्न 8</span>
+    <div class="q-meta">प्रकार: एकल-सही बहुविकल्पीय | कठिनाई: मध्यम</div>
+    <p>यदि \(A = \begin{bmatrix} 1 & 2 \\ -1 & 3 \end{bmatrix}\) समीकरण \(A^2 - kA + 5I_2 = O\) को संतुष्ट करता है, तो \(k\) का मान क्या है?</p>
+    <ul class="options-list">
+      <li>(A) \(2\)</li>
+      <li>(B) \(4\)</li>
+      <li>(C) \(5\)</li>
+      <li>(D) \(-4\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">उत्तर: (B) \(4\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <p><strong>हल:</strong> \(A^2\) ज्ञात करने पर:</p>
+      \[ A^2 = \begin{bmatrix} 1 & 2 \\ -1 & 3 \end{bmatrix}\begin{bmatrix} 1 & 2 \\ -1 & 3 \end{bmatrix} = \begin{bmatrix} -1 & 8 \\ -4 & 7 \end{bmatrix} \]
+      <p>अतः \(A^2 + 5I_2 = \begin{bmatrix} 4 & 8 \\ -4 & 12 \end{bmatrix} = 4\begin{bmatrix} 1 & 2 \\ -1 & 3 \end{bmatrix} = 4A\)। \(A^2 + 5I_2 = kA\) से तुलना करने पर \(k = 4\) प्राप्त होता है।</p>
+    </div>
+  </article>
+
+  <!-- Q9 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="1,2">
+    <span class="lang-tag lang-tag-en">English — Practice Question 9</span>
+    <div class="q-meta">Type: Single-Correct MCQ | Difficulty: Medium</div>
+    <p>Let \(A\) be a symmetric matrix and \(B\) be a skew-symmetric matrix, both of order \(n \times n\). Which of the following matrices is always skew-symmetric?</p>
+    <ul class="options-list">
+      <li>(A) \(AB + BA\)</li>
+      <li>(B) \(AB - BA\)</li>
+      <li>(C) \(A^2 + B^2\)</li>
+      <li>(D) \(AB\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">Answer: (A) \(AB + BA\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <p><strong>Solution:</strong> Given \(A^T = A\) and \(B^T = -B\). Taking the transpose of \(AB + BA\):</p>
+      \[ (AB + BA)^T = (AB)^T + (BA)^T = B^T A^T + A^T B^T = (-B)A + A(-B) = -(AB + BA) \]
+      <p>Thus \(AB + BA\) is always skew-symmetric. By contrast, \((AB - BA)^T = AB - BA\) (symmetric), \((A^2 + B^2)^T = A^2 + B^2\) (symmetric), and \((AB)^T = -BA\) (neither in general).</p>
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="hindi" data-syllabus-items="1,2">
+    <span class="lang-tag lang-tag-hi">हिन्दी — अभ्यास प्रश्न 9</span>
+    <div class="q-meta">प्रकार: एकल-सही बहुविकल्पीय | कठिनाई: मध्यम</div>
+    <p>मान लीजिए \(A\) एक सममित आव्यूह है और \(B\) एक विषम सममित आव्यूह है, तथा दोनों की कोटि \(n \times n\) है। निम्नलिखित में से कौन-सा आव्यूह सदैव विषम सममित होगा?</p>
+    <ul class="options-list">
+      <li>(A) \(AB + BA\)</li>
+      <li>(B) \(AB - BA\)</li>
+      <li>(C) \(A^2 + B^2\)</li>
+      <li>(D) \(AB\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">उत्तर: (A) \(AB + BA\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <p><strong>हल:</strong> दिया है \(A^T = A\) तथा \(B^T = -B\)। \(AB + BA\) का परिवर्त लेने पर:</p>
+      \[ (AB + BA)^T = (AB)^T + (BA)^T = B^T A^T + A^T B^T = (-B)A + A(-B) = -(AB + BA) \]
+      <p>अतः \(AB + BA\) सदैव विषम सममित है। इसके विपरीत, \((AB - BA)^T = AB - BA\) (सममित), \((A^2 + B^2)^T = A^2 + B^2\) (सममित), तथा \((AB)^T = -BA\) (सामान्यतः न सममित और न विषम सममित) है।</p>
+    </div>
+  </article>
+
+  <!-- Q10 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-tag lang-tag-en">English — Practice Question 10</span>
+    <div class="q-meta">Type: Numerical-Answer (Exact Integer) | Difficulty: Medium</div>
+    <p>Let \(A = \begin{bmatrix} 0 & 1 \\ -1 & 0 \end{bmatrix}\). Find the exact integer value of \(\mathrm{tr}(A^{2026} + 3A^{2024})\).</p>
+    <div data-tutorial-part="answer" class="answer-box">Answer: \(4\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <p><strong>Solution:</strong> Compute \(A^2 = \begin{bmatrix} 0 & 1 \\ -1 & 0 \end{bmatrix}\begin{bmatrix} 0 & 1 \\ -1 & 0 \end{bmatrix} = \begin{bmatrix} -1 & 0 \\ 0 & -1 \end{bmatrix} = -I_2\). Therefore, \(A^4 = (-I_2)^2 = I_2\).</p>
+      <p>Since \(2024 = 4 \times 506\), \(A^{2024} = I_2\) and \(A^{2026} = A^{2024} A^2 = -I_2\). Thus:</p>
+      \[ A^{2026} + 3A^{2024} = -I_2 + 3I_2 = 2I_2 = \begin{bmatrix} 2 & 0 \\ 0 & 2 \end{bmatrix} \]
+      <p>Hence, \(\mathrm{tr}(A^{2026} + 3A^{2024}) = 2 + 2 = 4\).</p>
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="hindi" data-syllabus-items="2">
+    <span class="lang-tag lang-tag-hi">हिन्दी — अभ्यास प्रश्न 10</span>
+    <div class="q-meta">प्रकार: संख्यात्मक-उत्तर (यथार्थ पूर्णांक) | कठिनाई: मध्यम</div>
+    <p>मान लीजिए \(A = \begin{bmatrix} 0 & 1 \\ -1 & 0 \end{bmatrix}\) है। \(\mathrm{tr}(A^{2026} + 3A^{2024})\) का यथार्थ पूर्णांक मान ज्ञात कीजिए।</p>
+    <div data-tutorial-part="answer" class="answer-box">उत्तर: \(4\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <p><strong>हल:</strong> \(A^2 = \begin{bmatrix} 0 & 1 \\ -1 & 0 \end{bmatrix}\begin{bmatrix} 0 & 1 \\ -1 & 0 \end{bmatrix} = \begin{bmatrix} -1 & 0 \\ 0 & -1 \end{bmatrix} = -I_2\)। अतः \(A^4 = (-I_2)^2 = I_2\)।</p>
+      <p>चूँकि \(2024 = 4 \times 506\), इसलिए \(A^{2024} = I_2\) तथा \(A^{2026} = A^{2024} A^2 = -I_2\)। अतः:</p>
+      \[ A^{2026} + 3A^{2024} = -I_2 + 3I_2 = 2I_2 = \begin{bmatrix} 2 & 0 \\ 0 & 2 \end{bmatrix} \]
+      <p>इसलिए \(\mathrm{tr}(A^{2026} + 3A^{2024}) = 2 + 2 = 4\)।</p>
+    </div>
+  </article>
+
+  <!-- Q11 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="1,2">
+    <span class="lang-tag lang-tag-en">English — Practice Question 11</span>
+    <div class="q-meta">Type: Single-Correct MCQ | Difficulty: Medium</div>
+    <p>If \(A\) is an idempotent matrix (\(A^2 = A\)) of order \(n \times n\), then \((I_n - A)^3 + A\) simplifies to:</p>
+    <ul class="options-list">
+      <li>(A) \(O\)</li>
+      <li>(B) \(2A\)</li>
+      <li>(C) \(I_n\)</li>
+      <li>(D) \(I_n - A\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">Answer: (C) \(I_n\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <p><strong>Solution:</strong> Since \(I_n\) and \(A\) commute and \(A^2 = A\):</p>
+      \[ (I_n - A)^2 = I_n - 2A + A^2 = I_n - 2A + A = I_n - A \]
+      <p>Multiplying by \((I_n - A)\) again gives \((I_n - A)^3 = (I_n - A)^2 = I_n - A\). Therefore, \((I_n - A)^3 + A = (I_n - A) + A = I_n\).</p>
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="hindi" data-syllabus-items="1,2">
+    <span class="lang-tag lang-tag-hi">हिन्दी — अभ्यास प्रश्न 11</span>
+    <div class="q-meta">प्रकार: एकल-सही बहुविकल्पीय | कठिनाई: मध्यम</div>
+    <p>यदि \(A\) कोटि \(n \times n\) का एक वर्गसम आव्यूह (\(A^2 = A\)) है, तो \((I_n - A)^3 + A\) सरल होकर किसके बराबर होता है?</p>
+    <ul class="options-list">
+      <li>(A) \(O\)</li>
+      <li>(B) \(2A\)</li>
+      <li>(C) \(I_n\)</li>
+      <li>(D) \(I_n - A\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">उत्तर: (C) \(I_n\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <p><strong>हल:</strong> चूँकि \(I_n\) और \(A\) क्रमविनिमेय हैं तथा \(A^2 = A\) है:</p>
+      \[ (I_n - A)^2 = I_n - 2A + A^2 = I_n - 2A + A = I_n - A \]
+      <p>पुनः \((I_n - A)\) से गुणा करने पर \((I_n - A)^3 = (I_n - A)^2 = I_n - A\) प्राप्त होता है। अतः \((I_n - A)^3 + A = (I_n - A) + A = I_n\)।</p>
+    </div>
+  </article>
+
+  <!-- Q12 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-tag lang-tag-en">English — Practice Question 12</span>
+    <div class="q-meta">Type: Single-Correct MCQ | Difficulty: Hard</div>
+    <p>Let \(R(\theta) = \begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix}\). If \(R(\pi/6)\,R(\pi/3)\,R(\pi/4) = \begin{bmatrix} a & b \\ c & d \end{bmatrix}\), then \(a + c\) equals:</p>
+    <ul class="options-list">
+      <li>(A) \(0\)</li>
+      <li>(B) \(\sqrt{2}\)</li>
+      <li>(C) \(-\sqrt{2}\)</li>
+      <li>(D) \(1\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">Answer: (A) \(0\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <p><strong>Solution:</strong> First verify the product law for \(R(\alpha)R(\beta)\):</p>
+      \[ R(\alpha)R(\beta) = \begin{bmatrix} \cos\alpha\cos\beta - \sin\alpha\sin\beta & -(\sin\alpha\cos\beta + \cos\alpha\sin\beta) \\ \sin\alpha\cos\beta + \cos\alpha\sin\beta & \cos\alpha\cos\beta - \sin\alpha\sin\beta \end{bmatrix} = R(\alpha + \beta) \]
+      <p>Applying this twice: \(R(\pi/6)R(\pi/3)R(\pi/4) = R\left(\frac{\pi}{6} + \frac{\pi}{3} + \frac{\pi}{4}\right) = R\left(\frac{3\pi}{4}\right)\). Thus \(a = \cos(3\pi/4) = -\frac{1}{\sqrt{2}}\) and \(c = \sin(3\pi/4) = \frac{1}{\sqrt{2}}\), giving \(a + c = 0\).</p>
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="hindi" data-syllabus-items="2">
+    <span class="lang-tag lang-tag-hi">हिन्दी — अभ्यास प्रश्न 12</span>
+    <div class="q-meta">प्रकार: एकल-सही बहुविकल्पीय | कठिनाई: कठिन</div>
+    <p>मान लीजिए \(R(\theta) = \begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix}\) है। यदि \(R(\pi/6)\,R(\pi/3)\,R(\pi/4) = \begin{bmatrix} a & b \\ c & d \end{bmatrix}\) हो, तो \(a + c\) का मान है:</p>
+    <ul class="options-list">
+      <li>(A) \(0\)</li>
+      <li>(B) \(\sqrt{2}\)</li>
+      <li>(C) \(-\sqrt{2}\)</li>
+      <li>(D) \(1\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">उत्तर: (A) \(0\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <p><strong>हल:</strong> सर्वप्रथम \(R(\alpha)R(\beta)\) का गुणन नियम सत्यापित करते हैं:</p>
+      \[ R(\alpha)R(\beta) = \begin{bmatrix} \cos\alpha\cos\beta - \sin\alpha\sin\beta & -(\sin\alpha\cos\beta + \cos\alpha\sin\beta) \\ \sin\alpha\cos\beta + \cos\alpha\sin\beta & \cos\alpha\cos\beta - \sin\alpha\sin\beta \end{bmatrix} = R(\alpha + \beta) \]
+      <p>इसका दो बार प्रयोग करने पर: \(R(\pi/6)R(\pi/3)R(\pi/4) = R\left(\frac{\pi}{6} + \frac{\pi}{3} + \frac{\pi}{4}\right) = R\left(\frac{3\pi}{4}\right)\)। अतः \(a = \cos(3\pi/4) = -\frac{1}{\sqrt{2}}\) तथा \(c = \sin(3\pi/4) = \frac{1}{\sqrt{2}}\), जिससे \(a + c = 0\) प्राप्त होता है।</p>
+    </div>
+  </article>
+
+  <!-- Q13 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="1,2">
+    <span class="lang-tag lang-tag-en">English — Practice Question 13</span>
+    <div class="q-meta">Type: Numerical-Answer (Exact Integer) | Difficulty: Hard</div>
+    <p>Let \(A = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}\). How many matrices \(B = \begin{bmatrix} p & q \\ r & s \end{bmatrix}\) with entries \(p, q, r, s \in \{0, 1, 2\}\) satisfy both \(AB = BA\) and \(\mathrm{tr}(B) = 4\)?</p>
+    <div data-tutorial-part="answer" class="answer-box">Answer: \(3\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <p><strong>Solution:</strong> Compute \(AB\) and \(BA\):</p>
+      \[ AB = \begin{bmatrix} p+r & q+s \\ r & s \end{bmatrix}, \qquad BA = \begin{bmatrix} p & p+q \\ r & r+s \end{bmatrix} \]
+      <p>Equating \(AB = BA\) yields \(p + r = p \implies r = 0\) and \(q + s = p + q \implies s = p\). Since \(\mathrm{tr}(B) = p + s = 2p = 4\), we get \(p = s = 2\). Meanwhile, \(q\) can take any value in \(\{0, 1, 2\}\), giving \(3\) such matrices \(B\).</p>
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="hindi" data-syllabus-items="1,2">
+    <span class="lang-tag lang-tag-hi">हिन्दी — अभ्यास प्रश्न 13</span>
+    <div class="q-meta">प्रकार: संख्यात्मक-उत्तर (यथार्थ पूर्णांक) | कठिनाई: कठिन</div>
+    <p>मान लीजिए \(A = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}\) है। ऐसे कितने आव्यूह \(B = \begin{bmatrix} p & q \\ r & s \end{bmatrix}\) (जहाँ \(p, q, r, s \in \{0, 1, 2\}\)) हैं जो \(AB = BA\) तथा \(\mathrm{tr}(B) = 4\) दोनों को संतुष्ट करते हैं?</p>
+    <div data-tutorial-part="answer" class="answer-box">उत्तर: \(3\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <p><strong>हल:</strong> \(AB\) और \(BA\) ज्ञात करने पर:</p>
+      \[ AB = \begin{bmatrix} p+r & q+s \\ r & s \end{bmatrix}, \qquad BA = \begin{bmatrix} p & p+q \\ r & r+s \end{bmatrix} \]
+      <p>\(AB = BA\) रखने पर \(p + r = p \implies r = 0\) तथा \(q + s = p + q \implies s = p\) प्राप्त होता है। चूँकि \(\mathrm{tr}(B) = p + s = 2p = 4\), अतः \(p = s = 2\)। वहीं \(q\) का मान समुच्चय \(\{0, 1, 2\}\) में से कुछ भी हो सकता है, जिससे ऐसे \(3\) आव्यूह \(B\) प्राप्त होते हैं।</p>
+    </div>
+  </article>
+
+  <!-- Q14 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="1,2">
+    <span class="lang-tag lang-tag-en">English — Practice Question 14</span>
+    <div class="q-meta">Type: Single-Correct MCQ | Difficulty: Hard</div>
+    <p>Let \(A\) be a \(3 \times 3\) real matrix such that \(\mathrm{tr}(A^T A) = 0\). Which of the following statements must be true?</p>
+    <ul class="options-list">
+      <li>(A) \(A\) is a non-zero skew-symmetric matrix</li>
+      <li>(B) \(A\) is an orthogonal matrix</li>
+      <li>(C) \(A = I_3\)</li>
+      <li>(D) \(A\) is the zero matrix \(O_3\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">Answer: (D) \(A\) is the zero matrix \(O_3\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <p><strong>Solution:</strong> The \((i, i)\)-th entry of \(A^T A\) is \(\sum_{k=1}^{3} (A^T)_{ik} a_{ki} = \sum_{k=1}^{3} a_{ki}^2\). Summing over \(i = 1, 2, 3\) gives:</p>
+      \[ \mathrm{tr}(A^T A) = \sum_{i=1}^{3}\sum_{k=1}^{3} a_{ki}^2 = 0 \]
+      <p>Since each \(a_{ki}\) is real, \(a_{ki}^2 \ge 0\), so every entry \(a_{ki} = 0\). Hence \(A = O_3\).</p>
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="hindi" data-syllabus-items="1,2">
+    <span class="lang-tag lang-tag-hi">हिन्दी — अभ्यास प्रश्न 14</span>
+    <div class="q-meta">प्रकार: एकल-सही बहुविकल्पीय | कठिनाई: कठिन</div>
+    <p>मान लीजिए \(A\) एक \(3 \times 3\) वास्तविक आव्यूह है जिसके लिए \(\mathrm{tr}(A^T A) = 0\) है। निम्नलिखित में से कौन-सा कथन अवश्य सत्य होना चाहिए?</p>
+    <ul class="options-list">
+      <li>(A) \(A\) एक शून्येतर विषम सममित आव्यूह है</li>
+      <li>(B) \(A\) एक लांबिक आव्यूह है</li>
+      <li>(C) \(A = I_3\)</li>
+      <li>(D) \(A\) शून्य आव्यूह \(O_3\) है</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">उत्तर: (D) \(A\) शून्य आव्यूह \(O_3\) है</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <p><strong>हल:</strong> \(A^T A\) का \((i, i)\)-वाँ अवयव \(\sum_{k=1}^{3} (A^T)_{ik} a_{ki} = \sum_{k=1}^{3} a_{ki}^2\) है। \(i = 1, 2, 3\) पर योग करने पर:</p>
+      \[ \mathrm{tr}(A^T A) = \sum_{i=1}^{3}\sum_{k=1}^{3} a_{ki}^2 = 0 \]
+      <p>चूँकि प्रत्येक \(a_{ki}\) वास्तविक है, इसलिए \(a_{ki}^2 \ge 0\), अतः प्रत्येक अवयव \(a_{ki} = 0\) होगा। इसलिए \(A = O_3\) है।</p>
+    </div>
+  </article>
+
+  <!-- Q15 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-tag lang-tag-en">English — Practice Question 15</span>
+    <div class="q-meta">Type: Single-Correct MCQ | Difficulty: Hard</div>
+    <p>Let \(A\) and \(B\) be two \(n \times n\) matrices such that \(AB = B\) and \(BA = A\). Then \(A^2 + B^2\) is equal to:</p>
+    <ul class="options-list">
+      <li>(A) \(2AB\)</li>
+      <li>(B) \(A + B\)</li>
+      <li>(C) \(I_n\)</li>
+      <li>(D) \(A - B\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">Answer: (B) \(A + B\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <p><strong>Solution:</strong> Using associativity and the given relations \(AB = B\) and \(BA = A\):</p>
+      \[ A^2 = A(BA) = (AB)A = BA = A \]
+      \[ B^2 = B(AB) = (BA)B = AB = B \]
+      <p>Adding the two results gives \(A^2 + B^2 = A + B\).</p>
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="hindi" data-syllabus-items="2">
+    <span class="lang-tag lang-tag-hi">हिन्दी — अभ्यास प्रश्न 15</span>
+    <div class="q-meta">प्रकार: एकल-सही बहुविकल्पीय | कठिनाई: कठिन</div>
+    <p>मान लीजिए \(A\) और \(B\) दो \(n \times n\) आव्यूह हैं जिनके लिए \(AB = B\) तथा \(BA = A\) है। तब \(A^2 + B^2\) किसके बराबर होगा?</p>
+    <ul class="options-list">
+      <li>(A) \(2AB\)</li>
+      <li>(B) \(A + B\)</li>
+      <li>(C) \(I_n\)</li>
+      <li>(D) \(A - B\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">उत्तर: (B) \(A + B\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <p><strong>हल:</strong> साहचर्य नियम तथा दिए गए संबंधों \(AB = B\) और \(BA = A\) का उपयोग करने पर:</p>
+      \[ A^2 = A(BA) = (AB)A = BA = A \]
+      \[ B^2 = B(AB) = (BA)B = AB = B \]
+      <p>दोनों परिणामों को जोड़ने पर \(A^2 + B^2 = A + B\) प्राप्त होता है।</p>
+    </div>
+  </article>
+
+  <!-- SECTION 8: COMMON PITFALLS & REVISION RECAP -->
+  <h2>8. Common Pitfalls &amp; Revision Recap | सामान्य त्रुटियाँ और संक्षिप्त पुनरावृत्ति</h2>
+
+  <div class="lang-block" data-tutorial-language="english">
+    <span class="lang-tag lang-tag-en">English</span>
+    <h3>Common Pitfalls to Avoid in JEE Main</h3>
+    <ul>
+      <li><strong>Assuming \(AB = BA\):</strong> Never use \((A + B)^2 = A^2 + 2AB + B^2\) or \((A + B)(A - B) = A^2 - B^2\) unless you have verified that \(A\) and \(B\) commute.</li>
+      <li><strong>Forgetting Transpose Reversal:</strong> \((AB)^T = B^T A^T\), not \(A^T B^T\).</li>
+      <li><strong>Applying Zero-Product Property:</strong> \(AB = O\) does not imply \(A = O\) or \(B = O\), and \(AB = AC\) does not imply \(B = C\).</li>
+      <li><strong>Scalar vs. Matrix Addition:</strong> \(A + k\) is undefined; you must write \(A + kI_n\) when adding a scalar multiple of the identity matrix.</li>
+    </ul>
+    <h3>Concise Revision Recap</h3>
+    <ul>
+      <li>Order \(m \times n\): \(m\) rows, \(n\) columns, \(mn\) entries.</li>
+      <li>Trace: \(\mathrm{tr}(A) = \sum a_{ii}\); \(\mathrm{tr}(AB) = \mathrm{tr}(BA)\); \(\mathrm{tr}(A^T A) = \sum a_{ij}^2\).</li>
+      <li>Unique decomposition: \(A = \frac{1}{2}(A + A^T) + \frac{1}{2}(A - A^T)\) (symmetric + skew-symmetric).</li>
+      <li>Multiplication \((m \times n)(n \times p) \to (m \times p)\) via row-by-column dot products.</li>
+    </ul>
+  </div>
+
+  <div class="lang-block" data-tutorial-language="hindi">
+    <span class="lang-tag lang-tag-hi">हिन्दी</span>
+    <h3>JEE Main में बचने योग्य सामान्य त्रुटियाँ</h3>
+    <ul>
+      <li><strong>\(AB = BA\) मान लेना:</strong> जब तक यह सिद्ध न हो जाए कि \(A\) और \(B\) क्रमविनिमेय हैं, \((A + B)^2 = A^2 + 2AB + B^2\) या \((A + B)(A - B) = A^2 - B^2\) का प्रयोग न करें।</li>
+      <li><strong>परिवर्त का उत्क्रमण भूल जाना:</strong> \((AB)^T = B^T A^T\) होता है, न कि \(A^T B^T\)।</li>
+      <li><strong>शून्य-गुणनफल नियम लगाना:</strong> \(AB = O\) का अर्थ यह नहीं कि \(A = O\) या \(B = O\), और \(AB = AC\) का अर्थ \(B = C\) नहीं होता।</li>
+      <li><strong>अदिश बनाम आव्यूह योग:</strong> \(A + k\) अपरिभाषित है; तत्समक आव्यूह के अदिश गुणज को जोड़ते समय \(A + kI_n\) लिखना आवश्यक है।</li>
+    </ul>
+    <h3>संक्षिप्त पुनरावृत्ति</h3>
+    <ul>
+      <li>कोटि \(m \times n\): \(m\) पंक्तियाँ, \(n\) स्तंभ, \(mn\) अवयव।</li>
+      <li>अनुरेख: \(\mathrm{tr}(A) = \sum a_{ii}\); \(\mathrm{tr}(AB) = \mathrm{tr}(BA)\); \(\mathrm{tr}(A^T A) = \sum a_{ij}^2\)।</li>
+      <li>अद्वितीय अपघटन: \(A = \frac{1}{2}(A + A^T) + \frac{1}{2}(A - A^T)\) (सममित + विषम सममित)।</li>
+      <li>गुणन \((m \times n)(n \times p) \to (m \times p)\) पंक्ति-स्तंभ अदिश गुणनफल द्वारा होता है।</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 9: COVERAGE CHECKLIST -->
+  <h2>9. Syllabus Coverage Checklist | पाठ्यक्रम कवरेज जाँच सूची</h2>
+
+  <div class="lang-block" data-tutorial-language="english">
+    <span class="lang-tag lang-tag-en">English</span>
+    <table>
+      <thead>
+        <tr>
+          <th>Syllabus Concept</th>
+          <th>Teaching Section</th>
+          <th>Worked Examples</th>
+          <th>Practice Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Matrix definition, indexing, and order (Item 1)</td>
+          <td>Section 1 (Concept 1)</td>
+          <td>Example 1</td>
+          <td>Q1</td>
+        </tr>
+        <tr>
+          <td>Types of matrices and trace (Item 1)</td>
+          <td>Section 2 (Concept 2)</td>
+          <td>Example 1</td>
+          <td>Q2, Q5, Q7, Q14</td>
+        </tr>
+        <tr>
+          <td>Equality, transpose, symmetric/skew-symmetric, special types (Item 1)</td>
+          <td>Section 3 (Concept 3)</td>
+          <td>Examples 2, 3</td>
+          <td>Q2, Q4, Q7, Q9, Q11, Q14</td>
+        </tr>
+        <tr>
+          <td>Matrix addition, subtraction, and scalar multiplication (Item 2)</td>
+          <td>Section 4 (Concept 4)</td>
+          <td>Example 4</td>
+          <td>Q3, Q5</td>
+        </tr>
+        <tr>
+          <td>Matrix multiplication, non-commutativity, zero divisors, powers (Item 2)</td>
+          <td>Section 5 (Concept 5)</td>
+          <td>Examples 5, 6</td>
+          <td>Q6, Q8, Q9, Q10, Q11, Q12, Q13, Q14, Q15</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="lang-block" data-tutorial-language="hindi">
+    <span class="lang-tag lang-tag-hi">हिन्दी</span>
+    <table>
+      <thead>
+        <tr>
+          <th>पाठ्यक्रम अवधारणा</th>
+          <th>शिक्षण अनुभाग</th>
+          <th>हल किए गए उदाहरण</th>
+          <th>अभ्यास प्रश्न</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>आव्यूह की परिभाषा, संकेतन और कोटि (बिंदु 1)</td>
+          <td>अनुभाग 1 (अवधारणा 1)</td>
+          <td>उदाहरण 1</td>
+          <td>प्रश्न 1</td>
+        </tr>
+        <tr>
+          <td>आव्यूह के प्रकार और अनुरेख (बिंदु 1)</td>
+          <td>अनुभाग 2 (अवधारणा 2)</td>
+          <td>उदाहरण 1</td>
+          <td>प्रश्न 2, 5, 7, 14</td>
+        </tr>
+        <tr>
+          <td>समानता, परिवर्त, सममित/विषम सममित तथा विशेष प्रकार (बिंदु 1)</td>
+          <td>अनुभाग 3 (अवधारणा 3)</td>
+          <td>उदाहरण 2, 3</td>
+          <td>प्रश्न 2, 4, 7, 9, 11, 14</td>
+        </tr>
+        <tr>
+          <td>आव्यूह योग, व्यवकलन और अदिश गुणन (बिंदु 2)</td>
+          <td>अनुभाग 4 (अवधारणा 4)</td>
+          <td>उदाहरण 4</td>
+          <td>प्रश्न 3, 5</td>
+        </tr>
+        <tr>
+          <td>आव्यूह गुणन, अक्रमविनिमेयता, शून्य भाजक और घातें (बिंदु 2)</td>
+          <td>अनुभाग 5 (अवधारणा 5)</td>
+          <td>उदाहरण 5, 6</td>
+          <td>प्रश्न 6, 8, 9, 10, 11, 12, 13, 14, 15</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</body>
+</html>

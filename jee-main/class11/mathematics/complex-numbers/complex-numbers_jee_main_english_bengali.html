@@ -1,0 +1,1949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complex Numbers — JEE Main Tutorial (English &amp; Bengali)</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'svg']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #F8FAFC;
+      color: #1E293B;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", "Kohinoor Bangla", "Bangla Sangam MN", "Vrinda", "SolaimanLipi", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 20px 48px 20px;
+      background-color: #FFFFFF;
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 16px;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      line-height: 1.25;
+      color: #0F172A;
+      margin: 0 0 8px 0;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      color: #1E3A8A;
+      border-bottom: 2px solid #E2E8F0;
+      padding-bottom: 6px;
+      margin: 34px 0 16px 0;
+    }
+
+    h3 {
+      font-size: 1.18rem;
+      line-height: 1.35;
+      color: #0F172A;
+      margin: 22px 0 10px 0;
+    }
+
+    h4 {
+      font-size: 1.04rem;
+      line-height: 1.35;
+      color: #1E293B;
+      margin: 14px 0 6px 0;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+      overflow-wrap: break-word;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .lang-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .badge-en {
+      background-color: #DBEAFE;
+      color: #1E40AF;
+      border: 1px solid #93C5FD;
+    }
+
+    .badge-bn {
+      background-color: #CCFBF1;
+      color: #115E59;
+      border: 1px solid #5EEAD4;
+    }
+
+    .overview-box,
+    .concept-card,
+    .example-card,
+    .question-card,
+    .pitfall-card {
+      width: 100%;
+      max-width: 100%;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      background-color: #FFFFFF;
+    }
+
+    .overview-box {
+      background-color: #F8FAFC;
+      border-left: 4px solid #2563EB;
+    }
+
+    .concept-card.bn-block,
+    .example-card.bn-block,
+    .question-card.bn-block,
+    .pitfall-card.bn-block,
+    .overview-box.bn-block {
+      border-left: 4px solid #0D9488;
+      background-color: #F8FAFC;
+    }
+
+    .concept-card.en-block {
+      border-left: 4px solid #2563EB;
+    }
+
+    .example-card {
+      border-left: 4px solid #1D4ED8;
+      background-color: #FAFCFF;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .example-card.bn-block {
+      border-left: 4px solid #0F766E;
+      background-color: #F4FBF9;
+    }
+
+    .question-card {
+      border-left: 4px solid #334155;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .formula-box {
+      background-color: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      max-width: 100%;
+    }
+
+    .note-box {
+      background-color: #FEF3C7;
+      border: 1px solid #F59E0B;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      color: #78350F;
+    }
+
+    .answer-block {
+      background-color: #ECFDF5;
+      border: 1px solid #6EE7B7;
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin: 12px 0 10px 0;
+      color: #065F46;
+      font-weight: 600;
+    }
+
+    .solution-block {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-top: 8px;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 10px 0;
+    }
+
+    .options-list li {
+      padding: 4px 8px;
+      margin-bottom: 4px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 4px;
+    }
+
+    .diagram-wrap {
+      width: 100%;
+      max-width: 520px;
+      margin: 14px auto;
+      padding: 10px;
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      text-align: center;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .diagram-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+    }
+
+    .diagram-caption {
+      font-size: 0.88rem;
+      color: #475569;
+      margin-top: 6px;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+
+    th {
+      background-color: #E2E8F0;
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #F8FAFC;
+    }
+
+    .meta-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #475569;
+      background-color: #E2E8F0;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-left: 6px;
+    }
+
+    mjx-container {
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+
+    @page {
+      size: A4;
+      margin: 14mm;
+    }
+
+    @media print {
+      html, body {
+        background-color: #FFFFFF;
+        font-size: 11pt;
+        line-height: 1.5;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+
+      .overview-box,
+      .concept-card,
+      .example-card,
+      .question-card,
+      .pitfall-card,
+      .diagram-wrap {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+<div class="container">
+
+  <header class="doc-header">
+    <h1>Complex Numbers &amp; জটিল সংখ্যা</h1>
+    <p><strong>Exam Standard:</strong> JEE Main &nbsp;|&nbsp; <strong>Languages:</strong> English &amp; Bengali (বাংলা)</p>
+  </header>
+
+  <!-- OVERVIEW SECTION -->
+  <section>
+    <h2>1. Exam Context, Learning Objectives &amp; Prerequisites</h2>
+    <h2>১. পরীক্ষার প্রেক্ষাপট, শিক্ষণীয় বিষয় ও পূর্বজ্ঞান</h2>
+
+    <div class="overview-box en-block">
+      <span class="lang-badge badge-en">English</span>
+      <p><strong>Exam Context (JEE Main):</strong> Complex numbers form a foundational algebra and coordinate-geometry bridge in JEE Main. Questions frequently test algebraic manipulation with \(i\), equating real and imaginary parts, geometric interpretation on the Argand plane, modulus inequalities, and careful computation of the principal argument across all four quadrants.</p>
+      <p><strong>Learning Objectives:</strong> After completing this tutorial, you will be able to:</p>
+      <ul>
+        <li>Define complex numbers rigorously as ordered pairs \((a, b)\) of real numbers and express them in the standard form \(a + ib\).</li>
+        <li>Represent complex numbers as points and position vectors in the complex plane (Argand diagram).</li>
+        <li>Perform addition, subtraction, multiplication, division, and conjugation, and apply their algebraic and geometric properties.</li>
+        <li>Compute the modulus and principal argument (amplitude) of a complex number in any quadrant, and apply the triangle inequality and parallelogram identity.</li>
+      </ul>
+      <p><strong>Prerequisites:</strong> Real number arithmetic, basic two-dimensional Cartesian coordinate geometry, and standard trigonometric ratios and inverse tangent values.</p>
+    </div>
+
+    <div class="overview-box bn-block">
+      <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+      <p><strong>পরীক্ষার প্রেক্ষাপট (JEE Main):</strong> জটিল সংখ্যা JEE Main পরীক্ষার বীজগণিত ও স্থানাঙ্ক জ্যামিতির একটি মৌলিক সেতুবন্ধন। পরীক্ষায় সাধারণত \(i\)-এর বীজগাণিতিক প্রয়োগ, বাস্তব ও কাল্পনিক অংশের সমীকরণ, আর্গান্ড সমতলে জ্যামিতিক ব্যাখ্যা, মডিউলাস সংক্রান্ত অসমতা এবং চারটি পাদে মুখ্য আর্গুমেন্ট নির্ণয়ের ওপর প্রশ্ন আসে।</p>
+      <p><strong>শিক্ষণীয় বিষয়:</strong> এই টিউটোরিয়ালটি সম্পূর্ণ করার পর তুমি নিচের বিষয়গুলো পারবে:</p>
+      <ul>
+        <li>বাস্তব সংখ্যার ক্রমিত জোড় \((a, b)\) হিসেবে জটিল সংখ্যার সংজ্ঞা দেওয়া এবং তা \(a + ib\) আকারে প্রকাশ করা।</li>
+        <li>জটিল সমতলে (আর্গান্ড চিত্রে) জটিল সংখ্যাকে বিন্দু ও অবস্থান ভেক্টর হিসেবে উপস্থাপন করা।</li>
+        <li>জটিল সংখ্যার যোগ, বিয়োগ, গুণ, ভাগ ও অনুবন্ধী (conjugate) নির্ণয় এবং এদের বীজগাণিতিক ও জ্যামিতিক ধর্ম প্রয়োগ করা।</li>
+        <li>যেকোনো পাদে জটিল সংখ্যার মডিউলাস ও মুখ্য আর্গুমেন্ট (অ্যাম্প্লিচিউড) নির্ণয় করা এবং ত্রিভুজ অসমতা ও সামান্তরিক অভেদ ব্যবহার করা।</li>
+      </ul>
+      <p><strong>পূর্বজ্ঞান:</strong> বাস্তব সংখ্যার পাটিগণিত, প্রাথমিক দ্বিমাত্রিক কার্তেসীয় স্থানাঙ্ক জ্যামিতি এবং মৌলিক ত্রিকোণমিতিক অনুপাত ও বিপরীত ট্যানজেন্টের মান।</p>
+    </div>
+  </section>
+
+  <!-- CONCEPTS SECTION -->
+  <section>
+    <h2>2. Core Concepts &amp; Principles</h2>
+    <h2>২. মূল ধারণা ও তত্ত্ব</h2>
+
+    <!-- CONCEPT 1: EN -->
+    <article class="concept-card en-block" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-badge badge-en">English</span>
+      <h3>2.1 Complex Numbers as Ordered Pairs and Standard Form \(a + ib\)</h3>
+      <p>In the set of real numbers \(\mathbb{R}\), the equation \(x^2 + 1 = 0\) has no solution because \(x^2 \ge 0\) for all \(x \in \mathbb{R}\). To extend the number system so that every polynomial equation has roots, we construct the set of <strong>complex numbers</strong> \(\mathbb{C}\).</p>
+      <p><strong>Ordered Pair Definition:</strong> A complex number \(z\) is formally defined as an ordered pair \((a, b)\) of real numbers \(a, b \in \mathbb{R}\), equipped with two operations:</p>
+      <div class="formula-box">
+        \[
+          (a, b) + (c, d) = (a + c,\; b + d)
+        \]
+        \[
+          (a, b) \cdot (c, d) = (ac - bd,\; ad + bc)
+        \]
+      </div>
+      <p>Notice that ordered pairs of the form \((a, 0)\) behave identically to real numbers under both addition and multiplication: \((a, 0) + (c, 0) = (a + c, 0)\) and \((a, 0) \cdot (c, 0) = (ac, 0)\). Thus, we identify \((a, 0)\) with the real number \(a\).</p>
+      <p><strong>The Imaginary Unit \(i\) and Standard Form:</strong> Define \(i = (0, 1)\). Using the multiplication rule:</p>
+      <div class="formula-box">
+        \[
+          i^2 = (0, 1) \cdot (0, 1) = (0 \cdot 0 - 1 \cdot 1,\; 0 \cdot 1 + 1 \cdot 0) = (-1, 0) = -1
+        \]
+      </div>
+      <p>Now any ordered pair \((a, b)\) can be written uniquely in the standard (Cartesian) form:</p>
+      <div class="formula-box">
+        \[
+          z = (a, b) = (a, 0) + (0, 1)(b, 0) = a + ib
+        \]
+      </div>
+      <ul>
+        <li><strong>Real part:</strong> \(\mathrm{Re}(z) = a\) (a real number).</li>
+        <li><strong>Imaginary part:</strong> \(\mathrm{Im}(z) = b\) (a real number; note that \(\mathrm{Im}(z)\) does <em>not</em> include \(i\)).</li>
+        <li>If \(b = 0\), \(z = a\) is <strong>purely real</strong>. If \(a = 0\) and \(b \neq 0\), \(z = ib\) is <strong>purely imaginary</strong>. The number \(0 = 0 + 0i\) is both purely real and \(0\).</li>
+      </ul>
+      <p><strong>Integral Powers of \(i\):</strong> Since \(i^2 = -1\), \(i^3 = -i\), and \(i^4 = 1\), the powers of \(i\) repeat with period \(4\). For any integer \(k\):</p>
+      <div class="formula-box">
+        \[
+          i^{4k} = 1, \qquad i^{4k+1} = i, \qquad i^{4k+2} = -1, \qquad i^{4k+3} = -i
+        \]
+        \[
+          i^n + i^{n+1} + i^{n+2} + i^{n+3} = 0 \quad (n \in \mathbb{Z})
+        \]
+      </div>
+      <p><strong>Equality of Complex Numbers:</strong> Two complex numbers are equal if and only if their real parts are equal and their imaginary parts are equal:</p>
+      <div class="formula-box">
+        <p style="text-align: center; margin: 0;">\(a + ib = c + id \iff a = c\) and \(b = d \quad (a, b, c, d \in \mathbb{R})\)</p>
+      </div>
+      <p>Wait—we must keep in mind that inequalities such as \(z_1 &lt; z_2\) or \(z_1 &gt; z_2\) are <strong>not defined</strong> for non-real complex numbers; only equality (\(=\)) and inequality (\(\neq\)), or inequalities between real quantities like \(|z_1| &lt; |z_2|\), are valid.</p>
+      <div class="note-box">
+        <strong>Crucial Misconception Alert:</strong> The identity \(\sqrt{a}\sqrt{b} = \sqrt{ab}\) holds only when at least one of \(a, b\) is non-negative. When both \(a &lt; 0\) and \(b &lt; 0\), \(\sqrt{a}\sqrt{b} = -\sqrt{ab}\). For example, \(\sqrt{-4}\sqrt{-9} = (2i)(3i) = 6i^2 = -6\), whereas \(\sqrt{(-4)(-9)} = \sqrt{36} = +6\).
+      </div>
+    </article>
+
+    <!-- CONCEPT 1: BN -->
+    <article class="concept-card bn-block" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="bengali" data-syllabus-items="1">
+      <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+      <h3>২.১ বাস্তব সংখ্যার ক্রমিত জোড় ও \(a + ib\) আকারে জটিল সংখ্যা</h3>
+      <p>বাস্তব সংখ্যার সেট \(\mathbb{R}\)-এ \(x^2 + 1 = 0\) সমীকরণের কোনো সমাধান নেই, কারণ সকল \(x \in \mathbb{R}\)-এর জন্য \(x^2 \ge 0\)। প্রতিটি বহুপদী সমীকরণের বীজ পাওয়ার জন্য সংখ্যা পদ্ধতিকে প্রসারিত করে <strong>জটিল সংখ্যার</strong> সেট \(\mathbb{C}\) গঠন করা হয়।</p>
+      <p><strong>ক্রমিত জোড়ের সংজ্ঞা:</strong> একটি জটিল সংখ্যা \(z\)-কে বাস্তব সংখ্যার একটি ক্রমিত জোড় \((a, b)\) (যেখানে \(a, b \in \mathbb{R}\)) হিসেবে সংজ্ঞায়িত করা হয়, যার ওপর নিচের দুটি প্রক্রিয়া প্রযোজ্য:</p>
+      <div class="formula-box">
+        \[
+          (a, b) + (c, d) = (a + c,\; b + d)
+        \]
+        \[
+          (a, b) \cdot (c, d) = (ac - bd,\; ad + bc)
+        \]
+      </div>
+      <p>লক্ষ্য করো, \((a, 0)\) আকারের ক্রমিত জোড়গুলো যোগ ও গুণ উভয় ক্ষেত্রেই বাস্তব সংখ্যার মতো আচরণ করে: \((a, 0) + (c, 0) = (a + c, 0)\) এবং \((a, 0) \cdot (c, 0) = (ac, 0)\)। তাই \((a, 0)\)-কে বাস্তব সংখ্যা \(a\) হিসেবে ধরা হয়।</p>
+      <p><strong>কাল্পনিক একক \(i\) ও আদর্শ আকার:</strong> ধরা যাক \(i = (0, 1)\)। গুণের নিয়ম অনুযায়ী:</p>
+      <div class="formula-box">
+        \[
+          i^2 = (0, 1) \cdot (0, 1) = (0 \cdot 0 - 1 \cdot 1,\; 0 \cdot 1 + 1 \cdot 0) = (-1, 0) = -1
+        \]
+      </div>
+      <p>এখন যেকোনো ক্রমিত জোড় \((a, b)\)-কে অনন্যভাবে আদর্শ (কার্তেসীয়) আকারে লেখা যায়:</p>
+      <div class="formula-box">
+        \[
+          z = (a, b) = (a, 0) + (0, 1)(b, 0) = a + ib
+        \]
+      </div>
+      <ul>
+        <li><strong>বাস্তব অংশ:</strong> \(\mathrm{Re}(z) = a\) (একটি বাস্তব সংখ্যা)।</li>
+        <li><strong>কাল্পনিক অংশ:</strong> \(\mathrm{Im}(z) = b\) (একটি বাস্তব সংখ্যা; লক্ষ্য রাখো \(\mathrm{Im}(z)\)-এর মধ্যে \(i\) অন্তর্ভুক্ত থাকে <em>না</em>)।</li>
+        <li>যদি \(b = 0\) হয়, তবে \(z = a\) একটি <strong>বিশুদ্ধ বাস্তব</strong> সংখ্যা। যদি \(a = 0\) এবং \(b \neq 0\) হয়, তবে \(z = ib\) একটি <strong>বিশুদ্ধ কাল্পনিক</strong> সংখ্যা।</li>
+      </ul>
+      <p><strong>\(i\)-এর পূর্ণসাংখ্যিক ঘাত:</strong> যেহেতু \(i^2 = -1\), \(i^3 = -i\) এবং \(i^4 = 1\), তাই \(i\)-এর ঘাত \(4\) পর্যায়ে পুনরাবৃত্ত হয়। যেকোনো পূর্ণসংখ্যা \(k\)-এর জন্য:</p>
+      <div class="formula-box">
+        \[
+          i^{4k} = 1, \qquad i^{4k+1} = i, \qquad i^{4k+2} = -1, \qquad i^{4k+3} = -i
+        \]
+        \[
+          i^n + i^{n+1} + i^{n+2} + i^{n+3} = 0 \quad (n \in \mathbb{Z})
+        \]
+      </div>
+      <p><strong>দুটি জটিল সংখ্যার সমতা:</strong> দুটি জটিল সংখ্যা সমান হবে যদি এবং কেবল যদি তাদের বাস্তব অংশ দুটি সমান হয় এবং কাল্পনিক অংশ দুটি সমান হয়:</p>
+      <div class="formula-box">
+        <p style="text-align: center; margin: 0;">\(a + ib = c + id \iff a = c\) এবং \(b = d \quad (a, b, c, d \in \mathbb{R})\)</p>
+      </div>
+      <p>মনে রাখবে, অবাস্তব জটিল সংখ্যার জন্য \(z_1 &lt; z_2\) বা \(z_1 &gt; z_2\) ধরনের ক্রম-অসমতা <strong>সংজ্ঞায়িত নয়</strong>; কেবল সমতা (\(=\)), অসমতা (\(\neq\)), অথবা \(|z_1| &lt; |z_2|\)-এর মতো বাস্তব রাশিগুলোর মধ্যে অসমতা বৈধ।</p>
+      <div class="note-box">
+        <strong>গুরুত্বপূর্ণ ভ্রান্তি সতর্কতা:</strong> \(\sqrt{a}\sqrt{b} = \sqrt{ab}\) অভেদটি কেবল তখনই সত্য যখন \(a, b\)-এর অন্তত একটি অঋণাত্মক হয়। যখন উভয়ই \(a &lt; 0\) এবং \(b &lt; 0\) হয়, তখন \(\sqrt{a}\sqrt{b} = -\sqrt{ab}\)। উদাহরণস্বরূপ, \(\sqrt{-4}\sqrt{-9} = (2i)(3i) = 6i^2 = -6\), কিন্তু \(\sqrt{(-4)(-9)} = \sqrt{36} = +6\)।
+      </div>
+    </article>
+
+    <!-- CONCEPT 2: EN -->
+    <article class="concept-card en-block" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-badge badge-en">English</span>
+      <h3>2.2 Representation in the Complex Plane and the Argand Diagram</h3>
+      <p>Because every complex number \(z = a + ib\) corresponds uniquely to an ordered pair of real numbers \((a, b) \in \mathbb{R}^2\), we can represent \(z\) geometrically as a point \(P(a, b)\) in a two-dimensional rectangular coordinate plane. This plane is called the <strong>complex plane</strong> or the <strong>Argand plane</strong>, and the resulting geometric plot is the <strong>Argand diagram</strong>.</p>
+      <ul>
+        <li>The horizontal axis (\(x\)-axis) represents purely real numbers \((a, 0)\) and is called the <strong>real axis</strong>.</li>
+        <li>The vertical axis (\(y\)-axis) represents purely imaginary numbers \((0, b)\) (along with the origin \(0\)) and is called the <strong>imaginary axis</strong>.</li>
+        <li>Every complex number \(z = a + ib\) can also be viewed as the <strong>position vector</strong> \(\vec{OP}\) drawn from the origin \(O(0, 0)\) to the point \(P(a, b)\).</li>
+      </ul>
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 460 300" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Argand diagram showing complex number P(a, b), its conjugate, modulus r, and argument theta">
+          <rect x="0" y="0" width="460" height="300" fill="#F8FAFC"/>
+          <!-- Grid lines -->
+          <line x1="40" y1="150" x2="420" y2="150" stroke="#1E293B" stroke-width="2"/>
+          <line x1="200" y1="20" x2="200" y2="280" stroke="#1E293B" stroke-width="2"/>
+          <!-- Axis arrows -->
+          <polygon points="420,150 410,145 410,155" fill="#1E293B"/>
+          <polygon points="200,20 195,30 205,30" fill="#1E293B"/>
+          <!-- Axis labels -->
+          <text x="355" y="140" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">Real Axis</text>
+          <text x="210" y="34" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">Imaginary Axis</text>
+          <text x="182" y="166" font-family="sans-serif" font-size="13" fill="#1E293B">O</text>
+          <!-- Projection dashed lines -->
+          <line x1="330" y1="65" x2="330" y2="150" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5,4"/>
+          <line x1="200" y1="65" x2="330" y2="65" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5,4"/>
+          <line x1="330" y1="150" x2="330" y2="235" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5,4"/>
+          <!-- Vector OP -->
+          <line x1="200" y1="150" x2="330" y2="65" stroke="#2563EB" stroke-width="2.5"/>
+          <circle cx="330" cy="65" r="4.5" fill="#2563EB"/>
+          <!-- Conjugate vector OP' -->
+          <line x1="200" y1="150" x2="330" y2="235" stroke="#0D9488" stroke-width="2" stroke-dasharray="6,3"/>
+          <circle cx="330" cy="235" r="4.5" fill="#0D9488"/>
+          <!-- Angle arc -->
+          <path d="M 240 150 A 40 40 0 0 0 233 128" fill="none" stroke="#2563EB" stroke-width="2"/>
+          <!-- Labels -->
+          <text x="338" y="60" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">P(a, b) : z = a + ib</text>
+          <text x="338" y="242" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">P'(a, −b) : z̄ = a − ib</text>
+          <text x="255" y="100" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">r = |z|</text>
+          <text x="246" y="141" font-family="sans-serif" font-size="13" fill="#2563EB">θ</text>
+          <text x="326" y="166" font-family="sans-serif" font-size="12" fill="#1E293B">a</text>
+          <text x="184" y="69" font-family="sans-serif" font-size="12" fill="#1E293B">b</text>
+          <text x="178" y="239" font-family="sans-serif" font-size="12" fill="#1E293B">−b</text>
+        </svg>
+        <div class="diagram-caption">Figure 1: Argand diagram showing \(z = a + ib\), its reflection \(\bar{z} = a - ib\) across the real axis, modulus \(r\), and angle \(\theta\).</div>
+      </div>
+      <p><strong>Key Geometric Interpretations on the Argand Plane:</strong></p>
+      <ul>
+        <li><strong>Conjugate \(\bar{z} = a - ib\):</strong> The reflection of \(P(a, b)\) across the real axis.</li>
+        <li><strong>Additive Inverse \(-z = -a - ib\):</strong> The reflection of \(P(a, b)\) through the origin \(O\).</li>
+        <li><strong>Multiplication by \(i\):</strong> Since \(i(a + ib) = -b + ia\), multiplying a complex number \(z\) by \(i\) rotates its position vector \(\vec{OP}\) anticlockwise by \(90°\) (\(\pi/2\) radians) about the origin without changing its length.</li>
+        <li><strong>Distance between two points:</strong> The Euclidean distance between \(z_1 = a_1 + ib_1\) and \(z_2 = a_2 + ib_2\) is \(|z_1 - z_2| = \sqrt{(a_1 - a_2)^2 + (b_1 - b_2)^2}\).</li>
+      </ul>
+    </article>
+
+    <!-- CONCEPT 2: BN -->
+    <article class="concept-card bn-block" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="bengali" data-syllabus-items="2">
+      <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+      <h3>২.২ জটিল সমতলে উপস্থাপন ও আর্গান্ড চিত্র</h3>
+      <p>যেহেতু প্রতিটি জটিল সংখ্যা \(z = a + ib\) অনন্যভাবে বাস্তব সংখ্যার একটি ক্রমিত জোড় \((a, b) \in \mathbb{R}^2\)-এর সাথে সম্পর্কিত, তাই \(z\)-কে দ্বিমাত্রিক কার্তেসীয় স্থানাঙ্ক সমতলে একটি বিন্দু \(P(a, b)\) হিসেবে জ্যামিতিকভাবে প্রকাশ করা যায়। এই সমতলকে <strong>জটিল সমতল</strong> বা <strong>আর্গান্ড সমতল</strong> এবং অঙ্কিত চিত্রকে <strong>আর্গান্ড চিত্র</strong> বলা হয়।</p>
+      <ul>
+        <li>অনুভূমিক অক্ষ (\(x\)-অক্ষ) বিশুদ্ধ বাস্তব সংখ্যা \((a, 0)\) নির্দেশ করে এবং একে <strong>বাস্তব অক্ষ</strong> বলা হয়।</li>
+        <li>উল্লম্ব অক্ষ (\(y\)-অক্ষ) বিশুদ্ধ কাল্পনিক সংখ্যা \((0, b)\) (এবং মূলবিন্দু \(0\)) নির্দেশ করে এবং একে <strong>কাল্পনিক অক্ষ</strong> বলা হয়।</li>
+        <li>প্রতিটি জটিল সংখ্যা \(z = a + ib\)-কে মূলবিন্দু \(O(0, 0)\) থেকে \(P(a, b)\) বিন্দুগামী <strong>অবস্থান ভেক্টর</strong> \(\vec{OP}\) হিসেবেও দেখা যায়।</li>
+      </ul>
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 460 300" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="আর্গান্ড চিত্রে জটিল সংখ্যা P(a, b), অনুবন্ধী, মডিউলাস r ও কোণ θ">
+          <rect x="0" y="0" width="460" height="300" fill="#F8FAFC"/>
+          <line x1="40" y1="150" x2="420" y2="150" stroke="#1E293B" stroke-width="2"/>
+          <line x1="200" y1="20" x2="200" y2="280" stroke="#1E293B" stroke-width="2"/>
+          <polygon points="420,150 410,145 410,155" fill="#1E293B"/>
+          <polygon points="200,20 195,30 205,30" fill="#1E293B"/>
+          <text x="345" y="140" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">বাস্তব অক্ষ</text>
+          <text x="210" y="34" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">কাল্পনিক অক্ষ</text>
+          <text x="182" y="166" font-family="sans-serif" font-size="13" fill="#1E293B">O</text>
+          <line x1="330" y1="65" x2="330" y2="150" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5,4"/>
+          <line x1="200" y1="65" x2="330" y2="65" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5,4"/>
+          <line x1="330" y1="150" x2="330" y2="235" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5,4"/>
+          <line x1="200" y1="150" x2="330" y2="65" stroke="#2563EB" stroke-width="2.5"/>
+          <circle cx="330" cy="65" r="4.5" fill="#2563EB"/>
+          <line x1="200" y1="150" x2="330" y2="235" stroke="#0D9488" stroke-width="2" stroke-dasharray="6,3"/>
+          <circle cx="330" cy="235" r="4.5" fill="#0D9488"/>
+          <path d="M 240 150 A 40 40 0 0 0 233 128" fill="none" stroke="#2563EB" stroke-width="2"/>
+          <text x="338" y="60" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">P(a, b) : z = a + ib</text>
+          <text x="338" y="242" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">P'(a, −b) : z̄ = a − ib</text>
+          <text x="255" y="100" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">r = |z|</text>
+          <text x="246" y="141" font-family="sans-serif" font-size="13" fill="#2563EB">θ</text>
+          <text x="326" y="166" font-family="sans-serif" font-size="12" fill="#1E293B">a</text>
+          <text x="184" y="69" font-family="sans-serif" font-size="12" fill="#1E293B">b</text>
+          <text x="178" y="239" font-family="sans-serif" font-size="12" fill="#1E293B">−b</text>
+        </svg>
+        <div class="diagram-caption">চিত্র ১: আর্গান্ড চিত্রে \(z = a + ib\), বাস্তব অক্ষের সাপেক্ষে এর প্রতিবিম্ব \(\bar{z} = a - ib\), মডিউলাস \(r\) এবং কোণ \(\theta\)।</div>
+      </div>
+      <p><strong>আর্গান্ড সমতলে গুরুত্বপূর্ণ জ্যামিতিক ব্যাখ্যা:</strong></p>
+      <ul>
+        <li><strong>অনুবন্ধী \(\bar{z} = a - ib\):</strong> বাস্তব অক্ষের সাপেক্ষে \(P(a, b)\) বিন্দুর প্রতিবিম্ব।</li>
+        <li><strong>যোগাত্মক বিপরীত \(-z = -a - ib\):</strong> মূলবিন্দু \(O\)-এর সাপেক্ষে \(P(a, b)\) বিন্দুর প্রতিবিম্ব।</li>
+        <li><strong>\(i\) দ্বারা গুণ:</strong> যেহেতু \(i(a + ib) = -b + ia\), তাই কোনো জটিল সংখ্যা \(z\)-কে \(i\) দ্বারা গুণ করলে এর অবস্থান ভেক্টর \(\vec{OP}\)-এর দৈর্ঘ্য অপরিবর্তিত রেখে মূলবিন্দুর সাপেক্ষে ঘড়ির কাঁটার বিপরীত দিকে \(90°\) (\(\pi/2\) রেডিয়ান) কোণে ঘোরানো হয়।</li>
+        <li><strong>দুটি বিন্দুর মধ্যবর্তী দূরত্ব:</strong> \(z_1 = a_1 + ib_1\) এবং \(z_2 = a_2 + ib_2\) বিন্দু দুটির মধ্যবর্তী ইউক্লিডীয় দূরত্ব হলো \(|z_1 - z_2| = \sqrt{(a_1 - a_2)^2 + (b_1 - b_2)^2}\)।</li>
+      </ul>
+    </article>
+
+    <!-- CONCEPT 3: EN -->
+    <article class="concept-card en-block" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="lang-badge badge-en">English</span>
+      <h3>2.3 Algebraic Operations on Complex Numbers</h3>
+      <p>Let \(z_1 = a + ib\) and \(z_2 = c + id\), where \(a, b, c, d \in \mathbb{R}\). All standard field axioms (closure, commutativity, associativity, distributivity) hold in \(\mathbb{C}\).</p>
+      <ul>
+        <li><strong>Addition:</strong> \(z_1 + z_2 = (a + c) + i(b + d)\). Geometrically, this corresponds to the parallelogram law of vector addition on the Argand plane.</li>
+        <li><strong>Subtraction:</strong> \(z_1 - z_2 = (a - c) + i(b - d)\).</li>
+        <li><strong>Multiplication:</strong> Expanding as binomials and substituting \(i^2 = -1\):
+          <div class="formula-box">
+            \[
+              z_1 z_2 = (a + ib)(c + id) = (ac - bd) + i(ad + bc)
+            \]
+          </div>
+        </li>
+        <li><strong>Additive Identity and Inverse:</strong> The additive identity is \(0 = 0 + 0i\). The additive inverse of \(z = a + ib\) is \(-z = -a - ib\).</li>
+        <li><strong>Multiplicative Identity and Inverse:</strong> The multiplicative identity is \(1 = 1 + 0i\). For any non-zero \(z = a + ib \neq 0\), its multiplicative inverse \(z^{-1} = \frac{1}{z}\) is obtained by multiplying numerator and denominator by the conjugate \(\bar{z} = a - ib\):
+          <div class="formula-box">
+            \[
+              z^{-1} = \frac{1}{a + ib} = \frac{a - ib}{a^2 + b^2} = \frac{\bar{z}}{|z|^2} \quad (z \neq 0)
+            \]
+          </div>
+        </li>
+        <li><strong>Division:</strong> For \(z_2 = c + id \neq 0\):
+          <div class="formula-box">
+            \[
+              \frac{z_1}{z_2} = \frac{(a + ib)(c - id)}{c^2 + d^2} = \frac{ac + bd}{c^2 + d^2} + i\frac{bc - ad}{c^2 + d^2}
+            \]
+          </div>
+        </li>
+      </ul>
+      <p><strong>Complex Conjugate and Its Properties:</strong> The conjugate of \(z = a + ib\) is \(\bar{z} = a - ib\). Key identities used constantly in JEE Main problems are:</p>
+      <div class="formula-box">
+        \[
+          \mathrm{Re}(z) = \frac{z + \bar{z}}{2}, \qquad \mathrm{Im}(z) = \frac{z - \bar{z}}{2i}, \qquad z\bar{z} = a^2 + b^2 = |z|^2
+        \]
+        \[
+          \overline{z_1 \pm z_2} = \bar{z}_1 \pm \bar{z}_2, \qquad \overline{z_1 z_2} = \bar{z}_1 \bar{z}_2, \qquad \overline{\left(\frac{z_1}{z_2}\right)} = \frac{\bar{z}_1}{\bar{z}_2} \;(z_2 \neq 0), \qquad \overline{(\bar{z})} = z
+        \]
+      </div>
+      <ul>
+        <li>\(z\) is purely real \(\iff z = \bar{z}\).</li>
+        <li>\(z\) is purely imaginary \(\iff z = -\bar{z}\) and \(z \neq 0\) (note that \(z = 0\) also satisfies \(z = -\bar{z}\)).</li>
+      </ul>
+    </article>
+
+    <!-- CONCEPT 3: BN -->
+    <article class="concept-card bn-block" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="bengali" data-syllabus-items="3">
+      <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+      <h3>২.৩ জটিল সংখ্যার ওপর বীজগাণিতিক প্রক্রিয়া</h3>
+      <p>ধরা যাক \(z_1 = a + ib\) এবং \(z_2 = c + id\), যেখানে \(a, b, c, d \in \mathbb{R}\)। বাস্তব সংখ্যার মতো \(\mathbb{C}\)-তেও আবদ্ধতা, বিনিময়, সংযোগ ও বণ্টন নিয়ম প্রযোজ্য।</p>
+      <ul>
+        <li><strong>যোগ:</strong> \(z_1 + z_2 = (a + c) + i(b + d)\)। জ্যামিতিকভাবে এটি আর্গান্ড সমতলে ভেক্টর যোগের সামান্তরিক সূত্র নির্দেশ করে।</li>
+        <li><strong>বিয়োগ:</strong> \(z_1 - z_2 = (a - c) + i(b - d)\)।</li>
+        <li><strong>গুণ:</strong> দ্বিপদী রাশির মতো গুণ করে \(i^2 = -1\) বসালে:
+          <div class="formula-box">
+            \[
+              z_1 z_2 = (a + ib)(c + id) = (ac - bd) + i(ad + bc)
+            \]
+          </div>
+        </li>
+        <li><strong>যোগাত্মক অভেদ ও বিপরীত:</strong> যোগাত্মক অভেদ হলো \(0 = 0 + 0i\) এবং \(z = a + ib\)-এর যোগাত্মক বিপরীত হলো \(-z = -a - ib\)।</li>
+        <li><strong>গুণাত্মক অভেদ ও বিপরীত:</strong> গুণাত্মক অভেদ হলো \(1 = 1 + 0i\)। যেকোনো অশূন্য জটিল সংখ্যা \(z = a + ib \neq 0\)-এর গুণাত্মক বিপরীত \(z^{-1} = \frac{1}{z}\) নির্ণয় করতে লব ও হরকে অনুবন্ধী \(\bar{z} = a - ib\) দ্বারা গুণ করা হয়:
+          <div class="formula-box">
+            \[
+              z^{-1} = \frac{1}{a + ib} = \frac{a - ib}{a^2 + b^2} = \frac{\bar{z}}{|z|^2} \quad (z \neq 0)
+            \]
+          </div>
+        </li>
+        <li><strong>ভাগ:</strong> \(z_2 = c + id \neq 0\)-এর জন্য:
+          <div class="formula-box">
+            \[
+              \frac{z_1}{z_2} = \frac{(a + ib)(c - id)}{c^2 + d^2} = \frac{ac + bd}{c^2 + d^2} + i\frac{bc - ad}{c^2 + d^2}
+            \]
+          </div>
+        </li>
+      </ul>
+      <p><strong>অনুবন্ধী জটিল সংখ্যা ও তার ধর্মাবলি:</strong> \(z = a + ib\)-এর অনুবন্ধী হলো \(\bar{z} = a - ib\)। JEE Main-এর প্রশ্নে নিয়মিত ব্যবহৃত মূল অভেদগুলো হলো:</p>
+      <div class="formula-box">
+        \[
+          \mathrm{Re}(z) = \frac{z + \bar{z}}{2}, \qquad \mathrm{Im}(z) = \frac{z - \bar{z}}{2i}, \qquad z\bar{z} = a^2 + b^2 = |z|^2
+        \]
+        \[
+          \overline{z_1 \pm z_2} = \bar{z}_1 \pm \bar{z}_2, \qquad \overline{z_1 z_2} = \bar{z}_1 \bar{z}_2, \qquad \overline{\left(\frac{z_1}{z_2}\right)} = \frac{\bar{z}_1}{\bar{z}_2} \;(z_2 \neq 0), \qquad \overline{(\bar{z})} = z
+        \]
+      </div>
+      <ul>
+        <li>\(z\) বিশুদ্ধ বাস্তব \(\iff z = \bar{z}\)।</li>
+        <li>\(z\) বিশুদ্ধ কাল্পনিক \(\iff z = -\bar{z}\) এবং \(z \neq 0\) (লক্ষ্য করো, \(z = 0\)-ও \(z = -\bar{z}\) সমীকরণকে সিদ্ধ করে)।</li>
+      </ul>
+    </article>
+
+    <!-- CONCEPT 4: EN -->
+    <article class="concept-card en-block" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="lang-badge badge-en">English</span>
+      <h3>2.4 Modulus and Argument (Amplitude) of a Complex Number</h3>
+      <p><strong>Modulus:</strong> For \(z = a + ib\), the <strong>modulus</strong> (or absolute value) of \(z\), denoted by \(|z|\), is the non-negative real number representing the distance of \(P(a, b)\) from the origin:</p>
+      <div class="formula-box">
+        \[
+          |z| = \sqrt{a^2 + b^2} \ge 0
+        \]
+      </div>
+      <p><strong>Properties of Modulus:</strong></p>
+      <ul>
+        <li>\(|z| = 0 \iff z = 0\), and \(|z| = |-z| = |\bar{z}| = |-\bar{z}|\).</li>
+        <li>\(|z|^2 = z\bar{z}\), and \(|z_1 z_2| = |z_1||z_2|\), and \(\left|\frac{z_1}{z_2}\right| = \frac{|z_1|}{|z_2|}\) (\(z_2 \neq 0\)), and \(|z^n| = |z|^n\) (\(n \in \mathbb{Z}\), \(z \neq 0\) if \(n &lt; 0\)).</li>
+        <li><strong>Triangle Inequalities:</strong> For any \(z_1, z_2 \in \mathbb{C}\):
+          <div class="formula-box">
+            \[
+              \big||z_1| - |z_2|\big| \le |z_1 + z_2| \le |z_1| + |z_2|
+            \]
+            \[
+              \big||z_1| - |z_2|\big| \le |z_1 - z_2| \le |z_1| + |z_2|
+            \]
+          </div>
+          Equality in \(|z_1 + z_2| = |z_1| + |z_2|\) holds if and only if \(z_1\) and \(z_2\) have the same argument (or one is \(0\)).
+        </li>
+        <li><strong>Parallelogram Identity:</strong>
+          <div class="formula-box">
+            \[
+              |z_1 + z_2|^2 + |z_1 - z_2|^2 = 2\big(|z_1|^2 + |z_2|^2\big)
+            \]
+          </div>
+          Also useful: \(|z_1 \pm z_2|^2 = |z_1|^2 + |z_2|^2 \pm 2\,\mathrm{Re}(z_1\bar{z}_2)\).
+        </li>
+      </ul>
+
+      <p><strong>Argument (Amplitude) and Principal Argument:</strong> For a non-zero complex number \(z = a + ib \neq 0\), let \(\theta\) be the angle made by the position vector \(\vec{OP}\) with the positive direction of the real axis (measured positive anticlockwise, negative clockwise). This angle is called the <strong>argument</strong> or <strong>amplitude</strong> of \(z\), denoted \(\arg(z)\) or \(\mathrm{amp}(z)\). Since adding \(2k\pi\) (\(k \in \mathbb{Z}\)) gives the same ray, \(\arg(z)\) is multi-valued. The unique value \(\theta \in (-\pi, \pi]\) is called the <strong>principal argument</strong>, denoted \(\mathrm{Arg}(z)\). For \(z = 0\), the argument is <strong>not defined</strong>.</p>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 460 280" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Principal argument across all four quadrants">
+          <rect x="0" y="0" width="460" height="280" fill="#F8FAFC"/>
+          <line x1="30" y1="140" x2="430" y2="140" stroke="#1E293B" stroke-width="1.8"/>
+          <line x1="230" y1="18" x2="230" y2="262" stroke="#1E293B" stroke-width="1.8"/>
+          <!-- Rays in 4 quadrants -->
+          <line x1="230" y1="140" x2="340" y2="60" stroke="#2563EB" stroke-width="2"/>
+          <line x1="230" y1="140" x2="120" y2="60" stroke="#0D9488" stroke-width="2"/>
+          <line x1="230" y1="140" x2="120" y2="220" stroke="#D97706" stroke-width="2"/>
+          <line x1="230" y1="140" x2="340" y2="220" stroke="#7C3AED" stroke-width="2"/>
+          <!-- Labels -->
+          <text x="295" y="48" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">Q I: θ = α</text>
+          <text x="50" y="48" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488">Q II: θ = π − α</text>
+          <text x="45" y="240" font-family="sans-serif" font-size="12" font-weight="bold" fill="#D97706">Q III: θ = −(π − α)</text>
+          <text x="295" y="240" font-family="sans-serif" font-size="12" font-weight="bold" fill="#7C3AED">Q IV: θ = −α</text>
+          <text x="236" y="156" font-family="sans-serif" font-size="12" fill="#1E293B">O</text>
+        </svg>
+        <div class="diagram-caption">Figure 2: Principal argument \(\theta = \mathrm{Arg}(z) \in (-\pi, \pi]\) in terms of the acute reference angle \(\alpha = \arctan(|b|/|a|)\).</div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Quadrant / Axis</th>
+            <th>Sign of \(a\) and \(b\)</th>
+            <th>Principal Argument \(\mathrm{Arg}(z) \in (-\pi, \pi]\)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Quadrant I</td>
+            <td>\(a &gt; 0, \; b &gt; 0\)</td>
+            <td>\(\alpha = \arctan\!\left(\frac{|b|}{|a|}\right) \in \left(0, \frac{\pi}{2}\right)\)</td>
+          </tr>
+          <tr>
+            <td>Quadrant II</td>
+            <td>\(a &lt; 0, \; b &gt; 0\)</td>
+            <td>\(\pi - \alpha \in \left(\frac{\pi}{2}, \pi\right)\)</td>
+          </tr>
+          <tr>
+            <td>Quadrant III</td>
+            <td>\(a &lt; 0, \; b &lt; 0\)</td>
+            <td>\(-(\pi - \alpha) = \alpha - \pi \in \left(-\pi, -\frac{\pi}{2}\right)\)</td>
+          </tr>
+          <tr>
+            <td>Quadrant IV</td>
+            <td>\(a &gt; 0, \; b &lt; 0\)</td>
+            <td>\(-\alpha \in \left(-\frac{\pi}{2}, 0\right)\)</td>
+          </tr>
+          <tr>
+            <td>Axes (\(a = 0\) or \(b = 0\))</td>
+            <td>\(a &gt; 0, b = 0\) / \(a &lt; 0, b = 0\) / \(a = 0, b &gt; 0\) / \(a = 0, b &lt; 0\)</td>
+            <td>\(0\) / \(\pi\) / \(\frac{\pi}{2}\) / \(-\frac{\pi}{2}\)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p><strong>Polar (Trigonometric) Form and Argument Identities:</strong> If \(r = |z|\) and \(\theta = \arg(z)\), then \(a = r\cos\theta\) and \(b = r\sin\theta\), so:</p>
+      <div class="formula-box">
+        \[
+          z = r(\cos\theta + i\sin\theta)
+        \]
+        \[
+          \arg(z_1 z_2) = \arg(z_1) + \arg(z_2) + 2k\pi, \qquad \arg\!\left(\frac{z_1}{z_2}\right) = \arg(z_1) - \arg(z_2) + 2k\pi, \qquad \arg(\bar{z}) = -\arg(z) + 2k\pi
+        \]
+      </div>
+      <p>Here \(k \in \{-1, 0, 1\}\) is chosen so that the principal argument lies in \((-\pi, \pi]\). Never assume \(\mathrm{Arg}(z_1 z_2) = \mathrm{Arg}(z_1) + \mathrm{Arg}(z_2)\) blindly without checking the \((-\pi, \pi]\) range!</p>
+    </article>
+
+    <!-- CONCEPT 4: BN -->
+    <article class="concept-card bn-block" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="bengali" data-syllabus-items="4">
+      <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+      <h3>২.৪ জটিল সংখ্যার মডিউলাস ও আর্গুমেন্ট (অ্যাম্প্লিচিউড)</h3>
+      <p><strong>মডিউলাস:</strong> \(z = a + ib\)-এর <strong>মডিউলাস</strong> (বা পরম মান), যা \(|z|\) দ্বারা সূচিত হয়, হলো মূলবিন্দু থেকে \(P(a, b)\) বিন্দুর দূরত্ব নির্দেশকারী একটি অঋণাত্মক বাস্তব সংখ্যা:</p>
+      <div class="formula-box">
+        \[
+          |z| = \sqrt{a^2 + b^2} \ge 0
+        \]
+      </div>
+      <p><strong>মডিউলাসের ধর্মাবলি:</strong></p>
+      <ul>
+        <li>\(|z| = 0 \iff z = 0\), এবং \(|z| = |-z| = |\bar{z}| = |-\bar{z}|\)।</li>
+        <li>\(|z|^2 = z\bar{z}\), \(|z_1 z_2| = |z_1||z_2|\), \(\left|\frac{z_1}{z_2}\right| = \frac{|z_1|}{|z_2|}\) (\(z_2 \neq 0\)), এবং \(|z^n| = |z|^n\) (\(n \in \mathbb{Z}\), \(n &lt; 0\) হলে \(z \neq 0\))।</li>
+        <li><strong>ত্রিভুজ অসমতা:</strong> যেকোনো \(z_1, z_2 \in \mathbb{C}\)-এর জন্য:
+          <div class="formula-box">
+            \[
+              \big||z_1| - |z_2|\big| \le |z_1 + z_2| \le |z_1| + |z_2|
+            \]
+            \[
+              \big||z_1| - |z_2|\big| \le |z_1 - z_2| \le |z_1| + |z_2|
+            \]
+          </div>
+          \(|z_1 + z_2| = |z_1| + |z_2|\) সমতা তখনই সত্য হয় যখন \(z_1\) ও \(z_2\)-এর আর্গুমেন্ট সমান হয় (অথবা এদের একটি \(0\) হয়)।
+        </li>
+        <li><strong>সামান্তরিক অভেদ:</strong>
+          <div class="formula-box">
+            \[
+              |z_1 + z_2|^2 + |z_1 - z_2|^2 = 2\big(|z_1|^2 + |z_2|^2\big)
+            \]
+          </div>
+          এছাড়াও \(|z_1 \pm z_2|^2 = |z_1|^2 + |z_2|^2 \pm 2\,\mathrm{Re}(z_1\bar{z}_2)\)।
+        </li>
+      </ul>
+
+      <p><strong>আর্গুমেন্ট (অ্যাম্প্লিচিউড) ও মুখ্য আর্গুমেন্ট:</strong> অশূন্য জটিল সংখ্যা \(z = a + ib \neq 0\)-এর অবস্থান ভেক্টর \(\vec{OP}\) বাস্তব অক্ষের ধনাত্মক দিকের সাথে যে কোণ \(\theta\) উৎপন্ন করে (ঘড়ির কাঁটার বিপরীত দিকে ধনাত্মক, ঘড়ির কাঁটার দিকে ঋণাত্মক), তাকে \(z\)-এর <strong>আর্গুমেন্ট</strong> বা <strong>অ্যাম্প্লিচিউড</strong> বলে, যা \(\arg(z)\) বা \(\mathrm{amp}(z)\) দ্বারা সূচিত হয়। যেহেতু \(2k\pi\) (\(k \in \mathbb{Z}\)) যোগ করলে একই রশ্মি পাওয়া যায়, তাই \(\arg(z)\) বহু-মানবিশিষ্ট। \((-\pi, \pi]\) ব্যবধিতে অবস্থিত অনন্য মানটিকে <strong>মুখ্য আর্গুমেন্ট</strong> বলে, যা \(\mathrm{Arg}(z)\) দ্বারা সূচিত হয়। \(z = 0\)-এর জন্য আর্গুমেন্ট <strong>সংজ্ঞায়িত নয়</strong>।</p>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 460 280" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="চারটি পাদে মুখ্য আর্গুমেন্টের সূত্র">
+          <rect x="0" y="0" width="460" height="280" fill="#F8FAFC"/>
+          <line x1="30" y1="140" x2="430" y2="140" stroke="#1E293B" stroke-width="1.8"/>
+          <line x1="230" y1="18" x2="230" y2="262" stroke="#1E293B" stroke-width="1.8"/>
+          <line x1="230" y1="140" x2="340" y2="60" stroke="#2563EB" stroke-width="2"/>
+          <line x1="230" y1="140" x2="120" y2="60" stroke="#0D9488" stroke-width="2"/>
+          <line x1="230" y1="140" x2="120" y2="220" stroke="#D97706" stroke-width="2"/>
+          <line x1="230" y1="140" x2="340" y2="220" stroke="#7C3AED" stroke-width="2"/>
+          <text x="295" y="48" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">পাদ I: θ = α</text>
+          <text x="50" y="48" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488">পাদ II: θ = π − α</text>
+          <text x="45" y="240" font-family="sans-serif" font-size="12" font-weight="bold" fill="#D97706">পাদ III: θ = −(π − α)</text>
+          <text x="295" y="240" font-family="sans-serif" font-size="12" font-weight="bold" fill="#7C3AED">পাদ IV: θ = −α</text>
+          <text x="236" y="156" font-family="sans-serif" font-size="12" fill="#1E293B">O</text>
+        </svg>
+        <div class="diagram-caption">চিত্র ২: সূক্ষ্মকোণ \(\alpha = \arctan(|b|/|a|)\)-এর সাপেক্ষে চারটি পাদে মুখ্য আর্গুমেন্ট \(\theta = \mathrm{Arg}(z) \in (-\pi, \pi]\)।</div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>পাদ / অক্ষ</th>
+            <th>\(a\) এবং \(b\)-এর চিহ্ন</th>
+            <th>মুখ্য আর্গুমেন্ট \(\mathrm{Arg}(z) \in (-\pi, \pi]\)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>প্রথম পাদ (I)</td>
+            <td>\(a &gt; 0, \; b &gt; 0\)</td>
+            <td>\(\alpha = \arctan\!\left(\frac{|b|}{|a|}\right) \in \left(0, \frac{\pi}{2}\right)\)</td>
+          </tr>
+          <tr>
+            <td>দ্বিতীয় পাদ (II)</td>
+            <td>\(a &lt; 0, \; b &gt; 0\)</td>
+            <td>\(\pi - \alpha \in \left(\frac{\pi}{2}, \pi\right)\)</td>
+          </tr>
+          <tr>
+            <td>তৃতীয় পাদ (III)</td>
+            <td>\(a &lt; 0, \; b &lt; 0\)</td>
+            <td>\(-(\pi - \alpha) = \alpha - \pi \in \left(-\pi, -\frac{\pi}{2}\right)\)</td>
+          </tr>
+          <tr>
+            <td>চতুর্থ পাদ (IV)</td>
+            <td>\(a &gt; 0, \; b &lt; 0\)</td>
+            <td>\(-\alpha \in \left(-\frac{\pi}{2}, 0\right)\)</td>
+          </tr>
+          <tr>
+            <td>অক্ষসমূহ (\(a = 0\) বা \(b = 0\))</td>
+            <td>\(a &gt; 0, b = 0\) / \(a &lt; 0, b = 0\) / \(a = 0, b &gt; 0\) / \(a = 0, b &lt; 0\)</td>
+            <td>\(0\) / \(\pi\) / \(\frac{\pi}{2}\) / \(-\frac{\pi}{2}\)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p><strong>পোলার (ত্রিকোণমিতিক) আকার ও আর্গুমেন্টের অভেদ:</strong> যদি \(r = |z|\) এবং \(\theta = \arg(z)\) হয়, তবে \(a = r\cos\theta\) ও \(b = r\sin\theta\), সুতরাং:</p>
+      <div class="formula-box">
+        \[
+          z = r(\cos\theta + i\sin\theta)
+        \]
+        \[
+          \arg(z_1 z_2) = \arg(z_1) + \arg(z_2) + 2k\pi, \qquad \arg\!\left(\frac{z_1}{z_2}\right) = \arg(z_1) - \arg(z_2) + 2k\pi, \qquad \arg(\bar{z}) = -\arg(z) + 2k\pi
+        \]
+      </div>
+      <p>এখানে \(k \in \{-1, 0, 1\}\) এমনভাবে নির্বাচন করা হয় যাতে মুখ্য আর্গুমেন্ট \((-\pi, \pi]\) ব্যবধির মধ্যে থাকে। \((-\pi, \pi]\) সীমা যাচাই না করে কখনোই অন্ধভাবে \(\mathrm{Arg}(z_1 z_2) = \mathrm{Arg}(z_1) + \mathrm{Arg}(z_2)\) ধরবে না!</p>
+    </article>
+  </section>
+
+  <!-- WORKED EXAMPLES SECTION -->
+  <section>
+    <h2>3. Worked Examples</h2>
+    <h2>৩. সমাধানসহ উদাহরণ</h2>
+
+    <!-- EXAMPLE 1: EN -->
+    <article class="example-card en-block" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="english">
+      <span class="lang-badge badge-en">English</span>
+      <h3>Example 1: Simplifying Powers of \(i\) and Equating Real and Imaginary Parts</h3>
+      <p><strong>Problem:</strong> Find the real numbers \(x\) and \(y\) satisfying \((x + iy)(2 - 3i) = 4 + i + i^{25} - i^{18}\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>First simplify the powers of \(i\) on the right-hand side using \(i^4 = 1\):</p>
+      \[
+        i^{25} = i^{4(6)+1} = i, \qquad i^{18} = i^{4(4)+2} = i^2 = -1
+      \]
+      <p>Thus, the right-hand side becomes:</p>
+      \[
+        4 + i + i - (-1) = 5 + 2i
+      \]
+      <p>Now expand the left-hand side into standard \(a + ib\) form:</p>
+      \[
+        (x + iy)(2 - 3i) = 2x - 3xi + 2yi - 3yi^2 = (2x + 3y) + i(-3x + 2y)
+      \]
+      <p>Equating real and imaginary parts (valid since \(x, y \in \mathbb{R}\)):</p>
+      <p style="text-align: center;">\(2x + 3y = 5\) and \(-3x + 2y = 2\)</p>
+      <p>Wait—let us solve the system: multiplying the first equation by \(2\) and the second by \(3\) gives \(4x + 6y = 10\) and \(-9x + 6y = 6\). Subtracting the second from the first yields \(13x = 4 \implies x = \frac{4}{13}\). Substituting back gives \(3y = 5 - \frac{8}{13} = \frac{57}{13} \implies y = \frac{19}{13}\).</p>
+      <p><strong>Answer:</strong> \(x = \frac{4}{13}, \; y = \frac{19}{13}\).</p>
+    </article>
+
+    <!-- EXAMPLE 1: BN -->
+    <article class="example-card bn-block" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="bengali">
+      <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+      <h3>উদাহরণ ১: \(i\)-এর ঘাত সরলীকরণ ও বাস্তব-কাল্পনিক অংশের সমীকরণ</h3>
+      <p><strong>সমস্যা:</strong> \((x + iy)(2 - 3i) = 4 + i + i^{25} - i^{18}\) সমীকরণটি সিদ্ধ করে এমন বাস্তব সংখ্যা \(x\) ও \(y\)-এর মান নির্ণয় করো।</p>
+      <p><strong>সমাধান:</strong></p>
+      <p>প্রথমে \(i^4 = 1\) ব্যবহার করে ডানপক্ষের \(i\)-এর ঘাতগুলো সরল করি:</p>
+      \[
+        i^{25} = i^{4(6)+1} = i, \qquad i^{18} = i^{4(4)+2} = i^2 = -1
+      \]
+      <p>অতএব, ডানপক্ষ হয়:</p>
+      \[
+        4 + i + i - (-1) = 5 + 2i
+      \]
+      <p>এবার বামপক্ষকে আদর্শ \(a + ib\) আকারে বিস্তৃত করি:</p>
+      \[
+        (x + iy)(2 - 3i) = 2x - 3xi + 2yi - 3yi^2 = (2x + 3y) + i(-3x + 2y)
+      \]
+      <p>উভয় পক্ষের বাস্তব ও কাল্পনিক অংশ সমান করে পাই (যেহেতু \(x, y \in \mathbb{R}\)):</p>
+      \[
+        2x + 3y = 5, \qquad -3x + 2y = 2
+      \]
+      <p>প্রথম সমীকরণকে \(2\) এবং দ্বিতীয়টিকে \(3\) দ্বারা গুণ করলে পাই \(4x + 6y = 10\) এবং \(-9x + 6y = 6\)। প্রথমটি থেকে দ্বিতীয়টি বিয়োগ করলে \(13x = 4 \implies x = \frac{4}{13}\)। মান বসিয়ে পাই \(3y = 5 - \frac{8}{13} = \frac{57}{13} \implies y = \frac{19}{13}\)।</p>
+      <p><strong>উত্তর:</strong> \(x = \frac{4}{13}, \; y = \frac{19}{13}\)।</p>
+    </article>
+
+    <!-- EXAMPLE 2: EN -->
+    <article class="example-card en-block" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="english">
+      <span class="lang-badge badge-en">English</span>
+      <h3>Example 2: Midpoint and Perpendicular Bisector on the Argand Plane</h3>
+      <p><strong>Problem:</strong> Let \(z_1 = 1 + 2i\) and \(z_2 = 5 - 2i\) be two points on the Argand plane. Find the midpoint of the segment joining \(z_1\) and \(z_2\), and determine the Cartesian equation of the locus of \(z = x + iy\) satisfying \(|z - z_1| = |z - z_2|\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>On the Argand plane, \(z_1\) corresponds to \(A(1, 2)\) and \(z_2\) corresponds to \(B(5, -2)\). The midpoint \(M\) of segment \(AB\) is:</p>
+      \[
+        z_M = \frac{z_1 + z_2}{2} = \frac{(1 + 2i) + (5 - 2i)}{2} = \frac{6 + 0i}{2} = 3
+      \]
+      <p>So \(M\) is \((3, 0)\) on the real axis. Geometrically, \(|z - z_1| = |z - z_2|\) means the distance from \(P(x, y)\) to \(A(1, 2)\) equals its distance to \(B(5, -2)\), which is the perpendicular bisector of \(AB\).</p>
+      <p>Algebraically, squaring both sides gives:</p>
+      \[
+        (x - 1)^2 + (y - 2)^2 = (x - 5)^2 + (y + 2)^2
+      \]
+      \[
+        (x^2 - 2x + 1) + (y^2 - 4y + 4) = (x^2 - 10x + 25) + (y^2 + 4y + 4)
+      \]
+      \[
+        8x - 8y = 24 \implies x - y = 3
+      \]
+      <p>Notice that \((3, 0)\) satisfies \(3 - 0 = 3\), confirming the line passes through the midpoint.</p>
+      <p><strong>Answer:</strong> Midpoint is \(3\) (point \((3, 0)\)); locus is the line \(x - y = 3\).</p>
+    </article>
+
+    <!-- EXAMPLE 2: BN -->
+    <article class="example-card bn-block" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="bengali">
+      <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+      <h3>উদাহরণ ২: আর্গান্ড সমতলে মধ্যবিন্দু ও লম্ব সমদ্বিখণ্ডক</h3>
+      <p><strong>সমস্যা:</strong> আর্গান্ড সমতলে \(z_1 = 1 + 2i\) ও \(z_2 = 5 - 2i\) দুটি বিন্দু। \(z_1\) ও \(z_2\)-এর সংযোজক রেখাংশের মধ্যবিন্দু নির্ণয় করো এবং \(|z - z_1| = |z - z_2|\) সমীকরণটি সিদ্ধ করে এমন \(z = x + iy\)-এর সঞ্চারপথের কার্তেসীয় সমীকরণ বের করো।</p>
+      <p><strong>সমাধান:</strong></p>
+      <p>আর্গান্ড সমতলে \(z_1\) বিন্দুটি \(A(1, 2)\) এবং \(z_2\) বিন্দুটি \(B(5, -2)\) নির্দেশ করে। \(AB\) রেখাংশের মধ্যবিন্দু \(M\):</p>
+      \[
+        z_M = \frac{z_1 + z_2}{2} = \frac{(1 + 2i) + (5 - 2i)}{2} = \frac{6 + 0i}{2} = 3
+      \]
+      <p>অর্থাৎ \(M\) হলো বাস্তব অক্ষের ওপর \((3, 0)\) বিন্দু। জ্যামিতিকভাবে, \(|z - z_1| = |z - z_2|\) অর্থ হলো \(P(x, y)\) বিন্দু থেকে \(A(1, 2)\) ও \(B(5, -2)\) বিন্দুর দূরত্ব সমান, যা \(AB\)-এর লম্ব সমদ্বিখণ্ডক।</p>
+      <p>বীজগাণিতিকভাবে উভয় পক্ষে বর্গ করে পাই:</p>
+      \[
+        (x - 1)^2 + (y - 2)^2 = (x - 5)^2 + (y + 2)^2
+      \]
+      \[
+        (x^2 - 2x + 1) + (y^2 - 4y + 4) = (x^2 - 10x + 25) + (y^2 + 4y + 4)
+      \]
+      \[
+        8x - 8y = 24 \implies x - y = 3
+      \]
+      <p>লক্ষ্য করো, \((3, 0)\) বিন্দুটি \(3 - 0 = 3\) সমীকরণকে সিদ্ধ করে, যা নিশ্চিত করে সরলরেখাটি মধ্যবিন্দুগামী।</p>
+      <p><strong>উত্তর:</strong> মধ্যবিন্দু হলো \(3\) (বিন্দু \((3, 0)\)); সঞ্চারপথ হলো \(x - y = 3\) সরলরেখা।</p>
+    </article>
+
+    <!-- EXAMPLE 3: EN -->
+    <article class="example-card en-block" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="english">
+      <span class="lang-badge badge-en">English</span>
+      <h3>Example 3: Division of Complex Numbers and Purely Imaginary Condition</h3>
+      <p><strong>Problem:</strong> Find all real values of \(\theta \in [0, 2\pi)\) for which \(w = \frac{2 + i\sin\theta}{1 - 2i\sin\theta}\) is purely imaginary.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Multiply the numerator and denominator by the conjugate of the denominator, \(1 + 2i\sin\theta\):</p>
+      \[
+        w = \frac{(2 + i\sin\theta)(1 + 2i\sin\theta)}{1^2 + (2\sin\theta)^2} = \frac{(2 - 2\sin^2\theta) + i(4\sin\theta + \sin\theta)}{1 + 4\sin^2\theta}
+      \]
+      \[
+        w = \frac{2(1 - \sin^2\theta)}{1 + 4\sin^2\theta} + i\frac{5\sin\theta}{1 + 4\sin^2\theta}
+      \]
+      <p>For \(w\) to be purely imaginary, we require \(\mathrm{Re}(w) = 0\) and \(\mathrm{Im}(w) \neq 0\):</p>
+      \[
+        2(1 - \sin^2\theta) = 0 \implies \sin^2\theta = 1 \implies \sin\theta = \pm 1
+      \]
+      <p>When \(\sin\theta = \pm 1\), \(\mathrm{Im}(w) = \frac{\pm 5}{1 + 4} = \pm 1 \neq 0\), so \(w = \pm i\) is indeed purely imaginary. In \([0, 2\pi)\), \(\sin\theta = 1\) gives \(\theta = \frac{\pi}{2}\) and \(\sin\theta = -1\) gives \(\theta = \frac{3\pi}{2}\).</p>
+      <p><strong>Answer:</strong> \(\theta = \frac{\pi}{2}, \frac{3\pi}{2}\).</p>
+    </article>
+
+    <!-- EXAMPLE 3: BN -->
+    <article class="example-card bn-block" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="bengali">
+      <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+      <h3>উদাহরণ ৩: জটিল সংখ্যার ভাগ ও বিশুদ্ধ কাল্পনিক হওয়ার শর্ত</h3>
+      <p><strong>সমস্যা:</strong> \(\theta \in [0, 2\pi)\)-এর কোন বাস্তব মানগুলোর জন্য \(w = \frac{2 + i\sin\theta}{1 - 2i\sin\theta}\) বিশুদ্ধ কাল্পনিক হবে তা নির্ণয় করো।</p>
+      <p><strong>সমাধান:</strong></p>
+      <p>লব ও হরকে হরের অনুবন্ধী \(1 + 2i\sin\theta\) দ্বারা গুণ করি:</p>
+      \[
+        w = \frac{(2 + i\sin\theta)(1 + 2i\sin\theta)}{1^2 + (2\sin\theta)^2} = \frac{(2 - 2\sin^2\theta) + i(4\sin\theta + \sin\theta)}{1 + 4\sin^2\theta}
+      \]
+      \[
+        w = \frac{2(1 - \sin^2\theta)}{1 + 4\sin^2\theta} + i\frac{5\sin\theta}{1 + 4\sin^2\theta}
+      \]
+      <p>\(w\) বিশুদ্ধ কাল্পনিক হওয়ার জন্য \(\mathrm{Re}(w) = 0\) এবং \(\mathrm{Im}(w) \neq 0\) হতে হবে:</p>
+      \[
+        2(1 - \sin^2\theta) = 0 \implies \sin^2\theta = 1 \implies \sin\theta = \pm 1
+      \]
+      <p>যখন \(\sin\theta = \pm 1\), তখন \(\mathrm{Im}(w) = \frac{\pm 5}{1 + 4} = \pm 1 \neq 0\), অর্থাৎ \(w = \pm i\) প্রকৃতপক্ষেই বিশুদ্ধ কাল্পনিক। \([0, 2\pi)\) ব্যবধিতে \(\sin\theta = 1 \implies \theta = \frac{\pi}{2}\) এবং \(\sin\theta = -1 \implies \theta = \frac{3\pi}{2}\)।</p>
+      <p><strong>উত্তর:</strong> \(\theta = \frac{\pi}{2}, \frac{3\pi}{2}\)।</p>
+    </article>
+
+    <!-- EXAMPLE 4: EN -->
+    <article class="example-card en-block" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="english">
+      <span class="lang-badge badge-en">English</span>
+      <h3>Example 4: Computing Modulus and Principal Argument of a Quotient</h3>
+      <p><strong>Problem:</strong> Find the modulus and principal argument of \(z = \frac{-1 + i\sqrt{3}}{1 + i}\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Let \(z_1 = -1 + i\sqrt{3}\) and \(z_2 = 1 + i\).</p>
+      <ul>
+        <li>For \(z_1\): \(|z_1| = \sqrt{(-1)^2 + (\sqrt{3})^2} = 2\). Since \((-1, \sqrt{3})\) lies in Quadrant II, with reference angle \(\alpha_1 = \arctan(\sqrt{3}) = \frac{\pi}{3}\), we get \(\mathrm{Arg}(z_1) = \pi - \frac{\pi}{3} = \frac{2\pi}{3}\).</li>
+        <li>For \(z_2\): \(|z_2| = \sqrt{1^2 + 1^2} = \sqrt{2}\). Since \((1, 1)\) lies in Quadrant I, \(\mathrm{Arg}(z_2) = \frac{\pi}{4}\).</li>
+      </ul>
+      <p>Therefore, the modulus of \(z\) is:</p>
+      \[
+        |z| = \frac{|z_1|}{|z_2|} = \frac{2}{\sqrt{2}} = \sqrt{2}
+      \]
+      <p>And an argument of \(z\) is:</p>
+      \[
+        \theta = \mathrm{Arg}(z_1) - \mathrm{Arg}(z_2) = \frac{2\pi}{3} - \frac{\pi}{4} = \frac{5\pi}{12}
+      \]
+      <p>Since \(\frac{5\pi}{12} \in (-\pi, \pi]\), this is already the principal argument.</p>
+      <p><strong>Answer:</strong> Modulus \(= \sqrt{2}\), Principal Argument \(= \frac{5\pi}{12}\).</p>
+    </article>
+
+    <!-- EXAMPLE 4: BN -->
+    <article class="example-card bn-block" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="bengali">
+      <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+      <h3>উদাহরণ ৪: ভাগফলের মডিউলাস ও মুখ্য আর্গুমেন্ট নির্ণয়</h3>
+      <p><strong>সমস্যা:</strong> \(z = \frac{-1 + i\sqrt{3}}{1 + i}\)-এর মডিউলাস ও মুখ্য আর্গুমেন্ট নির্ণয় করো।</p>
+      <p><strong>সমাধান:</strong></p>
+      <p>ধরা যাক \(z_1 = -1 + i\sqrt{3}\) এবং \(z_2 = 1 + i\)।</p>
+      <ul>
+        <li>\(z_1\)-এর জন্য: \(|z_1| = \sqrt{(-1)^2 + (\sqrt{3})^2} = 2\)। যেহেতু \((-1, \sqrt{3})\) দ্বিতীয় পাদে অবস্থিত এবং সূক্ষ্মকোণ \(\alpha_1 = \arctan(\sqrt{3}) = \frac{\pi}{3}\), তাই \(\mathrm{Arg}(z_1) = \pi - \frac{\pi}{3} = \frac{2\pi}{3}\)।</li>
+        <li>\(z_2\)-এর জন্য: \(|z_2| = \sqrt{1^2 + 1^2} = \sqrt{2}\)। যেহেতু \((1, 1)\) প্রথম পাদে অবস্থিত, তাই \(\mathrm{Arg}(z_2) = \frac{\pi}{4}\)।</li>
+      </ul>
+      <p>সুতরাং, \(z\)-এর মডিউলাস:</p>
+      \[
+        |z| = \frac{|z_1|}{|z_2|} = \frac{2}{\sqrt{2}} = \sqrt{2}
+      \]
+      <p>এবং \(z\)-এর একটি আর্গুমেন্ট:</p>
+      \[
+        \theta = \mathrm{Arg}(z_1) - \mathrm{Arg}(z_2) = \frac{2\pi}{3} - \frac{\pi}{4} = \frac{5\pi}{12}
+      \]
+      <p>যেহেতু \(\frac{5\pi}{12} \in (-\pi, \pi]\), তাই এটিই মুখ্য আর্গুমেন্ট।</p>
+      <p><strong>উত্তর:</strong> মডিউলাস \(= \sqrt{2}\), মুখ্য আর্গুমেন্ট \(= \frac{5\pi}{12}\)।</p>
+    </article>
+
+    <!-- EXAMPLE 5: EN -->
+    <article class="example-card en-block" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="english">
+      <span class="lang-badge badge-en">English</span>
+      <h3>Example 5: Extremum Values Using the Triangle Inequality</h3>
+      <p><strong>Problem:</strong> If a complex number \(z\) satisfies \(|z - 3 + 4i| \le 2\), find the maximum and minimum possible values of \(|z|\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Rewrite the given inequality as \(|z - (3 - 4i)| \le 2\). Let \(z_0 = 3 - 4i\), so \(|z_0| = \sqrt{3^2 + (-4)^2} = 5\).</p>
+      <p>By the reverse triangle inequality:</p>
+      \[
+        \big||z| - |z_0|\big| \le |z - z_0| \le 2
+      \]
+      \[
+        \big||z| - 5\big| \le 2 \implies -2 \le |z| - 5 \le 2 \implies 3 \le |z| \le 7
+      \]
+      <p>Geometrically, \(z\) lies on or inside a disk centered at \((3, -4)\) of radius \(2\). The closest point to the origin is at distance \(5 - 2 = 3\), and the farthest point is at distance \(5 + 2 = 7\).</p>
+      <p><strong>Answer:</strong> Maximum value \(= 7\), Minimum value \(= 3\).</p>
+    </article>
+
+    <!-- EXAMPLE 5: BN -->
+    <article class="example-card bn-block" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="bengali">
+      <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+      <h3>উদাহরণ ৫: ত্রিভুজ অসমতা ব্যবহার করে চরম মান নির্ণয়</h3>
+      <p><strong>সমস্যা:</strong> যদি কোনো জটিল সংখ্যা \(z\) দ্বারা \(|z - 3 + 4i| \le 2\) শর্তটি সিদ্ধ হয়, তবে \(|z|\)-এর সর্বোচ্চ ও সর্বনিম্ন মান নির্ণয় করো।</p>
+      <p><strong>সমাধান:</strong></p>
+      <p>প্রদত্ত অসমতাটিকে \(|z - (3 - 4i)| \le 2\) আকারে লিখি। ধরা যাক \(z_0 = 3 - 4i\), ফলে \(|z_0| = \sqrt{3^2 + (-4)^2} = 5\)।</p>
+      <p>বিপরীত ত্রিভুজ অসমতা অনুযায়ী:</p>
+      \[
+        \big||z| - |z_0|\big| \le |z - z_0| \le 2
+      \]
+      \[
+        \big||z| - 5\big| \le 2 \implies -2 \le |z| - 5 \le 2 \implies 3 \le |z| \le 7
+      \]
+      <p>জ্যামিতিকভাবে, \(z\) হলো \((3, -4)\) কেন্দ্র ও \(2\) ব্যাসার্ধবিশিষ্ট একটি বৃত্তাকার চাকতির ওপর বা ভেতরে অবস্থিত। মূলবিন্দু থেকে নিকটতম বিন্দুর দূরত্ব \(5 - 2 = 3\) এবং দূরতম বিন্দুর দূরত্ব \(5 + 2 = 7\)।</p>
+      <p><strong>উত্তর:</strong> সর্বোচ্চ মান \(= 7\), সর্বনিম্ন মান \(= 3\)।</p>
+    </article>
+
+    <!-- EXAMPLE 6: EN -->
+    <article class="example-card en-block" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="english">
+      <span class="lang-badge badge-en">English</span>
+      <h3>Example 6: Applying the Parallelogram Identity and Conjugate Product</h3>
+      <p><strong>Problem:</strong> Given \(|z_1| = 2\), \(|z_2| = 3\), and \(|z_1 + z_2| = \sqrt{19}\), find the values of \(|z_1 - z_2|\) and \(\mathrm{Re}(z_1\bar{z}_2)\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Apply the parallelogram identity \(|z_1 + z_2|^2 + |z_1 - z_2|^2 = 2\big(|z_1|^2 + |z_2|^2\big)\):</p>
+      \[
+        19 + |z_1 - z_2|^2 = 2(2^2 + 3^2) = 2(4 + 9) = 26
+      \]
+      \[
+        |z_1 - z_2|^2 = 7 \implies |z_1 - z_2| = \sqrt{7}
+      \]
+      <p>Next, use the expansion \(|z_1 + z_2|^2 = |z_1|^2 + |z_2|^2 + 2\,\mathrm{Re}(z_1\bar{z}_2)\):</p>
+      \[
+        19 = 4 + 9 + 2\,\mathrm{Re}(z_1\bar{z}_2) \implies 2\,\mathrm{Re}(z_1\bar{z}_2) = 6 \implies \mathrm{Re}(z_1\bar{z}_2) = 3
+      \]
+      <p><strong>Answer:</strong> \(|z_1 - z_2| = \sqrt{7}\) and \(\mathrm{Re}(z_1\bar{z}_2) = 3\).</p>
+    </article>
+
+    <!-- EXAMPLE 6: BN -->
+    <article class="example-card bn-block" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="bengali">
+      <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+      <h3>উদাহরণ ৬: সামান্তরিক অভেদ ও অনুবন্ধী গুণফলের প্রয়োগ</h3>
+      <p><strong>সমস্যা:</strong> \(|z_1| = 2\), \(|z_2| = 3\) এবং \(|z_1 + z_2| = \sqrt{19}\) হলে, \(|z_1 - z_2|\) এবং \(\mathrm{Re}(z_1\bar{z}_2)\)-এর মান নির্ণয় করো।</p>
+      <p><strong>সমাধান:</strong></p>
+      <p>সামান্তরিক অভেদ \(|z_1 + z_2|^2 + |z_1 - z_2|^2 = 2\big(|z_1|^2 + |z_2|^2\big)\) প্রয়োগ করে পাই:</p>
+      \[
+        19 + |z_1 - z_2|^2 = 2(2^2 + 3^2) = 2(4 + 9) = 26
+      \]
+      \[
+        |z_1 - z_2|^2 = 7 \implies |z_1 - z_2| = \sqrt{7}
+      \]
+      <p>এখন \(|z_1 + z_2|^2 = |z_1|^2 + |z_2|^2 + 2\,\mathrm{Re}(z_1\bar{z}_2)\) অভেদটি ব্যবহার করে পাই:</p>
+      \[
+        19 = 4 + 9 + 2\,\mathrm{Re}(z_1\bar{z}_2) \implies 2\,\mathrm{Re}(z_1\bar{z}_2) = 6 \implies \mathrm{Re}(z_1\bar{z}_2) = 3
+      \]
+      <p><strong>উত্তর:</strong> \(|z_1 - z_2| = \sqrt{7}\) এবং \(\mathrm{Re}(z_1\bar{z}_2) = 3\)।</p>
+    </article>
+  </section>
+
+  <!-- PRACTICE QUESTIONS SECTION -->
+  <section>
+    <h2>4. Practice Questions</h2>
+    <h2>৪. অনুশীলনী প্রশ্নাবলি</h2>
+
+    <!-- Q1 EN -->
+    <article class="question-card en-block" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-badge badge-en">English</span> <span class="meta-tag">Single-Choice MCQ | Easy</span>
+      <p><strong>Question 1:</strong> What is the value of \(\displaystyle\sum_{k=1}^{2025} i^k\)?</p>
+      <ul class="options-list">
+        <li>(A) \(0\)</li>
+        <li>(B) \(1\)</li>
+        <li>(C) \(i\)</li>
+        <li>(D) \(-i\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (C) \(i\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> The sum of any four consecutive integral powers of \(i\) is \(0\): \(i^n + i^{n+1} + i^{n+2} + i^{n+3} = 0\). Since \(2024 = 4 \times 506\), the first \(2024\) terms cancel in \(506\) groups of four. Thus, \(\sum_{k=1}^{2025} i^k = i^{2025} = i^{4(506)+1} = i\).
+      </div>
+    </article>
+
+    <!-- Q1 BN -->
+    <article class="question-card bn-block" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="bengali" data-syllabus-items="1">
+      <span class="lang-badge badge-bn">বাংলা (Bengali)</span> <span class="meta-tag">একক-সঠিক MCQ | সহজ</span>
+      <p><strong>প্রশ্ন ১:</strong> \(\displaystyle\sum_{k=1}^{2025} i^k\)-এর মান কত?</p>
+      <ul class="options-list">
+        <li>(A) \(0\)</li>
+        <li>(B) \(1\)</li>
+        <li>(C) \(i\)</li>
+        <li>(D) \(-i\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">উত্তর: (C) \(i\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> \(i\)-এর যেকোনো চারটি ক্রমিক পূর্ণসাংখ্যিক ঘাতের সমষ্টি \(0\): \(i^n + i^{n+1} + i^{n+2} + i^{n+3} = 0\)। যেহেতু \(2024 = 4 \times 506\), তাই প্রথম \(2024\)টি পদ \(506\)টি চার-পদের গুচ্ছে শূন্য হয়ে যায়। অতএব, \(\sum_{k=1}^{2025} i^k = i^{2025} = i^{4(506)+1} = i\)।
+      </div>
+    </article>
+
+    <!-- Q2 EN -->
+    <article class="question-card en-block" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-badge badge-en">English</span> <span class="meta-tag">Single-Choice MCQ | Easy</span>
+      <p><strong>Question 2:</strong> If \((2x - y) + i(x + 3y) = 5 + 13i\) where \(x, y \in \mathbb{R}\), then \(x + y\) equals:</p>
+      <ul class="options-list">
+        <li>(A) \(5\)</li>
+        <li>(B) \(6\)</li>
+        <li>(C) \(7\)</li>
+        <li>(D) \(8\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (C) \(7\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Equating real and imaginary parts gives \(2x - y = 5\) and \(x + 3y = 13\). From the first equation, \(y = 2x - 5\). Substituting into the second gives \(x + 3(2x - 5) = 13 \implies 7x = 28 \implies x = 4\). Then \(y = 2(4) - 5 = 3\), so \(x + y = 7\).
+      </div>
+    </article>
+
+    <!-- Q2 BN -->
+    <article class="question-card bn-block" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="bengali" data-syllabus-items="1">
+      <span class="lang-badge badge-bn">বাংলা (Bengali)</span> <span class="meta-tag">একক-সঠিক MCQ | সহজ</span>
+      <p><strong>প্রশ্ন ২:</strong> যদি \((2x - y) + i(x + 3y) = 5 + 13i\) হয়, যেখানে \(x, y \in \mathbb{R}\), তবে \(x + y\)-এর মান কত?</p>
+      <ul class="options-list">
+        <li>(A) \(5\)</li>
+        <li>(B) \(6\)</li>
+        <li>(C) \(7\)</li>
+        <li>(D) \(8\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">উত্তর: (C) \(7\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> বাস্তব ও কাল্পনিক অংশ সমান করে পাই \(2x - y = 5\) এবং \(x + 3y = 13\)। প্রথম সমীকরণ থেকে \(y = 2x - 5\)। দ্বিতীয়টিতে বসালে \(x + 3(2x - 5) = 13 \implies 7x = 28 \implies x = 4\)। তাহলে \(y = 2(4) - 5 = 3\), সুতরাং \(x + y = 7\)।
+      </div>
+    </article>
+
+    <!-- Q3 EN -->
+    <article class="question-card en-block" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-badge badge-en">English</span> <span class="meta-tag">Numerical Answer | Medium</span>
+      <p><strong>Question 3:</strong> Evaluate the exact real integer value of \(\sqrt{-16}\cdot\sqrt{-25} + i^{12} - i^{14}\).</p>
+      <div class="answer-block" data-tutorial-part="answer">Answer: \(-18\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since both radicands are negative, \(\sqrt{-16} = 4i\) and \(\sqrt{-25} = 5i\), so \(\sqrt{-16}\cdot\sqrt{-25} = (4i)(5i) = 20i^2 = -20\). Also, \(i^{12} = (i^4)^3 = 1\) and \(i^{14} = (i^4)^3 i^2 = -1\). Hence, \(-20 + 1 - (-1) = -18\).
+      </div>
+    </article>
+
+    <!-- Q3 BN -->
+    <article class="question-card bn-block" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="bengali" data-syllabus-items="1">
+      <span class="lang-badge badge-bn">বাংলা (Bengali)</span> <span class="meta-tag">সংখ্যাভিত্তিক উত্তর | মাঝারি</span>
+      <p><strong>প্রশ্ন ৩:</strong> \(\sqrt{-16}\cdot\sqrt{-25} + i^{12} - i^{14}\)-এর সঠিক পূর্ণসাংখ্যিক মান নির্ণয় করো।</p>
+      <div class="answer-block" data-tutorial-part="answer">উত্তর: \(-18\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> যেহেতু উভয় বর্গমূলের ভেতরের সংখ্যা ঋণাত্মক, তাই \(\sqrt{-16} = 4i\) এবং \(\sqrt{-25} = 5i\), ফলে \(\sqrt{-16}\cdot\sqrt{-25} = (4i)(5i) = 20i^2 = -20\)। আবার \(i^{12} = (i^4)^3 = 1\) এবং \(i^{14} = (i^4)^3 i^2 = -1\)। অতএব, \(-20 + 1 - (-1) = -18\)।
+      </div>
+    </article>
+
+    <!-- Q4 EN -->
+    <article class="question-card en-block" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="2,3">
+      <span class="lang-badge badge-en">English</span> <span class="meta-tag">Single-Choice MCQ | Easy</span>
+      <p><strong>Question 4:</strong> In which quadrant of the Argand plane does the point representing \(z = \frac{1 - 2i}{1 + i}\) lie?</p>
+      <ul class="options-list">
+        <li>(A) Quadrant I</li>
+        <li>(B) Quadrant II</li>
+        <li>(C) Quadrant III</li>
+        <li>(D) Quadrant IV</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (C) Quadrant III</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Multiply numerator and denominator by \(1 - i\):
+        \[
+          z = \frac{(1 - 2i)(1 - i)}{1^2 + 1^2} = \frac{1 - i - 2i + 2i^2}{2} = \frac{-1 - 3i}{2} = -\frac{1}{2} - \frac{3}{2}i
+        \]
+        Since both \(\mathrm{Re}(z) = -\frac{1}{2} &lt; 0\) and \(\mathrm{Im}(z) = -\frac{3}{2} &lt; 0\), the point lies in Quadrant III.
+      </div>
+    </article>
+
+    <!-- Q4 BN -->
+    <article class="question-card bn-block" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="bengali" data-syllabus-items="2,3">
+      <span class="lang-badge badge-bn">বাংলা (Bengali)</span> <span class="meta-tag">একক-সঠিক MCQ | সহজ</span>
+      <p><strong>প্রশ্ন ৪:</strong> আর্গান্ড সমতলে \(z = \frac{1 - 2i}{1 + i}\) জটিল সংখ্যাটি কোন পাদে অবস্থিত?</p>
+      <ul class="options-list">
+        <li>(A) প্রথম পাদ (I)</li>
+        <li>(B) দ্বিতীয় পাদ (II)</li>
+        <li>(C) তৃতীয় পাদ (III)</li>
+        <li>(D) চতুর্থ পাদ (IV)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">উত্তর: (C) তৃতীয় পাদ (III)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> লব ও হরকে \(1 - i\) দ্বারা গুণ করে পাই:
+        \[
+          z = \frac{(1 - 2i)(1 - i)}{1^2 + 1^2} = \frac{1 - i - 2i + 2i^2}{2} = \frac{-1 - 3i}{2} = -\frac{1}{2} - \frac{3}{2}i
+        \]
+        যেহেতু \(\mathrm{Re}(z) = -\frac{1}{2} &lt; 0\) এবং \(\mathrm{Im}(z) = -\frac{3}{2} &lt; 0\), তাই বিন্দুটি তৃতীয় পাদে অবস্থিত।
+      </div>
+    </article>
+
+    <!-- Q5 EN -->
+    <article class="question-card en-block" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-badge badge-en">English</span> <span class="meta-tag">Single-Choice MCQ | Medium</span>
+      <p><strong>Question 5:</strong> On the Argand plane, the complex numbers \(z_1 = 2 + 3i\), \(z_2 = -1 + 5i\), and \(z_3 = 4 - i\) represent three consecutive vertices of a parallelogram \(z_1 z_2 z_3 z_4\). What is the fourth vertex \(z_4\)?</p>
+      <ul class="options-list">
+        <li>(A) \(7 - 3i\)</li>
+        <li>(B) \(1 + 7i\)</li>
+        <li>(C) \(-3 + 9i\)</li>
+        <li>(D) \(5 + i\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (A) \(7 - 3i\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> The diagonals \(z_1 z_3\) and \(z_2 z_4\) bisect each other, so their midpoints coincide: \(\frac{z_1 + z_3}{2} = \frac{z_2 + z_4}{2} \implies z_4 = z_1 + z_3 - z_2 = (2 + 3i) + (4 - i) - (-1 + 5i) = 7 - 3i\).
+      </div>
+    </article>
+
+    <!-- Q5 BN -->
+    <article class="question-card bn-block" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="bengali" data-syllabus-items="2">
+      <span class="lang-badge badge-bn">বাংলা (Bengali)</span> <span class="meta-tag">একক-সঠিক MCQ | মাঝারি</span>
+      <p><strong>প্রশ্ন ৫:</strong> আর্গান্ড সমতলে \(z_1 = 2 + 3i\), \(z_2 = -1 + 5i\) এবং \(z_3 = 4 - i\) একটি সামান্তরিক \(z_1 z_2 z_3 z_4\)-এর তিনটি ক্রমিক শীর্ষবিন্দু নির্দেশ করলে চতুর্থ শীর্ষবিন্দু \(z_4\) কত?</p>
+      <ul class="options-list">
+        <li>(A) \(7 - 3i\)</li>
+        <li>(B) \(1 + 7i\)</li>
+        <li>(C) \(-3 + 9i\)</li>
+        <li>(D) \(5 + i\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">উত্তর: (A) \(7 - 3i\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> সামান্তরিকের কর্ণ দুটি \(z_1 z_3\) ও \(z_2 z_4\) পরস্পরকে সমদ্বিখণ্ডিত করে, অর্থাৎ এদের মধ্যবিন্দু অভিন্ন: \(\frac{z_1 + z_3}{2} = \frac{z_2 + z_4}{2} \implies z_4 = z_1 + z_3 - z_2 = (2 + 3i) + (4 - i) - (-1 + 5i) = 7 - 3i\)।
+      </div>
+    </article>
+
+    <!-- Q6 EN -->
+    <article class="question-card en-block" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="2,4">
+      <span class="lang-badge badge-en">English</span> <span class="meta-tag">Numerical Answer | Medium</span>
+      <p><strong>Question 6:</strong> Find the area (in square units, exact decimal) of the triangle on the Argand plane whose vertices are the origin \(O\), \(z = 3 + 4i\), and \(iz\).</p>
+      <div class="answer-block" data-tutorial-part="answer">Answer: \(12.5\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Multiplying \(z\) by \(i\) rotates its position vector by \(90°\) anticlockwise without changing its length, so \(iz = -4 + 3i\) is perpendicular to \(z\) and \(|iz| = |z| = \sqrt{3^2 + 4^2} = 5\). Thus the triangle is a right-angled triangle with legs of length \(5\) and \(5\). Area \(= \frac{1}{2} \times 5 \times 5 = 12.5\).
+      </div>
+    </article>
+
+    <!-- Q6 BN -->
+    <article class="question-card bn-block" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="bengali" data-syllabus-items="2,4">
+      <span class="lang-badge badge-bn">বাংলা (Bengali)</span> <span class="meta-tag">সংখ্যাভিত্তিক উত্তর | মাঝারি</span>
+      <p><strong>প্রশ্ন ৬:</strong> আর্গান্ড সমতলে মূলবিন্দু \(O\), \(z = 3 + 4i\) এবং \(iz\) বিন্দু তিনটি দ্বারা গঠিত ত্রিভুজের ক্ষেত্রফল (বর্গ এককে, সঠিক দশমিকে) নির্ণয় করো।</p>
+      <div class="answer-block" data-tutorial-part="answer">উত্তর: \(12.5\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> \(z\)-কে \(i\) দ্বারা গুণ করলে এর অবস্থান ভেক্টরের দৈর্ঘ্য অপরিবর্তিত থেকে তা ঘড়ির কাঁটার বিপরীত দিকে \(90°\) কোণে ঘুরে যায়, তাই \(iz = -4 + 3i\) ভেক্টরটি \(z\)-এর ওপর লম্ব এবং \(|iz| = |z| = \sqrt{3^2 + 4^2} = 5\)। সুতরাং ত্রিভুজটি একটি সমকোণী ত্রিভুজ যার সমকোণ সংলগ্ন বাহু দুটির দৈর্ঘ্য \(5\) ও \(5\)। ক্ষেত্রফল \(= \frac{1}{2} \times 5 \times 5 = 12.5\)।
+      </div>
+    </article>
+
+    <!-- Q7 EN -->
+    <article class="question-card en-block" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="lang-badge badge-en">English</span> <span class="meta-tag">Single-Choice MCQ | Easy</span>
+      <p><strong>Question 7:</strong> What is the multiplicative inverse of \(z = 3 - 4i\)?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{3}{25} - \frac{4}{25}i\)</li>
+        <li>(B) \(\frac{3}{25} + \frac{4}{25}i\)</li>
+        <li>(C) \(\frac{3}{5} + \frac{4}{5}i\)</li>
+        <li>(D) \(-\frac{3}{25} + \frac{4}{25}i\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (B) \(\frac{3}{25} + \frac{4}{25}i\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> The multiplicative inverse is \(z^{-1} = \frac{\bar{z}}{|z|^2} = \frac{3 + 4i}{3^2 + (-4)^2} = \frac{3 + 4i}{25} = \frac{3}{25} + \frac{4}{25}i\).
+      </div>
+    </article>
+
+    <!-- Q7 BN -->
+    <article class="question-card bn-block" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="bengali" data-syllabus-items="3">
+      <span class="lang-badge badge-bn">বাংলা (Bengali)</span> <span class="meta-tag">একক-সঠিক MCQ | সহজ</span>
+      <p><strong>প্রশ্ন ৭:</strong> \(z = 3 - 4i\)-এর গুণাত্মক বিপরীত কত?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{3}{25} - \frac{4}{25}i\)</li>
+        <li>(B) \(\frac{3}{25} + \frac{4}{25}i\)</li>
+        <li>(C) \(\frac{3}{5} + \frac{4}{5}i\)</li>
+        <li>(D) \(-\frac{3}{25} + \frac{4}{25}i\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">উত্তর: (B) \(\frac{3}{25} + \frac{4}{25}i\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> গুণাত্মক বিপরীত হলো \(z^{-1} = \frac{\bar{z}}{|z|^2} = \frac{3 + 4i}{3^2 + (-4)^2} = \frac{3 + 4i}{25} = \frac{3}{25} + \frac{4}{25}i\)।
+      </div>
+    </article>
+
+    <!-- Q8 EN -->
+    <article class="question-card en-block" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="3,4">
+      <span class="lang-badge badge-en">English</span> <span class="meta-tag">Single-Choice MCQ | Medium</span>
+      <p><strong>Question 8:</strong> How many non-zero complex numbers \(z\) satisfy the equation \(\bar{z} = iz^2\)?</p>
+      <ul class="options-list">
+        <li>(A) \(1\)</li>
+        <li>(B) \(2\)</li>
+        <li>(C) \(3\)</li>
+        <li>(D) \(4\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (C) \(3\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Taking the modulus on both sides gives \(|\bar{z}| = |i||z|^2 \implies |z| = |z|^2\). Since \(z \neq 0\), \(|z| = 1\), which implies \(z\bar{z} = 1\), so \(\bar{z} = \frac{1}{z}\). Substituting into the equation gives \(\frac{1}{z} = iz^2 \implies z^3 = \frac{1}{i} = -i\). The cubic equation \(z^3 + i = 0\) has \(3\) distinct non-zero roots (each with modulus \(1\)).
+      </div>
+    </article>
+
+    <!-- Q8 BN -->
+    <article class="question-card bn-block" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="bengali" data-syllabus-items="3,4">
+      <span class="lang-badge badge-bn">বাংলা (Bengali)</span> <span class="meta-tag">একক-সঠিক MCQ | মাঝারি</span>
+      <p><strong>প্রশ্ন ৮:</strong> কতগুলো অশূন্য জটিল সংখ্যা \(z\) দ্বারা \(\bar{z} = iz^2\) সমীকরণটি সিদ্ধ হয়?</p>
+      <ul class="options-list">
+        <li>(A) \(1\)</li>
+        <li>(B) \(2\)</li>
+        <li>(C) \(3\)</li>
+        <li>(D) \(4\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">উত্তর: (C) \(3\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> উভয় পক্ষে মডিউলাস নিয়ে পাই \(|\bar{z}| = |i||z|^2 \implies |z| = |z|^2\)। যেহেতু \(z \neq 0\), তাই \(|z| = 1\), অর্থাৎ \(z\bar{z} = 1 \implies \bar{z} = \frac{1}{z}\)। সমীকরণে বসিয়ে পাই \(\frac{1}{z} = iz^2 \implies z^3 = \frac{1}{i} = -i\)। ত্রিঘাত সমীকরণ \(z^3 + i = 0\)-এর \(3\)টি ভিন্ন অশূন্য বীজ রয়েছে (প্রত্যেকের মডিউলাস \(1\))।
+      </div>
+    </article>
+
+    <!-- Q9 EN -->
+    <article class="question-card en-block" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="2,3,4">
+      <span class="lang-badge badge-en">English</span> <span class="meta-tag">Numerical Answer | Hard</span>
+      <p><strong>Question 9:</strong> Let \(z\) be a complex number such that \(\frac{z - 2i}{z + 2i}\) is purely imaginary. Find the minimum possible value of \(|z - 3 - 4i|\).</p>
+      <div class="answer-block" data-tutorial-part="answer">Answer: \(3\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(z = x + iy\) (\(z \neq -2i\)). Then:
+        \[
+          \frac{z - 2i}{z + 2i} = \frac{x + i(y - 2)}{x + i(y + 2)} = \frac{\big(x + i(y - 2)\big)\big(x - i(y + 2)\big)}{x^2 + (y + 2)^2}
+        \]
+        The real part is \(\frac{x^2 + (y - 2)(y + 2)}{x^2 + (y + 2)^2} = \frac{x^2 + y^2 - 4}{x^2 + (y + 2)^2}\). For the quotient to be purely imaginary, this real part must be \(0\) (and the imaginary part non-zero, so \(z \neq 2i\)). Hence \(x^2 + y^2 = 4\), which is a circle centered at \(O(0, 0)\) of radius \(2\) (excluding \(z = \pm 2i\)). We want the minimum distance from \(z\) on this circle to \(P(3, 4)\). The distance from \(O(0, 0)\) to \(P(3, 4)\) is \(\sqrt{3^2 + 4^2} = 5\). Thus, the minimum distance is \(5 - 2 = 3\) (attained at \(z = \frac{6}{5} + \frac{8}{5}i \neq \pm 2i\)).
+      </div>
+    </article>
+
+    <!-- Q9 BN -->
+    <article class="question-card bn-block" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="bengali" data-syllabus-items="2,3,4">
+      <span class="lang-badge badge-bn">বাংলা (Bengali)</span> <span class="meta-tag">সংখ্যাভিত্তিক উত্তর | কঠিন</span>
+      <p><strong>প্রশ্ন ৯:</strong> ধরা যাক \(z\) একটি জটিল সংখ্যা যাতে \(\frac{z - 2i}{z + 2i}\) বিশুদ্ধ কাল্পনিক হয়। \(|z - 3 - 4i|\)-এর সর্বনিম্ন সম্ভাব্য মান নির্ণয় করো।</p>
+      <div class="answer-block" data-tutorial-part="answer">উত্তর: \(3\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> ধরি \(z = x + iy\) (\(z \neq -2i\))। তাহলে:
+        \[
+          \frac{z - 2i}{z + 2i} = \frac{x + i(y - 2)}{x + i(y + 2)} = \frac{\big(x + i(y - 2)\big)\big(x - i(y + 2)\big)}{x^2 + (y + 2)^2}
+        \]
+        এর বাস্তব অংশ হলো \(\frac{x^2 + y^2 - 4}{x^2 + (y + 2)^2}\)। ভাগফলটি বিশুদ্ধ কাল্পনিক হওয়ার জন্য বাস্তব অংশ \(0\) (এবং কাল্পনিক অংশ অশূন্য, অর্থাৎ \(z \neq 2i\)) হতে হবে। সুতরাং \(x^2 + y^2 = 4\), যা \(O(0, 0)\) কেন্দ্র ও \(2\) ব্যাসার্ধবিশিষ্ট একটি বৃত্ত নির্দেশ করে (\(z = \pm 2i\) বাদে)। আমাদের এই বৃত্তের ওপর অবস্থিত \(z\) থেকে \(P(3, 4)\) বিন্দুর সর্বনিম্ন দূরত্ব নির্ণয় করতে হবে। \(O(0, 0)\) থেকে \(P(3, 4)\)-এর দূরত্ব \(\sqrt{3^2 + 4^2} = 5\)। অতএব, সর্বনিম্ন দূরত্ব হলো \(5 - 2 = 3\) (যা \(z = \frac{6}{5} + \frac{8}{5}i \neq \pm 2i\) বিন্দুতে অর্জিত হয়)।
+      </div>
+    </article>
+
+    <!-- Q10 EN -->
+    <article class="question-card en-block" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="lang-badge badge-en">English</span> <span class="meta-tag">Single-Choice MCQ | Easy</span>
+      <p><strong>Question 10:</strong> What is the principal argument \(\mathrm{Arg}(z)\) of \(z = -2\sqrt{3} - 2i\)?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{5\pi}{6}\)</li>
+        <li>(B) \(-\frac{5\pi}{6}\)</li>
+        <li>(C) \(-\frac{\pi}{6}\)</li>
+        <li>(D) \(\frac{7\pi}{6}\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (B) \(-\frac{5\pi}{6}\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Here \(a = -2\sqrt{3} &lt; 0\) and \(b = -2 &lt; 0\), so \(z\) lies in Quadrant III. The acute reference angle is \(\alpha = \arctan\left(\frac{2}{2\sqrt{3}}\right) = \arctan\left(\frac{1}{\sqrt{3}}\right) = \frac{\pi}{6}\). In Quadrant III, \(\mathrm{Arg}(z) = -(\pi - \alpha) = -\left(\pi - \frac{\pi}{6}\right) = -\frac{5\pi}{6}\).
+      </div>
+    </article>
+
+    <!-- Q10 BN -->
+    <article class="question-card bn-block" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="bengali" data-syllabus-items="4">
+      <span class="lang-badge badge-bn">বাংলা (Bengali)</span> <span class="meta-tag">একক-সঠিক MCQ | সহজ</span>
+      <p><strong>প্রশ্ন ১০:</strong> \(z = -2\sqrt{3} - 2i\)-এর মুখ্য আর্গুমেন্ট \(\mathrm{Arg}(z)\) কত?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{5\pi}{6}\)</li>
+        <li>(B) \(-\frac{5\pi}{6}\)</li>
+        <li>(C) \(-\frac{\pi}{6}\)</li>
+        <li>(D) \(\frac{7\pi}{6}\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">উত্তর: (B) \(-\frac{5\pi}{6}\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> এখানে \(a = -2\sqrt{3} &lt; 0\) এবং \(b = -2 &lt; 0\), তাই \(z\) তৃতীয় পাদে অবস্থিত। সূক্ষ্মকোণ \(\alpha = \arctan\left(\frac{2}{2\sqrt{3}}\right) = \arctan\left(\frac{1}{\sqrt{3}}\right) = \frac{\pi}{6}\)। তৃতীয় পাদে \(\mathrm{Arg}(z) = -(\pi - \alpha) = -\left(\pi - \frac{\pi}{6}\right) = -\frac{5\pi}{6}\)।
+      </div>
+    </article>
+
+    <!-- Q11 EN -->
+    <article class="question-card en-block" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="lang-badge badge-en">English</span> <span class="meta-tag">Single-Choice MCQ | Medium</span>
+      <p><strong>Question 11:</strong> For \(\alpha \in (\pi, 2\pi)\), find the modulus and principal argument of \(z = 1 - \cos\alpha + i\sin\alpha\).</p>
+      <ul class="options-list">
+        <li>(A) \(2\sin\frac{\alpha}{2},\; \frac{\pi - \alpha}{2}\)</li>
+        <li>(B) \(-2\sin\frac{\alpha}{2},\; \frac{\pi - \alpha}{2}\)</li>
+        <li>(C) \(2\sin\frac{\alpha}{2},\; \frac{\alpha - \pi}{2}\)</li>
+        <li>(D) \(2\cos\frac{\alpha}{2},\; \frac{\pi - \alpha}{2}\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (A) \(2\sin\frac{\alpha}{2},\; \frac{\pi - \alpha}{2}\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Using half-angle identities:
+        \[
+          z = 2\sin^2\frac{\alpha}{2} + 2i\sin\frac{\alpha}{2}\cos\frac{\alpha}{2} = 2\sin\frac{\alpha}{2}\left(\sin\frac{\alpha}{2} + i\cos\frac{\alpha}{2}\right)
+        \]
+        Since \(\alpha \in (\pi, 2\pi)\), \(\frac{\alpha}{2} \in \left(\frac{\pi}{2}, \pi\right)\), so \(\sin\frac{\alpha}{2} &gt; 0\) and \(\cos\frac{\alpha}{2} &lt; 0\). Thus \(|z| = 2\sin\frac{\alpha}{2}\). Writing \(\sin\frac{\alpha}{2} + i\cos\frac{\alpha}{2} = \cos\left(\frac{\pi - \alpha}{2}\right) + i\sin\left(\frac{\pi - \alpha}{2}\right)\), and noting \(\frac{\pi - \alpha}{2} \in \left(-\frac{\pi}{2}, 0\right) \subset (-\pi, \pi]\), we get \(\mathrm{Arg}(z) = \frac{\pi - \alpha}{2}\).
+      </div>
+    </article>
+
+    <!-- Q11 BN -->
+    <article class="question-card bn-block" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="bengali" data-syllabus-items="4">
+      <span class="lang-badge badge-bn">বাংলা (Bengali)</span> <span class="meta-tag">একক-সঠিক MCQ | মাঝারি</span>
+      <p><strong>প্রশ্ন ১১:</strong> \(\alpha \in (\pi, 2\pi)\)-এর জন্য \(z = 1 - \cos\alpha + i\sin\alpha\)-এর মডিউলাস ও মুখ্য আর্গুমেন্ট নির্ণয় করো।</p>
+      <ul class="options-list">
+        <li>(A) \(2\sin\frac{\alpha}{2},\; \frac{\pi - \alpha}{2}\)</li>
+        <li>(B) \(-2\sin\frac{\alpha}{2},\; \frac{\pi - \alpha}{2}\)</li>
+        <li>(C) \(2\sin\frac{\alpha}{2},\; \frac{\alpha - \pi}{2}\)</li>
+        <li>(D) \(2\cos\frac{\alpha}{2},\; \frac{\pi - \alpha}{2}\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">উত্তর: (A) \(2\sin\frac{\alpha}{2},\; \frac{\pi - \alpha}{2}\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> অর্ধ-কোণ অভেদ ব্যবহার করে পাই:
+        \[
+          z = 2\sin^2\frac{\alpha}{2} + 2i\sin\frac{\alpha}{2}\cos\frac{\alpha}{2} = 2\sin\frac{\alpha}{2}\left(\sin\frac{\alpha}{2} + i\cos\frac{\alpha}{2}\right)
+        \]
+        যেহেতু \(\alpha \in (\pi, 2\pi)\), তাই \(\frac{\alpha}{2} \in \left(\frac{\pi}{2}, \pi\right)\), ফলে \(\sin\frac{\alpha}{2} &gt; 0\) এবং \(\cos\frac{\alpha}{2} &lt; 0\)। সুতরাং \(|z| = 2\sin\frac{\alpha}{2}\)। আবার \(\sin\frac{\alpha}{2} + i\cos\frac{\alpha}{2} = \cos\left(\frac{\pi - \alpha}{2}\right) + i\sin\left(\frac{\pi - \alpha}{2}\right)\) এবং \(\frac{\pi - \alpha}{2} \in \left(-\frac{\pi}{2}, 0\right) \subset (-\pi, \pi]\) হওয়ায় \(\mathrm{Arg}(z) = \frac{\pi - \alpha}{2}\)।
+      </div>
+    </article>
+
+    <!-- Q12 EN -->
+    <article class="question-card en-block" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="lang-badge badge-en">English</span> <span class="meta-tag">Numerical Answer | Medium</span>
+      <p><strong>Question 12:</strong> If \(|z + 4| \le 3\), find the difference between the maximum and minimum possible values of \(|z + 1|\).</p>
+      <div class="answer-block" data-tutorial-part="answer">Answer: \(6\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(w = z + 1\), so \(z + 4 = w + 3\). The condition becomes \(|w + 3| \le 3\). By the triangle inequality, \(|w| = |(w + 3) - 3| \le |w + 3| + |-3| \le 3 + 3 = 6\), attained at \(w = 6\) (Wait: at \(z = -7\), \(|-7 + 4| = 3\) and \(|-7 + 1| = 6\)). For the minimum, note that \(z = -1\) (i.e., \(w = 0\)) satisfies \(|-1 + 4| = 3 \le 3\), so \(\min |z + 1| = 0\). Therefore, the difference is \(6 - 0 = 6\).
+      </div>
+    </article>
+
+    <!-- Q12 BN -->
+    <article class="question-card bn-block" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="bengali" data-syllabus-items="4">
+      <span class="lang-badge badge-bn">বাংলা (Bengali)</span> <span class="meta-tag">সংখ্যাভিত্তিক উত্তর | মাঝারি</span>
+      <p><strong>প্রশ্ন ১২:</strong> যদি \(|z + 4| \le 3\) হয়, তবে \(|z + 1|\)-এর সর্বোচ্চ ও সর্বনিম্ন সম্ভাব্য মানের পার্থক্য নির্ণয় করো।</p>
+      <div class="answer-block" data-tutorial-part="answer">উত্তর: \(6\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> ধরি \(w = z + 1\), তাহলে \(z + 4 = w + 3\)। শর্তটি দাঁড়ায় \(|w + 3| \le 3\)। ত্রিভুজ অসমতা অনুযায়ী, \(|w| = |(w + 3) - 3| \le |w + 3| + |-3| \le 3 + 3 = 6\) (যা \(z = -7\)-এর জন্য অর্জিত হয়: \(|-7 + 4| = 3\) এবং \(|-7 + 1| = 6\))। সর্বনিম্ন মানের জন্য লক্ষ্য করো \(z = -1\) (অর্থাৎ \(w = 0\)) দ্বারা \(|-1 + 4| = 3 \le 3\) সিদ্ধ হয়, তাই \(\min |z + 1| = 0\)। অতএব, পার্থক্য \(= 6 - 0 = 6\)।
+      </div>
+    </article>
+
+    <!-- Q13 EN -->
+    <article class="question-card en-block" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="2,3,4">
+      <span class="lang-badge badge-en">English</span> <span class="meta-tag">Single-Choice MCQ | Medium</span>
+      <p><strong>Question 13:</strong> If \(z_1\) and \(z_2\) are two non-zero complex numbers such that \(|z_1 + z_2| = |z_1 - z_2|\), then \(\frac{z_1}{z_2}\) is:</p>
+      <ul class="options-list">
+        <li>(A) Purely real</li>
+        <li>(B) Purely imaginary</li>
+        <li>(C) Equal to \(1\)</li>
+        <li>(D) Equal to \(-1\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (B) Purely imaginary</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Squaring both sides of \(|z_1 + z_2| = |z_1 - z_2|\) gives:
+        \[
+          |z_1|^2 + |z_2|^2 + 2\,\mathrm{Re}(z_1\bar{z}_2) = |z_1|^2 + |z_2|^2 - 2\,\mathrm{Re}(z_1\bar{z}_2) \implies \mathrm{Re}(z_1\bar{z}_2) = 0
+        \]
+        Since \(\frac{z_1}{z_2} = \frac{z_1\bar{z}_2}{|z_2|^2}\) and \(z_1, z_2 \neq 0\), we have \(\mathrm{Re}\left(\frac{z_1}{z_2}\right) = 0\) with \(\frac{z_1}{z_2} \neq 0\). Thus \(\frac{z_1}{z_2}\) is purely imaginary.
+      </div>
+    </article>
+
+    <!-- Q13 BN -->
+    <article class="question-card bn-block" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="bengali" data-syllabus-items="2,3,4">
+      <span class="lang-badge badge-bn">বাংলা (Bengali)</span> <span class="meta-tag">একক-সঠিক MCQ | মাঝারি</span>
+      <p><strong>প্রশ্ন ১৩:</strong> যদি \(z_1\) ও \(z_2\) দুটি অশূন্য জটিল সংখ্যা হয় যাতে \(|z_1 + z_2| = |z_1 - z_2|\), তবে \(\frac{z_1}{z_2}\) হবে:</p>
+      <ul class="options-list">
+        <li>(A) বিশুদ্ধ বাস্তব</li>
+        <li>(B) বিশুদ্ধ কাল্পনিক</li>
+        <li>(C) \(1\)-এর সমান</li>
+        <li>(D) \(-1\)-এর সমান</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">উত্তর: (B) বিশুদ্ধ কাল্পনিক</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> \(|z_1 + z_2| = |z_1 - z_2|\)-এর উভয় পক্ষে বর্গ করে পাই:
+        \[
+          |z_1|^2 + |z_2|^2 + 2\,\mathrm{Re}(z_1\bar{z}_2) = |z_1|^2 + |z_2|^2 - 2\,\mathrm{Re}(z_1\bar{z}_2) \implies \mathrm{Re}(z_1\bar{z}_2) = 0
+        \]
+        যেহেতু \(\frac{z_1}{z_2} = \frac{z_1\bar{z}_2}{|z_2|^2}\) এবং \(z_1, z_2 \neq 0\), তাই \(\mathrm{Re}\left(\frac{z_1}{z_2}\right) = 0\) এবং \(\frac{z_1}{z_2} \neq 0\)। অতএব \(\frac{z_1}{z_2}\) বিশুদ্ধ কাল্পনিক।
+      </div>
+    </article>
+
+    <!-- Q14 EN -->
+    <article class="question-card en-block" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="1,3">
+      <span class="lang-badge badge-en">English</span> <span class="meta-tag">Single-Choice MCQ | Hard</span>
+      <p><strong>Question 14:</strong> If \(z = \frac{(1 + i\sqrt{3})^2}{4i(1 - i\sqrt{3})}\), then \(\mathrm{Re}(z) + \mathrm{Im}(z)\) equals:</p>
+      <ul class="options-list">
+        <li>(A) \(0\)</li>
+        <li>(B) \(\frac{1}{2}\)</li>
+        <li>(C) \(-\frac{1}{2}\)</li>
+        <li>(D) \(1\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (B) \(\frac{1}{2}\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(u = 1 + i\sqrt{3}\), so \(\bar{u} = 1 - i\sqrt{3}\) and \(u\bar{u} = |u|^2 = 1 + 3 = 4\). Multiply numerator and denominator by \(u\):
+        \[
+          z = \frac{u^2}{4i\bar{u}} = \frac{u^3}{4i(u\bar{u})} = \frac{u^3}{16i}
+        \]
+        Now compute \(u^3 = (1 + i\sqrt{3})^3 = 1 + 3i\sqrt{3} + 3(i\sqrt{3})^2 + (i\sqrt{3})^3 = 1 + 3i\sqrt{3} - 9 - 3i\sqrt{3} = -8\). Thus:
+        \[
+          z = \frac{-8}{16i} = \frac{-1}{2i} = \frac{i}{2} = 0 + \frac{1}{2}i
+        \]
+        Therefore, \(\mathrm{Re}(z) + \mathrm{Im}(z) = 0 + \frac{1}{2} = \frac{1}{2}\).
+      </div>
+    </article>
+
+    <!-- Q14 BN -->
+    <article class="question-card bn-block" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="bengali" data-syllabus-items="1,3">
+      <span class="lang-badge badge-bn">বাংলা (Bengali)</span> <span class="meta-tag">একক-সঠিক MCQ | কঠিন</span>
+      <p><strong>প্রশ্ন ১৪:</strong> যদি \(z = \frac{(1 + i\sqrt{3})^2}{4i(1 - i\sqrt{3})}\) হয়, তবে \(\mathrm{Re}(z) + \mathrm{Im}(z)\)-এর মান কত?</p>
+      <ul class="options-list">
+        <li>(A) \(0\)</li>
+        <li>(B) \(\frac{1}{2}\)</li>
+        <li>(C) \(-\frac{1}{2}\)</li>
+        <li>(D) \(1\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">উত্তর: (B) \(\frac{1}{2}\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> ধরি \(u = 1 + i\sqrt{3}\), তাহলে \(\bar{u} = 1 - i\sqrt{3}\) এবং \(u\bar{u} = |u|^2 = 1 + 3 = 4\)। লব ও হরকে \(u\) দ্বারা গুণ করে পাই:
+        \[
+          z = \frac{u^2}{4i\bar{u}} = \frac{u^3}{4i(u\bar{u})} = \frac{u^3}{16i}
+        \]
+        এখন \(u^3 = (1 + i\sqrt{3})^3 = 1 + 3i\sqrt{3} + 3(i\sqrt{3})^2 + (i\sqrt{3})^3 = 1 + 3i\sqrt{3} - 9 - 3i\sqrt{3} = -8\)। অতএব:
+        \[
+          z = \frac{-8}{16i} = \frac{-1}{2i} = \frac{i}{2} = 0 + \frac{1}{2}i
+        \]
+        সুতরাং, \(\mathrm{Re}(z) + \mathrm{Im}(z) = 0 + \frac{1}{2} = \frac{1}{2}\)।
+      </div>
+    </article>
+
+    <!-- Q15 EN -->
+    <article class="question-card en-block" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="2,4">
+      <span class="lang-badge badge-en">English</span> <span class="meta-tag">Numerical Answer | Hard</span>
+      <p><strong>Question 15:</strong> Let \(z\) be a complex number satisfying \(|z - 1| = |z - i| = |z + 1|\). Find the value of \(|z - (3 + 4i)|\).</p>
+      <div class="answer-block" data-tutorial-part="answer">Answer: \(5\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(z = x + iy\). Geometrically, \(z\) is equidistant from \(1\), \(i\), and \(-1\) on the Argand plane (the circumcenter of the right triangle with vertices \((-1, 0)\), \((1, 0)\), and \((0, 1)\)). Algebraically, \(|z - 1| = |z + 1| \implies (x - 1)^2 + y^2 = (x + 1)^2 + y^2 \implies x = 0\). Next, \(|z - 1| = |z - i| \implies (x - 1)^2 + y^2 = x^2 + (y - 1)^2 \implies x = y\). Combining both gives \(x = 0, y = 0\), so \(z = 0\). Therefore, \(|z - (3 + 4i)| = |-(3 + 4i)| = \sqrt{3^2 + 4^2} = 5\).
+      </div>
+    </article>
+
+    <!-- Q15 BN -->
+    <article class="question-card bn-block" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="bengali" data-syllabus-items="2,4">
+      <span class="lang-badge badge-bn">বাংলা (Bengali)</span> <span class="meta-tag">সংখ্যাভিত্তিক উত্তর | কঠিন</span>
+      <p><strong>প্রশ্ন ১৫:</strong> ধরা যাক \(z\) একটি জটিল সংখ্যা যা \(|z - 1| = |z - i| = |z + 1|\) শর্তটি সিদ্ধ করে। \(|z - (3 + 4i)|\)-এর মান নির্ণয় করো।</p>
+      <div class="answer-block" data-tutorial-part="answer">উত্তর: \(5\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> ধরি \(z = x + iy\)। জ্যামিতিকভাবে, আর্গান্ড সমতলে \(z\) বিন্দুটি \(1\), \(i\) ও \(-1\) থেকে সমদূরবর্তী (অর্থাৎ \((-1, 0)\), \((1, 0)\) ও \((0, 1)\) শীর্ষবিন্দুবিশিষ্ট সমকোণী ত্রিভুজের পরিকেন্দ্র)। বীজগাণিতিকভাবে, \(|z - 1| = |z + 1| \implies (x - 1)^2 + y^2 = (x + 1)^2 + y^2 \implies x = 0\)। আবার \(|z - 1| = |z - i| \implies (x - 1)^2 + y^2 = x^2 + (y - 1)^2 \implies x = y\)। উভয় থেকে পাই \(x = 0, y = 0\), অর্থাৎ \(z = 0\)। সুতরাং \(|z - (3 + 4i)| = |-(3 + 4i)| = \sqrt{3^2 + 4^2} = 5\)।
+      </div>
+    </article>
+  </section>
+
+  <!-- COMMON PITFALLS & REVISION RECAP -->
+  <section>
+    <h2>5. Common Pitfalls &amp; Revision Recap</h2>
+    <h2>৫. সাধারণ ভুল ও সংক্ষিপ্ত পুনরালোচনা</h2>
+
+    <div class="pitfall-card en-block">
+      <span class="lang-badge badge-en">English</span>
+      <h3>Common Pitfalls to Avoid</h3>
+      <ul>
+        <li><strong>Using \(\arctan(b/a)\) blindly for argument:</strong> \(\arctan(b/a)\) only gives angles in \((-\pi/2, \pi/2)\). Always determine the quadrant of \((a, b)\) first and use Table 2.4.</li>
+        <li><strong>Assuming \(\sqrt{a}\sqrt{b} = \sqrt{ab}\):</strong> False when both \(a &lt; 0\) and \(b &lt; 0\). Always factor out \(i = \sqrt{-1}\) first.</li>
+        <li><strong>Including \(i\) in \(\mathrm{Im}(z)\):</strong> For \(z = 3 - 4i\), \(\mathrm{Im}(z) = -4\), not \(-4i\).</li>
+        <li><strong>Comparing non-real complex numbers:</strong> Never write \(z_1 &lt; z_2\); only moduli or real/imaginary parts can be ordered.</li>
+        <li><strong>Forgetting \(z \neq 0\) for purely imaginary or argument:</strong> \(z = 0\) satisfies \(z = -\bar{z}\), so check \(z \neq 0\) when proving \(z\) is purely imaginary; \(\mathrm{Arg}(0)\) is undefined.</li>
+      </ul>
+      <h3>Concise Revision Recap</h3>
+      <ul>
+        <li>\(z = (a, b) = a + ib\), \(i^2 = -1\), \(i^4 = 1\).</li>
+        <li>Conjugate: \(\bar{z} = a - ib\); \(z\bar{z} = |z|^2\); \(z^{-1} = \frac{\bar{z}}{|z|^2}\) (\(z \neq 0\)).</li>
+        <li>Modulus: \(|z| = \sqrt{a^2 + b^2}\); \(\big||z_1| - |z_2|\big| \le |z_1 \pm z_2| \le |z_1| + |z_2|\); \(|z_1 + z_2|^2 + |z_1 - z_2|^2 = 2(|z_1|^2 + |z_2|^2)\).</li>
+        <li>Principal Argument: \(\mathrm{Arg}(z) \in (-\pi, \pi]\); polar form \(z = r(\cos\theta + i\sin\theta)\).</li>
+      </ul>
+    </div>
+
+    <div class="pitfall-card bn-block">
+      <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+      <h3>এড়িয়ে চলার মতো সাধারণ ভুল</h3>
+      <ul>
+        <li><strong>আর্গুমেন্টের জন্য অন্ধভাবে \(\arctan(b/a)\) ব্যবহার:</strong> \(\arctan(b/a)\) কেবল \((-\pi/2, \pi/2)\) ব্যবধির কোণ দেয়। সর্বদা আগে \((a, b)\) কোন পাদে আছে তা দেখে নিয়ে সঠিক সূত্র প্রয়োগ করবে।</li>
+        <li><strong>\(\sqrt{a}\sqrt{b} = \sqrt{ab}\) ধরে নেওয়া:</strong> \(a &lt; 0\) ও \(b &lt; 0\) উভয়ই ঋণাত্মক হলে এটি মিথ্যা। সর্বদা আগে \(i = \sqrt{-1}\) আলাদা করে নেবে।</li>
+        <li><strong>\(\mathrm{Im}(z)\)-এর মধ্যে \(i\) অন্তর্ভুক্ত করা:</strong> \(z = 3 - 4i\)-এর জন্য \(\mathrm{Im}(z) = -4\), \(-4i\) নয়।</li>
+        <li><strong>অবাস্তব জটিল সংখ্যার তুলনা:</strong> কখনোই \(z_1 &lt; z_2\) লিখবে না; কেবল মডিউলাস বা বাস্তব/কাল্পনিক অংশের মধ্যে ক্রম-অসমতা প্রযোজ্য।</li>
+        <li><strong>বিশুদ্ধ কাল্পনিক ও আর্গুমেন্টের ক্ষেত্রে \(z \neq 0\) ভুলে যাওয়া:</strong> \(z = 0\)-ও \(z = -\bar{z}\) সিদ্ধ করে, তাই বিশুদ্ধ কাল্পনিক প্রমাণে \(z \neq 0\) যাচাই করো; \(\mathrm{Arg}(0)\) অসংজ্ঞায়িত।</li>
+      </ul>
+      <h3>সংক্ষিপ্ত পুনরালোচনা</h3>
+      <ul>
+        <li>\(z = (a, b) = a + ib\), \(i^2 = -1\), \(i^4 = 1\)।</li>
+        <li>অনুবন্ধী: \(\bar{z} = a - ib\); \(z\bar{z} = |z|^2\); \(z^{-1} = \frac{\bar{z}}{|z|^2}\) (\(z \neq 0\))।</li>
+        <li>মডিউলাস: \(|z| = \sqrt{a^2 + b^2}\); \(\big||z_1| - |z_2|\big| \le |z_1 \pm z_2| \le |z_1| + |z_2|\); \(|z_1 + z_2|^2 + |z_1 - z_2|^2 = 2(|z_1|^2 + |z_2|^2)\)।</li>
+        <li>মুখ্য আর্গুমেন্ট: \(\mathrm{Arg}(z) \in (-\pi, \pi]\); পোলার আকার \(z = r(\cos\theta + i\sin\theta)\)।</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- COVERAGE CHECKLIST -->
+  <section>
+    <h2>6. Syllabus Coverage Checklist</h2>
+    <h2>৬. পাঠ্যক্রম কভারেজ চেকলিস্ট</h2>
+
+    <div class="overview-box en-block">
+      <span class="lang-badge badge-en">English</span>
+      <table>
+        <thead>
+          <tr>
+            <th>Syllabus Item</th>
+            <th>Sub-Concept</th>
+            <th>Teaching Section</th>
+            <th>Worked Examples</th>
+            <th>Practice Questions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Item 1</td>
+            <td>Complex numbers as ordered pairs \((a, b)\)</td>
+            <td>Section 2.1 (c1)</td>
+            <td>Example 1 (e1)</td>
+            <td>Q1, Q2, Q3, Q14</td>
+          </tr>
+          <tr>
+            <td>Item 1</td>
+            <td>Standard form \(a + ib\), powers of \(i\), equality</td>
+            <td>Section 2.1 (c1)</td>
+            <td>Example 1 (e1)</td>
+            <td>Q1, Q2, Q3, Q14</td>
+          </tr>
+          <tr>
+            <td>Item 2</td>
+            <td>Representation in the complex plane</td>
+            <td>Section 2.2 (c2)</td>
+            <td>Example 2 (e2)</td>
+            <td>Q4, Q5, Q6, Q9, Q13, Q15</td>
+          </tr>
+          <tr>
+            <td>Item 2</td>
+            <td>Argand diagram, vectors, reflection, distance</td>
+            <td>Section 2.2 (c2)</td>
+            <td>Example 2 (e2)</td>
+            <td>Q4, Q5, Q6, Q9, Q13, Q15</td>
+          </tr>
+          <tr>
+            <td>Item 3</td>
+            <td>Addition, subtraction, multiplication, division, inverse</td>
+            <td>Section 2.3 (c3)</td>
+            <td>Example 3 (e3), Example 6 (e6)</td>
+            <td>Q4, Q7, Q8, Q9, Q13, Q14</td>
+          </tr>
+          <tr>
+            <td>Item 3</td>
+            <td>Complex conjugate and algebraic properties</td>
+            <td>Section 2.3 (c3)</td>
+            <td>Example 3 (e3), Example 6 (e6)</td>
+            <td>Q7, Q8, Q9, Q13, Q14</td>
+          </tr>
+          <tr>
+            <td>Item 4</td>
+            <td>Modulus, triangle inequality, parallelogram identity</td>
+            <td>Section 2.4 (c4)</td>
+            <td>Example 4 (e4), Example 5 (e5), Example 6 (e6)</td>
+            <td>Q6, Q8, Q9, Q11, Q12, Q13, Q15</td>
+          </tr>
+          <tr>
+            <td>Item 4</td>
+            <td>Argument (amplitude) and principal argument</td>
+            <td>Section 2.4 (c4)</td>
+            <td>Example 4 (e4)</td>
+            <td>Q10, Q11</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="overview-box bn-block">
+      <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+      <table>
+        <thead>
+          <tr>
+            <th>পাঠ্যক্রম ক্রমিক</th>
+            <th>উপ-ধারণা</th>
+            <th>শিক্ষণীয় অংশ</th>
+            <th>উদাহরণ</th>
+            <th>অনুশীলনী প্রশ্ন</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>ক্রম ১</td>
+            <td>ক্রমিত জোড় \((a, b)\) হিসেবে জটিল সংখ্যা</td>
+            <td>অংশ ২.১ (c1)</td>
+            <td>উদাহরণ ১ (e1)</td>
+            <td>প্রশ্ন ১, ২, ৩, ১৪</td>
+          </tr>
+          <tr>
+            <td>ক্রম ১</td>
+            <td>আদর্শ আকার \(a + ib\), \(i\)-এর ঘাত, সমতা</td>
+            <td>অংশ ২.১ (c1)</td>
+            <td>উদাহরণ ১ (e1)</td>
+            <td>প্রশ্ন ১, ২, ৩, ১৪</td>
+          </tr>
+          <tr>
+            <td>ক্রম ২</td>
+            <td>জটিল সমতলে উপস্থাপন</td>
+            <td>অংশ ২.২ (c2)</td>
+            <td>উদাহরণ ২ (e2)</td>
+            <td>প্রশ্ন ৪, ৫, ৬, ৯, ১৩, ১৫</td>
+          </tr>
+          <tr>
+            <td>ক্রম ২</td>
+            <td>আর্গান্ড চিত্র, ভেক্টর, প্রতিবিম্ব, দূরত্ব</td>
+            <td>অংশ ২.২ (c2)</td>
+            <td>উদাহরণ ২ (e2)</td>
+            <td>প্রশ্ন ৪, ৫, ৬, ৯, ১৩, ১৫</td>
+          </tr>
+          <tr>
+            <td>ক্রম ৩</td>
+            <td>যোগ, বিয়োগ, গুণ, ভাগ ও বিপরীত</td>
+            <td>অংশ ২.৩ (c3)</td>
+            <td>উদাহরণ ৩ (e3), উদাহরণ ৬ (e6)</td>
+            <td>প্রশ্ন ৪, ৭, ৮, ৯, ১৩, ১৪</td>
+          </tr>
+          <tr>
+            <td>ক্রম ৩</td>
+            <td>অনুবন্ধী জটিল সংখ্যা ও বীজগাণিতিক ধর্ম</td>
+            <td>অংশ ২.৩ (c3)</td>
+            <td>উদাহরণ ৩ (e3), উদাহরণ ৬ (e6)</td>
+            <td>প্রশ্ন ৭, ৮, ৯, ১৩, ১৪</td>
+          </tr>
+          <tr>
+            <td>ক্রম ৪</td>
+            <td>মডিউলাস, ত্রিভুজ অসমতা, সামান্তরিক অভেদ</td>
+            <td>অংশ ২.৪ (c4)</td>
+            <td>উদাহরণ ৪ (e4), উদাহরণ ৫ (e5), উদাহরণ ৬ (e6)</td>
+            <td>প্রশ্ন ৬, ৮, ৯, ১১, ১২, ১৩, ১৫</td>
+          </tr>
+          <tr>
+            <td>ক্রম ৪</td>
+            <td>আর্গুমেন্ট (অ্যাম্প্লিচিউড) ও মুখ্য আর্গুমেন্ট</td>
+            <td>অংশ ২.৪ (c4)</td>
+            <td>উদাহরণ ৪ (e4)</td>
+            <td>প্রশ্ন ১০, ১১</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

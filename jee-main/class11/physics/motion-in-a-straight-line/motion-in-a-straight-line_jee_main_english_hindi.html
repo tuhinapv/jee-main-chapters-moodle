@@ -1,0 +1,1968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motion in a Straight Line — JEE Main Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --ink: #1E293B;
+      --muted: #475569;
+      --accent: #2563EB;
+      --teal: #0D9488;
+      --bg-soft: #F8FAFC;
+      --bg-hi: #F0FDF4;
+      --border: #CBD5E1;
+      --border-hi: #99F6E4;
+      --warn-bg: #FFFBEB;
+      --warn-border: #F59E0B;
+      --ans-bg: #EFF6FF;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px 16px;
+      font-family: 'Noto Sans Devanagari', 'Mangal', 'Kohinoor Devanagari', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      color: var(--ink);
+      background-color: #FFFFFF;
+      line-height: 1.65;
+      font-size: 15.5px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 4px;
+      background-color: #DBEAFE;
+      color: #1E40AF;
+    }
+
+    .badge.teal {
+      background-color: #CCFBF1;
+      color: #115E59;
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      line-height: 1.25;
+      margin: 6px 0;
+      color: #0F172A;
+    }
+
+    h2 {
+      font-size: 1.38rem;
+      line-height: 1.3;
+      margin: 28px 0 12px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+      color: #0F172A;
+    }
+
+    h3 {
+      font-size: 1.14rem;
+      line-height: 1.35;
+      margin: 18px 0 8px 0;
+      color: var(--accent);
+    }
+
+    h4 {
+      font-size: 1.02rem;
+      margin: 12px 0 6px 0;
+      color: #0F172A;
+    }
+
+    p {
+      margin: 0 0 10px 0;
+    }
+
+    ul, ol {
+      margin: 0 0 12px 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .block-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin: 14px 0 18px 0;
+      background-color: #FFFFFF;
+      max-width: 100%;
+    }
+
+    .block-card.lang-hi {
+      border-left-color: var(--teal);
+      background-color: #FAFFFE;
+    }
+
+    .block-card.example-card {
+      border-left-color: #7C3AED;
+      background-color: var(--bg-soft);
+    }
+
+    .block-card.example-card.lang-hi {
+      border-left-color: var(--teal);
+      background-color: var(--bg-hi);
+    }
+
+    .block-card.question-card {
+      border-left-color: #0F172A;
+      background-color: #FFFFFF;
+    }
+
+    .block-card.question-card.lang-hi {
+      border-left-color: var(--teal);
+      background-color: #FAFFFE;
+    }
+
+    .lang-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 3px;
+      margin-bottom: 8px;
+      background-color: #E2E8F0;
+      color: #334155;
+    }
+
+    .lang-hi .lang-tag {
+      background-color: #CCFBF1;
+      color: #115E59;
+    }
+
+    .formula-box {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+
+    .note-box {
+      background-color: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 5px;
+      padding: 10px 14px;
+      margin: 10px 0;
+    }
+
+    .svg-wrap {
+      margin: 14px auto;
+      max-width: 640px;
+      text-align: center;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      padding: 10px;
+      background-color: #FFFFFF;
+    }
+
+    .svg-caption {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+
+    th {
+      background-color: #F1F5F9;
+      font-weight: 700;
+      color: #0F172A;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 8px 0 12px 0;
+    }
+
+    .options-list li {
+      padding: 4px 0;
+    }
+
+    .answer-box {
+      background-color: var(--ans-bg);
+      border: 1px solid #BFDBFE;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin: 10px 0 8px 0;
+      font-weight: 600;
+    }
+
+    .solution-box {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px 12px;
+      margin-top: 6px;
+    }
+
+    .meta-pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 12px;
+      background-color: #F1F5F9;
+      color: #334155;
+      margin-left: 6px;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 14mm;
+      }
+
+      body {
+        padding: 0;
+        font-size: 10.5pt;
+        line-height: 1.5;
+        background-color: #FFFFFF;
+      }
+
+      .container {
+        max-width: 100%;
+      }
+
+      .block-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        margin: 10px 0 12px 0;
+        padding: 12px 14px;
+      }
+
+      .svg-wrap {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      table {
+        font-size: 9pt;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="container">
+
+    <!-- ==================== HEADER & OVERVIEW ==================== -->
+    <header class="doc-header">
+      <div class="badge-row">
+        <span class="badge">JEE Main Physics</span>
+        <span class="badge teal">English &amp; हिन्दी (Interleaved)</span>
+      </div>
+      <h1>Motion in a Straight Line / सरल रेखा में गति</h1>
+      <p><strong>Exam Focus:</strong> Conceptual clarity, graph interpretation, calculus-based kinematics, uniform acceleration, motion under gravity, and 1D relative velocity for JEE Main.</p>
+      <p><strong>परीक्षा फोकस:</strong> JEE Main के लिए अवधारणात्मक स्पष्टता, ग्राफ़ विश्लेषण, कैलकुलस-आधारित गतिकी, एकसमान त्वरण, गुरुत्व के अधीन गति तथा 1D सापेक्ष वेग।</p>
+    </header>
+
+    <section class="block-card">
+      <span class="lang-tag">English — Overview &amp; Prerequisites</span>
+      <h3>Learning Objectives &amp; Prerequisites</h3>
+      <p>This tutorial builds a complete, self-contained foundation in one-dimensional (rectilinear) kinematics. By working through the principles, graphs, worked examples, and practice problems, you will learn to:</p>
+      <ul>
+        <li>Define motion relative to a chosen frame of reference and distinguish path length (distance) from displacement.</li>
+        <li>Compute average speed, average velocity, instantaneous velocity, and instantaneous acceleration using both algebra and basic calculus.</li>
+        <li>Interpret position–time (\(x\text{–}t\)) and velocity–time (\(v\text{–}t\)) graphs using slopes and signed areas.</li>
+        <li>Apply the kinematic equations for uniformly accelerated motion, including vertical motion under gravity, and solve 1D relative-velocity problems.</li>
+      </ul>
+      <p><strong>Brief Prerequisites:</strong> Basic quadratic equations, standard derivatives \(\frac{d}{dt}(t^n) = n t^{n-1}\), and definite integrals \(\int t^n\,dt = \frac{t^{n+1}}{n+1}\) (for \(n \ne -1\)).</p>
+    </section>
+
+    <section class="block-card lang-hi">
+      <span class="lang-tag">हिन्दी — परिचय एवं पूर्व-आवश्यकताएँ</span>
+      <h3>अधिगम उद्देश्य एवं पूर्व-आवश्यकताएँ</h3>
+      <p>यह ट्यूटोरियल एक-विमीय (सरल रेखीय) गतिकी की संपूर्ण और आत्मनिर्भर नींव तैयार करता है। सिद्धांतों, ग्राफ़, हल किए गए उदाहरणों और अभ्यास प्रश्नों के माध्यम से आप निम्नलिखित कौशल विकसित करेंगे:</p>
+      <ul>
+        <li>चयनित निर्देश तंत्र के सापेक्ष गति को परिभाषित करना तथा पथ-लंबाई (दूरी) और विस्थापन में अंतर करना।</li>
+        <li>बीजगणित और प्रारंभिक कैलकुलस की सहायता से औसत चाल, औसत वेग, तात्क्षणिक वेग और तात्क्षणिक त्वरण की गणना करना।</li>
+        <li>प्रवणता (ढाल) और चिह्नित क्षेत्रफल का उपयोग करके स्थिति–समय (\(x\text{–}t\)) तथा वेग–समय (\(v\text{–}t\)) ग्राफ़ की व्याख्या करना।</li>
+        <li>एकसमान त्वरित गति के समीकरणों (गुरुत्व के अधीन ऊर्ध्वाधर गति सहित) को लागू करना और 1D सापेक्ष वेग के प्रश्नों को हल करना।</li>
+      </ul>
+      <p><strong>संक्षिप्त पूर्व-आवश्यकताएँ:</strong> द्विघात समीकरण, मानक अवकलन \(\frac{d}{dt}(t^n) = n t^{n-1}\), तथा निश्चित समाकलन \(\int t^n\,dt = \frac{t^{n+1}}{n+1}\) (\(n \ne -1\) के लिए)।</p>
+    </section>
+
+    <!-- ==================== CORE CONCEPTS ==================== -->
+    <h2>Section 1: Core Concepts / अनुभाग 1: मुख्य अवधारणाएँ</h2>
+
+    <!-- CONCEPT 1 -->
+    <section class="block-card" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag">English — Concept 1</span>
+      <h3>1.1 Frame of Reference, Position, Distance, and Displacement</h3>
+      <p>Motion is not absolute; it is always observed relative to a <strong>frame of reference</strong>—a coordinate system attached to an observer along with a clock to measure time. For motion along a straight line, we choose a single coordinate axis (say, the \(x\)-axis) with an origin \(O\) (\(x = 0\)) and a positive direction.</p>
+      <ul>
+        <li><strong>Position (\(x\)):</strong> The signed coordinate of the particle along the axis at time \(t\).</li>
+        <li><strong>Distance (Path Length, \(d\)):</strong> The total length of the actual path traversed by the particle. It is a non-negative scalar (\(d \ge 0\)) and never decreases with time.</li>
+        <li><strong>Displacement (\(\Delta x\)):</strong> The change in position from initial position \(x_i\) to final position \(x_f\):
+          \[ \Delta x = x_f - x_i \]
+          In 1D, the sign (\(+\) or \(-\)) specifies direction. Displacement can be positive, negative, or zero even when distance is non-zero.</li>
+      </ul>
+      <div class="formula-box">
+        <strong>Key Inequality:</strong> For any motion between two instants,
+        \[ d \ge |\Delta x| \]
+        Equality (\(d = |\Delta x|\)) holds if and only if the particle moves in a single direction without reversing its motion.
+      </div>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 600 170" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr-blue-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+            </marker>
+            <marker id="arr-teal-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+            </marker>
+            <marker id="arr-ink-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+            </marker>
+          </defs>
+          <!-- Axis -->
+          <line x1="40" y1="120" x2="560" y2="120" stroke="#1E293B" stroke-width="2" marker-end="url(#arr-ink-en)"/>
+          <text x="565" y="124" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">+x</text>
+          <!-- Ticks -->
+          <line x1="120" y1="114" x2="120" y2="126" stroke="#1E293B" stroke-width="2"/>
+          <text x="120" y="144" font-family="sans-serif" font-size="12" fill="#1E293B" text-anchor="middle">O (0)</text>
+          <line x1="220" y1="114" x2="220" y2="126" stroke="#1E293B" stroke-width="2"/>
+          <text x="220" y="144" font-family="sans-serif" font-size="12" fill="#1E293B" text-anchor="middle">x_i</text>
+          <line x1="360" y1="114" x2="360" y2="126" stroke="#1E293B" stroke-width="2"/>
+          <text x="360" y="144" font-family="sans-serif" font-size="12" fill="#1E293B" text-anchor="middle">x_f</text>
+          <line x1="490" y1="114" x2="490" y2="126" stroke="#1E293B" stroke-width="2"/>
+          <text x="490" y="144" font-family="sans-serif" font-size="12" fill="#1E293B" text-anchor="middle">x_turn</text>
+          <!-- Path -->
+          <path d="M 220 90 L 490 90 L 490 65 L 365 65" fill="none" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arr-blue-en)"/>
+          <text x="355" y="55" font-family="sans-serif" font-size="12" fill="#2563EB" text-anchor="middle" font-weight="bold">Actual path (Distance d)</text>
+          <!-- Displacement -->
+          <line x1="220" y1="105" x2="355" y2="105" stroke="#0D9488" stroke-width="2.5" stroke-dasharray="5,3" marker-end="url(#arr-teal-en)"/>
+          <text x="290" y="100" font-family="sans-serif" font-size="12" fill="#0D9488" text-anchor="middle" font-weight="bold">Δx = x_f - x_i</text>
+        </svg>
+        <div class="svg-caption">When a particle reverses direction at <em>x</em><sub>turn</sub>, total path length <em>d</em> exceeds |Δ<em>x</em>|.</div>
+      </div>
+    </section>
+
+    <section class="block-card lang-hi" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-tag">हिन्दी — अवधारणा 1</span>
+      <h3>1.1 निर्देश तंत्र, स्थिति, दूरी तथा विस्थापन</h3>
+      <p>गति निरपेक्ष नहीं होती; इसे सदैव एक <strong>निर्देश तंत्र</strong> (frame of reference) के सापेक्ष देखा जाता है—जो किसी प्रेक्षक से जुड़ा निर्देशांक निकाय और समय मापने वाली घड़ी होती है। सरल रेखा में गति के लिए हम एक ही अक्ष (जैसे \(x\)-अक्ष), एक मूलबिंदु \(O\) (\(x = 0\)) और एक धनात्मक दिशा चुनते हैं।</p>
+      <ul>
+        <li><strong>स्थिति (\(x\)):</strong> समय \(t\) पर अक्ष के अनुदिश कण का चिह्नित निर्देशांक।</li>
+        <li><strong>दूरी (पथ-लंबाई, \(d\)):</strong> कण द्वारा तय किए गए वास्तविक पथ की कुल लंबाई। यह एक अऋणात्मक अदिश राशि (\(d \ge 0\)) है और समय के साथ कभी घटती नहीं है।</li>
+        <li><strong>विस्थापन (\(\Delta x\)):</strong> प्रारंभिक स्थिति \(x_i\) से अंतिम स्थिति \(x_f\) तक स्थिति में परिवर्तन:
+          \[ \Delta x = x_f - x_i \]
+          1D में इसका चिह्न (\(+\) या \(-\)) दिशा बताता है। दूरी अशून्य होने पर भी विस्थापन धनात्मक, ऋणात्मक या शून्य हो सकता है।</li>
+      </ul>
+      <div class="formula-box">
+        <strong>मुख्य असमिका:</strong> किसी भी समय-अंतराल के लिए,
+        \[ d \ge |\Delta x| \]
+        समानता (\(d = |\Delta x|\)) तभी लागू होती है जब कण बिना दिशा बदले एक ही दिशा में गति करे।
+      </div>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 600 170" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr-blue-hi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+            </marker>
+            <marker id="arr-teal-hi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+            </marker>
+            <marker id="arr-ink-hi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+            </marker>
+          </defs>
+          <line x1="40" y1="120" x2="560" y2="120" stroke="#1E293B" stroke-width="2" marker-end="url(#arr-ink-hi)"/>
+          <text x="565" y="124" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">+x</text>
+          <line x1="120" y1="114" x2="120" y2="126" stroke="#1E293B" stroke-width="2"/>
+          <text x="120" y="144" font-family="sans-serif" font-size="12" fill="#1E293B" text-anchor="middle">O (0)</text>
+          <line x1="220" y1="114" x2="220" y2="126" stroke="#1E293B" stroke-width="2"/>
+          <text x="220" y="144" font-family="sans-serif" font-size="12" fill="#1E293B" text-anchor="middle">x_i</text>
+          <line x1="360" y1="114" x2="360" y2="126" stroke="#1E293B" stroke-width="2"/>
+          <text x="360" y="144" font-family="sans-serif" font-size="12" fill="#1E293B" text-anchor="middle">x_f</text>
+          <line x1="490" y1="114" x2="490" y2="126" stroke="#1E293B" stroke-width="2"/>
+          <text x="490" y="144" font-family="sans-serif" font-size="12" fill="#1E293B" text-anchor="middle">x_turn</text>
+          <path d="M 220 90 L 490 90 L 490 65 L 365 65" fill="none" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arr-blue-hi)"/>
+          <text x="355" y="55" font-family="sans-serif" font-size="12" fill="#2563EB" text-anchor="middle" font-weight="bold">वास्तविक पथ (दूरी d)</text>
+          <line x1="220" y1="105" x2="355" y2="105" stroke="#0D9488" stroke-width="2.5" stroke-dasharray="5,3" marker-end="url(#arr-teal-hi)"/>
+          <text x="290" y="100" font-family="sans-serif" font-size="12" fill="#0D9488" text-anchor="middle" font-weight="bold">Δx = x_f - x_i</text>
+        </svg>
+        <div class="svg-caption">जब कण <em>x</em><sub>turn</sub> पर दिशा बदलता है, तो कुल पथ-लंबाई <em>d</em> का मान |Δ<em>x</em>| से अधिक होता है।</div>
+      </div>
+    </section>
+
+    <!-- CONCEPT 2 -->
+    <section class="block-card" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag">English — Concept 2</span>
+      <h3>1.2 Speed, Velocity, Uniform and Non-Uniform Motion</h3>
+      <p>To quantify how fast a particle moves, we compare distance or displacement with the elapsed time \(\Delta t = t_2 - t_1\).</p>
+      <ul>
+        <li><strong>Average Speed (\(v_s\)):</strong> Total distance divided by total time:
+          \[ v_s = \frac{d}{\Delta t} \]
+          It is always non-negative (\(v_s \ge 0\)), with SI unit \(\mathrm{m/s}\) (conversion: \(1\,\mathrm{m/s} = 3.6\,\mathrm{km/h}\), or \(1\,\mathrm{km/h} = \frac{5}{18}\,\mathrm{m/s}\)).</li>
+        <li><strong>Average Velocity (\(\bar{v}\)):</strong> Net displacement divided by total time:
+          \[ \bar{v} = \frac{\Delta x}{\Delta t} = \frac{x_2 - x_1}{t_2 - t_1} \]
+          Since \(d \ge |\Delta x|\), we always have \(v_s \ge |\bar{v}|\).</li>
+        <li><strong>Uniform Motion:</strong> A particle is in uniform motion along a straight line if it undergoes equal displacements in all equal intervals of time, no matter how small. Here, velocity \(v\) is constant (\(a = 0\)) and \(x(t) = x_0 + vt\).</li>
+        <li><strong>Non-Uniform Motion:</strong> If velocity changes in magnitude, direction, or both (i.e., acceleration is non-zero), the motion is non-uniform.</li>
+      </ul>
+      <div class="formula-box">
+        <strong>Two Useful Average-Speed Results (One-Way Motion without Reversal):</strong>
+        <ol>
+          <li><strong>Equal distances</strong> \(d/2\) and \(d/2\) at speeds \(v_1\) and \(v_2\) (harmonic mean):
+            \[ v_s = \frac{2 v_1 v_2}{v_1 + v_2} \]</li>
+          <li><strong>Equal time intervals</strong> \(\Delta t/2\) and \(\Delta t/2\) at speeds \(v_1\) and \(v_2\) (arithmetic mean):
+            \[ v_s = \frac{v_1 + v_2}{2} \]</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="block-card lang-hi" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-tag">हिन्दी — अवधारणा 2</span>
+      <h3>1.2 चाल, वेग, एकसमान तथा असमान गति</h3>
+      <p>कण कितनी तेज़ी से गति कर रहा है, यह मापने के लिए हम दूरी या विस्थापन की तुलना लिए गए समय \(\Delta t = t_2 - t_1\) से करते हैं।</p>
+      <ul>
+        <li><strong>औसत चाल (\(v_s\)):</strong> कुल दूरी और कुल समय का अनुपात:
+          \[ v_s = \frac{d}{\Delta t} \]
+          यह सदैव अऋणात्मक (\(v_s \ge 0\)) होती है। इसका SI मात्रक \(\mathrm{m/s}\) है (रूपांतरण: \(1\,\mathrm{m/s} = 3.6\,\mathrm{km/h}\), या \(1\,\mathrm{km/h} = \frac{5}{18}\,\mathrm{m/s}\))।</li>
+        <li><strong>औसत वेग (\(\bar{v}\)):</strong> कुल विस्थापन और कुल समय का अनुपात:
+          \[ \bar{v} = \frac{\Delta x}{\Delta t} = \frac{x_2 - x_1}{t_2 - t_1} \]
+          चूँकि \(d \ge |\Delta x|\), इसलिए सदैव \(v_s \ge |\bar{v}|\) होता है।</li>
+        <li><strong>एकसमान गति (Uniform Motion):</strong> यदि कोई कण सरल रेखा में किसी भी छोटे या बड़े समान समय-अंतरालों में समान विस्थापन तय करता है, तो उसकी गति एकसमान होती है। इसमें वेग \(v\) नियत (\(a = 0\)) रहता है और \(x(t) = x_0 + vt\) होता है।</li>
+        <li><strong>असमान गति (Non-Uniform Motion):</strong> यदि वेग का परिमाण, दिशा या दोनों बदलते हैं (अर्थात त्वरण अशून्य हो), तो गति असमान कहलाती है।</li>
+      </ul>
+      <div class="formula-box">
+        <strong>औसत चाल के दो उपयोगी परिणाम (बिना दिशा बदले एकदिशीय गति):</strong>
+        <ol>
+          <li><strong>समान दूरियाँ</strong> \(d/2\) और \(d/2\) क्रमशः \(v_1\) व \(v_2\) चाल से तय करने पर (हरात्मक माध्य):
+            \[ v_s = \frac{2 v_1 v_2}{v_1 + v_2} \]</li>
+          <li><strong>समान समय-अंतराल</strong> \(\Delta t/2\) और \(\Delta t/2\) में क्रमशः \(v_1\) व \(v_2\) चाल से चलने पर (समांतर माध्य):
+            \[ v_s = \frac{v_1 + v_2}{2} \]</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CONCEPT 3 -->
+    <section class="block-card" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag">English — Concept 3</span>
+      <h3>1.3 Instantaneous Velocity and Instantaneous Acceleration</h3>
+      <p>Average quantities describe an entire interval, whereas <strong>instantaneous</strong> quantities describe the motion at a single instant \(t\) by shrinking \(\Delta t \to 0\).</p>
+      <div class="formula-box">
+        <strong>Calculus Definitions:</strong>
+        \[ v(t) = \lim_{\Delta t \to 0} \frac{\Delta x}{\Delta t} = \frac{dx}{dt} \]
+        \[ a(t) = \lim_{\Delta t \to 0} \frac{\Delta v}{\Delta t} = \frac{dv}{dt} = \frac{d^2 x}{dt^2} = v\frac{dv}{dx} \]
+      </div>
+      <ul>
+        <li><strong>Instantaneous Speed:</strong> Equal to the magnitude of instantaneous velocity, \(|v(t)|\). Note that \(v_s = |\bar{v}|\) is only true when direction does not reverse, whereas instantaneous speed is <em>always</em> \(|v(t)|\).</li>
+        <li><strong>Reverse Relations (Integration):</strong>
+          \[ \Delta x = x(t_2) - x(t_1) = \int_{t_1}^{t_2} v(t)\,dt, \qquad \Delta v = v(t_2) - v(t_1) = \int_{t_1}^{t_2} a(t)\,dt \]
+          To find <em>distance</em> from \(v(t)\), split the integral wherever \(v(t) = 0\) and integrate \(|v(t)|\): \(d = \int_{t_1}^{t_2} |v(t)|\,dt\).</li>
+      </ul>
+      <div class="note-box">
+        <strong>Common Misconception — Negative Acceleration vs. Deceleration:</strong><br/>
+        Acceleration \(a < 0\) does <em>not</em> automatically mean slowing down!
+        <ul>
+          <li>If \(v \cdot a > 0\) (same sign), the particle is <strong>speeding up</strong> (even if both \(v < 0\) and \(a < 0\)).</li>
+          <li>If \(v \cdot a < 0\) (opposite signs), the particle is <strong>slowing down</strong> (decelerating/retarding).</li>
+          <li>At a turning point, \(v = 0\), while \(a\) can be non-zero (e.g., at the highest point of a vertical throw, \(v = 0\) and \(a = -g\)).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block-card lang-hi" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-tag">हिन्दी — अवधारणा 3</span>
+      <h3>1.3 तात्क्षणिक वेग तथा तात्क्षणिक त्वरण</h3>
+      <p>औसत राशियाँ पूरे समय-अंतराल का वर्णन करती हैं, जबकि <strong>तात्क्षणिक</strong> राशियाँ \(\Delta t \to 0\) लेकर किसी एक क्षण \(t\) पर गति की स्थिति बताती हैं।</p>
+      <div class="formula-box">
+        <strong>कैलकुलस परिभाषाएँ:</strong>
+        \[ v(t) = \lim_{\Delta t \to 0} \frac{\Delta x}{\Delta t} = \frac{dx}{dt} \]
+        \[ a(t) = \lim_{\Delta t \to 0} \frac{\Delta v}{\Delta t} = \frac{dv}{dt} = \frac{d^2 x}{dt^2} = v\frac{dv}{dx} \]
+      </div>
+      <ul>
+        <li><strong>तात्क्षणिक चाल:</strong> यह सदैव तात्क्षणिक वेग के परिमाण \(|v(t)|\) के बराबर होती है। ध्यान दें कि \(v_s = |\bar{v}|\) केवल तब सत्य है जब दिशा न बदले, किंतु तात्क्षणिक चाल <em>सदैव</em> \(|v(t)|\) होती है।</li>
+        <li><strong>विपरीत संबंध (समाकलन):</strong>
+          \[ \Delta x = x(t_2) - x(t_1) = \int_{t_1}^{t_2} v(t)\,dt, \qquad \Delta v = v(t_2) - v(t_1) = \int_{t_1}^{t_2} a(t)\,dt \]
+          \(v(t)\) से <em>दूरी</em> निकालने के लिए जहाँ \(v(t) = 0\) हो वहाँ समाकलन को विभाजित करें और \(|v(t)|\) का समाकलन करें: \(d = \int_{t_1}^{t_2} |v(t)|\,dt\)।</li>
+      </ul>
+      <div class="note-box">
+        <strong>सामान्य भ्रांति — ऋणात्मक त्वरण बनाम मंदन (Deceleration):</strong><br/>
+        \(a < 0\) का अर्थ हमेशा चाल का घटना नहीं होता!
+        <ul>
+          <li>यदि \(v \cdot a > 0\) (समान चिह्न), तो कण की <strong>चाल बढ़ रही है</strong> (भले ही \(v < 0\) और \(a < 0\) दोनों हों)।</li>
+          <li>यदि \(v \cdot a < 0\) (विपरीत चिह्न), तो कण की <strong>चाल घट रही है</strong> (मंदन)।</li>
+          <li>दिशा बदलने के बिंदु पर \(v = 0\) होता है, जबकि \(a\) अशून्य हो सकता है (जैसे ऊर्ध्वाधर ऊपर फेंकी गई गेंद के उच्चतम बिंदु पर \(v = 0\) और \(a = -g\))।</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONCEPT 4 -->
+    <section class="block-card" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag">English — Concept 4</span>
+      <h3>1.4 Position–Time (\(x\text{–}t\)) and Velocity–Time (\(v\text{–}t\)) Graphs</h3>
+      <p>Graphs turn calculus operations into visual geometry. Always check which variables are on the vertical and horizontal axes before reading slopes or areas.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Graph Type</th>
+            <th>Slope (vertical/horizontal)</th>
+            <th>Area Under Curve</th>
+            <th>Key Visual Features</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Position–Time (\(x\text{–}t\))</strong></td>
+            <td>\(\frac{dx}{dt} = v\) (Instantaneous velocity). Chord slope gives average velocity \(\bar{v}\).</td>
+            <td>No direct standard physical meaning in 1D kinematics.</td>
+            <td>Horizontal line: rest (\(v=0\)). Straight sloped line: uniform motion. Concave up: \(a > 0\); concave down: \(a < 0\).</td>
+          </tr>
+          <tr>
+            <td><strong>Velocity–Time (\(v\text{–}t\))</strong></td>
+            <td>\(\frac{dv}{dt} = a\) (Instantaneous acceleration). Chord slope gives average acceleration.</td>
+            <td>Signed area \(= \Delta x\) (Displacement). Sum of absolute areas \(= d\) (Distance).</td>
+            <td>Horizontal line: constant velocity (\(a=0\)). Straight sloped line: uniform acceleration. Crossing \(t\)-axis: reversal of direction.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 620 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="ax-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+            </marker>
+          </defs>
+          <!-- Left: x-t graph -->
+          <line x1="45" y1="170" x2="270" y2="170" stroke="#1E293B" stroke-width="1.8" marker-end="url(#ax-en)"/>
+          <line x1="45" y1="170" x2="45" y2="25" stroke="#1E293B" stroke-width="1.8" marker-end="url(#ax-en)"/>
+          <text x="275" y="174" font-family="sans-serif" font-size="12" fill="#1E293B" font-weight="bold">t</text>
+          <text x="38" y="22" font-family="sans-serif" font-size="12" fill="#1E293B" font-weight="bold">x</text>
+          <!-- Curve with peak -->
+          <path d="M 45 150 Q 150 20 250 130" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <line x1="105" y1="58" x2="195" y2="58" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="4,3"/>
+          <circle cx="150" cy="58" r="3.5" fill="#0D9488"/>
+          <text x="150" y="45" font-family="sans-serif" font-size="11" fill="#0D9488" text-anchor="middle" font-weight="bold">v = 0 (turning point)</text>
+          <text x="155" y="195" font-family="sans-serif" font-size="12" fill="#1E293B" text-anchor="middle" font-weight="bold">x-t graph (Slope = v, concave down: a &lt; 0)</text>
+
+          <!-- Right: v-t graph -->
+          <line x1="350" y1="115" x2="585" y2="115" stroke="#1E293B" stroke-width="1.8" marker-end="url(#ax-en)"/>
+          <line x1="350" y1="175" x2="350" y2="25" stroke="#1E293B" stroke-width="1.8" marker-end="url(#ax-en)"/>
+          <text x="590" y="119" font-family="sans-serif" font-size="12" fill="#1E293B" font-weight="bold">t</text>
+          <text x="342" y="22" font-family="sans-serif" font-size="12" fill="#1E293B" font-weight="bold">v</text>
+          <!-- Shaded areas -->
+          <polygon points="350,115 350,55 470,115" fill="#DBEAFE" opacity="0.8"/>
+          <polygon points="470,115 550,115 550,155" fill="#CCFBF1" opacity="0.9"/>
+          <line x1="350" y1="55" x2="550" y2="155" stroke="#2563EB" stroke-width="2.5"/>
+          <text x="395" y="102" font-family="sans-serif" font-size="11.5" fill="#1E40AF" font-weight="bold">+A1</text>
+          <text x="520" y="132" font-family="sans-serif" font-size="11.5" fill="#115E59" font-weight="bold">-A2</text>
+          <text x="468" y="195" font-family="sans-serif" font-size="12" fill="#1E293B" text-anchor="middle" font-weight="bold">v-t graph (Δx = A1 - A2, d = A1 + A2)</text>
+        </svg>
+        <div class="svg-caption">Left: Concavity of <em>x</em>–<em>t</em> gives sign of <em>a</em>. Right: Signed area of <em>v</em>–<em>t</em> gives displacement; total area gives distance.</div>
+      </div>
+    </section>
+
+    <section class="block-card lang-hi" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-tag">हिन्दी — अवधारणा 4</span>
+      <h3>1.4 स्थिति–समय (\(x\text{–}t\)) तथा वेग–समय (\(v\text{–}t\)) ग्राफ़</h3>
+      <p>ग्राफ़ कैलकुलस की संक्रियाओं को दृश्य ज्यामिति में बदल देते हैं। ढाल (प्रवणता) या क्षेत्रफल पढ़ने से पहले हमेशा जाँच लें कि ऊर्ध्वाधर और क्षैतिज अक्षों पर कौन-सी राशियाँ हैं।</p>
+      <table>
+        <thead>
+          <tr>
+            <th>ग्राफ़ का प्रकार</th>
+            <th>ढाल (प्रवणता)</th>
+            <th>वक्र के नीचे का क्षेत्रफल</th>
+            <th>मुख्य दृश्य विशेषताएँ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>स्थिति–समय (\(x\text{–}t\))</strong></td>
+            <td>\(\frac{dx}{dt} = v\) (तात्क्षणिक वेग)। जीवा का ढाल औसत वेग \(\bar{v}\) देता है।</td>
+            <td>1D गतिकी में कोई प्रत्यक्ष मानक भौतिक अर्थ नहीं।</td>
+            <td>क्षैतिज रेखा: विराम (\(v=0\))। सीधी झुकी रेखा: एकसमान गति। ऊपर की ओर अवतल: \(a > 0\); नीचे की ओर अवतल: \(a < 0\)।</td>
+          </tr>
+          <tr>
+            <td><strong>वेग–समय (\(v\text{–}t\))</strong></td>
+            <td>\(\frac{dv}{dt} = a\) (तात्क्षणिक त्वरण)। जीवा का ढाल औसत त्वरण देता है।</td>
+            <td>चिह्नित क्षेत्रफल \(= \Delta x\) (विस्थापन)। निरपेक्ष क्षेत्रफलों का योग \(= d\) (दूरी)।</td>
+            <td>क्षैतिज रेखा: नियत वेग (\(a=0\))। सीधी झुकी रेखा: एकसमान त्वरण। \(t\)-अक्ष को काटना: दिशा का उलटना।</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 620 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="ax-hi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+            </marker>
+          </defs>
+          <line x1="45" y1="170" x2="270" y2="170" stroke="#1E293B" stroke-width="1.8" marker-end="url(#ax-hi)"/>
+          <line x1="45" y1="170" x2="45" y2="25" stroke="#1E293B" stroke-width="1.8" marker-end="url(#ax-hi)"/>
+          <text x="275" y="174" font-family="sans-serif" font-size="12" fill="#1E293B" font-weight="bold">t</text>
+          <text x="38" y="22" font-family="sans-serif" font-size="12" fill="#1E293B" font-weight="bold">x</text>
+          <path d="M 45 150 Q 150 20 250 130" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <line x1="105" y1="58" x2="195" y2="58" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="4,3"/>
+          <circle cx="150" cy="58" r="3.5" fill="#0D9488"/>
+          <text x="150" y="45" font-family="sans-serif" font-size="11" fill="#0D9488" text-anchor="middle" font-weight="bold">v = 0 (दिशा परिवर्तन)</text>
+          <text x="155" y="195" font-family="sans-serif" font-size="11.5" fill="#1E293B" text-anchor="middle" font-weight="bold">x-t ग्राफ़ (ढाल = v, नीचे अवतल: a &lt; 0)</text>
+
+          <line x1="350" y1="115" x2="585" y2="115" stroke="#1E293B" stroke-width="1.8" marker-end="url(#ax-hi)"/>
+          <line x1="350" y1="175" x2="350" y2="25" stroke="#1E293B" stroke-width="1.8" marker-end="url(#ax-hi)"/>
+          <text x="590" y="119" font-family="sans-serif" font-size="12" fill="#1E293B" font-weight="bold">t</text>
+          <text x="342" y="22" font-family="sans-serif" font-size="12" fill="#1E293B" font-weight="bold">v</text>
+          <polygon points="350,115 350,55 470,115" fill="#DBEAFE" opacity="0.8"/>
+          <polygon points="470,115 550,115 550,155" fill="#CCFBF1" opacity="0.9"/>
+          <line x1="350" y1="55" x2="550" y2="155" stroke="#2563EB" stroke-width="2.5"/>
+          <text x="395" y="102" font-family="sans-serif" font-size="11.5" fill="#1E40AF" font-weight="bold">+A1</text>
+          <text x="520" y="132" font-family="sans-serif" font-size="11.5" fill="#115E59" font-weight="bold">-A2</text>
+          <text x="468" y="195" font-family="sans-serif" font-size="11.5" fill="#1E293B" text-anchor="middle" font-weight="bold">v-t ग्राफ़ (Δx = A1 - A2, d = A1 + A2)</text>
+        </svg>
+        <div class="svg-caption">बायाँ: <em>x</em>–<em>t</em> की अवतलता <em>a</em> का चिह्न बताती है। दायाँ: <em>v</em>–<em>t</em> का चिह्नित क्षेत्रफल विस्थापन और कुल क्षेत्रफल दूरी देता है।</div>
+      </div>
+    </section>
+
+    <!-- CONCEPT 5 -->
+    <section class="block-card" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag">English — Concept 5</span>
+      <h3>1.5 Uniformly Accelerated Motion and Kinematic Relations</h3>
+      <p>When a particle moves along a straight line with <strong>constant acceleration</strong> \(a\), integrating \(\frac{dv}{dt} = a\) and \(\frac{dx}{dt} = v\) from \(t = 0\) (where \(x = x_0\), \(v = u\)) to time \(t\) (where displacement \(s = x - x_0\) and velocity is \(v\)) yields the standard kinematic equations:</p>
+      <div class="formula-box">
+        <strong>Kinematic Equations (Valid ONLY when \(a\) is constant along a straight line):</strong>
+        <ol>
+          <li>\(v = u + at\)</li>
+          <li>\(s = ut + \frac{1}{2}at^2 = \left(\frac{u+v}{2}\right)t\)</li>
+          <li>\(v^2 = u^2 + 2as\)</li>
+          <li>Displacement in the \(n\)-th second (\(t = n-1\) to \(t = n\)):
+            \[ s_n = u + \frac{a}{2}(2n - 1) \]</li>
+        </ol>
+      </div>
+      <p><strong>Validity &amp; Sign Convention:</strong> Never use these equations if \(a\) varies with time or position; use calculus (\(v = \int a\,dt\), etc.) instead. Choose one positive direction (e.g., upward \(+\)) and assign signs to \(u\), \(v\), \(a\), and \(s\) consistently.</p>
+      <p><strong>Motion Under Gravity (Near Earth's Surface, Neglecting Air Resistance):</strong> Taking upward as positive, \(a = -g\) (typically \(g = 9.8\,\mathrm{m/s^2}\) or \(10\,\mathrm{m/s^2}\) as specified).</p>
+      <ul>
+        <li>For a particle projected upward with speed \(u\) from \(y = 0\): time to reach maximum height is \(t_1 = \frac{u}{g}\), maximum height is \(H = \frac{u^2}{2g}\), and total time of flight back to \(y = 0\) is \(T = \frac{2u}{g}\).</li>
+        <li><strong>Galileo's Law of Odd Numbers:</strong> A body dropped from rest (\(u = 0\)) under constant acceleration covers distances in successive equal time intervals in the ratio \(1 : 3 : 5 : 7 : \dots\)</li>
+      </ul>
+    </section>
+
+    <section class="block-card lang-hi" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-tag">हिन्दी — अवधारणा 5</span>
+      <h3>1.5 एकसमान त्वरित गति तथा गतिकी के समीकरण</h3>
+      <p>जब कोई कण सरल रेखा में <strong>नियत त्वरण</strong> \(a\) से गति करता है, तो \(t = 0\) (जहाँ \(x = x_0\), \(v = u\)) से समय \(t\) (जहाँ विस्थापन \(s = x - x_0\) और वेग \(v\) है) तक \(\frac{dv}{dt} = a\) तथा \(\frac{dx}{dt} = v\) का समाकलन करने पर मानक गतिकी समीकरण प्राप्त होते हैं:</p>
+      <div class="formula-box">
+        <strong>गतिकी के समीकरण (केवल तभी मान्य जब सरल रेखा में \(a\) नियत हो):</strong>
+        <ol>
+          <li>\(v = u + at\)</li>
+          <li>\(s = ut + \frac{1}{2}at^2 = \left(\frac{u+v}{2}\right)t\)</li>
+          <li>\(v^2 = u^2 + 2as\)</li>
+          <li>\(n\)-वें सेकंड (\(t = n-1\) से \(t = n\)) में विस्थापन:
+            \[ s_n = u + \frac{a}{2}(2n - 1) \]</li>
+        </ol>
+      </div>
+      <p><strong>मान्यता एवं चिह्न परिपाटी:</strong> यदि \(a\) समय या स्थिति के साथ बदलता है, तो इन समीकरणों का उपयोग न करें; इसके बजाय कैलकुलस (\(v = \int a\,dt\) आदि) का प्रयोग करें। एक धनात्मक दिशा चुनें (जैसे ऊपर की ओर \(+\)) और \(u\), \(v\), \(a\) तथा \(s\) को संगत चिह्न दें।</p>
+      <p><strong>गुरुत्व के अधीन गति (पृथ्वी की सतह के निकट, वायु प्रतिरोध नगण्य):</strong> ऊपर की दिशा को धनात्मक लेने पर \(a = -g\) (सामान्यतः \(g = 9.8\,\mathrm{m/s^2}\) या प्रश्न में दिए अनुसार \(10\,\mathrm{m/s^2}\))।</p>
+      <ul>
+        <li>\(y = 0\) से चाल \(u\) से ऊर्ध्वाधर ऊपर फेंके गए कण के लिए: अधिकतम ऊँचाई तक पहुँचने का समय \(t_1 = \frac{u}{g}\), अधिकतम ऊँचाई \(H = \frac{u^2}{2g}\), और वापस \(y = 0\) पर लौटने का कुल उड्डयन काल \(T = \frac{2u}{g}\) होता है।</li>
+        <li><strong>गैलीलियो का विषम संख्याओं का नियम:</strong> विरामावस्था (\(u = 0\)) से नियत त्वरण के अंतर्गत छोड़ा गया पिंड क्रमागत समान समय-अंतरालों में \(1 : 3 : 5 : 7 : \dots\) के अनुपात में दूरियाँ तय करता है।</li>
+      </ul>
+    </section>
+
+    <!-- CONCEPT 6 -->
+    <section class="block-card" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag">English — Concept 6</span>
+      <h3>1.6 Relative Velocity in One Dimension</h3>
+      <p>Consider two particles \(A\) and \(B\) moving along the same straight line (or parallel lines) with positions \(x_A(t)\) and \(x_B(t)\) measured from a common ground frame. The position of \(A\) relative to \(B\) is \(x_{AB} = x_A - x_B\). Differentiating with respect to time gives:</p>
+      <div class="formula-box">
+        <strong>1D Relative Kinematics:</strong>
+        \[ v_{AB} = v_A - v_B, \qquad a_{AB} = a_A - a_B \]
+        Here \(v_{AB}\) is the velocity of \(A\) as observed by \(B\), and \(v_{BA} = -v_{AB}\).
+      </div>
+      <ul>
+        <li><strong>Same Direction:</strong> If \(v_A = +15\,\mathrm{m/s}\) and \(v_B = +10\,\mathrm{m/s}\), then \(v_{AB} = 15 - 10 = +5\,\mathrm{m/s}\) (magnitudes subtract).</li>
+        <li><strong>Opposite Directions:</strong> If \(v_A = +15\,\mathrm{m/s}\) and \(v_B = -10\,\mathrm{m/s}\), then \(v_{AB} = 15 - (-10) = +25\,\mathrm{m/s}\) (magnitudes add).</li>
+        <li><strong>Why It Helps:</strong> In the frame of \(B\), \(B\) is at rest! If both objects are in free fall (\(a_A = a_B = -g\)), then \(a_{AB} = 0\), so their relative velocity remains constant throughout the flight.</li>
+      </ul>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 600 130" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="rel-b-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+            </marker>
+            <marker id="rel-t-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+            </marker>
+          </defs>
+          <line x1="30" y1="95" x2="570" y2="95" stroke="#CBD5E1" stroke-width="2"/>
+          <!-- Object A -->
+          <rect x="90" y="65" width="44" height="26" rx="4" fill="#2563EB"/>
+          <text x="112" y="83" font-family="sans-serif" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="bold">A</text>
+          <line x1="138" y1="78" x2="218" y2="78" stroke="#2563EB" stroke-width="2.5" marker-end="url(#rel-b-en)"/>
+          <text x="178" y="68" font-family="sans-serif" font-size="12" fill="#2563EB" text-anchor="middle" font-weight="bold">v_A</text>
+          <!-- Object B -->
+          <rect x="330" y="65" width="44" height="26" rx="4" fill="#0D9488"/>
+          <text x="352" y="83" font-family="sans-serif" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="bold">B</text>
+          <line x1="378" y1="78" x2="438" y2="78" stroke="#0D9488" stroke-width="2.5" marker-end="url(#rel-t-en)"/>
+          <text x="408" y="68" font-family="sans-serif" font-size="12" fill="#0D9488" text-anchor="middle" font-weight="bold">v_B</text>
+          <!-- Separation -->
+          <line x1="134" y1="35" x2="330" y2="35" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <text x="232" y="27" font-family="sans-serif" font-size="12" fill="#1E293B" text-anchor="middle" font-weight="bold">Approach speed = v_A - v_B (if v_A &gt; v_B)</text>
+        </svg>
+        <div class="svg-caption">In <em>B</em>'s reference frame, <em>B</em> is stationary and <em>A</em> moves with velocity <em>v</em><sub>AB</sub> = <em>v</em><sub>A</sub> − <em>v</em><sub>B</sub>.</div>
+      </div>
+    </section>
+
+    <section class="block-card lang-hi" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-tag">हिन्दी — अवधारणा 6</span>
+      <h3>1.6 एक विमा में सापेक्ष वेग</h3>
+      <p>मान लीजिए दो कण \(A\) और \(B\) एक ही सरल रेखा (या समानांतर रेखाओं) के अनुदिश गति कर रहे हैं, जिनकी स्थितियाँ उभयनिष्ठ भू-तंत्र से \(x_A(t)\) और \(x_B(t)\) हैं। \(B\) के सापेक्ष \(A\) की स्थिति \(x_{AB} = x_A - x_B\) है। समय के सापेक्ष अवकलन करने पर:</p>
+      <div class="formula-box">
+        <strong>1D सापेक्ष गतिकी:</strong>
+        \[ v_{AB} = v_A - v_B, \qquad a_{AB} = a_A - a_B \]
+        यहाँ \(v_{AB}\), \(B\) द्वारा देखा गया \(A\) का वेग है, और \(v_{BA} = -v_{AB}\) होता है।
+      </div>
+      <ul>
+        <li><strong>समान दिशा:</strong> यदि \(v_A = +15\,\mathrm{m/s}\) और \(v_B = +10\,\mathrm{m/s}\) है, तो \(v_{AB} = 15 - 10 = +5\,\mathrm{m/s}\) (परिमाण घटते हैं)।</li>
+        <li><strong>विपरीत दिशाएँ:</strong> यदि \(v_A = +15\,\mathrm{m/s}\) और \(v_B = -10\,\mathrm{m/s}\) है, तो \(v_{AB} = 15 - (-10) = +25\,\mathrm{m/s}\) (परिमाण जुड़ते हैं)।</li>
+        <li><strong>यह क्यों उपयोगी है:</strong> \(B\) के निर्देश तंत्र में \(B\) विराम में होता है! यदि दोनों पिंड मुक्त पतन में हैं (\(a_A = a_B = -g\)), तो \(a_{AB} = 0\) होता है, अर्थात पूरी गति के दौरान उनका सापेक्ष वेग नियत रहता है।</li>
+      </ul>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 600 130" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="rel-b-hi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+            </marker>
+            <marker id="rel-t-hi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+            </marker>
+          </defs>
+          <line x1="30" y1="95" x2="570" y2="95" stroke="#CBD5E1" stroke-width="2"/>
+          <rect x="90" y="65" width="44" height="26" rx="4" fill="#2563EB"/>
+          <text x="112" y="83" font-family="sans-serif" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="bold">A</text>
+          <line x1="138" y1="78" x2="218" y2="78" stroke="#2563EB" stroke-width="2.5" marker-end="url(#rel-b-hi)"/>
+          <text x="178" y="68" font-family="sans-serif" font-size="12" fill="#2563EB" text-anchor="middle" font-weight="bold">v_A</text>
+          <rect x="330" y="65" width="44" height="26" rx="4" fill="#0D9488"/>
+          <text x="352" y="83" font-family="sans-serif" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="bold">B</text>
+          <line x1="378" y1="78" x2="438" y2="78" stroke="#0D9488" stroke-width="2.5" marker-end="url(#rel-t-hi)"/>
+          <text x="408" y="68" font-family="sans-serif" font-size="12" fill="#0D9488" text-anchor="middle" font-weight="bold">v_B</text>
+          <line x1="134" y1="35" x2="330" y2="35" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <text x="232" y="27" font-family="sans-serif" font-size="12" fill="#1E293B" text-anchor="middle" font-weight="bold">निकट आने की चाल = v_A - v_B (यदि v_A &gt; v_B)</text>
+        </svg>
+        <div class="svg-caption"><em>B</em> के निर्देश तंत्र में <em>B</em> स्थिर है और <em>A</em> वेग <em>v</em><sub>AB</sub> = <em>v</em><sub>A</sub> − <em>v</em><sub>B</sub> से गति करता है।</div>
+      </div>
+    </section>
+
+    <!-- ==================== WORKED EXAMPLES ==================== -->
+    <h2>Section 2: Worked Examples / अनुभाग 2: हल किए गए उदाहरण</h2>
+
+    <!-- EXAMPLE 1 -->
+    <article class="block-card example-card" data-tutorial-kind="example" data-tutorial-id="ex1" data-tutorial-language="english">
+      <span class="lang-tag">English — Worked Example 1</span>
+      <h3>Average Speed and Average Velocity with Path Reversal</h3>
+      <p><strong>Problem:</strong> A particle moves along the \(x\)-axis from \(x_1 = -4\,\mathrm{m}\) to \(x_2 = +12\,\mathrm{m}\) in \(4\,\mathrm{s}\), and then reverses direction to reach \(x_3 = +2\,\mathrm{m}\) in the next \(2\,\mathrm{s}\). Find (a) the average speed and (b) the average velocity for the \(6\,\mathrm{s}\) interval.</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li><strong>Total distance (\(d\)):</strong>
+          \[ d = |x_2 - x_1| + |x_3 - x_2| = |12 - (-4)| + |2 - 12| = 16 + 10 = 26\,\mathrm{m} \]
+          Total time \(\Delta t = 4 + 2 = 6\,\mathrm{s}\).
+          \[ v_s = \frac{d}{\Delta t} = \frac{26}{6} = \frac{13}{3}\,\mathrm{m/s} \approx 4.33\,\mathrm{m/s} \]</li>
+        <li><strong>Net displacement (\(\Delta x\)):</strong>
+          \[ \Delta x = x_3 - x_1 = 2 - (-4) = +6\,\mathrm{m} \]
+          \[ \bar{v} = \frac{\Delta x}{\Delta t} = \frac{+6}{6} = +1.0\,\mathrm{m/s} \]</li>
+      </ol>
+      <p><strong>Check:</strong> \(v_s \approx 4.33\,\mathrm{m/s} > |\bar{v}| = 1.0\,\mathrm{m/s}\), which is consistent with path reversal.</p>
+    </article>
+
+    <article class="block-card example-card lang-hi" data-tutorial-kind="example" data-tutorial-id="ex1" data-tutorial-language="hindi">
+      <span class="lang-tag">हिन्दी — हल किया गया उदाहरण 1</span>
+      <h3>दिशा परिवर्तन के साथ औसत चाल और औसत वेग</h3>
+      <p><strong>प्रश्न:</strong> एक कण \(x\)-अक्ष के अनुदिश \(4\,\mathrm{s}\) में \(x_1 = -4\,\mathrm{m}\) से \(x_2 = +12\,\mathrm{m}\) तक जाता है, और फिर दिशा उलटकर अगले \(2\,\mathrm{s}\) में \(x_3 = +2\,\mathrm{m}\) पर पहुँचता है। इस \(6\,\mathrm{s}\) के अंतराल के लिए (a) औसत चाल तथा (b) औसत वेग ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <ol>
+        <li><strong>कुल दूरी (\(d\)):</strong>
+          \[ d = |x_2 - x_1| + |x_3 - x_2| = |12 - (-4)| + |2 - 12| = 16 + 10 = 26\,\mathrm{m} \]
+          कुल समय \(\Delta t = 4 + 2 = 6\,\mathrm{s}\)।
+          \[ v_s = \frac{d}{\Delta t} = \frac{26}{6} = \frac{13}{3}\,\mathrm{m/s} \approx 4.33\,\mathrm{m/s} \]</li>
+        <li><strong>कुल विस्थापन (\(\Delta x\)):</strong>
+          \[ \Delta x = x_3 - x_1 = 2 - (-4) = +6\,\mathrm{m} \]
+          \[ \bar{v} = \frac{\Delta x}{\Delta t} = \frac{+6}{6} = +1.0\,\mathrm{m/s} \]</li>
+      </ol>
+      <p><strong>जाँच:</strong> \(v_s \approx 4.33\,\mathrm{m/s} > |\bar{v}| = 1.0\,\mathrm{m/s}\), जो दिशा बदलने के अनुरूप है।</p>
+    </article>
+
+    <!-- EXAMPLE 2 -->
+    <article class="block-card example-card" data-tutorial-kind="example" data-tutorial-id="ex2" data-tutorial-language="english">
+      <span class="lang-tag">English — Worked Example 2</span>
+      <h3>Instantaneous Velocity, Distance, and Slowing-Down Intervals</h3>
+      <p><strong>Problem:</strong> The position of a particle moving along the \(x\)-axis is given by \(x(t) = t^3 - 6t^2 + 9t + 4\), where \(x\) is in metres and \(t\) is in seconds. Find (a) the instants when the particle is momentarily at rest, (b) the distance travelled from \(t = 0\) to \(t = 4\,\mathrm{s}\), and (c) the time intervals during \(t > 0\) when the particle is slowing down.</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li><strong>Velocity:</strong> \(v(t) = \frac{dx}{dt} = 3t^2 - 12t + 9 = 3(t - 1)(t - 3)\). Setting \(v(t) = 0\) gives \(t = 1\,\mathrm{s}\) and \(t = 3\,\mathrm{s}\).</li>
+        <li><strong>Positions at \(t = 0, 1, 3, 4\,\mathrm{s}\):</strong>
+          \(x(0) = 4\,\mathrm{m}\), \(x(1) = 1 - 6 + 9 + 4 = 8\,\mathrm{m}\), \(x(3) = 27 - 54 + 27 + 4 = 4\,\mathrm{m}\), \(x(4) = 64 - 96 + 36 + 4 = 8\,\mathrm{m}\).
+          \[ d = |x(1) - x(0)| + |x(3) - x(1)| + |x(4) - x(3)| = |8 - 4| + |4 - 8| + |8 - 4| = 4 + 4 + 4 = 12\,\mathrm{m} \]</li>
+        <li><strong>Acceleration:</strong> \(a(t) = \frac{dv}{dt} = 6t - 12 = 6(t - 2)\). The particle slows down when \(v(t)\) and \(a(t)\) have opposite signs (\(v \cdot a < 0\)):
+          <ul>
+            <li>For \(0 < t < 1\,\mathrm{s}\): \(v > 0\) and \(a < 0 \implies\) slowing down.</li>
+            <li>For \(1 < t < 2\,\mathrm{s}\): \(v < 0\) and \(a < 0 \implies\) speeding up.</li>
+            <li>For \(2 < t < 3\,\mathrm{s}\): \(v < 0\) and \(a > 0 \implies\) slowing down.</li>
+            <li>For \(t > 3\,\mathrm{s}\): \(v > 0\) and \(a > 0 \implies\) speeding up.</li>
+          </ul>
+          Hence, the particle slows down during \((0, 1)\,\mathrm{s}\) and \((2, 3)\,\mathrm{s}\).</li>
+      </ol>
+    </article>
+
+    <article class="block-card example-card lang-hi" data-tutorial-kind="example" data-tutorial-id="ex2" data-tutorial-language="hindi">
+      <span class="lang-tag">हिन्दी — हल किया गया उदाहरण 2</span>
+      <h3>तात्क्षणिक वेग, दूरी तथा मंदन के अंतराल</h3>
+      <p><strong>प्रश्न:</strong> \(x\)-अक्ष के अनुदिश गतिमान एक कण की स्थिति \(x(t) = t^3 - 6t^2 + 9t + 4\) से दी जाती है, जहाँ \(x\) मीटर में और \(t\) सेकंड में है। ज्ञात कीजिए: (a) वे क्षण जब कण क्षणिक रूप से विराम में है, (b) \(t = 0\) से \(t = 4\,\mathrm{s}\) तक तय की गई दूरी, और (c) \(t > 0\) के वे समय-अंतराल जिनमें कण की चाल घट रही है।</p>
+      <p><strong>हल:</strong></p>
+      <ol>
+        <li><strong>वेग:</strong> \(v(t) = \frac{dx}{dt} = 3t^2 - 12t + 9 = 3(t - 1)(t - 3)\)। \(v(t) = 0\) रखने पर \(t = 1\,\mathrm{s}\) तथा \(t = 3\,\mathrm{s}\) प्राप्त होते हैं।</li>
+        <li><strong>\(t = 0, 1, 3, 4\,\mathrm{s}\) पर स्थितियाँ:</strong>
+          \(x(0) = 4\,\mathrm{m}\), \(x(1) = 1 - 6 + 9 + 4 = 8\,\mathrm{m}\), \(x(3) = 27 - 54 + 27 + 4 = 4\,\mathrm{m}\), \(x(4) = 64 - 96 + 36 + 4 = 8\,\mathrm{m}\)।
+          \[ d = |x(1) - x(0)| + |x(3) - x(1)| + |x(4) - x(3)| = |8 - 4| + |4 - 8| + |8 - 4| = 4 + 4 + 4 = 12\,\mathrm{m} \]</li>
+        <li><strong>त्वरण:</strong> \(a(t) = \frac{dv}{dt} = 6t - 12 = 6(t - 2)\)। कण की चाल तब घटती है जब \(v(t)\) और \(a(t)\) विपरीत चिह्न के हों (\(v \cdot a < 0\)):
+          <ul>
+            <li>\(0 < t < 1\,\mathrm{s}\) में: \(v > 0\) तथा \(a < 0 \implies\) चाल घट रही है।</li>
+            <li>\(1 < t < 2\,\mathrm{s}\) में: \(v < 0\) तथा \(a < 0 \implies\) चाल बढ़ रही है।</li>
+            <li>\(2 < t < 3\,\mathrm{s}\) में: \(v < 0\) तथा \(a > 0 \implies\) चाल घट रही है।</li>
+            <li>\(t > 3\,\mathrm{s}\) में: \(v > 0\) तथा \(a > 0 \implies\) चाल बढ़ रही है।</li>
+          </ul>
+          अतः कण \((0, 1)\,\mathrm{s}\) तथा \((2, 3)\,\mathrm{s}\) अंतरालों में धीमा हो रहा है।</li>
+      </ol>
+    </article>
+
+    <!-- EXAMPLE 3 -->
+    <article class="block-card example-card" data-tutorial-kind="example" data-tutorial-id="ex3" data-tutorial-language="english">
+      <span class="lang-tag">English — Worked Example 3</span>
+      <h3>Analyzing a Velocity–Time Graph</h3>
+      <p><strong>Problem:</strong> The velocity–time graph of a particle moving along a straight line is shown below. Find (a) the acceleration in each segment, (b) the net displacement in \(9\,\mathrm{s}\), and (c) the total distance travelled in \(9\,\mathrm{s}\).</p>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 560 200" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="ex3-ax-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+            </marker>
+          </defs>
+          <line x1="60" y1="110" x2="520" y2="110" stroke="#1E293B" stroke-width="1.8" marker-end="url(#ex3-ax-en)"/>
+          <line x1="60" y1="180" x2="60" y2="20" stroke="#1E293B" stroke-width="1.8" marker-end="url(#ex3-ax-en)"/>
+          <text x="526" y="114" font-family="sans-serif" font-size="12" fill="#1E293B" font-weight="bold">t (s)</text>
+          <text x="48" y="18" font-family="sans-serif" font-size="12" fill="#1E293B" font-weight="bold">v (m/s)</text>
+          <!-- Grid helpers -->
+          <line x1="60" y1="50" x2="420" y2="50" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="60" y1="170" x2="480" y2="170" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+          <text x="50" y="54" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="end">+10</text>
+          <text x="50" y="114" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="end">0</text>
+          <text x="50" y="174" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="end">-10</text>
+          <!-- Time ticks: 40px per second -->
+          <text x="140" y="125" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">2</text>
+          <text x="260" y="125" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">5</text>
+          <text x="340" y="125" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">7</text>
+          <text x="420" y="125" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">9</text>
+          <!-- Graph line -->
+          <polyline points="60,110 140,50 260,50 340,110 420,170" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <circle cx="140" cy="50" r="3.5" fill="#2563EB"/>
+          <circle cx="260" cy="50" r="3.5" fill="#2563EB"/>
+          <circle cx="340" cy="110" r="3.5" fill="#2563EB"/>
+          <circle cx="420" cy="170" r="3.5" fill="#2563EB"/>
+        </svg>
+      </div>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li><strong>Accelerations (slopes):</strong>
+          \(0\) to \(2\,\mathrm{s}\): \(a_1 = \frac{10 - 0}{2 - 0} = +5\,\mathrm{m/s^2}\).
+          \(2\) to \(5\,\mathrm{s}\): \(a_2 = 0\,\mathrm{m/s^2}\).
+          \(5\) to \(7\,\mathrm{s}\): \(a_3 = \frac{0 - 10}{7 - 5} = -5\,\mathrm{m/s^2}\).
+          \(7\) to \(9\,\mathrm{s}\): \(a_4 = \frac{-10 - 0}{9 - 7} = -5\,\mathrm{m/s^2}\).</li>
+        <li><strong>Areas:</strong>
+          Trapezium from \(t = 0\) to \(7\,\mathrm{s}\): \(A_1 = \frac{1}{2}(3 + 7)(10) = +50\,\mathrm{m}\).
+          Triangle from \(t = 7\) to \(9\,\mathrm{s}\): \(A_2 = -\frac{1}{2}(2)(10) = -10\,\mathrm{m}\).
+          Net displacement: \(\Delta x = 50 - 10 = +40\,\mathrm{m}\).</li>
+        <li><strong>Total distance:</strong> \(d = |A_1| + |A_2| = 50 + 10 = 60\,\mathrm{m}\).</li>
+      </ol>
+    </article>
+
+    <article class="block-card example-card lang-hi" data-tutorial-kind="example" data-tutorial-id="ex3" data-tutorial-language="hindi">
+      <span class="lang-tag">हिन्दी — हल किया गया उदाहरण 3</span>
+      <h3>वेग–समय ग्राफ़ का विश्लेषण</h3>
+      <p><strong>प्रश्न:</strong> सरल रेखा में गतिमान एक कण का वेग–समय ग्राफ़ नीचे दर्शाया गया है। ज्ञात कीजिए: (a) प्रत्येक खंड में त्वरण, (b) \(9\,\mathrm{s}\) में कुल विस्थापन, तथा (c) \(9\,\mathrm{s}\) में तय की गई कुल दूरी।</p>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 560 200" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="ex3-ax-hi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+            </marker>
+          </defs>
+          <line x1="60" y1="110" x2="520" y2="110" stroke="#1E293B" stroke-width="1.8" marker-end="url(#ex3-ax-hi)"/>
+          <line x1="60" y1="180" x2="60" y2="20" stroke="#1E293B" stroke-width="1.8" marker-end="url(#ex3-ax-hi)"/>
+          <text x="526" y="114" font-family="sans-serif" font-size="12" fill="#1E293B" font-weight="bold">t (s)</text>
+          <text x="48" y="18" font-family="sans-serif" font-size="12" fill="#1E293B" font-weight="bold">v (m/s)</text>
+          <line x1="60" y1="50" x2="420" y2="50" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="60" y1="170" x2="480" y2="170" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+          <text x="50" y="54" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="end">+10</text>
+          <text x="50" y="114" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="end">0</text>
+          <text x="50" y="174" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="end">-10</text>
+          <text x="140" y="125" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">2</text>
+          <text x="260" y="125" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">5</text>
+          <text x="340" y="125" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">7</text>
+          <text x="420" y="125" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">9</text>
+          <polyline points="60,110 140,50 260,50 340,110 420,170" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <circle cx="140" cy="50" r="3.5" fill="#2563EB"/>
+          <circle cx="260" cy="50" r="3.5" fill="#2563EB"/>
+          <circle cx="340" cy="110" r="3.5" fill="#2563EB"/>
+          <circle cx="420" cy="170" r="3.5" fill="#2563EB"/>
+        </svg>
+      </div>
+      <p><strong>हल:</strong></p>
+      <ol>
+        <li><strong>त्वरण (ढाल):</strong>
+          \(0\) से \(2\,\mathrm{s}\): \(a_1 = \frac{10 - 0}{2 - 0} = +5\,\mathrm{m/s^2}\)।
+          \(2\) से \(5\,\mathrm{s}\): \(a_2 = 0\,\mathrm{m/s^2}\)।
+          \(5\) से \(7\,\mathrm{s}\): \(a_3 = \frac{0 - 10}{7 - 5} = -5\,\mathrm{m/s^2}\)।
+          \(7\) से \(9\,\mathrm{s}\): \(a_4 = \frac{-10 - 0}{9 - 7} = -5\,\mathrm{m/s^2}\)।</li>
+        <li><strong>क्षेत्रफल:</strong>
+          \(t = 0\) से \(7\,\mathrm{s}\) तक समलंब का क्षेत्रफल: \(A_1 = \frac{1}{2}(3 + 7)(10) = +50\,\mathrm{m}\)।
+          \(t = 7\) से \(9\,\mathrm{s}\) तक त्रिभुज का क्षेत्रफल: \(A_2 = -\frac{1}{2}(2)(10) = -10\,\mathrm{m}\)।
+          कुल विस्थापन: \(\Delta x = 50 - 10 = +40\,\mathrm{m}\)।</li>
+        <li><strong>कुल दूरी:</strong> \(d = |A_1| + |A_2| = 50 + 10 = 60\,\mathrm{m}\)।</li>
+      </ol>
+    </article>
+
+    <!-- EXAMPLE 4 -->
+    <article class="block-card example-card" data-tutorial-kind="example" data-tutorial-id="ex4" data-tutorial-language="english">
+      <span class="lang-tag">English — Worked Example 4</span>
+      <h3>Uniformly Accelerated Motion: Braking and Stopping Distance</h3>
+      <p><strong>Problem:</strong> A car travelling at \(72\,\mathrm{km/h}\) comes to rest in \(40\,\mathrm{m}\) under uniform braking deceleration. If the same car travels at \(108\,\mathrm{km/h}\) with the same constant deceleration, find (a) the deceleration, (b) the new stopping distance, and (c) the distance covered in the last second before stopping in the second case.</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li>Convert speeds: \(u_1 = 72 \times \frac{5}{18} = 20\,\mathrm{m/s}\) and \(u_2 = 108 \times \frac{5}{18} = 30\,\mathrm{m/s}\).
+          Using \(v^2 = u_1^2 + 2as_1\) with \(v = 0\):
+          \[ 0 = 20^2 + 2a(40) \implies a = -\frac{400}{80} = -5\,\mathrm{m/s^2} \]
+          So the deceleration magnitude is \(5\,\mathrm{m/s^2}\).</li>
+        <li>For \(u_2 = 30\,\mathrm{m/s}\):
+          \[ s_2 = \frac{u_2^2}{2|a|} = \frac{30^2}{2 \times 5} = 90\,\mathrm{m} \]</li>
+        <li><strong>Last second before stopping:</strong> By time-reversal symmetry, the distance covered in the last \(1\,\mathrm{s}\) of uniform deceleration to rest equals the distance covered from rest in the first \(1\,\mathrm{s}\) with acceleration \(|a|\):
+          \[ s_0 = \frac{1}{2}|a|(1)^2 = \frac{1}{2}(5)(1) = 2.5\,\mathrm{m} \]</li>
+      </ol>
+    </article>
+
+    <article class="block-card example-card lang-hi" data-tutorial-kind="example" data-tutorial-id="ex4" data-tutorial-language="hindi">
+      <span class="lang-tag">हिन्दी — हल किया गया उदाहरण 4</span>
+      <h3>एकसमान त्वरित गति: ब्रेकिंग और अवरोधन दूरी</h3>
+      <p><strong>प्रश्न:</strong> \(72\,\mathrm{km/h}\) की चाल से चलती हुई एक कार एकसमान मंदन के अंतर्गत \(40\,\mathrm{m}\) में रुक जाती है। यदि वही कार \(108\,\mathrm{km/h}\) की चाल से चले और समान नियत मंदन लगाया जाए, तो ज्ञात कीजिए: (a) मंदन, (b) नई अवरोधन दूरी, तथा (c) दूसरी स्थिति में रुकने से ठीक पहले के अंतिम सेकंड में तय की गई दूरी।</p>
+      <p><strong>हल:</strong></p>
+      <ol>
+        <li>चाल को \(\mathrm{m/s}\) में बदलें: \(u_1 = 72 \times \frac{5}{18} = 20\,\mathrm{m/s}\) और \(u_2 = 108 \times \frac{5}{18} = 30\,\mathrm{m/s}\)।
+          \(v = 0\) के साथ \(v^2 = u_1^2 + 2as_1\) का उपयोग करने पर:
+          \[ 0 = 20^2 + 2a(40) \implies a = -\frac{400}{80} = -5\,\mathrm{m/s^2} \]
+          अतः मंदन का परिमाण \(5\,\mathrm{m/s^2}\) है।</li>
+        <li>\(u_2 = 30\,\mathrm{m/s}\) के लिए:
+          \[ s_2 = \frac{u_2^2}{2|a|} = \frac{30^2}{2 \times 5} = 90\,\mathrm{m} \]</li>
+        <li><strong>रुकने से पहले का अंतिम सेकंड:</strong> समय-उत्क्रमण सममिति से, विराम तक एकसमान मंदन के अंतिम \(1\,\mathrm{s}\) में तय दूरी, विराम से त्वरण \(|a|\) के साथ पहले \(1\,\mathrm{s}\) में तय दूरी के बराबर होती है:
+          \[ s_0 = \frac{1}{2}|a|(1)^2 = \frac{1}{2}(5)(1) = 2.5\,\mathrm{m} \]</li>
+      </ol>
+    </article>
+
+    <!-- EXAMPLE 5 -->
+    <article class="block-card example-card" data-tutorial-kind="example" data-tutorial-id="ex5" data-tutorial-language="english">
+      <span class="lang-tag">English — Worked Example 5</span>
+      <h3>Motion Under Gravity from a Rising Balloon</h3>
+      <p><strong>Problem:</strong> A hot-air balloon is ascending vertically at a constant velocity of \(10\,\mathrm{m/s}\). When it is at a height of \(75\,\mathrm{m}\) above the ground, a stone is gently released from it. Taking \(g = 10\,\mathrm{m/s^2}\) (and neglecting air resistance), find (a) the maximum height above the ground reached by the stone, and (b) the time taken by the stone to hit the ground.</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li>Take upward as positive and the ground as \(y = 0\). At the instant of release (\(t = 0\)), the stone shares the balloon's velocity: \(u = +10\,\mathrm{m/s}\), \(y_0 = +75\,\mathrm{m}\), and \(a = -g = -10\,\mathrm{m/s^2}\).</li>
+        <li><strong>Maximum height:</strong> Additional height gained above release point is \(\Delta y = \frac{u^2}{2g} = \frac{10^2}{2(10)} = 5\,\mathrm{m}\).
+          \[ H = 75 + 5 = 80\,\mathrm{m} \]</li>
+        <li><strong>Time to reach the ground (\(y = 0\)):</strong> Displacement from release to ground is \(s = 0 - 75 = -75\,\mathrm{m}\).
+          \[ -75 = 10t - \frac{1}{2}(10)t^2 \implies 5t^2 - 10t - 75 = 0 \implies t^2 - 2t - 15 = 0 \]
+          Factoring: \((t - 5)(t + 3) = 0\). Since \(t > 0\), we get \(t = 5\,\mathrm{s}\).</li>
+      </ol>
+    </article>
+
+    <article class="block-card example-card lang-hi" data-tutorial-kind="example" data-tutorial-id="ex5" data-tutorial-language="hindi">
+      <span class="lang-tag">हिन्दी — हल किया गया उदाहरण 5</span>
+      <h3>ऊपर उठते गुब्बारे से गुरुत्व के अधीन गति</h3>
+      <p><strong>प्रश्न:</strong> एक गर्म हवा का गुब्बारा \(10\,\mathrm{m/s}\) के नियत वेग से ऊर्ध्वाधर ऊपर की ओर उठ रहा है। जब यह ज़मीन से \(75\,\mathrm{m}\) की ऊँचाई पर होता है, तब इससे एक पत्थर धीरे से छोड़ा जाता है। \(g = 10\,\mathrm{m/s^2}\) मानते हुए (तथा वायु प्रतिरोध को नगण्य मानकर) ज्ञात कीजिए: (a) पत्थर द्वारा प्राप्त ज़मीन से अधिकतम ऊँचाई, और (b) पत्थर को ज़मीन से टकराने में लगा समय।</p>
+      <p><strong>हल:</strong></p>
+      <ol>
+        <li>ऊपर की दिशा को धनात्मक और ज़मीन को \(y = 0\) मानें। छोड़ने के क्षण (\(t = 0\)) पत्थर का वेग गुब्बारे के बराबर होगा: \(u = +10\,\mathrm{m/s}\), \(y_0 = +75\,\mathrm{m}\), और \(a = -g = -10\,\mathrm{m/s^2}\)।</li>
+        <li><strong>अधिकतम ऊँचाई:</strong> छोड़ने के बिंदु से ऊपर तय अतिरिक्त ऊँचाई \(\Delta y = \frac{u^2}{2g} = \frac{10^2}{2(10)} = 5\,\mathrm{m}\)।
+          \[ H = 75 + 5 = 80\,\mathrm{m} \]</li>
+        <li><strong>ज़मीन (\(y = 0\)) तक पहुँचने का समय:</strong> छोड़ने के बिंदु से ज़मीन तक विस्थापन \(s = 0 - 75 = -75\,\mathrm{m}\)।
+          \[ -75 = 10t - \frac{1}{2}(10)t^2 \implies 5t^2 - 10t - 75 = 0 \implies t^2 - 2t - 15 = 0 \]
+          गुणनखंड करने पर: \((t - 5)(t + 3) = 0\)। चूँकि \(t > 0\), इसलिए \(t = 5\,\mathrm{s}\)।</li>
+      </ol>
+    </article>
+
+    <!-- EXAMPLE 6 -->
+    <article class="block-card example-card" data-tutorial-kind="example" data-tutorial-id="ex6" data-tutorial-language="english">
+      <span class="lang-tag">English — Worked Example 6</span>
+      <h3>Relative Velocity: Accelerated Chase and Maximum Separation</h3>
+      <p><strong>Problem:</strong> At \(t = 0\), car \(A\) starts from rest at \(x = 0\) with a constant acceleration of \(2\,\mathrm{m/s^2}\). At the same instant, car \(B\) is at \(x = 24\,\mathrm{m}\) moving in the same direction with a constant velocity of \(10\,\mathrm{m/s}\). Find (a) the maximum separation between \(B\) and \(A\) before \(A\) overtakes \(B\), and (b) the time when \(A\) overtakes \(B\).</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li><strong>Relative quantities (of \(A\) with respect to \(B\)):</strong>
+          \(x_{AB}(0) = 0 - 24 = -24\,\mathrm{m}\), \(u_{AB} = 0 - 10 = -10\,\mathrm{m/s}\), and \(a_{AB} = 2 - 0 = +2\,\mathrm{m/s^2}\).</li>
+        <li><strong>Maximum separation:</strong> Separation increases while \(v_{AB} < 0\) and reaches an extremum when \(v_{AB} = 0\):
+          \[ v_{AB} = u_{AB} + a_{AB}t = -10 + 2t = 0 \implies t = 5\,\mathrm{s} \]
+          At \(t = 5\,\mathrm{s}\), \(x_B = 24 + 10(5) = 74\,\mathrm{m}\) and \(x_A = \frac{1}{2}(2)(5)^2 = 25\,\mathrm{m}\).
+          Maximum separation \(= 74 - 25 = 49\,\mathrm{m}\).</li>
+        <li><strong>Overtaking time (\(x_{AB} = 0\)):</strong>
+          \[ x_{AB}(t) = -24 - 10t + \frac{1}{2}(2)t^2 = 0 \implies t^2 - 10t - 24 = 0 \]
+          Factoring: \((t - 12)(t + 2) = 0 \implies t = 12\,\mathrm{s}\).</li>
+      </ol>
+    </article>
+
+    <article class="block-card example-card lang-hi" data-tutorial-kind="example" data-tutorial-id="ex6" data-tutorial-language="hindi">
+      <span class="lang-tag">हिन्दी — हल किया गया उदाहरण 6</span>
+      <h3>सापेक्ष वेग: त्वरित पीछा और अधिकतम दूरी</h3>
+      <p><strong>प्रश्न:</strong> \(t = 0\) पर कार \(A\), \(x = 0\) से विरामावस्था से \(2\,\mathrm{m/s^2}\) के नियत त्वरण से चलना प्रारंभ करती है। उसी क्षण कार \(B\), \(x = 24\,\mathrm{m}\) पर उसी दिशा में \(10\,\mathrm{m/s}\) के नियत वेग से गति कर रही है। ज्ञात कीजिए: (a) \(A\) द्वारा \(B\) को पार करने से पहले \(B\) और \(A\) के बीच अधिकतम दूरी, तथा (b) वह समय जब \(A\), \(B\) को पार करती है।</p>
+      <p><strong>हल:</strong></p>
+      <ol>
+        <li><strong>सापेक्ष राशियाँ (\(B\) के सापेक्ष \(A\) की):</strong>
+          \(x_{AB}(0) = 0 - 24 = -24\,\mathrm{m}\), \(u_{AB} = 0 - 10 = -10\,\mathrm{m/s}\), तथा \(a_{AB} = 2 - 0 = +2\,\mathrm{m/s^2}\)।</li>
+        <li><strong>अधिकतम दूरी:</strong> जब तक \(v_{AB} < 0\) रहता है दूरी बढ़ती है, और अधिकतम दूरी तब होती है जब \(v_{AB} = 0\):
+          \[ v_{AB} = u_{AB} + a_{AB}t = -10 + 2t = 0 \implies t = 5\,\mathrm{s} \]
+          \(t = 5\,\mathrm{s}\) पर, \(x_B = 24 + 10(5) = 74\,\mathrm{m}\) और \(x_A = \frac{1}{2}(2)(5)^2 = 25\,\mathrm{m}\)।
+          अधिकतम दूरी \(= 74 - 25 = 49\,\mathrm{m}\)।</li>
+        <li><strong>पार करने का समय (\(x_{AB} = 0\)):</strong>
+          \[ x_{AB}(t) = -24 - 10t + \frac{1}{2}(2)t^2 = 0 \implies t^2 - 10t - 24 = 0 \]
+          गुणनखंड करने पर: \((t - 12)(t + 2) = 0 \implies t = 12\,\mathrm{s}\)।</li>
+      </ol>
+    </article>
+
+    <!-- ==================== PRACTICE QUESTIONS ==================== -->
+    <h2>Section 3: JEE Main Practice Questions / अनुभाग 3: JEE Main अभ्यास प्रश्न</h2>
+
+    <!-- Q1 -->
+    <article class="block-card question-card" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag">English — Practice Question 1</span>
+      <h4>Question 1 <span class="meta-pill">Easy · Single-Correct MCQ</span></h4>
+      <p>Two trains \(P\) and \(Q\) of lengths \(120\,\mathrm{m}\) and \(180\,\mathrm{m}\) move on parallel tracks in opposite directions with uniform speeds \(54\,\mathrm{km/h}\) and \(36\,\mathrm{km/h}\), respectively. The time taken for them to completely cross each other is:</p>
+      <ul class="options-list">
+        <li>(A) \(10\,\mathrm{s}\)</li>
+        <li>(B) \(12\,\mathrm{s}\)</li>
+        <li>(C) \(15\,\mathrm{s}\)</li>
+        <li>(D) \(20\,\mathrm{s}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(12\,\mathrm{s}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Convert speeds to \(\mathrm{m/s}\): \(v_P = 54 \times \frac{5}{18} = 15\,\mathrm{m/s}\) and \(v_Q = 36 \times \frac{5}{18} = 10\,\mathrm{m/s}\). Since they move in opposite directions, relative speed is \(v_{PQ} = 15 + 10 = 25\,\mathrm{m/s}\). Total relative distance to cross completely is \(120 + 180 = 300\,\mathrm{m}\). Hence, \(t = \frac{300}{25} = 12\,\mathrm{s}\).
+      </div>
+    </article>
+
+    <article class="block-card question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-tag">हिन्दी — अभ्यास प्रश्न 1</span>
+      <h4>प्रश्न 1 <span class="meta-pill">सरल · एकल-विकल्प सही MCQ</span></h4>
+      <p>\(120\,\mathrm{m}\) और \(180\,\mathrm{m}\) लंबाई की दो रेलगाड़ियाँ \(P\) और \(Q\) समानांतर पटरियों पर विपरीत दिशाओं में क्रमशः \(54\,\mathrm{km/h}\) तथा \(36\,\mathrm{km/h}\) की एकसमान चाल से चल रही हैं। एक-दूसरे को पूरी तरह पार करने में उन्हें कितना समय लगेगा?</p>
+      <ul class="options-list">
+        <li>(A) \(10\,\mathrm{s}\)</li>
+        <li>(B) \(12\,\mathrm{s}\)</li>
+        <li>(C) \(15\,\mathrm{s}\)</li>
+        <li>(D) \(20\,\mathrm{s}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(12\,\mathrm{s}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> चालों को \(\mathrm{m/s}\) में बदलें: \(v_P = 54 \times \frac{5}{18} = 15\,\mathrm{m/s}\) और \(v_Q = 36 \times \frac{5}{18} = 10\,\mathrm{m/s}\)। विपरीत दिशाओं के कारण सापेक्ष चाल \(v_{PQ} = 15 + 10 = 25\,\mathrm{m/s}\) है। पूरी तरह पार करने के लिए कुल सापेक्ष दूरी \(120 + 180 = 300\,\mathrm{m}\) है। अतः \(t = \frac{300}{25} = 12\,\mathrm{s}\)।
+      </div>
+    </article>
+
+    <!-- Q2 -->
+    <article class="block-card question-card" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag">English — Practice Question 2</span>
+      <h4>Question 2 <span class="meta-pill">Easy · Single-Correct MCQ</span></h4>
+      <p>A particle moves along a straight line in one direction. It covers the first one-third of the total distance with a speed of \(10\,\mathrm{m/s}\) and the remaining two-thirds of the distance with a speed of \(20\,\mathrm{m/s}\). Its average speed for the entire journey is:</p>
+      <ul class="options-list">
+        <li>(A) \(12\,\mathrm{m/s}\)</li>
+        <li>(B) \(15\,\mathrm{m/s}\)</li>
+        <li>(C) \(16\,\mathrm{m/s}\)</li>
+        <li>(D) \(18\,\mathrm{m/s}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(15\,\mathrm{m/s}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let total distance be \(d\). Time for first part \(t_1 = \frac{d/3}{10} = \frac{d}{30}\). Time for second part \(t_2 = \frac{2d/3}{20} = \frac{d}{30}\). Total time \(T = t_1 + t_2 = \frac{2d}{30} = \frac{d}{15}\). Thus, \(v_s = \frac{d}{T} = 15\,\mathrm{m/s}\).
+      </div>
+    </article>
+
+    <article class="block-card question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-tag">हिन्दी — अभ्यास प्रश्न 2</span>
+      <h4>प्रश्न 2 <span class="meta-pill">सरल · एकल-विकल्प सही MCQ</span></h4>
+      <p>एक कण एक ही दिशा में सरल रेखा के अनुदिश गति करता है। वह कुल दूरी का पहला एक-तिहाई भाग \(10\,\mathrm{m/s}\) की चाल से और शेष दो-तिहाई भाग \(20\,\mathrm{m/s}\) की चाल से तय करता है। पूरी यात्रा के लिए उसकी औसत चाल है:</p>
+      <ul class="options-list">
+        <li>(A) \(12\,\mathrm{m/s}\)</li>
+        <li>(B) \(15\,\mathrm{m/s}\)</li>
+        <li>(C) \(16\,\mathrm{m/s}\)</li>
+        <li>(D) \(18\,\mathrm{m/s}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(15\,\mathrm{m/s}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> माना कुल दूरी \(d\) है। पहले भाग का समय \(t_1 = \frac{d/3}{10} = \frac{d}{30}\) और दूसरे भाग का समय \(t_2 = \frac{2d/3}{20} = \frac{d}{30}\) है। कुल समय \(T = t_1 + t_2 = \frac{d}{15}\)। अतः औसत चाल \(v_s = \frac{d}{T} = 15\,\mathrm{m/s}\)।
+      </div>
+    </article>
+
+    <!-- Q3 -->
+    <article class="block-card question-card" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag">English — Practice Question 3</span>
+      <h4>Question 3 <span class="meta-pill">Medium · Single-Correct MCQ</span></h4>
+      <p>A particle moves along the \(x\)-axis such that its position is given by \(x = 12t - 2t^2\), where \(x\) is in metres and \(t\) is in seconds. The total distance travelled by the particle from \(t = 0\) to \(t = 5\,\mathrm{s}\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(10\,\mathrm{m}\)</li>
+        <li>(B) \(18\,\mathrm{m}\)</li>
+        <li>(C) \(26\,\mathrm{m}\)</li>
+        <li>(D) \(34\,\mathrm{m}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(26\,\mathrm{m}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Velocity is \(v = \frac{dx}{dt} = 12 - 4t\). Setting \(v = 0\) gives \(t = 3\,\mathrm{s}\), which lies in \([0, 5]\,\mathrm{s}\). Now, \(x(0) = 0\,\mathrm{m}\), \(x(3) = 36 - 18 = 18\,\mathrm{m}\), and \(x(5) = 60 - 50 = 10\,\mathrm{m}\). Total distance \(d = |18 - 0| + |10 - 18| = 18 + 8 = 26\,\mathrm{m}\).
+      </div>
+    </article>
+
+    <article class="block-card question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-tag">हिन्दी — अभ्यास प्रश्न 3</span>
+      <h4>प्रश्न 3 <span class="meta-pill">मध्यम · एकल-विकल्प सही MCQ</span></h4>
+      <p>एक कण \(x\)-अक्ष के अनुदिश इस प्रकार गति करता है कि उसकी स्थिति \(x = 12t - 2t^2\) द्वारा दी जाती है, जहाँ \(x\) मीटर में और \(t\) सेकंड में है। \(t = 0\) से \(t = 5\,\mathrm{s}\) तक कण द्वारा तय की गई कुल दूरी है:</p>
+      <ul class="options-list">
+        <li>(A) \(10\,\mathrm{m}\)</li>
+        <li>(B) \(18\,\mathrm{m}\)</li>
+        <li>(C) \(26\,\mathrm{m}\)</li>
+        <li>(D) \(34\,\mathrm{m}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (C) \(26\,\mathrm{m}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> वेग \(v = \frac{dx}{dt} = 12 - 4t\) है। \(v = 0\) रखने पर \(t = 3\,\mathrm{s}\) प्राप्त होता है, जो \([0, 5]\,\mathrm{s}\) में स्थित है। अब \(x(0) = 0\,\mathrm{m}\), \(x(3) = 36 - 18 = 18\,\mathrm{m}\), तथा \(x(5) = 60 - 50 = 10\,\mathrm{m}\)। कुल दूरी \(d = |18 - 0| + |10 - 18| = 18 + 8 = 26\,\mathrm{m}\)।
+      </div>
+    </article>
+
+    <!-- Q4 -->
+    <article class="block-card question-card" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag">English — Practice Question 4</span>
+      <h4>Question 4 <span class="meta-pill">Medium · Single-Correct MCQ</span></h4>
+      <p>The velocity \(v\) (in \(\mathrm{m/s}\)) of a particle moving along a straight line varies with position \(x\) (in \(\mathrm{m}\)) as \(v = \sqrt{25 + 6x}\). The acceleration of the particle is:</p>
+      <ul class="options-list">
+        <li>(A) \(1.5\,\mathrm{m/s^2}\)</li>
+        <li>(B) \(3\,\mathrm{m/s^2}\)</li>
+        <li>(C) \(5\,\mathrm{m/s^2}\)</li>
+        <li>(D) \(6\,\mathrm{m/s^2}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(3\,\mathrm{m/s^2}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Squaring both sides gives \(v^2 = 25 + 6x\). Differentiating with respect to \(x\): \(2v\frac{dv}{dx} = 6 \implies a = v\frac{dv}{dx} = 3\,\mathrm{m/s^2}\).
+      </div>
+    </article>
+
+    <article class="block-card question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-tag">हिन्दी — अभ्यास प्रश्न 4</span>
+      <h4>प्रश्न 4 <span class="meta-pill">मध्यम · एकल-विकल्प सही MCQ</span></h4>
+      <p>सरल रेखा में गतिमान एक कण का वेग \(v\) (\(\mathrm{m/s}\) में) स्थिति \(x\) (\(\mathrm{m}\) में) के साथ \(v = \sqrt{25 + 6x}\) के अनुसार परिवर्तित होता है। कण का त्वरण है:</p>
+      <ul class="options-list">
+        <li>(A) \(1.5\,\mathrm{m/s^2}\)</li>
+        <li>(B) \(3\,\mathrm{m/s^2}\)</li>
+        <li>(C) \(5\,\mathrm{m/s^2}\)</li>
+        <li>(D) \(6\,\mathrm{m/s^2}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(3\,\mathrm{m/s^2}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> दोनों पक्षों का वर्ग करने पर \(v^2 = 25 + 6x\) प्राप्त होता है। \(x\) के सापेक्ष अवकलन करने पर: \(2v\frac{dv}{dx} = 6 \implies a = v\frac{dv}{dx} = 3\,\mathrm{m/s^2}\)।
+      </div>
+    </article>
+
+    <!-- Q5 -->
+    <article class="block-card question-card" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag">English — Practice Question 5</span>
+      <h4>Question 5 <span class="meta-pill">Medium · Single-Correct MCQ</span></h4>
+      <p>The position–time (\(x\text{–}t\)) graph of a particle moving along the \(x\)-axis is shown below. Which of the following statements is correct for the interval \(t = 0\) to \(t = 6\,\mathrm{s}\)?</p>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 460 175" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="q5-ax-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+            </marker>
+          </defs>
+          <line x1="60" y1="140" x2="410" y2="140" stroke="#1E293B" stroke-width="1.8" marker-end="url(#q5-ax-en)"/>
+          <line x1="60" y1="140" x2="60" y2="20" stroke="#1E293B" stroke-width="1.8" marker-end="url(#q5-ax-en)"/>
+          <text x="416" y="144" font-family="sans-serif" font-size="12" fill="#1E293B" font-weight="bold">t (s)</text>
+          <text x="48" y="18" font-family="sans-serif" font-size="12" fill="#1E293B" font-weight="bold">x (m)</text>
+          <line x1="60" y1="40" x2="260" y2="40" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="60" y1="115" x2="360" y2="115" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+          <text x="50" y="44" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="end">8</text>
+          <text x="50" y="119" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="end">2</text>
+          <text x="50" y="144" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="end">0</text>
+          <text x="160" y="156" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">2</text>
+          <text x="260" y="156" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">4</text>
+          <text x="360" y="156" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">6</text>
+          <polyline points="60,140 160,40 260,40 360,115" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <circle cx="160" cy="40" r="3.5" fill="#2563EB"/>
+          <circle cx="260" cy="40" r="3.5" fill="#2563EB"/>
+          <circle cx="360" cy="115" r="3.5" fill="#2563EB"/>
+        </svg>
+      </div>
+      <ul class="options-list">
+        <li>(A) The average velocity is \(\frac{7}{3}\,\mathrm{m/s}\) and the particle is at rest for \(2\,\mathrm{s}\).</li>
+        <li>(B) The average speed is \(2\,\mathrm{m/s}\) and the net displacement is \(8\,\mathrm{m}\).</li>
+        <li>(C) The velocity is \(-3\,\mathrm{m/s}\) during \(t = 4\,\mathrm{s}\) to \(6\,\mathrm{s}\) and the average speed is \(\frac{7}{3}\,\mathrm{m/s}\).</li>
+        <li>(D) The acceleration is \(+4\,\mathrm{m/s^2}\) during \(t = 0\) to \(2\,\mathrm{s}\).</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Net displacement \(\Delta x = x(6) - x(0) = 2 - 0 = 2\,\mathrm{m}\), so \(\bar{v} = \frac{2}{6} = \frac{1}{3}\,\mathrm{m/s}\). Total distance \(d = |8 - 0| + 0 + |2 - 8| = 14\,\mathrm{m}\), so \(v_s = \frac{14}{6} = \frac{7}{3}\,\mathrm{m/s}\). During \(4\,\mathrm{s}\) to \(6\,\mathrm{s}\), \(v = \frac{2 - 8}{6 - 4} = -3\,\mathrm{m/s}\). During \(0\) to \(2\,\mathrm{s}\), the graph is a straight line, so \(a = 0\). Thus, (C) is correct.
+      </div>
+    </article>
+
+    <article class="block-card question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-tag">हिन्दी — अभ्यास प्रश्न 5</span>
+      <h4>प्रश्न 5 <span class="meta-pill">मध्यम · एकल-विकल्प सही MCQ</span></h4>
+      <p>\(x\)-अक्ष के अनुदिश गतिमान एक कण का स्थिति–समय (\(x\text{–}t\)) ग्राफ़ नीचे दर्शाया गया है। \(t = 0\) से \(t = 6\,\mathrm{s}\) के अंतराल के लिए निम्नलिखित में से कौन-सा कथन सही है?</p>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 460 175" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="q5-ax-hi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+            </marker>
+          </defs>
+          <line x1="60" y1="140" x2="410" y2="140" stroke="#1E293B" stroke-width="1.8" marker-end="url(#q5-ax-hi)"/>
+          <line x1="60" y1="140" x2="60" y2="20" stroke="#1E293B" stroke-width="1.8" marker-end="url(#q5-ax-hi)"/>
+          <text x="416" y="144" font-family="sans-serif" font-size="12" fill="#1E293B" font-weight="bold">t (s)</text>
+          <text x="48" y="18" font-family="sans-serif" font-size="12" fill="#1E293B" font-weight="bold">x (m)</text>
+          <line x1="60" y1="40" x2="260" y2="40" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="60" y1="115" x2="360" y2="115" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+          <text x="50" y="44" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="end">8</text>
+          <text x="50" y="119" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="end">2</text>
+          <text x="50" y="144" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="end">0</text>
+          <text x="160" y="156" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">2</text>
+          <text x="260" y="156" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">4</text>
+          <text x="360" y="156" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">6</text>
+          <polyline points="60,140 160,40 260,40 360,115" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <circle cx="160" cy="40" r="3.5" fill="#2563EB"/>
+          <circle cx="260" cy="40" r="3.5" fill="#2563EB"/>
+          <circle cx="360" cy="115" r="3.5" fill="#2563EB"/>
+        </svg>
+      </div>
+      <ul class="options-list">
+        <li>(A) औसत वेग \(\frac{7}{3}\,\mathrm{m/s}\) है और कण \(2\,\mathrm{s}\) तक विराम में रहता है।</li>
+        <li>(B) औसत चाल \(2\,\mathrm{m/s}\) है और कुल विस्थापन \(8\,\mathrm{m}\) है।</li>
+        <li>(C) \(t = 4\,\mathrm{s}\) से \(6\,\mathrm{s}\) के दौरान वेग \(-3\,\mathrm{m/s}\) है और औसत चाल \(\frac{7}{3}\,\mathrm{m/s}\) है।</li>
+        <li>(D) \(t = 0\) से \(2\,\mathrm{s}\) के दौरान त्वरण \(+4\,\mathrm{m/s^2}\) है।</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> कुल विस्थापन \(\Delta x = x(6) - x(0) = 2 - 0 = 2\,\mathrm{m}\), इसलिए \(\bar{v} = \frac{2}{6} = \frac{1}{3}\,\mathrm{m/s}\)। कुल दूरी \(d = |8 - 0| + 0 + |2 - 8| = 14\,\mathrm{m}\), इसलिए \(v_s = \frac{14}{6} = \frac{7}{3}\,\mathrm{m/s}\)। \(4\,\mathrm{s}\) से \(6\,\mathrm{s}\) के दौरान \(v = \frac{2 - 8}{6 - 4} = -3\,\mathrm{m/s}\)। \(0\) से \(2\,\mathrm{s}\) में ग्राफ़ सीधी रेखा है, अतः \(a = 0\)। इसलिए (C) सही है।
+      </div>
+    </article>
+
+    <!-- Q6 -->
+    <article class="block-card question-card" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag">English — Practice Question 6</span>
+      <h4>Question 6 <span class="meta-pill">Medium · Numerical Answer (Integer)</span></h4>
+      <p>From the velocity–time (\(v\text{–}t\)) graph shown below for a particle moving in a straight line, find the difference (in \(\mathrm{m}\)) between the total distance travelled and the magnitude of the net displacement during \(t = 0\) to \(t = 12\,\mathrm{s}\).</p>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 500 185" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="q6-ax-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+            </marker>
+          </defs>
+          <line x1="60" y1="115" x2="450" y2="115" stroke="#1E293B" stroke-width="1.8" marker-end="url(#q6-ax-en)"/>
+          <line x1="60" y1="165" x2="60" y2="20" stroke="#1E293B" stroke-width="1.8" marker-end="url(#q6-ax-en)"/>
+          <text x="456" y="119" font-family="sans-serif" font-size="12" fill="#1E293B" font-weight="bold">t (s)</text>
+          <text x="48" y="18" font-family="sans-serif" font-size="12" fill="#1E293B" font-weight="bold">v (m/s)</text>
+          <text x="50" y="45" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="end">+12</text>
+          <text x="50" y="119" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="end">0</text>
+          <text x="50" y="156" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="end">-6</text>
+          <text x="180" y="130" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">4</text>
+          <text x="300" y="130" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">8</text>
+          <text x="360" y="130" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">10</text>
+          <text x="420" y="130" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">12</text>
+          <polyline points="60,115 180,40 300,115 360,152 420,115" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <circle cx="180" cy="40" r="3.5" fill="#2563EB"/>
+          <circle cx="300" cy="115" r="3.5" fill="#2563EB"/>
+          <circle cx="360" cy="152" r="3.5" fill="#2563EB"/>
+          <circle cx="420" cy="115" r="3.5" fill="#2563EB"/>
+        </svg>
+      </div>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(24\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Area above the \(t\)-axis (\(0\) to \(8\,\mathrm{s}\)): \(A_1 = \frac{1}{2}(8)(12) = 48\,\mathrm{m}\). Area below the \(t\)-axis (\(8\) to \(12\,\mathrm{s}\)): \(A_2 = \frac{1}{2}(4)(6) = 12\,\mathrm{m}\). Total distance \(d = 48 + 12 = 60\,\mathrm{m}\). Magnitude of net displacement \(|\Delta x| = |48 - 12| = 36\,\mathrm{m}\). Difference \(= 60 - 36 = 24\,\mathrm{m}\).
+      </div>
+    </article>
+
+    <article class="block-card question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-tag">हिन्दी — अभ्यास प्रश्न 6</span>
+      <h4>प्रश्न 6 <span class="meta-pill">मध्यम · संख्यात्मक उत्तर (पूर्णांक)</span></h4>
+      <p>सरल रेखा में गतिमान एक कण के नीचे दर्शाए गए वेग–समय (\(v\text{–}t\)) ग्राफ़ से, \(t = 0\) से \(t = 12\,\mathrm{s}\) के दौरान तय की गई कुल दूरी और कुल विस्थापन के परिमाण के बीच का अंतर (\(\mathrm{m}\) में) ज्ञात कीजिए।</p>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 500 185" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="q6-ax-hi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+            </marker>
+          </defs>
+          <line x1="60" y1="115" x2="450" y2="115" stroke="#1E293B" stroke-width="1.8" marker-end="url(#q6-ax-hi)"/>
+          <line x1="60" y1="165" x2="60" y2="20" stroke="#1E293B" stroke-width="1.8" marker-end="url(#q6-ax-hi)"/>
+          <text x="456" y="119" font-family="sans-serif" font-size="12" fill="#1E293B" font-weight="bold">t (s)</text>
+          <text x="48" y="18" font-family="sans-serif" font-size="12" fill="#1E293B" font-weight="bold">v (m/s)</text>
+          <text x="50" y="45" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="end">+12</text>
+          <text x="50" y="119" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="end">0</text>
+          <text x="50" y="156" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="end">-6</text>
+          <text x="180" y="130" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">4</text>
+          <text x="300" y="130" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">8</text>
+          <text x="360" y="130" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">10</text>
+          <text x="420" y="130" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">12</text>
+          <polyline points="60,115 180,40 300,115 360,152 420,115" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <circle cx="180" cy="40" r="3.5" fill="#2563EB"/>
+          <circle cx="300" cy="115" r="3.5" fill="#2563EB"/>
+          <circle cx="360" cy="152" r="3.5" fill="#2563EB"/>
+          <circle cx="420" cy="115" r="3.5" fill="#2563EB"/>
+        </svg>
+      </div>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: \(24\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(t\)-अक्ष के ऊपर का क्षेत्रफल (\(0\) से \(8\,\mathrm{s}\)): \(A_1 = \frac{1}{2}(8)(12) = 48\,\mathrm{m}\)। \(t\)-अक्ष के नीचे का क्षेत्रफल (\(8\) से \(12\,\mathrm{s}\)): \(A_2 = \frac{1}{2}(4)(6) = 12\,\mathrm{m}\)। कुल दूरी \(d = 48 + 12 = 60\,\mathrm{m}\)। कुल विस्थापन का परिमाण \(|\Delta x| = |48 - 12| = 36\,\mathrm{m}\)। अंतर \(= 60 - 36 = 24\,\mathrm{m}\)।
+      </div>
+    </article>
+
+    <!-- Q7 -->
+    <article class="block-card question-card" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag">English — Practice Question 7</span>
+      <h4>Question 7 <span class="meta-pill">Easy · Single-Correct MCQ</span></h4>
+      <p>A body starts from rest and moves along a straight line with uniform acceleration. The ratio of the distance covered by it in the \(4\)-th second to that covered in the first \(4\) seconds is:</p>
+      <ul class="options-list">
+        <li>(A) \(7 : 16\)</li>
+        <li>(B) \(7 : 9\)</li>
+        <li>(C) \(1 : 4\)</li>
+        <li>(D) \(9 : 16\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(7 : 16\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> With \(u = 0\), distance in the \(n\)-th second is \(s_n = \frac{a}{2}(2n - 1)\), so \(s_4 = \frac{a}{2}(8 - 1) = \frac{7a}{2}\). Distance in \(4\,\mathrm{s}\) is \(S_4 = \frac{1}{2}a(4)^2 = 8a\). Ratio \(\frac{s_4}{S_4} = \frac{7a/2}{8a} = \frac{7}{16}\).
+      </div>
+    </article>
+
+    <article class="block-card question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-tag">हिन्दी — अभ्यास प्रश्न 7</span>
+      <h4>प्रश्न 7 <span class="meta-pill">सरल · एकल-विकल्प सही MCQ</span></h4>
+      <p>एक पिंड विरामावस्था से प्रारंभ करके सरल रेखा में एकसमान त्वरण से गति करता है। इसके द्वारा \(4\)-वें सेकंड में तय की गई दूरी और पहले \(4\) सेकंड में तय की गई दूरी का अनुपात है:</p>
+      <ul class="options-list">
+        <li>(A) \(7 : 16\)</li>
+        <li>(B) \(7 : 9\)</li>
+        <li>(C) \(1 : 4\)</li>
+        <li>(D) \(9 : 16\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A) \(7 : 16\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(u = 0\) के साथ, \(n\)-वें सेकंड में तय दूरी \(s_n = \frac{a}{2}(2n - 1)\) होती है, अतः \(s_4 = \frac{a}{2}(8 - 1) = \frac{7a}{2}\)। पहले \(4\,\mathrm{s}\) में तय दूरी \(S_4 = \frac{1}{2}a(4)^2 = 8a\) है। अनुपात \(\frac{s_4}{S_4} = \frac{7a/2}{8a} = \frac{7}{16}\)।
+      </div>
+    </article>
+
+    <!-- Q8 -->
+    <article class="block-card question-card" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag">English — Practice Question 8</span>
+      <h4>Question 8 <span class="meta-pill">Medium · Single-Correct MCQ</span></h4>
+      <p>A ball is dropped from rest from the top of a tower of height \(H\). It takes time \(T\) to reach the ground. What is its height above the ground at time \(t = \frac{T}{3}\)?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{H}{9}\)</li>
+        <li>(B) \(\frac{2H}{3}\)</li>
+        <li>(C) \(\frac{8H}{9}\)</li>
+        <li>(D) \(\frac{7H}{9}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(\frac{8H}{9}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Total height \(H = \frac{1}{2}gT^2\). Distance fallen in \(t = \frac{T}{3}\) is \(h = \frac{1}{2}g\left(\frac{T}{3}\right)^2 = \frac{H}{9}\). Therefore, height above the ground is \(H - \frac{H}{9} = \frac{8H}{9}\).
+      </div>
+    </article>
+
+    <article class="block-card question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-tag">हिन्दी — अभ्यास प्रश्न 8</span>
+      <h4>प्रश्न 8 <span class="meta-pill">मध्यम · एकल-विकल्प सही MCQ</span></h4>
+      <p>\(H\) ऊँचाई की एक मीनार के शीर्ष से एक गेंद को विरामावस्था से छोड़ा जाता है। इसे ज़मीन तक पहुँचने में समय \(T\) लगता है। समय \(t = \frac{T}{3}\) पर ज़मीन से इसकी ऊँचाई क्या होगी?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{H}{9}\)</li>
+        <li>(B) \(\frac{2H}{3}\)</li>
+        <li>(C) \(\frac{8H}{9}\)</li>
+        <li>(D) \(\frac{7H}{9}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (C) \(\frac{8H}{9}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> कुल ऊँचाई \(H = \frac{1}{2}gT^2\) है। \(t = \frac{T}{3}\) में गिरी दूरी \(h = \frac{1}{2}g\left(\frac{T}{3}\right)^2 = \frac{H}{9}\) है। अतः ज़मीन से ऊँचाई \(H - \frac{H}{9} = \frac{8H}{9}\) है।
+      </div>
+    </article>
+
+    <!-- Q9 -->
+    <article class="block-card question-card" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag">English — Practice Question 9</span>
+      <h4>Question 9 <span class="meta-pill">Medium · Numerical Answer (Integer)</span></h4>
+      <p>A particle starts from rest along a straight line, accelerates uniformly at \(2\,\mathrm{m/s^2}\) for \(5\,\mathrm{s}\), then moves with constant velocity for \(10\,\mathrm{s}\), and finally decelerates uniformly to rest in \(5\,\mathrm{s}\). Find the total distance (in \(\mathrm{m}\)) travelled by the particle.</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(150\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Maximum velocity \(v_1 = 0 + 2(5) = 10\,\mathrm{m/s}\). Stage 1 distance: \(s_1 = \frac{1}{2}(2)(5)^2 = 25\,\mathrm{m}\). Stage 2 distance: \(s_2 = 10 \times 10 = 100\,\mathrm{m}\). Stage 3 distance: \(s_3 = \frac{10 + 0}{2} \times 5 = 25\,\mathrm{m}\). Total distance \(d = 25 + 100 + 25 = 150\,\mathrm{m}\).
+      </div>
+    </article>
+
+    <article class="block-card question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-tag">हिन्दी — अभ्यास प्रश्न 9</span>
+      <h4>प्रश्न 9 <span class="meta-pill">मध्यम · संख्यात्मक उत्तर (पूर्णांक)</span></h4>
+      <p>एक कण सरल रेखा के अनुदिश विरामावस्था से प्रारंभ करके \(5\,\mathrm{s}\) तक \(2\,\mathrm{m/s^2}\) के एकसमान त्वरण से चलता है, फिर \(10\,\mathrm{s}\) तक नियत वेग से गति करता है, और अंत में एकसमान मंदन द्वारा \(5\,\mathrm{s}\) में विराम में आ जाता है। कण द्वारा तय की गई कुल दूरी (\(\mathrm{m}\) में) ज्ञात कीजिए।</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: \(150\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> अधिकतम वेग \(v_1 = 0 + 2(5) = 10\,\mathrm{m/s}\)। चरण 1 की दूरी: \(s_1 = \frac{1}{2}(2)(5)^2 = 25\,\mathrm{m}\)। चरण 2 की दूरी: \(s_2 = 10 \times 10 = 100\,\mathrm{m}\)। चरण 3 की दूरी: \(s_3 = \frac{10 + 0}{2} \times 5 = 25\,\mathrm{m}\)। कुल दूरी \(d = 25 + 100 + 25 = 150\,\mathrm{m}\)।
+      </div>
+    </article>
+
+    <!-- Q10 -->
+    <article class="block-card question-card" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag">English — Practice Question 10</span>
+      <h4>Question 10 <span class="meta-pill">Hard · Single-Correct MCQ</span></h4>
+      <p>Ball \(A\) is dropped from rest from the top of a \(60\,\mathrm{m}\) high building. At the same instant, ball \(B\) is thrown vertically upward from the ground directly below \(A\) with a speed of \(30\,\mathrm{m/s}\). Taking \(g = 10\,\mathrm{m/s^2}\), at what height above the ground do the two balls collide?</p>
+      <ul class="options-list">
+        <li>(A) \(20\,\mathrm{m}\)</li>
+        <li>(B) \(30\,\mathrm{m}\)</li>
+        <li>(C) \(40\,\mathrm{m}\)</li>
+        <li>(D) \(45\,\mathrm{m}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(40\,\mathrm{m}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Both balls have acceleration \(-g\), so relative acceleration \(a_{AB} = 0\). Initial relative speed of approach is \(30\,\mathrm{m/s}\), and initial separation is \(60\,\mathrm{m}\). Time to collide: \(t = \frac{60}{30} = 2\,\mathrm{s}\). Height of \(B\) at \(t = 2\,\mathrm{s}\): \(y = 30(2) - \frac{1}{2}(10)(2)^2 = 60 - 20 = 40\,\mathrm{m}\).
+      </div>
+    </article>
+
+    <article class="block-card question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-tag">हिन्दी — अभ्यास प्रश्न 10</span>
+      <h4>प्रश्न 10 <span class="meta-pill">कठिन · एकल-विकल्प सही MCQ</span></h4>
+      <p>\(60\,\mathrm{m}\) ऊँचे एक भवन के शीर्ष से गेंद \(A\) को विरामावस्था से छोड़ा जाता है। उसी क्षण \(A\) के ठीक नीचे ज़मीन से गेंद \(B\) को \(30\,\mathrm{m/s}\) की चाल से ऊर्ध्वाधर ऊपर फेंका जाता है। \(g = 10\,\mathrm{m/s^2}\) लेते हुए, ज़मीन से किस ऊँचाई पर दोनों गेंदें आपस में टकराएँगी?</p>
+      <ul class="options-list">
+        <li>(A) \(20\,\mathrm{m}\)</li>
+        <li>(B) \(30\,\mathrm{m}\)</li>
+        <li>(C) \(40\,\mathrm{m}\)</li>
+        <li>(D) \(45\,\mathrm{m}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (C) \(40\,\mathrm{m}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> दोनों गेंदों का त्वरण \(-g\) है, अतः सापेक्ष त्वरण \(a_{AB} = 0\) है। निकट आने की प्रारंभिक सापेक्ष चाल \(30\,\mathrm{m/s}\) और प्रारंभिक दूरी \(60\,\mathrm{m}\) है। टकराने का समय: \(t = \frac{60}{30} = 2\,\mathrm{s}\)। \(t = 2\,\mathrm{s}\) पर \(B\) की ऊँचाई: \(y = 30(2) - \frac{1}{2}(10)(2)^2 = 60 - 20 = 40\,\mathrm{m}\)।
+      </div>
+    </article>
+
+    <!-- Q11 -->
+    <article class="block-card question-card" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag">English — Practice Question 11</span>
+      <h4>Question 11 <span class="meta-pill">Hard · Numerical Answer (Integer)</span></h4>
+      <p>A police car starts from rest with a uniform acceleration of \(4\,\mathrm{m/s^2}\) to chase a speeding van that passes it at \(t = 0\) with a constant speed of \(24\,\mathrm{m/s}\). Find the maximum distance (in \(\mathrm{m}\)) by which the van leads the police car before being overtaken.</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(72\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The lead increases until both vehicles have equal velocity: \(v_1 = 4t = 24 \implies t = 6\,\mathrm{s}\). At \(t = 6\,\mathrm{s}\), van's position is \(x_2 = 24 \times 6 = 144\,\mathrm{m}\) and police car's position is \(x_1 = \frac{1}{2}(4)(6)^2 = 72\,\mathrm{m}\). Maximum lead \(= 144 - 72 = 72\,\mathrm{m}\).
+      </div>
+    </article>
+
+    <article class="block-card question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-tag">हिन्दी — अभ्यास प्रश्न 11</span>
+      <h4>प्रश्न 11 <span class="meta-pill">कठिन · संख्यात्मक उत्तर (पूर्णांक)</span></h4>
+      <p>एक पुलिस कार \(t = 0\) पर विरामावस्था से \(4\,\mathrm{m/s^2}\) के एकसमान त्वरण से एक तेज़ गति वाली वैन का पीछा करना शुरू करती है, जो उसी क्षण \(24\,\mathrm{m/s}\) की नियत चाल से उसके पास से गुज़रती है। पकड़े जाने से पहले वैन, पुलिस कार से अधिकतम कितनी दूरी (\(\mathrm{m}\) में) आगे होगी?</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: \(72\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> दोनों के बीच की दूरी तब तक बढ़ती है जब तक दोनों का वेग समान न हो जाए: \(v_1 = 4t = 24 \implies t = 6\,\mathrm{s}\)। \(t = 6\,\mathrm{s}\) पर वैन की स्थिति \(x_2 = 24 \times 6 = 144\,\mathrm{m}\) और पुलिस कार की स्थिति \(x_1 = \frac{1}{2}(4)(6)^2 = 72\,\mathrm{m}\) है। अधिकतम बढ़त \(= 144 - 72 = 72\,\mathrm{m}\)।
+      </div>
+    </article>
+
+    <!-- Q12 -->
+    <article class="block-card question-card" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag">English — Practice Question 12</span>
+      <h4>Question 12 <span class="meta-pill">Medium · Single-Correct MCQ</span></h4>
+      <p>The acceleration \(a\) (in \(\mathrm{m/s^2}\)) of a particle starting from rest varies with time \(t\) (in \(\mathrm{s}\)) as \(a = 6t - 4\). The velocity of the particle at \(t = 3\,\mathrm{s}\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(11\,\mathrm{m/s}\)</li>
+        <li>(B) \(14\,\mathrm{m/s}\)</li>
+        <li>(C) \(15\,\mathrm{m/s}\)</li>
+        <li>(D) \(18\,\mathrm{m/s}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(15\,\mathrm{m/s}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since \(v(0) = 0\), \(v(3) = \int_0^3 (6t - 4)\,dt = \left[3t^2 - 4t\right]_0^3 = 3(9) - 4(3) = 27 - 12 = 15\,\mathrm{m/s}\).
+      </div>
+    </article>
+
+    <article class="block-card question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-tag">हिन्दी — अभ्यास प्रश्न 12</span>
+      <h4>प्रश्न 12 <span class="meta-pill">मध्यम · एकल-विकल्प सही MCQ</span></h4>
+      <p>विरामावस्था से प्रारंभ करने वाले एक कण का त्वरण \(a\) (\(\mathrm{m/s^2}\) में) समय \(t\) (\(\mathrm{s}\) में) के साथ \(a = 6t - 4\) के अनुसार परिवर्तित होता है। \(t = 3\,\mathrm{s}\) पर कण का वेग है:</p>
+      <ul class="options-list">
+        <li>(A) \(11\,\mathrm{m/s}\)</li>
+        <li>(B) \(14\,\mathrm{m/s}\)</li>
+        <li>(C) \(15\,\mathrm{m/s}\)</li>
+        <li>(D) \(18\,\mathrm{m/s}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (C) \(15\,\mathrm{m/s}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> चूँकि \(v(0) = 0\), इसलिए \(v(3) = \int_0^3 (6t - 4)\,dt = \left[3t^2 - 4t\right]_0^3 = 27 - 12 = 15\,\mathrm{m/s}\)।
+      </div>
+    </article>
+
+    <!-- Q13 -->
+    <article class="block-card question-card" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag">English — Practice Question 13</span>
+      <h4>Question 13 <span class="meta-pill">Hard · Single-Correct MCQ</span></h4>
+      <p>The position \(x\) (\(x > 0\), in \(\mathrm{m}\)) of a particle moving along a straight line is related to time \(t\) (in \(\mathrm{s}\)) by \(t = x^2 + 2x\). Its acceleration \(a\) in terms of its velocity \(v\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(-2v^2\)</li>
+        <li>(B) \(-2v^3\)</li>
+        <li>(C) \(-v^3\)</li>
+        <li>(D) \(2v^3\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(-2v^3\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Differentiating \(t = x^2 + 2x\) with respect to \(x\) gives \(\frac{dt}{dx} = 2x + 2 \implies v = \frac{dx}{dt} = \frac{1}{2x + 2}\). Then \(a = v\frac{dv}{dx} = v \cdot \frac{-2}{(2x + 2)^2} = v \cdot (-2v^2) = -2v^3\).
+      </div>
+    </article>
+
+    <article class="block-card question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-tag">हिन्दी — अभ्यास प्रश्न 13</span>
+      <h4>प्रश्न 13 <span class="meta-pill">कठिन · एकल-विकल्प सही MCQ</span></h4>
+      <p>सरल रेखा में गतिमान एक कण की स्थिति \(x\) (\(x > 0\), \(\mathrm{m}\) में) समय \(t\) (\(\mathrm{s}\) में) से \(t = x^2 + 2x\) द्वारा संबंधित है। इसके वेग \(v\) के पदों में इसका त्वरण \(a\) है:</p>
+      <ul class="options-list">
+        <li>(A) \(-2v^2\)</li>
+        <li>(B) \(-2v^3\)</li>
+        <li>(C) \(-v^3\)</li>
+        <li>(D) \(2v^3\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(-2v^3\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(t = x^2 + 2x\) का \(x\) के सापेक्ष अवकलन करने पर \(\frac{dt}{dx} = 2x + 2 \implies v = \frac{dx}{dt} = \frac{1}{2x + 2}\)। तब \(a = v\frac{dv}{dx} = v \cdot \frac{-2}{(2x + 2)^2} = v \cdot (-2v^2) = -2v^3\)।
+      </div>
+    </article>
+
+    <!-- Q14 -->
+    <article class="block-card question-card" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag">English — Practice Question 14</span>
+      <h4>Question 14 <span class="meta-pill">Medium · Single-Correct MCQ</span></h4>
+      <p>An elevator is moving upward with a uniform acceleration of \(2\,\mathrm{m/s^2}\). A coin is dropped from rest relative to the elevator from a height of \(1.5\,\mathrm{m}\) above the elevator floor. Taking \(g = 10\,\mathrm{m/s^2}\), the time taken by the coin to hit the floor is:</p>
+      <ul class="options-list">
+        <li>(A) \(0.25\,\mathrm{s}\)</li>
+        <li>(B) \(0.50\,\mathrm{s}\)</li>
+        <li>(C) \(0.75\,\mathrm{s}\)</li>
+        <li>(D) \(1.00\,\mathrm{s}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(0.50\,\mathrm{s}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Taking upward as positive, \(a_1 = -g = -10\,\mathrm{m/s^2}\) (coin) and \(a_2 = +2\,\mathrm{m/s^2}\) (elevator). Relative acceleration of the coin with respect to the elevator is \(a_{12} = -10 - 2 = -12\,\mathrm{m/s^2}\) (downward). With \(u_{12} = 0\) and \(s_{12} = -1.5\,\mathrm{m}\): \(-1.5 = -\frac{1}{2}(12)t^2 \implies t^2 = 0.25 \implies t = 0.50\,\mathrm{s}\).
+      </div>
+    </article>
+
+    <article class="block-card question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-tag">हिन्दी — अभ्यास प्रश्न 14</span>
+      <h4>प्रश्न 14 <span class="meta-pill">मध्यम · एकल-विकल्प सही MCQ</span></h4>
+      <p>एक लिफ्ट \(2\,\mathrm{m/s^2}\) के एकसमान त्वरण से ऊपर की ओर जा रही है। लिफ्ट के फर्श से \(1.5\,\mathrm{m}\) की ऊँचाई से लिफ्ट के सापेक्ष विरामावस्था से एक सिक्का गिराया जाता है। \(g = 10\,\mathrm{m/s^2}\) लेते हुए, सिक्के को फर्श से टकराने में लगा समय है:</p>
+      <ul class="options-list">
+        <li>(A) \(0.25\,\mathrm{s}\)</li>
+        <li>(B) \(0.50\,\mathrm{s}\)</li>
+        <li>(C) \(0.75\,\mathrm{s}\)</li>
+        <li>(D) \(1.00\,\mathrm{s}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(0.50\,\mathrm{s}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> ऊपर की दिशा को धनात्मक लेने पर, सिक्के का त्वरण \(a_1 = -g = -10\,\mathrm{m/s^2}\) और लिफ्ट का त्वरण \(a_2 = +2\,\mathrm{m/s^2}\) है। लिफ्ट के सापेक्ष सिक्के का त्वरण \(a_{12} = -10 - 2 = -12\,\mathrm{m/s^2}\) (नीचे की ओर)। \(u_{12} = 0\) और \(s_{12} = -1.5\,\mathrm{m}\) रखने पर: \(-1.5 = -\frac{1}{2}(12)t^2 \implies t^2 = 0.25 \implies t = 0.50\,\mathrm{s}\)।
+      </div>
+    </article>
+
+    <!-- Q15 -->
+    <article class="block-card question-card" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag">English — Practice Question 15</span>
+      <h4>Question 15 <span class="meta-pill">Hard · Numerical Answer (Integer)</span></h4>
+      <p>A stone is projected vertically upward from the ground. It crosses a point at height \(h\) above the ground at \(t_1 = 2\,\mathrm{s}\) and again at \(t_2 = 6\,\mathrm{s}\). Taking \(g = 10\,\mathrm{m/s^2}\), find the height \(h\) (in \(\mathrm{m}\)).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(60\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> From \(h = ut - \frac{1}{2}gt^2\), we get \(\frac{1}{2}gt^2 - ut + h = 0\), whose roots are \(t_1 = 2\,\mathrm{s}\) and \(t_2 = 6\,\mathrm{s}\). Product of roots gives \(t_1 t_2 = \frac{2h}{g} \implies h = \frac{1}{2}g t_1 t_2 = \frac{1}{2}(10)(2)(6) = 60\,\mathrm{m}\).
+      </div>
+    </article>
+
+    <article class="block-card question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-tag">हिन्दी — अभ्यास प्रश्न 15</span>
+      <h4>प्रश्न 15 <span class="meta-pill">कठिन · संख्यात्मक उत्तर (पूर्णांक)</span></h4>
+      <p>ज़मीन से एक पत्थर को ऊर्ध्वाधर ऊपर की ओर प्रक्षेपित किया जाता है। यह ज़मीन से \(h\) ऊँचाई पर स्थित एक बिंदु को \(t_1 = 2\,\mathrm{s}\) पर और पुनः \(t_2 = 6\,\mathrm{s}\) पर पार करता है। \(g = 10\,\mathrm{m/s^2}\) लेते हुए, ऊँचाई \(h\) (\(\mathrm{m}\) में) ज्ञात कीजिए।</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: \(60\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(h = ut - \frac{1}{2}gt^2\) से \(\frac{1}{2}gt^2 - ut + h = 0\) प्राप्त होता है, जिसके मूल \(t_1 = 2\,\mathrm{s}\) और \(t_2 = 6\,\mathrm{s}\) हैं। मूलों के गुणनफल से \(t_1 t_2 = \frac{2h}{g} \implies h = \frac{1}{2}g t_1 t_2 = \frac{1}{2}(10)(2)(6) = 60\,\mathrm{m}\)।
+      </div>
+    </article>
+
+    <!-- ==================== COMMON PITFALLS & REVISION ==================== -->
+    <h2>Section 4: Common Pitfalls &amp; Revision Recap / अनुभाग 4: सामान्य त्रुटियाँ एवं पुनरावृत्ति</h2>
+
+    <section class="block-card">
+      <span class="lang-tag">English — Pitfalls &amp; Revision</span>
+      <h3>Common Pitfalls to Avoid in JEE Main</h3>
+      <ul>
+        <li><strong>Confusing Distance with Displacement:</strong> Always check if \(v(t)\) changes sign in the given interval before computing distance or average speed.</li>
+        <li><strong>Using \(v = u + at\) for Variable Acceleration:</strong> Constant-acceleration equations fail when \(a = a(t)\) or \(a = a(x)\). Use integration/differentiation instead.</li>
+        <li><strong>Equating \(a < 0\) to Slowing Down:</strong> Speed decreases only when \(v\) and \(a\) have opposite signs (\(v \cdot a < 0\)).</li>
+        <li><strong>Sign Errors in Relative Velocity:</strong> Always fix one positive axis first, assign signs to \(v_A\) and \(v_B\), and then compute \(v_{AB} = v_A - v_B\).</li>
+      </ul>
+      <h3>Quick Formula Recap</h3>
+      <ul>
+        <li>\(v = \frac{dx}{dt}\), \(a = \frac{dv}{dt} = v\frac{dv}{dx}\), \(\Delta x = \int_{t_1}^{t_2} v\,dt\), \(d = \int_{t_1}^{t_2} |v|\,dt\).</li>
+        <li>Constant \(a\): \(v = u + at\), \(s = ut + \frac{1}{2}at^2\), \(v^2 = u^2 + 2as\), \(s_n = u + \frac{a}{2}(2n - 1)\).</li>
+        <li>Relative 1D: \(v_{AB} = v_A - v_B\), \(a_{AB} = a_A - a_B\).</li>
+      </ul>
+    </section>
+
+    <section class="block-card lang-hi">
+      <span class="lang-tag">हिन्दी — सामान्य त्रुटियाँ एवं पुनरावृत्ति</span>
+      <h3>JEE Main में बचने योग्य सामान्य त्रुटियाँ</h3>
+      <ul>
+        <li><strong>दूरी और विस्थापन में भ्रम:</strong> दूरी या औसत चाल निकालने से पहले हमेशा जाँचें कि दिए गए अंतराल में \(v(t)\) का चिह्न बदलता है या नहीं।</li>
+        <li><strong>परिवर्ती त्वरण में \(v = u + at\) का उपयोग:</strong> जब \(a = a(t)\) या \(a = a(x)\) हो, तो नियत त्वरण के समीकरण लागू नहीं होते; समाकलन/अवकलन का प्रयोग करें।</li>
+        <li><strong>\(a < 0\) को सदैव मंदन मान लेना:</strong> चाल तभी घटती है जब \(v\) और \(a\) विपरीत चिह्न के हों (\(v \cdot a < 0\))।</li>
+        <li><strong>सापेक्ष वेग में चिह्न की त्रुटि:</strong> पहले एक धनात्मक अक्ष तय करें, \(v_A\) व \(v_B\) को चिह्न सहित लिखें, और फिर \(v_{AB} = v_A - v_B\) निकालें।</li>
+      </ul>
+      <h3>त्वरित सूत्र पुनरावृत्ति</h3>
+      <ul>
+        <li>\(v = \frac{dx}{dt}\), \(a = \frac{dv}{dt} = v\frac{dv}{dx}\), \(\Delta x = \int_{t_1}^{t_2} v\,dt\), \(d = \int_{t_1}^{t_2} |v|\,dt\)।</li>
+        <li>नियत \(a\): \(v = u + at\), \(s = ut + \frac{1}{2}at^2\), \(v^2 = u^2 + 2as\), \(s_n = u + \frac{a}{2}(2n - 1)\)।</li>
+        <li>सापेक्ष 1D: \(v_{AB} = v_A - v_B\), \(a_{AB} = a_A - a_B\)।</li>
+      </ul>
+    </section>
+
+    <!-- ==================== COVERAGE CHECKLIST ==================== -->
+    <h2>Section 5: Syllabus Coverage Checklist / अनुभाग 5: पाठ्यक्रम कवरेज सूची</h2>
+
+    <section class="block-card">
+      <span class="lang-tag">English — Coverage Checklist</span>
+      <table>
+        <thead>
+          <tr>
+            <th>Syllabus Concept</th>
+            <th>Teaching Section</th>
+            <th>Worked Examples</th>
+            <th>Practice Questions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Frame of reference</td>
+            <td>1.1 (c1), 1.6 (c6)</td>
+            <td>ex5, ex6</td>
+            <td>q1, q10, q14</td>
+          </tr>
+          <tr>
+            <td>Speed and velocity</td>
+            <td>1.2 (c2)</td>
+            <td>ex1</td>
+            <td>q1, q2, q3, q5</td>
+          </tr>
+          <tr>
+            <td>Uniform and non-uniform motion</td>
+            <td>1.2 (c2), 1.3 (c3)</td>
+            <td>ex2, ex3</td>
+            <td>q4, q9, q12, q13</td>
+          </tr>
+          <tr>
+            <td>Average speed and instantaneous velocity</td>
+            <td>1.2 (c2), 1.3 (c3)</td>
+            <td>ex1, ex2</td>
+            <td>q2, q3, q4, q13</td>
+          </tr>
+          <tr>
+            <td>Uniformly accelerated motion</td>
+            <td>1.5 (c5)</td>
+            <td>ex4, ex5, ex6</td>
+            <td>q7, q8, q9, q10, q11, q15</td>
+          </tr>
+          <tr>
+            <td>Velocity–time graph</td>
+            <td>1.4 (c4)</td>
+            <td>ex3</td>
+            <td>q6</td>
+          </tr>
+          <tr>
+            <td>Position–time graph</td>
+            <td>1.4 (c4)</td>
+            <td>— (taught in c4)</td>
+            <td>q5</td>
+          </tr>
+          <tr>
+            <td>Relations for uniformly accelerated motion</td>
+            <td>1.5 (c5)</td>
+            <td>ex4, ex5</td>
+            <td>q7, q8, q9, q15</td>
+          </tr>
+          <tr>
+            <td>Relative velocity</td>
+            <td>1.6 (c6)</td>
+            <td>ex6</td>
+            <td>q1, q10, q11, q14</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="block-card lang-hi">
+      <span class="lang-tag">हिन्दी — पाठ्यक्रम कवरेज सूची</span>
+      <table>
+        <thead>
+          <tr>
+            <th>पाठ्यक्रम अवधारणा</th>
+            <th>शिक्षण अनुभाग</th>
+            <th>हल किए गए उदाहरण</th>
+            <th>अभ्यास प्रश्न</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>निर्देश तंत्र (Frame of reference)</td>
+            <td>1.1 (c1), 1.6 (c6)</td>
+            <td>ex5, ex6</td>
+            <td>q1, q10, q14</td>
+          </tr>
+          <tr>
+            <td>चाल और वेग (Speed and velocity)</td>
+            <td>1.2 (c2)</td>
+            <td>ex1</td>
+            <td>q1, q2, q3, q5</td>
+          </tr>
+          <tr>
+            <td>एकसमान और असमान गति (Uniform and non-uniform motion)</td>
+            <td>1.2 (c2), 1.3 (c3)</td>
+            <td>ex2, ex3</td>
+            <td>q4, q9, q12, q13</td>
+          </tr>
+          <tr>
+            <td>औसत चाल और तात्क्षणिक वेग (Average speed and instantaneous velocity)</td>
+            <td>1.2 (c2), 1.3 (c3)</td>
+            <td>ex1, ex2</td>
+            <td>q2, q3, q4, q13</td>
+          </tr>
+          <tr>
+            <td>एकसमान त्वरित गति (Uniformly accelerated motion)</td>
+            <td>1.5 (c5)</td>
+            <td>ex4, ex5, ex6</td>
+            <td>q7, q8, q9, q10, q11, q15</td>
+          </tr>
+          <tr>
+            <td>वेग–समय ग्राफ़ (Velocity–time graph)</td>
+            <td>1.4 (c4)</td>
+            <td>ex3</td>
+            <td>q6</td>
+          </tr>
+          <tr>
+            <td>स्थिति–समय ग्राफ़ (Position–time graph)</td>
+            <td>1.4 (c4)</td>
+            <td>— (c4 में पढ़ाया गया)</td>
+            <td>q5</td>
+          </tr>
+          <tr>
+            <td>एकसमान त्वरित गति के संबंध (Relations for uniformly accelerated motion)</td>
+            <td>1.5 (c5)</td>
+            <td>ex4, ex5</td>
+            <td>q7, q8, q9, q15</td>
+          </tr>
+          <tr>
+            <td>सापेक्ष वेग (Relative velocity)</td>
+            <td>1.6 (c6)</td>
+            <td>ex6</td>
+            <td>q1, q10, q11, q14</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </div>
+</body>
+</html>

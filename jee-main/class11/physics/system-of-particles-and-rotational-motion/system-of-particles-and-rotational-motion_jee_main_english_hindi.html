@@ -1,0 +1,2344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System of Particles and Rotational Motion — JEE Main Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      font-family: "Segoe UI", "Noto Sans", "Noto Sans Devanagari", "Kohinoor Devanagari", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: #1E293B;
+      background-color: #F8FAFC;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      background-color: #FFFFFF;
+      padding: 32px 36px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+    }
+
+    h1, h2, h3, h4 {
+      color: #0F172A;
+      line-height: 1.3;
+      margin-top: 1.4em;
+      margin-bottom: 0.5em;
+      break-after: avoid;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      margin-top: 0;
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      color: #1E3A8A;
+      border-left: 4px solid #2563EB;
+      padding-left: 12px;
+      margin-top: 2em;
+    }
+
+    h3 {
+      font-size: 1.18rem;
+      color: #0F766E;
+    }
+
+    p {
+      margin: 0.6em 0 1em 0;
+      overflow-wrap: break-word;
+    }
+
+    ul, ol {
+      margin: 0.5em 0 1em 0;
+      padding-left: 1.5em;
+    }
+
+    li {
+      margin-bottom: 0.45em;
+    }
+
+    .lang-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .lang-en {
+      background-color: #DBEAFE;
+      color: #1E40AF;
+      border: 1px solid #93C5FD;
+    }
+
+    .lang-hi {
+      background-color: #CCFBF1;
+      color: #115E59;
+      border: 1px solid #5EEAD4;
+    }
+
+    .meta-box, .concept-block, .example-block, .question-block, .recap-block, .checklist-block {
+      margin: 18px 0;
+      padding: 18px 20px;
+      border-radius: 6px;
+      max-width: 100%;
+    }
+
+    .meta-box {
+      background-color: #F1F5F9;
+      border: 1px solid #CBD5E1;
+    }
+
+    .concept-block {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-top: 3px solid #2563EB;
+    }
+
+    .concept-block[data-tutorial-language="hindi"] {
+      border-top-color: #0D9488;
+      background-color: #FAFFFE;
+    }
+
+    .example-block {
+      background-color: #F8FAFC;
+      border: 1px solid #94A3B8;
+      border-left: 4px solid #0D9488;
+      break-inside: avoid;
+    }
+
+    .question-block {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #2563EB;
+      break-inside: avoid;
+    }
+
+    .question-block[data-tutorial-language="hindi"] {
+      border-left-color: #0D9488;
+    }
+
+    .recap-block {
+      background-color: #FFFBEB;
+      border: 1px solid #FCD34D;
+    }
+
+    .checklist-block {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+    }
+
+    .formula-box {
+      background-color: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      border-radius: 5px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      max-width: 100%;
+    }
+
+    .answer-box {
+      margin-top: 10px;
+      padding: 8px 12px;
+      background-color: #ECFDF5;
+      border: 1px solid #6EE7B7;
+      border-radius: 4px;
+      font-weight: 600;
+      color: #065F46;
+    }
+
+    .solution-box {
+      margin-top: 10px;
+      padding: 10px 14px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 4px;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 10px 0;
+    }
+
+    .options-list li {
+      padding: 4px 8px;
+      margin-bottom: 4px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 4px;
+    }
+
+    .svg-wrap {
+      margin: 16px auto;
+      padding: 12px;
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      max-width: 680px;
+      text-align: center;
+      break-inside: avoid;
+    }
+
+    .svg-caption {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-top: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.94rem;
+      table-layout: fixed;
+      word-wrap: break-word;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: #EFF6FF;
+      color: #1E3A8A;
+      font-weight: 700;
+    }
+
+    .tag-diff {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 4px;
+      background-color: #E2E8F0;
+      color: #334155;
+      margin-left: 6px;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 14mm 12mm;
+    }
+
+    @media print {
+      body {
+        background-color: #FFFFFF;
+        padding: 0;
+        font-size: 11pt;
+      }
+      .container {
+        max-width: 100%;
+        border: none;
+        padding: 0;
+        margin: 0;
+      }
+      .concept-block, .example-block, .question-block, .meta-box, .recap-block, .checklist-block {
+        padding: 12px 14px;
+        margin: 12px 0;
+      }
+      .example-block, .question-block, .svg-wrap {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      h1, h2, h3, h4 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+<div class="container">
+
+  <!-- HEADER & OVERVIEW: ENGLISH -->
+  <header class="meta-box" data-tutorial-language="english">
+    <span class="lang-badge lang-en">English</span>
+    <h1>System of Particles and Rotational Motion</h1>
+    <p><strong>Exam Standard:</strong> JEE Main &nbsp;|&nbsp; <strong>Scope:</strong> Centre of Mass, Rotational Kinematics, Torque, Angular Momentum, Moment of Inertia, Parallel &amp; Perpendicular Axes Theorems, Rigid Body Equilibrium, and Rolling Dynamics.</p>
+    <h3>Learning Objectives</h3>
+    <ul>
+      <li>Determine the centre of mass (COM) of discrete two-particle systems, multi-particle systems, and continuous rigid bodies (including composite and cavity bodies).</li>
+      <li>Analyze rotational kinematics, compute torque \(\vec{\tau}\) and angular momentum \(\vec{L}\), and apply conservation of angular momentum to physical systems.</li>
+      <li>Calculate moments of inertia and radii of gyration for standard geometries using integration and the parallel and perpendicular axes theorems.</li>
+      <li>Solve static equilibrium problems, apply \(\tau = I\alpha\) to fixed-axis rotation and rolling without slipping, and map linear quantities to rotational analogues.</li>
+    </ul>
+  </header>
+
+  <!-- HEADER & OVERVIEW: HINDI -->
+  <header class="meta-box" data-tutorial-language="hindi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <h1>कणों के निकाय तथा घूर्णी गति (System of Particles and Rotational Motion)</h1>
+    <p><strong>परीक्षा स्तर:</strong> JEE Main &nbsp;|&nbsp; <strong>पाठ्यक्रम क्षेत्र:</strong> द्रव्यमान केंद्र, घूर्णी गतिकी, बल आघूर्ण, कोणीय संवेग, जड़त्व आघूर्ण, समानांतर एवं लंबवत अक्ष प्रमेय, दृढ़ पिंड का संतुलन तथा लोटनिक गति।</p>
+    <h3>अधिगम उद्देश्य</h3>
+    <ul>
+      <li>द्वि-कण निकाय, बहु-कण निकाय तथा सतत दृढ़ पिंडों (संयुक्त एवं कोटर युक्त पिंडों सहित) का द्रव्यमान केंद्र ज्ञात करना।</li>
+      <li>घूर्णी गतिकी का विश्लेषण करना, बल आघूर्ण \(\vec{\tau}\) और कोणीय संवेग \(\vec{L}\) की गणना करना, तथा कोणीय संवेग संरक्षण के नियम का अनुप्रयोग करना।</li>
+      <li>समाकलन तथा समानांतर एवं लंबवत अक्ष प्रमेयों की सहायता से सरल ज्यामितीय वस्तुओं का जड़त्व आघूर्ण और घूर्णन त्रिज्या ज्ञात करना।</li>
+      <li>दृढ़ पिंडों के स्थैतिक संतुलन, नियत अक्ष के परितः घूर्णन (\(\tau = I\alpha\)) तथा बिना फिसले लुढ़कने की समस्याओं को हल करना और रेखीय व घूर्णी राशियों की तुलना करना।</li>
+    </ul>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 1: CENTRE OF MASS (SYLLABUS ITEM 1)                           -->
+  <!-- ===================================================================== -->
+  <h2>Section 1: Centre of Mass of Particles and Rigid Bodies &nbsp;|&nbsp; भाग 1: कणों और दृढ़ पिंडों का द्रव्यमान केंद्र</h2>
+
+  <!-- CONCEPT 1.1: ENGLISH -->
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c-com-system" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English</span>
+    <h3>1.1 Centre of Mass of a Two-Particle System and Rigid Bodies</h3>
+    <p><strong>Intuition:</strong> When a rigid body or a collection of particles translates and rotates simultaneously, its overall translational motion can be tracked through a single representative point called the <strong>centre of mass (COM)</strong>. The COM moves as if the entire mass of the system were concentrated there and all external forces acted directly on it.</p>
+
+    <h4>Two-Particle and Multi-Particle Systems</h4>
+    <p>For two particles of masses \(m_1\) and \(m_2\) located at position vectors \(\vec{r}_1\) and \(\vec{r}_2\) relative to an origin \(O\), the position vector of the COM is:</p>
+    <div class="formula-box">
+      \[ \vec{R}_{\mathrm{cm}} = \frac{m_1 \vec{r}_1 + m_2 \vec{r}_2}{m_1 + m_2} \]
+    </div>
+    <p>If the origin is placed at the COM itself (\(\vec{R}_{\mathrm{cm}} = \vec{0}\)), and the particles are separated by distance \(d = d_1 + d_2\), then \(m_1 d_1 = m_2 d_2\). Thus, the COM divides the line segment joining the two particles in the inverse ratio of their masses:</p>
+    <div class="formula-box">
+      \[ d_1 = \frac{m_2}{m_1 + m_2} d, \qquad d_2 = \frac{m_1}{m_1 + m_2} d \]
+    </div>
+
+    <div class="svg-wrap">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 170" width="100%" height="auto">
+        <rect x="0" y="0" width="600" height="170" fill="#F8FAFC" rx="6"/>
+        <line x1="80" y1="90" x2="520" y2="90" stroke="#1E293B" stroke-width="2"/>
+        <circle cx="120" cy="90" r="14" fill="#2563EB"/>
+        <text x="120" y="95" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="13" font-weight="bold">m₁</text>
+        <circle cx="480" cy="90" r="22" fill="#0D9488"/>
+        <text x="480" y="95" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="14" font-weight="bold">m₂</text>
+        <polygon points="360,72 368,86 352,86" fill="#DC2626"/>
+        <circle cx="360" cy="90" r="5" fill="#DC2626"/>
+        <text x="360" y="64" text-anchor="middle" fill="#DC2626" font-family="sans-serif" font-size="13" font-weight="bold">COM (C)</text>
+        <line x1="120" y1="120" x2="360" y2="120" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <line x1="120" y1="112" x2="120" y2="128" stroke="#475569" stroke-width="1.5"/>
+        <line x1="360" y1="112" x2="360" y2="128" stroke="#475569" stroke-width="1.5"/>
+        <text x="240" y="138" text-anchor="middle" fill="#1E293B" font-family="sans-serif" font-size="13">d₁ = m₂d / (m₁ + m₂)</text>
+        <line x1="360" y1="120" x2="480" y2="120" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <line x1="480" y1="112" x2="480" y2="128" stroke="#475569" stroke-width="1.5"/>
+        <text x="420" y="138" text-anchor="middle" fill="#1E293B" font-family="sans-serif" font-size="13">d₂ = m₁d / (m₁ + m₂)</text>
+        <text x="300" y="25" text-anchor="middle" fill="#0F172A" font-family="sans-serif" font-size="14" font-weight="bold">Two-Particle Centre of Mass: m₁d₁ = m₂d₂ (m₂ &gt; m₁)</text>
+      </svg>
+      <div class="svg-caption">Figure 1.1: The COM lies closer to the heavier mass \(m_2\).</div>
+    </div>
+
+    <p>For an \(n\)-particle system with total mass \(M = \sum_{i=1}^{n} m_i\), differentiating \(\vec{R}_{\mathrm{cm}} = \frac{1}{M}\sum m_i \vec{r}_i\) with respect to time gives the velocity and acceleration of the COM:</p>
+    <div class="formula-box">
+      \[ \vec{V}_{\mathrm{cm}} = \frac{\sum m_i \vec{v}_i}{M}, \qquad M \vec{a}_{\mathrm{cm}} = \sum \vec{F}_{\mathrm{ext}} \]
+    </div>
+    <p><strong>Key Principle (Internal Forces Cancel):</strong> By Newton's third law, internal forces occur in equal and opposite pairs and sum to zero. Therefore, if \(\sum \vec{F}_{\mathrm{ext}} = \vec{0}\), then \(\vec{a}_{\mathrm{cm}} = \vec{0}\), meaning \(\vec{V}_{\mathrm{cm}}\) remains constant (and if initially at rest, the COM does not shift: \(\Delta \vec{R}_{\mathrm{cm}} = \vec{0}\)).</p>
+
+    <h4>Centre of Mass of a Continuous Rigid Body</h4>
+    <p>For a continuous rigid body of total mass \(M\), summation becomes integration over infinitesimal mass elements \(dm\):</p>
+    <div class="formula-box">
+      \[ \vec{R}_{\mathrm{cm}} = \frac{1}{M} \int \vec{r}\,dm \]
+    </div>
+    <p>For uniform bodies (constant density), \(dm\) is proportional to length \(dl\) (1D), area \(dA\) (2D), or volume \(dV\) (3D). Symmetry dictates that the COM always lies on any axis or plane of symmetry. For a body with a cavity, treat the removed portion as having <strong>negative mass</strong> (or negative area/volume) and combine it with the complete body.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Uniform Rigid Body</th>
+          <th>Location of Centre of Mass</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Uniform thin rod of length \(L\)</td>
+          <td>At its geometric midpoint, \(L/2\) from either end</td>
+        </tr>
+        <tr>
+          <td>Semicircular wire (ring) of radius \(R\)</td>
+          <td>On the symmetry axis at \(2R/\pi\) from the centre</td>
+        </tr>
+        <tr>
+          <td>Semicircular flat disc of radius \(R\)</td>
+          <td>On the symmetry axis at \(4R/(3\pi)\) from the centre</td>
+        </tr>
+        <tr>
+          <td>Hollow hemisphere (thin shell) of radius \(R\)</td>
+          <td>On the symmetry axis at \(R/2\) from the base centre</td>
+        </tr>
+        <tr>
+          <td>Solid hemisphere of radius \(R\)</td>
+          <td>On the symmetry axis at \(3R/8\) from the base centre</td>
+        </tr>
+        <tr>
+          <td>Solid right circular cone of height \(h\)</td>
+          <td>On the symmetry axis at \(h/4\) from the base (\(3h/4\) from apex)</td>
+        </tr>
+        <tr>
+          <td>Hollow right circular cone of height \(h\)</td>
+          <td>On the symmetry axis at \(h/3\) from the base (\(2h/3\) from apex)</td>
+        </tr>
+        <tr>
+          <td>Uniform triangular plate</td>
+          <td>At the centroid (intersection of medians), \(h/3\) from base</td>
+        </tr>
+      </tbody>
+    </table>
+    <p><strong>Common Misconception:</strong> The COM does not have to lie inside the physical material of the body (for example, a uniform ring or a boomerang has its COM in empty space).</p>
+  </section>
+
+  <!-- CONCEPT 1.1: HINDI -->
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c-com-system" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <h3>1.1 द्वि-कण निकाय तथा दृढ़ पिंडों का द्रव्यमान केंद्र</h3>
+    <p><strong>मूल अंतर्ज्ञान:</strong> जब कोई दृढ़ पिंड या कणों का निकाय एक साथ स्थानांतरीय और घूर्णी गति करता है, तो उसकी समग्र स्थानांतरीय गति को एक प्रतिनिधि बिंदु द्वारा दर्शाया जा सकता है जिसे <strong>द्रव्यमान केंद्र (COM)</strong> कहते हैं। द्रव्यमान केंद्र इस प्रकार गति करता है मानो संपूर्ण निकाय का द्रव्यमान वहीं केंद्रित हो और सभी बाह्य बल सीधे उसी पर कार्य कर रहे हों।</p>
+
+    <h4>द्वि-कण तथा बहु-कण निकाय</h4>
+    <p>मूल बिंदु \(O\) के सापेक्ष स्थिति सदिशों \(\vec{r}_1\) और \(\vec{r}_2\) पर स्थित \(m_1\) तथा \(m_2\) द्रव्यमान के दो कणों के लिए द्रव्यमान केंद्र का स्थिति सदिश होता है:</p>
+    <div class="formula-box">
+      \[ \vec{R}_{\mathrm{cm}} = \frac{m_1 \vec{r}_1 + m_2 \vec{r}_2}{m_1 + m_2} \]
+    </div>
+    <p>यदि मूल बिंदु को द्रव्यमान केंद्र पर ही लिया जाए (\(\vec{R}_{\mathrm{cm}} = \vec{0}\)) और कणों के बीच की दूरी \(d = d_1 + d_2\) हो, तो \(m_1 d_1 = m_2 d_2\) प्राप्त होता है। अतः द्रव्यमान केंद्र दोनों कणों को मिलाने वाली रेखा को उनके द्रव्यमानों के व्युत्क्रम अनुपात में विभाजित करता है:</p>
+    <div class="formula-box">
+      \[ d_1 = \frac{m_2}{m_1 + m_2} d, \qquad d_2 = \frac{m_1}{m_1 + m_2} d \]
+    </div>
+
+    <div class="svg-wrap">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 170" width="100%" height="auto">
+        <rect x="0" y="0" width="600" height="170" fill="#F8FAFC" rx="6"/>
+        <line x1="80" y1="90" x2="520" y2="90" stroke="#1E293B" stroke-width="2"/>
+        <circle cx="120" cy="90" r="14" fill="#2563EB"/>
+        <text x="120" y="95" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="13" font-weight="bold">m₁</text>
+        <circle cx="480" cy="90" r="22" fill="#0D9488"/>
+        <text x="480" y="95" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="14" font-weight="bold">m₂</text>
+        <polygon points="360,72 368,86 352,86" fill="#DC2626"/>
+        <circle cx="360" cy="90" r="5" fill="#DC2626"/>
+        <text x="360" y="64" text-anchor="middle" fill="#DC2626" font-family="sans-serif" font-size="13" font-weight="bold">द्रव्यमान केंद्र (C)</text>
+        <line x1="120" y1="120" x2="360" y2="120" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <line x1="120" y1="112" x2="120" y2="128" stroke="#475569" stroke-width="1.5"/>
+        <line x1="360" y1="112" x2="360" y2="128" stroke="#475569" stroke-width="1.5"/>
+        <text x="240" y="138" text-anchor="middle" fill="#1E293B" font-family="sans-serif" font-size="13">d₁ = m₂d / (m₁ + m₂)</text>
+        <line x1="360" y1="120" x2="480" y2="120" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <line x1="480" y1="112" x2="480" y2="128" stroke="#475569" stroke-width="1.5"/>
+        <text x="420" y="138" text-anchor="middle" fill="#1E293B" font-family="sans-serif" font-size="13">d₂ = m₁d / (m₁ + m₂)</text>
+        <text x="300" y="25" text-anchor="middle" fill="#0F172A" font-family="sans-serif" font-size="14" font-weight="bold">द्वि-कण द्रव्यमान केंद्र: m₁d₁ = m₂d₂ (m₂ &gt; m₁)</text>
+      </svg>
+      <div class="svg-caption">चित्र 1.1: द्रव्यमान केंद्र भारी द्रव्यमान \(m_2\) के अधिक निकट स्थित होता है।</div>
+    </div>
+
+    <p>कुल द्रव्यमान \(M = \sum_{i=1}^{n} m_i\) वाले \(n\)-कण निकाय के लिए \(\vec{R}_{\mathrm{cm}} = \frac{1}{M}\sum m_i \vec{r}_i\) का समय के सापेक्ष अवकलन करने पर द्रव्यमान केंद्र का वेग एवं त्वरण प्राप्त होता है:</p>
+    <div class="formula-box">
+      \[ \vec{V}_{\mathrm{cm}} = \frac{\sum m_i \vec{v}_i}{M}, \qquad M \vec{a}_{\mathrm{cm}} = \sum \vec{F}_{\mathrm{ext}} \]
+    </div>
+    <p><strong>मुख्य सिद्धांत (आंतरिक बलों का निरसन):</strong> न्यूटन के तृतीय नियम से आंतरिक बल समान व विपरीत युग्मों में होते हैं जिनका योग शून्य होता है। अतः यदि \(\sum \vec{F}_{\mathrm{ext}} = \vec{0}\) हो, तो \(\vec{a}_{\mathrm{cm}} = \vec{0}\) होगा, अर्थात \(\vec{V}_{\mathrm{cm}}\) नियत रहता है (और यदि प्रारंभ में विरामावस्था में हो, तो द्रव्यमान केंद्र विस्थापित नहीं होता: \(\Delta \vec{R}_{\mathrm{cm}} = \vec{0}\))।</p>
+
+    <h4>सतत दृढ़ पिंड का द्रव्यमान केंद्र</h4>
+    <p>कुल द्रव्यमान \(M\) वाले सतत दृढ़ पिंड के लिए, योगफल सूक्ष्म द्रव्यमान अवयवों \(dm\) के समाकलन में बदल जाता है:</p>
+    <div class="formula-box">
+      \[ \vec{R}_{\mathrm{cm}} = \frac{1}{M} \int \vec{r}\,dm \]
+    </div>
+    <p>समान घनत्व वाले पिंडों के लिए \(dm\) क्रमशः लंबाई \(dl\) (1D), क्षेत्रफल \(dA\) (2D), या आयतन \(dV\) (3D) के समानुपाती होता है। सममिति के कारण द्रव्यमान केंद्र सदैव सममिति अक्ष या सममिति तल पर स्थित होता है। कोटर (cavity) वाले पिंड के लिए निकाले गए भाग को <strong>ऋणात्मक द्रव्यमान</strong> (या ऋणात्मक क्षेत्रफल/आयतन) मानकर पूर्ण पिंड के साथ संयोजित किया जाता है।</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>एकसमान दृढ़ पिंड</th>
+          <th>द्रव्यमान केंद्र की स्थिति</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>\(L\) लंबाई की एकसमान पतली छड़</td>
+          <td>ज्यामितीय मध्य बिंदु पर, किसी भी सिरे से \(L/2\) दूरी पर</td>
+        </tr>
+        <tr>
+          <td>\(R\) त्रिज्या का अर्धवृत्ताकार तार (वलय)</td>
+          <td>सममिति अक्ष पर केंद्र से \(2R/\pi\) दूरी पर</td>
+        </tr>
+        <tr>
+          <td>\(R\) त्रिज्या की अर्धवृत्ताकार चकती</td>
+          <td>सममिति अक्ष पर केंद्र से \(4R/(3\pi)\) दूरी पर</td>
+        </tr>
+        <tr>
+          <td>\(R\) त्रिज्या का खोखला अर्धगोला</td>
+          <td>सममिति अक्ष पर आधार केंद्र से \(R/2\) दूरी पर</td>
+        </tr>
+        <tr>
+          <td>\(R\) त्रिज्या का ठोस अर्धगोला</td>
+          <td>सममिति अक्ष पर आधार केंद्र से \(3R/8\) दूरी पर</td>
+        </tr>
+        <tr>
+          <td>\(h\) ऊँचाई का ठोस लंब वृत्तीय शंकु</td>
+          <td>सममिति अक्ष पर आधार से \(h/4\) (शीर्ष से \(3h/4\)) दूरी पर</td>
+        </tr>
+        <tr>
+          <td>\(h\) ऊँचाई का खोखला लंब वृत्तीय शंकु</td>
+          <td>सममिति अक्ष पर आधार से \(h/3\) (शीर्ष से \(2h/3\)) दूरी पर</td>
+        </tr>
+        <tr>
+          <td>एकसमान त्रिभुजाकार पट्टिका</td>
+          <td>केंद्रक (माध्यिकाओं का प्रतिच्छेद बिंदु), आधार से \(h/3\) दूरी पर</td>
+        </tr>
+      </tbody>
+    </table>
+    <p><strong>सामान्य भ्रांति:</strong> यह आवश्यक नहीं है कि द्रव्यमान केंद्र पिंड के भौतिक पदार्थ के भीतर ही स्थित हो (उदाहरण के लिए, एकसमान वलय का द्रव्यमान केंद्र उसके रिक्त केंद्र पर होता है)।</p>
+  </section>
+
+  <!-- WORKED EXAMPLE 1: ENGLISH -->
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex-com-cavity" data-tutorial-language="english">
+    <span class="lang-badge lang-en">English</span>
+    <h4>Worked Example 1: Centre of Mass of a Disc with a Circular Cavity</h4>
+    <p><strong>Problem:</strong> A uniform circular disc of radius \(R = 12\,\mathrm{cm}\) has a smaller circular hole of radius \(r = 4\,\mathrm{cm}\) cut out such that the centre of the hole lies at a distance \(d = 6\,\mathrm{cm}\) from the centre of the original disc. Find the distance of the centre of mass of the remaining portion from the centre of the original disc.</p>
+    <p><strong>Solution:</strong> Place the origin at the centre \(O\) of the original disc and align the \(x\)-axis through the centre of the hole at \(x_2 = +6\,\mathrm{cm}\). Using the negative-mass (cavity) method, since the disc has uniform surface mass density \(\sigma\):</p>
+    <ul>
+      <li>Area of complete disc: \(A_1 = \pi R^2 = \pi (12)^2 = 144\pi\,\mathrm{cm^2}\), with \(x_1 = 0\).</li>
+      <li>Effective area of removed hole: \(A_2 = -\pi r^2 = -\pi (4)^2 = -16\pi\,\mathrm{cm^2}\), with \(x_2 = 6\,\mathrm{cm}\).</li>
+    </ul>
+    <div class="formula-box">
+      \[ x_{\mathrm{cm}} = \frac{A_1 x_1 + A_2 x_2}{A_1 + A_2} = \frac{144\pi(0) + (-16\pi)(6)}{144\pi - 16\pi} = \frac{-96\pi}{128\pi} = -0.75\,\mathrm{cm} \]
+    </div>
+    <p><strong>Answer:</strong> The centre of mass shifts by \(0.75\,\mathrm{cm}\) from the original centre on the side opposite to the hole.</p>
+  </article>
+
+  <!-- WORKED EXAMPLE 1: HINDI -->
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex-com-cavity" data-tutorial-language="hindi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <h4>हल किया गया उदाहरण 1: वृत्ताकार कोटर वाली चकती का द्रव्यमान केंद्र</h4>
+    <p><strong>प्रश्न:</strong> \(R = 12\,\mathrm{cm}\) त्रिज्या की एक एकसमान वृत्ताकार चकती से \(r = 4\,\mathrm{cm}\) त्रिज्या का एक छोटा वृत्ताकार छिद्र इस प्रकार काटा जाता है कि छिद्र का केंद्र मूल चकती के केंद्र से \(d = 6\,\mathrm{cm}\) दूरी पर है। शेष भाग के द्रव्यमान केंद्र की मूल चकती के केंद्र से दूरी ज्ञात कीजिए।</p>
+    <p><strong>हल:</strong> मूल बिंदु को मूल चकती के केंद्र \(O\) पर रखें और \(x\)-अक्ष को छिद्र के केंद्र (\(x_2 = +6\,\mathrm{cm}\)) से गुजारें। एकसमान क्षेत्रीय घनत्व \(\sigma\) के कारण ऋणात्मक द्रव्यमान (कोटर) विधि से:</p>
+    <ul>
+      <li>पूर्ण चकती का क्षेत्रफल: \(A_1 = \pi R^2 = \pi (12)^2 = 144\pi\,\mathrm{cm^2}\), तथा \(x_1 = 0\)।</li>
+      <li>निकाले गए छिद्र का प्रभावी क्षेत्रफल: \(A_2 = -\pi r^2 = -\pi (4)^2 = -16\pi\,\mathrm{cm^2}\), तथा \(x_2 = 6\,\mathrm{cm}\)।</li>
+    </ul>
+    <div class="formula-box">
+      \[ x_{\mathrm{cm}} = \frac{A_1 x_1 + A_2 x_2}{A_1 + A_2} = \frac{144\pi(0) + (-16\pi)(6)}{144\pi - 16\pi} = \frac{-96\pi}{128\pi} = -0.75\,\mathrm{cm} \]
+    </div>
+    <p><strong>उत्तर:</strong> शेष भाग का द्रव्यमान केंद्र मूल केंद्र से छिद्र के विपरीत दिशा में \(0.75\,\mathrm{cm}\) दूरी पर स्थित है।</p>
+  </article>
+
+  <!-- WORKED EXAMPLE 2: ENGLISH -->
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex-com-plank" data-tutorial-language="english">
+    <span class="lang-badge lang-en">English</span>
+    <h4>Worked Example 2: Zero External Force and Plank Displacement</h4>
+    <p><strong>Problem:</strong> A person of mass \(m = 60\,\mathrm{kg}\) stands at one end of a uniform plank of mass \(M = 120\,\mathrm{kg}\) and length \(L = 4.5\,\mathrm{m}\) resting on a frictionless horizontal ice surface. The person walks to the other end of the plank. Find the distance moved by the plank relative to the ice.</p>
+    <p><strong>Solution:</strong> There is no external horizontal force on the person-plank system, and the system starts from rest. Therefore, the horizontal position of the centre of mass cannot change (\(\Delta x_{\mathrm{cm}} = 0\)).</p>
+    <p>Let the plank shift backward by distance \(x\) relative to the ice when the person walks forward to the other end. Then the person's net forward displacement relative to the ice is \((L - x)\).</p>
+    <div class="formula-box">
+      \[ m \Delta x_{\mathrm{p}} + M \Delta x_{\mathrm{pl}} = 0 \implies m(L - x) - M x = 0 \]
+      \[ x = \frac{mL}{M + m} = \frac{60 \times 4.5}{120 + 60} = \frac{270}{180} = 1.5\,\mathrm{m} \]
+    </div>
+    <p><strong>Answer:</strong> The plank moves \(1.5\,\mathrm{m}\) in the direction opposite to the person's walk.</p>
+  </article>
+
+  <!-- WORKED EXAMPLE 2: HINDI -->
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex-com-plank" data-tutorial-language="hindi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <h4>हल किया गया उदाहरण 2: शून्य बाह्य बल तथा तख्ते का विस्थापन</h4>
+    <p><strong>प्रश्न:</strong> \(m = 60\,\mathrm{kg}\) द्रव्यमान का एक व्यक्ति \(M = 120\,\mathrm{kg}\) द्रव्यमान और \(L = 4.5\,\mathrm{m}\) लंबाई के एकसमान तख्ते के एक सिरे पर खड़ा है, जो घर्षणरहित क्षैतिज बर्फ की सतह पर रखा है। व्यक्ति चलकर तख्ते के दूसरे सिरे पर पहुँचता है। बर्फ के सापेक्ष तख्ते द्वारा तय की गई दूरी ज्ञात कीजिए।</p>
+    <p><strong>हल:</strong> व्यक्ति-तख्ता निकाय पर कोई बाह्य क्षैतिज बल नहीं है और निकाय प्रारंभ में विरामावस्था में है। अतः द्रव्यमान केंद्र की क्षैतिज स्थिति नहीं बदल सकती (\(\Delta x_{\mathrm{cm}} = 0\))।</p>
+    <p>मान लीजिए व्यक्ति के आगे बढ़ने पर तख्ता बर्फ के सापेक्ष पीछे की ओर \(x\) दूरी खिसकता है। तब बर्फ के सापेक्ष व्यक्ति का शुद्ध आगे का विस्थापन \((L - x)\) होगा।</p>
+    <div class="formula-box">
+      \[ m \Delta x_{\mathrm{p}} + M \Delta x_{\mathrm{pl}} = 0 \implies m(L - x) - M x = 0 \]
+      \[ x = \frac{mL}{M + m} = \frac{60 \times 4.5}{120 + 60} = \frac{270}{180} = 1.5\,\mathrm{m} \]
+    </div>
+    <p><strong>उत्तर:</strong> तख्ता व्यक्ति के चलने की विपरीत दिशा में \(1.5\,\mathrm{m}\) विस्थापित होता है।</p>
+  </article>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 2: ROTATIONAL CONCEPTS, TORQUE & ANGULAR MOMENTUM (ITEM 2)    -->
+  <!-- ===================================================================== -->
+  <h2>Section 2: Rotational Kinematics, Torque, and Angular Momentum &nbsp;|&nbsp; भाग 2: घूर्णी गतिकी, बल आघूर्ण तथा कोणीय संवेग</h2>
+
+  <!-- CONCEPT 2.1: ENGLISH -->
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c-rot-torque-L" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge lang-en">English</span>
+    <h3>2.1 Basic Concepts of Rotational Motion, Moment of a Force (Torque), and Angular Momentum</h3>
+    <p><strong>Basic Concepts of Rotational Motion:</strong> In pure rotation of a rigid body about a fixed axis, every particle moves in a circle whose centre lies on the axis of rotation. All particles share the same angular displacement \(\theta\), angular velocity \(\omega = d\theta/dt\), and angular acceleration \(\alpha = d\omega/dt\). For a particle at perpendicular distance \(r\) from the axis:</p>
+    <div class="formula-box">
+      \[ v = \omega r \quad (\vec{v} = \vec{\omega} \times \vec{r}), \qquad a_t = \alpha r, \qquad a_c = \omega^2 r = \frac{v^2}{r} \]
+    </div>
+    <p>Here \(a_t\) is the tangential acceleration (changes speed) and \(a_c\) is the centripetal acceleration (changes direction), with net linear acceleration \(a = \sqrt{a_t^2 + a_c^2}\).</p>
+
+    <h4>Moment of a Force (Torque)</h4>
+    <p>Torque is the rotational analogue of force; it measures the turning effect of a force about a reference point \(O\) or an axis. If a force \(\vec{F}\) acts at a point \(P\) with position vector \(\vec{r}\) from \(O\), the torque about \(O\) is:</p>
+    <div class="formula-box">
+      \[ \vec{\tau} = \vec{r} \times \vec{F}, \qquad |\vec{\tau}| = r F \sin\theta = r_{\perp} F = r F_{\perp} \]
+    </div>
+    <p>where \(\theta\) is the angle between \(\vec{r}\) and \(\vec{F}\), \(r_{\perp} = r\sin\theta\) is the perpendicular distance from \(O\) to the line of action of \(\vec{F}\) (called the <strong>lever arm</strong>), and \(F_{\perp} = F\sin\theta\) is the component of \(\vec{F}\) perpendicular to \(\vec{r}\). The direction of \(\vec{\tau}\) is given by the right-hand rule (perpendicular to the plane of \(\vec{r}\) and \(\vec{F}\)). A pair of equal, opposite, non-collinear forces forms a <strong>couple</strong>, whose torque \(\tau = F d_{\perp}\) is independent of the choice of reference point.</p>
+
+    <div class="svg-wrap">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" width="100%" height="auto">
+        <rect x="0" y="0" width="600" height="220" fill="#F8FAFC" rx="6"/>
+        <circle cx="130" cy="165" r="5" fill="#1E293B"/>
+        <text x="115" y="182" fill="#1E293B" font-family="sans-serif" font-size="14" font-weight="bold">O</text>
+        <!-- Line of action of F -->
+        <line x1="210" y1="205" x2="490" y2="35" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <!-- Position vector r -->
+        <line x1="130" y1="165" x2="350" y2="120" stroke="#2563EB" stroke-width="2.5"/>
+        <polygon points="350,120 338,116 341,128" fill="#2563EB"/>
+        <text x="235" y="132" fill="#2563EB" font-family="sans-serif" font-size="14" font-weight="bold">r</text>
+        <!-- Force vector F -->
+        <line x1="350" y1="120" x2="455" y2="56" stroke="#DC2626" stroke-width="2.8"/>
+        <polygon points="455,56 442,57 449,67" fill="#DC2626"/>
+        <text x="415" y="70" fill="#DC2626" font-family="sans-serif" font-size="14" font-weight="bold">F</text>
+        <!-- Point P -->
+        <circle cx="350" cy="120" r="4.5" fill="#1E293B"/>
+        <text x="355" y="138" fill="#1E293B" font-family="sans-serif" font-size="13" font-weight="bold">P</text>
+        <!-- Extension of r to show angle theta -->
+        <line x1="350" y1="120" x2="425" y2="105" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,3"/>
+        <path d="M 382 113 A 32 32 0 0 0 376 104" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+        <text x="388" y="106" fill="#1E293B" font-family="sans-serif" font-size="13">θ</text>
+        <!-- Lever arm r_perp from O perpendicular to line of action -->
+        <line x1="130" y1="165" x2="177" y2="225" stroke="none"/>
+        <!-- Let's draw perpendicular from O(130,165) to line through (350,120) and (455,56) -->
+        <!-- Slope of F is (-64)/(105) = -0.6095. Perp slope = 1.6406. Approx intersection at (205, 208)? Wait: let's draw lever arm upward-left to line of action -->
+        <line x1="130" y1="165" x2="258" y2="176" stroke="none"/>
+        <line x1="130" y1="165" x2="294" y2="154" stroke="none"/>
+        <!-- Actually line of action goes through (210,205) and (490,35): slope = -170/280 = -0.607. -->
+        <!-- Foot of perp from (130,165): t = ((130-210)*280 + (165-205)*(-170)) / (280^2+170^2) = (-22400+6800)/107300 = -0.145 -> (169, 230) outside. -->
+        <!-- Let's adjust O to (160, 80) so lever arm is clearly visible above the line! -->
+        <rect x="0" y="0" width="600" height="220" fill="#F8FAFC" rx="6"/>
+        <line x1="120" y1="185" x2="510" y2="75" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <circle cx="150" cy="80" r="5" fill="#1E293B"/>
+        <text x="132" y="80" fill="#1E293B" font-family="sans-serif" font-size="14" font-weight="bold">O</text>
+        <!-- r from O(150,80) to P(315,130) -->
+        <line x1="150" y1="80" x2="315" y2="130" stroke="#2563EB" stroke-width="2.5"/>
+        <polygon points="315,130 303,121 307,132" fill="#2563EB"/>
+        <text x="238" y="96" fill="#2563EB" font-family="sans-serif" font-size="14" font-weight="bold">r</text>
+        <!-- F from P(315,130) to (445,93) -->
+        <line x1="315" y1="130" x2="445" y2="93" stroke="#DC2626" stroke-width="2.8"/>
+        <polygon points="445,93 432,91 436,101" fill="#DC2626"/>
+        <text x="395" y="98" fill="#DC2626" font-family="sans-serif" font-size="14" font-weight="bold">F</text>
+        <circle cx="315" cy="130" r="4.5" fill="#1E293B"/>
+        <text x="315" y="148" fill="#1E293B" font-family="sans-serif" font-size="13" font-weight="bold">P</text>
+        <!-- Angle theta -->
+        <line x1="315" y1="130" x2="380" y2="150" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,3"/>
+        <path d="M 347 140 A 34 34 0 0 0 347 121" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+        <text x="356" y="134" fill="#1E293B" font-family="sans-serif" font-size="13">θ</text>
+        <!-- Perp from O(150,80) to line P(315,130)-(445,93): direction (130,-37), normal (37,130). Foot approx (171, 171) -->
+        <line x1="150" y1="80" x2="174" y2="169" stroke="#0D9488" stroke-width="2" stroke-dasharray="4,3"/>
+        <rect x="172" y="158" width="9" height="9" transform="rotate(-16 174 169)" fill="none" stroke="#0D9488" stroke-width="1.5"/>
+        <text x="128" y="135" fill="#0D9488" font-family="sans-serif" font-size="13" font-weight="bold">r⊥ = r sin θ</text>
+        <text x="300" y="26" text-anchor="middle" fill="#0F172A" font-family="sans-serif" font-size="14" font-weight="bold">Torque: τ = r × F = r⊥ F</text>
+      </svg>
+      <div class="svg-caption">Figure 2.1: Lever arm \(r_{\perp} = r\sin\theta\) is the perpendicular distance from pivot \(O\) to the line of action of \(\vec{F}\).</div>
+    </div>
+
+    <h4>Angular Momentum and Its Conservation</h4>
+    <p>The angular momentum \(\vec{L}\) of a particle of linear momentum \(\vec{p} = m\vec{v}\) about a point \(O\) is:</p>
+    <div class="formula-box">
+      \[ \vec{L} = \vec{r} \times \vec{p} = m(\vec{r} \times \vec{v}), \qquad |\vec{L}| = m v r_{\perp} \]
+    </div>
+    <p>For a rigid body rotating about a fixed symmetry axis with angular velocity \(\omega\) and moment of inertia \(I\), the magnitude of angular momentum along the axis is \(L = I\omega\). Differentiating \(\vec{L} = \vec{r} \times \vec{p}\) with respect to time gives the rotational analogue of Newton's second law:</p>
+    <div class="formula-box">
+      \[ \vec{\tau}_{\mathrm{ext}} = \frac{d\vec{L}}{dt} \]
+    </div>
+    <p><strong>Conservation of Angular Momentum:</strong> If the net external torque acting on a system about a chosen point or axis is zero (\(\vec{\tau}_{\mathrm{ext}} = \vec{0}\)), then the total angular momentum \(\vec{L}\) about that point or axis remains constant:</p>
+    <div class="formula-box">
+      \[ \vec{\tau}_{\mathrm{ext}} = \vec{0} \implies \vec{L}_i = \vec{L}_f \]
+      <p>For a fixed axis: \[ I_1 \omega_1 = I_2 \omega_2 \]</p>
+    </div>
+    <p><em>Wait — note carefully:</em> \(\vec{L}\) is always defined relative to a chosen origin or axis. Even if a particle moves in a straight line at constant velocity, its angular momentum about an off-line point is non-zero and constant! Applications include an ice skater pulling arms inward (decreasing \(I\) to increase \(\omega\)), planetary motion (Kepler's second law, since gravitational force is central and exerts zero torque about the Sun), and rotational collisions on hinges or turntables.</p>
+  </section>
+
+  <!-- CONCEPT 2.1: HINDI -->
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c-rot-torque-L" data-tutorial-language="hindi" data-syllabus-items="2">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <h3>2.1 घूर्णी गति की मूल अवधारणाएँ, बल आघूर्ण तथा कोणीय संवेग</h3>
+    <p><strong>घूर्णी गति की मूल अवधारणाएँ:</strong> किसी नियत अक्ष के परितः शुद्ध घूर्णन में, दृढ़ पिंड का प्रत्येक कण एक वृत्त में गति करता है जिसका केंद्र घूर्णन अक्ष पर स्थित होता है। सभी कणों का कोणीय विस्थापन \(\theta\), कोणीय वेग \(\omega = d\theta/dt\) तथा कोणीय त्वरण \(\alpha = d\omega/dt\) समान होता है। अक्ष से \(r\) लंबवत दूरी पर स्थित कण के लिए:</p>
+    <div class="formula-box">
+      \[ v = \omega r \quad (\vec{v} = \vec{\omega} \times \vec{r}), \qquad a_t = \alpha r, \qquad a_c = \omega^2 r = \frac{v^2}{r} \]
+    </div>
+    <p>यहाँ \(a_t\) स्पर्शरेखीय त्वरण है (जो चाल बदलता है) और \(a_c\) अभिकेंद्रीय त्वरण है (जो दिशा बदलता है); कुल रेखीय त्वरण \(a = \sqrt{a_t^2 + a_c^2}\) होता है।</p>
+
+    <h4>बल आघूर्ण (Moment of a Force / Torque)</h4>
+    <p>बल आघूर्ण, बल का घूर्णी समतुल्य है; यह किसी संदर्भ बिंदु \(O\) या अक्ष के परितः बल के घुमाने के प्रभाव को मापता है। यदि \(O\) से स्थिति सदिश \(\vec{r}\) वाले बिंदु \(P\) पर बल \(\vec{F}\) कार्य करता है, तो \(O\) के परितः बल आघूर्ण है:</p>
+    <div class="formula-box">
+      \[ \vec{\tau} = \vec{r} \times \vec{F}, \qquad |\vec{\tau}| = r F \sin\theta = r_{\perp} F = r F_{\perp} \]
+    </div>
+    <p>जहाँ \(\theta\), \(\vec{r}\) और \(\vec{F}\) के बीच का कोण है, \(r_{\perp} = r\sin\theta\) बिंदु \(O\) से \(\vec{F}\) की क्रिया-रेखा की लंबवत दूरी (<strong>आघूर्ण भुजा</strong>) है, तथा \(F_{\perp} = F\sin\theta\) बल का \(\vec{r}\) के लंबवत घटक है। \(\vec{\tau}\) की दिशा दाएँ हाथ के नियम से दी जाती है। समान, विपरीत व असंरेखीय बलों का युग्म एक <strong>बलयुग्म (couple)</strong> बनाता है, जिसका बल आघूर्ण \(\tau = F d_{\perp}\) संदर्भ बिंदु के चयन से स्वतंत्र होता है।</p>
+
+    <div class="svg-wrap">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" width="100%" height="auto">
+        <rect x="0" y="0" width="600" height="220" fill="#F8FAFC" rx="6"/>
+        <line x1="120" y1="185" x2="510" y2="75" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <circle cx="150" cy="80" r="5" fill="#1E293B"/>
+        <text x="132" y="80" fill="#1E293B" font-family="sans-serif" font-size="14" font-weight="bold">O</text>
+        <line x1="150" y1="80" x2="315" y2="130" stroke="#2563EB" stroke-width="2.5"/>
+        <polygon points="315,130 303,121 307,132" fill="#2563EB"/>
+        <text x="238" y="96" fill="#2563EB" font-family="sans-serif" font-size="14" font-weight="bold">r</text>
+        <line x1="315" y1="130" x2="445" y2="93" stroke="#DC2626" stroke-width="2.8"/>
+        <polygon points="445,93 432,91 436,101" fill="#DC2626"/>
+        <text x="395" y="98" fill="#DC2626" font-family="sans-serif" font-size="14" font-weight="bold">F</text>
+        <circle cx="315" cy="130" r="4.5" fill="#1E293B"/>
+        <text x="315" y="148" fill="#1E293B" font-family="sans-serif" font-size="13" font-weight="bold">P</text>
+        <line x1="315" y1="130" x2="380" y2="150" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,3"/>
+        <path d="M 347 140 A 34 34 0 0 0 347 121" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+        <text x="356" y="134" fill="#1E293B" font-family="sans-serif" font-size="13">θ</text>
+        <line x1="150" y1="80" x2="174" y2="169" stroke="#0D9488" stroke-width="2" stroke-dasharray="4,3"/>
+        <rect x="172" y="158" width="9" height="9" transform="rotate(-16 174 169)" fill="none" stroke="#0D9488" stroke-width="1.5"/>
+        <text x="128" y="135" fill="#0D9488" font-family="sans-serif" font-size="13" font-weight="bold">r⊥ = r sin θ</text>
+        <text x="300" y="26" text-anchor="middle" fill="#0F172A" font-family="sans-serif" font-size="14" font-weight="bold">बल आघूर्ण: τ = r × F = r⊥ F</text>
+      </svg>
+      <div class="svg-caption">चित्र 2.1: आघूर्ण भुजा \(r_{\perp} = r\sin\theta\) बिंदु \(O\) से बल \(\vec{F}\) की क्रिया-रेखा की लंबवत दूरी है।</div>
+    </div>
+
+    <h4>कोणीय संवेग तथा इसका संरक्षण</h4>
+    <p>रेखीय संवेग \(\vec{p} = m\vec{v}\) वाले किसी कण का बिंदु \(O\) के परितः कोणीय संवेग \(\vec{L}\) होता है:</p>
+    <div class="formula-box">
+      \[ \vec{L} = \vec{r} \times \vec{p} = m(\vec{r} \times \vec{v}), \qquad |\vec{L}| = m v r_{\perp} \]
+    </div>
+    <p>नियत सममिति अक्ष के परितः \(\omega\) कोणीय वेग और \(I\) जड़त्व आघूर्ण से घूमते दृढ़ पिंड के लिए अक्ष के अनुदिश कोणीय संवेग का परिमाण \(L = I\omega\) होता है। \(\vec{L} = \vec{r} \times \vec{p}\) का समय के सापेक्ष अवकलन करने पर न्यूटन के द्वितीय नियम का घूर्णी रूप प्राप्त होता है:</p>
+    <div class="formula-box">
+      \[ \vec{\tau}_{\mathrm{ext}} = \frac{d\vec{L}}{dt} \]
+    </div>
+    <p><strong>कोणीय संवेग संरक्षण:</strong> यदि किसी चुने गए बिंदु या अक्ष के परितः निकाय पर कुल बाह्य बल आघूर्ण शून्य है (\(\vec{\tau}_{\mathrm{ext}} = \vec{0}\)), तो उस बिंदु या अक्ष के परितः कुल कोणीय संवेग \(\vec{L}\) नियत रहता है: \(\vec{L}_i = \vec{L}_f\) (या नियत अक्ष के लिए \(I_1 \omega_1 = I_2 \omega_2\))।</p>
+    <p><em>विशेष ध्यान दें:</em> \(\vec{L}\) सदैव चुने गए मूल बिंदु या अक्ष के सापेक्ष परिभाषित होता है। यदि कोई कण नियत वेग से सीधी रेखा में भी चले, तो रेखा से दूर किसी बिंदु के सापेक्ष उसका कोणीय संवेग अशून्य एवं नियत होता है। इसके प्रमुख अनुप्रयोगों में बर्फ पर नृत्य करने वाले स्केटर द्वारा हाथ अंदर समेटकर \(\omega\) बढ़ाना, ग्रहों की गति (केप्लर का द्वितीय नियम), तथा कीलकित छड़ या घूर्णी चकती से टकराव शामिल हैं।</p>
+  </section>
+
+  <!-- WORKED EXAMPLE 3: ENGLISH -->
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex-torque-vector" data-tutorial-language="english">
+    <span class="lang-badge lang-en">English</span>
+    <h4>Worked Example 3: Computing Torque from Position and Force Vectors</h4>
+    <p><strong>Problem:</strong> A force \(\vec{F} = (3\hat{i} - 2\hat{j} + 4\hat{k})\,\mathrm{N}\) acts at a point with position vector \(\vec{r} = (2\hat{i} + \hat{j} - \hat{k})\,\mathrm{m}\) relative to the origin. Find the torque \(\vec{\tau}\) about the origin and its magnitude.</p>
+    <p><strong>Solution:</strong> Using the vector cross product \(\vec{\tau} = \vec{r} \times \vec{F}\):</p>
+    <div class="formula-box">
+      \[ \vec{\tau} = \begin{vmatrix} \hat{i} & \hat{j} & \hat{k} \\ 2 & 1 & -1 \\ 3 & -2 & 4 \end{vmatrix} = \hat{i}(4 - 2) - \hat{j}(8 - (-3)) + \hat{k}(-4 - 3) = (2\hat{i} - 11\hat{j} - 7\hat{k})\,\mathrm{N\cdot m} \]
+    </div>
+    <p>Magnitude of the torque:</p>
+    <div class="formula-box">
+      \[ |\vec{\tau}| = \sqrt{2^2 + (-11)^2 + (-7)^2} = \sqrt{4 + 121 + 49} = \sqrt{174}\,\mathrm{N\cdot m} \approx 13.19\,\mathrm{N\cdot m} \]
+    </div>
+    <p><strong>Answer:</strong> \(\vec{\tau} = (2\hat{i} - 11\hat{j} - 7\hat{k})\,\mathrm{N\cdot m}\), with magnitude \(\sqrt{174}\,\mathrm{N\cdot m}\).</p>
+  </article>
+
+  <!-- WORKED EXAMPLE 3: HINDI -->
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex-torque-vector" data-tutorial-language="hindi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <h4>हल किया गया उदाहरण 3: स्थिति एवं बल सदिशों से बल आघूर्ण की गणना</h4>
+    <p><strong>प्रश्न:</strong> मूल बिंदु के सापेक्ष स्थिति सदिश \(\vec{r} = (2\hat{i} + \hat{j} - \hat{k})\,\mathrm{m}\) वाले बिंदु पर एक बल \(\vec{F} = (3\hat{i} - 2\hat{j} + 4\hat{k})\,\mathrm{N}\) कार्य करता है। मूल बिंदु के परितः बल आघूर्ण \(\vec{\tau}\) तथा उसका परिमाण ज्ञात कीजिए।</p>
+    <p><strong>हल:</strong> सदिश गुणनफल \(\vec{\tau} = \vec{r} \times \vec{F}\) का उपयोग करने पर:</p>
+    <div class="formula-box">
+      \[ \vec{\tau} = \begin{vmatrix} \hat{i} & \hat{j} & \hat{k} \\ 2 & 1 & -1 \\ 3 & -2 & 4 \end{vmatrix} = \hat{i}(4 - 2) - \hat{j}(8 - (-3)) + \hat{k}(-4 - 3) = (2\hat{i} - 11\hat{j} - 7\hat{k})\,\mathrm{N\cdot m} \]
+    </div>
+    <p>बल आघूर्ण का परिमाण:</p>
+    <div class="formula-box">
+      \[ |\vec{\tau}| = \sqrt{2^2 + (-11)^2 + (-7)^2} = \sqrt{4 + 121 + 49} = \sqrt{174}\,\mathrm{N\cdot m} \approx 13.19\,\mathrm{N\cdot m} \]
+    </div>
+    <p><strong>उत्तर:</strong> \(\vec{\tau} = (2\hat{i} - 11\hat{j} - 7\hat{k})\,\mathrm{N\cdot m}\), तथा परिमाण \(\sqrt{174}\,\mathrm{N\cdot m}\) है।</p>
+  </article>
+
+  <!-- WORKED EXAMPLE 4: ENGLISH -->
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex-ang-mom-rod" data-tutorial-language="english">
+    <span class="lang-badge lang-en">English</span>
+    <h4>Worked Example 4: Conservation of Angular Momentum in a Pivoted-Rod Collision</h4>
+    <p><strong>Problem:</strong> A uniform rod of mass \(M = 3\,\mathrm{kg}\) and length \(L = 2\,\mathrm{m}\) is hinged at its upper end and hangs vertically at rest. A small clay ball of mass \(m = 0.5\,\mathrm{kg}\) moving horizontally with speed \(v = 14\,\mathrm{m/s}\) strikes the lower end of the rod and sticks to it. Find the angular velocity of the rod-ball system immediately after the collision.</p>
+    <p><strong>Solution:</strong> During the collision, the hinge exerts an impulsive reaction force at the pivot itself, so linear momentum is <em>not</em> conserved. However, because the hinge force passes through the pivot, it produces zero torque about the hinge. Gravity acts vertically along the rod at the instant of collision and also produces zero torque about the hinge. Thus, angular momentum about the hinge is conserved.</p>
+    <ul>
+      <li>Initial angular momentum about the hinge: \(L_i = m v L = 0.5 \times 14 \times 2 = 14\,\mathrm{kg\cdot m^2/s}\).</li>
+      <li>Moment of inertia of the combined system about the hinge:
+        \[ I = \frac{1}{3} M L^2 + m L^2 = \frac{1}{3}(3)(2^2) + 0.5(2^2) = 4 + 2 = 6\,\mathrm{kg\cdot m^2} \]
+      </li>
+      <li>Equating \(L_i = L_f = I\omega\):
+        \[ \omega = \frac{14}{6} = \frac{7}{3}\,\mathrm{rad/s} \approx 2.33\,\mathrm{rad/s} \]
+      </li>
+    </ul>
+    <p><strong>Answer:</strong> \(\omega = \dfrac{7}{3}\,\mathrm{rad/s} \approx 2.33\,\mathrm{rad/s}\).</p>
+  </article>
+
+  <!-- WORKED EXAMPLE 4: HINDI -->
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex-ang-mom-rod" data-tutorial-language="hindi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <h4>हल किया गया उदाहरण 4: कीलकित छड़ के साथ संघट्ट में कोणीय संवेग संरक्षण</h4>
+    <p><strong>प्रश्न:</strong> \(M = 3\,\mathrm{kg}\) द्रव्यमान और \(L = 2\,\mathrm{m}\) लंबाई की एक एकसमान छड़ अपने ऊपरी सिरे पर कीलकित है और ऊर्ध्वाधर विरामावस्था में लटकी है। \(v = 14\,\mathrm{m/s}\) चाल से क्षैतिज दिशा में गतिशील \(m = 0.5\,\mathrm{kg}\) द्रव्यमान की मिट्टी की एक छोटी गोली छड़ के निचले सिरे से टकराकर चिपक जाती है। टक्कर के तुरंत बाद छड़-गोली निकाय का कोणीय वेग ज्ञात कीजिए।</p>
+    <p><strong>हल:</strong> टक्कर के दौरान कीलक (hinge) आवेगी प्रतिक्रिया बल लगाता है, इसलिए रेखीय संवेग संरक्षित <em>नहीं</em> रहता। परंतु कीलक बल स्वयं कीलक से गुजरने के कारण उसके परितः शून्य बल आघूर्ण उत्पन्न करता है। गुरुत्व बल भी टक्कर के क्षण छड़ के अनुदिश होने से शून्य बल आघूर्ण देता है। अतः कीलक के परितः कोणीय संवेग संरक्षित रहता है।</p>
+    <ul>
+      <li>कीलक के परितः प्रारंभिक कोणीय संवेग: \(L_i = m v L = 0.5 \times 14 \times 2 = 14\,\mathrm{kg\cdot m^2/s}\)।</li>
+      <li>संयुक्त निकाय का कीलक के परितः जड़त्व आघूर्ण:
+        \[ I = \frac{1}{3} M L^2 + m L^2 = \frac{1}{3}(3)(2^2) + 0.5(2^2) = 4 + 2 = 6\,\mathrm{kg\cdot m^2} \]
+      </li>
+      <li>\(L_i = L_f = I\omega\) रखने पर:
+        \[ \omega = \frac{14}{6} = \frac{7}{3}\,\mathrm{rad/s} \approx 2.33\,\mathrm{rad/s} \]
+      </li>
+    </ul>
+    <p><strong>उत्तर:</strong> \(\omega = \dfrac{7}{3}\,\mathrm{rad/s} \approx 2.33\,\mathrm{rad/s}\)।</p>
+  </article>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 3: MOMENT OF INERTIA & AXES THEOREMS (SYLLABUS ITEM 3)        -->
+  <!-- ===================================================================== -->
+  <h2>Section 3: Moment of Inertia, Radius of Gyration, and Axes Theorems &nbsp;|&nbsp; भाग 3: जड़त्व आघूर्ण, घूर्णन त्रिज्या तथा अक्षों के प्रमेय</h2>
+
+  <!-- CONCEPT 3.1: ENGLISH -->
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c-mi-theorems" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-badge lang-en">English</span>
+    <h3>3.1 Moment of Inertia, Radius of Gyration, Standard Values, and Axes Theorems</h3>
+    <p><strong>Moment of Inertia (MI):</strong> Moment of inertia \(I\) is the rotational analogue of mass—it quantifies a body's resistance to angular acceleration about a specific axis. Unlike mass, \(I\) depends on both the total mass and how that mass is distributed relative to the axis of rotation:</p>
+    <div class="formula-box">
+      <p>Discrete: \[ I = \sum_{i} m_i r_i^2 \] Continuous: \[ I = \int r^2\,dm \]</p>
+    </div>
+    <p>where \(r_i\) (or \(r\)) is the perpendicular distance of each mass element from the axis of rotation. SI unit: \(\mathrm{kg\cdot m^2}\).</p>
+
+    <p><strong>Radius of Gyration (\(k\)):</strong> The radius of gyration about a given axis is the effective perpendicular distance from that axis at which the entire mass \(M\) of the body could be concentrated to yield the same moment of inertia \(I\):</p>
+    <div class="formula-box">
+      \[ I = M k^2 \implies k = \sqrt{\frac{I}{M}} \]
+    </div>
+    <p><em>Important check:</em> \(k\) is not a fixed constant for a body—it changes whenever the axis of rotation changes.</p>
+
+    <h4>Moments of Inertia of Simple Geometrical Objects (Uniform Density)</h4>
+    <table>
+      <thead>
+        <tr>
+          <th>Object (Mass \(M\))</th>
+          <th>Axis of Rotation</th>
+          <th>Moment of Inertia (\(I\))</th>
+          <th>Radius of Gyration (\(k\))</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Thin rod (length \(L\))</td>
+          <td>Through centre, \(\perp\) to rod</td>
+          <td>\(\frac{1}{12}ML^2\)</td>
+          <td>\(L/\sqrt{12}\)</td>
+        </tr>
+        <tr>
+          <td>Thin rod (length \(L\))</td>
+          <td>Through one end, \(\perp\) to rod</td>
+          <td>\(\frac{1}{3}ML^2\)</td>
+          <td>\(L/\sqrt{3}\)</td>
+        </tr>
+        <tr>
+          <td>Circular ring (radius \(R\))</td>
+          <td>Through centre, \(\perp\) to plane</td>
+          <td>\(MR^2\)</td>
+          <td>\(R\)</td>
+        </tr>
+        <tr>
+          <td>Circular ring (radius \(R\))</td>
+          <td>Along any diameter</td>
+          <td>\(\frac{1}{2}MR^2\)</td>
+          <td>\(R/\sqrt{2}\)</td>
+        </tr>
+        <tr>
+          <td>Circular disc (radius \(R\))</td>
+          <td>Through centre, \(\perp\) to plane</td>
+          <td>\(\frac{1}{2}MR^2\)</td>
+          <td>\(R/\sqrt{2}\)</td>
+        </tr>
+        <tr>
+          <td>Circular disc (radius \(R\))</td>
+          <td>Along any diameter</td>
+          <td>\(\frac{1}{4}MR^2\)</td>
+          <td>\(R/2\)</td>
+        </tr>
+        <tr>
+          <td>Hollow cylinder (radius \(R\))</td>
+          <td>Central geometrical axis</td>
+          <td>\(MR^2\)</td>
+          <td>\(R\)</td>
+        </tr>
+        <tr>
+          <td>Solid cylinder (radius \(R\))</td>
+          <td>Central geometrical axis</td>
+          <td>\(\frac{1}{2}MR^2\)</td>
+          <td>\(R/\sqrt{2}\)</td>
+        </tr>
+        <tr>
+          <td>Hollow sphere (radius \(R\))</td>
+          <td>Along any diameter</td>
+          <td>\(\frac{2}{3}MR^2\)</td>
+          <td>\(\sqrt{2/3}\,R\)</td>
+        </tr>
+        <tr>
+          <td>Solid sphere (radius \(R\))</td>
+          <td>Along any diameter</td>
+          <td>\(\frac{2}{5}MR^2\)</td>
+          <td>\(\sqrt{2/5}\,R\)</td>
+        </tr>
+        <tr>
+          <td>Rectangular lamina (sides \(a, b\))</td>
+          <td>Through centre, \(\perp\) to plane</td>
+          <td>\(\frac{1}{12}M(a^2 + b^2)\)</td>
+          <td>\(\sqrt{(a^2 + b^2)/12}\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h4>Parallel and Perpendicular Axes Theorems</h4>
+    <ol>
+      <li><strong>Parallel Axes Theorem (valid for any 2D or 3D rigid body):</strong> If \(I_{\mathrm{cm}}\) is the moment of inertia about an axis passing through the centre of mass, then the moment of inertia \(I\) about any parallel axis at a perpendicular distance \(d\) is:
+        <div class="formula-box">
+          \[ I = I_{\mathrm{cm}} + M d^2 \]
+        </div>
+        <em>Condition:</em> The two axes must be parallel, and one of them <strong>must</strong> pass through the COM. (A common error is applying \(I_2 = I_1 + Md^2\) between two non-COM axes.)
+      </li>
+      <li><strong>Perpendicular Axes Theorem (valid ONLY for planar laminae):</strong> For a flat, two-dimensional body lying in the \(xy\)-plane, the moment of inertia \(I_z\) about an axis perpendicular to the plane at the origin \(O\) equals the sum of the moments of inertia about two mutually perpendicular axes \(x\) and \(y\) lying in the plane and intersecting at \(O\):
+        <div class="formula-box">
+          \[ I_z = I_x + I_y \]
+        </div>
+        <em>Condition:</em> Do <strong>not</strong> apply this theorem to 3D bodies such as spheres or cylinders.
+      </li>
+    </ol>
+
+    <div class="svg-wrap">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 210" width="100%" height="auto">
+        <rect x="0" y="0" width="640" height="210" fill="#F8FAFC" rx="6"/>
+        <!-- Left: Parallel Axes Theorem -->
+        <text x="160" y="24" text-anchor="middle" fill="#0F172A" font-family="sans-serif" font-size="13" font-weight="bold">Parallel Axes Theorem</text>
+        <ellipse cx="170" cy="115" rx="95" ry="52" fill="#E0F2FE" stroke="#2563EB" stroke-width="2"/>
+        <line x1="170" y1="40" x2="170" y2="185" stroke="#2563EB" stroke-width="2.2"/>
+        <circle cx="170" cy="115" r="4" fill="#DC2626"/>
+        <text x="178" y="112" fill="#DC2626" font-family="sans-serif" font-size="12" font-weight="bold">COM</text>
+        <text x="170" y="198" text-anchor="middle" fill="#2563EB" font-family="sans-serif" font-size="12" font-weight="bold">I_cm</text>
+        <line x1="235" y1="40" x2="235" y2="185" stroke="#0D9488" stroke-width="2.2"/>
+        <text x="235" y="198" text-anchor="middle" fill="#0D9488" font-family="sans-serif" font-size="12" font-weight="bold">I = I_cm + Md²</text>
+        <line x1="170" y1="138" x2="235" y2="138" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <text x="202" y="152" text-anchor="middle" fill="#1E293B" font-family="sans-serif" font-size="12" font-weight="bold">d</text>
+
+        <!-- Divider -->
+        <line x1="325" y1="20" x2="325" y2="195" stroke="#CBD5E1" stroke-width="1.5"/>
+
+        <!-- Right: Perpendicular Axes Theorem -->
+        <text x="485" y="24" text-anchor="middle" fill="#0F172A" font-family="sans-serif" font-size="13" font-weight="bold">Perpendicular Axes (Planar Only)</text>
+        <polygon points="390,145 530,145 570,95 430,95" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+        <line x1="380" y1="120" x2="585" y2="120" stroke="#1E293B" stroke-width="1.8"/>
+        <text x="592" y="124" fill="#1E293B" font-family="sans-serif" font-size="12" font-weight="bold">x (I_x)</text>
+        <line x1="450" y1="165" x2="510" y2="75" stroke="#1E293B" stroke-width="1.8"/>
+        <text x="515" y="74" fill="#1E293B" font-family="sans-serif" font-size="12" font-weight="bold">y (I_y)</text>
+        <line x1="480" y1="120" x2="480" y2="42" stroke="#2563EB" stroke-width="2.4"/>
+        <polygon points="480,42 475,52 485,52" fill="#2563EB"/>
+        <text x="490" y="54" fill="#2563EB" font-family="sans-serif" font-size="12" font-weight="bold">z (I_z = I_x + I_y)</text>
+        <circle cx="480" cy="120" r="3.5" fill="#DC2626"/>
+      </svg>
+      <div class="svg-caption">Figure 3.1: Parallel axes theorem (any rigid body) and perpendicular axes theorem (planar lamina only).</div>
+    </div>
+  </section>
+
+  <!-- CONCEPT 3.1: HINDI -->
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c-mi-theorems" data-tutorial-language="hindi" data-syllabus-items="3">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <h3>3.1 जड़त्व आघूर्ण, घूर्णन त्रिज्या, मानक मान तथा अक्षों के प्रमेय</h3>
+    <p><strong>जड़त्व आघूर्ण (MI):</strong> जड़त्व आघूर्ण \(I\), द्रव्यमान का घूर्णी समतुल्य है—यह किसी विशिष्ट अक्ष के परितः कोणीय त्वरण के प्रति पिंड के विरोध को मापता है। द्रव्यमान के विपरीत, \(I\) कुल द्रव्यमान के साथ-साथ घूर्णन अक्ष के सापेक्ष द्रव्यमान के वितरण पर भी निर्भर करता है:</p>
+    <div class="formula-box">
+      <p>विविक्त निकाय: \[ I = \sum_{i} m_i r_i^2 \] सतत निकाय: \[ I = \int r^2\,dm \]</p>
+    </div>
+    <p>जहाँ \(r_i\) (या \(r\)) घूर्णन अक्ष से प्रत्येक द्रव्यमान अवयव की लंबवत दूरी है। SI मात्रक: \(\mathrm{kg\cdot m^2}\)।</p>
+
+    <p><strong>घूर्णन त्रिज्या (\(k\)):</strong> किसी दी गई अक्ष के परितः घूर्णन त्रिज्या वह प्रभावी लंबवत दूरी है जहाँ यदि पिंड का संपूर्ण द्रव्यमान \(M\) केंद्रित मान लिया जाए, तो वही जड़त्व आघूर्ण \(I\) प्राप्त होता है:</p>
+    <div class="formula-box">
+      \[ I = M k^2 \implies k = \sqrt{\frac{I}{M}} \]
+    </div>
+    <p><em>महत्वपूर्ण तथ्य:</em> किसी पिंड के लिए \(k\) एक नियत राशि नहीं है—घूर्णन अक्ष बदलने पर \(k\) भी बदल जाता है।</p>
+
+    <h4>सरल ज्यामितीय वस्तुओं के जड़त्व आघूर्ण (एकसमान घनत्व)</h4>
+    <table>
+      <thead>
+        <tr>
+          <th>वस्तु (द्रव्यमान \(M\))</th>
+          <th>घूर्णन अक्ष</th>
+          <th>जड़त्व आघूर्ण (\(I\))</th>
+          <th>घूर्णन त्रिज्या (\(k\))</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>पतली छड़ (लंबाई \(L\))</td>
+          <td>केंद्र से गुजरती हुई, छड़ के लंबवत</td>
+          <td>\(\frac{1}{12}ML^2\)</td>
+          <td>\(L/\sqrt{12}\)</td>
+        </tr>
+        <tr>
+          <td>पतली छड़ (लंबाई \(L\))</td>
+          <td>एक सिरे से गुजरती हुई, छड़ के लंबवत</td>
+          <td>\(\frac{1}{3}ML^2\)</td>
+          <td>\(L/\sqrt{3}\)</td>
+        </tr>
+        <tr>
+          <td>वृत्ताकार वलय (त्रिज्या \(R\))</td>
+          <td>केंद्र से गुजरती हुई, तल के लंबवत</td>
+          <td>\(MR^2\)</td>
+          <td>\(R\)</td>
+        </tr>
+        <tr>
+          <td>वृत्ताकार वलय (त्रिज्या \(R\))</td>
+          <td>किसी भी व्यास के अनुदिश</td>
+          <td>\(\frac{1}{2}MR^2\)</td>
+          <td>\(R/\sqrt{2}\)</td>
+        </tr>
+        <tr>
+          <td>वृत्ताकार चकती (त्रिज्या \(R\))</td>
+          <td>केंद्र से गुजरती हुई, तल के लंबवत</td>
+          <td>\(\frac{1}{2}MR^2\)</td>
+          <td>\(R/\sqrt{2}\)</td>
+        </tr>
+        <tr>
+          <td>वृत्ताकार चकती (त्रिज्या \(R\))</td>
+          <td>किसी भी व्यास के अनुदिश</td>
+          <td>\(\frac{1}{4}MR^2\)</td>
+          <td>\(R/2\)</td>
+        </tr>
+        <tr>
+          <td>खोखला बेलन (त्रिज्या \(R\))</td>
+          <td>केंद्रीय ज्यामितीय अक्ष</td>
+          <td>\(MR^2\)</td>
+          <td>\(R\)</td>
+        </tr>
+        <tr>
+          <td>ठोस बेलन (त्रिज्या \(R\))</td>
+          <td>केंद्रीय ज्यामितीय अक्ष</td>
+          <td>\(\frac{1}{2}MR^2\)</td>
+          <td>\(R/\sqrt{2}\)</td>
+        </tr>
+        <tr>
+          <td>खोखला गोला (त्रिज्या \(R\))</td>
+          <td>किसी भी व्यास के अनुदिश</td>
+          <td>\(\frac{2}{3}MR^2\)</td>
+          <td>\(\sqrt{2/3}\,R\)</td>
+        </tr>
+        <tr>
+          <td>ठोस गोला (त्रिज्या \(R\))</td>
+          <td>किसी भी व्यास के अनुदिश</td>
+          <td>\(\frac{2}{5}MR^2\)</td>
+          <td>\(\sqrt{2/5}\,R\)</td>
+        </tr>
+        <tr>
+          <td>आयताकार पटल (भुजाएँ \(a, b\))</td>
+          <td>केंद्र से गुजरती हुई, तल के लंबवत</td>
+          <td>\(\frac{1}{12}M(a^2 + b^2)\)</td>
+          <td>\(\sqrt{(a^2 + b^2)/12}\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h4>समानांतर तथा लंबवत अक्ष प्रमेय</h4>
+    <ol>
+      <li><strong>समानांतर अक्ष प्रमेय (किसी भी 2D या 3D दृढ़ पिंड के लिए मान्य):</strong> यदि द्रव्यमान केंद्र से गुजरने वाली अक्ष के परितः जड़त्व आघूर्ण \(I_{\mathrm{cm}}\) है, तो उससे \(d\) लंबवत दूरी पर स्थित किसी समानांतर अक्ष के परितः जड़त्व आघूर्ण \(I\) होता है:
+        <div class="formula-box">
+          \[ I = I_{\mathrm{cm}} + M d^2 \]
+        </div>
+        <em>शर्त:</em> दोनों अक्ष समानांतर होने चाहिए और उनमें से एक <strong>अवश्य</strong> द्रव्यमान केंद्र से गुजरना चाहिए।
+      </li>
+      <li><strong>लंबवत अक्ष प्रमेय (केवल समतलीय पटल के लिए मान्य):</strong> \(xy\)-तल में स्थित किसी समतल द्वि-विमीय पटल के लिए, मूल बिंदु \(O\) पर तल के लंबवत \(z\)-अक्ष के परितः जड़त्व आघूर्ण \(I_z\), तल में स्थित दो परस्पर लंबवत अक्षों \(x\) और \(y\) (जो \(O\) पर प्रतिच्छेद करते हैं) के परितः जड़त्व आघूर्णों के योग के बराबर होता है:
+        <div class="formula-box">
+          \[ I_z = I_x + I_y \]
+        </div>
+        <em>शर्त:</em> इस प्रमेय का उपयोग गोले या बेलन जैसी 3D वस्तुओं पर <strong>न करें</strong>।
+      </li>
+    </ol>
+
+    <div class="svg-wrap">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 210" width="100%" height="auto">
+        <rect x="0" y="0" width="640" height="210" fill="#F8FAFC" rx="6"/>
+        <text x="160" y="24" text-anchor="middle" fill="#0F172A" font-family="sans-serif" font-size="13" font-weight="bold">समानांतर अक्ष प्रमेय</text>
+        <ellipse cx="170" cy="115" rx="95" ry="52" fill="#E0F2FE" stroke="#2563EB" stroke-width="2"/>
+        <line x1="170" y1="40" x2="170" y2="185" stroke="#2563EB" stroke-width="2.2"/>
+        <circle cx="170" cy="115" r="4" fill="#DC2626"/>
+        <text x="178" y="112" fill="#DC2626" font-family="sans-serif" font-size="12" font-weight="bold">COM</text>
+        <text x="170" y="198" text-anchor="middle" fill="#2563EB" font-family="sans-serif" font-size="12" font-weight="bold">I_cm</text>
+        <line x1="235" y1="40" x2="235" y2="185" stroke="#0D9488" stroke-width="2.2"/>
+        <text x="235" y="198" text-anchor="middle" fill="#0D9488" font-family="sans-serif" font-size="12" font-weight="bold">I = I_cm + Md²</text>
+        <line x1="170" y1="138" x2="235" y2="138" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <text x="202" y="152" text-anchor="middle" fill="#1E293B" font-family="sans-serif" font-size="12" font-weight="bold">d</text>
+
+        <line x1="325" y1="20" x2="325" y2="195" stroke="#CBD5E1" stroke-width="1.5"/>
+
+        <text x="485" y="24" text-anchor="middle" fill="#0F172A" font-family="sans-serif" font-size="13" font-weight="bold">लंबवत अक्ष प्रमेय (केवल समतलीय)</text>
+        <polygon points="390,145 530,145 570,95 430,95" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+        <line x1="380" y1="120" x2="585" y2="120" stroke="#1E293B" stroke-width="1.8"/>
+        <text x="592" y="124" fill="#1E293B" font-family="sans-serif" font-size="12" font-weight="bold">x (I_x)</text>
+        <line x1="450" y1="165" x2="510" y2="75" stroke="#1E293B" stroke-width="1.8"/>
+        <text x="515" y="74" fill="#1E293B" font-family="sans-serif" font-size="12" font-weight="bold">y (I_y)</text>
+        <line x1="480" y1="120" x2="480" y2="42" stroke="#2563EB" stroke-width="2.4"/>
+        <polygon points="480,42 475,52 485,52" fill="#2563EB"/>
+        <text x="490" y="54" fill="#2563EB" font-family="sans-serif" font-size="12" font-weight="bold">z (I_z = I_x + I_y)</text>
+        <circle cx="480" cy="120" r="3.5" fill="#DC2626"/>
+      </svg>
+      <div class="svg-caption">चित्र 3.1: समानांतर अक्ष प्रमेय (किसी भी दृढ़ पिंड के लिए) तथा लंबवत अक्ष प्रमेय (केवल समतलीय पटल के लिए)।</div>
+    </div>
+  </section>
+
+  <!-- WORKED EXAMPLE 5: ENGLISH -->
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex-mi-tangent" data-tutorial-language="english">
+    <span class="lang-badge lang-en">English</span>
+    <h4>Worked Example 5: Moment of Inertia and Radius of Gyration of a Disc About a Tangent</h4>
+    <p><strong>Problem:</strong> A uniform circular disc has mass \(M = 4\,\mathrm{kg}\) and radius \(R = 0.5\,\mathrm{m}\). Find its moment of inertia and radius of gyration about an axis lying in the plane of the disc and tangent to its rim.</p>
+    <p><strong>Solution:</strong></p>
+    <ol>
+      <li>First, find the moment of inertia about a diameter using the perpendicular axes theorem. By symmetry, \(I_x = I_y = I_{\mathrm{dia}}\), and \(I_z = \frac{1}{2}MR^2\):
+        \[ I_x + I_y = I_z \implies 2 I_{\mathrm{dia}} = \frac{1}{2}MR^2 \implies I_{\mathrm{dia}} = \frac{1}{4}MR^2 \]
+      </li>
+      <li>Next, apply the parallel axes theorem to shift from the diameter (which passes through the COM) to a parallel tangent in the plane at distance \(d = R\):
+        \[ I_{\mathrm{tan}} = I_{\mathrm{dia}} + M R^2 = \frac{1}{4}MR^2 + MR^2 = \frac{5}{4}MR^2 \]
+      </li>
+      <li>Substitute \(M = 4\,\mathrm{kg}\) and \(R = 0.5\,\mathrm{m}\):
+        \[ I_{\mathrm{tan}} = \frac{5}{4}(4)(0.5)^2 = 5 \times 0.25 = 1.25\,\mathrm{kg\cdot m^2} \]
+      </li>
+      <li>Radius of gyration:
+        \[ k = \sqrt{\frac{I_{\mathrm{tan}}}{M}} = \sqrt{\frac{1.25}{4}} = \frac{\sqrt{5}}{4}\,\mathrm{m} \approx 0.559\,\mathrm{m} \]
+      </li>
+    </ol>
+    <p><strong>Answer:</strong> \(I_{\mathrm{tan}} = 1.25\,\mathrm{kg\cdot m^2}\), and \(k = \dfrac{\sqrt{5}}{4}\,\mathrm{m} \approx 0.559\,\mathrm{m}\).</p>
+  </article>
+
+  <!-- WORKED EXAMPLE 5: HINDI -->
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex-mi-tangent" data-tutorial-language="hindi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <h4>हल किया गया उदाहरण 5: स्पर्शरेखा के परितः चकती का जड़त्व आघूर्ण तथा घूर्णन त्रिज्या</h4>
+    <p><strong>प्रश्न:</strong> एक एकसमान वृत्ताकार चकती का द्रव्यमान \(M = 4\,\mathrm{kg}\) और त्रिज्या \(R = 0.5\,\mathrm{m}\) है। चकती के तल में स्थित और उसकी परिधि को स्पर्श करने वाली अक्ष के परितः इसका जड़त्व आघूर्ण तथा घूर्णन त्रिज्या ज्ञात कीजिए।</p>
+    <p><strong>हल:</strong></p>
+    <ol>
+      <li>सर्वप्रथम लंबवत अक्ष प्रमेय से व्यास के परितः जड़त्व आघूर्ण ज्ञात करें। सममिति से \(I_x = I_y = I_{\mathrm{dia}}\), तथा \(I_z = \frac{1}{2}MR^2\):
+        \[ I_x + I_y = I_z \implies 2 I_{\mathrm{dia}} = \frac{1}{2}MR^2 \implies I_{\mathrm{dia}} = \frac{1}{4}MR^2 \]
+      </li>
+      <li>अब समानांतर अक्ष प्रमेय द्वारा व्यास (जो COM से गुजरता है) से \(d = R\) दूरी पर तल में स्थित समानांतर स्पर्शरेखा पर स्थानांतरित करें:
+        \[ I_{\mathrm{tan}} = I_{\mathrm{dia}} + M R^2 = \frac{1}{4}MR^2 + MR^2 = \frac{5}{4}MR^2 \]
+      </li>
+      <li>\(M = 4\,\mathrm{kg}\) तथा \(R = 0.5\,\mathrm{m}\) रखने पर:
+        \[ I_{\mathrm{tan}} = \frac{5}{4}(4)(0.5)^2 = 5 \times 0.25 = 1.25\,\mathrm{kg\cdot m^2} \]
+      </li>
+      <li>घूर्णन त्रिज्या:
+        \[ k = \sqrt{\frac{I_{\mathrm{tan}}}{M}} = \sqrt{\frac{1.25}{4}} = \frac{\sqrt{5}}{4}\,\mathrm{m} \approx 0.559\,\mathrm{m} \]
+      </li>
+    </ol>
+    <p><strong>उत्तर:</strong> \(I_{\mathrm{tan}} = 1.25\,\mathrm{kg\cdot m^2}\), तथा \(k = \dfrac{\sqrt{5}}{4}\,\mathrm{m} \approx 0.559\,\mathrm{m}\)।</p>
+  </article>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 4: EQUILIBRIUM, ROTATIONAL DYNAMICS & COMPARISON (ITEM 4)     -->
+  <!-- ===================================================================== -->
+  <h2>Section 4: Rigid Body Equilibrium, Rotational Dynamics, and Linear–Rotational Comparison &nbsp;|&nbsp; भाग 4: दृढ़ पिंड का संतुलन, घूर्णी गतिकी तथा रेखीय–घूर्णी तुलना</h2>
+
+  <!-- CONCEPT 4.1: ENGLISH -->
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c-eq-dynamics" data-tutorial-language="english" data-syllabus-items="4">
+    <span class="lang-badge lang-en">English</span>
+    <h3>4.1 Equilibrium of Rigid Bodies, Equations of Rotational Motion, and Rolling</h3>
+    <h4>Equilibrium of Rigid Bodies</h4>
+    <p>A rigid body is in complete mechanical equilibrium when it experiences neither linear acceleration nor angular acceleration:</p>
+    <div class="formula-box">
+      <p>Translational equilibrium: \[ \sum \vec{F}_{\mathrm{ext}} = \vec{0} \] Rotational equilibrium (about any point): \[ \sum \vec{\tau}_{\mathrm{ext}} = \vec{0} \]</p>
+    </div>
+    <p><em>Problem-solving tip:</em> When \(\sum \vec{F}_{\mathrm{ext}} = \vec{0}\), the net torque is independent of the reference point. Choose the torque pivot at a point where unknown forces (such as hinge reactions or friction) act so their torques vanish.</p>
+    <p>In a uniform gravitational field, the <strong>centre of gravity (CG)</strong> coincides with the centre of mass; in a non-uniform gravitational field, they can differ.</p>
+
+    <h4>Equations of Rotational Motion (Fixed Axis)</h4>
+    <p>For a rigid body rotating about a fixed axis with moment of inertia \(I\):</p>
+    <div class="formula-box">
+      \[ \tau_{\mathrm{ext}} = I \alpha, \qquad K_{\mathrm{rot}} = \frac{1}{2} I \omega^2, \qquad W = \int \tau\,d\theta, \qquad P = \tau \omega \]
+    </div>
+    <p>When angular acceleration \(\alpha\) is constant, the rotational kinematic equations mirror linear kinematics:</p>
+    <div class="formula-box">
+      \[ \omega = \omega_0 + \alpha t, \qquad \theta = \omega_0 t + \frac{1}{2}\alpha t^2, \qquad \omega^2 = \omega_0^2 + 2\alpha\theta \]
+    </div>
+
+    <h4>Combined Translation and Rotation: Rolling Without Slipping</h4>
+    <p>When a symmetric round body (mass \(M\), radius \(R\), centroidal moment of inertia \(I_{\mathrm{cm}} = \beta M R^2\)) rolls without slipping on a stationary surface, the point of contact has zero instantaneous velocity relative to the surface:</p>
+    <div class="formula-box">
+      \[ v_{\mathrm{cm}} = \omega R, \qquad a_{\mathrm{cm}} = \alpha R, \qquad K_{\mathrm{total}} = \frac{1}{2} M v_{\mathrm{cm}}^2 + \frac{1}{2} I_{\mathrm{cm}} \omega^2 = \frac{1}{2} M v_{\mathrm{cm}}^2 (1 + \beta) \]
+    </div>
+    <p>On an inclined plane of angle \(\theta\), static friction \(f_s\) acts up the incline to provide the torque \(f_s R = I_{\mathrm{cm}}\alpha\), without dissipating mechanical energy:</p>
+    <div class="formula-box">
+      \[ a_{\mathrm{cm}} = \frac{g\sin\theta}{1 + \beta}, \qquad f_s = \frac{\beta M g \sin\theta}{1 + \beta}, \qquad v_{\mathrm{cm}} = \sqrt{\frac{2gh}{1 + \beta}} \quad (\beta = \frac{I_{\mathrm{cm}}}{MR^2}) \]
+    </div>
+
+    <div class="svg-wrap">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" width="100%" height="auto">
+        <rect x="0" y="0" width="600" height="220" fill="#F8FAFC" rx="6"/>
+        <!-- Inclined plane -->
+        <polygon points="80,190 520,190 520,55" fill="#E2E8F0" stroke="#475569" stroke-width="2"/>
+        <path d="M 140 190 A 60 60 0 0 0 137 172" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+        <text x="155" y="182" fill="#1E293B" font-family="sans-serif" font-size="13" font-weight="bold">θ</text>
+        <!-- Rolling body at approx (340, 82) -->
+        <circle cx="340" cy="78" r="32" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.5"/>
+        <circle cx="340" cy="78" r="3.5" fill="#1E293B"/>
+        <!-- Mg sin theta down incline -->
+        <line x1="340" y1="78" x2="265" y2="101" stroke="#DC2626" stroke-width="2.2"/>
+        <polygon points="265,101 277,102 273,93" fill="#DC2626"/>
+        <text x="235" y="114" fill="#DC2626" font-family="sans-serif" font-size="12" font-weight="bold">Mg sin θ</text>
+        <!-- Normal N perpendicular to incline -->
+        <line x1="340" y1="78" x2="323" y2="24" stroke="#0D9488" stroke-width="2.2"/>
+        <polygon points="323,24 320,35 330,32" fill="#0D9488"/>
+        <text x="336" y="34" fill="#0D9488" font-family="sans-serif" font-size="12" font-weight="bold">N</text>
+        <!-- Static friction f_s up incline at contact point (349, 108) -->
+        <line x1="349" y1="108" x2="412" y2="89" stroke="#D97706" stroke-width="2.4"/>
+        <polygon points="412,89 400,88 404,97" fill="#D97706"/>
+        <text x="418" y="92" fill="#D97706" font-family="sans-serif" font-size="12" font-weight="bold">f_s</text>
+        <!-- Angular velocity arrow -->
+        <path d="M 322 62 A 22 22 0 0 0 322 94" fill="none" stroke="#2563EB" stroke-width="1.8"/>
+        <polygon points="322,94 316,86 326,85" fill="#2563EB"/>
+        <text x="303" y="75" fill="#2563EB" font-family="sans-serif" font-size="13" font-weight="bold">ω</text>
+        <text x="300" y="20" text-anchor="middle" fill="#0F172A" font-family="sans-serif" font-size="13" font-weight="bold">Rolling Without Slipping on an Incline</text>
+      </svg>
+      <div class="svg-caption">Figure 4.1: Forces acting on a round body rolling without slipping down an inclined plane.</div>
+    </div>
+
+    <h4>Comparison of Linear and Rotational Motions</h4>
+    <table>
+      <thead>
+        <tr>
+          <th>Physical Quantity / Law</th>
+          <th>Linear Motion</th>
+          <th>Rotational Motion (Fixed Axis)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Displacement</td>
+          <td>\(x\) (or \(\Delta\vec{r}\))</td>
+          <td>\(\theta\)</td>
+        </tr>
+        <tr>
+          <td>Velocity</td>
+          <td>\(v = dx/dt\)</td>
+          <td>\(\omega = d\theta/dt\)</td>
+        </tr>
+        <tr>
+          <td>Acceleration</td>
+          <td>\(a = dv/dt\)</td>
+          <td>\(\alpha = d\omega/dt\)</td>
+        </tr>
+        <tr>
+          <td>Inertia</td>
+          <td>Mass \(M\)</td>
+          <td>Moment of inertia \(I\)</td>
+        </tr>
+        <tr>
+          <td>Cause of change</td>
+          <td>Force \(F\)</td>
+          <td>Torque \(\tau\)</td>
+        </tr>
+        <tr>
+          <td>Newton's Second Law</td>
+          <td>\(F = Ma = dp/dt\)</td>
+          <td>\(\tau = I\alpha = dL/dt\)</td>
+        </tr>
+        <tr>
+          <td>Momentum</td>
+          <td>Linear \(p = Mv\)</td>
+          <td>Angular \(L = I\omega\)</td>
+        </tr>
+        <tr>
+          <td>Kinetic Energy</td>
+          <td>\(K = \frac{1}{2}Mv^2\)</td>
+          <td>\(K_{\mathrm{rot}} = \frac{1}{2}I\omega^2\)</td>
+        </tr>
+        <tr>
+          <td>Work &amp; Power</td>
+          <td>\(W = \int F\,dx\), \(P = Fv\)</td>
+          <td>\(W = \int \tau\,d\theta\), \(P = \tau\omega\)</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- CONCEPT 4.1: HINDI -->
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c-eq-dynamics" data-tutorial-language="hindi" data-syllabus-items="4">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <h3>4.1 दृढ़ पिंडों का संतुलन, घूर्णी गति के समीकरण तथा लोटनिक गति</h3>
+    <h4>दृढ़ पिंडों का संतुलन</h4>
+    <p>कोई दृढ़ पिंड पूर्ण यांत्रिक संतुलन में तब होता है जब उसमें न तो रेखीय त्वरण हो और न ही कोणीय त्वरण:</p>
+    <div class="formula-box">
+      <p>स्थानांतरीय संतुलन: \[ \sum \vec{F}_{\mathrm{ext}} = \vec{0} \] घूर्णी संतुलन (किसी भी बिंदु के परितः): \[ \sum \vec{\tau}_{\mathrm{ext}} = \vec{0} \]</p>
+    </div>
+    <p><em>समस्या हल करने की युक्ति:</em> जब \(\sum \vec{F}_{\mathrm{ext}} = \vec{0}\) हो, तो कुल बल आघूर्ण संदर्भ बिंदु के चयन से स्वतंत्र होता है। बल आघूर्ण के लिए आलंब बिंदु वहीं चुनें जहाँ अज्ञात बल (जैसे कीलक प्रतिक्रिया या घर्षण) कार्य करते हैं, ताकि उनका बल आघूर्ण शून्य हो जाए।</p>
+    <p>एकसमान गुरुत्वीय क्षेत्र में <strong>गुरुत्व केंद्र (CG)</strong> और द्रव्यमान केंद्र संपाती होते हैं; असमान गुरुत्वीय क्षेत्र में ये भिन्न हो सकते हैं।</p>
+
+    <h4>घूर्णी गति के समीकरण (नियत अक्ष)</h4>
+    <p>जड़त्व आघूर्ण \(I\) वाली किसी नियत अक्ष के परितः घूमते दृढ़ पिंड के लिए:</p>
+    <div class="formula-box">
+      \[ \tau_{\mathrm{ext}} = I \alpha, \qquad K_{\mathrm{rot}} = \frac{1}{2} I \omega^2, \qquad W = \int \tau\,d\theta, \qquad P = \tau \omega \]
+    </div>
+    <p>नियत कोणीय त्वरण \(\alpha\) के लिए घूर्णी गतिकी के समीकरण रेखीय समीकरणों के समरूप होते हैं:</p>
+    <div class="formula-box">
+      \[ \omega = \omega_0 + \alpha t, \qquad \theta = \omega_0 t + \frac{1}{2}\alpha t^2, \qquad \omega^2 = \omega_0^2 + 2\alpha\theta \]
+    </div>
+
+    <h4>संयुक्त स्थानांतरण एवं घूर्णन: बिना फिसले लुढ़कना (Rolling Without Slipping)</h4>
+    <p>जब कोई सममित गोल पिंड (द्रव्यमान \(M\), त्रिज्या \(R\), केंद्रीय जड़त्व आघूर्ण \(I_{\mathrm{cm}} = \beta M R^2\)) किसी स्थिर सतह पर बिना फिसले लुढ़कता है, तो संपर्क बिंदु का सतह के सापेक्ष तात्क्षणिक वेग शून्य होता है:</p>
+    <div class="formula-box">
+      \[ v_{\mathrm{cm}} = \omega R, \qquad a_{\mathrm{cm}} = \alpha R, \qquad K_{\mathrm{total}} = \frac{1}{2} M v_{\mathrm{cm}}^2 + \frac{1}{2} I_{\mathrm{cm}} \omega^2 = \frac{1}{2} M v_{\mathrm{cm}}^2 (1 + \beta) \]
+    </div>
+    <p>\(\theta\) कोण वाले आनत तल पर, स्थैतिक घर्षण \(f_s\) तल के ऊपर की ओर कार्य करके \(f_s R = I_{\mathrm{cm}}\alpha\) बल आघूर्ण प्रदान करता है और यांत्रिक ऊर्जा की कोई हानि नहीं होती:</p>
+    <div class="formula-box">
+      \[ a_{\mathrm{cm}} = \frac{g\sin\theta}{1 + \beta}, \qquad f_s = \frac{\beta M g \sin\theta}{1 + \beta}, \qquad v_{\mathrm{cm}} = \sqrt{\frac{2gh}{1 + \beta}} \quad (\beta = \frac{I_{\mathrm{cm}}}{MR^2}) \]
+    </div>
+
+    <div class="svg-wrap">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" width="100%" height="auto">
+        <rect x="0" y="0" width="600" height="220" fill="#F8FAFC" rx="6"/>
+        <polygon points="80,190 520,190 520,55" fill="#E2E8F0" stroke="#475569" stroke-width="2"/>
+        <path d="M 140 190 A 60 60 0 0 0 137 172" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+        <text x="155" y="182" fill="#1E293B" font-family="sans-serif" font-size="13" font-weight="bold">θ</text>
+        <circle cx="340" cy="78" r="32" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.5"/>
+        <circle cx="340" cy="78" r="3.5" fill="#1E293B"/>
+        <line x1="340" y1="78" x2="265" y2="101" stroke="#DC2626" stroke-width="2.2"/>
+        <polygon points="265,101 277,102 273,93" fill="#DC2626"/>
+        <text x="235" y="114" fill="#DC2626" font-family="sans-serif" font-size="12" font-weight="bold">Mg sin θ</text>
+        <line x1="340" y1="78" x2="323" y2="24" stroke="#0D9488" stroke-width="2.2"/>
+        <polygon points="323,24 320,35 330,32" fill="#0D9488"/>
+        <text x="336" y="34" fill="#0D9488" font-family="sans-serif" font-size="12" font-weight="bold">N</text>
+        <line x1="349" y1="108" x2="412" y2="89" stroke="#D97706" stroke-width="2.4"/>
+        <polygon points="412,89 400,88 404,97" fill="#D97706"/>
+        <text x="418" y="92" fill="#D97706" font-family="sans-serif" font-size="12" font-weight="bold">f_s</text>
+        <path d="M 322 62 A 22 22 0 0 0 322 94" fill="none" stroke="#2563EB" stroke-width="1.8"/>
+        <polygon points="322,94 316,86 326,85" fill="#2563EB"/>
+        <text x="303" y="75" fill="#2563EB" font-family="sans-serif" font-size="13" font-weight="bold">ω</text>
+        <text x="300" y="20" text-anchor="middle" fill="#0F172A" font-family="sans-serif" font-size="13" font-weight="bold">आनत तल पर बिना फिसले लुढ़कना</text>
+      </svg>
+      <div class="svg-caption">चित्र 4.1: आनत तल पर बिना फिसले लुढ़कते गोल पिंड पर कार्य करने वाले बल।</div>
+    </div>
+
+    <h4>रेखीय तथा घूर्णी गति की तुलना</h4>
+    <table>
+      <thead>
+        <tr>
+          <th>भौतिक राशि / नियम</th>
+          <th>रेखीय गति</th>
+          <th>घूर्णी गति (नियत अक्ष)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>विस्थापन</td>
+          <td>\(x\) (या \(\Delta\vec{r}\))</td>
+          <td>\(\theta\)</td>
+        </tr>
+        <tr>
+          <td>वेग</td>
+          <td>\(v = dx/dt\)</td>
+          <td>\(\omega = d\theta/dt\)</td>
+        </tr>
+        <tr>
+          <td>त्वरण</td>
+          <td>\(a = dv/dt\)</td>
+          <td>\(\alpha = d\omega/dt\)</td>
+        </tr>
+        <tr>
+          <td>जड़त्व</td>
+          <td>द्रव्यमान \(M\)</td>
+          <td>जड़त्व आघूर्ण \(I\)</td>
+        </tr>
+        <tr>
+          <td>परिवर्तन का कारण</td>
+          <td>बल \(F\)</td>
+          <td>बल आघूर्ण \(\tau\)</td>
+        </tr>
+        <tr>
+          <td>न्यूटन का द्वितीय नियम</td>
+          <td>\(F = Ma = dp/dt\)</td>
+          <td>\(\tau = I\alpha = dL/dt\)</td>
+        </tr>
+        <tr>
+          <td>संवेग</td>
+          <td>रेखीय \(p = Mv\)</td>
+          <td>कोणीय \(L = I\omega\)</td>
+        </tr>
+        <tr>
+          <td>गतिज ऊर्जा</td>
+          <td>\(K = \frac{1}{2}Mv^2\)</td>
+          <td>\(K_{\mathrm{rot}} = \frac{1}{2}I\omega^2\)</td>
+        </tr>
+        <tr>
+          <td>कार्य एवं शक्ति</td>
+          <td>\(W = \int F\,dx\), \(P = Fv\)</td>
+          <td>\(W = \int \tau\,d\theta\), \(P = \tau\omega\)</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- WORKED EXAMPLE 6: ENGLISH -->
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex-eq-ladder" data-tutorial-language="english">
+    <span class="lang-badge lang-en">English</span>
+    <h4>Worked Example 6: Static Equilibrium of a Hinged Beam</h4>
+    <p><strong>Problem:</strong> A uniform horizontal beam of mass \(M = 20\,\mathrm{kg}\) and length \(L = 4\,\mathrm{m}\) is hinged to a vertical wall at end \(A\) and supported at end \(B\) by a light cable attached to the wall above \(A\), making an angle of \(30^\circ\) with the beam. A block of mass \(m = 10\,\mathrm{kg}\) is suspended at a distance \(3\,\mathrm{m}\) from \(A\). Find the tension \(T\) in the cable (take \(g = 10\,\mathrm{m/s^2}\)).</p>
+    <p><strong>Solution:</strong> Take torques about the hinge \(A\) so that the unknown horizontal and vertical hinge reactions pass through \(A\) and produce zero torque.</p>
+    <ul>
+      <li>Clockwise torque due to the beam's weight at its midpoint (\(L/2 = 2\,\mathrm{m}\)):
+        \[ \tau_{\mathrm{beam}} = M g \left(\frac{L}{2}\right) = (20)(10)(2) = 400\,\mathrm{N\cdot m} \]
+      </li>
+      <li>Clockwise torque due to the suspended block at \(x = 3\,\mathrm{m}\):
+        \[ \tau_{\mathrm{block}} = m g x = (10)(10)(3) = 300\,\mathrm{N\cdot m} \]
+      </li>
+      <li>Counterclockwise torque due to the vertical component of tension \(T\sin 30^\circ\) at \(B\) (\(x = 4\,\mathrm{m}\)):
+        \[ \tau_T = (T \sin 30^\circ) L = T (0.5)(4) = 2T\,\mathrm{N\cdot m} \]
+      </li>
+      <li>Setting \(\sum \tau_A = 0\):
+        \[ 2T = 400 + 300 = 700 \implies T = 350\,\mathrm{N} \]
+      </li>
+    </ul>
+    <p><strong>Answer:</strong> The tension in the cable is \(350\,\mathrm{N}\).</p>
+  </article>
+
+  <!-- WORKED EXAMPLE 6: HINDI -->
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex-eq-ladder" data-tutorial-language="hindi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <h4>हल किया गया उदाहरण 6: कीलकित धरन (बीम) का स्थैतिक संतुलन</h4>
+    <p><strong>प्रश्न:</strong> \(M = 20\,\mathrm{kg}\) द्रव्यमान और \(L = 4\,\mathrm{m}\) लंबाई कीलंबाई की एक एकसमान क्षैतिज धरन (बीम) सिरे \(A\) पर एक ऊर्ध्वाधर दीवार से कीलकित है और सिरे \(B\) पर \(A\) के ऊपर दीवार से बंधी एक हल्की केबल द्वारा टिकी है, जो धरन के साथ \(30^\circ\) का कोण बनाती है। \(A\) से \(3\,\mathrm{m}\) की दूरी पर \(m = 10\,\mathrm{kg}\) द्रव्यमान का एक गुटका लटकाया गया है। केबल में तनाव \(T\) ज्ञात कीजिए (\(g = 10\,\mathrm{m/s^2}\) लें)।</p>
+    <p><strong>हल:</strong> कीलक \(A\) के परितः बल आघूर्ण लें ताकि अज्ञात क्षैतिज व ऊर्ध्वाधर कीलक प्रतिक्रियाएँ \(A\) से गुजरें और शून्य बल आघूर्ण दें।</p>
+    <ul>
+      <li>धरन के मध्य बिंदु (\(L/2 = 2\,\mathrm{m}\)) पर भार के कारण दक्षिणावर्त बल आघूर्ण:
+        \[ \tau_{\mathrm{beam}} = M g \left(\frac{L}{2}\right) = (20)(10)(2) = 400\,\mathrm{N\cdot m} \]
+      </li>
+      <li>\(x = 3\,\mathrm{m}\) पर लटके गुटके के कारण दक्षिणावर्त बल आघूर्ण:
+        \[ \tau_{\mathrm{block}} = m g x = (10)(10)(3) = 300\,\mathrm{N\cdot m} \]
+      </li>
+      <li>\(B\) (\(x = 4\,\mathrm{m}\)) पर तनाव के ऊर्ध्वाधर घटक \(T\sin 30^\circ\) के कारण वामावर्त बल आघूर्ण:
+        \[ \tau_T = (T \sin 30^\circ) L = T (0.5)(4) = 2T\,\mathrm{N\cdot m} \]
+      </li>
+      <li>\(\sum \tau_A = 0\) रखने पर:
+        \[ 2T = 400 + 300 = 700 \implies T = 350\,\mathrm{N} \]
+      </li>
+    </ul>
+    <p><strong>उत्तर:</strong> केबल में तनाव \(350\,\mathrm{N}\) है।</p>
+  </article>
+
+  <!-- WORKED EXAMPLE 7: ENGLISH -->
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex-rolling-incline" data-tutorial-language="english">
+    <span class="lang-badge lang-en">English</span>
+    <h4>Worked Example 7: Acceleration and Required Friction for Pure Rolling on an Incline</h4>
+    <p><strong>Problem:</strong> A uniform solid cylinder of mass \(M = 3\,\mathrm{kg}\) and radius \(R = 0.2\,\mathrm{m}\) is released from rest on an inclined plane of angle \(\theta = 30^\circ\). Assuming it rolls without slipping, find the linear acceleration of its centre of mass and the static friction force acting on it (take \(g = 10\,\mathrm{m/s^2}\)).</p>
+    <p><strong>Solution:</strong> For a solid cylinder, \(I_{\mathrm{cm}} = \frac{1}{2}MR^2\), so \(\beta = \frac{I_{\mathrm{cm}}}{MR^2} = \frac{1}{2}\).</p>
+    <div class="formula-box">
+      \[ a_{\mathrm{cm}} = \frac{g\sin 30^\circ}{1 + \beta} = \frac{10 \times 0.5}{1 + 0.5} = \frac{5}{1.5} = \frac{10}{3}\,\mathrm{m/s^2} \approx 3.33\,\mathrm{m/s^2} \]
+    </div>
+    <p>The static friction force \(f_s\) provides the angular acceleration \(\alpha = a_{\mathrm{cm}}/R\):</p>
+    <div class="formula-box">
+      \[ f_s = \frac{\beta M g \sin 30^\circ}{1 + \beta} = \frac{0.5 \times 3 \times 10 \times 0.5}{1.5} = 5\,\mathrm{N} \]
+    </div>
+    <p><strong>Answer:</strong> \(a_{\mathrm{cm}} = \dfrac{10}{3}\,\mathrm{m/s^2} \approx 3.33\,\mathrm{m/s^2}\), and \(f_s = 5\,\mathrm{N}\) directed up the incline.</p>
+  </article>
+
+  <!-- WORKED EXAMPLE 7: HINDI -->
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex-rolling-incline" data-tutorial-language="hindi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <h4>हल किया गया उदाहरण 7: आनत तल पर शुद्ध लोटनिक गति के लिए त्वरण तथा घर्षण बल</h4>
+    <p><strong>प्रश्न:</strong> \(M = 3\,\mathrm{kg}\) द्रव्यमान और \(R = 0.2\,\mathrm{m}\) त्रिज्या का एक एकसमान ठोस बेलन \(\theta = 30^\circ\) झुकाव वाले आनत तल पर विरामावस्था से छोड़ा जाता है। यदि वह बिना फिसले लुढ़कता है, तो इसके द्रव्यमान केंद्र का रेखीय त्वरण तथा इस पर लगने वाला स्थैतिक घर्षण बल ज्ञात कीजिए (\(g = 10\,\mathrm{m/s^2}\) लें)।</p>
+    <p><strong>हल:</strong> ठोस बेलन के लिए \(I_{\mathrm{cm}} = \frac{1}{2}MR^2\) होता है, अतः \(\beta = \frac{I_{\mathrm{cm}}}{MR^2} = \frac{1}{2}\) है।</p>
+    <div class="formula-box">
+      \[ a_{\mathrm{cm}} = \frac{g\sin 30^\circ}{1 + \beta} = \frac{10 \times 0.5}{1 + 0.5} = \frac{5}{1.5} = \frac{10}{3}\,\mathrm{m/s^2} \approx 3.33\,\mathrm{m/s^2} \]
+    </div>
+    <p>स्थैतिक घर्षण बल \(f_s\) कोणीय त्वरण \(\alpha = a_{\mathrm{cm}}/R\) प्रदान करता है:</p>
+    <div class="formula-box">
+      \[ f_s = \frac{\beta M g \sin 30^\circ}{1 + \beta} = \frac{0.5 \times 3 \times 10 \times 0.5}{1.5} = 5\,\mathrm{N} \]
+    </div>
+    <p><strong>उत्तर:</strong> \(a_{\mathrm{cm}} = \dfrac{10}{3}\,\mathrm{m/s^2} \approx 3.33\,\mathrm{m/s^2}\), तथा तल के ऊपर की ओर \(f_s = 5\,\mathrm{N}\)।</p>
+  </article>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 5: JEE MAIN PRACTICE QUESTIONS                                -->
+  <!-- ===================================================================== -->
+  <h2>Section 5: Practice Questions (JEE Main Standard) &nbsp;|&nbsp; भाग 5: अभ्यास प्रश्न (JEE Main स्तर)</h2>
+
+  <!-- Q1: ENGLISH -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English</span> <span class="tag-diff">Easy | Single-Correct MCQ</span>
+    <p><strong>Question 1:</strong> Two particles of masses \(2\,\mathrm{kg}\) and \(6\,\mathrm{kg}\) are placed along the \(x\)-axis at \(x_1 = 1\,\mathrm{m}\) and \(x_2 = 5\,\mathrm{m}\), respectively. What is the \(x\)-coordinate of their centre of mass?</p>
+    <ul class="options-list">
+      <li>(A) \(2\,\mathrm{m}\)</li>
+      <li>(B) \(3\,\mathrm{m}\)</li>
+      <li>(C) \(4\,\mathrm{m}\)</li>
+      <li>(D) \(4.5\,\mathrm{m}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(4\,\mathrm{m}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Using the two-particle COM formula:
+      \[ x_{\mathrm{cm}} = \frac{m_1 x_1 + m_2 x_2}{m_1 + m_2} = \frac{2(1) + 6(5)}{2 + 6} = \frac{32}{8} = 4\,\mathrm{m} \]
+    </div>
+  </article>
+
+  <!-- Q1: HINDI -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span> <span class="tag-diff">सरल | एकल-विकल्प MCQ</span>
+    <p><strong>प्रश्न 1:</strong> \(2\,\mathrm{kg}\) तथा \(6\,\mathrm{kg}\) द्रव्यमान के दो कण \(x\)-अक्ष के अनुदिश क्रमशः \(x_1 = 1\,\mathrm{m}\) तथा \(x_2 = 5\,\mathrm{m}\) पर रखे हैं। उनके द्रव्यमान केंद्र का \(x\)-निर्देशांक क्या है?</p>
+    <ul class="options-list">
+      <li>(A) \(2\,\mathrm{m}\)</li>
+      <li>(B) \(3\,\mathrm{m}\)</li>
+      <li>(C) \(4\,\mathrm{m}\)</li>
+      <li>(D) \(4.5\,\mathrm{m}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (C) \(4\,\mathrm{m}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> द्वि-कण द्रव्यमान केंद्र सूत्र से:
+      \[ x_{\mathrm{cm}} = \frac{m_1 x_1 + m_2 x_2}{m_1 + m_2} = \frac{2(1) + 6(5)}{2 + 6} = \frac{32}{8} = 4\,\mathrm{m} \]
+    </div>
+  </article>
+
+  <!-- Q2: ENGLISH -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English</span> <span class="tag-diff">Medium | Single-Correct MCQ</span>
+    <p><strong>Question 2:</strong> A uniform square plate of side \(12\,\mathrm{cm}\) has a smaller square of side \(6\,\mathrm{cm}\) cut out from one of its corners. Find the distance of the centre of mass of the remaining plate from the centre of the original square plate.</p>
+    <ul class="options-list">
+      <li>(A) \(1\,\mathrm{cm}\)</li>
+      <li>(B) \(\sqrt{2}\,\mathrm{cm}\)</li>
+      <li>(C) \(2\,\mathrm{cm}\)</li>
+      <li>(D) \(2\sqrt{2}\,\mathrm{cm}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\sqrt{2}\,\mathrm{cm}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Place the origin at the centre of the original square plate (\(-6 \le x \le 6\), \(-6 \le y \le 6\)). The complete plate has area \(A_1 = 144\,\mathrm{cm^2}\) with COM at \((0, 0)\). Let the removed corner square occupy \(0 \le x \le 6\), \(0 \le y \le 6\); its effective area is \(A_2 = -36\,\mathrm{cm^2}\) with COM at \((3\,\mathrm{cm}, 3\,\mathrm{cm})\).
+      \[ x_{\mathrm{cm}} = \frac{144(0) - 36(3)}{144 - 36} = \frac{-108}{108} = -1\,\mathrm{cm}, \qquad y_{\mathrm{cm}} = -1\,\mathrm{cm} \]
+      Distance from origin: \(d = \sqrt{(-1)^2 + (-1)^2} = \sqrt{2}\,\mathrm{cm}\).
+    </div>
+  </article>
+
+  <!-- Q2: HINDI -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span> <span class="tag-diff">मध्यम | एकल-विकल्प MCQ</span>
+    <p><strong>प्रश्न 2:</strong> \(12\,\mathrm{cm}\) भुजा वाली एक एकसमान वर्गाकार पट्टिका के एक कोने से \(6\,\mathrm{cm}\) भुजा वाला एक छोटा वर्ग काटकर निकाल दिया जाता है। शेष पट्टिका के द्रव्यमान केंद्र की मूल वर्गाकार पट्टिका के केंद्र से दूरी ज्ञात कीजिए।</p>
+    <ul class="options-list">
+      <li>(A) \(1\,\mathrm{cm}\)</li>
+      <li>(B) \(\sqrt{2}\,\mathrm{cm}\)</li>
+      <li>(C) \(2\,\mathrm{cm}\)</li>
+      <li>(D) \(2\sqrt{2}\,\mathrm{cm}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(\sqrt{2}\,\mathrm{cm}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> मूल वर्गाकार पट्टिका के केंद्र को मूल बिंदु मानें (\(-6 \le x \le 6\), \(-6 \le y \le 6\))। पूर्ण पट्टिका का क्षेत्रफल \(A_1 = 144\,\mathrm{cm^2}\) तथा COM \((0, 0)\) पर है। माना निकाला गया कोने का वर्ग \(0 \le x \le 6\), \(0 \le y \le 6\) में है; इसका प्रभावी क्षेत्रफल \(A_2 = -36\,\mathrm{cm^2}\) तथा COM \((3\,\mathrm{cm}, 3\,\mathrm{cm})\) पर है।
+      \[ x_{\mathrm{cm}} = \frac{144(0) - 36(3)}{144 - 36} = \frac{-108}{108} = -1\,\mathrm{cm}, \qquad y_{\mathrm{cm}} = -1\,\mathrm{cm} \]
+      मूल बिंदु से दूरी: \(d = \sqrt{(-1)^2 + (-1)^2} = \sqrt{2}\,\mathrm{cm}\)।
+    </div>
+  </article>
+
+  <!-- Q3: ENGLISH -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English</span> <span class="tag-diff">Medium | Single-Correct MCQ</span>
+    <p><strong>Question 3:</strong> Two isolated bodies of masses \(4\,\mathrm{kg}\) and \(8\,\mathrm{kg}\), initially at rest and separated by \(9\,\mathrm{m}\), move toward each other under their mutual gravitational attraction. How far does the \(4\,\mathrm{kg}\) body travel before they collide?</p>
+    <ul class="options-list">
+      <li>(A) \(3\,\mathrm{m}\)</li>
+      <li>(B) \(4.5\,\mathrm{m}\)</li>
+      <li>(C) \(6\,\mathrm{m}\)</li>
+      <li>(D) \(7.5\,\mathrm{m}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(6\,\mathrm{m}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Because no external force acts on the two-body system and it starts from rest, the centre of mass remains stationary. Hence, the two bodies collide at the COM:
+      \[ d_1 = \frac{m_2}{m_1 + m_2} d = \frac{8}{4 + 8} \times 9 = \frac{72}{12} = 6\,\mathrm{m} \]
+    </div>
+  </article>
+
+  <!-- Q3: HINDI -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span> <span class="tag-diff">मध्यम | एकल-विकल्प MCQ</span>
+    <p><strong>प्रश्न 3:</strong> \(4\,\mathrm{kg}\) तथा \(8\,\mathrm{kg}\) द्रव्यमान के दो विलगित पिंड, जो प्रारंभ में विरामावस्था में हैं और \(9\,\mathrm{m}\) की दूरी पर स्थित हैं, अपने पारस्परिक गुरुत्वाकर्षण बल के कारण एक-दूसरे की ओर गति करते हैं। टकराने से पहले \(4\,\mathrm{kg}\) का पिंड कितनी दूरी तय करेगा?</p>
+    <ul class="options-list">
+      <li>(A) \(3\,\mathrm{m}\)</li>
+      <li>(B) \(4.5\,\mathrm{m}\)</li>
+      <li>(C) \(6\,\mathrm{m}\)</li>
+      <li>(D) \(7.5\,\mathrm{m}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (C) \(6\,\mathrm{m}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> चूँकि द्वि-पिंड निकाय पर कोई बाह्य बल नहीं है और यह विरामावस्था से प्रारंभ होता है, अतः द्रव्यमान केंद्र स्थिर रहता है। इसलिए दोनों पिंड द्रव्यमान केंद्र पर टकराएँगे:
+      \[ d_1 = \frac{m_2}{m_1 + m_2} d = \frac{8}{4 + 8} \times 9 = \frac{72}{12} = 6\,\mathrm{m} \]
+    </div>
+  </article>
+
+  <!-- Q4: ENGLISH -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="2,4">
+    <span class="lang-badge lang-en">English</span> <span class="tag-diff">Easy | Single-Correct MCQ</span>
+    <p><strong>Question 4:</strong> A flywheel starts from rest and rotates about a fixed axis with constant angular acceleration \(\alpha = 4\,\mathrm{rad/s^2}\). What is its angular displacement in the first \(5\,\mathrm{s}\)?</p>
+    <ul class="options-list">
+      <li>(A) \(20\,\mathrm{rad}\)</li>
+      <li>(B) \(40\,\mathrm{rad}\)</li>
+      <li>(C) \(50\,\mathrm{rad}\)</li>
+      <li>(D) \(100\,\mathrm{rad}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(50\,\mathrm{rad}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Using \(\theta = \omega_0 t + \frac{1}{2}\alpha t^2\) with \(\omega_0 = 0\):
+      \[ \theta = 0 + \frac{1}{2}(4)(5^2) = 2 \times 25 = 50\,\mathrm{rad} \]
+    </div>
+  </article>
+
+  <!-- Q4: HINDI -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="hindi" data-syllabus-items="2,4">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span> <span class="tag-diff">सरल | एकल-विकल्प MCQ</span>
+    <p><strong>प्रश्न 4:</strong> एक गतिपालक चक्र (flywheel) विरामावस्था से प्रारंभ होकर एक नियत अक्ष के परितः \(\alpha = 4\,\mathrm{rad/s^2}\) के नियत कोणीय त्वरण से घूमता है। पहले \(5\,\mathrm{s}\) में इसका कोणीय विस्थापन क्या होगा?</p>
+    <ul class="options-list">
+      <li>(A) \(20\,\mathrm{rad}\)</li>
+      <li>(B) \(40\,\mathrm{rad}\)</li>
+      <li>(C) \(50\,\mathrm{rad}\)</li>
+      <li>(D) \(100\,\mathrm{rad}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (C) \(50\,\mathrm{rad}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> \(\omega_0 = 0\) के साथ \(\theta = \omega_0 t + \frac{1}{2}\alpha t^2\) का उपयोग करने पर:
+      \[ \theta = 0 + \frac{1}{2}(4)(5^2) = 2 \times 25 = 50\,\mathrm{rad} \]
+    </div>
+  </article>
+
+  <!-- Q5: ENGLISH -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge lang-en">English</span> <span class="tag-diff">Medium | Single-Correct MCQ</span>
+    <p><strong>Question 5:</strong> A force \(\vec{F} = (4\hat{i} + 2\hat{j})\,\mathrm{N}\) acts on a particle at position vector \(\vec{r} = (2\hat{i} - 3\hat{j})\,\mathrm{m}\) from the origin. What is the torque about the origin?</p>
+    <ul class="options-list">
+      <li>(A) \(8\hat{k}\,\mathrm{N\cdot m}\)</li>
+      <li>(B) \(-8\hat{k}\,\mathrm{N\cdot m}\)</li>
+      <li>(C) \(16\hat{k}\,\mathrm{N\cdot m}\)</li>
+      <li>(D) \(-16\hat{k}\,\mathrm{N\cdot m}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(16\hat{k}\,\mathrm{N\cdot m}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong>
+      \[ \vec{\tau} = \vec{r} \times \vec{F} = (2\hat{i} - 3\hat{j}) \times (4\hat{i} + 2\hat{j}) = \left[2(2) - (-3)(4)\right]\hat{k} = (4 + 12)\hat{k} = 16\hat{k}\,\mathrm{N\cdot m} \]
+    </div>
+  </article>
+
+  <!-- Q5: HINDI -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="hindi" data-syllabus-items="2">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span> <span class="tag-diff">मध्यम | एकल-विकल्प MCQ</span>
+    <p><strong>प्रश्न 5:</strong> मूल बिंदु से स्थिति सदिश \(\vec{r} = (2\hat{i} - 3\hat{j})\,\mathrm{m}\) पर स्थित एक कण पर बल \(\vec{F} = (4\hat{i} + 2\hat{j})\,\mathrm{N}\) कार्य करता है। मूल बिंदु के परितः बल आघूर्ण क्या है?</p>
+    <ul class="options-list">
+      <li>(A) \(8\hat{k}\,\mathrm{N\cdot m}\)</li>
+      <li>(B) \(-8\hat{k}\,\mathrm{N\cdot m}\)</li>
+      <li>(C) \(16\hat{k}\,\mathrm{N\cdot m}\)</li>
+      <li>(D) \(-16\hat{k}\,\mathrm{N\cdot m}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (C) \(16\hat{k}\,\mathrm{N\cdot m}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong>
+      \[ \vec{\tau} = \vec{r} \times \vec{F} = (2\hat{i} - 3\hat{j}) \times (4\\hat{i} + 2\hat{j}) = \left[2(2) - (-3)(4)\right]\hat{k} = (4 + 12)\hat{k} = 16\hat{k}\,\mathrm{N\cdot m} \]
+    </div>
+  </article>
+
+  <!-- Q6: ENGLISH -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge lang-en">English</span> <span class="tag-diff">Medium | Single-Correct MCQ</span>
+    <p><strong>Question 6:</strong> A particle of mass \(2\,\mathrm{kg}\) moves with constant velocity \(\vec{v} = 5\hat{i}\,\mathrm{m/s}\) along the line \(y = 4\,\mathrm{m}\) in the \(xy\)-plane. What is the magnitude of its angular momentum about the origin?</p>
+    <ul class="options-list">
+      <li>(A) \(0\,\mathrm{kg\cdot m^2/s}\)</li>
+      <li>(B) \(10\,\mathrm{kg\cdot m^2/s}\)</li>
+      <li>(C) \(20\,\mathrm{kg\cdot m^2/s}\)</li>
+      <li>(D) \(40\,\mathrm{kg\cdot m^2/s}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (D) \(40\,\mathrm{kg\cdot m^2/s}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> The perpendicular distance from the origin to the line of motion \(y = 4\,\mathrm{m}\) is \(r_{\perp} = 4\,\mathrm{m}\). Thus:
+      \[ |\vec{L}| = m v r_{\perp} = 2 \times 5 \times 4 = 40\,\mathrm{kg\cdot m^2/s} \]
+    </div>
+  </article>
+
+  <!-- Q6: HINDI -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="hindi" data-syllabus-items="2">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span> <span class="tag-diff">मध्यम | एकल-विकल्प MCQ</span>
+    <p><strong>प्रश्न 6:</strong> \(2\,\mathrm{kg}\) द्रव्यमान का एक कण \(xy\)-तल में \(y = 4\,\mathrm{m}\) रेखा के अनुदिश नियत वेग \(\vec{v} = 5\hat{i}\,\mathrm{m/s}\) से गति करता है। मूल बिंदु के परितः इसके कोणीय संवेग का परिमाण क्या है?</p>
+    <ul class="options-list">
+      <li>(A) \(0\,\mathrm{kg\cdot m^2/s}\)</li>
+      <li>(B) \(10\,\mathrm{kg\cdot m^2/s}\)</li>
+      <li>(C) \(20\,\mathrm{kg\cdot m^2/s}\)</li>
+      <li>(D) \(40\,\mathrm{kg\cdot m^2/s}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (D) \(40\,\mathrm{kg\cdot m^2/s}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> मूल बिंदु से गति की रेखा \(y = 4\,\mathrm{m}\) की लंबवत दूरी \(r_{\perp} = 4\,\mathrm{m}\) है। अतः:
+      \[ |\vec{L}| = m v r_{\perp} = 2 \times 5 \times 4 = 40\,\mathrm{kg\cdot m^2/s} \]
+    </div>
+  </article>
+
+  <!-- Q7: ENGLISH -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge lang-en">English</span> <span class="tag-diff">Medium | Numerical Answer</span>
+    <p><strong>Question 7:</strong> A horizontal circular turntable of moment of inertia \(I_0 = 6\,\mathrm{kg\cdot m^2}\) rotates freely without friction about a vertical axis through its centre at \(\omega_1 = 10\,\mathrm{rad/s}\). A small block of mass \(m = 2\,\mathrm{kg}\) is dropped gently onto the turntable at a distance \(r = 1\,\mathrm{m}\) from the axis and sticks to it. Find the final angular velocity \(\omega_2\) (in \(\mathrm{rad/s}\)) of the system. (Round to one decimal place if needed.)</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(7.5\,\mathrm{rad/s}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> No external torque acts about the vertical axis of rotation, so angular momentum is conserved:
+      \[ I_1 \omega_1 = I_2 \omega_2 \]
+      Here \(I_1 = 6\,\mathrm{kg\cdot m^2}\) and \(I_2 = I_0 + m r^2 = 6 + 2(1)^2 = 8\,\mathrm{kg\cdot m^2}\). Therefore:
+      \[ 6 \times 10 = 8 \omega_2 \implies \omega_2 = \frac{60}{8} = 7.5\,\mathrm{rad/s} \]
+    </div>
+  </article>
+
+  <!-- Q7: HINDI -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="hindi" data-syllabus-items="2">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span> <span class="tag-diff">मध्यम | संख्यात्मक उत्तर</span>
+    <p><strong>प्रश्न 7:</strong> \(I_0 = 6\,\mathrm{kg\cdot m^2}\) जड़त्व आघूर्ण वाली एक क्षैतिज वृत्ताकार घूमती मेज (turntable) अपने केंद्र से गुजरने वाली ऊर्ध्वाधर अक्ष के परितः बिना घर्षण के \(\omega_1 = 10\,\mathrm{rad/s}\) से घूम रही है। \(m = 2\,\mathrm{kg}\) द्रव्यमान का एक छोटा गुटका अक्ष से \(r = 1\,\mathrm{m}\) दूरी पर मेज पर धीरे से गिराया जाता है और उससे चिपक जाता है। निकाय का अंतिम कोणीय वेग \(\omega_2\) (\(\mathrm{rad/s}\) में) ज्ञात कीजिए। (आवश्यक होने पर एक दशमलव स्थान तक पूर्णांकित करें।)</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: \(7.5\,\mathrm{rad/s}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> घूर्णन की ऊर्ध्वाधर अक्ष के परितः कोई बाह्य बल आघूर्ण नहीं है, अतः कोणीय संवेग संरक्षित रहता है:
+      \[ I_1 \omega_1 = I_2 \omega_2 \]
+      यहाँ \(I_1 = 6\,\mathrm{kg\cdot m^2}\) तथा \(I_2 = I_0 + m r^2 = 6 + 2(1)^2 = 8\,\mathrm{kg\cdot m^2}\) है। अतः:
+      \[ 6 \times 10 = 8 \omega_2 \implies \omega_2 = \frac{60}{8} = 7.5\,\mathrm{rad/s} \]
+    </div>
+  </article>
+
+  <!-- Q8: ENGLISH -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-badge lang-en">English</span> <span class="tag-diff">Easy | Single-Correct MCQ</span>
+    <p><strong>Question 8:</strong> What is the ratio of the radius of gyration of a uniform solid sphere of radius \(R\) about its diameter to that of a uniform thin circular ring of the same radius \(R\) about an axis passing through its centre and perpendicular to its plane?</p>
+    <ul class="options-list">
+      <li>(A) \(\sqrt{2/5}\)</li>
+      <li>(B) \(2/5\)</li>
+      <li>(C) \(\sqrt{2/3}\)</li>
+      <li>(D) \(1/\sqrt{2}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(\sqrt{2/5}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> For a solid sphere about a diameter, \(I_1 = \frac{2}{5}MR^2 \implies k_1 = \sqrt{2/5}\,R\). For a circular ring about its central perpendicular axis, \(I_2 = MR^2 \implies k_2 = R\). Thus, \(k_1 / k_2 = \sqrt{2/5}\).
+    </div>
+  </article>
+
+  <!-- Q8: HINDI -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="hindi" data-syllabus-items="3">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span> <span class="tag-diff">सरल | एकल-विकल्प MCQ</span>
+    <p><strong>प्रश्न 8:</strong> \(R\) त्रिज्या के एक एकसमान ठोस गोले की अपने व्यास के परितः घूर्णन त्रिज्या तथा उसी त्रिज्या \(R\) के एक एकसमान पतले वृत्ताकार वलय की अपने केंद्र से गुजरने वाली व तल के लंबवत अक्ष के परितः घूर्णन त्रिज्या का अनुपात क्या है?</p>
+    <ul class="options-list">
+      <li>(A) \(\sqrt{2/5}\)</li>
+      <li>(B) \(2/5\)</li>
+      <li>(C) \(\sqrt{2/3}\)</li>
+      <li>(D) \(1/\sqrt{2}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A) \(\sqrt{2/5}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> व्यास के परितः ठोस गोले के लिए \(I_1 = \frac{2}{5}MR^2 \implies k_1 = \sqrt{2/5}\,R\)। केंद्रीय लंबवत अक्ष के परितः वृत्ताकार वलय के लिए \(I_2 = MR^2 \implies k_2 = R\)। अतः \(k_1 / k_2 = \sqrt{2/5}\)।
+    </div>
+  </article>
+
+  <!-- Q9: ENGLISH -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-badge lang-en">English</span> <span class="tag-diff">Medium | Single-Correct MCQ</span>
+    <p><strong>Question 9:</strong> A uniform thin rod of mass \(M\) and length \(L\) has moment of inertia \(I_1\) about an axis perpendicular to the rod and passing through its centre. What is its moment of inertia about a parallel axis passing through a point at distance \(L/4\) from one end?</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{1}{12}ML^2\)</li>
+      <li>(B) \(\frac{7}{48}ML^2\)</li>
+      <li>(C) \(\frac{1}{6}ML^2\)</li>
+      <li>(D) \(\frac{1}{3}ML^2\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\frac{7}{48}ML^2\)</div>
+    <div class="solution-box"data-tutorial-part="solution">
+      <strong>Solution:</strong> The centre of mass is at \(L/2\) from the end. A point at \(L/4\) from one end is at distance \(d = \frac{L}{2} - \frac{L}{4} = \frac{L}{4}\) from the COM. Applying the parallel axes theorem:
+      \[ I = I_{\mathrm{cm}} + M d^2 = \frac{1}{12}ML^2 + M\left(\frac{L}{4}\right)^2 = \left(\frac{1}{12} + \frac{1}{16}\right)ML^2 = \frac{4 + 3}{48}ML^2 = \frac{7}{48}ML^2 \]
+    </div>
+  </article>
+
+  <!-- Q9: HINDI -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="hindi" data-syllabus-items="3">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span> <span class="tag-diff">मध्यम | एकल-विकल्प MCQ</span>
+    <p><strong>प्रश्न 9:</strong> \(M\) द्रव्यमान और \(L\) लंबाई की एक एकसमान पतली छड़ का अपने केंद्र से गुजरने वाली तथा छड़ के लंबवत अक्ष के परितः जड़त्व आघूर्ण \(I_1\) है। एक सिरे से \(L/4\) दूरी पर स्थित बिंदु से गुजरने वाली समानांतर अक्ष के परितः इसका जड़त्व आघूर्ण क्या होगा?</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{1}{12}ML^2\)</li>
+      <li>(B) \(\frac{7}{48}ML^2\)</li>
+      <li>(C) \(\frac{1}{6}ML^2\)</li>
+      <li>(D) \(\frac{1}{3}ML^2\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(\frac{7}{48}ML^2\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> द्रव्यमान केंद्र सिरे से \(L/2\) दूरी पर है। एक सिरे से \(L/4\) दूरी पर स्थित बिंदु की द्रव्यमान केंद्र से दूरी \(d = \frac{L}{2} - \frac{L}{4} = \frac{L}{4}\) है। समानांतर अक्ष प्रमेय लगाने पर:
+      \[ I = I_{\mathrm{cm}} + M d^2 = \frac{1}{12}ML^2 + M\left(\frac{L}{4}\right)^2 = \left(\frac{1}{12} + \frac{1}{16}\right)ML^2 = \frac{4 + 3}{48}ML^2 = \frac{7}{48}ML^2 \]
+    </div>
+  </article>
+
+  <!-- Q10: ENGLISH -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-badge lang-en">English</span> <span class="tag-diff">Hard | Single-Correct MCQ</span>
+    <p><strong>Question 10:</strong> A uniform square lamina of mass \(M\) and side \(a\) has moment of inertia \(I_0\) about an axis passing through its centre and perpendicular to its plane. What is its moment of inertia about an axis lying in the plane of the lamina and passing through one of its diagonals?</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{1}{6}Ma^2\)</li>
+      <li>(B) \(\frac{1}{12}Ma^2\)</li>
+      <li>(C) \(\frac{1}{3}Ma^2\)</li>
+      <li>(D) \(\frac{1}{24}Ma^2\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\frac{1}{12}Ma^2\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> For a square lamina, \(I_z = I_0 = \frac{1}{12}M(a^2 + a^2) = \frac{1}{6}Ma^2\). The two diagonals of a square are mutually perpendicular axes lying in the plane and intersecting at the centre. By symmetry, the moments of inertia about both diagonals are equal (\(I_{d1} = I_{d2} = I_d\)). Using the perpendicular axes theorem:
+      \[ I_{d1} + I_{d2} = I_z \implies 2I_d = \frac{1}{6}Ma^2 \implies I_d = \frac{1}{12}Ma^2 \]
+    </div>
+  </article>
+
+  <!-- Q10: HINDI -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="hindi" data-syllabus-items="3">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span> <span class="tag-diff">कठिन | एकल-विकल्प MCQ</span>
+    <p><strong>प्रश्न 10:</strong> \(M\) द्रव्यमान और \(a\) भुजा वाले एक एकसमान वर्गाकार पटल का अपने केंद्र से गुजरने वाली तथा तल के लंबवत अक्ष के परितः जड़त्व आघूर्ण \(I_0\) है। पटल के तल में स्थित तथा इसके एक विकर्ण से गुजरने वाली अक्ष के परितः इसका जड़त्व आघूर्ण क्या होगा?</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{1}{6}Ma^2\)</li>
+      <li>(B) \(\frac{1}{12}Ma^2\)</li>
+      <li>(C) \(\frac{1}{3}Ma^2\)</li>
+      <li>(D) \(\frac{1}{24}Ma^2\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(\frac{1}{12}Ma^2\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> वर्गाकार पटल के लिए \(I_z = I_0 = \frac{1}{12}M(a^2 + a^2) = \frac{1}{6}Ma^2\)। वर्ग के दोनों विकर्ण पटल के तल में परस्पर लंबवत अक्ष हैं जो केंद्र पर प्रतिच्छेद करते हैं। सममिति से दोनों विकर्णों के परितः जड़त्व आघूर्ण समान होते हैं (\(I_{d1} = I_{d2} = I_d\))। लंबवत अक्ष प्रमेय से:
+      \[ I_{d1} + I_{d2} = I_z \implies 2I_d = \frac{1}{6}Ma^2 \implies I_d = \frac{1}{12}Ma^2 \]
+    </div>
+  </article>
+
+  <!-- Q11: ENGLISH -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="4">
+    <span class="lang-badge lang-en">English</span> <span class="tag-diff">Medium | Single-Correct MCQ</span>
+    <p><strong>Question 11:</strong> A uniform metre scale (length \(100\,\mathrm{cm}\)) of mass \(200\,\mathrm{g}\) is balanced horizontally on a knife-edge placed at the \(40\,\mathrm{cm}\) mark by suspending a mass \(m\) at the \(10\,\mathrm{cm}\) mark. Find the value of \(m\).</p>
+    <ul class="options-list">
+      <li>(A) \(50\,\mathrm{g}\)</li>
+      <li>(B) \(66.7\,\mathrm{g}\)</li>
+      <li>(C) \(100\,\mathrm{g}\)</li>
+      <li>(D) \(150\,\mathrm{g}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(66.7\,\mathrm{g}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> The weight of the uniform metre scale acts at its midpoint (\(50\,\mathrm{cm}\) mark), which is \(10\,\mathrm{cm}\) to the right of the knife-edge at \(40\,\mathrm{cm}\). The suspended mass \(m\) at \(10\,\mathrm{cm}\) is \(30\,\mathrm{cm}\) to the left of the knife-edge. Balancing torques about the knife-edge:
+      \[ m g (30\,\mathrm{cm}) = (200\,\mathrm{g}) g (10\,\mathrm{cm}) \implies m = \frac{2000}{30} = \frac{200}{3}\,\mathrm{g} \approx 66.7\,\mathrm{g} \]
+    </div>
+  </article>
+
+  <!-- Q11: HINDI -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="hindi" data-syllabus-items="4">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span> <span class="tag-diff">मध्यम | एकल-विकल्प MCQ</span>
+    <p><strong>प्रश्न 11:</strong> \(200\,\mathrm{g}\) द्रव्यमान का एक एकसमान मीटर पैमाना (लंबाई \(100\,\mathrm{cm}\)), \(40\,\mathrm{cm}\) के निशान पर रखे एक क्षुर-धार (knife-edge) पर \(10\,\mathrm{cm}\) के निशान पर एक द्रव्यमान \(m\) लटकाकर क्षैतिज रूप से संतुलित किया जाता है। \(m\) का मान ज्ञात कीजिए।</p>
+    <ul class="options-list">
+      <li>(A) \(50\,\mathrm{g}\)</li>
+      <li>(B) \(66.7\,\mathrm{g}\)</li>
+      <li>(C) \(100\,\mathrm{g}\)</li>
+      <li>(D) \(150\,\mathrm{g}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(66.7\,\mathrm{g}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> एकसमान मीटर पैमाने का भार इसके मध्य बिंदु (\(50\,\mathrm{cm}\) निशान) पर कार्य करता है, जो \(40\,\mathrm{cm}\) पर स्थित क्षुर-धार से \(10\,\mathrm{cm}\) दाईं ओर है। \(10\,\mathrm{cm}\) पर लटका द्रव्यमान \(m\) क्षुर-धार से \(30\,\mathrm{cm}\) बाईं ओर है। क्षुर-धार के परितः बल आघूर्ण संतुलित करने पर:
+      \[ m g (30\,\mathrm{cm}) = (200\,\mathrm{g}) g (10\,\mathrm{cm}) \implies m = \frac{2000}{30} = \frac{200}{3}\,\mathrm{g} \approx 66.7\,\mathrm{g} \]
+    </div>
+  </article>
+
+  <!-- Q12: ENGLISH -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="2,3,4">
+    <span class="lang-badge lang-en">English</span> <span class="tag-diff">Medium | Numerical Answer</span>
+    <p><strong>Question 12:</strong> A uniform solid cylinder of mass \(M = 4\,\mathrm{kg}\) and radius \(R = 0.5\,\mathrm{m}\) is free to rotate about its fixed horizontal axis. A light inextensible string is wound around the cylinder and pulled tangentially with a constant force \(F = 12\,\mathrm{N}\). Find the angular acceleration \(\alpha\) (in \(\mathrm{rad/s^2}\)) of the cylinder.</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(12\,\mathrm{rad/s^2}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Moment of inertia of the solid cylinder about its axis:
+      \[ I = \frac{1}{2}MR^2 = \frac{1}{2}(4)(0.5)^2 = 0.5\,\mathrm{kg\cdot m^2} \]
+      Torque applied by the tangential force:
+      \[ \tau = F R = 12 \times 0.5 = 6\,\mathrm{N\cdot m} \]
+      Using \(\tau = I\alpha\):
+      \[ \alpha = \frac{\tau}{I} = \frac{6}{0.5} = 12\,\mathrm{rad/s^2} \]
+    </div>
+  </article>
+
+  <!-- Q12: HINDI -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="hindi" data-syllabus-items="2,3,4">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span> <span class="tag-diff">मध्यम | संख्यात्मक उत्तर</span>
+    <p><strong>प्रश्न 12:</strong> \(M = 4\,\mathrm{kg}\) द्रव्यमान और \(R = 0.5\,\mathrm{m}\) त्रिज्या का एक एकसमान ठोस बेलन अपनी नियत क्षैतिज अक्ष के परितः घूमने के लिए स्वतंत्र है। बेलन पर एक हल्की अवितान्य डोरी लपेटी गई है और उसे \(F = 12\,\mathrm{N}\) के नियत स्पर्शरेखीय बल से खींचा जाता है। बेलन का कोणीय त्वरण \(\alpha\) (\(\mathrm{rad/s^2}\) में) ज्ञात कीजिए।</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: \(12\,\mathrm{rad/s^2}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> अपनी अक्ष के परितः ठोस बेलन का जड़त्व आघूर्ण:
+      \[ I = \frac{1}{2}MR^2 = \frac{1}{2}(4)(0.5)^2 = 0.5\,\mathrm{kg\cdot m^2} \]
+      स्पर्शरेखीय बल द्वारा लगाया गया बल आघूर्ण:
+      \[ \tau = F R = 12 \times 0.5 = 6\,\mathrm{N\cdot m} \]
+      \(\tau = I\alpha\) का उपयोग करने पर:
+      \[ \alpha = \frac{\tau}{I} = \frac{6}{0.5} = 12\,\mathrm{rad/s^2} \]
+    </div>
+  </article>
+
+  <!-- Q13: ENGLISH -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="3,4">
+    <span class="lang-badge lang-en">English</span> <span class="tag-diff">Medium | Single-Correct MCQ</span>
+    <p><strong>Question 13:</strong> A solid sphere, a solid cylinder, and a thin circular ring—each of the same mass and radius—are released simultaneously from rest at the top of a rough inclined plane. All three roll without slipping. In what order do they reach the bottom?</p>
+    <ul class="options-list">
+      <li>(A) Ring first, then cylinder, then solid sphere</li>
+      <li>(B) Solid sphere first, then cylinder, then ring</li>
+      <li>(C) All reach at the same time</li>
+      <li>(D) Solid cylinder first, then solid sphere, then ring</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) Solid sphere first, then cylinder, then ring</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> The linear acceleration down the incline is \(a_{\mathrm{cm}} = \dfrac{g\sin\theta}{1 + \beta}\), where \(\beta = I_{\mathrm{cm}}/(MR^2)\).
+      For solid sphere: \(\beta = 2/5 = 0.40\); for solid cylinder: \(\beta = 1/2 = 0.50\); for ring: \(\beta = 1.00\).
+      Smaller \(\beta\) gives larger acceleration \(a_{\mathrm{cm}}\) and shorter travel time. Therefore, the solid sphere reaches first, followed by the solid cylinder, and the ring reaches last.
+    </div>
+  </article>
+
+  <!-- Q13: HINDI -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="hindi" data-syllabus-items="3,4">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span> <span class="tag-diff">मध्यम | एकल-विकल्प MCQ</span>
+    <p><strong>प्रश्न 13:</strong> समान द्रव्यमान व समान त्रिज्या वाले एक ठोस गोले, एक ठोस बेलन तथा एक पतले वृत्ताकार वलय को एक खुरदुरे आनत तल के शीर्ष से एक साथ विरामावस्था से छोड़ा जाता है। तीनों बिना फिसले लुढ़कते हैं। वे किस क्रम में तली पर पहुँचेंगे?</p>
+    <ul class="options-list">
+      <li>(A) पहले वलय, फिर बेलन, फिर ठोस गोला</li>
+      <li>(B) पहले ठोस गोला, फिर बेलन, फिर वलय</li>
+      <li>(C) सभी एक ही समय पर पहुँचेंगे</li>
+      <li>(D) पहले ठोस बेलन, फिर ठोस गोला, फिर वलय</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) पहले ठोस गोला, फिर बेलन, फिर वलय</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> आनत तल पर नीचे की ओर रेखीय त्वरण \(a_{\mathrm{cm}} = \dfrac{g\sin\theta}{1 + \beta}\) होता है, जहाँ \(\beta = I_{\mathrm{cm}}/(MR^2)\) है।
+      ठोस गोले के लिए \(\beta = 2/5 = 0.40\); ठोस बेलन के लिए \(\beta = 1/2 = 0.50\); वलय के लिए \(\beta = 1.00\) है।
+      कम \(\beta\) का अर्थ अधिक त्वरण \(a_{\mathrm{cm}}\) और कम समय है। अतः पहले ठोस गोला, फिर ठोस बेलन, और अंत में वलय पहुँचेगा।
+    </div>
+  </article>
+
+  <!-- Q14: ENGLISH -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="3,4">
+    <span class="lang-badge lang-en">English</span> <span class="tag-diff">Hard | Single-Correct MCQ</span>
+    <p><strong>Question 14:</strong> A uniform solid sphere rolls without slipping on a horizontal surface. What fraction of its total kinetic energy is rotational kinetic energy?</p>
+    <ul class="options-list">
+      <li>(A) \(2/5\)</li>
+      <li>(B) \(2/7\)</li>
+      <li>(C) \(5/7\)</li>
+      <li>(D) \(1/3\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(2/7\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> For pure rolling, \(v_{\mathrm{cm}} = \omega R\). For a solid sphere, \(I_{\mathrm{cm}} = \frac{2}{5}MR^2\):
+      \[ K_{\mathrm{rot}} = \frac{1}{2} I_{\mathrm{cm}} \omega^2 = \frac{1}{2} \left(\frac{2}{5}MR^2\right) \left(\frac{v_{\mathrm{cm}}}{R}\right)^2 = \frac{1}{5} M v_{\mathrm{cm}}^2 \]
+      \[ K_{\mathrm{trans}} = \frac{1}{2} M v_{\mathrm{cm}}^2 \implies K_{\mathrm{total}} = \left(\frac{1}{2} + \frac{1}{5}\right) M v_{\mathrm{cm}}^2 = \frac{7}{10} M v_{\mathrm{cm}}^2 \]
+      Fraction:
+      \[ \frac{K_{\mathrm{rot}}}{K_{\mathrm{total}}} = \frac{1/5}{7/10} = \frac{2}{7} \]
+    </div>
+  </article>
+
+  <!-- Q14: HINDI -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="hindi" data-syllabus-items="3,4">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span> <span class="tag-diff">कठिन | एकल-विकल्प MCQ</span>
+    <p><strong>प्रश्न 14:</strong> एक एकसमान ठोस गोला क्षैतिज सतह पर बिना फिसले लुढ़क रहा है। इसकी कुल गतिज ऊर्जा का कितना अंश घूर्णी गतिज ऊर्जा है?</p>
+    <ul class="options-list">
+      <li>(A) \(2/5\)</li>
+      <li>(B) \(2/7\)</li>
+      <li>(C) \(5/7\)</li>
+      <li>(D) \(1/3\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(2/7\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> शुद्ध लोटनिक गति के लिए \(v_{\mathrm{cm}} = \omega R\) है। ठोस गोले के लिए \(I_{\mathrm{cm}} = \frac{2}{5}MR^2\):
+      \[ K_{\mathrm{rot}} = \frac{1}{2} I_{\mathrm{cm}} \omega^2 = \frac{1}{2} \left(\frac{2}{5}MR^2\right) \left(\frac{v_{\mathrm{cm}}}{R}\right)^2 = \frac{1}{5} M v_{\mathrm{cm}}^2 \]
+      \[ K_{\mathrm{trans}} = \frac{1}{2} M v_{\mathrm{cm}}^2 \implies K_{\mathrm{total}} = \left(\frac{1}{2} + \frac{1}{5}\right) M v_{\mathrm{cm}}^2 = \frac{7}{10} M v_{\mathrm{cm}}^2 \]
+      अंश:
+      \[ \frac{K_{\mathrm{rot}}}{K_{\mathrm{total}}} = \frac{1/5}{7/10} = \frac{2}{7} \]
+    </div>
+  </article>
+
+  <!-- Q15: ENGLISH -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="2,3,4">
+    <span class="lang-badge lang-en">English</span> <span class="tag-diff">Hard | Numerical Answer</span>
+    <p><strong>Question 15:</strong> A uniform rod of mass \(M = 2\,\mathrm{kg}\) and length \(L =3\,\mathrm{m}\) is hinged at one end and held horizontally at rest. It is then released from rest. Find the magnitude of its initial angular acceleration \(\alpha\) (in \(\mathrm{rad/s^2}\)) immediately after release (take \(g = 10\,\mathrm{m/s^2}\)).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(5\,\mathrm{rad/s^2}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Moment of inertia of the uniform rod about the hinge at one end:
+      \[ I = \frac{1}{3} M L^2 = \frac{1}{3}(2)(3^2) = 6\,\mathrm{kg\cdot m^2} \]
+      Immediately after release, the rod is horizontal, so its weight \(Mg\) acts vertically downward at its centre of mass (distance \(L/2 = 1.5\,\mathrm{m}\) from the hinge). Thus, the initial torque about the hinge is:
+      \[ \tau = M g \left(\frac{L}{2}\right) = (2)(10)(1.5) = 30\,\mathrm{N\cdot m} \]
+      Using \(\tau = I\alpha\):
+      \[ \alpha = \frac{\tau}{I} = \frac{30}{6} = 5\,\mathrm{rad/s^2} \]
+    </div>
+  </article>
+
+  <!-- Q15: HINDI -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="hindi" data-syllabus-items="2,3,4">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span> <span class="tag-diff">कठिन | संख्यात्मक उत्तर</span>
+    <p><strong>प्रश्न 15:</strong> \(M = 2\,\mathrm{kg}\) द्रव्यमान और \(L = 3\,\mathrm{m}\) लंबाई की एक एकसमान छड़ अपने एक सिरे पर कीलकित है और क्षैतिज अवस्था में विराम में पकड़ी गई है। फिर इसे विरामावस्था से छोड़ा जाता है। छोड़ने के तुरंत बाद इसका प्रारंभिक कोणीय त्वरण \(\alpha\) (\(\mathrm{rad/s^2}\) में) ज्ञात कीजिए (\(g = 10\,\mathrm{m/s^2}\) लें)।</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: \(5\,\mathrm{rad/s^2}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> एक सिरे पर स्थित कीलक के परितः एकसमान छड़ का जड़त्व आघूर्ण:
+      \[ I = \frac{1}{3} M L^2 = \frac{1}{3}(2)(3^2) = 6\,\mathrm{kg\cdot m^2} \]
+      छोड़ने के तुरंत बाद छड़ क्षैतिज है, अतः इसका भार \(Mg\) द्रव्यमान केंद्र (कीलक से \(L/2 = 1.5\,\mathrm{m}\) दूरी) पर ऊर्ध्वाधर नीचे की ओर कार्य करता है। इसलिए कीलक के परितः प्रारंभिक बल आघूर्ण:
+      \[ \tau = M g \left(\frac{L}{2}\right) = (2)(10)(1.5) = 30\,\mathrm{N\cdot m} \]
+      \(\tau = I\alpha\) से:
+      \[ \alpha = \frac{\tau}{I} = \frac{30}{6} = 5\,\mathrm{rad/s^2} \]
+    </div>
+  </article>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 6: COMMON PITFALLS & REVISION RECAP                           -->
+  <!-- ===================================================================== -->
+  <h2>Section 6: Common Pitfalls and Concise Revision Recap &nbsp;|&nbsp; भाग 6: सामान्य त्रुटियाँ तथा संक्षिप्त पुनरावृत्ति</h2>
+
+  <!-- RECAP: ENGLISH -->
+  <section class="recap-block" data-tutorial-language="english">
+    <span class="lang-badge lang-en">English</span>
+    <h3>Common Pitfalls to Avoid in JEE Main</h3>
+    <ul>
+      <li><strong>Parallel Axes Theorem Error:</strong> Never apply \(I_2 = I_1 + Md^2\) between two arbitrary parallel axes; one axis <strong>must</strong> pass through the centre of mass.</li>
+      <li><strong>Perpendicular Axes Theorem Scope:</strong> \(I_z = I_x + I_y\) is strictly restricted to flat planar laminae; never use it for 3D bodies like spheres or cylinders.</li>
+      <li><strong>Linear vs. Angular Momentum Conservation:</strong> In hinged-rod collisions, linear momentum is <em>not</em> conserved because of the impulsive hinge reaction, whereas angular momentum <em>about the hinge</em> is conserved.</li>
+      <li><strong>Rolling Friction Direction:</strong> On an incline, static friction acts up the incline for a body rolling down freely, and it does zero work because the contact point is instantaneously at rest.</li>
+      <li><strong>COM vs. Geometric Midpoint:</strong> In composite or cavity problems, use negative mass/area/volume for cavities and check symmetry before integrating.</li>
+    </ul>
+    <h3>Concise Revision Recap</h3>
+    <ul>
+      <li>\(\vec{R}_{\mathrm{cm}} = \frac{\sum m_i \vec{r}_i}{M}\); if \(\sum \vec{F}_{\mathrm{ext}} = \vec{0}\), then \(\vec{a}_{\mathrm{cm}} = \vec{0}\).</li>
+      <li>\(\vec{\tau} = \vec{r} \times \vec{F}\), \(\vec{L} = \vec{r} \times \vec{p}\), \(\vec{\tau}_{\mathrm{ext}} = \frac{d\vec{L}}{dt}\); if \(\vec{\tau}_{\mathrm{ext}} = \vec{0}\), \(\vec{L}\) is constant.</li>
+      <li>\(I = \int r^2 dm = Mk^2\), \(I = I_{\mathrm{cm}} + Md^2\), \(I_z = I_x + I_y\) (planar).</li>
+      <li>Equilibrium: \(\sum \vec{F}_{\mathrm{ext}} = \vec{0}\) and \(\sum \vec{\tau}_{\mathrm{ext}} = \vec{0}\).</li>
+      <li>Pure rolling on incline: \(a_{\mathrm{cm}} = \frac{g\sin\theta}{1 + \beta}\), \(K_{\mathrm{total}} = \frac{1}{2}Mv_{\mathrm{cm}}^2(1 + \beta)\) where \(\beta = \frac{I_{\mathrm{cm}}}{MR^2}\).</li>
+    </ul>
+  </section>
+
+  <!-- RECAP: HINDI -->
+  <section class="recap-block" data-tutorial-language="hindi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <h3>JEE Main में बचने योग्य सामान्य त्रुटियाँ</h3>
+    <ul>
+      <li><strong>समानांतर अक्ष प्रमेय की त्रुटि:</strong> किन्हीं भी दो मनमानी समानांतर अक्षों के बीच \(I_2 = I_1 + Md^2\) न लगाएँ; एक अक्ष का द्रव्यमान केंद्र से गुजरना <strong>अनिवार्य</strong> है।</li>
+      <li><strong>लंबवत अक्ष प्रमेय का क्षेत्र:</strong> \(I_z = I_x + I_y\) केवल समतलीय पटल के लिए मान्य है; इसे गोले या बेलन जैसे 3D पिंडों पर न लगाएँ।</li>
+      <li><strong>रेखीय बनाम कोणीय संवेग संरक्षण:</strong> कीलकित छड़ के संघट्ट में आवेगी कीलक प्रतिक्रिया के कारण रेखीय संवेग संरक्षित <em>नहीं</em> रहता, जबकि <em>कीलक के परितः</em> कोणीय संवेग संरक्षित रहता है।</li>
+      <li><strong>लोटनिक घर्षण की दिशा:</strong> आनत तल पर स्वतंत्र रूप से नीचे लुढ़कते पिंड पर स्थैतिक घर्षण ऊपर की ओर लगता है और यह शून्य कार्य करता है क्योंकि संपर्क बिंदु तात्क्षणिक विराम में होता है।</li>
+      <li><strong>द्रव्यमान केंद्र और कोटर:</strong> कोटर वाले प्रश्नों में निकाले गए भाग के लिए ऋणात्मक द्रव्यमान/क्षेत्रफल/आयतन का उपयोग करें।</li>
+    </ul>
+    <h3>संक्षिप्त पुनरावृत्ति</h3>
+    <ul>
+      <li>\(\vec{R}_{\mathrm{cm}} = \frac{\sum m_i \vec{r}_i}{M}\); यदि \(\sum \vec{F}_{\mathrm{ext}} = \vec{0}\), तो \(\vec{a}_{\mathrm{cm}} = \vec{0}\)।</li>
+      <li>\(\vec{\tau} = \vec{r} \times \vec{F}\), \(\vec{L} = \vec{r} \times \vec{p}\), \(\vec{\tau}_{\mathrm{ext}} = \frac{d\vec{L}}{dt}\); यदि \(\vec{\tau}_{\mathrm{ext}} = \vec{0}\), तो \(\vec{L}\) नियत रहता है।</li>
+      <li>\(I = \int r^2 dm = Mk^2\), \(I = I_{\mathrm{cm}} + Md^2\), \(I_z = I_x + I_y\) (समतलीय)।</li>
+      <li>संतुलन: \(\sum \vec{F}_{\mathrm{ext}} = \vec{0}\) तथा \(\sum \vec{\tau}_{\mathrm{ext}} = \vec{0}\)।</li>
+      <li>आनत तल पर शुद्ध लोटनिक गति: \(a_{\mathrm{cm}} = \frac{g\sin\theta}{1 + \beta}\), \(K_{\mathrm{total}} = \frac{1}{2}Mv_{\mathrm{cm}}^2(1 + \beta)\) जहाँ \(\beta = \frac{I_{\mathrm{cm}}}{MR^2}\)।</li>
+    </ul>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 7: SYLLABUS COVERAGE CHECKLIST                                -->
+  <!-- ===================================================================== -->
+  <h2>Section 7: Syllabus Coverage Checklist &nbsp;|&nbsp; भाग 7: पाठ्यक्रम कवरेज जाँच-सूची</h2>
+
+  <!-- CHECKLIST: ENGLISH -->
+  <section class="checklist-block" data-tutorial-language="english">
+    <span class="lang-badge lang-en">English</span>
+    <h3>Concept-to-Tutorial Mapping</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Syllabus Concept</th>
+          <th>Teaching Section</th>
+          <th>Worked Examples &amp; Practice Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Centre of mass of a two-particle system</td>
+          <td>Section 1.1</td>
+          <td>Example 2; Questions 1, 3</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>Centre of mass of a rigid body (continuous &amp; cavity)</td>
+          <td>Section 1.1</td>
+          <td>Example 1; Question 2</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Basic concepts of rotational motion</td>
+          <td>Section 2.1</td>
+          <td>Questions 4, 12</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Moment of a force, torque</td>
+          <td>Section 2.1</td>
+          <td>Example 3; Questions 5, 12, 15</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Angular momentum</td>
+          <td>Section 2.1</td>
+          <td>Example 4; Question 6</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Conservation of angular momentum and its applications</td>
+          <td>Section 2.1</td>
+          <td>Example 4; Question 7</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Moment of inertia</td>
+          <td>Section 3.1</td>
+          <td>Example 5; Questions 8, 9, 10, 12, 13, 14, 15</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Radius of gyration</td>
+          <td>Section 3.1</td>
+          <td>Example 5; Question 8</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Values of moments of inertia for simple geometrical objects</td>
+          <td>Section 3.1</td>
+          <td>Example 5; Questions 8, 9, 10, 13, 14, 15</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Parallel and perpendicular axes theorems and their applications</td>
+          <td>Section 3.1</td>
+          <td>Example 5; Questions 9, 10</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Equilibrium of rigid bodies</td>
+          <td>Section 4.1</td>
+          <td>Example 6; Question 11</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Rigid body rotation and equations of rotational motion</td>
+          <td>Section 4.1</td>
+          <td>Example 7; Questions 4, 12, 13, 14, 15</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Comparison of linear and rotational motions</td>
+          <td>Section 4.1</td>
+          <td>Section 4.1 Table; Questions 4, 12, 14</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- CHECKLIST: HINDI -->
+  <section class="checklist-block" data-tutorial-language="hindi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <h3>अवधारणा-से-ट्यूटोरियल मानचित्रण</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>क्रमांक</th>
+          <th>पाठ्यक्रम अवधारणा</th>
+          <th>शिक्षण भाग</th>
+          <th>हल उदाहरण एवं अभ्यास प्रश्न</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>द्वि-कण निकाय का द्रव्यमान केंद्र</td>
+          <td>भाग 1.1</td>
+          <td>उदाहरण 2; प्रश्न 1, 3</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>दृढ़ पिंड (सतत एवं कोटर युक्त) का द्रव्यमान केंद्र</td>
+          <td>भाग 1.1</td>
+          <td>उदाहरण 1; प्रश्न 2</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>घूर्णी गति की मूल अवधारणाएँ</td>
+          <td>भाग 2.1</td>
+          <td>प्रश्न 4, 12</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>बल आघूर्ण (Moment of a force / Torque)</td>
+          <td>भाग 2.1</td>
+          <td>उदाहरण 3; प्रश्न 5, 12, 15</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>कोणीय संवेग</td>
+          <td>भाग 2.1</td>
+          <td>उदाहरण 4; प्रश्न 6</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>कोणीय संवेग संरक्षण तथा इसके अनुप्रयोग</td>
+          <td>भाग 2.1</td>
+          <td>उदाहरण 4; प्रश्न 7</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>जड़त्व आघूर्ण</td>
+          <td>भाग 3.1</td>
+          <td>उदाहरण 5; प्रश्न 8, 9, 10, 12, 13, 14, 15</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>घूर्णन त्रिज्या</td>
+          <td>भाग 3.1</td>
+          <td>उदाहरण 5; प्रश्न 8</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>सरल ज्यामितीय वस्तुओं के जड़त्व आघूर्ण के मान</td>
+          <td>भाग 3.1</td>
+          <td>उदाहरण 5; प्रश्न 8, 9, 10, 13, 14, 15</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>समानांतर एवं लंबवत अक्ष प्रमेय तथा उनके अनुप्रयोग</td>
+          <td>भाग 3.1</td>
+          <td>उदाहरण 5; प्रश्न 9, 10</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>दृढ़ पिंडों का संतुलन</td>
+          <td>भाग 4.1</td>
+          <td>उदाहरण 6; प्रश्न 11</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>दृढ़ पिंड का घूर्णन तथा घूर्णी गति के समीकरण</td>
+          <td>भाग 4.1</td>
+          <td>उदाहरण 7; प्रश्न 4, 12, 13, 14, 15</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>रेखीय तथा घूर्णी गति की तुलना</td>
+          <td>भाग 4.1</td>
+          <td>भाग 4.1 तालिका; प्रश्न 4, 12, 14</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</div>
+</body>
+</html>

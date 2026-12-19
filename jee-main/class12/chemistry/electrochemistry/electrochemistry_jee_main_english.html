@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Electrochemistry — JEE Main Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: #1E293B;
+      background-color: #F8FAFC;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 20px 48px 20px;
+      background-color: #FFFFFF;
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 18px;
+      margin-bottom: 28px;
+    }
+
+    .exam-badge {
+      display: inline-block;
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 2rem;
+      line-height: 1.25;
+      color: #0F172A;
+    }
+
+    h2 {
+      margin: 34px 0 14px 0;
+      font-size: 1.45rem;
+      line-height: 1.3;
+      color: #0F172A;
+      border-left: 4px solid #2563EB;
+      padding-left: 12px;
+    }
+
+    h3 {
+      margin: 22px 0 10px 0;
+      font-size: 1.18rem;
+      line-height: 1.35;
+      color: #1E293B;
+    }
+
+    h4 {
+      margin: 14px 0 6px 0;
+      font-size: 1.02rem;
+      color: #0D9488;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+      overflow-wrap: break-word;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .overview-box {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin-bottom: 26px;
+    }
+
+    .concept-block {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+    }
+
+    .formula-box {
+      background-color: #F8FAFC;
+      border-left: 4px solid #0D9488;
+      padding: 12px 16px;
+      margin: 14px 0;
+      border-radius: 0 4px 4px 0;
+      max-width: 100%;
+    }
+
+    .note-box {
+      background-color: #FEFCE8;
+      border-left: 4px solid #CA8A04;
+      padding: 12px 16px;
+      margin: 14px 0;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .example-block {
+      background-color: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-left: 5px solid #0D9488;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin: 20px 0 26px 0;
+      break-inside: avoid;
+    }
+
+    .example-title {
+      margin: 0 0 10px 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #0F766E;
+    }
+
+    .question-block {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      break-inside: avoid;
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .q-num {
+      font-weight: 700;
+      color: #1D4ED8;
+      font-size: 1.02rem;
+    }
+
+    .q-meta {
+      font-size: 0.82rem;
+      color: #475569;
+      background-color: #F1F5F9;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 4px;
+      margin: 10px 0 12px 0;
+    }
+
+    .options-list li {
+      margin-bottom: 6px;
+    }
+
+    .q-answer {
+      background-color: #EFF6FF;
+      border-left: 4px solid #2563EB;
+      padding: 8px 12px;
+      margin: 10px 0;
+      font-weight: 600;
+      color: #1E3A8A;
+    }
+
+    .q-solution {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      padding: 12px 14px;
+      border-radius: 4px;
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+
+    th {
+      background-color: #F1F5F9;
+      color: #0F172A;
+      font-weight: 600;
+    }
+
+    .svg-card {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 14px;
+      margin: 16px 0;
+      text-align: center;
+      max-width: 100%;
+      break-inside: avoid;
+    }
+
+    .svg-caption {
+      font-size: 0.88rem;
+      color: #475569;
+      margin-top: 8px;
+      margin-bottom: 0;
+    }
+
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    mjx-container {
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+
+    .pitfalls-box {
+      background-color: #FFF1F2;
+      border: 1px solid #FECDD3;
+      border-left: 5px solid #E11D48;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin: 20px 0;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 16mm;
+      }
+
+      body {
+        background-color: #FFFFFF;
+        font-size: 11pt;
+        line-height: 1.5;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+
+      .concept-block, .example-block, .question-block, .svg-card, .pitfalls-box {
+        break-inside: avoid;
+      }
+
+      h2, h3 {
+        break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+<div class="container">
+
+  <header class="doc-header">
+    <div class="exam-badge">JEE Main — Physical Chemistry Tutorial</div>
+    <h1>Electrochemistry</h1>
+    <p>A complete, self-contained study guide covering electrolytic conduction, Kohlrausch's law, Galvanic and electrolytic cells, electrode potentials, the Nernst equation, electrochemical thermodynamics, and commercial cells.</p>
+  </header>
+
+  <section class="overview-box">
+    <h3>Learning Objectives and Chapter Scope</h3>
+    <p>Electrochemistry connects chemical reactions with electrical energy. In this chapter, you will master two complementary pillars:</p>
+    <ul>
+      <li><strong>Electrolytic Conduction:</strong> Distinguish metallic and electrolytic conduction; compute conductance, conductivity, cell constant, and molar conductivity; analyze how conductivity and molar conductivity vary with concentration for strong and weak electrolytes; and apply Kohlrausch's law to weak electrolytes and sparingly soluble salts.</li>
+      <li><strong>Electrochemical Cells &amp; Thermodynamics:</strong> Compare Galvanic and electrolytic cells; interpret standard electrode potentials and cell notation; calculate cell EMF under non-standard conditions using the Nernst equation; relate cell potential to Gibbs energy change and equilibrium constant; and understand the chemistry of the dry cell, lead storage accumulator, and fuel cells.</li>
+    </ul>
+  </section>
+
+  <h2>Part 1: Conductance in Electrolytic Solutions</h2>
+
+  <article class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-1" data-tutorial-language="english" data-syllabus-items="1">
+    <h3>1.1 Metallic vs. Electrolytic Conduction</h3>
+    <p>Electrical conduction is the flow of electric charge through a medium under an applied potential difference. Depending on the nature of the charge carriers, conductors fall into two main classes:</p>
+    <ul>
+      <li><strong>Metallic (Electronic) Conduction:</strong> Charge is carried by delocalized valence electrons moving through a fixed lattice of metal cations. No chemical change or net transport of matter occurs. When temperature increases, lattice vibrations intensify and scatter electrons more frequently, so metallic conductance <em>decreases</em>.</li>
+      <li><strong>Electrolytic (Ionic) Conduction:</strong> Charge is carried by positive ions (cations) and negative ions (anions) migrating through a molten salt or an aqueous/non-aqueous solution. Because ions physically move to electrodes and undergo redox reactions, matter is transported and chemical changes occur at the electrodes. When temperature increases, solvent viscosity decreases, ion solvation shells loosen, and electrolyte dissociation (for weak electrolytes) increases—therefore electrolytic conductance <em>increases</em>.</li>
+    </ul>
+    <table>
+      <thead>
+        <tr>
+          <th>Property</th>
+          <th>Metallic Conduction</th>
+          <th>Electrolytic Conduction</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Charge carriers</td>
+          <td>Free electrons</td>
+          <td>Cations and anions</td>
+        </tr>
+        <tr>
+          <td>Transfer of matter</td>
+          <td>None</td>
+          <td>Yes (ions migrate to electrodes)</td>
+        </tr>
+        <tr>
+          <td>Chemical change</td>
+          <td>None</td>
+          <td>Redox reactions occur at electrodes</td>
+        </tr>
+        <tr>
+          <td>Effect of temperature rise</td>
+          <td>Conductance decreases (resistance increases)</td>
+          <td>Conductance increases (resistance decreases)</td>
+        </tr>
+        <tr>
+          <td>Key governing factors</td>
+          <td>Nature of metal, valence electrons per atom, temperature</td>
+          <td>Nature of electrolyte, ion size &amp; solvation, solvent viscosity, concentration, temperature</td>
+        </tr>
+      </tbody>
+    </table>
+  </article>
+
+  <article class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-2" data-tutorial-language="english" data-syllabus-items="1">
+    <h3>1.2 Resistance, Conductance, Conductivity, and Cell Constant</h3>
+    <p>Electrolytic solutions obey Ohm's law: the current \(I\) flowing through a conductor is directly proportional to the applied potential difference \(V\), so \(V = IR\), where \(R\) is the electrical resistance in ohms (Ω).</p>
+    <p>For a uniform column of solution of length \(l\) between two parallel electrodes of cross-sectional area \(A\), the resistance is proportional to \(l\) and inversely proportional to \(A\):</p>
+    <div class="formula-box">
+      \[ R = \rho \frac{l}{A} \qquad \text{and} \qquad G = \frac{1}{R} = \kappa \frac{A}{l} \]
+    </div>
+    <ul>
+      <li><strong>Resistivity (\(\rho\)):</strong> The resistance of a conductor of unit length and unit cross-sectional area. SI unit: \(\Omega\cdot\mathrm{m}\); common laboratory unit: \(\Omega\cdot\mathrm{cm}\).</li>
+      <li><strong>Conductance (\(G\)):</strong> The reciprocal of resistance, \(G = 1/R\). SI unit: siemens (\(\mathrm{S}\)), where \(1\,\mathrm{S} = 1\,\Omega^{-1}\).</li>
+      <li><strong>Conductivity (\(\kappa\), formerly called specific conductance):</strong> The reciprocal of resistivity, \(\kappa = 1/\rho\). It is the conductance of a unit volume of solution (for instance, \(1\,\mathrm{cm^3}\) between electrodes \(1\,\mathrm{cm}\) apart of area \(1\,\mathrm{cm^2}\)). SI unit: \(\mathrm{S\,m^{-1}}\); common laboratory unit: \(\mathrm{S\,cm^{-1}}\), where \(1\,\mathrm{S\,m^{-1}} = 10^{-2}\,\mathrm{S\,cm^{-1}}\).</li>
+      <li><strong>Cell Constant (\(G^*\)):</strong> Because measuring \(l\) and \(A\) directly for a conductivity cell is impractical, their ratio is combined into a fixed geometric parameter of the cell:
+        \[ G^* = \frac{l}{A} \quad (\text{unit: }\mathrm{cm^{-1}}\text{ or }\mathrm{m^{-1}}) \]
+        Hence,
+        \[ \kappa = G \cdot G^* = \frac{G^*}{R} \]
+      </li>
+    </ul>
+    <div class="note-box">
+      <strong>Experimental Note (Why AC is used):</strong> Resistance of an ionic solution is measured using a Wheatstone bridge powered by an <strong>alternating current (AC)</strong> source rather than direct current (DC). Using DC would cause electrolysis and concentration polarization at the electrodes, altering the solution composition and distorting the resistance measurement.
+    </div>
+  </article>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-1" data-tutorial-language="english">
+    <div class="example-title">Worked Example 1: Determining Cell Constant and Conductivity</div>
+    <p><strong>Problem:</strong> A conductivity cell filled with \(0.05\,\mathrm{M}\) \(\mathrm{KCl}\) solution (known conductivity \(\kappa = 0.00665\,\mathrm{S\,cm^{-1}}\) at \(298\,\mathrm{K}\)) offers a resistance of \(120\,\Omega\). When the same cell is rinsed and filled with \(0.02\,\mathrm{M}\) \(\mathrm{NaCl}\) solution at \(298\,\mathrm{K}\), the measured resistance is \(250\,\Omega\). Calculate (a) the cell constant \(G^*\) and (b) the conductivity of the \(0.02\,\mathrm{M}\) \(\mathrm{NaCl}\) solution.</p>
+    <p><strong>Solution:</strong></p>
+    <p>(a) Using the calibration data for \(0.05\,\mathrm{M}\) \(\mathrm{KCl}\):</p>
+    \[ G^* = \kappa \times R = 0.00665\,\mathrm{S\,cm^{-1}} \times 120\,\Omega = 0.798\,\mathrm{cm^{-1}} \]
+    <p>(b) The cell constant depends only on the cell geometry, so it remains \(0.798\,\mathrm{cm^{-1}}\) for the \(\mathrm{NaCl}\) solution:</p>
+    \[ \kappa_{\mathrm{NaCl}} = \frac{G^*}{R_{\mathrm{NaCl}}} = \frac{0.798\,\mathrm{cm^{-1}}}{250\,\Omega} = 3.192 \times 10^{-3}\,\mathrm{S\,cm^{-1}} \]
+  </article>
+
+  <article class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-3" data-tutorial-language="english" data-syllabus-items="1">
+    <h3>1.3 Molar Conductivity and Variation with Concentration</h3>
+    <p>Conductivity (\(\kappa\)) depends on the number of ions per unit volume, so it varies strongly with dilution. To compare the intrinsic conducting power of different electrolytes per mole of solute, we define <strong>molar conductivity (\(\Lambda_m\))</strong> as the conductance of the entire volume of solution containing \(1\,\mathrm{mol}\) of electrolyte placed between two parallel electrodes \(1\,\mathrm{cm}\) (or \(1\,\mathrm{m}\)) apart.</p>
+    <div class="formula-box">
+      <p>If \(\kappa\) is in \(\mathrm{S\,cm^{-1}}\) and molarity \(M\) is in \(\mathrm{mol\,L^{-1}}\) (\(\mathrm{mol\,dm^{-3}}\)), then the volume containing \(1\,\mathrm{mol}\) is \(1000/M\,\mathrm{cm^3}\), giving:</p>
+      \[ \Lambda_m = \frac{\kappa \times 1000}{M} \quad (\mathrm{S\,cm^2\,mol^{-1}}) \]
+      <p>In strict SI units (\(\kappa\) in \(\mathrm{S\,m^{-1}}\) and \(c\) in \(\mathrm{mol\,m^{-3}}\), where \(c = 1000\,M\)):</p>
+      \[ \Lambda_m = \frac{\kappa}{c} = \frac{\kappa}{1000\,M} \quad (\mathrm{S\,m^2\,mol^{-1}}) \]
+      <p>Unit conversion: \(1\,\mathrm{S\,m^2\,mol^{-1}} = 10^4\,\mathrm{S\,cm^2\,mol^{-1}}\).</p>
+    </div>
+    <p>Similarly, <strong>equivalent conductivity (\(\Lambda_{\mathrm{eq}}\))</strong> is defined per gram-equivalent of electrolyte: \(\Lambda_{\mathrm{eq}} = \frac{\kappa \times 1000}{N} = \frac{\Lambda_m}{z_f}\), where \(N\) is normality and \(z_f\) is the total positive or negative valency factor of the formula unit (for example, \(z_f = 2\) for \(\mathrm{MgCl_2}\) and \(z_f = 6\) for \(\mathrm{Al_2(SO_4)_3}\)).</p>
+
+    <h4>How \(\kappa\) and \(\Lambda_m\) Change on Dilution</h4>
+    <ul>
+      <li><strong>Conductivity (\(\kappa\)) always decreases with dilution</strong> (for both strong and weak electrolytes) because the number of charge-carrying ions per unit volume decreases as more solvent is added.</li>
+      <li><strong>Molar conductivity (\(\Lambda_m\)) always increases with dilution</strong> because \(\Lambda_m = \kappa V\), and the increase in volume \(V\) containing \(1\,\mathrm{mol}\) of solute more than compensates for the decrease in \(\kappa\).</li>
+    </ul>
+
+    <h4>Strong vs. Weak Electrolytes</h4>
+    <ul>
+      <li><strong>Strong Electrolytes (e.g., \(\mathrm{KCl}\), \(\mathrm{NaCl}\), \(\mathrm{HCl}\)):</strong> They are almost completely dissociated at all concentrations. At higher concentrations, interionic electrostatic attractions slow down ion migration. On dilution, ions move farther apart, interionic drag decreases, and \(\Lambda_m\) increases moderately. At low concentrations, \(\Lambda_m\) follows the <strong>Debye–Hückel–Onsager equation</strong>:
+        \[ \Lambda_m = \Lambda_m^\circ - A\sqrt{c} \]
+        Here, \(\Lambda_m^\circ\) is the <strong>limiting molar conductivity</strong> (molar conductivity as \(c \to 0\)), and \(A\) is a positive constant depending on temperature, solvent dielectric constant/viscosity, and the charge type of the electrolyte (e.g., \(1:1\) like \(\mathrm{KCl}\) vs. \(2:1\) like \(\mathrm{CaCl_2}\)). Plotting \(\Lambda_m\) against \(\sqrt{c}\) gives a straight line whose vertical intercept is \(\Lambda_m^\circ\).</li>
+      <li><strong>Weak Electrolytes (e.g., \(\mathrm{CH_3COOH}\), \(\mathrm{NH_4OH}\)):</strong> They are only partially dissociated at moderate concentrations. On dilution, the degree of dissociation \(\alpha\) increases sharply (Ostwald's dilution law), producing a rapid, non-linear rise in \(\Lambda_m\) at very low concentrations. Because the curve rises almost vertically as \(c \to 0\), \(\Lambda_m^\circ\) for a weak electrolyte <em>cannot</em> be found by linear extrapolation.</li>
+    </ul>
+
+    <div class="svg-card">
+      <svg viewBox="0 0 560 300" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plot of molar conductivity versus square root of concentration for strong and weak electrolytes">
+        <rect x="0" y="0" width="560" height="300" fill="#F8FAFC" rx="6"/>
+        <!-- Axes -->
+        <line x1="75" y1="250" x2="510" y2="250" stroke="#1E293B" stroke-width="2"/>
+        <line x1="75" y1="250" x2="75" y2="30" stroke="#1E293B" stroke-width="2"/>
+        <!-- Arrowheads -->
+        <polygon points="510,250 502,246 502,254" fill="#1E293B"/>
+        <polygon points="75,30 71,38 79,38" fill="#1E293B"/>
+        <!-- Axis Labels -->
+        <text x="295" y="282" font-family="sans-serif" font-size="14" fill="#1E293B" text-anchor="middle">√c (mol¹/² L⁻¹/²)</text>
+        <text x="28" y="140" font-family="sans-serif" font-size="14" fill="#1E293B" text-anchor="middle" transform="rotate(-90 28 140)">Λm (S cm² mol⁻¹)</text>
+        <text x="68" y="264" font-family="sans-serif" font-size="12" fill="#475569" text-anchor="end">0</text>
+
+        <!-- Strong Electrolyte Line (KCl): dashed extrapolation + solid data -->
+        <line x1="75" y1="120" x2="155" y2="132" stroke="#2563EB" stroke-width="2.5" stroke-dasharray="6,4"/>
+        <line x1="155" y1="132" x2="465" y2="178" stroke="#2563EB" stroke-width="3"/>
+        <circle cx="75" cy="120" r="4" fill="#2563EB"/>
+        <text x="86" y="114" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">Λ°m (KCl)</text>
+        <text x="340" y="146" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">Strong electrolyte (KCl)</text>
+
+        <!-- Weak Electrolyte Curve (CH3COOH) -->
+        <path d="M 85 45 Q 98 185 180 218 T 465 236" fill="none" stroke="#0D9488" stroke-width="3"/>
+        <text x="245" y="212" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">Weak electrolyte (CH₃COOH)</text>
+        <text x="120" y="58" font-family="sans-serif" font-size="12" fill="#0D9488">Steep rise as c → 0</text>
+        <text x="120" y="74" font-family="sans-serif" font-size="12" fill="#0D9488">(cannot extrapolate)</text>
+      </svg>
+      <p class="svg-caption">Variation of molar conductivity (Λm) with √c for a strong electrolyte (linear, extrapolates to Λ°m) and a weak electrolyte (steep non-linear rise at low concentration).</p>
+    </div>
+  </article>
+
+  <article class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-4" data-tutorial-language="english" data-syllabus-items="1">
+    <h3>1.4 Kohlrausch's Law of Independent Migration of Ions and Applications</h3>
+    <p>At infinite dilution (\(c \to 0\)), interionic attractions vanish and every electrolyte is completely dissociated. Under this condition, <strong>Kohlrausch's law</strong> states that the limiting molar conductivity \(\Lambda_m^\circ\) of an electrolyte equals the sum of the individual limiting molar ionic conductivities of its cation and anion, each multiplied by the number of ions per formula unit:</p>
+    <div class="formula-box">
+      \[ \Lambda_m^\circ = \nu_+ \lambda_+^\circ + \nu_- \lambda_-^\circ \]
+      <p>where \(\nu_+\) and \(\nu_-\) are the stoichiometric numbers of cations and anions formed by one formula unit of the electrolyte, and \(\lambda_+^\circ, \lambda_-^\circ\) are their limiting molar ionic conductivities.</p>
+    </div>
+    <p>For example, \(\Lambda_m^\circ(\mathrm{CaCl_2}) = \lambda_{\mathrm{Ca^{2+}}}^\circ + 2\lambda_{\mathrm{Cl^-}}^\circ\) and \(\Lambda_m^\circ(\mathrm{Al_2(SO_4)_3}) = 2\lambda_{\mathrm{Al^{3+}}}^\circ + 3\lambda_{\mathrm{SO_4^{2-}}}^\circ\).</p>
+
+    <h4>Three Major Applications in JEE Main</h4>
+    <ol>
+      <li><strong>Finding \(\Lambda_m^\circ\) of Weak Electrolytes:</strong> Combine \(\Lambda_m^\circ\) values of appropriate strong electrolytes so that unwanted ions cancel algebraically. For acetic acid (\(\mathrm{CH_3COOH}\)):
+        \[ \Lambda_m^\circ(\mathrm{CH_3COOH}) = \Lambda_m^\circ(\mathrm{CH_3COONa}) + \Lambda_m^\circ(\mathrm{HCl}) - \Lambda_m^\circ(\mathrm{NaCl}) \]</li>
+      <li><strong>Determining Degree of Dissociation (\(\alpha\)) and Dissociation Constant (\(K_a\) or \(K_b\)):</strong> Assuming ionic mobilities change negligibly with concentration for a dilute weak electrolyte,
+        \[ \alpha = \frac{\Lambda_m}{\Lambda_m^\circ} \]
+        For a weak monoprotic acid \(\mathrm{HA}\) at molarity \(c\),
+        \[ K_a = \frac{c\alpha^2}{1 - \alpha} = \frac{c\Lambda_m^2}{\Lambda_m^\circ(\Lambda_m^\circ - \Lambda_m)} \]</li>
+      <li><strong>Determining Solubility (\(s\)) and Solubility Product (\(K_{sp}\)) of Sparingly Soluble Salts:</strong> Salts such as \(\mathrm{AgCl}\), \(\mathrm{BaSO_4}\), and \(\mathrm{PbSO_4}\) dissolve to such a tiny extent that their saturated solutions are practically at infinite dilution, meaning \(\Lambda_m \approx \Lambda_m^\circ\). First subtract the conductivity of pure water (\(\kappa_{\mathrm{w}}\)) from the measured solution conductivity (\(\kappa_{\mathrm{sol}}\)) to get the salt's contribution \(\kappa_{\mathrm{s}} = \kappa_{\mathrm{sol}} - \kappa_{\mathrm{w}}\). Then:
+        \[ s = \frac{\kappa_{\mathrm{s}} \times 1000}{\Lambda_m^\circ} \quad (\mathrm{mol\,L^{-1}}) \]
+        For a \(1:1\) salt like \(\mathrm{AgCl}\), \(K_{sp} = s^2\); for a \(1:2\) salt like \(\mathrm{PbCl_2}\), \(K_{sp} = 4s^3\).</li>
+    </ol>
+  </article>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-2" data-tutorial-language="english">
+    <div class="example-title">Worked Example 2: Kohlrausch's Law and Dissociation Constant of a Weak Acid</div>
+    <p><strong>Problem:</strong> At \(298\,\mathrm{K}\), the limiting molar conductivities of \(\mathrm{HCl}\), \(\mathrm{NaA}\), and \(\mathrm{NaCl}\) are \(426.0\), \(91.0\), and \(126.5\,\mathrm{S\,cm^2\,mol^{-1}}\), respectively. A \(0.01\,\mathrm{M}\) aqueous solution of the weak monobasic acid \(\mathrm{HA}\) has a conductivity of \(1.65 \times 10^{-4}\,\mathrm{S\,cm^{-1}}\). Calculate \(\Lambda_m^\circ(\mathrm{HA})\), its degree of dissociation \(\alpha\), and its dissociation constant \(K_a\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>1. By Kohlrausch's law:</p>
+    \[ \Lambda_m^\circ(\mathrm{HA}) = \Lambda_m^\circ(\mathrm{HCl}) + \Lambda_m^\circ(\mathrm{NaA}) - \Lambda_m^\circ(\mathrm{NaCl}) = 426.0 + 91.0 - 126.5 = 390.5\,\mathrm{S\,cm^2\,mol^{-1}} \]
+    <p>2. Molar conductivity of \(0.01\,\mathrm{M}\) \(\mathrm{HA}\):</p>
+    \[ \Lambda_m = \frac{\kappa \times 1000}{M} = \frac{1.65 \times 10^{-4} \times 1000}{0.01} = 16.5\,\mathrm{S\,cm^2\,mol^{-1}} \]
+    <p>3. Degree of dissociation:</p>
+    \[ \alpha = \frac{\Lambda_m}{\Lambda_m^\circ} = \frac{16.5}{390.5} \approx 0.0423 \]
+    <p>4. Acid dissociation constant:</p>
+    \[ K_a = \frac{c\alpha^2}{1 - \alpha} = \frac{0.01 \times (0.04225)^2}{1 - 0.04225} \approx 1.86 \times 10^{-5} \]
+  </article>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-3" data-tutorial-language="english">
+    <div class="example-title">Worked Example 3: Solubility and \(K_{sp}\) of Silver Chloride</div>
+    <p><strong>Problem:</strong> At \(298\,\mathrm{K}\), the conductivity of a saturated solution of \(\mathrm{AgCl}\) in water is \(3.41 \times 10^{-6}\,\mathrm{S\,cm^{-1}}\), and the conductivity of the water used is \(1.60 \times 10^{-6}\,\mathrm{S\,cm^{-1}}\). Given \(\lambda_{\mathrm{Ag^+}}^\circ = 61.9\,\mathrm{S\,cm^2\,mol^{-1}}\) and \(\lambda_{\mathrm{Cl^-}}^\circ = 76.3\,\mathrm{S\,cm^2\,mol^{-1}}\), calculate the solubility and solubility product \(K_{sp}\) of \(\mathrm{AgCl}\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>1. Conductivity due to dissolved \(\mathrm{AgCl}\) alone:</p>
+    \[ \kappa_{\mathrm{s}} = 3.41 \times 10^{-6} - 1.60 \times 10^{-6} = 1.81 \times 10^{-6}\,\mathrm{S\,cm^{-1}} \]
+    <p>2. Limiting molar conductivity of \(\mathrm{AgCl}\):</p>
+    \[ \Lambda_m^\circ(\mathrm{AgCl}) = 61.9 + 76.3 = 138.2\,\mathrm{S\,cm^2\,mol^{-1}} \]
+    <p>3. Solubility \(s\):</p>
+    \[ s = \frac{\kappa_{\mathrm{s}} \times 1000}{\Lambda_m^\circ} = \frac{1.81 \times 10^{-6} \times 1000}{138.2} \approx 1.31 \times 10^{-5}\,\mathrm{mol\,L^{-1}} \]
+    <p>4. For \(\mathrm{AgCl}(s) \rightleftharpoons \mathrm{Ag^+}(aq) + \mathrm{Cl^-}(aq)\):</p>
+    \[ K_{sp} = s^2 = (1.31 \times 10^{-5})^2 \approx 1.72 \times 10^{-10} \]
+  </article>
+
+  <h2>Part 2: Electrochemical Cells, Electrode Potentials, and Thermodynamics</h2>
+
+  <article class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-5" data-tutorial-language="english" data-syllabus-items="2">
+    <h3>2.1 Galvanic (Voltaic) Cells vs. Electrolytic Cells</h3>
+    <p>An electrochemical cell is a device that interconverts chemical energy and electrical energy through redox reactions occurring at two separate electrodes:</p>
+    <ul>
+      <li><strong>Galvanic (Voltaic) Cell:</strong> Converts the chemical energy of a <em>spontaneous</em> redox reaction (\(\Delta_r G &lt; 0\)) into electrical energy. Electrons are released at the anode and flow spontaneously through the external circuit to the cathode.</li>
+      <li><strong>Electrolytic Cell:</strong> Uses an external DC power source to drive a <em>non-spontaneous</em> redox reaction (\(\Delta_r G &gt; 0\)).</li>
+    </ul>
+    <p><strong>Universal Electrode Rule:</strong> Regardless of cell type, <strong>oxidation always occurs at the anode</strong> and <strong>reduction always occurs at the cathode</strong>. Only their electrical polarity signs flip:</p>
+    <ul>
+      <li>In a <strong>Galvanic cell</strong>, the anode is <strong>negative (−)</strong> (electron source) and the cathode is <strong>positive (+)</strong>.</li>
+      <li>In an <strong>Electrolytic cell</strong>, the anode is connected to the <strong>positive (+)</strong> terminal of the external battery and the cathode to the <strong>negative (−)</strong> terminal.</li>
+    </ul>
+
+    <h4>The Daniell Cell and the Salt Bridge</h4>
+    <p>In a Daniell cell, a zinc rod dips into \(\mathrm{ZnSO_4}(aq)\) (anode half-cell) and a copper rod dips into \(\mathrm{CuSO_4}(aq)\) (cathode half-cell), connected by an external wire and an internal <strong>salt bridge</strong> (an inverted U-tube containing an inert electrolyte such as \(\mathrm{KCl}\), \(\mathrm{KNO_3}\), or \(\mathrm{NH_4NO_3}\) in agar-agar gel):</p>
+    <ul>
+      <li>Anode (oxidation): \(\mathrm{Zn}(s) \to \mathrm{Zn^{2+}}(aq) + 2e^-\)</li>
+      <li>Cathode (reduction): \(\mathrm{Cu^{2+}}(aq) + 2e^- \to \mathrm{Cu}(s)\)</li>
+      <li>Overall reaction: \(\mathrm{Zn}(s) + \mathrm{Cu^{2+}}(aq) \to \mathrm{Zn^{2+}}(aq) + \mathrm{Cu}(s)\), with \(E^\circ = 1.10\,\mathrm{V}\) at \(298\,\mathrm{K}\) (\(1\,\mathrm{M}\) ions).</li>
+    </ul>
+    <p>The salt bridge performs three vital functions: (1) it completes the internal electrical circuit without mixing the two solutions; (2) it maintains electrical neutrality in both half-cells by supplying cations to the cathode compartment and anions to the anode compartment; and (3) it minimizes the liquid junction potential because the chosen salt has nearly equal cation and anion mobilities. (Note: \(\mathrm{KCl}\) is avoided if either half-cell contains \(\mathrm{Ag^+}\), \(\mathrm{Pb^{2+}}\), or \(\mathrm{Hg_2^{2+}}\), which would precipitate as insoluble chlorides.)</p>
+
+    <h4>Effect of an Opposing External Potential (\(E_{\mathrm{ext}}\)) on a Daniell Cell</h4>
+    <ul>
+      <li>If \(E_{\mathrm{ext}} &lt; 1.10\,\mathrm{V}\): Electrons flow from \(\mathrm{Zn}\) to \(\mathrm{Cu}\); it operates as a Galvanic cell.</li>
+      <li>If \(E_{\mathrm{ext}} = 1.10\,\mathrm{V}\): No current flows and no chemical reaction occurs (equilibrium).</li>
+      <li>If \(E_{\mathrm{ext}} &gt; 1.10\,\mathrm{V}\): Electrons are forced from \(\mathrm{Cu}\) to \(\mathrm{Zn}\); the cell behaves as an electrolytic cell, dissolving \(\mathrm{Cu}\) at the anode and depositing \(\mathrm{Zn}\) at the cathode.</li>
+    </ul>
+
+    <div class="svg-card">
+      <svg viewBox="0 0 600 310" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic of a Daniell Galvanic cell showing zinc anode, copper cathode, salt bridge, and electron flow">
+        <rect x="0" y="0" width="600" height="310" fill="#F8FAFC" rx="6"/>
+        <!-- Left Beaker (Anode) -->
+        <path d="M 60 120 L 60 265 L 210 265 L 210 120" fill="none" stroke="#1E293B" stroke-width="2.5"/>
+        <rect x="62" y="160" width="146" height="103" fill="#E0F2FE" opacity="0.7"/>
+        <!-- Zn Electrode -->
+        <rect x="95" y="90" width="28" height="150" fill="#94A3B8" stroke="#1E293B" stroke-width="1.5"/>
+        <text x="109" y="255" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="middle">Zn (−)</text>
+        <text x="165" y="220" font-family="sans-serif" font-size="12" fill="#1E293B" text-anchor="middle">ZnSO₄(aq)</text>
+        <text x="165" y="238" font-family="sans-serif" font-size="11" fill="#0D9488" text-anchor="middle">Zn → Zn²⁺ + 2e⁻</text>
+
+        <!-- Right Beaker (Cathode) -->
+        <path d="M 390 120 L 390 265 L 540 265 L 540 120" fill="none" stroke="#1E293B" stroke-width="2.5"/>
+        <rect x="392" y="160" width="146" height="103" fill="#DBEAFE" opacity="0.8"/>
+        <!-- Cu Electrode -->
+        <rect x="477" y="90" width="28" height="150" fill="#D97706" stroke="#1E293B" stroke-width="1.5"/>
+        <text x="491" y="255" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="middle">Cu (+)</text>
+        <text x="435" y="220" font-family="sans-serif" font-size="12" fill="#1E293B" text-anchor="middle">CuSO₄(aq)</text>
+        <text x="435" y="238" font-family="sans-serif" font-size="11" fill="#2563EB" text-anchor="middle">Cu²⁺ + 2e⁻ → Cu</text>
+
+        <!-- Salt Bridge -->
+        <path d="M 175 190 L 175 105 Q 175 85 195 85 L 405 85 Q 425 85 425 105 L 425 190" fill="none" stroke="#0D9488" stroke-width="16" opacity="0.35"/>
+        <path d="M 175 190 L 175 105 Q 175 85 195 85 L 405 85 Q 425 85 425 105 L 425 190" fill="none" stroke="#0D9488" stroke-width="2"/>
+        <text x="300" y="75" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488" text-anchor="middle">Salt Bridge (KNO₃)</text>
+        <text x="235" y="102" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">← NO₃⁻</text>
+        <text x="365" y="102" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">K⁺ →</text>
+
+        <!-- External Wire & Voltmeter -->
+        <polyline points="109,90 109,35 275,35" fill="none" stroke="#1E293B" stroke-width="2"/>
+        <polyline points="325,35 491,35 491,90" fill="none" stroke="#1E293B" stroke-width="2"/>
+        <circle cx="300" cy="35" r="22" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>
+        <text x="300" y="40" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2563EB" text-anchor="middle">V</text>
+
+        <!-- Electron Flow Arrows -->
+        <polygon points="215,35 205,30 205,40" fill="#2563EB"/>
+        <text x="185" y="24" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB" text-anchor="middle">e⁻ flow →</text>
+        <polygon points="415,35 405,30 405,40" fill="#2563EB"/>
+        <text x="415" y="24" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB" text-anchor="middle">e⁻ flow →</text>
+
+        <!-- Bottom Labels -->
+        <text x="135" y="292" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488" text-anchor="middle">Anode (Oxidation)</text>
+        <text x="465" y="292" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB" text-anchor="middle">Cathode (Reduction)</text>
+      </svg>
+      <p class="svg-caption">Daniell cell: electrons flow externally from the Zn anode (−) to the Cu cathode (+), while the salt bridge maintains electrical neutrality.</p>
+    </div>
+  </article>
+
+  <article class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-6" data-tutorial-language="english" data-syllabus-items="2">
+    <h3>2.2 Electrode Potential, Standard Electrode Potential, Cell Notation, and EMF</h3>
+    <p>When a metal strip is immersed in a solution of its own ions, a potential difference—called the <strong>electrode potential</strong>—develops at the metal–solution interface. Because a single half-cell cannot be measured in isolation, we measure it against a universal reference electrode: the <strong>Standard Hydrogen Electrode (SHE)</strong>.</p>
+    <ul>
+      <li><strong>Standard Hydrogen Electrode (SHE):</strong> Consists of a platinum electrode coated with platinum black, dipping into \(1\,\mathrm{M}\) \(\mathrm{H^+}(aq)\) with pure \(\mathrm{H_2}\) gas bubbled at \(1\,\mathrm{bar}\) pressure and \(298\,\mathrm{K}\):
+        \[ \mathrm{Pt}(s) \mid \mathrm{H_2}(g, 1\,\mathrm{bar}) \mid \mathrm{H^+}(aq, 1\,\mathrm{M}) \]
+        By IUPAC convention, the standard potential of the SHE is assigned exactly \(E^\circ = 0.00\,\mathrm{V}\) at all temperatures.</li>
+      <li><strong>Standard Electrode Potential (\(E^\circ\)):</strong> The potential of a half-cell when all dissolved species are at unit concentration (\(1\,\mathrm{M}\)), gases are at \(1\,\mathrm{bar}\), and temperature is \(298\,\mathrm{K}\). By IUPAC convention, \(E^\circ\) always refers to the <strong>standard reduction potential</strong>.</li>
+    </ul>
+
+    <h4>Interpreting Standard Reduction Potentials</h4>
+    <ul>
+      <li>A <strong>higher (more positive) \(E^\circ\)</strong> means the oxidized form has a stronger tendency to gain electrons—it is a <strong>stronger oxidizing agent</strong> (e.g., \(\mathrm{F_2}\), \(E^\circ = +2.87\,\mathrm{V}\)).</li>
+      <li>A <strong>lower (more negative) \(E^\circ\)</strong> means the reduced form has a stronger tendency to lose electrons—it is a <strong>stronger reducing agent</strong> (e.g., \(\mathrm{Li}\), \(E^\circ = -3.05\,\mathrm{V}\)).</li>
+    </ul>
+
+    <h4>IUPAC Cell Representation and Standard EMF</h4>
+    <p>In standard cell notation, the <strong>anode is written on the left</strong> and the <strong>cathode on the right</strong>, with single vertical bars (\(\mid\)) indicating phase boundaries and a double vertical bar (\(\parallel\)) indicating the salt bridge:</p>
+    <div class="formula-box">
+      \[ \mathrm{Zn}(s) \mid \mathrm{Zn^{2+}}(aq, c_1) \parallel \mathrm{Cu^{2+}}(aq, c_2) \mid \mathrm{Cu}(s) \]
+      <p>The standard electromotive force (EMF) of the Galvanic cell is:</p>
+      \[ E^\circ = E^\circ_{\mathrm{R}} - E^\circ_{\mathrm{L}} = E^\circ_{\mathrm{C}} - E^\circ_{\mathrm{A}} \]
+      <p>where \(E^\circ_{\mathrm{C}}\) (right) and \(E^\circ_{\mathrm{A}}\) (left) are the standard <em>reduction</em> potentials of the cathode and anode, respectively.</p>
+    </div>
+    <div class="note-box">
+      <strong>Crucial Property — \(E^\circ\) is Intensive:</strong> Electrode potential does <em>not</em> depend on the stoichiometric coefficients of the half-reaction. Multiplying a half-reaction by \(2\) leaves \(E^\circ\) unchanged. Furthermore, if you combine two half-reactions to obtain a third half-reaction, you <strong>must not add their \(E^\circ\) values directly</strong>; instead, add their Gibbs energy changes (\(\Delta G^\circ = -nFE^\circ\)) and divide by \(-n_3 F\).
+    </div>
+  </article>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-4" data-tutorial-language="english">
+    <div class="example-title">Worked Example 4: Combining Half-Cell Potentials via Gibbs Energy</div>
+    <p><strong>Problem:</strong> Given the standard reduction potentials \(E^\circ_{\mathrm{Cu^{2+}/Cu}} = +0.34\,\mathrm{V}\) and \(E^\circ_{\mathrm{Cu^{+}/Cu}} = +0.52\,\mathrm{V}\), calculate \(E^\circ_{\mathrm{Cu^{2+}/Cu^{+}}}\). Also state whether \(\mathrm{Cu^+}\) ions disproportionate spontaneously in aqueous solution.</p>
+    <p><strong>Solution:</strong></p>
+    <p>Write the two given half-reactions and their \(\Delta G^\circ = -nFE^\circ\) values:</p>
+    <ol>
+      <li>\(\mathrm{Cu^{2+}}(aq) + 2e^- \to \mathrm{Cu}(s) \qquad \Delta G_1^\circ = -2F(0.34) = -0.68F\)</li>
+      <li>\(\mathrm{Cu^{+}}(aq) + e^- \to \mathrm{Cu}(s) \qquad \Delta G_2^\circ = -1F(0.52) = -0.52F\)</li>
+    </ol>
+    <p>Subtract reaction (2) from reaction (1) to get \(\mathrm{Cu^{2+}}(aq) + e^- \to \mathrm{Cu^{+}}(aq)\) (\(n_3 = 1\)):</p>
+    \[ \Delta G_3^\circ = \Delta G_1^\circ - \Delta G_2^\circ = -0.68F - (-0.52F) = -0.16F \]
+    \[ E^\circ_{\mathrm{Cu^{2+}/Cu^{+}}} = -\frac{\Delta G_3^\circ}{n_3 F} = -\frac{-0.16F}{1 \cdot F} = +0.16\,\mathrm{V} \]
+    <p>Now check disproportionation: \(2\mathrm{Cu^+}(aq) \to \mathrm{Cu^{2+}}(aq) + \mathrm{Cu}(s)\). Here \(\mathrm{Cu^+}/\mathrm{Cu}\) is the cathode (\(+0.52\,\mathrm{V}\)) and \(\mathrm{Cu^{2+}}/\mathrm{Cu^+}\) is the anode (\(+0.16\,\mathrm{V}\)):</p>
+    \[ E^\circ = 0.52 - 0.16 = +0.36\,\mathrm{V} &gt; 0 \]
+    <p>Because \(E^\circ &gt; 0\), \(\mathrm{Cu^+}\) disproportionates spontaneously in aqueous solution.</p>
+  </article>
+
+  <article class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-7" data-tutorial-language="english" data-syllabus-items="2">
+    <h3>2.3 The Nernst Equation and Its Applications</h3>
+    <p>Under non-standard conditions (concentrations \(\neq 1\,\mathrm{M}\) or gas pressures \(\neq 1\,\mathrm{bar}\)), the cell potential \(E\) depends on the reaction quotient \(Q\). For a general balanced cell reaction \(a\mathrm{A} + b\mathrm{B} \rightleftharpoons c\mathrm{C} + d\mathrm{D}\) transferring \(n\) moles of electrons:</p>
+    <div class="formula-box">
+      \[ E = E^\circ - \frac{RT}{nF} \ln Q \]
+      <p>where \(R = 8.314\,\mathrm{J\,K^{-1}\,mol^{-1}}\), \(F = 96485\,\mathrm{C\,mol^{-1}}\) (often rounded to \(96500\,\mathrm{C\,mol^{-1}}\)), \(T\) is absolute temperature in \(\mathrm{K}\), and \(Q = \frac{[\mathrm{C}]^c[\mathrm{D}]^d}{[\mathrm{A}]^a[\mathrm{B}]^b}\) (pure solids and pure liquids have unit activity and are omitted; gases enter as partial pressures in \(\mathrm{bar}\)).</p>
+      <p>At \(298\,\mathrm{K}\) (\(25\,^\circ\mathrm{C}\)), \(\frac{2.303 RT}{F} \approx 0.0591\,\mathrm{V}\), giving the standard JEE Main form:</p>
+      \[ E = E^\circ - \frac{0.0591}{n} \log_{10} Q \]
+    </div>
+
+    <h4>Key Applications of the Nernst Equation</h4>
+    <ol>
+      <li><strong>Single-Electrode Potential:</strong> For \(\mathrm{M}^{n+}(aq) + ne^- \to \mathrm{M}(s)\),
+        \[ E_{\mathrm{M^{n+}/M}} = E_{\mathrm{M^{n+}/M}}^\circ - \frac{0.0591}{n} \log_{10} \frac{1}{[\mathrm{M}^{n+}]} = E_{\mathrm{M^{n+}/M}}^\circ + \frac{0.0591}{n} \log_{10}[\mathrm{M}^{n+}] \]</li>
+      <li><strong>Concentration Cells:</strong> Both electrodes are made of the same material dipping into different concentrations \(c_1\) (anode) and \(c_2\) (cathode). Here \(E^\circ = 0\), and at \(298\,\mathrm{K}\):
+        \[ E = \frac{0.0591}{n} \log_{10} \frac{c_2}{c_1} \]
+        The cell is spontaneous (\(E &gt; 0\)) when the cathode electrolyte is more concentrated (\(c_2 &gt; c_1\)).</li>
+      <li><strong>\(\mathrm{pH}\) Measurement with a Hydrogen Electrode:</strong> For \(\mathrm{H^+}(aq) + e^- \to \frac{1}{2}\mathrm{H_2}(g, 1\,\mathrm{bar})\) at \(298\,\mathrm{K}\),
+        \[ E_{\mathrm{H^+/H_2}} = 0 - 0.0591 \log_{10} \frac{1}{[\mathrm{H^+}]} = -0.0591\,\mathrm{pH} \]</li>
+      <li><strong>Equilibrium Constant (\(K_c\)):</strong> When a Galvanic cell reaches equilibrium, current stops (\(E = 0\)) and \(Q = K_c\):
+        \[ E^\circ = \frac{0.0591}{n} \log_{10} K_c \quad (\text{at } 298\,\mathrm{K}) \]</li>
+    </ol>
+  </article>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-5" data-tutorial-language="english">
+    <div class="example-title">Worked Example 5: Applying the Nernst Equation with pH</div>
+    <p><strong>Problem:</strong> Calculate the EMF of the following cell at \(298\,\mathrm{K}\):</p>
+    \[ \mathrm{Zn}(s) \mid \mathrm{Zn^{2+}}(0.1\,\mathrm{M}) \parallel \mathrm{H^+}(\mathrm{pH} = 2) \mid \mathrm{H_2}(g, 1\,\mathrm{bar}) \mid \mathrm{Pt}(s) \]
+    <p>Given \(E^\circ_{\mathrm{Zn^{2+}/Zn}} = -0.76\,\mathrm{V}\) and \(\frac{2.303 RT}{F} = 0.0591\,\mathrm{V}\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>1. Cell reaction (\(n = 2\)): \(\mathrm{Zn}(s) + 2\mathrm{H^+}(aq) \to \mathrm{Zn^{2+}}(aq) + \mathrm{H_2}(g)\).</p>
+    <p>2. Standard cell EMF:</p>
+    \[ E^\circ = E^\circ_{\mathrm{C}} - E^\circ_{\mathrm{A}} = 0.00 - (-0.76) = +0.76\,\mathrm{V} \]
+    <p>3. At \(\mathrm{pH} = 2\), \([\mathrm{H^+}] = 10^{-2}\,\mathrm{M}\). Thus the reaction quotient is:</p>
+    \[ Q = \frac{[\mathrm{Zn^{2+}}] \cdot p_{\mathrm{H_2}}}{[\mathrm{H^+}]^2} = \frac{0.1 \times 1}{(10^{-2})^2} = 10^3 \]
+    <p>4. Substitute into the Nernst equation:</p>
+    \[ E = 0.76 - \frac{0.0591}{2} \log_{10}(10^3) = 0.76 - \frac{0.0591 \times 3}{2} = 0.76 - 0.08865 \approx 0.671\,\mathrm{V} \]
+  </article>
+
+  <article class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-8" data-tutorial-language="english" data-syllabus-items="2">
+    <h3>2.4 Relationship Between Cell Potential and Gibbs Energy Change</h3>
+    <p>At constant temperature and pressure, the maximum useful (non-expansion) electrical work \(W_{\mathrm{max}}\) obtainable from a Galvanic cell equals the decrease in Gibbs energy of the cell reaction. Transferring \(n\) moles of electrons (total charge \(nF\)) across a potential difference \(E\) does electrical work \(nFE\):</p>
+    <div class="formula-box">
+      \[ \Delta_r G = -nFE \qquad \text{and} \qquad \Delta_r G^\circ = -nFE^\circ \]
+      <p>Connecting \(\Delta_r G^\circ\) to the thermodynamic equilibrium constant \(K_c\) (\(\Delta_r G^\circ = -RT \ln K_c\)):</p>
+      \[ nFE^\circ = RT \ln K_c = 2.303 RT \log_{10} K_c \]
+    </div>
+    <ul>
+      <li>If \(E &gt; 0\), then \(\Delta_r G &lt; 0\) and the cell reaction is <strong>spontaneous</strong> in the forward direction.</li>
+      <li>If \(E = 0\), then \(\Delta_r G = 0\) and the cell is at <strong>equilibrium</strong>.</li>
+      <li>If \(E &lt; 0\), then \(\Delta_r G &gt; 0\) and the reaction is <strong>non-spontaneous</strong> as written.</li>
+      <li>Unlike \(E^\circ\) (intensive), \(\Delta_r G^\circ\) is an <strong>extensive</strong> property because it scales with \(n\).</li>
+    </ul>
+  </article>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-6" data-tutorial-language="english">
+    <div class="example-title">Worked Example 6: Gibbs Energy Change and Equilibrium Constant</div>
+    <p><strong>Problem:</strong> For the cell reaction \(2\mathrm{Fe^{3+}}(aq) + 2\mathrm{I^-}(aq) \to 2\mathrm{Fe^{2+}}(aq) + \mathrm{I_2}(s)\) at \(298\,\mathrm{K}\), \(E^\circ_{\mathrm{Fe^{3+}/Fe^{2+}}} = +0.77\,\mathrm{V}\) and \(E^\circ_{\mathrm{I_2/I^-}} = +0.54\,\mathrm{V}\). Calculate \(\Delta_r G^\circ\) (in \(\mathrm{kJ\,mol^{-1}}\)) and the equilibrium constant \(K_c\). (Take \(F = 96500\,\mathrm{C\,mol^{-1}}\) and \(\frac{2.303 RT}{F} = 0.0591\,\mathrm{V}\)).</p>
+    <p><strong>Solution:</strong></p>
+    <p>1. Standard EMF (\(n = 2\) electrons transferred):</p>
+    \[ E^\circ = E^\circ_{\mathrm{C}} - E^\circ_{\mathrm{A}} = 0.77 - 0.54 = +0.23\,\mathrm{V} \]
+    <p>2. Standard Gibbs energy change:</p>
+    \[ \Delta_r G^\circ = -nFE^\circ = -2 \times 96500 \times 0.23\,\mathrm{J\,mol^{-1}} = -44390\,\mathrm{J\,mol^{-1}} = -44.39\,\mathrm{kJ\,mol^{-1}} \]
+    <p>3. Equilibrium constant:</p>
+    \[ \log_{10} K_c = \frac{nE^\circ}{0.0591} = \frac{2 \times 0.23}{0.0591} \approx 7.783 \implies K_c \approx 6.07 \times 10^7 \]
+  </article>
+
+  <h2>Part 3: Commercial Cells — Batteries and Fuel Cells</h2>
+
+  <article class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-9" data-tutorial-language="english" data-syllabus-items="2">
+    <h3>3.1 Primary and Secondary Batteries: Dry Cell and Lead Accumulator</h3>
+    <p>A battery consists of one or more Galvanic cells connected in series. Commercial batteries are classified as <strong>primary</strong> (non-rechargeable; reactants are consumed once) or <strong>secondary</strong> (rechargeable; passing an external DC current reverses the cell reaction).</p>
+
+    <h4>1. Dry Cell (Leclanché Cell — Primary Battery, \(\approx 1.5\,\mathrm{V}\))</h4>
+    <ul>
+      <li><strong>Anode:</strong> Zinc container: \(\mathrm{Zn}(s) \to \mathrm{Zn^{2+}}(aq) + 2e^-\)</li>
+      <li><strong>Cathode:</strong> Carbon (graphite) rod surrounded by powdered \(\mathrm{MnO_2}\) and carbon.</li>
+      <li><strong>Electrolyte:</strong> Moist paste of \(\mathrm{NH_4Cl}\) and \(\mathrm{ZnCl_2}\).</li>
+      <li><strong>Cathode reaction:</strong> \(\mathrm{MnO_2}(s) + \mathrm{NH_4^+}(aq) + e^- \to \mathrm{MnO(OH)}(s) + \mathrm{NH_3}(g)\)</li>
+      <li>The \(\mathrm{NH_3}\) gas does not escape; it coordinates with \(\mathrm{Zn^{2+}}\) to form the complex \([\mathrm{Zn(NH_3)_4}]^{2+}\) (preventing cell rupture). Because \(\mathrm{NH_4Cl}\) is mildly acidic, it slowly corrodes the zinc casing even when the cell is idle, limiting shelf life.</li>
+    </ul>
+
+    <h4>2. Lead Storage Battery (Lead Accumulator — Secondary Battery, \(\approx 2.0\,\mathrm{V}\) per cell)</h4>
+    <p>A standard \(12\,\mathrm{V}\) automobile battery connects six \(2\,\mathrm{V}\) cells in series. Each cell has a spongy lead (\(\mathrm{Pb}\)) anode, a lead grid packed with lead dioxide (\(\mathrm{PbO_2}\)) as cathode, and aqueous \(\mathrm{H_2SO_4}\) (\(\approx 38\%\) by mass) as electrolyte.</p>
+    <ul>
+      <li><strong>During Discharge (Galvanic mode):</strong>
+        <ul>
+          <li>Anode: \(\mathrm{Pb}(s) + \mathrm{SO_4^{2-}}(aq) \to \mathrm{PbSO_4}(s) + 2e^-\)</li>
+          <li>Cathode: \(\mathrm{PbO_2}(s) + \mathrm{SO_4^{2-}}(aq) + 4\mathrm{H^+}(aq) + 2e^- \to \mathrm{PbSO_4}(s) + 2\mathrm{H_2O}(l)\)</li>
+          <li>Overall: \(\mathrm{Pb}(s) + \mathrm{PbO_2}(s) + 2\mathrm{H_2SO_4}(aq) \to 2\mathrm{PbSO_4}(s) + 2\mathrm{H_2O}(l)\)</li>
+        </ul>
+        Notice that \(\mathrm{H_2SO_4}\) is consumed and water is formed, so the concentration and density of \(\mathrm{H_2SO_4}\) decrease during discharge.</li>
+      <li><strong>During Charging (Electrolytic mode):</strong> An external DC source reverses the overall reaction, converting solid \(\mathrm{PbSO_4}\) back into \(\mathrm{Pb}\) (at the negative terminal) and \(\mathrm{PbO_2}\) (at the positive terminal), and regenerating \(\mathrm{H_2SO_4}\).</li>
+    </ul>
+  </article>
+
+  <article class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-10" data-tutorial-language="english" data-syllabus-items="2">
+    <h3>3.2 Fuel Cells (\(\mathrm{H_2}\text{–}\mathrm{O_2}\) Fuel Cell)</h3>
+    <p>A <strong>fuel cell</strong> is a Galvanic cell designed to convert the chemical energy of continuous fuel combustion (such as \(\mathrm{H_2}\), \(\mathrm{CH_4}\), or \(\mathrm{CH_3OH}\)) directly into electrical energy, bypassing thermal engines.</p>
+    <p>In the classic <strong>\(\mathrm{H_2}\text{–}\mathrm{O_2}\) fuel cell</strong> (used in spacecraft), \(\mathrm{H_2}\) and \(\mathrm{O_2}\) gases are bubbled through porous carbon electrodes impregnated with finely divided \(\mathrm{Pt}\) or \(\mathrm{Pd}\) catalysts into concentrated aqueous \(\mathrm{KOH}\) or \(\mathrm{NaOH}\):</p>
+    <div class="formula-box">
+      <ul>
+        <li>Anode: \(2\mathrm{H_2}(g) + 4\mathrm{OH^-}(aq) \to 4\mathrm{H_2O}(l) + 4e^-\)</li>
+        <li>Cathode: \(\mathrm{O_2}(g) + 2\mathrm{H_2O}(l) + 4e^- \to 4\mathrm{OH^-}(aq)\)</li>
+        <li>Overall: \(2\mathrm{H_2}(g) + \mathrm{O_2}(g) \to 2\mathrm{H_2O}(l)\)</li>
+      </ul>
+    </div>
+    <p><strong>Key Advantages:</strong> High energy conversion efficiency (\(\approx 70\%\), compared to \(\approx 40\%\) for thermal power plants), zero polluting emissions (only pure water is produced), and continuous operation as long as fuel and oxidant are supplied.</p>
+
+    <div class="svg-card">
+      <svg viewBox="0 0 560 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic of an H2-O2 alkaline fuel cell">
+        <rect x="0" y="0" width="560" height="260" fill="#F8FAFC" rx="6"/>
+        <!-- Outer Cell Chamber -->
+        <rect x="110" y="45" width="340" height="175" fill="#FFFFFF" stroke="#1E293B" stroke-width="2" rx="4"/>
+        <!-- Electrolyte -->
+        <rect x="210" y="47" width="140" height="171" fill="#E0F2FE"/>
+        <text x="280" y="138" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">KOH(aq)</text>
+        <text x="280" y="156" font-family="sans-serif" font-size="11" fill="#475569" text-anchor="middle">Electrolyte</text>
+
+        <!-- Porous Anode & Cathode -->
+        <rect x="180" y="47" width="30" height="171" fill="#94A3B8" stroke="#1E293B" stroke-width="1.5"/>
+        <text x="195" y="238" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488" text-anchor="middle">Anode (−)</text>
+
+        <rect x="350" y="47" width="30" height="171" fill="#94A3B8" stroke="#1E293B" stroke-width="1.5"/>
+        <text x="365" y="238" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB" text-anchor="middle">Cathode (+)</text>
+
+        <!-- Gas Inlets & Water Outlet -->
+        <line x1="40" y1="130" x2="105" y2="130" stroke="#0D9488" stroke-width="3"/>
+        <polygon points="108,130 98,125 98,135" fill="#0D9488"/>
+        <text x="72" y="118" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488" text-anchor="middle">H₂ in</text>
+
+        <line x1="520" y1="130" x2="455" y2="130" stroke="#2563EB" stroke-width="3"/>
+        <polygon points="452,130 462,125 462,135" fill="#2563EB"/>
+        <text x="488" y="118" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB" text-anchor="middle">O₂ in</text>
+
+        <line x1="280" y1="220" x2="280" y2="248" stroke="#1E293B" stroke-width="2.5"/>
+        <polygon points="280,252 275,243 285,243" fill="#1E293B"/>
+        <text x="280" y="210" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1E293B" text-anchor="middle">H₂O out</text>
+
+        <!-- External Circuit -->
+        <polyline points="195,45 195,20 365,20 365,45" fill="none" stroke="#1E293B" stroke-width="2"/>
+        <polygon points="290,20 280,15 280,25" fill="#2563EB"/>
+        <text x="280" y="12" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB" text-anchor="middle">e⁻ flow →</text>
+      </svg>
+      <p class="svg-caption">H₂–O₂ alkaline fuel cell: H₂ is oxidized at the porous anode and O₂ is reduced at the porous cathode, producing water and electricity.</p>
+    </div>
+  </article>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-7" data-tutorial-language="english">
+    <div class="example-title">Worked Example 7: Lead Storage Battery Discharge Stoichiometry</div>
+    <p><strong>Problem:</strong> A lead storage battery delivers a steady current of \(10.0\,\mathrm{A}\) for \(9650\,\mathrm{s}\) during discharge. Calculate the mass of \(\mathrm{Pb}\) oxidized at the anode and the mass of \(\mathrm{H_2SO_4}\) consumed from the electrolyte. (Atomic mass of \(\mathrm{Pb} = 207.2\,\mathrm{g\,mol^{-1}}\), molar mass of \(\mathrm{H_2SO_4} = 98.0\,\mathrm{g\,mol^{-1}}\), \(F = 96500\,\mathrm{C\,mol^{-1}}\)).</p>
+    <p><strong>Solution:</strong></p>
+    <p>1. Total charge passed:</p>
+    \[ Q = I \times t = 10.0\,\mathrm{A} \times 9650\,\mathrm{s} = 96500\,\mathrm{C} = 1.0\,\mathrm{mol\ } e^- \]
+    <p>2. From the overall discharge reaction, \(\mathrm{Pb}(s) + \mathrm{PbO_2}(s) + 2\mathrm{H_2SO_4}(aq) \to 2\mathrm{PbSO_4}(s) + 2\mathrm{H_2O}(l)\), \(2\,\mathrm{mol}\) of electrons correspond to \(1\,\mathrm{mol}\) of \(\mathrm{Pb}\) and \(2\,\mathrm{mol}\) of \(\mathrm{H_2SO_4}\).</p>
+    <p>3. For \(1.0\,\mathrm{mol}\) of electrons:</p>
+    <ul>
+      <li>Moles of \(\mathrm{Pb}\) oxidized \(= 0.50\,\mathrm{mol}\), so mass \(= 0.50 \times 207.2 = 103.6\,\mathrm{g}\).</li>
+      <li>Moles of \(\mathrm{H_2SO_4}\) consumed \(= 1.0\,\mathrm{mol}\), so mass \(= 1.0 \times 98.0 = 98.0\,\mathrm{g}\).</li>
+    </ul>
+  </article>
+
+  <h2>Part 4: Practice Questions (JEE Main Level)</h2>
+  <p>The following original practice questions cover all concepts in the syllabus. For numerical-answer questions, follow the specified rounding instructions.</p>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-1" data-tutorial-language="english" data-syllabus-items="1">
+    <div class="q-header">
+      <span class="q-num">Question 1</span>
+      <span class="q-meta">Single-Correct MCQ • Easy • Conduction</span>
+    </div>
+    <p>When the temperature of a metallic conductor and an aqueous solution of \(\mathrm{KCl}\) are both increased from \(298\,\mathrm{K}\) to \(318\,\mathrm{K}\), how do their electrical conductances change?</p>
+    <ul class="options-list">
+      <li>(A) Both metallic conductance and electrolytic conductance increase.</li>
+      <li>(B) Both metallic conductance and electrolytic conductance decrease.</li>
+      <li>(C) Metallic conductance decreases, whereas electrolytic conductance increases.</li>
+      <li>(D) Metallic conductance increases, whereas electrolytic conductance decreases.</li>
+    </ul>
+    <div class="q-answer" data-tutorial-part="answer">Answer: (C)</div>
+    <div class="q-solution" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> In a metallic conductor, raising temperature increases thermal vibrations of the metal lattice, which scatters free electrons more frequently and decreases conductance. In an aqueous \(\mathrm{KCl}\) solution, raising temperature lowers solvent viscosity and increases ionic mobility, thereby increasing electrolytic conductance.</p>
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-2" data-tutorial-language="english" data-syllabus-items="1">
+    <div class="q-header">
+      <span class="q-num">Question 2</span>
+      <span class="q-meta">Single-Correct MCQ • Medium • Cell Constant &amp; Conductivity</span>
+    </div>
+    <p>The resistance of a \(0.1\,\mathrm{M}\) \(\mathrm{KCl}\) solution in a conductivity cell is \(80\,\Omega\) at \(298\,\mathrm{K}\). If the conductivity of \(0.1\,\mathrm{M}\) \(\mathrm{KCl}\) at \(298\,\mathrm{K}\) is \(0.0129\,\mathrm{S\,cm^{-1}}\), and the same cell filled with \(0.02\,\mathrm{M}\) \(\mathrm{KCl}\) gives a resistance of \(516\,\Omega\), what is the conductivity of the \(0.02\,\mathrm{M}\) \(\mathrm{KCl}\) solution?</p>
+    <ul class="options-list">
+      <li>(A) \(1.0 \times 10^{-3}\,\mathrm{S\,cm^{-1}}\)</li>
+      <li>(B) \(2.0 \times 10^{-3}\,\mathrm{S\,cm^{-1}}\)</li>
+      <li>(C) \(4.0 \times 10^{-3}\,\mathrm{S\,cm^{-1}}\)</li>
+      <li>(D) \(5.0 \times 10^{-3}\,\mathrm{S\,cm^{-1}}\)</li>
+    </ul>
+    <div class="q-answer" data-tutorial-part="answer">Answer: (B)</div>
+    <div class="q-solution" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> First find the cell constant \(G^*\) from the \(0.1\,\mathrm{M}\) \(\mathrm{KCl}\) data:</p>
+      \[ G^* = \kappa_1 \times R_1 = 0.0129\,\mathrm{S\,cm^{-1}} \times 80\,\Omega = 1.032\,\mathrm{cm^{-1}} \]
+      <p>Now compute \(\kappa_2\) for the \(0.02\,\mathrm{M}\) \(\mathrm{KCl}\) solution:</p>
+      \[ \kappa_2 = \frac{G^*}{R_2} = \frac{1.032\,\mathrm{cm^{-1}}}{516\,\Omega} = 0.0020\,\mathrm{S\,cm^{-1}} = 2.0 \times 10^{-3}\,\mathrm{S\,cm^{-1}} \]
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-3" data-tutorial-language="english" data-syllabus-items="1">
+    <div class="q-header">
+      <span class="q-num">Question 3</span>
+      <span class="q-meta">Numerical Answer • Medium • Molar Conductivity</span>
+    </div>
+    <p>A \(0.20\,\mathrm{M}\) aqueous solution of \(\mathrm{KCl}\) has a conductivity of \(2.48 \times 10^{-2}\,\mathrm{S\,cm^{-1}}\) at \(298\,\mathrm{K}\). Calculate its molar conductivity in \(\mathrm{S\,cm^2\,mol^{-1}}\). (Report as an integer.)</p>
+    <div class="q-answer" data-tutorial-part="answer">Answer: 124</div>
+    <div class="q-solution" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Using \(\Lambda_m = \frac{\kappa \times 1000}{M}\):</p>
+      \[ \Lambda_m = \frac{2.48 \times 10^{-2}\,\mathrm{S\,cm^{-1}} \times 1000}{0.20\,\mathrm{mol\,L^{-1}}} = \frac{24.8}{0.20} = 124\,\mathrm{S\,cm^2\,mol^{-1}} \]
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-4" data-tutorial-language="english" data-syllabus-items="1">
+    <div class="q-header">
+      <span class="q-num">Question 4</span>
+      <span class="q-meta">Single-Correct MCQ • Medium • Concentration Dependence</span>
+    </div>
+    <p>Which of the following statements is <strong>correct</strong> regarding the dilution of aqueous solutions of \(\mathrm{NaCl}\) (strong electrolyte) and \(\mathrm{CH_3COOH}\) (weak electrolyte)?</p>
+    <ul class="options-list">
+      <li>(A) On dilution, \(\kappa\) increases for both \(\mathrm{NaCl}\) and \(\mathrm{CH_3COOH}\).</li>
+      <li>(B) On dilution, \(\Lambda_m\) decreases for \(\mathrm{NaCl}\) and increases for \(\mathrm{CH_3COOH}\).</li>
+      <li>(C) A plot of \(\Lambda_m\) vs. \(\sqrt{c}\) is linear at low concentrations for \(\mathrm{NaCl}\), allowing direct extrapolation to \(\Lambda_m^\circ\), whereas it rises steeply and non-linearly for \(\mathrm{CH_3COOH}\).</li>
+      <li>(D) The slope \(-A\) in \(\Lambda_m = \Lambda_m^\circ - A\sqrt{c}\) is identical for \(\mathrm{NaCl}\) and \(\mathrm{MgCl_2}\) in water at \(298\,\mathrm{K}\).</li>
+    </ul>
+    <div class="q-answer" data-tutorial-part="answer">Answer: (C)</div>
+    <div class="q-solution" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> On dilution, \(\kappa\) always decreases because the number of ions per unit volume drops, while \(\Lambda_m\) always increases. For strong electrolytes like \(\mathrm{NaCl}\), \(\Lambda_m = \Lambda_m^\circ - A\sqrt{c}\) is linear at low \(c\), allowing extrapolation to \(\Lambda_m^\circ\). The constant \(A\) depends on electrolyte charge type (\(1:1\) vs. \(2:1\)), so (D) is false. Only (C) is correct.</p>
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-5" data-tutorial-language="english" data-syllabus-items="1">
+    <div class="q-header">
+      <span class="q-num">Question 5</span>
+      <span class="q-meta">Numerical Answer • Medium • Kohlrausch's Law</span>
+    </div>
+    <p>At \(298\,\mathrm{K}\), the limiting molar conductivities \(\Lambda_m^\circ\) of \(\mathrm{Ba(OH)_2}\), \(\mathrm{BaCl_2}\), and \(\mathrm{NH_4Cl}\) are \(523.2\), \(280.0\), and \(129.8\,\mathrm{S\,cm^2\,mol^{-1}}\), respectively. Calculate \(\Lambda_m^\circ\) of \(\mathrm{NH_4OH}\) in \(\mathrm{S\,cm^2\,mol^{-1}}\). (Report to one decimal place.)</p>
+    <div class="q-answer" data-tutorial-part="answer">Answer: 251.4</div>
+    <div class="q-solution" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> By Kohlrausch's law, note the stoichiometry of \(\mathrm{Ba(OH)_2}\) and \(\mathrm{BaCl_2}\):</p>
+      \[ \Lambda_m^\circ(\mathrm{NH_4OH}) = \Lambda_m^\circ(\mathrm{NH_4Cl}) + \frac{1}{2}\Lambda_m^\circ(\mathrm{Ba(OH)_2}) - \frac{1}{2}\Lambda_m^\circ(\mathrm{BaCl_2}) \]
+      \[ \Lambda_m^\circ(\mathrm{NH_4OH}) = 129.8 + \frac{523.2}{2} - \frac{280.0}{2} = 129.8 + 261.6 - 140.0 = 251.4\,\mathrm{S\,cm^2\,mol^{-1}} \]
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-6" data-tutorial-language="english" data-syllabus-items="1">
+    <div class="q-header">
+      <span class="q-num">Question 6</span>
+      <span class="q-meta">Single-Correct MCQ • Hard • Degree of Dissociation &amp; \(K_a\)</span>
+    </div>
+    <p>The molar conductivity of a \(0.002\,\mathrm{M}\) aqueous solution of a weak monobasic acid is \(39.0\,\mathrm{S\,cm^2\,mol^{-1}}\) at \(298\,\mathrm{K}\). If its limiting molar conductivity is \(390.0\,\mathrm{S\,cm^2\,mol^{-1}}\), what is the acid dissociation constant \(K_a\)?</p>
+    <ul class="options-list">
+      <li>(A) \(2.00 \times 10^{-5}\)</li>
+      <li>(B) \(2.22 \times 10^{-5}\)</li>
+      <li>(C) \(1.80 \times 10^{-5}\)</li>
+      <li>(D) \(2.22 \times 10^{-4}\)</li>
+    </ul>
+    <div class="q-answer" data-tutorial-part="answer">Answer: (B)</div>
+    <div class="q-solution" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Degree of dissociation:</p>
+      \[ \alpha = \frac{\Lambda_m}{\Lambda_m^\circ} = \frac{39.0}{390.0} = 0.10 \]
+      <p>Using Ostwald's dilution law without dropping \(\alpha\) in the denominator:</p>
+      \[ K_a = \frac{c\alpha^2}{1 - \alpha} = \frac{0.002 \times (0.10)^2}{1 - 0.10} = \frac{2.0 \times 10^{-5}}{0.90} \approx 2.22 \times 10^{-5} \]
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-7" data-tutorial-language="english" data-syllabus-items="1">
+    <div class="q-header">
+      <span class="q-num">Question 7</span>
+      <span class="q-meta">Numerical Answer • Hard • Solubility Product</span>
+    </div>
+    <p>At \(298\,\mathrm{K}\), the conductivity of a saturated aqueous solution of \(\mathrm{BaSO_4}\) is \(4.50 \times 10^{-6}\,\mathrm{S\,cm^{-1}}\), while that of the pure water used is \(1.64 \times 10^{-6}\,\mathrm{S\,cm^{-1}}\). If \(\Lambda_m^\circ(\mathrm{BaSO_4}) = 286.0\,\mathrm{S\,cm^2\,mol^{-1}}\), the solubility product \(K_{sp}\) of \(\mathrm{BaSO_4}\) is \(x \times 10^{-10}\). Find the value of \(x\). (Report as an integer.)</p>
+    <div class="q-answer" data-tutorial-part="answer">Answer: 1</div>
+    <div class="q-solution" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Subtract the conductivity of water:</p>
+      \[ \kappa_{\mathrm{s}} = 4.50 \times 10^{-6} - 1.64 \times 10^{-6} = 2.86 \times 10^{-6}\,\mathrm{S\,cm^{-1}} \]
+      <p>Solubility \(s\) in \(\mathrm{mol\,L^{-1}}\):</p>
+      \[ s = \frac{\kappa_{\mathrm{s}} \times 1000}{\Lambda_m^\circ} = \frac{2.86 \times 10^{-6} \times 1000}{286.0} = 1.0 \times 10^{-5}\,\mathrm{mol\,L^{-1}} \]
+      <p>For \(\mathrm{BaSO_4}\), \(K_{sp} = s^2 = (1.0 \times 10^{-5})^2 = 1.0 \times 10^{-10}\), so \(x = 1\).</p>
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-8" data-tutorial-language="english" data-syllabus-items="2">
+    <div class="q-header">
+      <span class="q-num">Question 8</span>
+      <span class="q-meta">Single-Correct MCQ • Easy • Galvanic vs. Electrolytic Cells</span>
+    </div>
+    <p>For a Daniell cell, \(\mathrm{Zn}(s) \mid \mathrm{Zn^{2+}}(1\,\mathrm{M}) \parallel \mathrm{Cu^{2+}}(1\,\mathrm{M}) \mid \mathrm{Cu}(s)\) with \(E^\circ = 1.10\,\mathrm{V}\), an opposing external potential \(E_{\mathrm{ext}} = 1.40\,\mathrm{V}\) is applied. Which of the following occurs?</p>
+    <ul class="options-list">
+      <li>(A) Electrons flow from \(\mathrm{Zn}\) to \(\mathrm{Cu}\) and \(\mathrm{Zn}\) dissolves.</li>
+      <li>(B) Electrons flow from \(\mathrm{Cu}\) to \(\mathrm{Zn}\) and \(\mathrm{Zn}\) deposits at the \(\mathrm{Zn}\) electrode.</li>
+      <li>(C) No current flows through the cell.</li>
+      <li>(D) \(\mathrm{Cu^{2+}}\) ions are reduced at the \(\mathrm{Cu}\) electrode.</li>
+    </ul>
+    <div class="q-answer" data-tutorial-part="answer">Answer: (B)</div>
+    <div class="q-solution" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Because \(E_{\mathrm{ext}} = 1.40\,\mathrm{V} &gt; 1.10\,\mathrm{V}\), the cell operates as an electrolytic cell and the spontaneous reaction reverses: \(\mathrm{Cu}\) is oxidized at the anode, electrons are driven externally from \(\mathrm{Cu}\) to \(\mathrm{Zn}\), and \(\mathrm{Zn^{2+}}\) is reduced (deposited) at the \(\mathrm{Zn}\) cathode.</p>
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-9" data-tutorial-language="english" data-syllabus-items="2">
+    <div class="q-header">
+      <span class="q-num">Question 9</span>
+      <span class="q-meta">Single-Correct MCQ • Medium • Standard Electrode Potentials</span>
+    </div>
+    <p>Given the standard reduction potentials: \(E^\circ_{\mathrm{Cr_2O_7^{2-}/Cr^{3+}}} = +1.33\,\mathrm{V}\), \(E^\circ_{\mathrm{Cl_2/Cl^-}} = +1.36\,\mathrm{V}\), \(E^\circ_{\mathrm{MnO_4^-/Mn^{2+}}} = +1.51\,\mathrm{V}\), and \(E^\circ_{\mathrm{Cr^{3+}/Cr}} = -0.74\,\mathrm{V}\). Which species is the strongest reducing agent among \(\mathrm{Cr^{3+}}\), \(\mathrm{Cl^-}\), \(\mathrm{Mn^{2+}}\), and \(\mathrm{Cr}\)?</p>
+    <ul class="options-list">
+      <li>(A) \(\mathrm{Mn^{2+}}\)</li>
+      <li>(B) \(\mathrm{Cl^-}\)</li>
+      <li>(C) \(\mathrm{Cr^{3+}}\)</li>
+      <li>(D) \(\mathrm{Cr}\)</li>
+    </ul>
+    <div class="q-answer" data-tutorial-part="answer">Answer: (D)</div>
+    <div class="q-solution" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> A stronger reducing agent corresponds to a lower (more negative) standard reduction potential for its redox couple. Among the given couples, \(\mathrm{Cr^{3+}/Cr}\) has the lowest reduction potential (\(-0.74\,\mathrm{V}\)), so metallic \(\mathrm{Cr}\) is the strongest reducing agent.</p>
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-10" data-tutorial-language="english" data-syllabus-items="2">
+    <div class="q-header">
+      <span class="q-num">Question 10</span>
+      <span class="q-meta">Single-Correct MCQ • Hard • Intensive Nature of \(E^\circ\)</span>
+    </div>
+    <p>Given \(E^\circ_{\mathrm{Fe^{3+}/Fe^{2+}}} = +0.77\,\mathrm{V}\) and \(E^\circ_{\mathrm{Fe^{2+}/Fe}} = -0.44\,\mathrm{V}\), what is the standard reduction potential \(E^\circ_{\mathrm{Fe^{3+}/Fe}}\)?</p>
+    <ul class="options-list">
+      <li>(A) \(+0.33\,\mathrm{V}\)</li>
+      <li>(B) \(-0.037\,\mathrm{V}\)</li>
+      <li>(C) \(-0.11\,\mathrm{V}\)</li>
+      <li>(D) \(+0.11\,\mathrm{V}\)</li>
+    </ul>
+    <div class="q-answer" data-tutorial-part="answer">Answer: (B)</div>
+    <div class="q-solution" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Add the \(\Delta G^\circ = -nFE^\circ\) values of the two half-reactions:</p>
+      <ul>
+        <li>\(\mathrm{Fe^{3+}} + e^- \to \mathrm{Fe^{2+}} \qquad \Delta G_1^\circ = -1F(0.77) = -0.77F\)</li>
+        <li>\(\mathrm{Fe^{2+}} + 2e^- \to \mathrm{Fe} \qquad \Delta G_2^\circ = -2F(-0.44) = +0.88F\)</li>
+      </ul>
+      <p>Adding gives \(\mathrm{Fe^{3+}} + 3e^- \to \mathrm{Fe}\) (\(n = 3\)) with \(\Delta G_3^\circ = (-0.77 + 0.88)F = +0.11F\). Therefore:</p>
+      \[ E^\circ_{\mathrm{Fe^{3+}/Fe}} = -\frac{\Delta G_3^\circ}{3F} = -\frac{0.11}{3} \approx -0.037\,\mathrm{V} \]
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-11" data-tutorial-language="english" data-syllabus-items="2">
+    <div class="q-header">
+      <span class="q-num">Question 11</span>
+      <span class="q-meta">Numerical Answer • Medium • Nernst Equation</span>
+    </div>
+    <p>Calculate the EMF (in \(\mathrm{V}\)) of the cell \(\mathrm{Mg}(s) \mid \mathrm{Mg^{2+}}(0.001\,\mathrm{M}) \parallel \mathrm{Cu^{2+}}(0.0001\,\mathrm{M}) \mid \mathrm{Cu}(s)\) at \(298\,\mathrm{K}\). Given \(E^\circ_{\mathrm{Mg^{2+}/Mg}} = -2.37\,\mathrm{V}\), \(E^\circ_{\mathrm{Cu^{2+}/Cu}} = +0.34\,\mathrm{V}\), and \(\frac{2.303 RT}{F} = 0.059\,\mathrm{V}\). (Round to two decimal places.)</p>
+    <div class="q-answer" data-tutorial-part="answer">Answer: 2.68</div>
+    <div class="q-solution" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Overall reaction (\(n = 2\)): \(\mathrm{Mg}(s) + \mathrm{Cu^{2+}}(aq) \to \mathrm{Mg^{2+}}(aq) + \mathrm{Cu}(s)\).</p>
+      \[ E^\circ = 0.34 - (-2.37) = 2.71\,\mathrm{V} \]
+      \[ Q = \frac{[\mathrm{Mg^{2+}}]}{[\mathrm{Cu^{2+}}]} = \frac{0.001}{0.0001} = 10 \]
+      \[ E = 2.71 - \frac{0.059}{2} \log_{10}(10) = 2.71 - 0.0295 = 2.6805\,\mathrm{V} \approx 2.68\,\mathrm{V} \]
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-12" data-tutorial-language="english" data-syllabus-items="2">
+    <div class="q-header">
+      <span class="q-num">Question 12</span>
+      <span class="q-meta">Single-Correct MCQ • Hard • Concentration Cell &amp; pH</span>
+    </div>
+    <p>The EMF of the hydrogen concentration cell \(\mathrm{Pt} \mid \mathrm{H_2}(1\,\mathrm{bar}) \mid \mathrm{H^+}(\mathrm{pH} = x) \parallel \mathrm{H^+}(\mathrm{pH} = 1) \mid \mathrm{H_2}(1\,\mathrm{bar}) \mid \mathrm{Pt}\) is \(0.295\,\mathrm{V}\) at \(298\,\mathrm{K}\). Taking \(\frac{2.303 RT}{F} = 0.059\,\mathrm{V}\), what is the value of \(x\)?</p>
+    <ul class="options-list">
+      <li>(A) \(4\)</li>
+      <li>(B) \(5\)</li>
+      <li>(C) \(6\)</li>
+      <li>(D) \(7\)</li>
+    </ul>
+    <div class="q-answer" data-tutorial-part="answer">Answer: (C)</div>
+    <div class="q-solution" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> For this concentration cell, \(E^\circ = 0\). With \(\mathrm{H_2} \to 2\mathrm{H^+}_{\mathrm{L}} + 2e^-\) at the anode and \(2\mathrm{H^+}_{\mathrm{R}} + 2e^- \to \mathrm{H_2}\) at the cathode (\(n = 2\)):</p>
+      \[ E = \frac{0.059}{2} \log_{10} \frac{[\mathrm{H^+}]_{\mathrm{R}}^2}{[\mathrm{H^+}]_{\mathrm{L}}^2} = 0.059 \log_{10} \frac{[\mathrm{H^+}]_{\mathrm{R}}}{[\mathrm{H^+}]_{\mathrm{L}}} = 0.059\,(\mathrm{pH}_{\mathrm{L}} - \mathrm{pH}_{\mathrm{R}}) \]
+      \[ 0.295 = 0.059\,(x - 1) \implies x - 1 = 5 \implies x = 6 \]
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-13" data-tutorial-language="english" data-syllabus-items="2">
+    <div class="q-header">
+      <span class="q-num">Question 13</span>
+      <span class="q-meta">Single-Correct MCQ • Medium • Gibbs Energy &amp; Equilibrium Constant</span>
+    </div>
+    <p>For the cell reaction \(\mathrm{Cu}(s) + 2\mathrm{Ag^+}(aq) \to \mathrm{Cu^{2+}}(aq) + 2\mathrm{Ag}(s)\) at \(298\,\mathrm{K}\), \(E^\circ = +0.46\,\mathrm{V}\). Taking \(F = 96500\,\mathrm{C\,mol^{-1}}\) and \(\frac{2.303 RT}{F} = 0.059\,\mathrm{V}\), what are \(\Delta_r G^\circ\) and \(\log_{10} K_c\)?</p>
+    <ul class="options-list">
+      <li>(A) \(\Delta_r G^\circ = -44.39\,\mathrm{kJ\,mol^{-1}}\), \(\log_{10} K_c = 7.80\)</li>
+      <li>(B) \(\Delta_r G^\circ = -88.78\,\mathrm{kJ\,mol^{-1}}\), \(\log_{10} K_c = 15.59\)</li>
+      <li>(C) \(\Delta_r G^\circ = +88.78\,\mathrm{kJ\,mol^{-1}}\), \(\log_{10} K_c = 15.59\)</li>
+      <li>(D) \(\Delta_r G^\circ = -88.78\,\mathrm{kJ\,mol^{-1}}\), \(\log_{10} K_c = 7.80\)</li>
+    </ul>
+    <div class="q-answer" data-tutorial-part="answer">Answer: (B)</div>
+    <div class="q-solution" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Here \(n = 2\).</p>
+      \[ \Delta_r G^\circ = -nFE^\circ = -2 \times 96500 \times 0.46\,\mathrm{J\,mol^{-1}} = -88780\,\mathrm{J\,mol^{-1}} = -88.78\,\mathrm{kJ\,mol^{-1}} \]
+      \[ \log_{10} K_c = \frac{nE^\circ}{0.059} = \frac{2 \times 0.46}{0.059} \approx 15.59 \]
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-14" data-tutorial-language="english" data-syllabus-items="2">
+    <div class="q-header">
+      <span class="q-num">Question 14</span>
+      <span class="q-meta">Single-Correct MCQ • Easy • Dry Cell</span>
+    </div>
+    <p>In a dry cell (Leclanché cell), what is the oxidation state of manganese in the reduction product formed at the cathode, and what happens to the \(\mathrm{NH_3}\) produced during discharge?</p>
+    <ul class="options-list">
+      <li>(A) \(+2\); \(\mathrm{NH_3}\) escapes as a gas through the carbon rod.</li>
+      <li>(B) \(+3\); \(\mathrm{NH_3}\) coordinates with \(\mathrm{Zn^{2+}}\) to form a complex ion.</li>
+      <li>(C) \(+4\); \(\mathrm{NH_3}\) neutralizes \(\mathrm{ZnCl_2}\) to form \(\mathrm{Zn(OH)_2}\).</li>
+      <li>(D) \(+3\); \(\mathrm{NH_3}\) is oxidized back to \(\mathrm{N_2}\) at the anode.</li>
+    </ul>
+    <div class="q-answer" data-tutorial-part="answer">Answer: (B)</div>
+    <div class="q-solution" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> At the cathode, \(\mathrm{MnO_2}\) (\(\mathrm{Mn}\) in \(+4\) state) is reduced to \(\mathrm{MnO(OH)}\), in which \(\mathrm{Mn}\) has an oxidation state of \(+3\). The \(\mathrm{NH_3}\) generated combines with \(\mathrm{Zn^{2+}}\) ions to form the soluble complex \([\mathrm{Zn(NH_3)_4}]^{2+}\), preventing gas pressure buildup.</p>
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-15" data-tutorial-language="english" data-syllabus-items="2">
+    <div class="q-header">
+      <span class="q-num">Question 15</span>
+      <span class="q-meta">Single-Correct MCQ • Medium • Lead Storage Battery</span>
+    </div>
+    <p>During the <strong>charging</strong> of a lead storage battery, which of the following statements is correct?</p>
+    <ul class="options-list">
+      <li>(A) \(\mathrm{PbSO_4}\) at the cathode is reduced to \(\mathrm{Pb}\), and the density of \(\mathrm{H_2SO_4}\) increases.</li>
+      <li>(B) \(\mathrm{PbSO_4}\) at the anode is reduced to \(\mathrm{Pb}\), and the density of \(\mathrm{H_2SO_4}\) decreases.</li>
+      <li>(C) Both \(\mathrm{Pb}\) and \(\mathrm{PbO_2}\) are converted into \(\mathrm{PbSO_4}\).</li>
+      <li>(D) Water is produced and \(\mathrm{H_2SO_4}\) is consumed.</li>
+    </ul>
+    <div class="q-answer" data-tutorial-part="answer">Answer: (A)</div>
+    <div class="q-solution" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> During charging (electrolytic mode), the overall discharge reaction is reversed: \(2\mathrm{PbSO_4}(s) + 2\mathrm{H_2O}(l) \to \mathrm{Pb}(s) + \mathrm{PbO_2}(s) + 2\mathrm{H_2SO_4}(aq)\). At the cathode (reduction), \(\mathrm{PbSO_4}\) is reduced to \(\mathrm{Pb}\); at the anode (oxidation), \(\mathrm{PbSO_4}\) is oxidized to \(\mathrm{PbO_2}\). Because \(\mathrm{H_2SO_4}\) is regenerated and \(\mathrm{H_2O}\) is consumed, the density of the \(\mathrm{H_2SO_4}\) electrolyte increases.</p>
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-16" data-tutorial-language="english" data-syllabus-items="2">
+    <div class="q-header">
+      <span class="q-num">Question 16</span>
+      <span class="q-meta">Single-Correct MCQ • Medium • Fuel Cells</span>
+    </div>
+    <p>In an \(\mathrm{H_2}\text{–}\mathrm{O_2}\) fuel cell operating with aqueous \(\mathrm{KOH}\) as the electrolyte, what are the correct anode and cathode half-cell reactions?</p>
+    <ul class="options-list">
+      <li>(A) Anode: \(\mathrm{O_2} + 2\mathrm{H_2O} + 4e^- \to 4\mathrm{OH^-}\); Cathode: \(2\mathrm{H_2} + 4\mathrm{OH^-} \to 4\mathrm{H_2O} + 4e^-\)</li>
+      <li>(B) Anode: \(2\mathrm{H_2} + 4\mathrm{OH^-} \to 4\mathrm{H_2O} + 4e^-\); Cathode: \(\mathrm{O_2} + 2\mathrm{H_2O} + 4e^- \to 4\mathrm{OH^-}\)</li>
+      <li>(C) Anode: \(\mathrm{H_2} \to 2\mathrm{H^+} + 2e^-\); Cathode: \(\mathrm{O_2} + 4\mathrm{H^+} + 4e^- \to 2\mathrm{H_2O}\)</li>
+      <li>(D) Anode: \(4\mathrm{OH^-} \to \mathrm{O_2} + 2\mathrm{H_2O} + 4e^-\); Cathode: \(2\mathrm{H_2O} + 2e^- \to \mathrm{H_2} + 2\mathrm{OH^-}\)</li>
+    </ul>
+    <div class="q-answer" data-tutorial-part="answer">Answer: (B)</div>
+    <div class="q-solution" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> In an alkaline \(\mathrm{H_2}\text{–}\mathrm{O_2}\) fuel cell, \(\mathrm{H_2}\) is oxidized at the anode in the presence of \(\mathrm{OH^-}\) (\(2\mathrm{H_2} + 4\mathrm{OH^-} \to 4\mathrm{H_2O} + 4e^-\)), while \(\mathrm{O_2}\) is reduced at the cathode (\(\mathrm{O_2} + 2\mathrm{H_2O} + 4e^- \to 4\mathrm{OH^-}\)).</p>
+    </div>
+  </article>
+
+  <h2>Part 5: Common Pitfalls and Concise Revision Recap</h2>
+
+  <div class="pitfalls-box">
+    <h3>High-Yield Pitfalls to Avoid in JEE Main</h3>
+    <ul>
+      <li><strong>Unit Mismatch in \(\Lambda_m\):</strong> Always verify whether \(\kappa\) is in \(\mathrm{S\,cm^{-1}}\) (use \(\Lambda_m = \frac{\kappa \times 1000}{M}\)) or \(\mathrm{S\,m^{-1}}\) (use \(\Lambda_m = \frac{\kappa}{1000\,M}\)).</li>
+      <li><strong>Forgetting Water Conductivity in \(K_{sp}\):</strong> Subtract \(\kappa_{\mathrm{w}}\) from \(\kappa_{\mathrm{sol}}\) before computing the solubility of sparingly soluble salts.</li>
+      <li><strong>Adding \(E^\circ\) Values Directly:</strong> Never add or multiply \(E^\circ\) values when combining half-reactions. Always convert to \(\Delta G^\circ = -nFE^\circ\), add \(\Delta G^\circ\), and then divide by \(-n_{\mathrm{net}}F\).</li>
+      <li><strong>Electrode Polarity vs. Reaction Type:</strong> Oxidation is <em>always</em> at the anode and reduction is <em>always</em> at the cathode, even though the anode is (−) in a Galvanic cell and (+) in an electrolytic cell.</li>
+      <li><strong>Stoichiometric Powers in the Nernst \(Q\):</strong> Always raise each concentration or partial pressure to its balanced stoichiometric coefficient, and omit pure solids and pure liquids.</li>
+    </ul>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Quantity / Law</th>
+        <th>Key Equation</th>
+        <th>Units / Conditions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Conductivity &amp; Cell Constant</td>
+        <td>\(\kappa = \frac{G^*}{R}\), where \(G^* = \frac{l}{A}\)</td>
+        <td>\(\kappa\) in \(\mathrm{S\,cm^{-1}}\), \(G^*\) in \(\mathrm{cm^{-1}}\), \(R\) in \(\Omega\)</td>
+      </tr>
+      <tr>
+        <td>Molar Conductivity</td>
+        <td>\(\Lambda_m = \frac{\kappa \times 1000}{M}\)</td>
+        <td>\(\Lambda_m\) in \(\mathrm{S\,cm^2\,mol^{-1}}\), \(M\) in \(\mathrm{mol\,L^{-1}}\)</td>
+      </tr>
+      <tr>
+        <td>Debye–Hückel–Onsager</td>
+        <td>\(\Lambda_m = \Lambda_m^\circ - A\sqrt{c}\)</td>
+        <td>Strong electrolytes at low \(c\)</td>
+      </tr>
+      <tr>
+        <td>Kohlrausch's Law</td>
+        <td>\(\Lambda_m^\circ = \nu_+ \lambda_+^\circ + \nu_- \lambda_-^\circ\)</td>
+        <td>Infinite dilution (\(c \to 0\))</td>
+      </tr>
+      <tr>
+        <td>Standard Cell EMF</td>
+        <td>\(E^\circ = E^\circ_{\mathrm{C}} - E^\circ_{\mathrm{A}}\)</td>
+        <td>Both \(E^\circ_{\mathrm{C}}, E^\circ_{\mathrm{A}}\) as reduction potentials</td>
+      </tr>
+      <tr>
+        <td>Nernst Equation (\(298\,\mathrm{K}\))</td>
+        <td>\(E = E^\circ - \frac{0.0591}{n}\log_{10} Q\)</td>
+        <td>\(n =\) moles of \(e^-\) transferred</td>
+      </tr>
+      <tr>
+        <td>Gibbs Energy &amp; Equilibrium</td>
+        <td>\(\Delta_r G^\circ = -nFE^\circ = -2.303RT\log_{10} K_c\)</td>
+        <td>\(E &gt; 0 \iff \Delta_r G &lt; 0\) (spontaneous)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Part 6: Syllabus Coverage Checklist</h2>
+  <p>This checklist maps every concept in the chapter syllabus to its teaching section, worked examples, and practice questions within this tutorial.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Syllabus Item &amp; Concept</th>
+        <th>Teaching Section</th>
+        <th>Worked Examples</th>
+        <th>Practice Questions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Item 1: Electrolytic &amp; metallic conduction</td>
+        <td>Section 1.1</td>
+        <td>—</td>
+        <td>Q1</td>
+      </tr>
+      <tr>
+        <td>Item 1: Conductance, conductivity, cell constant</td>
+        <td>Section 1.2</td>
+        <td>Worked Example 1</td>
+        <td>Q2</td>
+      </tr>
+      <tr>
+        <td>Item 1: Molar conductivity &amp; variation with concentration</td>
+        <td>Section 1.3</td>
+        <td>Worked Example 2</td>
+        <td>Q3, Q4</td>
+      </tr>
+      <tr>
+        <td>Item 1: Kohlrausch's law &amp; applications (\(\Lambda_m^\circ\), \(\alpha\), \(K_a\), \(K_{sp}\))</td>
+        <td>Section 1.4</td>
+        <td>Worked Examples 2, 3</td>
+        <td>Q5, Q6, Q7</td>
+      </tr>
+      <tr>
+        <td>Item 2: Electrolytic vs. Galvanic cells &amp; salt bridge</td>
+        <td>Section 2.1</td>
+        <td>—</td>
+        <td>Q8</td>
+      </tr>
+      <tr>
+        <td>Item 2: Electrode potentials, SHE, half-cell &amp; cell reactions, EMF</td>
+        <td>Section 2.2</td>
+        <td>Worked Example 4</td>
+        <td>Q9, Q10</td>
+      </tr>
+      <tr>
+        <td>Item 2: Nernst equation &amp; applications (concentration cells, pH)</td>
+        <td>Section 2.3</td>
+        <td>Worked Example 5</td>
+        <td>Q11, Q12</td>
+      </tr>
+      <tr>
+        <td>Item 2: Cell potential, Gibbs energy change &amp; \(K_c\)</td>
+        <td>Section 2.4</td>
+        <td>Worked Example 6</td>
+        <td>Q13</td>
+      </tr>
+      <tr>
+        <td>Item 2: Dry cell (Leclanché cell)</td>
+        <td>Section 3.1</td>
+        <td>—</td>
+        <td>Q14</td>
+      </tr>
+      <tr>
+        <td>Item 2: Lead storage accumulator</td>
+        <td>Section 3.1</td>
+        <td>Worked Example 7</td>
+        <td>Q15</td>
+      </tr>
+      <tr>
+        <td>Item 2: Fuel cells (\(\mathrm{H_2}\text{–}\mathrm{O_2}\) fuel cell)</td>
+        <td>Section 3.2</td>
+        <td>—</td>
+        <td>Q16</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+</body>
+</html>

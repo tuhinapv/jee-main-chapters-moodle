@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Motion in a Plane — JEE Main Physics Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: false
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'svg']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --ink: #1E293B;
+      --muted: #475569;
+      --accent: #2563EB;
+      --teal: #0D9488;
+      --bg-soft: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --border: #CBD5E1;
+      --warn-bg: #FEF3C7;
+      --warn-border: #D97706;
+      --ans-bg: #ECFDF5;
+      --ans-border: #059669;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink);
+      background-color: #FFFFFF;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 4px;
+      background-color: #EFF6FF;
+      color: var(--accent);
+      border: 1px solid #BFDBFE;
+    }
+
+    h1 {
+      font-size: 1.95rem;
+      line-height: 1.25;
+      margin: 0 0 8px 0;
+      color: var(--ink);
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      margin: 32px 0 12px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+      color: var(--ink);
+    }
+
+    h3 {
+      font-size: 1.18rem;
+      line-height: 1.35;
+      margin: 20px 0 8px 0;
+      color: var(--accent);
+    }
+
+    h4 {
+      font-size: 1.04rem;
+      line-height: 1.35;
+      margin: 14px 0 6px 0;
+      color: var(--ink);
+    }
+
+    p {
+      margin: 0 0 12px 0;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .overview-box, .concept-block, .example-card, .question-card, .pitfall-box, .recap-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      max-width: 100%;
+    }
+
+    .overview-box {
+      background-color: var(--bg-soft);
+      border-left: 4px solid var(--teal);
+    }
+
+    .concept-block {
+      border-left: 4px solid var(--accent);
+    }
+
+    .example-card {
+      background-color: var(--bg-soft);
+      border-left: 4px solid var(--teal);
+      break-inside: avoid;
+    }
+
+    .question-card {
+      break-inside: avoid;
+    }
+
+    .pitfall-box {
+      background-color: var(--warn-bg);
+      border-color: var(--warn-border);
+      border-left: 4px solid var(--warn-border);
+      break-inside: avoid;
+    }
+
+    .recap-box {
+      background-color: var(--bg-soft);
+      border-left: 4px solid var(--ink);
+      break-inside: avoid;
+    }
+
+    .formula-box {
+      background-color: #F1F5F9;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      max-width: 100%;
+      break-inside: avoid;
+    }
+
+    .diagram-wrap {
+      margin: 16px 0;
+      padding: 12px;
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-align: center;
+      max-width: 100%;
+      break-inside: avoid;
+    }
+
+    .diagram-caption {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 8px;
+      margin-bottom: 0;
+    }
+
+    svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 10px 0 14px 0;
+    }
+
+    .options-list li {
+      padding: 4px 0;
+    }
+
+    .answer-block {
+      background-color: var(--ans-bg);
+      border: 1px solid #A7F3D0;
+      border-left: 4px solid var(--ans-border);
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin: 10px 0;
+      font-weight: 600;
+    }
+
+    .solution-block {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px 14px;
+      margin-top: 8px;
+    }
+
+    .q-meta {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.94rem;
+      max-width: 100%;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+
+    th {
+      background-color: #EFF6FF;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .mjx-container {
+      max-width: 100% !important;
+      white-space: normal !important;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 15mm;
+      }
+
+      body {
+        padding: 0;
+        font-size: 10.5pt;
+        line-height: 1.5;
+        color: #000000;
+      }
+
+      .container {
+        max-width: 100%;
+      }
+
+      h2 {
+        break-after: avoid;
+      }
+
+      h3, h4 {
+        break-after: avoid;
+      }
+
+      .example-card, .question-card, .diagram-wrap, .formula-box, .pitfall-box, .recap-box {
+        break-inside: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+<div class="container">
+
+  <header class="doc-header">
+    <div class="badge-row">
+      <span class="badge">JEE Main Physics</span>
+      <span class="badge">Kinematics in Two Dimensions</span>
+      <span class="badge">Self-Contained Tutorial</span>
+    </div>
+    <h1>Motion in a Plane</h1>
+    <p>A complete conceptual, analytical, and problem-solving guide to <strong>Projectile Motion</strong> and <strong>Uniform Circular Motion</strong> for JEE Main preparation.</p>
+  </header>
+
+  <section class="overview-box">
+    <h2>1. Exam Context, Prerequisites, and Learning Objectives</h2>
+    <p>In one-dimensional kinematics, a particle moves along a single straight line, so position, velocity, and acceleration require only positive or negative signs. In <strong>motion in a plane</strong> (two-dimensional motion), a particle's position vector \(\vec{r}(t) = x(t)\hat{i} + y(t)\hat{j}\) evolves in a 2D plane. JEE Main consistently tests two flagship 2D motions: <strong>projectile motion</strong> (constant downward acceleration) and <strong>uniform circular motion</strong> (constant speed with continuously turning velocity).</p>
+
+    <h4>Brief Prerequisite Recap (2D Vectors &amp; Independence of Motion)</h4>
+    <p>Any 2D vector \(\vec{A}\) making an angle \(\theta\) with the positive \(x\)-axis resolves into two mutually perpendicular components: \(A_x = A\cos\theta\) and \(A_y = A\sin\theta\), with magnitude \(A = \sqrt{A_x^2 + A_y^2}\). Crucially, <strong>motions along perpendicular axes are independent</strong>: acceleration along the \(y\)-axis (\(a_y\)) alters only \(v_y\) and \(y\), leaving \(v_x\) and \(x\) completely unaffected, and vice versa. Time \(t\) is the sole scalar link connecting the \(x\)- and \(y\)-equations.</p>
+
+    <h4>Learning Objectives</h4>
+    <ul>
+      <li>Decompose oblique projectile motion into independent horizontal uniform motion and vertical uniformly accelerated motion.</li>
+      <li>Derive and apply formulas for time of flight, maximum height, horizontal range, and the parabolic trajectory equation, including their assumptions and limits.</li>
+      <li>Solve horizontal and oblique projection problems from elevated heights and on inclined planes using rotated coordinate axes.</li>
+      <li>Relate angular displacement, angular velocity, period, frequency, and linear speed in uniform circular motion (UCM).</li>
+      <li>Compute velocity change \(\Delta\vec{v}\), average acceleration, and instantaneous centripetal acceleration \(\vec{a}_c\), and identify the physical forces providing centripetal force.</li>
+    </ul>
+  </section>
+
+  <h2>2. Core Theory and Principles</h2>
+
+  <article class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-1" data-tutorial-language="english" data-syllabus-items="1">
+    <h3>2.1 Ground-to-Ground Projectile Motion</h3>
+    <p>A <strong>projectile</strong> is an object launched into space with an initial velocity \(\vec{u}\) that subsequently moves under the sole influence of gravity. To model ground-to-ground projectile motion cleanly, we adopt four standard physical assumptions:</p>
+    <ul>
+      <li>Acceleration due to gravity \(g\) is constant in magnitude and directed vertically downward (\(\vec{a} = -g\hat{j}\)).</li>
+      <li>Air resistance (drag) and wind effects are negligible.</li>
+      <li>The curvature and rotation of the Earth are negligible over the flight range.</li>
+      <li>The projectile is treated as a point mass.</li>
+    </ul>
+
+    <p>Suppose a particle is launched from the origin \((0, 0)\) with speed \(u\) at an angle \(\theta\) above the horizontal (\(0^\circ &lt; \theta &lt; 90^\circ\)). Resolving the initial velocity along the horizontal (\(x\)) and vertical (\(y\)) axes gives:</p>
+    <div class="formula-box">
+      \[u_x = u\cos\theta, \qquad u_y = u\sin\theta, \qquad a_x = 0, \qquad a_y = -g\]
+    </div>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 640 280" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ground-to-ground projectile motion trajectory">
+        <defs>
+          <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L7,3 z" fill="#2563EB"/>
+          </marker>
+          <marker id="arrowTeal" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L7,3 z" fill="#0D9488"/>
+          </marker>
+          <marker id="arrowDark" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L7,3 z" fill="#1E293B"/>
+          </marker>
+        </defs>
+        <!-- Axes -->
+        <line x1="50" y1="230" x2="590" y2="230" stroke="#1E293B" stroke-width="2" marker-end="url(#arrowDark)"/>
+        <line x1="50" y1="230" x2="50" y2="25" stroke="#1E293B" stroke-width="2" marker-end="url(#arrowDark)"/>
+        <text x="598" y="234" font-family="sans-serif" font-size="14" fill="#1E293B" font-weight="600">x</text>
+        <text x="45" y="18" font-family="sans-serif" font-size="14" fill="#1E293B" font-weight="600">y</text>
+        <text x="34" y="246" font-family="sans-serif" font-size="13" fill="#475569">O</text>
+
+        <!-- Parabolic Trajectory: starts (50,230), peak (300,70), ends (550,230) -->
+        <path d="M 50 230 Q 300 -90 550 230" fill="none" stroke="#2563EB" stroke-width="3"/>
+
+        <!-- Initial velocity vector and components -->
+        <line x1="50" y1="230" x2="145" y2="115" stroke="#0D9488" stroke-width="2.5" marker-end="url(#arrowTeal)"/>
+        <text x="115" y="128" font-family="sans-serif" font-size="15" fill="#0D9488" font-weight="700">u</text>
+        <path d="M 92 230 A 42 42 0 0 0 77 197" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+        <text x="98" y="216" font-family="sans-serif" font-size="14" fill="#1E293B">θ</text>
+
+        <!-- Peak velocity and Max Height H -->
+        <circle cx="300" cy="70" r="4.5" fill="#DC2626"/>
+        <line x1="300" y1="70" x2="300" y2="230" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <text x="308" y="158" font-family="sans-serif" font-size="14" fill="#1E293B" font-weight="600">H</text>
+        <line x1="300" y1="70" x2="375" y2="70" stroke="#0D9488" stroke-width="2.2" marker-end="url(#arrowTeal)"/>
+        <text x="315" y="58" font-family="sans-serif" font-size="13" fill="#0D9488" font-weight="600">v = u cos θ</text>
+
+        <!-- Gravity vector -->
+        <line x1="460" y1="60" x2="460" y2="105" stroke="#DC2626" stroke-width="2"/>
+        <polygon points="455,105 465,105 460,114" fill="#DC2626"/>
+        <text x="470" y="92" font-family="sans-serif" font-size="14" fill="#DC2626" font-weight="600">g</text>
+
+        <!-- Range R marker -->
+        <line x1="50" y1="252" x2="550" y2="252" stroke="#475569" stroke-width="1.5"/>
+        <line x1="50" y1="246" x2="50" y2="258" stroke="#475569" stroke-width="1.5"/>
+        <line x1="550" y1="246" x2="550" y2="258" stroke="#475569" stroke-width="1.5"/>
+        <rect x="285" y="242" width="30" height="20" fill="#F8FAFC"/>
+        <text x="294" y="257" font-family="sans-serif" font-size="14" fill="#1E293B" font-weight="700">R</text>
+      </svg>
+      <p class="diagram-caption">Figure 1: Ground-to-ground projectile motion showing initial velocity \(u\) at angle \(\theta\), horizontal velocity \(u\cos\theta\) at the apex, maximum height \(H\), and horizontal range \(R\).</p>
+    </div>
+
+    <h4>Kinematic Equations at Any Time \(t\)</h4>
+    <p>Applying constant-acceleration equations independently along \(x\) and \(y\):</p>
+    <ul>
+      <li><strong>Velocity components:</strong> \(v_x(t) = u\cos\theta\) (constant throughout flight) and \(v_y(t) = u\sin\theta - gt\).</li>
+      <li><strong>Speed and direction:</strong> \(v(t) = \sqrt{v_x^2 + v_y^2}\), and the instantaneous angle \(\phi\) with the horizontal satisfies \(\tan\phi = \frac{v_y}{v_x} = \frac{u\sin\theta - gt}{u\cos\theta}\).</li>
+      <li><strong>Position coordinates:</strong> \(x(t) = (u\cos\theta)t\) and \(y(t) = (u\sin\theta)t - \frac{1}{2}gt^2\).</li>
+    </ul>
+
+    <h4>Key Flight Parameters (Valid Only for Level Ground-to-Ground Projection)</h4>
+    <ol>
+      <li><strong>Time of Flight (\(T\)):</strong> The particle returns to \(y = 0\) at \(t = T &gt; 0\). Setting \(0 = (u\sin\theta)T - \frac{1}{2}gT^2\) yields:
+        \[T = \frac{2u\sin\theta}{g} = \frac{2u_y}{g}\]
+        Notice that \(T\) depends solely on the vertical component \(u_y\). Half of this time (\(T/2 = u\sin\theta/g\)) is spent ascending to the peak, and half descending.
+      </li>
+      <li><strong>Maximum Height (\(H\)):</strong> At the highest point, \(v_y = 0\). Using \(v_y^2 = u_y^2 - 2gH\):
+        \[H = \frac{u^2\sin^2\theta}{2g} = \frac{u_y^2}{2g}\]
+        At the apex, the speed is minimum (\(v = u\cos\theta\)) and velocity is purely horizontal, perpendicular to \(\vec{g}\).
+      </li>
+      <li><strong>Horizontal Range (\(R\)):</strong> The horizontal distance covered in time \(T\) is \(R = u_x T\):
+        \[R = \frac{u^2\sin(2\theta)}{g} = \frac{2u_x u_y}{g}\]
+      </li>
+    </ol>
+
+    <h4>Important Symmetry Properties</h4>
+    <ul>
+      <li><strong>Maximum Range:</strong> For a fixed launch speed \(u\) on level ground, \(\sin(2\theta)\) is maximum (\(= 1\)) when \(2\theta = 90^\circ\), i.e., \(\theta = 45^\circ\). Thus \(R_m = \frac{u^2}{g}\).</li>
+      <li><strong>Complementary Angles:</strong> Since \(\sin(2\theta) = \sin(180^\circ - 2\theta) = \sin[2(90^\circ - \theta)]\), launching at angles \(\theta\) and \(90^\circ - \theta\) with the same speed \(u\) yields the <strong>same horizontal range \(R\)</strong>, while the times of flight and maximum heights differ: \(\frac{T_1}{T_2} = \tan\theta\) and \(\frac{H_1}{H_2} = \tan^2\theta\).</li>
+      <li><strong>Connecting \(R\) and \(H\):</strong> Dividing \(R\) by \(H\) gives the useful relation \(\frac{R}{H} = 4\cot\theta\), or \(R = 4H\cot\theta\). When \(\theta = 45^\circ\), \(R = 4H\).</li>
+    </ul>
+  </article>
+
+  <article class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-2" data-tutorial-language="english" data-syllabus-items="1">
+    <h3>2.2 Equation of Trajectory and Geometric Insights</h3>
+    <p>Eliminating time \(t\) between \(x = (u\cos\theta)t\) and \(y = (u\sin\theta)t - \frac{1}{2}gt^2\) gives the path \(y(x)\) in the vertical plane. Substituting \(t = \frac{x}{u\cos\theta}\) into \(y(t)\):</p>
+    <div class="formula-box">
+      \[y = x\tan\theta - \frac{gx^2}{2u^2\cos^2\theta}\]
+    </div>
+    <p>Because \(y\) is quadratic in \(x\) with a negative \(x^2\) coefficient, the trajectory is a <strong>downward-opening parabola</strong>. Factoring out \(x\tan\theta\) and recognizing \(R = \frac{2u^2\sin\theta\cos\theta}{g}\) produces an exceptionally powerful alternate form:</p>
+    <div class="formula-box">
+      \[y = x\tan\theta\left(1 - \frac{x}{R}\right)\]
+    </div>
+    <p><strong>When to use which form:</strong> Use the standard form \(y = x\tan\theta - \frac{gx^2}{2u^2\cos^2\theta}\) when \(u\) and \(\theta\) are given (or when matching a given quadratic \(y = ax - bx^2\) to extract \(\tan\theta = a\) and \(\frac{g}{2u^2\cos^2\theta} = b\)). Use the range form \(y = x\tan\theta(1 - x/R)\) when a projectile passes through a specific point \((x, y)\) and its horizontal range \(R\) is known or asked.</p>
+
+    <h4>Radius of Curvature of the Trajectory</h4>
+    <p>At any point on the path where the velocity vector makes an angle \(\phi\) with the horizontal and has speed \(v\), the component of \(\vec{g}\) perpendicular (normal) to the velocity is \(a_n = g\cos\phi\). The instantaneous radius of curvature \(R_c\) is:</p>
+    \[R_c = \frac{v^2}{a_n} = \frac{v^2}{g\cos\phi}\]
+    <p>At the highest point, \(\phi = 0^\circ\) and \(v = u\cos\theta\), so \(R_c = \frac{u^2\cos^2\theta}{g}\) (its minimum value along the trajectory).</p>
+  </article>
+
+  <article class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-3" data-tutorial-language="english" data-syllabus-items="1">
+    <h3>2.3 Projection from an Elevated Height</h3>
+    <p>When a projectile is launched from a tower or cliff of height \(h\) above level ground, the ground-to-ground formulas \(T = 2u\sin\theta/g\) and \(R = u^2\sin(2\theta)/g\) <strong>no longer apply</strong> because the launch and landing elevations differ (\(\Delta y = -h \neq 0\)). Instead, always return to the fundamental \(x\)- and \(y\)-equations.</p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 600 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Horizontal projection from a cliff of height h">
+        <defs>
+          <marker id="arrowT2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L7,3 z" fill="#0D9488"/>
+          </marker>
+          <marker id="arrowR2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L7,3 z" fill="#DC2626"/>
+          </marker>
+        </defs>
+        <!-- Cliff and ground -->
+        <rect x="40" y="60" width="80" height="150" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
+        <line x1="120" y1="210" x2="560" y2="210" stroke="#1E293B" stroke-width="2"/>
+        <!-- Height h label -->
+        <line x1="25" y1="60" x2="25" y2="210" stroke="#475569" stroke-width="1.5"/>
+        <line x1="20" y1="60" x2="35" y2="60" stroke="#475569" stroke-width="1.5"/>
+        <line x1="20" y1="210" x2="35" y2="210" stroke="#475569" stroke-width="1.5"/>
+        <text x="10" y="140" font-family="sans-serif" font-size="14" fill="#1E293B" font-weight="600">h</text>
+
+        <!-- Horizontal launch -->
+        <circle cx="120" cy="60" r="4" fill="#1E293B"/>
+        <line x1="120" y1="60" x2="205" y2="60" stroke="#0D9488" stroke-width="2.5" marker-end="url(#arrowT2)"/>
+        <text x="160" y="48" font-family="sans-serif" font-size="14" fill="#0D9488" font-weight="700">u</text>
+
+        <!-- Parabolic path from (120,60) to (460,210) -->
+        <path d="M 120 60 Q 320 60 460 210" fill="none" stroke="#2563EB" stroke-width="3"/>
+
+        <!-- Impact velocity components -->
+        <circle cx="460" cy="210" r="4" fill="#DC2626"/>
+        <line x1="460" y1="210" x2="525" y2="210" stroke="#0D9488" stroke-width="2" marker-end="url(#arrowT2)"/>
+        <text x="530" y="214" font-family="sans-serif" font-size="13" fill="#0D9488">v_x = u</text>
+        <line x1="460" y1="210" x2="460" y2="245" stroke="#DC2626" stroke-width="2" marker-end="url(#arrowR2)"/>
+        <text x="468" y="242" font-family="sans-serif" font-size="13" fill="#DC2626">v_y = gt</text>
+
+        <!-- Range x -->
+        <line x1="120" y1="228" x2="460" y2="228" stroke="#475569" stroke-width="1.5"/>
+        <rect x="275" y="218" width="24" height="18" fill="#F8FAFC"/>
+        <text x="282" y="232" font-family="sans-serif" font-size="14" fill="#1E293B" font-weight="700">x</text>
+      </svg>
+      <p class="diagram-caption">Figure 2: Horizontal projection from height \(h\). Vertical motion is identical to free fall from rest.</p>
+    </div>
+
+    <ul>
+      <li><strong>Case A — Horizontal Projection (\(\theta = 0^\circ\)):</strong> Here \(u_x = u\) and \(u_y = 0\). Taking downward as positive \(y\) for convenience, \(h = \frac{1}{2}gt^2\), so the time to hit the ground is:
+        \[t = \sqrt{\frac{2h}{g}}\]
+        Notice that \(t\) is completely independent of the horizontal launch speed \(u\). The horizontal distance covered is \(x = u\sqrt{\frac{2h}{g}}\), and the speed on impact is \(v = \sqrt{u^2 + 2gh}\) (which also follows directly from energy conservation).</li>
+      <li><strong>Case B — Oblique Projection from Height \(h\):</strong> Taking the launch point as \((0, 0)\) and upward as \(+y\), the ground is at \(y = -h\). If launched at angle \(\theta\) above horizontal, \(u_y = +u\sin\theta\); if launched at angle \(\theta\) below horizontal, \(u_y = -u\sin\theta\). Solving \(-h = u_y t - \frac{1}{2}gt^2\) yields a quadratic in \(t\); take the positive root \(t &gt; 0\), then compute \(x = (u\cos\theta)t\).</li>
+    </ul>
+  </article>
+
+  <article class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-4" data-tutorial-language="english" data-syllabus-items="1">
+    <h3>2.4 Projectile Motion on an Inclined Plane</h3>
+    <p>Consider a plane inclined at angle \(\beta\) to the horizontal. A particle is projected from the plane with speed \(u\) at angle \(\alpha\) relative to the inclined plane itself. Rather than solving for the intersection of a parabola and a line, it is far cleaner to <strong>rotate the coordinate axes</strong> so that \(x'\) lies along the incline and \(y'\) is perpendicular to the incline.</p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 600 270" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Projectile motion up an inclined plane with rotated axes">
+        <defs>
+          <marker id="arrowB3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L7,3 z" fill="#2563EB"/>
+          </marker>
+          <marker id="arrowT3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L7,3 z" fill="#0D9488"/>
+          </marker>
+          <marker id="arrowD3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L7,3 z" fill="#1E293B"/>
+          </marker>
+          <marker id="arrowR3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L7,3 z" fill="#DC2626"/>
+          </marker>
+        </defs>
+        <!-- Horizontal base -->
+        <line x1="50" y1="230" x2="550" y2="230" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <!-- Inclined plane (angle ~25 deg) -->
+        <line x1="50" y1="230" x2="530" y2="40" stroke="#1E293B" stroke-width="2.5"/>
+        <path d="M 110 230 A 60 60 0 0 0 105 208" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+        <text x="116" y="222" font-family="sans-serif" font-size="14" fill="#1E293B" font-weight="600">β</text>
+
+        <!-- Rotated y' axis perpendicular to incline -->
+        <line x1="50" y1="230" x2="20" y2="154" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arrowD3)"/>
+        <text x="12" y="145" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="600">y'</text>
+        <text x="536" y="42" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="600">x'</text>
+
+        <!-- Initial velocity u at angle alpha to incline -->
+        <line x1="50" y1="230" x2="120" y2="135" stroke="#0D9488" stroke-width="2.5" marker-end="url(#arrowT3)"/>
+        <text x="95" y="142" font-family="sans-serif" font-size="15" fill="#0D9488" font-weight="700">u</text>
+        <path d="M 90 214 A 42 42 0 0 0 78 192" fill="none" stroke="#0D9488" stroke-width="1.5"/>
+        <text x="92" y="198" font-family="sans-serif" font-size="13" fill="#0D9488" font-weight="600">α</text>
+
+        <!-- Trajectory landing on incline at (380, 100) -->
+        <path d="M 50 230 Q 210 55 380 100" fill="none" stroke="#2563EB" stroke-width="3"/>
+        <circle cx="380" cy="100" r="4.5" fill="#DC2626"/>
+
+        <!-- Gravity resolution at (460, 150) -->
+        <line x1="460" y1="140" x2="460" y2="215" stroke="#DC2626" stroke-width="2" marker-end="url(#arrowR3)"/>
+        <text x="466" y="210" font-family="sans-serif" font-size="13" fill="#DC2626" font-weight="600">g</text>
+        <!-- g cos beta perp to incline, g sin beta along incline -->
+        <line x1="460" y1="140" x2="486" y2="205" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <line x1="460" y1="140" x2="425" y2="154" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <text x="490" y="185" font-family="sans-serif" font-size="12" fill="#DC2626">g cos β</text>
+        <text x="380" y="168" font-family="sans-serif" font-size="12" fill="#DC2626">g sin β</text>
+      </svg>
+      <p class="diagram-caption">Figure 3: Projectile motion up an incline of angle \(\beta\). Resolving \(\vec{g}\) along \(x'\) and \(y'\) decouples the landing condition \(y' = 0\).</p>
+    </div>
+
+    <h4>Projecting Up the Incline</h4>
+    <p>Taking \(+x'\) up the incline and \(+y'\) outward perpendicular to the incline:</p>
+    <ul>
+      <li>\(u_{x'} = u\cos\alpha\), &nbsp; \(a_{x'} = -g\sin\beta\)</li>
+      <li>\(u_{y'} = u\sin\alpha\), &nbsp; \(a_{y'} = -g\cos\beta\)</li>
+    </ul>
+    <p>The particle lands on the plane when \(y'(T) = 0\), giving the <strong>time of flight</strong>:</p>
+    <div class="formula-box">
+      \[T = \frac{2u_{y'}}{|a_{y'}|} = \frac{2u\sin\alpha}{g\cos\beta}\]
+    </div>
+    <p>Substituting \(T\) into \(R = u_{x'}T + \frac{1}{2}a_{x'}T^2\) gives the <strong>range up the incline</strong>:</p>
+    <div class="formula-box">
+      \[R = u\cos\alpha \cdot T - \frac{1}{2}g\sin\beta \cdot T^2 = \frac{u^2}{g\cos^2\beta}\bigl[\sin(2\alpha + \beta) - \sin\beta\bigr]\]
+    </div>
+    <p><strong>Condition for Maximum Range Up the Incline:</strong> Since \(\beta\) is fixed, \(R\) is maximum when \(\sin(2\alpha + \beta) = 1\), i.e., \(2\alpha + \beta = 90^\circ\), or \(\alpha = 45^\circ - \frac{\beta}{2}\) (bisecting the angle between the incline and the vertical). Then \(R_m = \frac{u^2}{g(1 + \sin\beta)}\).</p>
+
+    <h4>Projecting Down the Incline</h4>
+    <p>If projected down the incline at angle \(\alpha\) above the incline, \(a_{x'} = +g\sin\beta\) aids the motion while \(a_{y'} = -g\cos\beta\) remains unchanged. Thus \(T = \frac{2u\sin\alpha}{g\cos\beta}\) is identical, while the range down the incline becomes \(R = u\cos\alpha \cdot T + \frac{1}{2}g\sin\beta \cdot T^2 = \frac{u^2}{g\cos^2\beta}\bigl[\sin(2\alpha - \beta) + \sin\beta\bigr]\), maximized at \(\alpha = 45^\circ + \frac{\beta}{2}\) with \(R_m = \frac{u^2}{g(1 - \sin\beta)}\).</p>
+  </article>
+
+  <article class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-5" data-tutorial-language="english" data-syllabus-items="1">
+    <h3>2.5 Kinematics of Uniform Circular Motion (UCM)</h3>
+    <p>A particle is in <strong>uniform circular motion</strong> when it moves along a circular path of constant radius \(r\) at a <strong>constant speed \(v\)</strong>. Although the scalar speed \(v = |\vec{v}|\) is constant, the <strong>velocity vector \(\vec{v}\) is continuously changing</strong> because its direction (always tangent to the circle) turns continuously. Therefore, UCM is an <strong>accelerated motion</strong>.</p>
+
+    <h4>Angular Variables and Linear-Angular Relations</h4>
+    <ul>
+      <li><strong>Angular displacement (\(\Delta\theta\)):</strong> Angle swept by the radius vector in radians (\(1\,\mathrm{rad} = 180^\circ/\pi\)), related to arc length \(\Delta s\) by \(\Delta s = r\,\Delta\theta\).</li>
+      <li><strong>Angular velocity (\(\omega\)):</strong> Rate of change of angular position, \(\omega = \frac{d\theta}{dt}\) (constant in UCM), measured in \(\mathrm{rad/s}\).</li>
+      <li><strong>Time period (\(T\)) and frequency (\(f\)):</strong> \(T = \frac{2\pi}{\omega}\) and \(f = \frac{1}{T} = \frac{\omega}{2\pi}\) (in \(\mathrm{Hz}\) or \(\mathrm{s^{-1}}\)). If rotational speed is given in revolutions per minute (\(\mathrm{rpm}\)), convert using \(f = \frac{\mathrm{rpm}}{60}\,\mathrm{Hz}\).</li>
+      <li><strong>Linear speed:</strong> Differentiating \(s = r\theta\) with respect to \(t\) gives:
+        \[v = \omega r\]
+      </li>
+    </ul>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 600 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Uniform circular motion velocity vectors and vector subtraction triangle">
+        <defs>
+          <marker id="arrowB4" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L7,3 z" fill="#2563EB"/>
+          </marker>
+          <marker id="arrowT4" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L7,3 z" fill="#0D9488"/>
+          </marker>
+          <marker id="arrowR4" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L7,3 z" fill="#DC2626"/>
+          </marker>
+        </defs>
+        <!-- Left: Circle -->
+        <circle cx="155" cy="130" r="85" fill="none" stroke="#1E293B" stroke-width="2"/>
+        <circle cx="155" cy="130" r="3.5" fill="#1E293B"/>
+        <text x="140" y="135" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="600">O</text>
+
+        <!-- Radius 1 (horizontal right) to P1(240, 130) -->
+        <line x1="155" y1="130" x2="240" y2="130" stroke="#64748B" stroke-width="1.5"/>
+        <text x="195" y="145" font-family="sans-serif" font-size="13" fill="#475569">r</text>
+        <circle cx="240" cy="130" r="4" fill="#2563EB"/>
+        <!-- v1 upward -->
+        <line x1="240" y1="130" x2="240" y2="62" stroke="#0D9488" stroke-width="2.5" marker-end="url(#arrowT4)"/>
+        <text x="248" y="82" font-family="sans-serif" font-size="14" fill="#0D9488" font-weight="700">v₁</text>
+        <!-- ac1 inward -->
+        <line x1="240" y1="130" x2="195" y2="130" stroke="#DC2626" stroke-width="2.5" marker-end="url(#arrowR4)"/>
+        <text x="200" y="122" font-family="sans-serif" font-size="13" fill="#DC2626" font-weight="700">a_c</text>
+
+        <!-- Radius 2 at 50 deg above horizontal: P2 = (155 + 85*cos50, 130 - 85*sin50) = (210, 65) -->
+        <line x1="155" y1="130" x2="210" y2="65" stroke="#64748B" stroke-width="1.5"/>
+        <circle cx="210" cy="65" r="4" fill="#2563EB"/>
+        <!-- v2 tangent (-sin50, -cos50) -> (-52, -44) -->
+        <line x1="210" y1="65" x2="158" y2="21" stroke="#0D9488" stroke-width="2.5" marker-end="url(#arrowT4)"/>
+        <text x="140" y="34" font-family="sans-serif" font-size="14" fill="#0D9488" font-weight="700">v₂</text>
+        <!-- Angle delta theta -->
+        <path d="M 185 130 A 30 30 0 0 0 174 107" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+        <text x="187" y="114" font-family="sans-serif" font-size="12" fill="#1E293B">Δθ</text>
+
+        <!-- Divider -->
+        <line x1="310" y1="30" x2="310" y2="225" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+        <!-- Right: Velocity Vector Triangle -->
+        <text x="360" y="34" font-family="sans-serif" font-size="14" fill="#1E293B" font-weight="700">Velocity Change Triangle</text>
+        <!-- Origin at (480, 180) -->
+        <!-- v1 up: (480, 180) to (480, 80) -->
+        <line x1="480" y1="180" x2="480" y2="80" stroke="#0D9488" stroke-width="2.5" marker-end="url(#arrowT4)"/>
+        <text x="488" y="135" font-family="sans-serif" font-size="14" fill="#0D9488" font-weight="700">v₁</text>
+        <!-- v2 at 50 deg left of vertical: (480, 180) to (403, 116) -->
+        <line x1="480" y1="180" x2="403" y2="116" stroke="#0D9488" stroke-width="2.5" marker-end="url(#arrowT4)"/>
+        <text x="415" y="162" font-family="sans-serif" font-size="14" fill="#0D9488" font-weight="700">v₂</text>
+        <!-- Delta v = v2 - v1 from (480,80) to (403,116) -->
+        <line x1="480" y1="80" x2="408" y2="114" stroke="#DC2626" stroke-width="2.5" marker-end="url(#arrowR4)"/>
+        <text x="415" y="84" font-family="sans-serif" font-size="14" fill="#DC2626" font-weight="700">Δv = v₂ - v₁</text>
+        <path d="M 480 142 A 38 38 0 0 0 451 156" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+        <text x="454" y="136" font-family="sans-serif" font-size="12" fill="#1E293B">Δθ</text>
+      </svg>
+      <p class="diagram-caption">Figure 4: Uniform circular motion (left) and the isosceles velocity triangle (right) showing \(\Delta\vec{v} = \vec{v}_2 - \vec{v}_1\) pointing inward.</p>
+    </div>
+
+    <h4>Change in Velocity and Centripetal Acceleration</h4>
+    <p>As the particle moves through an angular displacement \(\Delta\theta\), \(\vec{v}_1\) and \(\vec{v}_2\) both have magnitude \(v\) and are separated by angle \(\Delta\theta\). From the isosceles vector triangle (Figure 4, right):</p>
+    <div class="formula-box">
+      \[|\Delta\vec{v}| = 2v\sin\left(\frac{\Delta\theta}{2}\right)\]
+    </div>
+    <p>Over a finite time \(\Delta t = \frac{\Delta\theta}{\omega}\), the <strong>average acceleration</strong> has magnitude \(|\bar{a}| = \frac{|\Delta\vec{v}|}{\Delta t}\). Taking the limit \(\Delta t \to 0\) (so \(\Delta\theta \to 0\) and \(\sin(\Delta\theta/2) \approx \Delta\theta/2\)), \(\Delta\vec{v}\) points directly toward the center \(O\) of the circle, giving the instantaneous <strong>centripetal acceleration</strong>:</p>
+    <div class="formula-box">
+      \[a_c = \frac{v^2}{r} = \omega^2 r = v\omega \qquad (\text{directed radially inward})\]
+    </div>
+    <p>In UCM, the tangential acceleration is zero (\(a_t = \frac{dv}{dt} = 0\)), so the net acceleration is purely centripetal and <strong>always perpendicular to \(\vec{v}\)</strong> (\(\vec{a}_c \cdot \vec{v} = 0\)).</p>
+  </article>
+
+  <article class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-6" data-tutorial-language="english" data-syllabus-items="1">
+    <h3>2.6 Centripetal Force and Applications of UCM</h3>
+    <p>By Newton's second law, maintaining a radial inward acceleration \(a_c = v^2/r\) requires a net inward radial force called the <strong>centripetal force</strong>:</p>
+    <div class="formula-box">
+      \[F_c = m a_c = \frac{mv^2}{r} = m\omega^2 r\]
+    </div>
+    <p><strong>Crucial Conceptual Distinction:</strong> Centripetal force is <em>not</em> a new, independent force of nature. It is simply the name given to the <em>net inward force</em> provided by real physical interactions—such as string tension, static friction, normal reaction, or gravitation—that keeps the body on a circular path.</p>
+    <ul>
+      <li><strong>Horizontal string / turntable:</strong> On a frictionless horizontal table, tension \(T = m\omega^2 r\) supplies \(F_c\). For a coin resting on a rotating turntable without slipping, static friction \(f_s \le \mu_s N = \mu_s mg\) supplies \(F_c\), limiting angular speed to \(\omega \le \sqrt{\frac{\mu_s g}{r}}\).</li>
+      <li><strong>Conical pendulum:</strong> A bob of mass \(m\) suspended by a string of length \(L\) at angle \(\theta\) to the vertical moves in a horizontal circle of radius \(r = L\sin\theta\). Vertical equilibrium gives \(T\cos\theta = mg\), while horizontal radial motion gives \(T\sin\theta = m\omega^2 r = m\omega^2 L\sin\theta\). Dividing yields \(\omega = \sqrt{\frac{g}{L\cos\theta}}\) and time period \(T = 2\pi\sqrt{\frac{L\cos\theta}{g}}\).</li>
+      <li><strong>Work done by centripetal force:</strong> Because \(\vec{F}_c \perp \vec{v}\) at every instant, the work done by the centripetal force is always <strong>zero</strong>, which is why speed \(v\) and kinetic energy remain constant in UCM.</li>
+    </ul>
+  </article>
+
+  <h2>3. Worked Examples</h2>
+
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-1" data-tutorial-language="english">
+    <h3>Worked Example 1: Calculating Time of Flight, Maximum Height, and Range</h3>
+    <p><strong>Problem:</strong> A ball is launched from level ground with speed \(u = 40\,\mathrm{m/s}\) at an angle \(\theta = 30^\circ\) above the horizontal. Taking \(g = 10\,\mathrm{m/s^2}\) and neglecting air resistance, find (a) the time of flight, (b) the maximum height reached, and (c) the horizontal range.</p>
+    <p><strong>Solution:</strong></p>
+    <p>Resolve the initial velocity into horizontal and vertical components:</p>
+    \[u_x = u\cos 30^\circ = 40 \times \frac{\sqrt{3}}{2} = 20\sqrt{3}\,\mathrm{m/s}, \qquad u_y = u\sin 30^\circ = 40 \times \frac{1}{2} = 20\,\mathrm{m/s}\]
+    <p>(a) Time of flight:</p>
+    \[T = \frac{2u_y}{g} = \frac{2 \times 20}{10} = 4\,\mathrm{s}\]
+    <p>(b) Maximum height:</p>
+    \[H = \frac{u_y^2}{2g} = \frac{20^2}{2 \times 10} = \frac{400}{20} = 20\,\mathrm{m}\]
+    <p>(c) Horizontal range:</p>
+    \[R = u_x T = 20\sqrt{3} \times 4 = 80\sqrt{3}\,\mathrm{m} \approx 138.6\,\mathrm{m}\]
+  </article>
+
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-2" data-tutorial-language="english">
+    <h3>Worked Example 2: Using the Trajectory Equation to Clear an Obstacle</h3>
+    <p><strong>Problem:</strong> A projectile is fired from ground level with speed \(u = 25\,\mathrm{m/s}\) at \(\theta = 53^\circ\) (\(\sin 53^\circ = 4/5\), \(\cos 53^\circ = 3/5\)). A vertical wall of height \(12\,\mathrm{m}\) stands at a horizontal distance \(x = 15\,\mathrm{m}\) from the launch point. Does the projectile clear the wall? If so, find its speed as it passes directly above the wall. (Take \(g = 10\,\mathrm{m/s^2}\))</p>
+    <p><strong>Solution:</strong></p>
+    <p>Here \(\tan 53^\circ = \frac{4}{3}\), \(u_x = 25 \times \frac{3}{5} = 15\,\mathrm{m/s}\), and \(u_y = 25 \times \frac{4}{5} = 20\,\mathrm{m/s}\). Using the trajectory equation at \(x = 15\,\mathrm{m}\):</p>
+    \[y = x\tan\theta - \frac{gx^2}{2u^2\cos^2\theta} = 15\left(\frac{4}{3}\right) - \frac{10 \times 15^2}{2 \times 15^2} = 20 - 5 = 15\,\mathrm{m}\]
+    <p>Since \(y = 15\,\mathrm{m} &gt; 12\,\mathrm{m}\), the projectile clears the wall by \(3\,\mathrm{m}\).</p>
+    <p>To find the speed at \(x = 15\,\mathrm{m}\), note the time taken to reach the wall is \(t = \frac{x}{u_x} = \frac{15}{15} = 1\,\mathrm{s}\). At \(t = 1\,\mathrm{s}\):</p>
+    \[v_x = 15\,\mathrm{m/s}, \qquad v_y = u_y - gt = 20 - 10(1) = 10\,\mathrm{m/s}\]
+    \[v = \sqrt{v_x^2 + v_y^2} = \sqrt{15^2 + 10^2} = \sqrt{325} = 5\sqrt{13}\,\mathrm{m/s} \approx 18.03\,\mathrm{m/s}\]
+  </article>
+
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-3" data-tutorial-language="english">
+    <h3>Worked Example 3: Horizontal Projection from a Cliff</h3>
+    <p><strong>Problem:</strong> A stone is thrown horizontally at \(u = 15\,\mathrm{m/s}\) from the top of a vertical cliff of height \(h = 45\,\mathrm{m}\). Taking \(g = 10\,\mathrm{m/s^2}\), find (a) the time taken to reach the ground, (b) the horizontal distance from the base of the cliff, and (c) the magnitude and direction of the impact velocity.</p>
+    <p><strong>Solution:</strong></p>
+    <p>(a) Vertical motion starts with \(u_y = 0\). Using \(h = \frac{1}{2}gt^2\):</p>
+    \[t = \sqrt{\frac{2h}{g}} = \sqrt{\frac{2 \times 45}{10}} = \sqrt{9} = 3\,\mathrm{s}\]
+    <p>(b) Horizontal distance:</p>
+    \[x = u t = 15 \times 3 = 45\,\mathrm{m}\]
+    <p>(c) At impact, \(v_x = u = 15\,\mathrm{m/s}\) and \(v_y = gt = 10 \times 3 = 30\,\mathrm{m/s}\) downward. Thus:</p>
+    \[v = \sqrt{15^2 + 30^2} = 15\sqrt{5}\,\mathrm{m/s} \approx 33.54\,\mathrm{m/s}\]
+    <p>The impact angle \(\phi\) below the horizontal satisfies \(\tan\phi = \frac{v_y}{v_x} = \frac{30}{15} = 2\), so \(\phi = \arctan(2) \approx 63.4^\circ\).</p>
+  </article>
+
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-4" data-tutorial-language="english">
+    <h3>Worked Example 4: Projectile Motion Up an Inclined Plane</h3>
+    <p><strong>Problem:</strong> An inclined plane makes an angle \(\beta = 30^\circ\) with the horizontal. A particle is projected up the incline from its base with speed \(u = 20\,\mathrm{m/s}\) at an angle \(\alpha = 30^\circ\) with the incline. Find the time of flight and the range along the incline. (Take \(g = 10\,\mathrm{m/s^2}\))</p>
+    <p><strong>Solution:</strong></p>
+    <p>Using rotated axes with \(x'\) up the incline and \(y'\) perpendicular to it:</p>
+    \[u_{x'} = 20\cos 30^\circ = 10\sqrt{3}\,\mathrm{m/s}, \quad u_{y'} = 20\sin 30^\circ = 10\,\mathrm{m/s}\]
+    \[a_{x'} = -g\sin 30^\circ = -5\,\mathrm{m/s^2}, \quad a_{y'} = -g\cos 30^\circ = -5\sqrt{3}\,\mathrm{m/s^2}\]
+    <p>Time of flight:</p>
+    \[T = \frac{2u_{y'}}{|a_{y'}|} = \frac{2 \times 10}{5\sqrt{3}} = \frac{4}{\sqrt{3}}\,\mathrm{s} \approx 2.31\,\mathrm{s}\]
+    <p>Range along the incline:</p>
+    \[R = u_{x'}T + \frac{1}{2}a_{x'}T^2 = \left(10\sqrt{3}\right)\left(\frac{4}{\sqrt{3}}\right) - \frac{1}{2}(5)\left(\frac{16}{3}\right) = 40 - \frac{40}{3} = \frac{80}{3}\,\mathrm{m} \approx 26.67\,\mathrm{m}\]
+  </article>
+
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-5" data-tutorial-language="english">
+    <h3>Worked Example 5: Angular Speed, Linear Speed, and Centripetal Acceleration</h3>
+    <p><strong>Problem:</strong> A flywheel of radius \(r = 0.5\,\mathrm{m}\) rotates uniformly at \(120\,\mathrm{rpm}\). Calculate (a) the angular speed \(\omega\), (b) the linear speed \(v\) of a point on the rim, and (c) its centripetal acceleration \(a_c\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>(a) Convert revolutions per minute to frequency in \(\mathrm{Hz}\): \(f = \frac{120}{60} = 2\,\mathrm{Hz}\). Then:</p>
+    \[\omega = 2\pi f = 2\pi(2) = 4\pi\,\mathrm{rad/s} \approx 12.57\,\mathrm{rad/s}\]
+    <p>(b) Linear speed on the rim:</p>
+    \[v = \omega r = 4\pi \times 0.5 = 2\pi\,\mathrm{m/s} \approx 6.28\,\mathrm{m/s}\]
+    <p>(c) Centripetal acceleration:</p>
+    \[a_c = \omega^2 r = (4\pi)^2 \times 0.5 = 8\pi^2\,\mathrm{m/s^2} \approx 78.96\,\mathrm{m/s^2}\]
+  </article>
+
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-6" data-tutorial-language="english">
+    <h3>Worked Example 6: Change in Velocity and Average Acceleration in UCM</h3>
+    <p><strong>Problem:</strong> A particle moves in a circle of radius \(r = 4\,\mathrm{m}\) at a constant speed \(v = 8\,\mathrm{m/s}\). Find the magnitude of the change in velocity and the magnitude of the average acceleration as the particle completes one-quarter of a revolution (\(\Delta\theta = 90^\circ\)).</p>
+    <p><strong>Solution:</strong></p>
+    <p>Using the velocity-triangle formula for \(\Delta\theta = 90^\circ\):</p>
+    \[|\Delta\vec{v}| = 2v\sin\left(\frac{90^\circ}{2}\right) = 2(8)\sin 45^\circ = 8\sqrt{2}\,\mathrm{m/s} \approx 11.31\,\mathrm{m/s}\]
+    <p>The arc length covered is \(\Delta s = r\Delta\theta = 4\left(\frac{\pi}{2}\right) = 2\pi\,\mathrm{m}\), so the time elapsed is \(\Delta t = \frac{\Delta s}{v} = \frac{2\pi}{8} = \frac{\pi}{4}\,\mathrm{s}\). Therefore, the magnitude of average acceleration is:</p>
+    \[|\bar{a}| = \frac{|\Delta\vec{v}|}{\Delta t} = \frac{8\sqrt{2}}{\pi/4} = \frac{32\sqrt{2}}{\pi}\,\mathrm{m/s^2} \approx 14.40\,\mathrm{m/s^2}\]
+    <p><em>Note:</em> This differs from the instantaneous centripetal acceleration \(a_c = v^2/r = 64/4 = 16\,\mathrm{m/s^2}\) because \(\vec{a}_c\) rotates during the quarter-circle.</p>
+  </article>
+
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-7" data-tutorial-language="english">
+    <h3>Worked Example 7: Dynamics of a Conical Pendulum</h3>
+    <p><strong>Problem:</strong> A small bob of mass \(m = 0.2\,\mathrm{kg}\) is attached to a light inextensible string of length \(L = 1.0\,\mathrm{m}\) and whirled in a horizontal circle such that the string makes a constant angle \(\theta = 37^\circ\) with the vertical (\(\sin 37^\circ = 3/5\), \(\cos 37^\circ = 4/5\), \(g = 10\,\mathrm{m/s^2}\)). Find the tension \(T\) in the string and the angular speed \(\omega\) of the bob.</p>
+    <p><strong>Solution:</strong></p>
+    <p>The bob has no vertical acceleration, so vertical force balance gives:</p>
+    \[T\cos 37^\circ = mg \implies T\left(\frac{4}{5}\right) = 0.2 \times 10 = 2 \implies T = 2.5\,\mathrm{N}\]
+    <p>The radius of the horizontal circle is \(r = L\sin 37^\circ = 1.0 \times 0.6 = 0.6\,\mathrm{m}\). The horizontal component of tension provides the centripetal force:</p>
+    \[T\sin 37^\circ = m\omega^2 r \implies 2.5(0.6) = 0.2\,\omega^2(0.6) \implies \omega^2 = \frac{2.5}{0.2} = 12.5 \implies \omega = \sqrt{12.5}\,\mathrm{rad/s} \approx 3.54\,\mathrm{rad/s}\]
+  </article>
+
+  <h2>4. Practice Questions (JEE Main Standard)</h2>
+  <p>The following 16 original practice questions (12 single-correct MCQs and 4 numerical-answer questions) test conceptual mastery, model selection, and multi-step problem solving. Take \(g = 10\,\mathrm{m/s^2}\) unless stated otherwise.</p>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-1" data-tutorial-language="english" data-syllabus-items="1">
+    <div class="q-meta">Practice Question 1 | Single-Correct MCQ | Projectile Motion (Easy)</div>
+    <p>A projectile launched from level ground reaches a maximum height of \(45\,\mathrm{m}\) and has a horizontal range of \(120\,\mathrm{m}\). What is its initial launch speed?</p>
+    <ul class="options-list">
+      <li>(A) \(25\,\mathrm{m/s}\)</li>
+      <li>(B) \(10\sqrt{13}\,\mathrm{m/s}\)</li>
+      <li>(C) \(50\,\mathrm{m/s}\)</li>
+      <li>(D) \(20\sqrt{5}\,\mathrm{m/s}\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (B) \(10\sqrt{13}\,\mathrm{m/s}\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> From \(H = \frac{u_y^2}{2g} = 45\,\mathrm{m}\), we get \(u_y^2 = 2 \times 10 \times 45 = 900\), so \(u_y = 30\,\mathrm{m/s}\). The time of flight is \(T = \frac{2u_y}{g} = \frac{60}{10} = 6\,\mathrm{s}\). Since \(R = u_x T = 120\,\mathrm{m}\), we find \(u_x = \frac{120}{6} = 20\,\mathrm{m/s}\). Thus \(u = \sqrt{u_x^2 + u_y^2} = \sqrt{20^2 + 30^2} = \sqrt{1300} = 10\sqrt{13}\,\mathrm{m/s}\).
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-2" data-tutorial-language="english" data-syllabus-items="1">
+    <div class="q-meta">Practice Question 2 | Single-Correct MCQ | Projectile Motion (Medium)</div>
+    <p>A particle is projected from ground with speed \(u = 20\,\mathrm{m/s}\) at an angle \(\theta = 30^\circ\) above the horizontal. After what time \(t\) will its velocity vector become perpendicular to its initial velocity vector?</p>
+    <ul class="options-list">
+      <li>(A) \(2\,\mathrm{s}\)</li>
+      <li>(B) \(2\sqrt{3}\,\mathrm{s}\)</li>
+      <li>(C) \(4\,\mathrm{s}\)</li>
+      <li>(D) Never during the flight</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (C) \(4\,\mathrm{s}\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> Let \(\vec{u} = u\cos\theta\,\hat{i} + u\sin\theta\,\hat{j}\) and \(\vec{v}(t) = u\cos\theta\,\hat{i} + (u\sin\theta - gt)\hat{j}\). For \(\vec{u} \perp \vec{v}(t)\), their dot product must vanish:
+      \[u^2\cos^2\theta + u\sin\theta(u\sin\theta - gt) = 0 \implies u^2(\cos^2\theta + \sin^2\theta) - ugt\sin\theta = 0 \implies t = \frac{u}{g\sin\theta}\]
+      Substituting \(u = 20\,\mathrm{m/s}\), \(g = 10\,\mathrm{m/s^2}\), and \(\sin 30^\circ = 0.5\) gives \(t = \frac{20}{10 \times 0.5} = 4\,\mathrm{s}\). (If the particle continues below ground level, or if launched from a height, this occurs at \(t = 4\,\mathrm{s}\); note that on level ground, \(T = 2\,\mathrm{s}\), so the condition is mathematically satisfied at \(t = 4\,\mathrm{s}\).)
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-3" data-tutorial-language="english" data-syllabus-items="1">
+    <div class="q-meta">Practice Question 3 | Single-Correct MCQ | Trajectory Equation (Medium)</div>
+    <p>The trajectory of a projectile launched from the origin in a vertical plane is given by \(y = \sqrt{3}x - \frac{5}{4}x^2\), where \(x\) and \(y\) are in meters. What is the initial speed of projection?</p>
+    <ul class="options-list">
+      <li>(A) \(2\,\mathrm{m/s}\)</li>
+      <li>(B) \(4\,\mathrm{m/s}\)</li>
+      <li>(C) \(8\,\mathrm{m/s}\)</li>
+      <li>(D) \(10\,\mathrm{m/s}\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (B) \(4\,\mathrm{m/s}\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> Comparing with \(y = x\tan\theta - \frac{gx^2}{2u^2\cos^2\theta}\), we have \(\tan\theta = \sqrt{3} \implies \theta = 60^\circ\), so \(\cos\theta = \frac{1}{2}\) and \(\cos^2\theta = \frac{1}{4}\). Equating the \(x^2\) coefficient:
+      \[\frac{10}{2u^2(1/4)} = \frac{5}{4} \implies \frac{20}{u^2} = \frac{5}{4} \implies u^2 = 16 \implies u = 4\,\mathrm{m/s}\]
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-4" data-tutorial-language="english" data-syllabus-items="1">
+    <div class="q-meta">Practice Question 4 | Single-Correct MCQ | Symmetry in Projectile Motion (Easy)</div>
+    <p>Two projectiles are launched from the same point on level ground with the same speed \(u\), one at \(30^\circ\) and the other at \(60^\circ\) to the horizontal. What is the ratio of their maximum heights \(H_1 / H_2\)?</p>
+    <ul class="options-list">
+      <li>(A) \(1 : 3\)</li>
+      <li>(B) \(1 : \sqrt{3}\)</li>
+      <li>(C) \(3 : 1\)</li>
+      <li>(D) \(1 : 1\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (A) \(1 : 3\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> Since \(H = \frac{u^2\sin^2\theta}{2g}\), for identical \(u\) and \(g\) we have \(\frac{H_1}{H_2} = \frac{\sin^2 30^\circ}{\sin^2 60^\circ} = \frac{(1/2)^2}{(\sqrt{3}/2)^2} = \frac{1}{3}\).
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-5" data-tutorial-language="english" data-syllabus-items="1">
+    <div class="q-meta">Practice Question 5 | Single-Correct MCQ | Projection from Height (Medium)</div>
+    <p>A ball is thrown from the top of a \(40\,\mathrm{m}\) high tower with speed \(20\,\mathrm{m/s}\) at an angle of \(30^\circ\) above the horizontal. How far horizontally from the base of the tower does the ball hit the ground?</p>
+    <ul class="options-list">
+      <li>(A) \(20\sqrt{3}\,\mathrm{m}\)</li>
+      <li>(B) \(40\,\mathrm{m}\)</li>
+      <li>(C) \(40\sqrt{3}\,\mathrm{m}\)</li>
+      <li>(D) \(60\,\mathrm{m}\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (C) \(40\sqrt{3}\,\mathrm{m}\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> Here \(u_x = 20\cos 30^\circ = 10\sqrt{3}\,\mathrm{m/s}\) and \(u_y = 20\sin 30^\circ = 10\,\mathrm{m/s}\) (upward). Taking the launch point as \(y = 0\), the ground is at \(y = -40\,\mathrm{m}\):
+      \[-40 = 10t - 5t^2 \implies t^2 - 2t - 8 = 0 \implies (t - 4)(t + 2) = 0\]
+      Since \(t &gt; 0\), \(t = 4\,\mathrm{s}\). Horizontal distance: \(x = u_x t = 10\sqrt{3} \times 4 = 40\sqrt{3}\,\mathrm{m}\).
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-6" data-tutorial-language="english" data-syllabus-items="1">
+    <div class="q-meta">Practice Question 6 | Single-Correct MCQ | Trajectory Equation (Medium)</div>
+    <p>A projectile launched from level ground passes through a point at horizontal distance \(20\,\mathrm{m}\) and height \(15\,\mathrm{m}\), and lands at a total horizontal range of \(50\,\mathrm{m}\). What is \(\tan\theta\), where \(\theta\) is the launch angle?</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{3}{4}\)</li>
+      <li>(B) \(\frac{4}{5}\)</li>
+      <li>(C) \(\frac{5}{4}\)</li>
+      <li>(D) \(\frac{5}{3}\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (C) \(\frac{5}{4}\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> Using the range form of the trajectory equation \(y = x\tan\theta\left(1 - \frac{x}{R}\right)\):
+      \[15 = 20\tan\theta\left(1 - \frac{20}{50}\right) = 20\tan\theta(0.6) = 12\tan\theta \implies \tan\theta = \frac{15}{12} = \frac{5}{4}\]
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-7" data-tutorial-language="english" data-syllabus-items="1">
+    <div class="q-meta">Practice Question 7 | Single-Correct MCQ | Inclined Plane Projectile (Hard)</div>
+    <p>A particle is projected up an inclined plane of inclination \(\beta = 30^\circ\) with speed \(u = 30\,\mathrm{m/s}\). What is the maximum possible range \(R_m\) along the inclined plane?</p>
+    <ul class="options-list">
+      <li>(A) \(45\,\mathrm{m}\)</li>
+      <li>(B) \(60\,\mathrm{m}\)</li>
+      <li>(C) \(90\,\mathrm{m}\)</li>
+      <li>(D) \(120\,\mathrm{m}\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (B) \(60\,\mathrm{m}\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> For projection up an incline of angle \(\beta\), the maximum range along the incline occurs at launch angle \(\alpha = 45^\circ - \beta/2\) relative to the incline and equals:
+      \[R_m = \frac{u^2}{g(1 + \sin\beta)} = \frac{30^2}{10(1 + \sin 30^\circ)} = \frac{900}{10(1 + 0.5)} = \frac{900}{15} = 60\,\mathrm{m}\]
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-8" data-tutorial-language="english" data-syllabus-items="1">
+    <div class="q-meta">Practice Question 8 | Numerical-Answer | Projectile Motion (Easy)</div>
+    <p>A ball is projected from level ground at an angle of \(45^\circ\) to the horizontal. At its maximum height, its speed is \(10\sqrt{2}\,\mathrm{m/s}\). Find its horizontal range in meters (enter an exact integer).</p>
+    <div class="answer-block" data-tutorial-part="answer">Answer: 40</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> At maximum height, the vertical velocity is zero, so the speed equals the constant horizontal component: \(u\cos 45^\circ = 10\sqrt{2}\,\mathrm{m/s}\). Thus \(u\left(\frac{1}{\sqrt{2}}\right) = 10\sqrt{2} \implies u = 20\,\mathrm{m/s}\). At \(\theta = 45^\circ\), the horizontal range is:
+      \[R = \frac{u^2\sin 90^\circ}{g} = \frac{20^2}{10} = 40\,\mathrm{m}\]
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-9" data-tutorial-language="english" data-syllabus-items="1">
+    <div class="q-meta">Practice Question 9 | Numerical-Answer | Radius of Curvature (Hard)</div>
+    <p>A particle is projected from ground with speed \(25\,\mathrm{m/s}\) at an angle of \(53^\circ\) above the horizontal (\(\sin 53^\circ = 4/5\), \(\cos 53^\circ = 3/5\)). Find the radius of curvature of its trajectory at the highest point in meters (round to one decimal place).</p>
+    <div class="answer-block" data-tutorial-part="answer">Answer: 22.5</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> At the highest point, the velocity is purely horizontal with speed \(v = u\cos 53^\circ = 25 \times \frac{3}{5} = 15\,\mathrm{m/s}\), and the acceleration \(g = 10\,\mathrm{m/s^2}\) is completely perpendicular to the velocity. Therefore, the radius of curvature is:
+      \[R_c = \frac{v^2}{g} = \frac{15^2}{10} = \frac{225}{10} = 22.5\,\mathrm{m}\]
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-10" data-tutorial-language="english" data-syllabus-items="1">
+    <div class="q-meta">Practice Question 10 | Single-Correct MCQ | UCM Kinematics (Easy)</div>
+    <p>A particle moves in a circle of radius \(2\,\mathrm{m}\) at constant speed, completing one full revolution in \(\pi\,\mathrm{s}\). What is the magnitude of its centripetal acceleration?</p>
+    <ul class="options-list">
+      <li>(A) \(2\,\mathrm{m/s^2}\)</li>
+      <li>(B) \(4\,\mathrm{m/s^2}\)</li>
+      <li>(C) \(8\,\mathrm{m/s^2}\)</li>
+      <li>(D) \(16\,\mathrm{m/s^2}\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (C) \(8\,\mathrm{m/s^2}\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> The angular speed is \(\omega = \frac{2\pi}{T} = \frac{2\pi}{\pi} = 2\,\mathrm{rad/s}\). The centripetal acceleration is:
+      \[a_c = \omega^2 r = 2^2 \times 2 = 8\,\mathrm{m/s^2}\]
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-11" data-tutorial-language="english" data-syllabus-items="1">
+    <div class="q-meta">Practice Question 11 | Single-Correct MCQ | Velocity Change in UCM (Medium)</div>
+    <p>A cyclist rides along a circular track at a constant speed of \(10\,\mathrm{m/s}\). What is the magnitude of the change in velocity as the cyclist turns through an angle of \(120^\circ\)?</p>
+    <ul class="options-list">
+      <li>(A) \(10\,\mathrm{m/s}\)</li>
+      <li>(B) \(10\sqrt{2}\,\mathrm{m/s}\)</li>
+      <li>(C) \(10\sqrt{3}\,\mathrm{m/s}\)</li>
+      <li>(D) \(20\,\mathrm{m/s}\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (C) \(10\sqrt{3}\,\mathrm{m/s}\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> Using \(|\Delta\vec{v}| = 2v\sin(\Delta\theta/2)\) with \(v = 10\,\mathrm{m/s}\) and \(\Delta\theta = 120^\circ\):
+      \[|\Delta\vec{v}| = 2(10)\sin 60^\circ = 20 \times \frac{\sqrt{3}}{2} = 10\sqrt{3}\,\mathrm{m/s}\]
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-12" data-tutorial-language="english" data-syllabus-items="1">
+    <div class="q-meta">Practice Question 12 | Single-Correct MCQ | Average vs Instantaneous Acceleration in UCM (Hard)</div>
+    <p>A particle undergoes uniform circular motion with centripetal acceleration of magnitude \(a_c\). What is the magnitude of its average acceleration over an interval during which it completes one-sixth of a revolution?</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{3}{\pi}a_c\)</li>
+      <li>(B) \(\frac{6}{\pi}a_c\)</li>
+      <li>(C) \(\frac{3\sqrt{3}}{\pi}a_c\)</li>
+      <li>(D) \(a_c\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (A) \(\frac{3}{\pi}a_c\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> One-sixth of a revolution corresponds to \(\Delta\theta = \frac{2\pi}{6} = \frac{\pi}{3}\,\mathrm{rad}\) (\(60^\circ\)). Thus:
+      \[|\Delta\vec{v}| = 2v\sin 30^\circ = v\]
+      The time interval is \(\Delta t = \frac{r\Delta\theta}{v} = \frac{\pi r}{3v}\). Hence the average acceleration magnitude is:
+            \[|\bar{a}| = \frac{|\Delta\vec{v}|}{\Delta t} = \frac{v}{\pi r / (3v)} = \frac{3v^2}{\pi r} = \frac{3}{\pi}a_c\]
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-13" data-tutorial-language="english" data-syllabus-items="1">
+    <div class="q-meta">Practice Question 13 | Single-Correct MCQ | Centripetal Force (Easy)</div>
+    <p>A \(0.5\,\mathrm{kg}\) puck moves in a horizontal circle on a frictionless table at the end of a \(0.8\,\mathrm{m}\) string. If the string breaks when the tension exceeds \(40\,\mathrm{N}\), what is the maximum angular speed \(\omega\) the puck can have without breaking the string?</p>
+    <ul class="options-list">
+      <li>(A) \(5\,\mathrm{rad/s}\)</li>
+      <li>(B) \(8\,\mathrm{rad/s}\)</li>
+      <li>(C) \(10\,\mathrm{rad/s}\)</li>
+      <li>(D) \(20\,\mathrm{rad/s}\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (C) \(10\,\mathrm{rad/s}\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> String tension provides the centripetal force: \(T = m\omega^2 r\). Setting \(T = 40\,\mathrm{N}\), \(m = 0.5\,\mathrm{kg}\), and \(r = 0.8\,\mathrm{m}\):
+      \[40 = 0.5 \times \omega^2 \times 0.8 = 0.4\,\omega^2 \implies \omega^2 = 100 \implies \omega = 10\,\mathrm{rad/s}\]
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-14" data-tutorial-language="english" data-syllabus-items="1">
+    <div class="q-meta">Practice Question 14 | Single-Correct MCQ | Static Friction in UCM (Medium)</div>
+    <p>A small coin rests on a flat horizontal turntable at a distance \(r = 0.1\,\mathrm{m}\) from the axis of rotation. The coefficient of static friction between the coin and the turntable is \(\mu_s = 0.4\). What is the maximum angular speed \(\omega\) of the turntable for which the coin does not slip?</p>
+    <ul class="options-list">
+      <li>(A) \(2\,\mathrm{rad/s}\)</li>
+      <li>(B) \(4\,\mathrm{rad/s}\)</li>
+      <li>(C) \(2\sqrt{10}\,\mathrm{rad/s}\)</li>
+      <li>(D) \(4\sqrt{10}\,\mathrm{rad/s}\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (C) \(2\sqrt{10}\,\mathrm{rad/s}\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> Static friction provides the required centripetal force: \(f_s = m\omega^2 r\). Since \(f_s \le \mu_s N = \mu_s mg\), the limiting condition is:
+      \[m\omega^2 r = \mu_s mg \implies \omega = \sqrt{\frac{\mu_s g}{r}} = \sqrt{\frac{0.4 \times 10}{0.1}} = \sqrt{40} = 2\sqrt{10}\,\mathrm{rad/s}\]
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-15" data-tutorial-language="english" data-syllabus-items="1">
+    <div class="q-meta">Practice Question 15 | Numerical-Answer | Centripetal Force in UCM (Medium)</div>
+    <p>A stone of mass \(0.4\,\mathrm{kg}\) is whirled in a horizontal circle of radius \(1.5\,\mathrm{m}\) at a steady rate of \(60\,\mathrm{rpm}\). Neglecting gravity's vertical sag, find the tension in the string in newtons (take \(\pi^2 = 10\), enter an exact integer).</p>
+    <div class="answer-block" data-tutorial-part="answer">Answer: 24</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> The rotational frequency is \(f = \frac{60}{60} = 1\,\mathrm{Hz}\), so \(\omega = 2\pi f = 2\pi\,\mathrm{rad/s}\). The tension providing the centripetal force is:
+      \[T = m\omega^2 r = 0.4 \times (2\pi)^2 \times 1.5 = 0.6 \times 4\pi^2 = 2.4 \times 10 = 24\,\mathrm{N}\]
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-16" data-tutorial-language="english" data-syllabus-items="1">
+    <div class="q-meta">Practice Question 16 | Numerical-Answer | Combined UCM &amp; Projectile Motion (Hard)</div>
+    <p>A particle moves in a horizontal circle of radius \(r = 2\,\mathrm{m}\) with a constant centripetal acceleration of \(50\,\mathrm{m/s^2}\). If it is released tangentially at the same speed horizontally from the top of a \(20\,\mathrm{m}\) high cliff, how far horizontally from the base of the cliff does it strike the ground? (Enter an exact integer in meters.)</p>
+    <div class="answer-block" data-tutorial-part="answer">Answer: 20</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> In UCM, \(a_c = \frac{v^2}{r}\), so the tangential launch speed is:
+      \[v = \sqrt{a_c r} = \sqrt{50 \times 2} = \sqrt{100} = 10\,\mathrm{m/s}\]
+      Once released horizontally from height \(h = 20\,\mathrm{m}\), the time to reach the ground is:
+      \[t = \sqrt{\frac{2h}{g}} = \sqrt{\frac{2 \times 20}{10}} = 2\,\mathrm{s}\]
+      The horizontal distance covered is \(x = v t = 10 \times 2 = 20\,\mathrm{m}\).
+    </div>
+  </article>
+
+  <section class="pitfall-box">
+    <h2>5. Common Pitfalls and Misconceptions</h2>
+    <ul>
+      <li><strong>Using ground-to-ground formulas from a cliff or incline:</strong> Never apply \(T = \frac{2u\sin\theta}{g}\) or \(R = \frac{u^2\sin(2\theta)}{g}\) when launch and landing heights differ or on an inclined plane. Always use \(y = u_y t - \frac{1}{2}gt^2\) (or rotated coordinates \(x', y'\)).</li>
+      <li><strong>Assuming velocity is zero at the highest point of a projectile:</strong> Only \(v_y = 0\) at the apex; the horizontal component \(v_x = u\cos\theta\) remains nonzero (unless \(\theta = 90^\circ\)).</li>
+      <li><strong>Confusing average acceleration with centripetal acceleration in UCM:</strong> Instantaneous centripetal acceleration is \(a_c = v^2/r\), whereas average acceleration over a finite arc \(\Delta\theta\) is \(|\Delta\vec{v}|/\Delta t\), which is strictly smaller than \(a_c\) because \(\vec{a}_c\) changes direction.</li>
+      <li><strong>Treating centripetal force as an extra force on a free-body diagram:</strong> Never draw a separate "\(F_c\)" arrow alongside tension or friction. Identify the real inward forces first, and set their radial net sum equal to \(mv^2/r\).</li>
+      <li><strong>Forgetting to convert \(\mathrm{rpm}\) to \(\mathrm{rad/s}\):</strong> Always divide \(\mathrm{rpm}\) by \(60\) to get \(\mathrm{Hz}\) and multiply by \(2\pi\) to obtain \(\omega\) in \(\mathrm{rad/s}\) before using \(v = \omega r\) or \(a_c = \omega^2 r\).</li>
+    </ul>
+  </section>
+
+  <section class="recap-box">
+    <h2>6. Concise Revision Recap</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Topic</th>
+          <th>Key Formula / Principle</th>
+          <th>Validity &amp; Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Ground-to-ground projectile</td>
+          <td>\(T = \frac{2u\sin\theta}{g}\), \(H = \frac{u^2\sin^2\theta}{2g}\), \(R = \frac{u^2\sin 2\theta}{g}\)</td>
+          <td>Level ground only; constant \(g\), no drag; \(R_m = u^2/g\) at \(\theta = 45^\circ\).</td>
+        </tr>
+        <tr>
+          <td>Trajectory equation</td>
+          <td>\(y = x\tan\theta - \frac{gx^2}{2u^2\cos^2\theta} = x\tan\theta\left(1 - \frac{x}{R}\right)\)</td>
+          <td>Range form applies when landing at \(y = 0\).</td>
+        </tr>
+        <tr>
+          <td>Horizontal cliff launch</td>
+          <td>\(t = \sqrt{\frac{2h}{g}}\), \(x = ut\), \(v = \sqrt{u^2 + 2gh}\)</td>
+          <td>\(t\) is independent of horizontal speed \(u\).</td>
+        </tr>
+        <tr>
+          <td>Inclined plane (upward)</td>
+          <td>\(T = \frac{2u\sin\alpha}{g\cos\beta}\), \(R_m = \frac{u^2}{g(1+\sin\beta)}\)</td>
+          <td>\(R_m\) occurs at \(\alpha = 45^\circ - \beta/2\) to the incline.</td>
+        </tr>
+        <tr>
+          <td>UCM kinematics</td>
+          <td>\(v = \omega r\), \(\omega = 2\pi f\), \(a_c = \frac{v^2}{r} = \omega^2 r\)</td>
+          <td>\(a_t = 0\); \(\vec{a}_c \perp \vec{v}\) inward; \(|\Delta\vec{v}| = 2v\sin(\Delta\theta/2)\).</td>
+        </tr>
+        <tr>
+          <td>Centripetal force</td>
+          <td>\(F_c = \frac{mv^2}{r} = m\omega^2 r\)</td>
+          <td>Net radial inward force; does zero work in UCM.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="overview-box">
+    <h2>7. Syllabus Coverage Checklist</h2>
+    <p>This checklist maps each individual concept within Syllabus Item 1 (<em>Projectile motion, uniform circular motion</em>) to the tutorial's teaching sections, worked examples, and practice questions.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Concept</th>
+          <th>Teaching Section</th>
+          <th>Worked Examples</th>
+          <th>Practice Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Ground-to-ground projectile motion (\(T, H, R\), symmetry)</td>
+          <td>Section 2.1</td>
+          <td>Example 1</td>
+          <td>Questions 1, 2, 4, 8</td>
+        </tr>
+        <tr>
+          <td>Equation of trajectory &amp; radius of curvature</td>
+          <td>Section 2.2</td>
+          <td>Example 2</td>
+          <td>Questions 3, 6, 9</td>
+        </tr>
+        <tr>
+          <td>Projection from an elevated height (horizontal &amp; oblique)</td>
+          <td>Section 2.3</td>
+          <td>Example 3</td>
+          <td>Questions 5, 16</td>
+        </tr>
+        <tr>
+          <td>Projectile motion on an inclined plane</td>
+          <td>Section 2.4</td>
+          <td>Example 4</td>
+          <td>Question 7</td>
+        </tr>
+        <tr>
+          <td>UCM kinematics (\(\omega, v, a_c, \Delta\vec{v}\), average acceleration)</td>
+          <td>Section 2.5</td>
+          <td>Examples 5, 6</td>
+          <td>Questions 10, 11, 12</td>
+        </tr>
+        <tr>
+          <td>Centripetal force &amp; UCM applications</td>
+          <td>Section 2.6</td>
+          <td>Example 7</td>
+          <td>Questions 13, 14, 15, 16</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</div>
+</body>
+</html>

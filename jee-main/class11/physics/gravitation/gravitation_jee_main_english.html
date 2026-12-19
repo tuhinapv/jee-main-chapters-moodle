@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gravitation — JEE Main Physics Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'svg']
+      }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --ink: #1E293B;
+      --muted: #475569;
+      --accent: #2563EB;
+      --teal: #0D9488;
+      --bg: #FFFFFF;
+      --surface: #F8FAFC;
+      --border: #CBD5E1;
+      --warn-bg: #FEF2F2;
+      --warn-border: #DC2626;
+      --example-bg: #F0F9FF;
+      --solution-bg: #F8FAFC;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    header.tutorial-header {
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 18px;
+      margin-bottom: 28px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 4px;
+      background-color: var(--surface);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      margin: 34px 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+      color: var(--ink);
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      line-height: 1.35;
+      margin: 22px 0 10px;
+      color: var(--accent);
+    }
+
+    h4 {
+      font-size: 1.02rem;
+      line-height: 1.35;
+      margin: 16px 0 8px;
+      color: var(--ink);
+    }
+
+    p {
+      margin: 0 0 12px;
+      overflow-wrap: break-word;
+    }
+
+    ul, ol {
+      margin: 0 0 14px;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .overview-box,
+    .concept-card,
+    .example-card,
+    .question-card,
+    .pitfall-box,
+    .recap-box {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin: 18px 0;
+      max-width: 100%;
+    }
+
+    .overview-box {
+      background-color: var(--surface);
+      border-left: 4px solid var(--teal);
+    }
+
+    .concept-card {
+      border-top: 3px solid var(--accent);
+    }
+
+    .example-card {
+      background-color: var(--example-bg);
+      border-left: 4px solid var(--accent);
+    }
+
+    .question-card {
+      border-left: 4px solid var(--teal);
+    }
+
+    .pitfall-box {
+      background-color: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+    }
+
+    .recap-box {
+      background-color: var(--surface);
+      border-left: 4px solid var(--accent);
+    }
+
+    .formula-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      max-width: 100%;
+    }
+
+    .formula-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 6px;
+    }
+
+    .diagram-wrap {
+      margin: 16px auto;
+      padding: 12px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .diagram-wrap svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 560px;
+      width: 100%;
+      height: auto;
+    }
+
+    .diagram-caption {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .q-meta {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 10px 0 14px;
+    }
+
+    .options-list li {
+      padding: 5px 10px;
+      margin-bottom: 6px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+
+    .answer-block {
+      background-color: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin: 10px 0;
+      font-weight: 600;
+      color: #065F46;
+    }
+
+    .solution-block {
+      background-color: var(--solution-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 12px 14px;
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.94rem;
+      table-layout: auto;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+
+    th {
+      background-color: var(--surface);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    mjx-container {
+      max-width: 100%;
+      white-space: normal;
+    }
+
+    @page {
+      size: A4;
+      margin: 16mm;
+    }
+
+    @media print {
+      html, body {
+        font-size: 11pt;
+        line-height: 1.5;
+        background: #FFFFFF;
+        color: #000000;
+      }
+
+      main {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .concept-card,
+      .example-card,
+      .question-card,
+      .pitfall-box,
+      .recap-box,
+      .overview-box,
+      .diagram-wrap,
+      .formula-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+<main>
+  <header class="tutorial-header">
+    <div class="badge-row">
+      <span class="badge">JEE Main Physics</span>
+      <span class="badge">Mechanics &amp; Fields</span>
+    </div>
+    <h1>Gravitation</h1>
+    <p>A self-contained, exam-oriented guide covering Newton's universal law of gravitation, variations of acceleration due to gravity, Kepler's laws, gravitational potential and potential energy, escape velocity, and satellite dynamics.</p>
+  </header>
+
+  <section class="overview-box">
+    <h2>Exam Context, Learning Objectives, and Prerequisites</h2>
+    <p><strong>Exam Context:</strong> In JEE Main, Gravitation is a high-yield chapter because it blends core inverse-square force laws with circular motion, energy conservation, and angular momentum conservation. Questions frequently test formula selection under specific assumptions (such as small height versus comparable height) and analogies with electrostatics.</p>
+    <p><strong>Learning Objectives:</strong> After completing this tutorial, you should be able to:</p>
+    <ul>
+      <li>Apply Newton's universal law of gravitation in scalar and vector forms, including superposition for discrete mass distributions.</li>
+      <li>Determine the acceleration due to gravity on a planet's surface and calculate its exact and approximate variations with altitude and depth.</li>
+      <li>Use Kepler's three laws to analyze elliptical and circular planetary orbits, relating orbital speeds, eccentricities, semi-major axes, and time periods.</li>
+      <li>Compute gravitational potential energy and gravitational potential for point masses, spherical shells, and uniform solid spheres.</li>
+      <li>Derive and apply escape velocity, orbital velocity, time period, kinetic energy, potential energy, and total mechanical energy of satellites.</li>
+    </ul>
+    <p><strong>Prerequisites:</strong> Familiarity with vectors, Newton's laws of motion, uniform circular motion (centripetal acceleration \(v^2/r\)), work-energy theorem, and conservation of angular momentum is assumed.</p>
+  </section>
+
+  <h2>Core Theory and Concepts</h2>
+
+  <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+    <h3>1. The Universal Law of Gravitation</h3>
+    <p><strong>Intuition:</strong> Every object with mass attracts every other object with mass across space. Unlike electrostatic forces, which can be attractive or repulsive depending on charge signs, gravitational interaction between ordinary masses is always attractive.</p>
+    <p><strong>Statement and Scalar Form:</strong> Every particle in the universe attracts every other particle with a force whose magnitude is directly proportional to the product of their masses and inversely proportional to the square of the distance between them, acting along the line joining the two particles.</p>
+    <div class="formula-box">
+      <div class="formula-title">Universal Law of Gravitation (Scalar &amp; Vector Forms)</div>
+      \[
+        F = \frac{G m_1 m_2}{r^2}
+      \]
+      \[
+        \vec{F}_{12} = -\frac{G m_1 m_2}{r^2}\,\hat{r}_{12} = -\frac{G m_1 m_2}{r^3}\,\vec{r}_{12}
+      \]
+    </div>
+    <p>Here, \(m_1\) and \(m_2\) are the point masses, \(r\) is the separation between them, \(\vec{r}_{12} = \vec{r}_1 - \vec{r}_2\) is the position vector of \(m_1\) relative to \(m_2\), \(\hat{r}_{12} = \vec{r}_{12}/r\) is the unit vector pointing from \(m_2\) to \(m_1\), and \(\vec{F}_{12}\) is the gravitational force exerted on \(m_1\) by \(m_2\). The universal gravitational constant is:</p>
+    \[
+      G = 6.67 \times 10^{-11}\,\mathrm{N\cdot m^2/kg^2}
+    \]
+    <p>Its dimensional formula is \([\mathrm{M}^{-1}\mathrm{L}^3\mathrm{T}^{-2}]\).</p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 520 180" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gravitational attraction between two point masses">
+        <rect x="0" y="0" width="520" height="180" fill="#F8FAFC" rx="6"/>
+        <line x1="90" y1="90" x2="430" y2="90" stroke="#94A3B8" stroke-width="2" stroke-dasharray="6,4"/>
+        <circle cx="90" cy="90" r="16" fill="#2563EB"/>
+        <circle cx="430" cy="90" r="22" fill="#0D9488"/>
+        <text x="90" y="132" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">m₁</text>
+        <text x="430" y="136" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">m₂</text>
+        <!-- Force on m1 toward m2 -->
+        <line x1="110" y1="90" x2="185" y2="90" stroke="#1E293B" stroke-width="2.5"/>
+        <polygon points="185,84 198,90 185,96" fill="#1E293B"/>
+        <text x="150" y="75" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">F₁₂</text>
+        <!-- Force on m2 toward m1 -->
+        <line x1="404" y1="90" x2="329" y2="90" stroke="#1E293B" stroke-width="2.5"/>
+        <polygon points="329,84 316,90 329,96" fill="#1E293B"/>
+        <text x="366" y="75" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">F₂₁</text>
+        <!-- Distance r -->
+        <line x1="90" y1="38" x2="430" y2="38" stroke="#475569" stroke-width="1.5"/>
+        <line x1="90" y1="30" x2="90" y2="46" stroke="#475569" stroke-width="1.5"/>
+        <line x1="430" y1="30" x2="430" y2="46" stroke="#475569" stroke-width="1.5"/>
+        <text x="260" y="29" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1E293B">r</text>
+      </svg>
+      <div class="diagram-caption">Action-reaction pair: \(\vec{F}_{12} = -\vec{F}_{21}\), equal in magnitude and opposite in direction along the line joining \(m_1\) and \(m_2\).</div>
+    </div>
+
+    <h4>Key Properties, Superposition, and Shell Results</h4>
+    <ul>
+      <li><strong>Action-Reaction and Central Force:</strong> The forces \(\vec{F}_{12}\) and \(\vec{F}_{21}\) form a Newton's third-law pair (\(\vec{F}_{12} = -\vec{F}_{21}\)). Because the force always acts along the line joining the particles, it is a central force and conserves angular momentum about the center of force.</li>
+      <li><strong>Independent of Medium:</strong> Unlike electrostatic force, gravitational force does not depend on the intervening medium between the two masses.</li>
+      <li><strong>Principle of Superposition:</strong> The net gravitational force on a mass \(m_0\) due to multiple point masses \(m_1, m_2, \dots, m_n\) is the vector sum of individual forces: \(\vec{F} = \sum_{i=1}^{n} \vec{F}_{0i}\).</li>
+      <li><strong>Gravitational Field Intensity (\(\vec{E}_g\)):</strong> Defined as the gravitational force per unit test mass placed at a point: \(\vec{E}_g = \vec{F}/m_0 = -(GM/r^2)\,\hat{r}\) for a point mass \(M\). Its unit is \(\mathrm{N/kg}\) or \(\mathrm{m/s^2}\).</li>
+      <li><strong>Uniform Spherical Shell Results (Newton's Shell Theorems):</strong>
+        <ol>
+          <li>A uniform spherical shell of mass \(M\) and radius \(R\) attracts an external point mass (\(r &gt; R\)) as if the shell's entire mass \(M\) were concentrated at its center: \(F = GMm/r^2\).</li>
+          <li>The net gravitational force exerted by a uniform spherical shell on a point mass placed anywhere inside it (\(r &lt; R\)) is zero.</li>
+        </ol>
+      </li>
+    </ul>
+    <p><strong>Scope &amp; Misconception Check:</strong> The formula \(F = Gm_1 m_2 / r^2\) strictly applies to point masses or spherically symmetric mass distributions (outside their radii). For irregular extended bodies, you cannot simply use the distance between their centers of mass.</p>
+  </section>
+
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="english">
+    <h4>Worked Example 1: Net Gravitational Force on a Point Mass</h4>
+    <p><strong>Problem:</strong> Three point masses \(m_1 = 2\,\mathrm{kg}\), \(m_2 = 2\,\mathrm{kg}\), and \(m_3 = 4\,\mathrm{kg}\) are placed at the vertices of a right-angled triangle such that \(m_1\) is at the origin \((0,0)\), \(m_2\) is at \((3\,\mathrm{m}, 0)\), and \(m_3\) is at \((0, 4\,\mathrm{m})\). Find the magnitude of the net gravitational force on \(m_1\) in terms of \(G\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>By the principle of superposition, the net force \(\vec{F}\) on \(m_1\) is the vector sum of the force \(\vec{F}_{12}\) due to \(m_2\) along the \(+x\)-axis and the force \(\vec{F}_{13}\) due to \(m_3\) along the \(+y\)-axis.</p>
+    \[
+      F_{12} = \frac{G m_1 m_2}{x^2} = \frac{G (2)(2)}{3^2} = \frac{4G}{9}\,\mathrm{N}
+    \]
+    \[
+      F_{13} = \frac{G m_1 m_3}{y^2} = \frac{G (2)(4)}{4^2} = \frac{8G}{16} = \frac{G}{2}\,\mathrm{N}
+    \]
+    <p>Since \(\vec{F}_{12}\) and \(\vec{F}_{13}\) are perpendicular:</p>
+    \[
+      F = \sqrt{F_{12}^2 + F_{13}^2} = G\sqrt{\left(\frac{4}{9}\right)^2 + \left(\frac{1}{2}\right)^2} = G\sqrt{\frac{16}{81} + \frac{1}{4}} = G\sqrt{\frac{64 + 81}{324}} = \frac{\sqrt{145}}{18}\,G\,\mathrm{N}
+    \]
+    <p><strong>Answer:</strong> \(\dfrac{\sqrt{145}}{18}\,G\,\mathrm{N}\) (approximately \(0.669\,G\,\mathrm{N}\)).</p>
+  </article>
+
+  <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="2">
+    <h3>2. Acceleration Due to Gravity and Its Variation with Altitude and Depth</h3>
+    <p><strong>Surface Value:</strong> Modeling the Earth as a uniform sphere of mass \(M\) and radius \(R\), the gravitational force on a small mass \(m\) at the surface is \(F = GMm/R^2\). Setting \(F = mg\) gives the acceleration due to gravity on the surface:</p>
+    <div class="formula-box">
+      <div class="formula-title">Surface Acceleration Due to Gravity</div>
+      \[
+        g = \frac{GM}{R^2} = \frac{4}{3}\pi G \rho R
+      \]
+    </div>
+    <p>where \(\rho = M / (\frac{4}{3}\pi R^3)\) is the mean density of the planet. Notice that \(g\) is independent of the falling object's mass \(m\).</p>
+
+    <h4>Variation with Altitude (\(h\) above the surface)</h4>
+    <p>At a height \(h\) above the surface, the distance from the Earth's center is \(r = R + h\). Since the entire mass \(M\) lies inside \(r\), the exact acceleration due to gravity \(g_h\) is:</p>
+    <div class="formula-box">
+      <div class="formula-title">Gravity at Altitude \(h\)</div>
+      \[
+        g_h = \frac{GM}{(R+h)^2} = \frac{g}{\left(1 + \frac{h}{R}\right)^2}
+      \]
+      <p style="margin-top:8px; margin-bottom:0;"><strong>Small-altitude approximation (\(h \ll R\)):</strong> Using the binomial expansion \((1 + x)^{-2} \approx 1 - 2x\):</p>
+      \[
+        g_h \approx g\left(1 - \frac{2h}{R}\right)
+      \]
+    </div>
+    <p><strong>Validity Check:</strong> Never use \(g_h \approx g(1 - 2h/R)\) when \(h\) is comparable to \(R\) (for instance, \(h = R/4\) or \(h = R\)). When \(h \ge 0.05R\), always use the exact formula \(g_h = g / (1 + h/R)^2\).</p>
+
+    <h4>Variation with Depth (\(d\) below the surface)</h4>
+    <p>Assume the Earth has uniform density \(\rho\). At a depth \(d\) below the surface, the distance from the center is \(r = R - d\). By Newton's shell theorem, the outer spherical shell (thickness \(d\)) exerts zero net gravitational force on the mass. Only the inner sphere of radius \(r = R - d\) and mass \(M' = \frac{4}{3}\pi (R-d)^3 \rho = M \left(\frac{R-d}{R}\right)^3\) contributes:</p>
+    \[
+      g_d = \frac{GM'}{(R-d)^2} = \frac{GM}{R^3}(R - d) = g\left(1 - \frac{d}{R}\right)
+    \]
+    <div class="formula-box">
+      <div class="formula-title">Gravity at Depth \(d\) (Uniform Density Model)</div>
+      \[
+        g_d = g\left(1 - \frac{d}{R}\right) = \frac{4}{3}\pi G \rho r \quad (r = R - d)
+      \]
+    </div>
+    <p>At the center of the Earth (\(d = R\), \(r = 0\)), \(g_d = 0\).</p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 540 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Graph of acceleration due to gravity versus distance from center">
+        <rect x="0" y="0" width="540" height="250" fill="#F8FAFC" rx="6"/>
+        <!-- Axes -->
+        <line x1="70" y1="210" x2="500" y2="210" stroke="#1E293B" stroke-width="2"/>
+        <polygon points="500,205 512,210 500,215" fill="#1E293B"/>
+        <line x1="70" y1="210" x2="70" y2="25" stroke="#1E293B" stroke-width="2"/>
+        <polygon points="65,25 70,13 75,25" fill="#1E293B"/>
+        <!-- Axis Labels -->
+        <text x="515" y="215" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">r</text>
+        <text x="45" y="24" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">g(r)</text>
+        <!-- Dashed reference lines at r = R and g -->
+        <line x1="210" y1="210" x2="210" y2="55" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <line x1="70" y1="55" x2="210" y2="55" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <text x="210" y="228" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">R</text>
+        <text x="64" y="228" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">0</text>
+        <text x="55" y="60" text-anchor="end" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">g</text>
+        <!-- Linear region 0 to R -->
+        <line x1="70" y1="210" x2="210" y2="55" stroke="#2563EB" stroke-width="3"/>
+        <!-- Inverse square region r > R -->
+        <path d="M 210 55 Q 260 135 330 172 T 485 198" fill="none" stroke="#0D9488" stroke-width="3"/>
+        <circle cx="210" cy="55" r="4.5" fill="#1E293B"/>
+        <!-- Region Annotations -->
+        <text x="148" y="118" font-family="sans-serif" font-size="12" fill="#2563EB" transform="rotate(-48, 148, 118)">g(r) ∝ r</text>
+        <text x="340" y="140" font-family="sans-serif" font-size="12" fill="#0D9488">g(r) ∝ 1/r²</text>
+      </svg>
+      <div class="diagram-caption">Variation of \(g(r)\) with radial distance \(r\) from the center of a uniform solid sphere of radius \(R\).</div>
+    </div>
+
+    <p><strong>Additional Context (Earth's Shape and Rotation):</strong> In reality, the Earth is an oblate spheroid (equatorial radius exceeds polar radius by about \(21\,\mathrm{km}\)) and rotates with angular speed \(\omega\), which slightly reduces effective gravity at latitude \(\lambda\) according to \(g_{\text{eff}} \approx g - \omega^2 R \cos^2 \lambda\). Thus, \(g\) is slightly greater at the poles than at the equator. However, for standard altitude and depth problems, the uniform non-rotating sphere model is used unless stated otherwise.</p>
+  </section>
+
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="english">
+    <h4>Worked Example 2: Matching Gravity at Altitude and Depth</h4>
+    <p><strong>Problem:</strong> Assuming the Earth to be a uniform sphere of radius \(R = 6400\,\mathrm{km}\), find: (a) the depth \(d\) at which the acceleration due to gravity is equal to its value at a small height \(h = 32\,\mathrm{km}\) above the surface; and (b) the height \(H\) at which \(g_H\) equals \(g_d\) when \(d = 3R/4\).</p>
+    <p><strong>Solution:</strong></p>
+    <p><strong>(a)</strong> Since \(h = 32\,\mathrm{km} \ll R = 6400\,\mathrm{km}\) (\(h/R = 0.005\)), the small-altitude approximation is valid:</p>
+    \[
+      g_h \approx g\left(1 - \frac{2h}{R}\right)
+    \]
+    <p>Equating \(g_d = g_h\):</p>
+    \[
+      g\left(1 - \frac{d}{R}\right) = g\left(1 - \frac{2h}{R}\right) \implies d = 2h = 2(32\,\mathrm{km}) = 64\,\mathrm{km}
+    \]
+    <p><strong>(b)</strong> For \(d = 3R/4\), the exact depth formula gives:</p>
+    \[
+      g_d = g\left(1 - \frac{3R/4}{R}\right) = \frac{g}{4}
+    \]
+    <p>Since \(g_H = g/4\) is far from the surface, we must use the exact altitude formula (not the binomial approximation):</p>
+    \[
+      \frac{g}{\left(1 + \frac{H}{R}\right)^2} = \frac{g}{4} \implies 1 + \frac{H}{R} = 2 \implies H = R = 6400\,\mathrm{km}
+    \]
+    <p><strong>Answer:</strong> (a) \(d = 64\,\mathrm{km}\); (b) \(H = R = 6400\,\mathrm{km}\).</p>
+  </article>
+
+  <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="3">
+    <h3>3. Kepler's Laws of Planetary Motion</h3>
+    <p>Johannes Kepler formulated three empirical laws describing planetary motion around the Sun, which Newton later showed to be direct consequences of the inverse-square gravitational force and conservation of angular momentum.</p>
+
+    <h4>First Law (Law of Orbits)</h4>
+    <p>Every planet moves around the Sun in an elliptical orbit with the Sun situated at one of the two foci of the ellipse.</p>
+    <ul>
+      <li>An ellipse has semi-major axis \(a\), semi-minor axis \(b\), and eccentricity \(e = \sqrt{1 - b^2/a^2}\) (where \(0 \le e &lt; 1\); \(e = 0\) corresponds to a circle).</li>
+      <li>The closest point to the Sun is <strong>perihelion</strong>, at distance \(r_p = a(1 - e)\).</li>
+      <li>The farthest point from the Sun is <strong>aphelion</strong>, at distance \(r_a = a(1 + e)\).</li>
+      <li>Note that \(r_p + r_a = 2a\), so the semi-major axis \(a = (r_p + r_a)/2\).</li>
+    </ul>
+
+    <h4>Second Law (Law of Areas)</h4>
+    <p>The line joining the Sun and a planet sweeps out equal areas in equal intervals of time; that is, the areal velocity \(dA/dt\) is constant.</p>
+    <div class="formula-box">
+      <div class="formula-title">Areal Velocity &amp; Angular Momentum Conservation</div>
+      \[
+        \frac{dA}{dt} = \frac{L}{2m} = \text{constant}
+      \]
+    </div>
+    <p><strong>Reasoning:</strong> Because the gravitational force on the planet points strictly toward the Sun, the torque \(\vec{\tau} = \vec{r} \times \vec{F} = \vec{0}\) about the Sun. Therefore, the planet's angular momentum \(\vec{L} = \vec{r} \times (m\vec{v})\) is conserved. In a small time \(dt\), the radius vector sweeps a thin triangle of area \(dA = \frac{1}{2}|\vec{r} \times \vec{v}\,dt| = \frac{L}{2m}\,dt\). At perihelion and aphelion, \(\vec{v}\) is perpendicular to \(\vec{r}\), so:</p>
+    \[
+      m v_p r_p = m v_a r_a \implies \frac{v_p}{v_a} = \frac{r_a}{r_p} = \frac{1 + e}{1 - e}
+    \]
+    <p>Thus, a planet moves fastest at perihelion and slowest at aphelion.</p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 540 240" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kepler's elliptical orbit with equal areas swept in equal times">
+        <rect x="0" y="0" width="540" height="240" fill="#F8FAFC" rx="6"/>
+        <!-- Ellipse centered at (270, 120), rx=200, ry=100, c = sqrt(200^2 - 100^2) = 173.2 -->
+        <!-- Let's use rx=190, ry=100 -> c = sqrt(190^2 - 100^2) = 161.5. Focus F1 at (270-161.5, 120) = (108.5, 120) -->
+        <!-- Sun at F1 (130, 120) for visual clarity with rx=190, ry=115 -> c = sqrt(190^2-115^2)=151 -> F1=(119, 120) -->
+        <ellipse cx="270" cy="120" rx="190" ry="96" fill="none" stroke="#1E293B" stroke-width="2.2"/>
+        <!-- Major axis -->
+        <line x1="65" y1="120" x2="475" y2="120" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5,4"/>
+        <!-- Shaded sector near perihelion (fast, wide angle) -->
+        <!-- Points on ellipse: x = 270 + 190 cos t, y = 120 + 96 sin t. Focus F1 at (106, 120) since sqrt(190^2-96^2)=164 -> 270-164=106 -->
+        <!-- t = 155 deg -> (97.8, 160.6), t = 205 deg -> (97.8, 79.4) -->
+        <path d="M 106 120 L 97.8 79.4 A 190 96 0 0 0 97.8 160.6 Z" fill="#2563EB" fill-opacity="0.22" stroke="#2563EB" stroke-width="1.5"/>
+        <!-- Shaded sector near aphelion (slow, narrow angle) -->
+        <!-- t = -10 deg -> (457.1, 103.3), t = 10 deg -> (457.1, 136.7) -->
+        <path d="M 106 120 L 457.1 103.3 A 190 96 0 0 1 457.1 136.7 Z" fill="#0D9488" fill-opacity="0.22" stroke="#0D9488" stroke-width="1.5"/>
+        <!-- Sun at Focus F1 -->
+        <circle cx="106" cy="120" r="11" fill="#F59E0B" stroke="#B45309" stroke-width="1.5"/>
+        <text x="106" y="148" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Sun (F₁)</text>
+        <!-- Perihelion & Aphelion labels -->
+        <circle cx="80" cy="120" r="3.5" fill="#1E293B"/>
+        <text x="48" y="114" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">P</text>
+        <text x="48" y="129" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">rₚ = a(1−e)</text>
+        <circle cx="460" cy="120" r="3.5" fill="#1E293B"/>
+        <text x="492" y="114" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">A</text>
+        <text x="492" y="129" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">rₐ = a(1+e)</text>
+        <!-- Area labels -->
+        <text x="128" y="55" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">Area ΔA₁ (time Δt)</text>
+        <text x="355" y="95" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488">Area ΔA₂ = ΔA₁ (time Δt)</text>
+      </svg>
+      <div class="diagram-caption">Kepler's first and second laws: elliptical orbit with Sun at focus \(F_1\), perihelion \(P\), aphelion \(A\), and equal areas \(\Delta A_1 = \Delta A_2\) swept in equal time \(\Delta t\).</div>
+    </div>
+
+    <h4>Third Law (Law of Periods)</h4>
+    <p>The square of the time period \(T\) of revolution of a planet around the Sun is directly proportional to the cube of the semi-major axis \(a\) of its elliptical orbit:</p>
+    <div class="formula-box">
+      <div class="formula-title">Kepler's Third Law</div>
+      \[
+        T^2 = \left(\frac{4\pi^2}{GM_S}\right) a^3 \implies T^2 \propto a^3
+      \]
+    </div>
+    <p>Here \(M_S\) is the mass of the central body (the Sun), assumed much larger than the planet's mass \(m\). For a circular orbit of radius \(r\), \(a = r\), and equating gravitational force to centripetal force \(GM_S m/r^2 = m (2\pi/T)^2 r\) directly yields \(T^2 = 4\pi^2 r^3 / (GM_S)\). Notice that the proportionality constant \(4\pi^2/(GM_S)\) depends only on the central body's mass, not on the orbiting planet's mass.</p>
+  </section>
+
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="english">
+    <h4>Worked Example 3: Elliptical Orbit Speeds and Time Period</h4>
+    <p><strong>Problem:</strong> A satellite orbits a planet in an elliptical path with closest approach \(r_p = 8000\,\mathrm{km}\) and farthest distance \(r_a = 24000\,\mathrm{km}\) from the planet's center. If the satellite's speed at perihelion is \(v_p = 9.0\,\mathrm{km/s}\), find: (a) its speed \(v_a\) at aphelion, (b) the eccentricity \(e\) of the orbit, and (c) the ratio of its time period to that of a circular-orbit satellite of radius \(r_c = 8000\,\mathrm{km}\) around the same planet.</p>
+    <p><strong>Solution:</strong></p>
+    <p><strong>(a)</strong> By conservation of angular momentum (Kepler's second law):</p>
+    \[
+      v_a r_a = v_p r_p \implies v_a = v_p \frac{r_p}{r_a} = 9.0 \times \frac{8000}{24000} = 3.0\,\mathrm{km/s}
+    \]
+    <p><strong>(b)</strong> The semi-major axis is \(a = \frac{r_p + r_a}{2} = \frac{8000 + 24000}{2} = 16000\,\mathrm{km}\). Since \(r_a = a(1 + e)\):</p>
+    \[
+      1 + e = \frac{r_a}{a} = \frac{24000}{16000} = 1.5 \implies e = 0.5
+    \]
+    <p><strong>(c)</strong> By Kepler's third law, \(T^2 \propto a^3\):</p>
+    \[
+      \frac{T}{T_c} = \left(\frac{a}{r_c}\right)^{3/2} = \left(\frac{16000}{8000}\right)^{3/2} = 2^{3/2} = 2\sqrt{2} \approx 2.83
+    \]
+    <p><strong>Answer:</strong> (a) \(3.0\,\mathrm{km/s}\); (b) \(0.5\); (c) \(2\sqrt{2}\).</p>
+  </article>
+
+  <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="4">
+    <h3>4. Gravitational Potential Energy and Gravitational Potential</h3>
+    <p><strong>Conservative Nature:</strong> Gravitational force is a central, conservative force. Consequently, the work done by gravity in moving a mass from one point to another depends only on the initial and final positions, not on the path taken, and a scalar gravitational potential energy \(U\) can be defined.</p>
+
+    <h4>Gravitational Potential Energy (\(U\))</h4>
+    <p>By standard convention, the gravitational potential energy of a system of two point masses \(M\) and \(m\) is chosen to be zero when they are infinitely far apart (\(U(\infty) = 0\)). The work done by an external agent in slowly bringing \(m\) from \(\infty\) to a distance \(r\) from \(M\) is:</p>
+    <div class="formula-box">
+      <div class="formula-title">Gravitational Potential Energy</div>
+      \[
+        U(r) = -\frac{G M m}{r}
+      \]
+    </div>
+    <p>The negative sign indicates that the system is bound (attractive force): external positive work is required to separate the masses to infinity. For a system of \(n\) point masses, the total potential energy is the sum over all unique pairs: \(U = \sum_{i &lt; j} \left(-\frac{G m_i m_j}{r_{ij}}\right)\).</p>
+
+    <p><strong>Change in Potential Energy Near Earth's Surface:</strong> When a mass \(m\) is raised from Earth's surface (\(r_i = R\)) to a height \(h\) (\(r_f = R + h\)), the exact change in gravitational potential energy is:</p>
+    \[
+      \Delta U = U_f - U_i = -\frac{GMm}{R+h} - \left(-\frac{GMm}{R}\right) = \frac{GMmh}{R(R+h)} = \frac{mgh}{1 + \frac{h}{R}}
+    \]
+    <p>Only when \(h \ll R\) does this simplify to the familiar \(\Delta U \approx mgh\).</p>
+
+    <h4>Gravitational Potential (\(V\))</h4>
+    <p>Gravitational potential at a point is defined as the gravitational potential energy per unit test mass placed at that point (or equivalently, the work done per unit mass by an external agent in bringing a unit test mass slowly from infinity to that point): \(V = U / m\). Its SI unit is \(\mathrm{J/kg}\).</p>
+    <p>The gravitational field \(\vec{E}_g\) and potential \(V\) are related by \(\vec{E}_g = -\nabla V\), or in radial coordinates, \(E_g = -dV/dr\).</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Mass Distribution (Mass \(M\), Radius \(R\))</th>
+          <th>Outside (\(r \ge R\))</th>
+          <th>Inside (\(r &lt; R\))</th>
+          <th>At Center (\(r = 0\))</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Point Mass \(M\)</strong></td>
+          <td>\(V = -\dfrac{GM}{r}\)</td>
+          <td>—</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><strong>Uniform Spherical Shell</strong></td>
+          <td>\(V = -\dfrac{GM}{r}\)</td>
+          <td>\(V = -\dfrac{GM}{R}\) (constant)</td>
+          <td>\(V = -\dfrac{GM}{R}\)</td>
+        </tr>
+        <tr>
+          <td><strong>Uniform Solid Sphere</strong></td>
+          <td>\(V = -\dfrac{GM}{r}\)</td>
+          <td>\(V = -\dfrac{GM}{2R^3}(3R^2 - r^2)\)</td>
+          <td>\(V = -\dfrac{3GM}{2R}\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 540 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gravitational potential V(r) of a uniform solid sphere">
+        <rect x="0" y="0" width="540" height="230" fill="#F8FAFC" rx="6"/>
+        <!-- Axes: V=0 is at y=35, r=0 at x=80 -->
+        <line x1="80" y1="35" x2="500" y2="35" stroke="#1E293B" stroke-width="2"/>
+        <polygon points="500,30 512,35 500,40" fill="#1E293B"/>
+        <line x1="80" y1="35" x2="80" y2="210" stroke="#1E293B" stroke-width="2"/>
+        <polygon points="75,210 80,222 85,210" fill="#1E293B"/>
+        <text x="516" y="40" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">r</text>
+        <text x="64" y="218" text-anchor="end" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">V(r)</text>
+        <text x="72" y="30" text-anchor="end" font-family="sans-serif" font-size="13" fill="#1E293B">0</text>
+        <!-- Reference lines: r=R at x=220, V_s = -GM/R at y=135, V_c = -1.5 GM/R at y=185 -->
+        <line x1="220" y1="35" x2="220" y2="135" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <line x1="80" y1="135" x2="220" y2="135" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <text x="220" y="24" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">R</text>
+        <text x="72" y="139" text-anchor="end" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">−GM/R</text>
+        <text x="72" y="189" text-anchor="end" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">−3GM/(2R)</text>
+        <!-- Parabolic well from (80, 185) to (220, 135) -->
+        <path d="M 80 185 Q 150 185 220 135" fill="none" stroke="#2563EB" stroke-width="3"/>
+        <!-- Hyperbolic curve -GM/r from (220, 135) toward y=35 -->
+        <path d="M 220 135 Q 290 85 370 64 T 490 48" fill="none" stroke="#0D9488" stroke-width="3"/>
+        <circle cx="80" cy="185" r="4" fill="#2563EB"/>
+        <circle cx="220" cy="135" r="4" fill="#1E293B"/>
+        <text x="155" y="196" font-family="sans-serif" font-size="12" fill="#2563EB">Inside (r &lt; R)</text>
+        <text x="355" y="96" font-family="sans-serif" font-size="12" fill="#0D9488">Outside (r ≥ R): −GM/r</text>
+      </svg>
+      <div class="diagram-caption">Gravitational potential \(V(r)\) of a uniform solid sphere of mass \(M\) and radius \(R\), showing the minimum \(-3GM/(2R)\) at the center.</div>
+    </div>
+  </section>
+
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="english">
+    <h4>Worked Example 4: Potential of Concentric Spherical Shells</h4>
+    <p><strong>Problem:</strong> Two concentric thin uniform spherical shells have masses \(M_1 = 2\,\mathrm{kg}\), \(M_2 = 6\,\mathrm{kg}\) and radii \(R_1 = 1\,\mathrm{m}\), \(R_2 = 3\,\mathrm{m}\), respectively. Find the gravitational potential at a radial distance \(r = 2\,\mathrm{m}\) from their common center, in terms of \(G\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>The point at \(r = 2\,\mathrm{m}\) lies outside the inner shell (\(r &gt; R_1 = 1\,\mathrm{m}\)) and inside the outer shell (\(r &lt; R_2 = 3\,\mathrm{m}\)).</p>
+    <ul>
+      <li>Potential due to the inner shell (\(r &gt; R_1\)): \(V_1 = -\dfrac{G M_1}{r} = -\dfrac{2G}{2} = -G\,\mathrm{J/kg}\).</li>
+      <li>Potential due to the outer shell (\(r &lt; R_2\)): \(V_2 = -\dfrac{G M_2}{R_2} = -\dfrac{6G}{3} = -2G\,\mathrm{J/kg}\).</li>
+    </ul>
+    <p>By superposition of scalar potentials:</p>
+    \[
+      V = V_1 + V_2 = -G + (-2G) = -3G\,\mathrm{J/kg}
+    \]
+    <p><strong>Answer:</strong> \(-3G\,\mathrm{J/kg}\).</p>
+  </article>
+
+  <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="5">
+    <h3>5. Escape Velocity, Satellite Motion, Orbital Velocity, Time Period, and Energy</h3>
+
+    <h4>Escape Velocity (\(v_e\))</h4>
+    <p>Escape velocity is the minimum speed with which a body must be projected from a planet's surface (or a given position) so that it just reaches infinity with zero residual speed, assuming no atmospheric drag or other forces.</p>
+    <p>By conservation of mechanical energy between the surface (\(r = R\), speed \(v_e\)) and infinity (\(r \to \infty\), \(v = 0\), \(U = 0\)):</p>
+    \[
+      \frac{1}{2} m v_e^2 - \frac{G M m}{R} = 0 + 0
+    \]
+    <div class="formula-box">
+      <div class="formula-title">Escape Velocity from Surface</div>
+      \[
+        v_e = \sqrt{\frac{2GM}{R}} = \sqrt{2gR}
+      \]
+    </div>
+    <p>For Earth (\(g \approx 9.8\,\mathrm{m/s^2}\), \(R \approx 6.4 \times 10^6\,\mathrm{m}\)), \(v_e \approx 11.2\,\mathrm{km/s}\). Notice that \(v_e\) is independent of the mass of the projected body and independent of the angle of projection (neglecting Earth's rotation and air resistance).</p>
+    <p>If a body is projected with speed \(v &gt; v_e\), it escapes to infinity with a residual speed \(v_\infty = \sqrt{v^2 - v_e^2}\).</p>
+
+    <h4>Motion of a Satellite: Orbital Velocity (\(v_o\)) and Time Period (\(T\))</h4>
+    <p>Consider a satellite of mass \(m\) in a stable circular orbit of radius \(r = R + h\) around a planet of mass \(M\) and radius \(R\) (\(M \gg m\)). The gravitational attraction provides the required centripetal force:</p>
+    \[
+      \frac{G M m}{r^2} = \frac{m v_o^2}{r}
+    \]
+    <div class="formula-box">
+      <div class="formula-title">Orbital Velocity and Time Period</div>
+      \[
+        v_o = \sqrt{\frac{GM}{r}} = \sqrt{\frac{g R^2}{R + h}}
+      \]
+      \[
+        T = \frac{2\pi r}{v_o} = 2\pi \sqrt{\frac{r^3}{GM}} = 2\pi \sqrt{\frac{(R+h)^3}{g R^2}}
+      \]
+    </div>
+    <p><strong>Low-Earth Orbit (\(h \ll R\)):</strong> Setting \(r \approx R\), we obtain \(v_o \approx \sqrt{gR} \approx 7.9\,\mathrm{km/s}\) and \(T \approx 2\pi \sqrt{R/g} \approx 84.6\,\mathrm{minutes}\). Comparing \(v_e\) and \(v_o\) at the same radius \(r\):</p>
+    \[
+      v_e = \sqrt{2}\,v_o
+    \]
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 460 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Satellite in circular orbit around Earth">
+        <rect x="0" y="0" width="460" height="230" fill="#F8FAFC" rx="6"/>
+        <!-- Orbit circle -->
+        <circle cx="210" cy="115" r="95" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="6,4"/>
+        <!-- Earth -->
+        <circle cx="210" cy="115" r="45" fill="#2563EB" fill-opacity="0.2" stroke="#2563EB" stroke-width="2"/>
+        <circle cx="210" cy="115" r="3" fill="#1E293B"/>
+        <text x="210" y="132" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Earth (M, R)</text>
+        <!-- Radius r line to satellite at top (210, 20) -->
+        <line x1="210" y1="115" x2="210" y2="20" stroke="#475569" stroke-width="1.5"/>
+        <text x="220" y="62" font-family="sans-serif" font-size="12" fill="#1E293B">r = R + h</text>
+        <!-- Satellite -->
+        <rect x="202" y="13" width="16" height="14" rx="2" fill="#0D9488"/>
+        <text x="190" y="16" text-anchor="end" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Satellite (m)</text>
+        <!-- Orbital velocity vector (rightward tangent) -->
+        <line x1="218" y1="20" x2="295" y2="20" stroke="#0D9488" stroke-width="2.5"/>
+        <polygon points="295,15 307,20 295,25" fill="#0D9488"/>
+        <text x="275" y="13" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">vₒ</text>
+        <!-- Gravitational force vector (downward toward center) -->
+        <line x1="210" y1="27" x2="210" y2="75" stroke="#DC2626" stroke-width="2.5"/>
+        <polygon points="205,75 210,87 215,75" fill="#DC2626"/>
+        <text x="198" y="60" text-anchor="end" font-family="sans-serif" font-size="12" font-weight="bold" fill="#DC2626">F = GMm/r²</text>
+      </svg>
+      <div class="diagram-caption">Satellite in a circular orbit of radius \(r = R + h\): gravitational attraction supplies the centripetal force perpendicular to \(\vec{v}_o\).</div>
+    </div>
+
+    <h4>Energy of a Satellite in Circular Orbit</h4>
+    <p>For a satellite of mass \(m\) in a circular orbit of radius \(r\), using \(v_o^2 = GM/r\):</p>
+    <div class="formula-box">
+      <div class="formula-title">Satellite Energies and Binding Energy</div>
+      \[
+        K = \frac{1}{2} m v_o^2 = +\frac{GMm}{2r}
+      \]
+      \[
+        U = -\frac{GMm}{r}
+      \]
+      \[
+        E = K + U = -\frac{GMm}{2r} = -K = \frac{U}{2}
+      \]
+      \[
+        E_B = -E = +\frac{GMm}{2r}
+      \]
+    </div>
+    <p>Here \(E_B\) is the <strong>binding energy</strong>—the minimum energy required to free the satellite from its orbit and send it to infinity. Notice a crucial counterintuitive fact: if atmospheric drag slightly reduces a satellite's total energy \(E\) (making \(E\) more negative), its orbital radius \(r\) decreases, which causes its kinetic energy \(K = -E\) and orbital speed \(v_o\) to <em>increase</em>!</p>
+
+    <h4>Special Satellite Types and Weightlessness</h4>
+    <ul>
+      <li><strong>Geostationary Satellites:</strong> Orbit in the equatorial plane from west to east with a time period \(T = 24\,\mathrm{hours}\), matching Earth's rotation so they appear stationary from the ground. Their orbital radius is \(r \approx 42,200\,\mathrm{km}\) (height \(h \approx 35,800\,\mathrm{km}\) above Earth's surface).</li>
+      <li><strong>Polar Satellites:</strong> Orbit in a north-south plane passing over the poles at low altitudes (\(500\text{–}800\,\mathrm{km}\)), useful for weather monitoring and remote sensing.</li>
+      <li><strong>Weightlessness:</strong> Inside an orbiting satellite, both the satellite and an astronaut share the exact same centripetal acceleration \(GM/r^2\). Therefore, the normal reaction \(N\) exerted by the satellite floor on the astronaut is zero (\(N = 0\)), creating the sensation of weightlessness even though gravity is still acting strongly.</li>
+    </ul>
+  </section>
+
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="english">
+    <h4>Worked Example 5: Energy Required to Shift a Satellite Orbit</h4>
+    <p><strong>Problem:</strong> A satellite of mass \(m = 500\,\mathrm{kg}\) is initially in a circular orbit of radius \(r_1 = 2R\) around the Earth. How much minimum external energy is needed to transfer it to a higher circular orbit of radius \(r_2 = 3R\)? (Take \(g = 9.8\,\mathrm{m/s^2}\) and \(R = 6.4 \times 10^6\,\mathrm{m}\); note \(GM = gR^2\).)</p>
+    <p><strong>Solution:</strong></p>
+    <p>The total mechanical energy of a satellite in a circular orbit of radius \(r\) is \(E = -\dfrac{GMm}{2r}\). Thus:</p>
+    \[
+      E_1 = -\frac{GMm}{2(2R)} = -\frac{GMm}{4R}, \qquad E_2 = -\frac{GMm}{2(3R)} = -\frac{GMm}{6R}
+    \]
+    <p>The minimum energy required is the increase in total mechanical energy:</p>
+    \[
+      \Delta E = E_2 - E_1 = -\frac{GMm}{6R} - \left(-\frac{GMm}{4R}\right) = \frac{GMm}{12R} = \frac{mgR}{12}
+    \]
+    <p>Substituting the numerical values:</p>
+    \[
+      \Delta E = \frac{500 \times 9.8 \times 6.4 \times 10^6}{12} = \frac{3.136 \times 10^{10}}{12} \approx 2.61 \times 10^9\,\mathrm{J}
+    \]
+    <p><strong>Answer:</strong> \(2.61 \times 10^9\,\mathrm{J}\) (or \(2.61\,\mathrm{GJ}\)).</p>
+  </article>
+
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="english">
+    <h4>Worked Example 6: Maximum Height of a Projectile Launched Below Escape Velocity</h4>
+    <p><strong>Problem:</strong> A rocket is fired vertically upward from the Earth's surface with a speed \(v = \frac{1}{\sqrt{3}} v_e\), where \(v_e\) is the escape velocity from the Earth's surface. Neglecting air resistance and Earth's rotation, find the maximum height \(h\) reached by the rocket above the surface in terms of Earth's radius \(R\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>At the maximum height \(h\), the rocket's speed is zero. By conservation of mechanical energy:</p>
+    \[
+      \frac{1}{2} m v^2 - \frac{GMm}{R} = 0 - \frac{GMm}{R + h}
+    \]
+    <p>Since \(v_e^2 = \dfrac{2GM}{R}\), we have \(v^2 = \dfrac{v_e^2}{3} = \dfrac{2GM}{3R}\). Substituting this in:</p>
+    \[
+      \frac{1}{2} m \left(\frac{2GM}{3R}\right) - \frac{GMm}{R} = -\frac{GMm}{R + h}
+    \]
+    <p>Dividing throughout by \(GMm\):</p>
+    \[
+      \frac{1}{3R} - \frac{1}{R} = -\frac{1}{R + h} \implies -\frac{2}{3R} = -\frac{1}{R + h}
+    \]
+    \[
+      R + h = \frac{3R}{2} \implies h = \frac{R}{2}
+    \]
+    <p><strong>Answer:</strong> \(h = \dfrac{R}{2}\).</p>
+  </article>
+
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e7" data-tutorial-language="english">
+    <h4>Worked Example 7: Binary Star System</h4>
+    <p><strong>Problem:</strong> Two stars of masses \(M\) and \(2M\), separated by a distance \(d\), revolve in circular orbits around their common center of mass under their mutual gravitational attraction. Find the time period \(T\) of their orbital motion.</p>
+    <p><strong>Solution:</strong></p>
+    <p>The center of mass lies at a distance \(r_1\) from mass \(M\) and \(r_2\) from mass \(2M\), where \(r_1 + r_2 = d\) and \(M r_1 = 2M r_2\). Solving these gives:</p>
+    \[
+      r_1 = \frac{2d}{3}, \qquad r_2 = \frac{d}{3}
+    \]
+    <p>Both stars revolve with the same angular speed \(\omega = 2\pi/T\). For the star of mass \(M\), the gravitational force provides the centripetal force:</p>
+    \[
+      \frac{G (M)(2M)}{d^2} = M \omega^2 r_1 = M \omega^2 \left(\frac{2d}{3}\right)
+    \]
+    <p>Simplifying:</p>
+    \[
+      \omega^2 = \frac{3GM}{d^3} \implies T = \frac{2\pi}{\omega} = 2\pi\sqrt{\frac{d^3}{3GM}}
+    \]
+    <p><strong>Answer:</strong> \(T = 2\pi\sqrt{\dfrac{d^3}{3GM}}\).</p>
+  </article>
+
+  <h2>Practice Questions (JEE Main Standard)</h2>
+  <p>The following practice questions include single-correct MCQs and numerical-answer questions. Solve each independently before checking the answer and worked solution.</p>
+
+  <section class="question-card" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+    <div class="q-meta">Question 1 | Single-Correct MCQ | Difficulty: Easy</div>
+    <p>Two point masses \(m\) and \(4m\) are separated by a distance \(d\). Where should a third point mass \(m_0\) be placed on the line joining them so that the net gravitational force on \(m_0\) is zero?</p>
+    <ol class="options-list">
+      <li>(A) At a distance \(d/3\) from \(m\) between the two masses</li>
+      <li>(B) At a distance \(d/4\) from \(m\) between the two masses</li>
+      <li>(C) At a distance \(d/3\) from \(4m\) between the two masses</li>
+      <li>(D) At a distance \(d/2\) from \(m\) outside the segment joining them</li>
+    </ol>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (A) At a distance \(d/3\) from \(m\) between the two masses</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> Because gravitational force is always attractive, the null point must lie between the two masses so that the two forces on \(m_0\) are oppositely directed. Let the distance of \(m_0\) from \(m\) be \(x\); its distance from \(4m\) is \(d - x\). Equating magnitudes:
+      \[
+        \frac{G m m_0}{x^2} = \frac{G (4m) m_0}{(d - x)^2} \implies \frac{1}{x} = \frac{2}{d - x} \implies d - x = 2x \implies x = \frac{d}{3}
+      \]
+    </div>
+  </section>
+
+  <section class="question-card" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+    <div class="q-meta">Question 2 | Single-Correct MCQ | Difficulty: Medium</div>
+    <p>Three identical point masses, each of mass \(M\), are placed at the three vertices of an equilateral triangle of side \(L\). What is the magnitude of the net gravitational force acting on any one of the masses?</p>
+    <ol class="options-list">
+      <li>(A) \(\dfrac{GM^2}{L^2}\)</li>
+      <li>(B) \(\dfrac{\sqrt{2}GM^2}{L^2}\)</li>
+      <li>(C) \(\dfrac{\sqrt{3}GM^2}{L^2}\)</li>
+      <li>(D) \(\dfrac{2GM^2}{L^2}\)</li>
+    </ol>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (C) \(\dfrac{\sqrt{3}GM^2}{L^2}\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> Each of the other two masses exerts an attractive force of magnitude \(F = \dfrac{GM^2}{L^2}\) along the sides of the equilateral triangle, at an angle of \(60^\circ\) to each other. The resultant magnitude is:
+      \[
+        F_R = \sqrt{F^2 + F^2 + 2F^2\cos 60^\circ} = \sqrt{2F^2 + 2F^2\left(\frac{1}{2}\right)} = \sqrt{3}\,F = \frac{\sqrt{3}GM^2}{L^2}
+      \]
+    </div>
+  </section>
+
+  <section class="question-card" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="2">
+    <div class="q-meta">Question 3 | Single-Correct MCQ | Difficulty: Easy</div>
+    <p>Assuming the Earth to be a uniform sphere of radius \(R\), at what depth \(d\) below the surface does the acceleration due to gravity become \(25\%\) of its value on the surface?</p>
+    <ol class="options-list">
+      <li>(A) \(\dfrac{R}{4}\)</li>
+      <li>(B) \(\dfrac{R}{2}\)</li>
+      <li>(C) \(\dfrac{3R}{4}\)</li>
+      <li>(D) \(\dfrac{2R}{3}\)</li>
+    </ol>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (C) \(\dfrac{3R}{4}\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> At depth \(d\), \(g_d = g\left(1 - \dfrac{d}{R}\right)\). Setting \(g_d = 0.25g = \dfrac{g}{4}\):
+      \[
+        1 - \frac{d}{R} = \frac{1}{4} \implies \frac{d}{R} = \frac{3}{4} \implies d = \frac{3R}{4}
+      \]
+    </div>
+  </section>
+
+  <section class="question-card" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="2">
+    <div class="q-meta">Question 4 | Single-Correct MCQ | Difficulty: Medium</div>
+    <p>If the radius of the Earth shrinks by \(2\%\) while its mass remains constant, what is the approximate percentage change in the acceleration due to gravity on the Earth's surface?</p>
+    <ol class="options-list">
+      <li>(A) Decreases by \(4\%\)</li>
+      <li>(B) Increases by \(4\%\)</li>
+      <li>(C) Increases by \(2\%\)</li>
+      <li>(D) Decreases by \(2\%\)</li>
+    </ol>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (B) Increases by \(4\%\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> Since \(g = \dfrac{GM}{R^2}\) and \(M\) is constant, for small fractional changes:
+      \[
+        \frac{\Delta g}{g} \approx -2\frac{\Delta R}{R}
+      \]
+      Given \(\dfrac{\Delta R}{R} = -2\%\), we get \(\dfrac{\Delta g}{g} \approx -2(-2\%) = +4\%\). Thus \(g\) increases by approximately \(4\%\).
+    </div>
+  </section>
+
+  <section class="question-card" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="2">
+    <div class="q-meta">Question 5 | Numerical Answer | Difficulty: Hard</div>
+    <p>A uniform solid sphere of radius \(R\) has acceleration due to gravity \(g\) on its surface. At a height \(h = nR\) above the surface, the acceleration due to gravity equals its value at a depth \(d = \dfrac{8R}{9}\) below the surface. Find the integer value of \(n\).</p>
+    <div class="answer-block" data-tutorial-part="answer">Answer: \(2\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> At depth \(d = \dfrac{8R}{9}\):
+      \[
+        g_d = g\left(1 - \frac{8R/9}{R}\right) = \frac{g}{9}
+      \]
+      At height \(h = nR\), using the exact altitude formula:
+      \[
+        g_h = \frac{g}{\left(1 + \frac{h}{R}\right)^2} = \frac{g}{(1 + n)^2}
+      \]
+      Equating \(g_h = g_d\):
+      \[
+        \frac{1}{(1 + n)^2} = \frac{1}{9} \implies 1 + n = 3 \implies n = 2
+      \]
+    </div>
+  </section>
+
+  <section class="question-card" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="3">
+    <div class="q-meta">Question 6 | Single-Correct MCQ | Difficulty: Easy</div>
+    <p>A planet revolves around the Sun in an elliptical orbit. At its closest approach to the Sun, its distance is \(r_1\) and its speed is \(v_1\). At its farthest distance \(r_2\) from the Sun, what is its speed?</p>
+    <ol class="options-list">
+      <li>(A) \(\dfrac{v_1 r_2}{r_1}\)</li>
+      <li>(B) \(\dfrac{v_1 r_1}{r_2}\)</li>
+      <li>(C) \(v_1 \sqrt{\dfrac{r_1}{r_2}}\)</li>
+      <li>(D) \(v_1 \left(\dfrac{r_1}{r_2}\right)^2\)</li>
+    </ol>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (B) \(\dfrac{v_1 r_1}{r_2}\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> By Kepler's second law (conservation of angular momentum about the Sun), since the velocity is perpendicular to the radius vector at both perihelion and aphelion:
+      \[
+        m v_1 r_1 = m v_2 r_2 \implies v_2 = \frac{v_1 r_1}{r_2}
+      \]
+    </div>
+  </section>
+
+  <section class="question-card" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="3">
+    <div class="q-meta">Question 7 | Single-Correct MCQ | Difficulty: Medium</div>
+    <p>A planet orbits the Sun in a circular path of radius \(4\) times the radius of Earth's circular orbit around the Sun. What is the time period of revolution of this planet around the Sun?</p>
+    <ol class="options-list">
+      <li>(A) \(2\) years</li>
+      <li>(B) \(4\) years</li>
+      <li>(C) \(8\) years</li>
+      <li>(D) \(16\) years</li>
+    </ol>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (C) \(8\) years</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> By Kepler's third law, \(T^2 \propto r^3\):
+      \[
+        \frac{T_p}{T_E} = \left(\frac{r_p}{r_E}\right)^{3/2} = 4^{3/2} = 8
+      \]
+      Since \(T_E = 1\) year, \(T_p = 8\) years.
+    </div>
+  </section>
+
+  <section class="question-card" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="3">
+    <div class="q-meta">Question 8 | Single-Correct MCQ | Difficulty: Hard</div>
+    <p>A comet orbits the Sun in an elliptical path of eccentricity \(e = 0.6\). What is the ratio of its kinetic energy at perihelion to its kinetic energy at aphelion?</p>
+    <ol class="options-list">
+      <li>(A) \(4 : 1\)</li>
+      <li>(B) \(8 : 1\)</li>
+      <li>(C) \(16 : 1\)</li>
+      <li>(D) \(2 : 1\)</li>
+    </ol>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (C) \(16 : 1\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> The perihelion and aphelion distances are \(r_p = a(1 - e) = 0.4a\) and \(r_a = a(1 + e) = 1.6a\). By angular momentum conservation:
+      \[
+        \frac{v_p}{v_a} = \frac{r_a}{r_p} = \frac{1.6a}{0.4a} = 4
+      \]
+      Since kinetic energy \(K = \frac{1}{2}mv^2\):
+      \[
+        \frac{K_p}{K_a} = \left(\frac{v_p}{v_a}\right)^2 = 4^2 = 16
+      \]
+    </div>
+  </section>
+
+  <section class="question-card" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="4">
+    <div class="q-meta">Question 9 | Single-Correct MCQ | Difficulty: Easy</div>
+    <p>A body of mass \(m\) is lifted from the surface of the Earth (radius \(R\), surface gravity \(g\)) to a height \(h = 2R\) above the surface. What is the increase in its gravitational potential energy?</p>
+    <ol class="options-list">
+      <li>(A) \(\dfrac{1}{3}mgR\)</li>
+      <li>(B) \(\dfrac{2}{3}mgR\)</li>
+      <li>(C) \(2mgR\)</li>
+      <li>(D) \(\dfrac{3}{2}mgR\)</li>
+    </ol>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (B) \(\dfrac{2}{3}mgR\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> Using \(\Delta U = \dfrac{mgh}{1 + h/R}\) with \(h = 2R\):
+      \[
+        \Delta U = \frac{mg(2R)}{1 + 2} = \frac{2}{3}mgR
+      \]
+    </div>
+  </section>
+
+  <section class="question-card" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="4">
+    <div class="q-meta">Question 10 | Single-Correct MCQ | Difficulty: Medium</div>
+    <p>What is the gravitational potential at the center of a uniform solid sphere of mass \(M\) and radius \(R\)?</p>
+    <ol class="options-list">
+      <li>(A) \(0\)</li>
+      <li>(B) \(-\dfrac{GM}{R}\)</li>
+      <li>(C) \(-\dfrac{3GM}{2R}\)</li>
+      <li>(D) \(-\dfrac{2GM}{R}\)</li>
+    </ol>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (C) \(-\dfrac{3GM}{2R}\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> Inside a uniform solid sphere of mass \(M\) and radius \(R\), the gravitational potential at distance \(r\) from the center is \(V(r) = -\dfrac{GM}{2R^3}(3R^2 - r^2)\). Setting \(r = 0\) gives:
+      \[
+        V_c = -\frac{3GM}{2R}
+      \]
+    </div>
+  </section>
+
+  <section class="question-card" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="4">
+    <div class="q-meta">Question 11 | Numerical Answer | Difficulty: Hard</div>
+    <p>Four identical point masses, each of mass \(m\), are placed at the four corners of a square of side \(a\). The total gravitational potential energy of the system is \(-k\,\dfrac{Gm^2}{a}\). Find the value of \(k\) rounded to two decimal places (take \(\sqrt{2} \approx 1.414\)).</p>
+    <div class="answer-block" data-tutorial-part="answer">Answer: \(5.41\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> Among \(4\) masses, there are \(\binom{4}{2} = 6\) pairs: \(4\) pairs along the sides (separation \(a\)) and \(2\) pairs along the diagonals (separation \(a\sqrt{2}\)). Summing the pair potential energies:
+      \[
+        U = -4\frac{Gm^2}{a} - 2\frac{Gm^2}{a\sqrt{2}} = -\left(4 + \sqrt{2}\right)\frac{Gm^2}{a}
+      \]
+      Thus \(k = 4 + \sqrt{2} \approx 4 + 1.414 = 5.414\), which rounds to \(5.41\).
+    </div>
+  </section>
+
+  <section class="question-card" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="5">
+    <div class="q-meta">Question 12 | Single-Correct MCQ | Difficulty: Easy</div>
+    <p>The escape velocity from the surface of a planet of mass \(M\) and radius \(R\) is \(v_e\). What is the escape velocity from another planet of mass \(2M\) and radius \(R/2\)?</p>
+    <ol class="options-list">
+      <li>(A) \(v_e\)</li>
+      <li>(B) \(\sqrt{2}\,v_e\)</li>
+      <li>(C) \(2\,v_e\)</li>
+      <li>(D) \(4\,v_e\)</li>
+    </ol>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (C) \(2\,v_e\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> Since \(v_e = \sqrt{\dfrac{2GM}{R}}\), for the second planet:
+      \[
+        v_e' = \sqrt{\frac{2G(2M)}{R/2}} = \sqrt{4\left(\frac{2GM}{R}\right)} = 2\,v_e
+      \]
+    </div>
+  </section>
+
+  <section class="question-card" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="5">
+    <div class="q-meta">Question 13 | Single-Correct MCQ | Difficulty: Medium</div>
+    <p>A satellite of mass \(m\) revolves around the Earth in a circular orbit of radius \(r\). If its kinetic energy is \(K\), what are its potential energy \(U\) and total mechanical energy \(E\)?</p>
+    <ol class="options-list">
+      <li>(A) \(U = -K,\; E = 0\)</li>
+      <li>(B) \(U = -2K,\; E = -K\)</li>
+      <li>(C) \(U = -K/2,\; E = K/2\)</li>
+      <li>(D) \(U = 2K,\; E = 3K\)</li>
+    </ol>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (B) \(U = -2K,\; E = -K\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> For a circular orbit, \(K = \dfrac{GMm}{2r}\), \(U = -\dfrac{GMm}{r} = -2K\), and \(E = K + U = -K\).
+    </div>
+  </section>
+
+  <section class="question-card" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="5">
+    <div class="q-meta">Question 14 | Single-Correct MCQ | Difficulty: Medium</div>
+    <p>What is the minimum percentage increase in the orbital speed of a satellite orbiting close to the Earth's surface (neglecting air drag) so that it escapes from Earth's gravitational field?</p>
+    <ol class="options-list">
+      <li>(A) \(25.0\%\)</li>
+      <li>(B) \(41.4\%\)</li>
+      <li>(C) \(50.0\%\)</li>
+      <li>(D) \(100\%\)</li>
+    </ol>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (B) \(41.4\%\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> Close to the surface, \(v_o = \sqrt{gR}\) and \(v_e = \sqrt{2gR} = \sqrt{2}\,v_o\). The fractional increase required is:
+      \[
+        \frac{v_e - v_o}{v_o} \times 100\% = (\sqrt{2} - 1) \times 100\% \approx (1.414 - 1) \times 100\% = 41.4\%
+      \]
+    </div>
+  </section>
+
+  <section class="question-card" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="4,5">
+    <div class="q-meta">Question 15 | Numerical Answer | Difficulty: Hard</div>
+    <p>A particle is projected vertically upward from the surface of the Earth with speed \(v = \dfrac{v_e}{2}\), where \(v_e\) is the escape velocity from the surface. If the maximum height reached above the surface is \(h = \dfrac{R}{k}\) (where \(R\) is Earth's radius), find the integer value of \(k\).</p>
+    <div class="answer-block" data-tutorial-part="answer">Answer: \(3\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> By conservation of mechanical energy:
+      \[
+        \frac{1}{2}m v^2 - \frac{GMm}{R} = 0 - \frac{GMm}{R + h}
+      \]
+      Since \(v_e^2 = \dfrac{2GM}{R}\), we have \(v^2 = \dfrac{v_e^2}{4} = \dfrac{GM}{2R}\). Substituting:
+      \[
+        \frac{GMm}{4R} - \frac{GMm}{R} = -\frac{GMm}{R + h} \implies -\frac{3}{4R} = -\frac{1}{R + h} \implies R + h = \frac{4R}{3} \implies h = \frac{R}{3}
+      \]
+      Comparing with \(h = R/k\), we get \(k = 3\).
+    </div>
+  </section>
+
+  <section class="question-card" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="english" data-syllabus-items="1,5">
+    <div class="q-meta">Question 16 | Single-Correct MCQ | Difficulty: Medium</div>
+    <p>Two identical stars, each of mass \(M\), revolve in a circular orbit of diameter \(D\) around their common center of mass under their mutual gravitational attraction. What is the orbital speed of each star?</p>
+    <ol class="options-list">
+      <li>(A) \(\sqrt{\dfrac{GM}{D}}\)</li>
+      <li>(B) \(\sqrt{\dfrac{GM}{2D}}\)</li>
+      <li>(C) \(\sqrt{\dfrac{2GM}{D}}\)</li>
+      <li>(D) \(\sqrt{\dfrac{GM}{4D}}\)</li>
+    </ol>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (B) \(\sqrt{\dfrac{GM}{2D}}\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> The two stars remain at opposite ends of a diameter \(D\), so their separation is \(D\) and each moves in a circle of radius \(r = D/2\). Equating gravitational force to centripetal force:
+      \[
+        \frac{G M^2}{D^2} = \frac{M v^2}{D/2} \implies v^2 = \frac{GM}{2D} \implies v = \sqrt{\frac{GM}{2D}}
+      \]
+    </div>
+  </section>
+
+  <section class="question-card" data-tutorial-kind="question" data-tutorial-id="q17" data-tutorial-language="english" data-syllabus-items="4,5">
+    <div class="q-meta">Question 17 | Single-Correct MCQ | Difficulty: Hard</div>
+    <p>A satellite of mass \(m\) is transferred from a circular orbit of radius \(2R\) to a circular orbit of radius \(4R\) around the Earth (mass \(M\), radius \(R\)). What is the minimum external work required for this transfer?</p>
+    <ol class="options-list">
+      <li>(A) \(\dfrac{GMm}{4R}\)</li>
+      <li>(B) \(\dfrac{GMm}{8R}\)</li>
+      <li>(C) \(\dfrac{GMm}{16R}\)</li>
+      <li>(D) \(\dfrac{GMm}{2R}\)</li>
+    </ol>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (B) \(\dfrac{GMm}{8R}\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> The total mechanical energy in a circular orbit of radius \(r\) is \(E = -\dfrac{GMm}{2r}\). Thus:
+      \[
+        E_1 = -\frac{GMm}{4R}, \qquad E_2 = -\frac{GMm}{8R}
+      \]
+      The minimum external work required is:
+      \[
+        W = E_2 - E_1 = -\frac{GMm}{8R} - \left(-\frac{GMm}{4R}\right) = \frac{GMm}{8R}
+      \]
+    </div>
+  </section>
+
+  <section class="question-card" data-tutorial-kind="question" data-tutorial-id="q18" data-tutorial-language="english" data-syllabus-items="2,4">
+    <div class="q-meta">Question 18 | Numerical Answer | Difficulty: Hard</div>
+    <p>A narrow tunnel is dug along a diameter of the Earth (assumed to be a uniform solid sphere of mass \(M\) and radius \(R\)). A particle of mass \(m\) is released from rest at the surface into the tunnel. When it reaches the center of the Earth, its kinetic energy is \(\dfrac{GMm}{nR}\). Find the integer value of \(n\).</p>
+    <div class="answer-block" data-tutorial-part="answer">Answer: \(2\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> The gravitational potential at the surface is \(V_s = -\dfrac{GM}{R}\) and at the center of a uniform solid sphere is \(V_c = -\dfrac{3GM}{2R}\). By conservation of mechanical energy:
+      \[
+        K_f = U_i - U_f = m(V_s - V_c) = m\left(-\frac{GM}{R} + \frac{3GM}{2R}\right) = \frac{GMm}{2R}
+      \]
+      Comparing with \(\dfrac{GMm}{nR}\), we get \(n = 2\).
+    </div>
+  </section>
+
+  <h2>Common Pitfalls and Revision Recap</h2>
+
+  <div class="pitfall-box">
+    <h3>Common Pitfalls to Avoid in JEE Main</h3>
+    <ul>
+      <li><strong>Overusing the small-altitude approximation:</strong> Using \(g_h \approx g(1 - 2h/R)\) or \(\Delta U \approx mgh\) when \(h\) is comparable to \(R\) leads to major errors. Always use exact expressions \(g_h = g/(1 + h/R)^2\) and \(\Delta U = mgh/(1 + h/R)\) unless \(h \ll R\).</li>
+      <li><strong>Forgetting the factor of 2 in satellite energy vs. potential energy:</strong> In a circular orbit, \(U = -GMm/r\), whereas total energy is \(E = -GMm/(2r)\) and kinetic energy is \(K = +GMm/(2r)\).</li>
+      <li><strong>Confusing binary-star separation with orbital radius:</strong> In a two-body circular orbit, the gravitational force depends on the total separation \(d\), while the centripetal force depends on each star's individual orbital radius \(r_1\) or \(r_2\) measured from the center of mass.</li>
+      <li><strong>Ignoring negative signs in potential and energy:</strong> Gravitational potential \(V\) and bound-state total energy \(E\) are always negative when \(V(\infty) = 0\). Remember that moving to a higher orbit increases \(E\) (makes it less negative).</li>
+    </ul>
+  </div>
+
+  <div class="recap-box">
+    <h3>Concise Revision Recap</h3>
+    <ul>
+      <li><strong>Force &amp; Field:</strong> \(F = \dfrac{Gm_1 m_2}{r^2}\); \(E_g = \dfrac{GM}{r^2}\) outside a sphere, \(0\) inside a shell.</li>
+      <li><strong>Gravity Variations:</strong> \(g = \dfrac{GM}{R^2}\); \(g_h = \dfrac{g}{(1 + h/R)^2}\); \(g_d = g\left(1 - \dfrac{d}{R}\right)\) (uniform sphere).</li>
+      <li><strong>Kepler's Laws:</strong> Elliptical orbits; \(L = mvr\sin\theta = \text{constant}\); \(T^2 = \dfrac{4\pi^2}{GM_S}a^3\).</li>
+      <li><strong>Potential &amp; Energy:</strong> \(U = -\dfrac{GMm}{r}\); \(V_{\text{center}} = -\dfrac{3GM}{2R}\) (solid sphere), \(-\dfrac{GM}{R}\) (shell).</li>
+      <li><strong>Escape &amp; Satellites:</strong> \(v_e = \sqrt{2gR}\); \(v_o = \sqrt{\dfrac{GM}{r}}\); \(E = -K = \dfrac{U}{2} = -\dfrac{GMm}{2r}\).</li>
+    </ul>
+  </div>
+
+  <h2>Syllabus Coverage Checklist</h2>
+  <p>This checklist maps every individual syllabus concept to the tutorial's teaching sections, worked examples, and practice questions.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Syllabus Item</th>
+        <th>Individual Concept</th>
+        <th>Teaching Block(s)</th>
+        <th>Worked Example(s)</th>
+        <th>Practice Question(s)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Item 1</td>
+        <td>The universal law of gravitation (scalar/vector forms, superposition, shell results)</td>
+        <td>Section 1 (<code>c1</code>)</td>
+        <td>Example 1 (<code>e1</code>), Example 7 (<code>e7</code>)</td>
+        <td>Q1, Q2, Q16</td>
+      </tr>
+      <tr>
+        <td>Item 2</td>
+        <td>Acceleration due to gravity on surface</td>
+        <td>Section 2 (<code>c2</code>)</td>
+        <td>Example 2 (<code>e2</code>)</td>
+        <td>Q4, Q5</td>
+      </tr>
+      <tr>
+        <td>Item 2</td>
+        <td>Variation of \(g\) with altitude</td>
+        <td>Section 2 (<code>c2</code>)</td>
+        <td>Example 2 (<code>e2</code>)</td>
+        <td>Q5</td>
+      </tr>
+      <tr>
+        <td>Item 2</td>
+        <td>Variation of \(g\) with depth</td>
+        <td>Section 2 (<code>c2</code>)</td>
+        <td>Example 2 (<code>e2</code>)</td>
+        <td>Q3, Q5, Q18</td>
+      </tr>
+      <tr>
+        <td>Item 3</td>
+        <td>Kepler's first law (elliptical orbits)</td>
+        <td>Section 3 (<code>c3</code>)</td>
+        <td>Example 3 (<code>e3</code>)</td>
+        <td>Q6, Q8</td>
+      </tr>
+      <tr>
+        <td>Item 3</td>
+        <td>Kepler's second law (areal velocity &amp; angular momentum)</td>
+        <td>Section 3 (<code>c3</code>)</td>
+        <td>Example 3 (<code>e3</code>)</td>
+        <td>Q6, Q8</td>
+      </tr>
+      <tr>
+        <td>Item 3</td>
+        <td>Kepler's third law (law of periods)</td>
+        <td>Section 3 (<code>c3</code>)</td>
+        <td>Example 3 (<code>e3</code>)</td>
+        <td>Q7</td>
+      </tr>
+      <tr>
+        <td>Item 4</td>
+        <td>Gravitational potential energy</td>
+        <td>Section 4 (<code>c4</code>)</td>
+        <td>Example 5 (<code>e5</code>), Example 6 (<code>e6</code>)</td>
+        <td>Q9, Q11, Q15, Q17</td>
+      </tr>
+      <tr>
+        <td>Item 4</td>
+        <td>Gravitational potential (point mass, shell, solid sphere)</td>
+        <td>Section 4 (<code>c4</code>)</td>
+        <td>Example 4 (<code>e4</code>)</td>
+        <td>Q10, Q18</td>
+      </tr>
+      <tr>
+        <td>Item 5</td>
+        <td>Escape velocity</td>
+        <td>Section 5 (<code>c5</code>)</td>
+        <td>Example 6 (<code>e6</code>)</td>
+        <td>Q12, Q14, Q15</td>
+      </tr>
+      <tr>
+        <td>Item 5</td>
+        <td>Motion of a satellite &amp; orbital velocity</td>
+        <td>Section 5 (<code>c5</code>)</td>
+        <td>Example 5 (<code>e5</code>), Example 7 (<code>e7</code>)</td>
+        <td>Q14, Q16</td>
+      </tr>
+      <tr>
+        <td>Item 5</td>
+        <td>Time period of a satellite</td>
+        <td>Section 5 (<code>c5</code>)</td>
+        <td>Example 7 (<code>e7</code>)</td>
+        <td>Q7, Q16</td>
+      </tr>
+      <tr>
+        <td>Item 5</td>
+        <td>Energy of a satellite</td>
+        <td>Section 5 (<code>c5</code>)</td>
+        <td>Example 5 (<code>e5</code>)</td>
+        <td>Q13, Q17</td>
+      </tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

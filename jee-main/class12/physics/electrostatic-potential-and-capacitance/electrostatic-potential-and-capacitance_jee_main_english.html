@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Electrostatic Potential and Capacitance — JEE Main Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --ink: #1E293B;
+      --muted: #475569;
+      --accent: #2563EB;
+      --teal: #0D9488;
+      --surface: #F8FAFC;
+      --card-bg: #FFFFFF;
+      --border: #CBD5E1;
+      --warn-bg: #FEF2F2;
+      --warn-border: #EF4444;
+      --note-bg: #EFF6FF;
+      --sol-bg: #F0FDFA;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #FFFFFF;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    h1, h2, h3, h4 {
+      color: var(--ink);
+      line-height: 1.3;
+      margin-top: 1.4em;
+      margin-bottom: 0.5em;
+    }
+
+    h1 {
+      font-size: 1.95rem;
+      margin-top: 0;
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      border-left: 4px solid var(--accent);
+      padding-left: 12px;
+      margin-top: 2em;
+    }
+
+    h3 {
+      font-size: 1.18rem;
+      color: #0F172A;
+    }
+
+    p {
+      margin: 0.65em 0;
+    }
+
+    ul, ol {
+      margin: 0.6em 0 0.9em;
+      padding-left: 1.5em;
+    }
+
+    li {
+      margin-bottom: 0.35em;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 4px;
+      background-color: var(--note-bg);
+      color: var(--accent);
+      border: 1px solid #BFDBFE;
+    }
+
+    .overview-box, .concept-block, .example-block, .question-block, .pitfall-box, .checklist-box {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin: 18px 0;
+      max-width: 100%;
+    }
+
+    .overview-box {
+      background-color: var(--surface);
+      border-left: 4px solid var(--teal);
+    }
+
+    .concept-block {
+      border-top: 3px solid var(--accent);
+    }
+
+    .example-block {
+      background-color: var(--surface);
+      border-left: 4px solid var(--teal);
+    }
+
+    .question-block {
+      border-left: 4px solid var(--accent);
+      break-inside: avoid;
+    }
+
+    .formula-box {
+      background-color: var(--note-bg);
+      border: 1px solid #BFDBFE;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      max-width: 100%;
+    }
+
+    .pitfall-box {
+      background-color: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+    }
+
+    .figure-container {
+      margin: 16px auto;
+      padding: 12px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      text-align: center;
+      max-width: 100%;
+      break-inside: avoid;
+    }
+
+    .figure-container svg {
+      max-width: 640px;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .figure-caption {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 10px 0;
+    }
+
+    .options-list li {
+      padding: 4px 8px;
+      margin: 4px 0;
+      background-color: var(--surface);
+      border-radius: 4px;
+      border: 1px solid #E2E8F0;
+    }
+
+    .answer-box {
+      margin-top: 12px;
+      padding: 8px 12px;
+      background-color: var(--note-bg);
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .solution-box {
+      margin-top: 8px;
+      padding: 10px 14px;
+      background-color: var(--sol-bg);
+      border-left: 3px solid var(--teal);
+      border-radius: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.94rem;
+      max-width: 100%;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+
+    th {
+      background-color: var(--surface);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .tag-level {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background-color: #E2E8F0;
+      color: #334155;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    @media print {
+      html, body {
+        font-size: 11pt;
+        line-height: 1.5;
+        background: #FFFFFF;
+      }
+
+      main {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+
+      .concept-block, .example-block, .question-block, .figure-container, .formula-box, .pitfall-box, .checklist-box {
+        break-inside: avoid;
+      }
+
+      h2, h3 {
+        break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+<main>
+
+  <header>
+    <div class="badge-row">
+      <span class="badge">JEE Main Physics</span>
+      <span class="badge">Electrostatics &amp; Capacitance</span>
+      <span class="badge">Self-Contained Tutorial</span>
+    </div>
+    <h1>Electrostatic Potential and Capacitance</h1>
+  </header>
+
+  <section class="overview-box">
+    <h3>Exam Context &amp; Learning Objectives</h3>
+    <p>In JEE Main, <strong>Electrostatic Potential and Capacitance</strong> bridges vector electric fields with scalar energy methods and circuit analysis. Mastering scalar potential \(V\) and energy conservation often turns multi-step vector problems into straightforward algebraic calculations, while capacitor networks and dielectric insertions are among the highest-yield numerical topics.</p>
+    <p><strong>After completing this tutorial, you will be able to:</strong></p>
+    <ul>
+      <li>Calculate electrostatic potential \(V\) and potential difference \(\Delta V\) for point charges, systems of charges, and electric dipoles.</li>
+      <li>Interpret equipotential surfaces and extract the electric field \(\vec{E}\) from \(V(x,y,z)\) using partial derivatives.</li>
+      <li>Compute electrostatic potential energy \(U\) for two-charge systems and for an electric dipole in a uniform electric field.</li>
+      <li>Distinguish conductors, insulators, and dielectrics, and explain electric polarization \(\vec{P}\) and bound charges.</li>
+      <li>Analyze parallel plate capacitors (with and without dielectrics), series-parallel networks, stored energy, and charge redistribution.</li>
+    </ul>
+    <p><strong>Brief Prerequisites:</strong> Coulomb's law \(\vec{F} = \frac{1}{4\pi\varepsilon_0}\frac{q_1 q_2}{r^2}\hat{r}\), electric field \(\vec{E} = \vec{F}/q_0\), and the fact that the electrostatic force is conservative (work done depends only on endpoints, not the path).</p>
+  </section>
+
+  <h2>Part I: Electrostatic Potential and Potential Energy</h2>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1,2">
+    <h3>1. Electrostatic Potential and Potential Difference</h3>
+    <p><strong>Intuition:</strong> Just as height in a gravitational field determines the gravitational potential energy per unit mass, <strong>electrostatic potential</strong> \(V\) at a point measures the electrostatic potential energy per unit positive test charge. Because energy is a scalar, working with \(V\) avoids vector components until the final step.</p>
+
+    <p><strong>Formal Definitions:</strong></p>
+    <ul>
+      <li><strong>Potential Difference (\(\Delta V\)):</strong> The potential difference between two points \(A\) and \(B\) in an electrostatic field is the work done per unit positive test charge \(q_0\) by an external agent in moving \(q_0\) slowly (without acceleration, \(\Delta K = 0\)) from \(A\) to \(B\):
+        \[
+          \Delta V = V_B - V_A = \frac{W_{\mathrm{ext}}(A \to B)}{q_0} = -\frac{W_{\mathrm{elec}}(A \to B)}{q_0} = -\int_A^B \vec{E}\cdot d\vec{r}
+        \]
+      </li>
+      <li><strong>Absolute Potential (\(V\)):</strong> Choosing the reference potential at infinity to be zero (\(V_\infty = 0\)), the electric potential at a point \(P\) is the work done per unit positive test charge by an external agent in bringing \(q_0\) slowly from infinity to \(P\):
+        \[
+          V(P) = -\int_\infty^P \vec{E}\cdot d\vec{r}
+        \]
+      </li>
+    </ul>
+
+    <div class="formula-box">
+      <strong>SI Unit &amp; Key Properties:</strong>
+      <p>The SI unit of potential is the <strong>volt</strong> (\(1\,\mathrm{V} = 1\,\mathrm{J/C}\)). Since \(\vec{E}\) is a conservative field, \(\oint \vec{E}\cdot d\vec{r} = 0\) around any closed path, and \(V_B - V_A\) is completely independent of the path taken between \(A\) and \(B\).</p>
+      <p><strong>Direction Rule:</strong> Moving in the direction of \(\vec{E}\) always <em>decreases</em> the electrostatic potential (\(\Delta V &lt; 0\)). A positive charge released from rest accelerates from higher potential to lower potential; a negative charge accelerates from lower potential to higher potential.</p>
+    </div>
+  </section>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="1">
+    <h3>2. Potential Due to a Point Charge, System of Charges, and Electric Dipole</h3>
+
+    <h4>A. Point Charge</h4>
+    <p>For an isolated point charge \(q\) at the origin, \(\vec{E}(r) = \frac{1}{4\pi\varepsilon_0}\frac{q}{r^2}\hat{r}\). Integrating \(-\int_\infty^r \vec{E}\cdot d\vec{r}\) yields:</p>
+    <div class="formula-box">
+      \[
+        V(r) = \frac{1}{4\pi\varepsilon_0}\frac{q}{r} = \frac{k q}{r}
+      \]
+      <p><strong>Variables &amp; Validity:</strong> Here \(k = \frac{1}{4\pi\varepsilon_0} \approx 9.0 \times 10^9\,\mathrm{N\cdot m^2/C^2}\) in vacuum/air, \(r\) is the distance from the charge (\(r &gt; 0\)), and \(q\) must be substituted <em>with its algebraic sign</em>. For \(q &gt; 0\), \(V &gt; 0\); for \(q &lt; 0\), \(V &lt; 0\).</p>
+    </div>
+
+    <h4>B. System of Charges (Superposition Principle)</h4>
+    <p>Because work and potential are scalars, the net electric potential at a point \(P\) due to \(n\) discrete point charges \(q_1, q_2, \dots, q_n\) located at distances \(r_1, r_2, \dots, r_n\) from \(P\) is simply the algebraic sum:</p>
+    \[
+      V(P) = \frac{1}{4\pi\varepsilon_0} \sum_{i=1}^{n} \frac{q_i}{r_i}
+    \]
+    <p>For a continuous charge distribution, the sum becomes an integral \(V = \frac{1}{4\pi\varepsilon_0}\int \frac{dq}{r}\). Two standard JEE Main results derived directly from this integral are:</p>
+    <ul>
+      <li><strong>Uniformly charged ring</strong> (charge \(Q\), radius \(R\)) at an axial distance \(x\) from the center: \(V = \frac{1}{4\pi\varepsilon_0}\frac{Q}{\sqrt{R^2 + x^2}}\).</li>
+      <li><strong>Uniformly charged thin spherical shell</strong> (charge \(Q\), radius \(R\)): \(V = \frac{1}{4\pi\varepsilon_0}\frac{Q}{r}\) for \(r \ge R\) (outside/surface), and \(V = \frac{1}{4\pi\varepsilon_0}\frac{Q}{R}\) (constant) for \(r &lt; R\) (inside).</li>
+    </ul>
+
+    <h4>C. Electric Dipole</h4>
+    <p>An electric dipole consists of two equal and opposite point charges \(+q\) and \(-q\) separated by a small distance \(2a\). Its dipole moment vector is \(\vec{p}\) of magnitude \(p = 2qa\), directed from \(-q\) to \(+q\).</p>
+    <p>Consider a point \(P\) at distance \(r\) from the dipole center \(O\), making an angle \(\theta\) with \(\vec{p}\). Using the law of cosines for \(r_+\) and \(r_-\), and taking the far-field approximation \(r \gg 2a\):</p>
+    <div class="formula-box">
+      \[
+        V(r, \theta) = \frac{1}{4\pi\varepsilon_0} \frac{p\cos\theta}{r^2} = \frac{1}{4\pi\varepsilon_0} \frac{\vec{p}\cdot\hat{r}}{r^2} \quad (r \gg 2a)
+      \]
+      <ul>
+        <li><strong>Axial line (\(\theta = 0^\circ\) or \(180^\circ\)):</strong> \(V = \pm \frac{1}{4\pi\varepsilon_0}\frac{p}{r^2}\) (\(+\) near \(+q\), \(-\) near \(-q\)).</li>
+        <li><strong>Equatorial plane (\(\theta = 90^\circ\)):</strong> \(V = 0\) everywhere! Note that \(\vec{E} \neq 0\) on the equatorial plane, which is a classic example showing \(V = 0\) does not imply \(\vec{E} = 0\).</li>
+        <li><strong>Fall-off rate:</strong> Dipole potential falls off as \(1/r^2\), faster than a single point charge (\(1/r\)), because the fields of \(+q\) and \(-q\) partially cancel.</li>
+      </ul>
+    </div>
+
+    <div class="figure-container">
+      <svg viewBox="0 0 600 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-label="Electric dipole geometry for potential calculation">
+        <rect x="0" y="0" width="600" height="220" fill="#F8FAFC" rx="6"/>
+        <!-- Axis line -->
+        <line x1="60" y1="160" x2="540" y2="160" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <!-- Charges -->
+        <circle cx="150" cy="160" r="12" fill="#2563EB"/>
+        <text x="150" y="164" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="13" font-weight="bold">−q</text>
+        <circle cx="290" cy="160" r="12" fill="#0D9488"/>
+        <text x="290" y="164" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="13" font-weight="bold">+q</text>
+        <!-- Midpoint O -->
+        <circle cx="220" cy="160" r="4" fill="#1E293B"/>
+        <text x="220" y="182" text-anchor="middle" fill="#1E293B" font-family="sans-serif" font-size="13" font-weight="bold">O</text>
+        <!-- Dipole moment arrow -->
+        <line x1="175" y1="196" x2="265" y2="196" stroke="#1E293B" stroke-width="2"/>
+        <polygon points="265,192 275,196 265,200" fill="#1E293B"/>
+        <text x="220" y="212" text-anchor="middle" fill="#1E293B" font-family="sans-serif" font-size="13">p = 2qa</text>
+        <!-- Point P -->
+        <circle cx="440" cy="50" r="5" fill="#1E293B"/>
+        <text x="455" y="48" fill="#1E293B" font-family="sans-serif" font-size="14" font-weight="bold">P(r, θ)</text>
+        <!-- Lines from charges and O to P -->
+        <line x1="150" y1="160" x2="440" y2="50" stroke="#2563EB" stroke-width="1.5"/>
+        <line x1="220" y1="160" x2="440" y2="50" stroke="#1E293B" stroke-width="2"/>
+        <line x1="290" y1="160" x2="440" y2="50" stroke="#0D9488" stroke-width="1.5"/>
+        <!-- Labels for distances -->
+        <text x="275" y="96" fill="#2563EB" font-family="sans-serif" font-size="13">r₋</text>
+        <text x="335" y="114" fill="#1E293B" font-family="sans-serif" font-size="13" font-weight="bold">r</text>
+        <text x="380" y="122" fill="#0D9488" font-family="sans-serif" font-size="13">r₊</text>
+        <!-- Angle arc -->
+        <path d="M 260 160 A 40 40 0 0 0 255 142" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+        <text x="268" y="148" fill="#1E293B" font-family="sans-serif" font-size="13">θ</text>
+        <!-- Separation labels -->
+        <text x="185" y="152" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="12">a</text>
+        <text x="255" y="152" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="12">a</text>
+      </svg>
+      <div class="figure-caption">Figure 1: Geometry for calculating electric potential at point P due to an electric dipole of length 2a.</div>
+    </div>
+  </section>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="english">
+    <h3>Worked Example 1: Zero-Potential Points for a Two-Charge System</h3>
+    <p><strong>Problem:</strong> Two point charges \(q_1 = +4.0\,\mu\mathrm{C}\) and \(q_2 = -2.0\,\mu\mathrm{C}\) are fixed on the \(x\)-axis at \(x_1 = 0\) and \(x_2 = 0.60\,\mathrm{m}\), respectively. (a) Find the electric potential at the midpoint \(x = 0.30\,\mathrm{m}\). (b) Find all points on the \(x\)-axis (excluding infinity) where the net electric potential is zero. (Assume vacuum, \(k = 9.0 \times 10^9\,\mathrm{N\cdot m^2/C^2}\)).</p>
+    <p><strong>Solution:</strong></p>
+    <p>(a) At \(x = 0.30\,\mathrm{m}\), the distances are \(r_1 = 0.30\,\mathrm{m}\) and \(r_2 = 0.30\,\mathrm{m}\). By scalar superposition:</p>
+    \[
+      V = k\left(\frac{q_1}{r_1} + \frac{q_2}{r_2}\right) = 9.0 \times 10^9 \left(\frac{4.0 \times 10^{-6}}{0.30} + \frac{-2.0 \times 10^{-6}}{0.30}\right) = 9.0 \times 10^9 \times \frac{2.0 \times 10^{-6}}{0.30} = 6.0 \times 10^4\,\mathrm{V} = 60\,\mathrm{kV}
+    \]
+    <p>(b) Since \(|q_1| &gt; |q_2|\) and they have opposite signs, \(V = 0\) can occur at two points near the smaller-magnitude charge \(q_2\): one between the charges (\(0 &lt; x &lt; 0.60\,\mathrm{m}\)) and one to the right of \(q_2\) (\(x &gt; 0.60\,\mathrm{m}\)).</p>
+    <ul>
+      <li><strong>Case 1 (\(0 &lt; x &lt; 0.60\,\mathrm{m}\)):</strong> \(r_1 = x\) and \(r_2 = 0.60 - x\). Setting \(V = 0\):
+        \[
+          \frac{4.0 \times 10^{-6}}{x} - \frac{2.0 \times 10^{-6}}{0.60 - x} = 0 \implies 4(0.60 - x) = 2x \implies 2.40 = 6x \implies x = 0.40\,\mathrm{m}
+        \]
+      </li>
+      <li><strong>Case 2 (\(x &gt; 0.60\,\mathrm{m}\)):</strong> \(r_1 = x\) and \(r_2 = x - 0.60\). Setting \(V = 0\):
+        \[
+          \frac{4.0 \times 10^{-6}}{x} - \frac{2.0 \times 10^{-6}}{x - 0.60} = 0 \implies 4(x - 0.60) = 2x \implies 2x = 2.40 \implies x = 1.20\,\mathrm{m}
+        \]
+      </li>
+    </ul>
+    <p><strong>Answer:</strong> (a) \(60\,\mathrm{kV}\); (b) \(x = 0.40\,\mathrm{m}\) and \(x = 1.20\,\mathrm{m}\).</p>
+  </article>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="english">
+    <h3>Worked Example 2: Potential Near a Dipole and Work Done</h3>
+    <p><strong>Problem:</strong> A short electric dipole of dipole moment \(p = 4.0 \times 10^{-9}\,\mathrm{C\cdot m}\) is located at the origin along the \(+x\)-axis. Calculate the electric potential at \(A(r = 0.20\,\mathrm{m}, \theta = 60^\circ)\) and \(B(r = 0.20\,\mathrm{m}, \theta = 90^\circ)\), and find the work done by an external agent in slowly moving a charge \(q_0 = +2.0\,\mu\mathrm{C}\) from \(B\) to \(A\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>Using the short-dipole potential formula \(V(r, \theta) = \frac{k p \cos\theta}{r^2}\) (valid because \(r\) is much larger than the dipole size):</p>
+    \[
+      V_A = \frac{(9.0 \times 10^9)(4.0 \times 10^{-9})\cos 60^\circ}{(0.20)^2} = \frac{36 \times 0.5}{0.04} = 450\,\mathrm{V}
+    \]
+    \[
+      V_B = \frac{(9.0 \times 10^9)(4.0 \times 10^{-9})\cos 90^\circ}{(0.20)^2} = 0\,\mathrm{V}
+    \]
+    <p>The work done by the external agent in moving \(q_0\) slowly from \(B\) to \(A\) is:</p>
+    \[
+      W_{\mathrm{ext}}(B \to A) = q_0 (V_A - V_B) = (2.0 \times 10^{-6}\,\mathrm{C})(450\,\mathrm{V} - 0\,\mathrm{V}) = 9.0 \times 10^{-4}\,\mathrm{J} = 0.90\,\mathrm{mJ}
+    \]
+    <p><strong>Answer:</strong> \(V_A = 450\,\mathrm{V}\), \(V_B = 0\,\mathrm{V}\), and \(W_{\mathrm{ext}} = 0.90\,\mathrm{mJ}\).</p>
+  </article>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="2">
+    <h3>3. Equipotential Surfaces and Relation Between \(\vec{E}\) and \(V\)</h3>
+    <p>An <strong>equipotential surface</strong> is the locus of all points in space that have the same electrostatic potential \(V\).</p>
+
+    <h4>Key Properties of Equipotential Surfaces</h4>
+    <ol>
+      <li><strong>Zero Work Along the Surface:</strong> For any two points \(A\) and \(B\) on the same equipotential surface, \(V_A = V_B\), so \(W = q(V_B - V_A) = 0\).</li>
+      <li><strong>Perpendicular to \(\vec{E}\):</strong> Since \(dV = -\vec{E}\cdot d\vec{r} = -E\,dr\cos\phi = 0\) for any displacement \(d\vec{r}\) tangent to the surface, \(\cos\phi = 0 \implies \phi = 90^\circ\). Thus, electric field lines are always perpendicular to equipotential surfaces.</li>
+      <li><strong>Spacing Indicates Field Strength:</strong> Since \(E \approx |\Delta V / \Delta r|\), for equal potential steps \(\Delta V\), equipotential surfaces are crowded closer together where \(\vec{E}\) is strong and spaced farther apart where \(\vec{E}\) is weak.</li>
+      <li><strong>Never Intersect:</strong> Two equipotential surfaces of different potentials can never intersect, because a point cannot simultaneously have two different potentials.</li>
+    </ol>
+
+    <div class="figure-container">
+      <svg viewBox="0 0 600 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-label="Equipotential surfaces for a point charge and a uniform electric field">
+        <rect x="0" y="0" width="600" height="220" fill="#F8FAFC" rx="6"/>
+        <!-- Left panel: Point charge -->
+        <text x="150" y="24" text-anchor="middle" fill="#1E293B" font-family="sans-serif" font-size="13" font-weight="bold">Point Charge (+q)</text>
+        <circle cx="150" cy="115" r="30" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <circle cx="150" cy="115" r="56" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <circle cx="150" cy="115" r="84" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <!-- Radial E-field lines -->
+        <line x1="150" y1="115" x2="242" y2="115" stroke="#0D9488" stroke-width="1.6"/>
+        <line x1="150" y1="115" x2="58" y2="115" stroke="#0D9488" stroke-width="1.6"/>
+        <line x1="150" y1="115" x2="150" y2="30" stroke="#0D9488" stroke-width="1.6"/>
+        <line x1="150" y1="115" x2="150" y2="200" stroke="#0D9488" stroke-width="1.6"/>
+        <line x1="150" y1="115" x2="215" y2="50" stroke="#0D9488" stroke-width="1.6"/>
+        <line x1="150" y1="115" x2="85" y2="180" stroke="#0D9488" stroke-width="1.6"/>
+        <circle cx="150" cy="115" r="10" fill="#0D9488"/>
+        <text x="150" y="119" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="bold">+q</text>
+        <text x="150" y="212" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="11">Concentric spherical surfaces</text>
+
+        <!-- Divider -->
+        <line x1="300" y1="15" x2="300" y2="205" stroke="#CBD5E1" stroke-width="1.5"/>
+
+        <!-- Right panel: Uniform field -->
+        <text x="450" y="24" text-anchor="middle" fill="#1E293B" font-family="sans-serif" font-size="13" font-weight="bold">Uniform Electric Field (E)</text>
+        <!-- Equipotential planes -->
+        <line x1="360" y1="45" x2="360" y2="185" stroke="#2563EB" stroke-width="2" stroke-dasharray="5,4"/>
+        <line x1="420" y1="45" x2="420" y2="185" stroke="#2563EB" stroke-width="2" stroke-dasharray="5,4"/>
+        <line x1="480" y1="45" x2="480" y2="185" stroke="#2563EB" stroke-width="2" stroke-dasharray="5,4"/>
+        <line x1="540" y1="45" x2="540" y2="185" stroke="#2563EB" stroke-width="2" stroke-dasharray="5,4"/>
+        <!-- E-field arrows -->
+        <line x1="335" y1="75" x2="560" y2="75" stroke="#0D9488" stroke-width="1.8"/>
+        <polygon points="560,71 570,75 560,79" fill="#0D9488"/>
+        <line x1="335" y1="115" x2="560" y2="115" stroke="#0D9488" stroke-width="1.8"/>
+        <polygon points="560,111 570,115 560,119" fill="#0D9488"/>
+        <line x1="335" y1="155" x2="560" y2="155" stroke="#0D9488" stroke-width="1.8"/>
+        <polygon points="560,151 570,155 560,159" fill="#0D9488"/>
+        <text x="360" y="198" text-anchor="middle" fill="#2563EB" font-family="sans-serif" font-size="11">V₁</text>
+        <text x="420" y="198" text-anchor="middle" fill="#2563EB" font-family="sans-serif" font-size="11">V₂</text>
+        <text x="480" y="198" text-anchor="middle" fill="#2563EB" font-family="sans-serif" font-size="11">V₃</text>
+        <text x="540" y="198" text-anchor="middle" fill="#2563EB" font-family="sans-serif" font-size="11">V₁ &gt; V₂ &gt; V₃</text>
+      </svg>
+      <div class="figure-caption">Figure 2: Equipotential surfaces (dashed blue) are always perpendicular to electric field lines (solid teal).</div>
+    </div>
+
+    <h4>Recovering \(\vec{E}\) from \(V(x, y, z)\)</h4>
+    <p>Since \(dV = -\vec{E}\cdot d\vec{r} = -E_x\,dx - E_y\,dy - E_z\,dz\), the components of the electric field are the negative partial derivatives of the potential:</p>
+    <div class="formula-box">
+      \[
+        E_x = -\frac{\partial V}{\partial x}, \quad E_y = -\frac{\partial V}{\partial y}, \quad E_z = -\frac{\partial V}{\partial z} \implies \vec{E} = -\nabla V
+      \]
+      <p>For a spherically symmetric potential \(V(r)\), this simplifies to \(E_r = -\frac{dV}{dr}\).</p>
+    </div>
+  </section>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="english">
+    <h3>Worked Example 3: Extracting the Electric Field from a Potential Function</h3>
+    <p><strong>Problem:</strong> The electric potential in a region of space is given by \(V(x, y) = 3x^2 - 4xy + 2y^2\) (where \(V\) is in \(\mathrm{V}\) and \(x, y\) are in \(\mathrm{m}\)). Find the electric field vector \(\vec{E}\) and its magnitude at the point \((1\,\mathrm{m}, 2\,\mathrm{m})\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>Compute the negative partial derivatives with respect to \(x\) and \(y\):</p>
+    \[
+      E_x = -\frac{\partial V}{\partial x} = -(6x - 4y) = -6x + 4y
+    \]
+    \[
+      E_y = -\frac{\partial V}{\partial y} = -(-4x + 4y) = 4x - 4y
+    \]
+    <p>Substituting \(x = 1\,\mathrm{m}\) and \(y = 2\,\mathrm{m}\):</p>
+    \[
+      E_x = -6(1) + 4(2) = +2\,\mathrm{V/m}, \quad E_y = 4(1) - 4(2) = -4\,\mathrm{V/m}
+    \]
+    <p>Thus \(\vec{E} = (2\hat{i} - 4\hat{j})\,\mathrm{V/m}\), and its magnitude is:</p>
+    \[
+      |\vec{E}| = \sqrt{E_x^2 + E_y^2} = \sqrt{2^2 + (-4)^2} = \sqrt{20} = 2\sqrt{5}\,\mathrm{V/m} \approx 4.47\,\mathrm{V/m}
+    \]
+    <p><strong>Answer:</strong> \(\vec{E} = (2\hat{i} - 4\hat{j})\,\mathrm{V/m}\), magnitude \(2\sqrt{5}\,\mathrm{V/m}\).</p>
+  </article>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="2">
+    <h3>4. Electrostatic Potential Energy of Two Charges and of an Electric Dipole</h3>
+
+    <h4>A. System of Two Point Charges</h4>
+    <p>The electrostatic potential energy \(U\) of a system of point charges is the work done by an external agent in slowly assembling the charges from infinite separation to their final positions. Bringing \(q_1\) first requires zero work (\(V = 0\)). Bringing \(q_2\) to a distance \(r_{12}\) from \(q_1\) requires work \(W = q_2 V_1(r_{12})\):</p>
+    <div class="formula-box">
+      \[
+        U = \frac{1}{4\pi\varepsilon_0}\frac{q_1 q_2}{r_{12}}
+      \]
+      <p><strong>Sign Interpretation:</strong> \(U &gt; 0\) for like charges (repulsive system; external agent must do positive work to push them together). \(U &lt; 0\) for opposite charges (attractive bound system).</p>
+      <p><strong>Extension to \(n\) Charges:</strong> Sum over all distinct pairs \(\frac{1}{4\pi\varepsilon_0}\sum_{i&lt;j}\frac{q_i q_j}{r_{ij}}\). For three charges, there are \(\binom{3}{2} = 3\) pairs.</p>
+    </div>
+
+    <h4>B. Electric Dipole in a Uniform External Electric Field</h4>
+    <p>When an electric dipole \(\vec{p}\) is placed in a uniform external electric field \(\vec{E}\):</p>
+    <ul>
+      <li>The net force on the dipole is \(\vec{F}_{\mathrm{net}} = q\vec{E} - q\vec{E} = \vec{0}\) (because \(\vec{E}\) is uniform).</li>
+      <li>The torque about its center is \(\vec{\tau} = \vec{p} \times \vec{E}\), with magnitude \(\tau = pE\sin\theta\), tending to align \(\vec{p}\) with \(\vec{E}\).</li>
+    </ul>
+    <p>Taking the zero of potential energy at \(\theta = 90^\circ\) (where \(+q\) and \(-q\) lie on the same equipotential plane), the work done in rotating the dipole from \(90^\circ\) to \(\theta\) gives the potential energy:</p>
+    <div class="formula-box">
+      \[
+        U(\theta) = -\vec{p}\cdot\vec{E} = -pE\cos\theta
+      \]
+      <ul>
+        <li><strong>Stable Equilibrium (\(\theta = 0^\circ\)):</strong> \(\tau = 0\), \(U_{\min} = -pE\). Small angular displacements produce a restoring torque.</li>
+        <li><strong>Unstable Equilibrium (\(\theta = 180^\circ\)):</strong> \(\tau = 0\), \(U_{\max} = +pE\). Small displacements cause the dipole to flip toward \(\theta = 0^\circ\).</li>
+        <li><strong>Work Done in Slow Rotation (\(\theta_1 \to \theta_2\)):</strong> \(W_{\mathrm{ext}} = U(\theta_2) - U(\theta_1) = pE(\cos\theta_1 - \cos\theta_2)\).</li>
+      </ul>
+    </div>
+  </section>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="english">
+    <h3>Worked Example 4: Changing Separation of Two Charges</h3>
+    <p><strong>Problem:</strong> Two point charges \(q_1 = +3.0\,\mu\mathrm{C}\) and \(q_2 = -5.0\,\mu\mathrm{C}\) are initially separated by \(r_i = 0.20\,\mathrm{m}\). Calculate (a) the initial electrostatic potential energy of the system, and (b) the work done by an external agent in slowly increasing their separation to \(r_f = 0.50\,\mathrm{m}\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>(a) Initial potential energy:</p>
+    \[
+      U_i = \frac{k q_1 q_2}{r_i} = \frac{(9.0 \times 10^9)(3.0 \times 10^{-6})(-5.0 \times 10^{-6})}{0.20} = \frac{-0.135}{0.20} = -0.675\,\mathrm{J}
+    \]
+    <p>(b) Final potential energy at \(r_f = 0.50\,\mathrm{m}\):</p>
+    \[
+      U_f = \frac{-0.135}{0.50} = -0.270\,\mathrm{J}
+    \]
+    <p>By the work-energy theorem for slow motion (\(\Delta K = 0\)):</p>
+    \[
+      W_{\mathrm{ext}} = U_f - U_i = -0.270\,\mathrm{J} - (-0.675\,\mathrm{J}) = +0.405\,\mathrm{J}
+    \]
+    <p><em>Physical check:</em> Because the charges attract each other, pulling them farther apart requires positive external work.</p>
+    <p><strong>Answer:</strong> (a) \(-0.675\,\mathrm{J}\); (b) \(+0.405\,\mathrm{J}\).</p>
+  </article>
+
+  <h2>Part II: Conductors, Dielectrics, and Capacitors</h2>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="3">
+    <h3>5. Conductors, Insulators, Dielectrics, and Electric Polarization</h3>
+
+    <h4>A. Conductors vs. Insulators in Electrostatics</h4>
+    <ul>
+      <li><strong>Conductors</strong> (e.g., metals) contain mobile free electrons that move until electrostatic equilibrium is reached. In electrostatic equilibrium:
+        <ol>
+          <li>The electric field inside the bulk of a conductor is zero (\(\vec{E}_{\mathrm{in}} = \vec{0}\)).</li>
+          <li>Any net excess charge resides entirely on the outer surface (or on the inner surface of a cavity if a charge is placed inside the cavity).</li>
+          <li>The electrostatic potential \(V\) is constant throughout the volume and on the surface (a conductor is an equipotential volume).</li>
+          <li>The electric field just outside a charged conductor is normal to the surface with magnitude \(E = \sigma/\varepsilon_0\).</li>
+          <li><strong>Electrostatic Shielding:</strong> A cavity inside a conductor (with no charge inside the cavity) has \(\vec{E} = \vec{0}\), shielding sensitive instruments from external static fields.</li>
+        </ol>
+      </li>
+      <li><strong>Insulators (Dielectrics)</strong> have no free charge carriers; their electrons remain bound to individual atoms or molecules. However, an external electric field can still shift the positive and negative charge centers slightly.</li>
+    </ul>
+
+    <h4>B. Dielectrics and Electric Polarization</h4>
+    <p>Dielectric molecules fall into two classes:</p>
+    <ul>
+      <li><strong>Non-polar dielectrics</strong> (e.g., \(\mathrm{H_2}\), \(\mathrm{N_2}\), \(\mathrm{CH_4}\)): Permanent dipole moment is zero due to symmetry. An external field \(\vec{E}_0\) induces a dipole moment \(\vec{p}_{\mathrm{ind}} \propto \vec{E}_0\).</li>
+      <li><strong>Polar dielectrics</strong> (e.g., \(\mathrm{H_2O}\), \(\mathrm{HCl}\)): Molecules possess a permanent dipole moment, normally randomly oriented by thermal agitation. An external field \(\vec{E}_0\) partially aligns them.</li>
+    </ul>
+    <p>In both cases, the dielectric acquires a net dipole moment per unit volume called the <strong>polarization</strong> \(\vec{P}\) (unit: \(\mathrm{C/m^2}\)). Inside a uniform slab placed in \(\vec{E}_0\), opposite bound charges cancel in the interior, leaving bound surface charge densities \(-\sigma_b\) and \(+\sigma_b\) on opposite faces (with \(\sigma_b = |\vec{P}|\) for normal faces). These bound charges create an opposing induced field \(\vec{E}_p\), reducing the net internal field:</p>
+    <div class="formula-box">
+      \[
+        \vec{E}_{\mathrm{net}} = \vec{E}_0 + \vec{E}_p \implies E = \frac{E_0}{K}
+      \]
+      <p>where \(K = \varepsilon_r &gt; 1\) is the dimensionless <strong>dielectric constant</strong> (relative permittivity) of the material. For linear isotropic dielectrics, \(\vec{P} = \varepsilon_0 \chi_e \vec{E}\), where \(\chi_e = K - 1\) is the electric susceptibility.</p>
+      <p><strong>Dielectric Strength:</strong> The maximum electric field a dielectric can withstand before its molecules ionize and it begins to conduct (dielectric breakdown).</p>
+    </div>
+
+    <div class="figure-container">
+      <svg viewBox="0 0 600 200" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-label="Polarization of a dielectric slab in an external electric field">
+        <rect x="0" y="0" width="600" height="200" fill="#F8FAFC" rx="6"/>
+        <!-- External E0 arrows -->
+        <line x1="40" y1="60" x2="145" y2="60" stroke="#2563EB" stroke-width="2"/>
+        <polygon points="145,56 155,60 145,64" fill="#2563EB"/>
+        <line x1="40" y1="100" x2="145" y2="100" stroke="#2563EB" stroke-width="2"/>
+        <polygon points="145,96 155,100 145,104" fill="#2563EB"/>
+        <line x1="40" y1="140" x2="145" y2="140" stroke="#2563EB" stroke-width="2"/>
+        <polygon points="145,136 155,140 145,144" fill="#2563EB"/>
+        <text x="90" y="42" text-anchor="middle" fill="#2563EB" font-family="sans-serif" font-size="14" font-weight="bold">E₀ (External)</text>
+
+        <!-- Dielectric slab -->
+        <rect x="180" y="35" width="240" height="130" fill="#EFF6FF" stroke="#1E293B" stroke-width="2" rx="4"/>
+        <!-- Bound negative charges on left face -->
+        <text x="194" y="62" fill="#2563EB" font-family="sans-serif" font-size="15" font-weight="bold">−</text>
+        <text x="194" y="92" fill="#2563EB" font-family="sans-serif" font-size="15" font-weight="bold">−</text>
+        <text x="194" y="122" fill="#2563EB" font-family="sans-serif" font-size="15" font-weight="bold">−</text>
+        <text x="194" y="152" fill="#2563EB" font-family="sans-serif" font-size="15" font-weight="bold">−</text>
+        <!-- Bound positive charges on right face -->
+        <text x="398" y="62" fill="#0D9488" font-family="sans-serif" font-size="15" font-weight="bold">+</text>
+        <text x="398" y="92" fill="#0D9488" font-family="sans-serif" font-size="15" font-weight="bold">+</text>
+        <text x="398" y="122" fill="#0D9488" font-family="sans-serif" font-size="15" font-weight="bold">+</text>
+        <text x="398" y="152" fill="#0D9488" font-family="sans-serif" font-size="15" font-weight="bold">+</text>
+
+        <!-- Internal opposing Ep arrow -->
+        <line x1="365" y1="88" x2="240" y2="88" stroke="#EF4444" stroke-width="2"/>
+        <polygon points="240,84 230,88 240,92" fill="#EF4444"/>
+        <text x="300" y="76" text-anchor="middle" fill="#EF4444" font-family="sans-serif" font-size="13" font-weight="bold">Eₚ (Induced)</text>
+
+        <!-- Net E arrow inside -->
+        <line x1="235" y1="126" x2="355" y2="126" stroke="#1E293B" stroke-width="2"/>
+        <polygon points="355,122 365,126 355,130" fill="#1E293B"/>
+        <text x="300" y="146" text-anchor="middle" fill="#1E293B" font-family="sans-serif" font-size="13" font-weight="bold">E = E₀ / K</text>
+
+        <!-- Outgoing E0 arrows -->
+        <line x1="445" y1="60" x2="550" y2="60" stroke="#2563EB" stroke-width="2"/>
+        <polygon points="550,56 560,60 550,64" fill="#2563EB"/>
+        <line x1="445" y1="100" x2="550" y2="100" stroke="#2563EB" stroke-width="2"/>
+        <polygon points="550,96 560,100 550,104" fill="#2563EB"/>
+        <line x1="445" y1="140" x2="550" y2="140" stroke="#2563EB" stroke-width="2"/>
+        <polygon points="550,136 560,140 550,144" fill="#2563EB"/>
+
+        <text x="198" y="185" text-anchor="middle" fill="#2563EB" font-family="sans-serif" font-size="12">−σ_b</text>
+        <text x="402" y="185" text-anchor="middle" fill="#0D9488" font-family="sans-serif" font-size="12">+σ_b</text>
+      </svg>
+      <div class="figure-caption">Figure 3: Bound surface charges on a polarized dielectric slab reduce the internal electric field from E₀ to E₀ / K.</div>
+    </div>
+  </section>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="english" data-syllabus-items="3">
+    <h3>6. Capacitors, Capacitance, and the Parallel Plate Capacitor</h3>
+    <p>A <strong>capacitor</strong> is a system of two conductors separated by an insulator (or vacuum) that stores equal and opposite charges \(+Q\) and \(-Q\) when a potential difference \(V\) is applied across them. Its <strong>capacitance</strong> \(C\) is defined as:</p>
+    <div class="formula-box">
+      \[
+        C = \frac{Q}{V}
+      \]
+      <p><strong>SI Unit:</strong> Farad (\(1\,\mathrm{F} = 1\,\mathrm{C/V}\)). Practical units are \(\mu\mathrm{F} = 10^{-6}\,\mathrm{F}\) and \(\mathrm{pF} = 10^{-12}\,\mathrm{F}\). Crucially, \(C\) depends <em>only</em> on the geometry of the conductors and the dielectric medium between them—never on \(Q\) or \(V\).</p>
+    </div>
+
+    <h4>Parallel Plate Capacitor</h4>
+    <p>Consider two large parallel conducting plates of area \(A\) separated by distance \(d\) (\(d \ll \sqrt{A}\) so fringing fields are negligible), carrying charges \(+Q\) and \(-Q\) (\(\sigma = Q/A\)):</p>
+    <ul>
+      <li><strong>Without Dielectric (Vacuum/Air):</strong> The electric field between the plates is uniform, \(E_0 = \frac{\sigma}{\varepsilon_0} = \frac{Q}{\varepsilon_0 A}\), so \(V_0 = E_0 d = \frac{Qd}{\varepsilon_0 A}\). Therefore:
+        \[
+          C_0 = \frac{\varepsilon_0 A}{d} \quad (\varepsilon_0 \approx 8.85 \times 10^{-12}\,\mathrm{F/m})
+        \]
+      </li>
+      <li><strong>Completely Filled with a Dielectric (\(K\)):</strong> The field reduces to \(E = \frac{E_0}{K}\), so \(V = \frac{V_0}{K}\) for the same \(Q\). Thus capacitance increases by factor \(K\):
+        \[
+          C = K C_0 = \frac{K\varepsilon_0 A}{d}
+        \]
+      </li>
+      <li><strong>Partially Filled with a Dielectric Slab (thickness \(t &lt; d\), constant \(K\)):</strong> The potential difference is the sum across the air gap \((d - t)\) and the slab \((t)\):
+        \[
+          V = E_0(d - t) + \frac{E_0}{K}t = \frac{Q}{\varepsilon_0 A}\left(d - t + \frac{t}{K}\right) \implies C = \frac{\varepsilon_0 A}{d - t + \frac{t}{K}}
+        \]
+        <em>Special Case (Conducting Slab):</em> For a metal slab of thickness \(t\), \(K \to \infty\), so \(C = \frac{\varepsilon_0 A}{d - t}\).
+      </li>
+    </ul>
+  </section>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="english">
+    <h3>Worked Example 5: Parallel Plate Capacitor Partially Filled with a Dielectric</h3>
+    <p><strong>Problem:</strong> A parallel plate capacitor has plate area \(A = 2.0 \times 10^{-2}\,\mathrm{m^2}\) and plate separation \(d = 4.0\,\mathrm{mm}\). A dielectric slab of dielectric constant \(K = 4.0\) and thickness \(t = 2.0\,\mathrm{mm}\) (same area \(A\)) is inserted parallel to the plates. Calculate the capacitance of the system. (Take \(\varepsilon_0 = 8.85 \times 10^{-12}\,\mathrm{F/m}\)).</p>
+    <p><strong>Solution:</strong></p>
+    <p>First compute the effective air-equivalent thickness:</p>
+    \[
+      d_{\mathrm{eff}} = d - t + \frac{t}{K} = 4.0\,\mathrm{mm} - 2.0\,\mathrm{mm} + \frac{2.0\,\mathrm{mm}}{4.0} = 2.5\,\mathrm{mm} = 2.5 \times 10^{-3}\,\mathrm{m}
+    \]
+    <p>Now substitute into \(C = \frac{\varepsilon_0 A}{d_{\mathrm{eff}}}\):</p>
+    \[
+      C = \frac{(8.85 \times 10^{-12}\,\mathrm{F/m})(2.0 \times 10^{-2}\,\mathrm{m^2})}{2.5 \times 10^{-3}\,\mathrm{m}} = 8.85 \times 10^{-12} \times 8.0 = 7.08 \times 10^{-11}\,\mathrm{F} = 70.8\,\mathrm{pF}
+    \]
+    <p><strong>Answer:</strong> \(70.8\,\mathrm{pF}\).</p>
+  </article>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c7" data-tutorial-language="english" data-syllabus-items="3">
+    <h3>7. Combination of Capacitors in Series and Parallel</h3>
+
+    <div class="figure-container">
+      <svg viewBox="0 0 600 185" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-label="Series and parallel combinations of capacitors">
+        <rect x="0" y="0" width="600" height="185" fill="#F8FAFC" rx="6"/>
+        <!-- Series (Left) -->
+        <text x="145" y="24" text-anchor="middle" fill="#1E293B" font-family="sans-serif" font-size="13" font-weight="bold">Series Combination</text>
+        <line x1="30" y1="90" x2="90" y2="90" stroke="#1E293B" stroke-width="2"/>
+        <!-- C1 -->
+        <line x1="90" y1="70" x2="90" y2="110" stroke="#2563EB" stroke-width="3"/>
+        <line x1="102" y1="70" x2="102" y2="110" stroke="#2563EB" stroke-width="3"/>
+        <text x="96" y="60" text-anchor="middle" fill="#1E293B" font-family="sans-serif" font-size="12" font-weight="bold">C₁</text>
+        <line x1="102" y1="90" x2="178" y2="90" stroke="#1E293B" stroke-width="2"/>
+        <!-- C2 -->
+        <line x1="178" y1="70" x2="178" y2="110" stroke="#0D9488" stroke-width="3"/>
+        <line x1="190" y1="70" x2="190" y2="110" stroke="#0D9488" stroke-width="3"/>
+        <text x="184" y="60" text-anchor="middle" fill="#1E293B" font-family="sans-serif" font-size="12" font-weight="bold">C₂</text>
+        <line x1="190" y1="90" x2="255" y2="90" stroke="#1E293B" stroke-width="2"/>
+        <circle cx="30" cy="90" r="3.5" fill="#1E293B"/>
+        <circle cx="255" cy="90" r="3.5" fill="#1E293B"/>
+        <text x="145" y="145" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="12">Same Q on each; V = V₁ + V₂</text>
+
+        <!-- Divider -->
+        <line x1="295" y1="15" x2="295" y2="170" stroke="#CBD5E1" stroke-width="1.5"/>
+
+        <!-- Parallel (Right) -->
+        <text x="450" y="24" text-anchor="middle" fill="#1E293B" font-family="sans-serif" font-size="13" font-weight="bold">Parallel Combination</text>
+        <line x1="330" y1="90" x2="380" y2="90" stroke="#1E293B" stroke-width="2"/>
+        <line x1="380" y1="55" x2="380" y2="125" stroke="#1E293B" stroke-width="2"/>
+        <!-- Top branch C1 -->
+        <line x1="380" y1="55" x2="440" y2="55" stroke="#1E293B" stroke-width="2"/>
+        <line x1="440" y1="40" x2="440" y2="70" stroke="#2563EB" stroke-width="3"/>
+        <line x1="452" y1="40" x2="452" y2="70" stroke="#2563EB" stroke-width="3"/>
+        <text x="446" y="34" text-anchor="middle" fill="#1E293B" font-family="sans-serif" font-size="12" font-weight="bold">C₁</text>
+        <line x1="452" y1="55" x2="515" y2="55" stroke="#1E293B" stroke-width="2"/>
+        <!-- Bottom branch C2 -->
+        <line x1="380" y1="125" x2="440" y2="125" stroke="#1E293B" stroke-width="2"/>
+        <line x1="440" y1="110" x2="440" y2="140" stroke="#0D9488" stroke-width="3"/>
+        <line x1="452" y1="110" x2="452" y2="140" stroke="#0D9488" stroke-width="3"/>
+        <text x="446" y="156" text-anchor="middle" fill="#1E293B" font-family="sans-serif" font-size="12" font-weight="bold">C₂</text>
+        <line x1="452" y1="125" x2="515" y2="125" stroke="#1E293B" stroke-width="2"/>
+        <line x1="515" y1="55" x2="515" y2="125" stroke="#1E293B" stroke-width="2"/>
+        <line x1="515" y1="90" x2="565" y2="90" stroke="#1E293B" stroke-width="2"/>
+        <circle cx="330" cy="90" r="3.5" fill="#1E293B"/>
+        <circle cx="565" cy="90" r="3.5" fill="#1E293B"/>
+        <text x="450" y="175" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="12">Same V across each; Q = Q₁ + Q₂</text>
+      </svg>
+      <div class="figure-caption">Figure 4: Series and parallel capacitor configurations.</div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Property</th>
+          <th>Series Combination</th>
+          <th>Parallel Combination</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Common Quantity</strong></td>
+          <td>Charge \(Q\) is the same on all capacitors (assuming initially uncharged).</td>
+          <td>Potential difference \(V\) is the same across all capacitors.</td>
+        </tr>
+        <tr>
+          <td><strong>Summation Law</strong></td>
+          <td>\(V = V_1 + V_2 + \dots + V_n\)</td>
+          <td>\(Q = Q_1 + Q_2 + \dots + Q_n\)</td>
+        </tr>
+        <tr>
+          <td><strong>Equivalent Capacitance</strong></td>
+          <td>\(\dfrac{1}{C_s} = \dfrac{1}{C_1} + \dfrac{1}{C_2} + \dots + \dfrac{1}{C_n}\)</td>
+          <td>\(C_p = C_1 + C_2 + \dots + C_n\)</td>
+        </tr>
+        <tr>
+          <td><strong>Two-Capacitor Rule</strong></td>
+          <td>\(C_s = \dfrac{C_1 C_2}{C_1 + C_2}\); \(V_1 = \dfrac{C_2}{C_1 + C_2}V\)</td>
+          <td>\(C_p = C_1 + C_2\); \(Q_1 = \dfrac{C_1}{C_1 + C_2}Q\)</td>
+        </tr>
+      </tbody>
+    </table>
+    <p><strong>Note on Range of Validity:</strong> Notice that capacitor rules are mathematically opposite to resistor rules! In series, \(C_s\) is always <em>smaller</em> than the smallest individual capacitance. In parallel, \(C_p\) is always <em>larger</em> than the largest individual capacitance.</p>
+  </section>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="english">
+    <h3>Worked Example 6: Mixed Series-Parallel Capacitor Network</h3>
+    <p><strong>Problem:</strong> Two capacitors \(C_1 = 6.0\,\mu\mathrm{F}\) and \(C_2 = 3.0\,\mu\mathrm{F}\) are connected in parallel, and this combination is connected in series with \(C_3 = 9.0\,\mu\mathrm{F}\) across an \(18\,\mathrm{V}\) ideal battery. Find (a) the equivalent capacitance, (b) the charge on \(C_3\), and (c) the potential difference across \(C_1\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>(a) First combine \(C_1\) and \(C_2\) in parallel:</p>
+    \[
+      C_{12} = C_1 + C_2 = 6.0\,\mu\mathrm{F} + 3.0\,\mu\mathrm{F} = 9.0\,\mu\mathrm{F}
+    \]
+    <p>Now \(C_{12}\) is in series with \(C_3 = 9.0\,\mu\mathrm{F}\):</p>
+    \[
+      C_s = \frac{C_{12} C_3}{C_{12} + C_3} = \frac{9.0 \times 9.0}{9.0 + 9.0} = 4.5\,\mu\mathrm{F}
+    \]
+    <p>(b) Total charge drawn from the battery (which equals the charge on \(C_3\)):</p>
+    \[
+      Q_3 = Q = C_s V = (4.5\,\mu\mathrm{F})(18\,\mathrm{V}) = 81\,\mu\mathrm{C}
+    \]
+    <p>(c) Potential difference across \(C_3\) is \(V_3 = Q_3 / C_3 = 81\,\mu\mathrm{C} / 9.0\,\mu\mathrm{F} = 9.0\,\mathrm{V}\). Since \(C_1\) and \(C_2\) are in parallel, they share the remaining voltage:</p>
+    \[
+      V_1 = V - V_3 = 18\,\mathrm{V} - 9.0\,\mathrm{V} = 9.0\,\mathrm{V}
+    \]
+    <p><strong>Answer:</strong> (a) \(4.5\,\mu\mathrm{F}\); (b) \(81\,\mu\mathrm{C}\); (c) \(9.0\,\mathrm{V}\).</p>
+  </article>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c8" data-tutorial-language="english" data-syllabus-items="3">
+    <h3>8. Energy Stored in a Capacitor and Charge Redistribution</h3>
+
+    <h4>A. Electrostatic Energy Stored</h4>
+    <p>Charging a capacitor from \(0\) to \(Q\) requires transferring infinitesimal charge \(dq\) against an instantaneous potential difference \(v = q/C\). Integrating \(dW = v\,dq = \frac{q}{C}\,dq\) from \(0\) to \(Q\) gives three equivalent forms of stored energy \(U\):</p>
+    <div class="formula-box">
+      \[
+        U = \frac{Q^2}{2C} = \frac{1}{2}CV^2 = \frac{1}{2}QV
+      \]
+      <p><strong>Formula Selection Tip:</strong> Use \(U = \frac{1}{2}CV^2\) when \(V\) is held constant (battery connected), and use \(U = \frac{Q^2}{2C}\) when \(Q\) is held constant (battery disconnected).</p>
+    </div>
+
+    <h4>B. Energy Density of the Electric Field</h4>
+    <p>For a parallel plate capacitor (volume between plates \(= Ad\)), substituting \(C = \varepsilon_0 A/d\) and \(V = Ed\) into \(U = \frac{1}{2}CV^2\) yields the energy per unit volume (<strong>energy density</strong> \(u\)):</p>
+    \[
+      u = \frac{U}{Ad} = \frac{1}{2}\varepsilon_0 E^2 \quad (\text{in vacuum}), \qquad u = \frac{1}{2}K\varepsilon_0 E^2 \quad (\text{in a linear dielectric})
+    \]
+    <p>Although derived for a parallel plate capacitor, \(u = \frac{1}{2}\varepsilon_0 E^2\) is a universal result valid for any electric field in space.</p>
+
+    <h4>C. Common Potential and Energy Loss on Sharing Charges</h4>
+    <p>When two capacitors \(C_1\) (charged to \(V_1\)) and \(C_2\) (charged to \(V_2\)) are disconnected from their batteries and connected in parallel (positive plate to positive plate, negative to negative), charge is conserved:</p>
+    <ul>
+      <li><strong>Common Potential:</strong> \(V_c = \dfrac{C_1 V_1 + C_2 V_2}{C_1 + C_2}\).</li>
+      <li><strong>Energy Loss (Dissipated as Heat/Sparking):</strong>
+        \[
+          \Delta U = U_i - U_f = \frac{1}{2}\frac{C_1 C_2}{C_1 + C_2}(V_1 - V_2)^2 \ge 0
+        \]
+        Unless \(V_1 = V_2\), electrostatic energy is always lost during redistribution. (If connected with opposite polarities, replace \(V_1 - V_2\) with \(V_1 + V_2\) and use \(|C_1 V_1 - C_2 V_2|\) in \(V_c\).)
+      </li>
+    </ul>
+  </section>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e7" data-tutorial-language="english">
+    <h3>Worked Example 7: Charge Sharing and Energy Loss</h3>
+    <p><strong>Problem:</strong> A \(4.0\,\mu\mathrm{F}\) capacitor is charged to \(100\,\mathrm{V}\) and then disconnected from the power supply. It is then connected in parallel to an uncharged \(6.0\,\mu\mathrm{F}\) capacitor. Find the common potential and the electrostatic energy lost as heat.</p>
+    <p><strong>Solution:</strong></p>
+    <p>Initial charge on the \(4.0\,\mu\mathrm{F}\) capacitor is \(Q_1 = C_1 V_1 = (4.0\,\mu\mathrm{F})(100\,\mathrm{V}) = 400\,\mu\mathrm{C}\). After connecting in parallel, total charge \(400\,\mu\mathrm{C}\) is shared across \(C_p = C_1 + C_2 = 10\,\mu\mathrm{F}\):</p>
+    \[
+      V_c = \frac{Q_1 + 0}{C_1 + C_2} = \frac{400\,\mu\mathrm{C}}{10\,\mu\mathrm{F}} = 40\,\mathrm{V}
+    \]
+    <p>Using the energy-loss formula with \(V_2 = 0\):</p>
+    \[
+      \Delta U = \frac{1}{2}\frac{C_1 C_2}{C_1 + C_2}(V_1 - 0)^2 = \frac{1}{2}\left(\frac{4.0 \times 6.0}{4.0 + 6.0}\right)(100)^2\,\mu\mathrm{J} = 1.2 \times 10^4\,\mu\mathrm{J} = 12\,\mathrm{mJ}
+    \]
+    <p><em>Verification:</em> \(U_i = \frac{1}{2}(4.0)(100)^2 = 20\,\mathrm{mJ}\); \(U_f = \frac{1}{2}(10)(40)^2 = 8.0\,\mathrm{mJ}\); \(\Delta U = 20 - 8.0 = 12\,\mathrm{mJ}\).</p>
+    <p><strong>Answer:</strong> Common potential \(= 40\,\mathrm{V}\); energy lost \(= 12\,\mathrm{mJ}\).</p>
+  </article>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e8" data-tutorial-language="english">
+    <h3>Worked Example 8: Dielectric Insertion — Battery Connected vs. Disconnected</h3>
+    <p><strong>Problem:</strong> A parallel plate capacitor of air capacitance \(C_0 = 10\,\mu\mathrm{F}\) is charged to \(V_0 = 50\,\mathrm{V}\). A dielectric slab of \(K = 3\) is inserted to fill the entire gap in two separate experiments: (a) the battery remains connected, and (b) the battery is disconnected before insertion. Find the final \(C\), \(V\), \(Q\), and \(U\) in each case.</p>
+    <p><strong>Solution:</strong></p>
+    <p>Initial values: \(Q_0 = C_0 V_0 = 500\,\mu\mathrm{C}\), and \(U_0 = \frac{1}{2}C_0 V_0^2 = \frac{1}{2}(10\,\mu\mathrm{F})(50\,\mathrm{V})^2 = 12.5\,\mathrm{mJ}\).</p>
+    <ul>
+      <li><strong>Case (a) Battery Connected (\(V = V_0 = 50\,\mathrm{V}\) constant):</strong>
+        <p>\(C = K C_0 = 3 \times 10 = 30\,\mu\mathrm{F}\).</p>
+        <p>\(Q = C V = 30 \times 50 = 1500\,\mu\mathrm{C}\).</p>
+        <p>\(U = \frac{1}{2}C V^2 = 3 U_0 = 37.5\,\mathrm{mJ}\) (battery supplies extra charge and energy).</p>
+      </li>
+      <li><strong>Case (b) Battery Disconnected (\(Q = Q_0 = 500\,\mu\mathrm{C}\) constant):</strong>
+        <p>\(C = K C_0 = 30\,\mu\mathrm{F}\).</p>
+        <p>\(V = \frac{Q_0}{C} = \frac{500}{30} = \frac{50}{3}\,\mathrm{V} \approx 16.7\,\mathrm{V}\).</p>
+        <p>\(U = \frac{Q_0^2}{2C} = \frac{U_0}{K} = \frac{12.5}{3} \approx 4.17\,\mathrm{mJ}\) (the electric field pulls the dielectric inward, doing positive work and reducing stored energy).</p>
+      </li>
+    </ul>
+    <p><strong>Answer:</strong> (a) \(C = 30\,\mu\mathrm{F}, V = 50\,\mathrm{V}, Q = 1500\,\mu\mathrm{C}, U = 37.5\,\mathrm{mJ}\); (b) \(C = 30\,\mu\mathrm{F}, V \approx 16.7\,\mathrm{V}, Q = 500\,\mu\mathrm{C}, U \approx 4.17\,\mathrm{mJ}\).</p>
+  </article>
+
+  <h2>Part III: JEE Main Practice Questions</h2>
+  <p><em>Instructions: Questions 1–14 are single-correct MCQs. Questions 15–18 are numerical-answer questions; round or express your answer exactly as specified. Assume vacuum/air (\(\frac{1}{4\pi\varepsilon_0} = 9.0 \times 10^9\,\mathrm{N\cdot m^2/C^2}\)) unless stated otherwise.</em></p>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+    <h4>Question 1 <span class="tag-level">Easy · MCQ</span></h4>
+    <p>Three point charges \(+q\), \(+q\), and \(-2q\) are placed at the three vertices of an equilateral triangle of side \(a\). What is the net electric potential at the centroid of the triangle?</p>
+    <ul class="options-list">
+      <li>(A) \(\dfrac{q}{4\pi\varepsilon_0 a}\)</li>
+      <li>(B) \(\dfrac{\sqrt{3}q}{4\pi\varepsilon_0 a}\)</li>
+      <li>(C) \(0\)</li>
+      <li>(D) \(-\dfrac{q}{4\pi\varepsilon_0 a}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(0\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> The centroid of an equilateral triangle is equidistant from all three vertices, at distance \(r = \frac{a}{\sqrt{3}}\). By scalar superposition:
+      \[
+        V = \frac{1}{4\pi\varepsilon_0}\left(\frac{q}{r} + \frac{q}{r} + \frac{-2q}{r}\right) = \frac{1}{4\pi\varepsilon_0 r}(q + q - 2q) = 0
+      \]
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+    <h4>Question 2 <span class="tag-level">Medium · MCQ</span></h4>
+    <p>At a large distance \(r\) from a short electric dipole, the electric potential at an axial point is \(V_0\). What is the electric potential at a point at the same distance \(r\) along a direction making an angle of \(60^\circ\) with the dipole axis?</p>
+    <ul class="options-list">
+      <li>(A) \(V_0\)</li>
+      <li>(B) \(\dfrac{V_0}{2}\)</li>
+      <li>(C) \(\dfrac{\sqrt{3}V_0}{2}\)</li>
+      <li>(D) \(\dfrac{V_0}{4}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\dfrac{V_0}{2}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> For a short dipole, \(V(r, \theta) = \frac{k p \cos\theta}{r^2}\). At the axial point (\(\theta = 0^\circ\)), \(V_0 = \frac{k p}{r^2}\). At \(\theta = 60^\circ\) and the same distance \(r\):
+      \[
+        V(r, 60^\circ) = V_0 \cos 60^\circ = \frac{V_0}{2}
+      \]
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="1">
+    <h4>Question 3 <span class="tag-level">Medium · MCQ</span></h4>
+    <p>Two concentric thin spherical conducting shells of radii \(R\) and \(2R\) carry charges \(+Q\) and \(-2Q\), respectively. Taking the potential at infinity to be zero, what is the electric potential of the inner shell?</p>
+    <ul class="options-list">
+      <li>(A) \(\dfrac{Q}{4\pi\varepsilon_0 R}\)</li>
+      <li>(B) \(-\dfrac{Q}{8\pi\varepsilon_0 R}\)</li>
+      <li>(C) \(0\)</li>
+      <li>(D) \(-\dfrac{Q}{4\pi\varepsilon_0 R}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(0\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> The potential of the inner shell (at \(r = R\)) is the sum of the potential due to its own charge \(+Q\) (at its surface) and the potential due to the outer shell of charge \(-2Q\) (since \(r = R &lt; 2R\), the potential inside a spherical shell equals its surface potential):
+      \[
+        V(R) = \frac{1}{4\pi\varepsilon_0}\left(\frac{+Q}{R} + \frac{-2Q}{2R}\right) = \frac{1}{4\pi\varepsilon_0}\left(\frac{Q}{R} - \frac{Q}{R}\right) = 0
+      \]
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="2">
+    <h4>Question 4 <span class="tag-level">Easy · MCQ</span></h4>
+    <p>Which of the following statements regarding equipotential surfaces in an electrostatic field is always true?</p>
+    <ul class="options-list">
+      <li>(A) The electric field is parallel to the equipotential surface at every point.</li>
+      <li>(B) Two equipotential surfaces of different potentials can intersect at a point of zero field.</li>
+      <li>(C) No net work is done by the electrostatic force in moving a charge between any two points on the same equipotential surface.</li>
+      <li>(D) Equipotential surfaces are always concentric spheres.</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C) No net work is done by the electrostatic force in moving a charge between any two points on the same equipotential surface.</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Since \(V_A = V_B\) for any two points on the same equipotential surface, \(W_{\mathrm{elec}} = -q(V_B - V_A) = 0\). Option (A) is false because \(\vec{E}\) is perpendicular to equipotential surfaces; (B) is false because a point cannot have two different potentials; (D) is false because equipotential surfaces for a uniform field are parallel planes.
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="2">
+    <h4>Question 5 <span class="tag-level">Medium · MCQ</span></h4>
+    <p>In a region of space, the electrostatic potential varies as \(V(x, y) = 10x - 5y^2\) (in \(\mathrm{V}\), with \(x\) and \(y\) in \(\mathrm{m}\)). What is the magnitude of the electric field at the point \((2\,\mathrm{m}, 1\,\mathrm{m})\)?</p>
+    <ul class="options-list">
+      <li>(A) \(10\,\mathrm{V/m}\)</li>
+      <li>(B) \(10\sqrt{2}\,\mathrm{V/m}\)</li>
+      <li>(C) \(20\,\mathrm{V/m}\)</li>
+      <li>(D) \(5\sqrt{5}\,\mathrm{V/m}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(10\sqrt{2}\,\mathrm{V/m}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Using \(\vec{E} = -\nabla V\):
+      \[
+        E_x = -\frac{\partial V}{\partial x} = -10\,\mathrm{V/m}, \quad E_y = -\frac{\partial V}{\partial y} = -(-10y) = 10y
+      \]
+      At \((2\,\mathrm{m}, 1\,\mathrm{m})\), \(E_x = -10\,\mathrm{V/m}\) and \(E_y = 10(1) = +10\,\mathrm{V/m}\). Therefore:
+      \[
+        |\vec{E}| = \sqrt{(-10)^2 + 10^2} = 10\sqrt{2}\,\mathrm{V/m}
+      \]
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="2">
+    <h4>Question 6 <span class="tag-level">Medium · MCQ</span></h4>
+    <p>Three identical point charges \(+q\) each are placed at the vertices of an equilateral triangle of side \(a\). How much work must an external agent do to slowly move one of the charges to infinity while keeping the other two fixed?</p>
+    <ul class="options-list">
+      <li>(A) \(+\dfrac{q^2}{2\pi\varepsilon_0 a}\)</li>
+      <li>(B) \(-\dfrac{q^2}{2\pi\varepsilon_0 a}\)</li>
+      <li>(C) \(-\dfrac{3q^2}{4\pi\varepsilon_0 a}\)</li>
+      <li>(D) \(+\dfrac{q^2}{4\pi\varepsilon_0 a}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(-\dfrac{q^2}{2\pi\varepsilon_0 a}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Initial potential energy of the three pairs is \(U_i = \frac{3kq^2}{a}\). When one charge is moved to infinity, only one pair remains, so \(U_f = \frac{kq^2}{a}\). The work done by the external agent is:
+      \[
+        W_{\mathrm{ext}} = U_f - U_i = \frac{kq^2}{a} - \frac{3kq^2}{a} = -\frac{2kq^2}{a} = -\frac{q^2}{2\pi\varepsilon_0 a}
+      \]
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="2">
+    <h4>Question 7 <span class="tag-level">Hard · MCQ</span></h4>
+    <p>An electric dipole of dipole moment \(p\) is placed in a uniform electric field \(E\) in its stable equilibrium orientation. What is the work done by an external agent in slowly rotating the dipole by \(120^\circ\) from this orientation?</p>
+    <ul class="options-list">
+      <li>(A) \(\dfrac{1}{2}pE\)</li>
+      <li>(B) \(pE\)</li>
+      <li>(C) \(\dfrac{3}{2}pE\)</li>
+      <li>(D) \(2pE\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(\dfrac{3}{2}pE\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Stable equilibrium corresponds to \(\theta_1 = 0^\circ\), so \(U_i = -pE\cos 0^\circ = -pE\). After rotating by \(120^\circ\), \(\theta_2 = 120^\circ\), so \(U_f = -pE\cos 120^\circ = +\frac{1}{2}pE\). Thus:
+      \[
+        W_{\mathrm{ext}} = U_f - U_i = \frac{1}{2}pE - (-pE) = \frac{3}{2}pE
+      \]
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="3">
+    <h4>Question 8 <span class="tag-level">Easy · MCQ</span></h4>
+    <p>An uncharged solid metal sphere is placed in a uniform external electric field \(\vec{E}_0\). In electrostatic equilibrium, which of the following is true?</p>
+    <ul class="options-list">
+      <li>(A) The electric field inside the sphere equals \(\vec{E}_0/K\).</li>
+      <li>(B) The electric potential is constant throughout the volume of the sphere, and the interior electric field is zero.</li>
+      <li>(C) Induced charges distribute uniformly throughout the volume of the sphere.</li>
+      <li>(D) The electric field just outside the sphere is parallel to the surface.</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) The electric potential is constant throughout the volume of the sphere, and the interior electric field is zero.</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> In electrostatic equilibrium, free electrons in a conductor rearrange on the outer surface until the net electric field inside the bulk is zero (\(\vec{E}_{\mathrm{in}} = \vec{0}\)). Consequently, \(V\) is constant throughout the conductor, and the external field just outside is perpendicular to the surface.
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="3">
+    <h4>Question 9 <span class="tag-level">Medium · MCQ</span></h4>
+    <p>A parallel plate capacitor with plate separation \(d\) has capacitance \(C_0\) in air. A flat conducting metal plate of thickness \(d/2\) and the same area as the plates is inserted parallel to the plates without touching either plate. What is the new capacitance?</p>
+    <ul class="options-list">
+      <li>(A) \(\dfrac{C_0}{2}\)</li>
+      <li>(B) \(C_0\)</li>
+      <li>(C) \(2C_0\)</li>
+      <li>(D) \(4C_0\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(2C_0\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> For a conducting slab of thickness \(t = d/2\), \(K \to \infty\) (the electric field inside the metal is zero). Using \(C = \frac{\varepsilon_0 A}{d - t + t/K}\) with \(t/K \to 0\):
+      \[
+        C = \frac{\varepsilon_0 A}{d - d/2} = \frac{\varepsilon_0 A}{d/2} = 2C_0
+      \]
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="3">
+    <h4>Question 10 <span class="tag-level">Medium · MCQ</span></h4>
+    <p>Four identical capacitors, each of capacitance \(C\), are connected as follows: two are connected in series; this series pair is connected in parallel with the third capacitor; and this entire combination is connected in series with the fourth capacitor. What is the equivalent capacitance of the network?</p>
+    <ul class="options-list">
+      <li>(A) \(\dfrac{2}{5}C\)</li>
+      <li>(B) \(\dfrac{3}{5}C\)</li>
+      <li>(C) \(\dfrac{5}{3}C\)</li>
+      <li>(D) \(\dfrac{4}{3}C\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\dfrac{3}{5}C\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Step by step:
+      <ol>
+        <li>First two in series: \(C_1 = \frac{C}{2}\).</li>
+        <li>Parallel with the third: \(C_2 = \frac{C}{2} + C = \frac{3C}{2}\).</li>
+        <li>Series with the fourth: \(C_{\mathrm{net}} = \frac{(3C/2)\cdot C}{(3C/2) + C} = \frac{3C^2/2}{5C/2} = \frac{3}{5}C\).</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="3">
+    <h4>Question 11 <span class="tag-level">Hard · MCQ</span></h4>
+    <p>An air-filled parallel plate capacitor is charged by a battery and then disconnected from the battery. If the separation between the plates is slowly doubled, by what factor does the stored electrostatic energy change?</p>
+    <ul class="options-list">
+      <li>(A) Remains unchanged</li>
+      <li>(B) Halved (factor of \(1/2\))</li>
+      <li>(C) Doubled (factor of \(2\))</li>
+      <li>(D) Quadrupled (factor of \(4\))</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C) Doubled (factor of \(2\))</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Since the battery is disconnected, the charge \(Q\) on the plates remains constant. Doubling the plate separation \(d \to 2d\) halves the capacitance: \(C' = C/2\). Using \(U = \frac{Q^2}{2C}\):
+      \[
+        U' = \frac{Q^2}{2(C/2)} = 2\left(\frac{Q^2}{2C}\right) = 2U
+      \]
+      The extra energy comes from the positive work done by the external agent pulling the oppositely charged plates apart.
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="3">
+    <h4>Question 12 <span class="tag-level">Medium · MCQ</span></h4>
+    <p>Two identical capacitors, each of capacitance \(C\), are charged separately to potentials \(V\) and \(3V\). They are disconnected from their sources and connected together in parallel (positive plate to positive plate, negative plate to negative plate). How much electrostatic energy is dissipated as heat?</p>
+    <ul class="options-list">
+      <li>(A) \(\dfrac{1}{2}CV^2\)</li>
+      <li>(B) \(CV^2\)</li>
+      <li>(C) \(2CV^2\)</li>
+      <li>(D) \(4CV^2\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(CV^2\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Using the energy-loss formula for two capacitors connected in parallel with the same polarity:
+      \[
+        \Delta U = \frac{1}{2}\frac{C_1 C_2}{C_1 + C_2}(V_2 - V_1)^2 = \frac{1}{2}\left(\frac{C\cdot C}{C + C}\right)(3V - V)^2 = \frac{1}{4}C(4V^2) = CV^2
+      \]
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="1,2">
+    <h4>Question 13 <span class="tag-level">Hard · MCQ</span></h4>
+    <p>A short electric dipole of dipole moment \(p\) is fixed at the origin with \(\vec{p}\) directed along the \(+z\)-axis. A point charge \(+q\) is moved along a circular arc of radius \(R\) centered at the origin from \((0, 0, R)\) to \((R, 0, 0)\), and then along another arc to \((0, R, 0)\). What is the total work done by the electric field of the dipole?</p>
+    <ul class="options-list">
+      <li>(A) \(0\)</li>
+      <li>(B) \(\dfrac{q p}{4\pi\varepsilon_0 R^2}\)</li>
+      <li>(C) \(-\dfrac{q p}{4\pi\varepsilon_0 R^2}\)</li>
+      <li>(D) \(\dfrac{q p}{2\pi\varepsilon_0 R^2}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\dfrac{q p}{4\pi\varepsilon_0 R^2}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Because the electrostatic field is conservative, work done depends only on the initial point \(A(0, 0, R)\) and final point \(C(0, R, 0)\).
+      <ul>
+        <li>At \(A(0, 0, R)\), \(\theta = 0^\circ\) (axial): \(V_A = \frac{p}{4\pi\varepsilon_0 R^2}\).</li>
+        <li>At \(C(0, R, 0)\), \(\theta = 90^\circ\) (equatorial plane \(z = 0\)): \(V_C = 0\).</li>
+      </ul>
+      The work done by the <em>electric field</em> is \(W_{\mathrm{elec}} = q(V_A - V_C) = \frac{q p}{4\pi\varepsilon_0 R^2}\).
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="2,3">
+    <h4>Question 14 <span class="tag-level">Hard · MCQ</span></h4>
+    <p>An air-filled parallel plate capacitor of plate separation \(d\) is connected to a battery of constant voltage \(V\), resulting in an electrostatic energy density \(u\) between the plates. If the plate separation is increased to \(2d\) while the battery remains connected, what is the new energy density between the plates?</p>
+    <ul class="options-list">
+      <li>(A) \(\dfrac{u}{2}\)</li>
+      <li>(B) \(\dfrac{u}{4}\)</li>
+      <li>(C) \(2u\)</li>
+      <li>(D) \(4u\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\dfrac{u}{4}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> With the battery connected, the potential difference \(V\) across the plates stays constant. Initially \(E = \frac{V}{d}\) and \(u = \frac{1}{2}\varepsilon_0 E^2\). When \(d \to 2d\), the new field is \(E' = \frac{V}{2d} = \frac{E}{2}\). Therefore:
+      \[
+        u' = \frac{1}{2}\varepsilon_0 (E')^2 = \frac{1}{2}\varepsilon_0 \left(\frac{E}{2}\right)^2 = \frac{u}{4}
+      \]
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="1">
+    <h4>Question 15 <span class="tag-level">Medium · Numerical</span></h4>
+    <p>Four point charges \(+2.0\,\mu\mathrm{C}\), \(-3.0\,\mu\mathrm{C}\), \(+5.0\,\mu\mathrm{C}\), and \(-2.0\,\mu\mathrm{C}\) are placed at the four corners of a square whose diagonal has length \(2.0\,\mathrm{m}\). Calculate the net electric potential at the center of the square in \(\mathrm{kV}\). (Express your answer as an exact integer.)</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: 18</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Each corner is at a distance equal to half the diagonal from the center: \(r = \frac{2.0\,\mathrm{m}}{2} = 1.0\,\mathrm{m}\). By scalar superposition:
+      \[
+        V = \frac{k}{r}(q_1 + q_2 + q_3 + q_4) = \frac{9.0 \times 10^9}{1.0}(2.0 - 3.0 + 5.0 - 2.0) \times 10^{-6} = 9.0 \times 10^9 \times 2.0 \times 10^{-6} = 18000\,\mathrm{V} = 18\,\mathrm{kV}
+      \]
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="english" data-syllabus-items="2">
+    <h4>Question 16 <span class="tag-level">Medium · Numerical</span></h4>
+    <p>An electric dipole of dipole moment \(p = 5.0 \times 10^{-6}\,\mathrm{C\cdot m}\) is placed in a uniform electric field \(E = 4.0 \times 10^4\,\mathrm{N/C}\) in its stable equilibrium position (\(\theta = 0^\circ\)). Calculate the work done (in \(\mathrm{mJ}\)) by an external agent in slowly rotating the dipole to \(\theta = 60^\circ\). (Express your answer as an exact integer.)</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: 100</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Using \(W_{\mathrm{ext}} = pE(\cos\theta_1 - \cos\theta_2)\) with \(\theta_1 = 0^\circ\) and \(\theta_2 = 60^\circ\):
+      \[
+        W_{\mathrm{ext}} = (5.0 \times 10^{-6}\,\mathrm{C\cdot m})(4.0 \times 10^4\,\mathrm{N/C})(\cos 0^\circ - \cos 60^\circ) = 0.20 \times (1 - 0.5) = 0.10\,\mathrm{J} = 100\,\mathrm{mJ}
+      \]
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q17" data-tutorial-language="english" data-syllabus-items="3">
+    <h4>Question 17 <span class="tag-level">Medium · Numerical</span></h4>
+    <p>An air-filled parallel plate capacitor has capacitance \(C_0 = 12\,\mathrm{pF}\). The entire space between the plates is now filled with two dielectric slabs of equal thickness \(d/2\) stacked in series, having dielectric constants \(K_1 = 2\) and \(K_2 = 6\). Find the new capacitance in \(\mathrm{pF}\). (Express your answer as an exact integer.)</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: 36</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Two slabs of thickness \(d/2\) stacked between the plates act as two capacitors in series, each with plate separation \(d/2\):
+      \[
+        C_1 = \frac{K_1 \varepsilon_0 A}{d/2} = 2 K_1 C_0 = 4 C_0, \quad C_2 = \frac{K_2 \varepsilon_0 A}{d/2} = 2 K_2 C_0 = 12 C_0
+      \]
+      Combining \(C_1\) and \(C_2\) in series:
+      \[
+        C = \frac{C_1 C_2}{C_1 + C_2} = \frac{(4C_0)(12C_0)}{4C_0 + 12C_0} = \frac{48}{16}C_0 = 3C_0 = 3 \times 12\,\mathrm{pF} = 36\,\mathrm{pF}
+      \]
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q18" data-tutorial-language="english" data-syllabus-items="3">
+    <h4>Question 18 <span class="tag-level">Hard · Numerical</span></h4>
+    <p>A \(2.0\,\mu\mathrm{F}\) capacitor charged to \(20\,\mathrm{V}\) is disconnected from its source and connected in parallel with a \(6.0\,\mu\mathrm{F}\) capacitor charged to \(4.0\,\mathrm{V}\) (positive plate to positive plate). Find the electrostatic energy lost as heat (in \(\mu\mathrm{J}\)) after the connection is made. (Express your answer as an exact integer.)</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: 192</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Using the energy-loss formula:
+      \[
+        \Delta U = \frac{1}{2}\frac{C_1 C_2}{C_1 + C_2}(V_1 - V_2)^2 = \frac{1}{2}\left(\frac{2.0 \times 6.0}{2.0 + 6.0}\right)(20 - 4.0)^2\,\mu\mathrm{J} = \frac{1}{2}(1.5)(256)\,\mu\mathrm{J} = 0.75 \times 256\,\mu\mathrm{J} = 192\,\mu\mathrm{J}
+      \]
+    </div>
+  </article>
+
+  <h2>Part IV: Common Pitfalls &amp; Revision Recap</h2>
+
+  <section class="pitfall-box">
+    <h3>Common JEE Main Pitfalls to Avoid</h3>
+    <ul>
+      <li><strong>Omitting Charge Signs in Scalar Formulas:</strong> Always include the algebraic sign of \(q\) in \(V = \frac{kq}{r}\) and \(U = \frac{kq_1 q_2}{r}\), unlike magnitude formulas for \(\vec{F}\) and \(\vec{E}\).</li>
+      <li><strong>Confusing \(V = 0\) with \(\vec{E} = \vec{0}\):</strong> On the equatorial plane of a dipole, \(V = 0\) everywhere, yet \(\vec{E} \neq \vec{0}\). Conversely, inside a charged hollow conducting shell, \(\vec{E} = \vec{0}\) everywhere, yet \(V \neq 0\) (it equals the surface potential).</li>
+      <li><strong>Swapping Series/Parallel Capacitor Rules:</strong> Capacitors in series add reciprocally (\(1/C_s = \sum 1/C_i\)), whereas capacitors in parallel add directly (\(C_p = \sum C_i\)).</li>
+      <li><strong>Using the Wrong Energy Formula During Dielectric Insertion:</strong> Check whether the battery is <em>connected</em> (\(V\) constant, use \(\frac{1}{2}CV^2\)) or <em>disconnected</em> (\(Q\) constant, use \(\frac{Q^2}{2C}\)).</li>
+      <li><strong>Sign of Work Done:</strong> Distinguish carefully between work done by the <em>external agent</em> (\(W_{\mathrm{ext}} = +\Delta U\)) and work done by the <em>electrostatic field</em> (\(W_{\mathrm{elec}} = -\Delta U\)).</li>
+    </ul>
+  </section>
+
+  <h2>Part V: Syllabus Coverage Checklist</h2>
+
+  <section class="checklist-box">
+    <p>Every individual concept in the syllabus is mapped below to its corresponding teaching section(s), worked example(s), and practice question(s) in this tutorial:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Syllabus Concept</th>
+          <th>Teaching Section</th>
+          <th>Worked Examples</th>
+          <th>Practice Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Electric potential &amp; potential difference</td>
+          <td>Section 1</td>
+          <td>Example 1, Example 2</td>
+          <td>Q1, Q13</td>
+        </tr>
+        <tr>
+          <td>Potential due to a point charge</td>
+          <td>Section 2A</td>
+          <td>Example 1</td>
+          <td>Q1, Q3, Q15</td>
+        </tr>
+        <tr>
+          <td>Potential due to an electric dipole</td>
+          <td>Section 2C</td>
+          <td>Example 2</td>
+          <td>Q2, Q13</td>
+        </tr>
+        <tr>
+          <td>Potential due to a system of charges</td>
+          <td>Section 2B</td>
+          <td>Example 1</td>
+          <td>Q1, Q3, Q15</td>
+        </tr>
+        <tr>
+          <td>Equipotential surfaces &amp; \(\vec{E} = -\nabla V\)</td>
+          <td>Section 3</td>
+          <td>Example 3</td>
+          <td>Q4, Q5, Q13, Q14</td>
+        </tr>
+        <tr>
+          <td>Potential energy of a system of two point charges</td>
+          <td>Section 4A</td>
+          <td>Example 4</td>
+          <td>Q6</td>
+        </tr>
+        <tr>
+          <td>Potential energy of an electric dipole in an \(\vec{E}\) field</td>
+          <td>Section 4B</td>
+          <td>—</td>
+          <td>Q7, Q16</td>
+        </tr>
+        <tr>
+          <td>Conductors &amp; insulators</td>
+          <td>Section 5A</td>
+          <td>—</td>
+          <td>Q8, Q9</td>
+        </tr>
+        <tr>
+          <td>Dielectrics &amp; electric polarization</td>
+          <td>Section 5B</td>
+          <td>Example 5, Example 8</td>
+          <td>Q8, Q17</td>
+        </tr>
+        <tr>
+          <td>Capacitors &amp; capacitance</td>
+          <td>Section 6</td>
+          <td>Example 5, Example 8</td>
+          <td>Q9, Q11, Q14</td>
+        </tr>
+        <tr>
+          <td>Combination of capacitors (series &amp; parallel)</td>
+          <td>Section 7</td>
+          <td>Example 6</td>
+          <td>Q10, Q17</td>
+        </tr>
+        <tr>
+          <td>Parallel plate capacitor (with &amp; without dielectric)</td>
+          <td>Section 6</td>
+          <td>Example 5, Example 8</td>
+          <td>Q9, Q11, Q14, Q17</td>
+        </tr>
+        <tr>
+          <td>Energy stored in a capacitor &amp; charge sharing</td>
+          <td>Section 8</td>
+          <td>Example 7, Example 8</td>
+          <td>Q11, Q12, Q14, Q18</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</main>
+</body>
+</html>

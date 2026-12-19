@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sets — JEE Main Mathematics Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #F8FAFC;
+      color: #1E293B;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 22px 48px 22px;
+      background-color: #FFFFFF;
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 18px;
+      margin-bottom: 26px;
+    }
+
+    .exam-badge {
+      display: inline-block;
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      margin: 6px 0 10px 0;
+      color: #0F172A;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      margin: 32px 0 12px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #E2E8F0;
+      color: #0F172A;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      line-height: 1.35;
+      margin: 20px 0 8px 0;
+      color: #1E293B;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+    }
+
+    ul, ol {
+      margin: 8px 0 14px 0;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .overview-box {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #0D9488;
+      padding: 16px 18px;
+      border-radius: 6px;
+      margin-bottom: 24px;
+    }
+
+    .concept-block {
+      margin-bottom: 26px;
+      padding: 18px 20px;
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+    }
+
+    .note-box {
+      background-color: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid #D97706;
+      padding: 12px 16px;
+      border-radius: 4px;
+      margin: 14px 0;
+    }
+
+    .formula-box {
+      background-color: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #2563EB;
+      padding: 12px 16px;
+      border-radius: 4px;
+      margin: 14px 0;
+      max-width: 100%;
+    }
+
+    .example-block {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #0D9488;
+      padding: 16px 18px;
+      border-radius: 6px;
+      margin: 18px 0 24px 0;
+      break-inside: avoid;
+    }
+
+    .example-title {
+      font-weight: 700;
+      color: #0F766E;
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    .question-block {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin: 18px 0;
+      break-inside: avoid;
+    }
+
+    .question-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #E2E8F0;
+      padding-bottom: 6px;
+    }
+
+    .question-id {
+      font-weight: 700;
+      color: #1D4ED8;
+    }
+
+    .question-meta {
+      font-size: 0.85rem;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 10px 0 12px 0;
+    }
+
+    .options-list li {
+      margin-bottom: 6px;
+      padding: 4px 8px;
+      background-color: #F8FAFC;
+      border-radius: 4px;
+    }
+
+    .answer-box {
+      background-color: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      padding: 8px 12px;
+      border-radius: 4px;
+      margin: 10px 0 8px 0;
+      font-weight: 600;
+      color: #065F46;
+    }
+
+    .solution-box {
+      background-color: #F8FAFC;
+      border-left: 3px solid #64748B;
+      padding: 10px 14px;
+      margin-top: 8px;
+      font-size: 0.96rem;
+    }
+
+    .svg-figure {
+      margin: 16px 0;
+      padding: 12px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      text-align: center;
+      max-width: 100%;
+      break-inside: avoid;
+    }
+
+    .svg-figure svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .svg-caption {
+      font-size: 0.88rem;
+      color: #475569;
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+
+    th {
+      background-color: #F1F5F9;
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    .recap-grid {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin-top: 16px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    @media print {
+      html, body {
+        background-color: #FFFFFF;
+        font-size: 11pt;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+
+      .concept-block, .example-block, .question-block, .svg-figure, .overview-box, .recap-grid {
+        break-inside: avoid;
+      }
+
+      h2, h3 {
+        break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="container">
+    <header class="doc-header">
+      <div class="exam-badge">JEE Main Mathematics Tutorial</div>
+      <h1>Sets</h1>
+      <p>A complete, self-contained study guide covering set representation, membership, subsets, power sets, set operations, algebraic laws, and cardinality applications.</p>
+    </header>
+
+    <section class="overview-box">
+      <h2>Exam Context and Learning Objectives</h2>
+      <p>In JEE Main, <strong>Sets</strong> forms the foundational language for relations, functions, probability, and solution sets of equations and inequalities. Questions frequently test your ability to translate set-builder descriptions into explicit elements or intervals, count subsets under constraints, simplify expressions using De Morgan's laws and distributive laws, and solve finite-cardinality problems using inclusion-exclusion.</p>
+      <p>After studying this tutorial, you should be able to:</p>
+      <ul>
+        <li>Distinguish well-defined collections from vague descriptions, and use roster and set-builder representations accurately.</li>
+        <li>Apply membership (\( \in \)) and subset (\( \subseteq \)) relations without confusing elements with singleton subsets.</li>
+        <li>Compute power sets, nested power sets, and counts of subsets or proper subsets under given restrictions.</li>
+        <li>Perform union, intersection, difference, symmetric difference, and complement operations on discrete sets and real intervals.</li>
+        <li>Simplify set identities using algebraic laws and solve two-set and three-set counting problems.</li>
+      </ul>
+    </section>
+
+    <h2>1. Representation of Sets and Set Membership</h2>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+      <h3>Intuition, Definition, and Membership</h3>
+      <p>A <strong>set</strong> is a <em>well-defined</em> collection of distinct objects. "Well-defined" means there is an unambiguous rule that determines whether any given object belongs to the collection. For example, "the collection of prime numbers less than 12" is a set because every number can be tested objectively, whereas "the collection of interesting books" is not a set because "interesting" is subjective.</p>
+      <p>The objects in a set are called its <strong>elements</strong> or <strong>members</strong>. Sets are usually denoted by capital letters (\( A, B, C, \dots \)) and their elements by lowercase letters (\( a, b, c, \dots \)).</p>
+      <ul>
+        <li>If \( x \) is an element of set \( A \), we write \( x \in A \) ("\( x \) belongs to \( A \)").</li>
+        <li>If \( x \) is not an element of set \( A \), we write \( x \notin A \) ("\( x \) does not belong to \( A \)").</li>
+      </ul>
+
+      <h3>Standard Number Sets</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Symbol</th>
+            <th>Standard Collection</th>
+            <th>Typical Elements</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>\( \mathbb{N} \)</td>
+            <td>Natural numbers (positive integers)</td>
+            <td>\( \{1, 2, 3, 4, \dots\} \)</td>
+          </tr>
+          <tr>
+            <td>\( \mathbb{W} \)</td>
+            <td>Whole numbers (non-negative integers)</td>
+            <td>\( \{0, 1, 2, 3, \dots\} \)</td>
+          </tr>
+          <tr>
+            <td>\( \mathbb{Z} \)</td>
+            <td>Integers</td>
+            <td>\( \{\dots, -2, -1, 0, 1, 2, \dots\} \)</td>
+          </tr>
+          <tr>
+            <td>\( \mathbb{Q} \)</td>
+            <td>Rational numbers</td>
+            <td>\( \{ p/q : p, q \in \mathbb{Z}, \, q \neq 0 \} \)</td>
+          </tr>
+          <tr>
+            <td>\( \mathbb{R} \)</td>
+            <td>Real numbers</td>
+            <td>All rational and irrational numbers</td>
+          </tr>
+          <tr>
+            <td>\( \mathbb{C} \)</td>
+            <td>Complex numbers</td>
+            <td>\( \{ a + ib : a, b \in \mathbb{R}, \, i^2 = -1 \} \)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Two Standard Ways to Represent a Set</h3>
+      <ol>
+        <li><strong>Roster (Tabular) Form:</strong> All elements are listed inside curly braces, separated by commas. For instance, the set of vowels in English is \( V = \{a, e, i, o, u\} \).
+          <ul>
+            <li><em>Order does not matter:</em> \( \{1, 2, 3\} = \{3, 1, 2\} \).</li>
+            <li><em>Repetition is ignored:</em> The letters of the word "MATHEMATICS" form the set \( \{M, A, T, H, E, I, C, S\} \), which has 8 distinct elements, not 11.</li>
+          </ul>
+        </li>
+        <li><strong>Set-Builder (Rule) Form:</strong> Elements are described by a common defining property \( P(x) \) satisfied by every member and no non-member: \( A = \{ x : P(x) \} \) or \( A = \{ x \mid P(x) \} \). For example, \( E = \{ x \in \mathbb{Z} : x = 2k, \, k \in \mathbb{Z} \} \) represents the set of all even integers.</li>
+      </ol>
+
+      <h3>Empty Set, Cardinality, and Equal vs. Equivalent Sets</h3>
+      <ul>
+        <li><strong>Empty (Null) Set:</strong> A set with no elements, denoted by \( \emptyset \) or \( \{\} \). Note that \( \{0\} \) is <em>not</em> empty (it contains 0), and \( \{\emptyset\} \) is <em>not</em> empty (it contains one element, namely \( \emptyset \)).</li>
+        <li><strong>Singleton Set:</strong> A set containing exactly one element, such as \( \{5\} \) or \( \{ x \in \mathbb{N} : x^2 = 9 \} = \{3\} \).</li>
+        <li><strong>Finite and Infinite Sets:</strong> A set is finite if its elements can be counted and the process terminates; otherwise it is infinite. The number of distinct elements in a finite set \( A \) is its <strong>cardinal number</strong>, written \( n(A) \) or \( |A| \). For the empty set, \( n(\emptyset) = 0 \).</li>
+        <li><strong>Equal vs. Equivalent Sets:</strong> Two sets \( A \) and \( B \) are <strong>equal</strong> (\( A = B \)) if they have the exact same elements. Two finite sets are <strong>equivalent</strong> (\( A \leftrightarrow B \)) if they have the same cardinal number, \( n(A) = n(B) \). Equal sets are always equivalent, but equivalent sets need not be equal (for example, \( \{1, 2\} \) and \( \{a, b\} \) are equivalent but not equal).</li>
+      </ul>
+
+      <div class="note-box">
+        <strong>Common Misconception:</strong> Never confuse \( \emptyset \) with \( \{\emptyset\} \). Here \( n(\emptyset) = 0 \), whereas \( n(\{\emptyset\}) = 1 \). Similarly, \( 2 \in \{1, 2, 3\} \) is true, while \( \{2\} \in \{1, 2, 3\} \) is false because \( \{2\} \) is a set, not an element of \( \{1, 2, 3\} \).
+      </div>
+    </section>
+
+    <div class="example-block" data-tutorial-kind="example" data-tutorial-id="ex1" data-tutorial-language="english">
+      <div class="example-title">Worked Example 1: Converting Set-Builder Form to Roster Form and Finding Cardinality</div>
+      <p>Let \( A = \{ x \in \mathbb{Z} : x^2 - 3x - 4 < 0 \} \) and \( B = \{ x \in \mathbb{N} : x^2 \le 16 \} \). Write both sets in roster form, find \( n(A) \) and \( n(B) \), and determine whether \( A \) and \( B \) are equal or equivalent.</p>
+      <p><strong>Solution:</strong></p>
+      <p>For set \( A \), factorize the quadratic inequality:</p>
+      \[ x^2 - 3x - 4 < 0 \implies (x - 4)(x + 1) < 0 \implies -1 < x < 4. \]
+      <p>Since \( x \in \mathbb{Z} \), the integers strictly between \( -1 \) and \( 4 \) are \( 0, 1, 2, 3 \). Thus:</p>
+      \[ A = \{0, 1, 2, 3\}, \qquad n(A) = 4. \]
+      <p>For set \( B \), solve \( x^2 \le 16 \implies -4 \le x \le 4 \). Since \( x \in \mathbb{N} = \{1, 2, 3, \dots\} \), we obtain:</p>
+      \[ B = \{1, 2, 3, 4\}, \qquad n(B) = 4. \]
+      <p>Since \( 0 \in A \) but \( 0 \notin B \), \( A \neq B \). However, \( n(A) = n(B) = 4 \), so \( A \) and \( B \) are <strong>equivalent</strong> sets.</p>
+    </div>
+
+    <div class="example-block" data-tutorial-kind="example" data-tutorial-id="ex2" data-tutorial-language="english">
+      <div class="example-title">Worked Example 2: Distinguishing Membership and Subset Relations</div>
+      <p>Let \( S = \{ 1, \{2\}, \{3, 4\}, \emptyset \} \). Determine which of the following statements are true and explain why: (i) \( 1 \in S \), (ii) \( 2 \in S \), (iii) \( \{2\} \in S \), (iv) \( \{3, 4\} \subseteq S \), (v) \( \emptyset \in S \).</p>
+      <p><strong>Solution:</strong></p>
+      <p>First list the four elements of \( S \): they are \( 1 \), \( \{2\} \), \( \{3, 4\} \), and \( \emptyset \). Thus \( n(S) = 4 \).</p>
+      <ul>
+        <li>(i) \( 1 \in S \): <strong>True</strong>, because \( 1 \) is directly listed as an element of \( S \).</li>
+        <li>(ii) \( 2 \in S \): <strong>False</strong>, because \( 2 \) itself is not an element of \( S \); rather, the set \( \{2\} \) is an element of \( S \).</li>
+        <li>(iii) \( \{2\} \in S \): <strong>True</strong>, because \( \{2\} \) is one of the four elements of \( S \).</li>
+        <li>(iv) \( \{3, 4\} \subseteq S \): <strong>False</strong>. For \( \{3, 4\} \) to be a subset of \( S \), both \( 3 \in S \) and \( 4 \in S \) would be required, which is false. Instead, \( \{3, 4\} \in S \) and \( \{\{3, 4\}\} \subseteq S \) are true.</li>
+        <li>(v) \( \emptyset \in S \): <strong>True</strong>, because \( \emptyset \) is explicitly an element of \( S \) (and simultaneously \( \emptyset \subseteq S \) is also true).</li>
+      </ul>
+    </div>
+
+    <h2>2. Subsets and Power Sets</h2>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="2">
+      <h3>Subsets, Proper Subsets, and Intervals</h3>
+      <p>A set \( A \) is a <strong>subset</strong> of a set \( B \), written \( A \subseteq B \), if every element of \( A \) is also an element of \( B \):</p>
+      \[ A \subseteq B \iff (\text{for every } x, \, x \in A \implies x \in B). \]
+      <p> wait — let us state that condition purely in prose and symbols: \( A \subseteq B \) means that whenever \( x \in A \), it follows that \( x \in B \). If \( A \subseteq B \), then \( B \) is called a <strong>superset</strong> of \( A \) (\( B \supseteq A \)).</p>
+      <ul>
+        <li><strong>Proper Subset:</strong> \( A \) is a <strong>proper subset</strong> of \( B \), written \( A \subset B \), if \( A \subseteq B \) and \( A \neq B \) (that is, \( B \) has at least one element not in \( A \)).</li>
+        <li><strong>Fundamental Properties:</strong>
+          <ul>
+            <li>The empty set is a subset of every set: \( \emptyset \subseteq A \) for all \( A \).</li>
+            <li>Every set is a subset of itself: \( A \subseteq A \).</li>
+            <li><strong>Equality via Subsets:</strong> \( A = B \) if and only if \( A \subseteq B \) and \( B \subseteq A \).</li>
+          </ul>
+        </li>
+        <li><strong>Universal Set (\( U \)):</strong> In any specific problem, all sets under consideration are subsets of a fixed overarching set called the universal set, denoted \( U \).</li>
+      </ul>
+
+      <p><strong>Intervals as Subsets of \( \mathbb{R} \):</strong> For real numbers \( a < b \), continuous subsets of \( \mathbb{R} \) are written using interval notation:</p>
+      <ul>
+        <li>Open interval: \( (a, b) = \{ x \in \mathbb{R} : a < x < b \} \)</li>
+        <li>Closed interval: \( [a, b] = \{ x \in \mathbb{R} : a \le x \le b \} \)</li>
+        <li>Half-open intervals: \( [a, b) = \{ x \in \mathbb{R} : a \le x < b \} \) and \( (a, b] = \{ x \in \mathbb{R} : a < x \le b \} \)</li>
+      </ul>
+
+      <div class="svg-figure">
+        <svg viewBox="0 0 420 190" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-label="Venn diagram showing proper subset A inside B inside universal set U">
+          <rect x="10" y="10" width="400" height="170" rx="10" fill="#F8FAFC" stroke="#1E293B" stroke-width="2"/>
+          <text x="26" y="34" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1E293B">U</text>
+          <ellipse cx="210" cy="98" rx="140" ry="62" fill="#E0F2FE" stroke="#2563EB" stroke-width="2"/>
+          <text x="315" y="65" font-family="sans-serif" font-size="16" font-weight="bold" fill="#2563EB">B</text>
+          <ellipse cx="190" cy="102" rx="75" ry="36" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+          <text x="184" y="108" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0F766E">A</text>
+        </svg>
+        <div class="svg-caption">Subset containment: every element of A belongs to B, and every element of B belongs to U (A ⊂ B ⊂ U).</div>
+      </div>
+
+      <h3>Counting Subsets and the Power Set</h3>
+      <p>Consider a finite set \( A \) with \( n(A) = n \) elements. When forming a subset of \( A \), each of the \( n \) elements has exactly 2 independent choices: either it is included in the subset or it is excluded. By the multiplication principle, the total number of subsets of \( A \) is:</p>
+      <div class="formula-box">
+        <ul>
+          <li>Total number of subsets of \( A \): \( 2^n \)</li>
+          <li>Number of proper subsets of \( A \): \( 2^n - 1 \) (excluding \( A \) itself)</li>
+          <li>Number of non-empty proper subsets of \( A \) (for \( n \ge 1 \)): \( 2^n - 2 \) (excluding \( \emptyset \) and \( A \))</li>
+        </ul>
+      </div>
+      <p>The <strong>power set</strong> of \( A \), denoted \( P(A) \), is the set of all subsets of \( A \):</p>
+      \[ P(A) = \{ X : X \subseteq A \}. \]
+      <p>Because every subset of \( A \) is an <em>element</em> of \( P(A) \), we have \( X \subseteq A \iff X \in P(A) \). Its cardinal number is \( n(P(A)) = 2^{n(A)} \). For example, if \( A = \{1, 2\} \), then \( P(A) = \{\emptyset, \{1\}, \{2\}, \{1, 2\}\} \) and \( n(P(A)) = 2^2 = 4 \).</p>
+    </section>
+
+    <div class="example-block" data-tutorial-kind="example" data-tutorial-id="ex3" data-tutorial-language="english">
+      <div class="example-title">Worked Example 3: Counting Subsets with Constraints and Nested Power Sets</div>
+      <p>(a) Two finite sets have \( m \) and \( n \) elements. The total number of subsets of the first set is \( 96 \) more than the total number of subsets of the second set. Find \( m \) and \( n \).<br>
+      (b) Find the cardinal number of \( P(P(P(\emptyset))) \).</p>
+      <p><strong>Solution:</strong></p>
+      <p>(a) By the subset-counting formula, \( 2^m - 2^n = 96 \). Since \( 96 > 0 \), we have \( m > n \). Factor out \( 2^n \):</p>
+      \[ 2^n (2^{m-n} - 1) = 96 = 32 \times 3 = 2^5 \times 3. \]
+      <p>Because \( m - n \ge 1 \), \( 2^{m-n} - 1 \) is an odd integer, whereas \( 2^n \) is a power of \( 2 \). Equating the even and odd factors gives:</p>
+      \[ 2^n = 2^5 \implies n = 5, \qquad 2^{m-5} - 1 = 3 \implies 2^{m-5} = 4 = 2^2 \implies m = 7. \]
+      <p>Thus \( m = 7 \) and \( n = 5 \).</p>
+      <p>(b) Starting from \( n(\emptyset) = 0 \):</p>
+      \[ n(P(\emptyset)) = 2^0 = 1 \implies n(P(P(\emptyset))) = 2^1 = 2 \implies n(P(P(P(\emptyset)))) = 2^2 = 4. \]
+    </div>
+
+    <div class="example-block" data-tutorial-kind="example" data-tutorial-id="ex4" data-tutorial-language="english">
+      <div class="example-title">Worked Example 4: Counting Subsets Containing at Least One Even Element</div>
+      <p>Find the number of subsets of \( A = \{1, 2, 3, 4, 5, 6\} \) that contain at least one even number.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Here \( n(A) = 6 \), so the total number of subsets of \( A \) is \( 2^6 = 64 \).</p>
+      <p>Using complementary counting, a subset contains <em>no</em> even numbers if and only if it is formed solely from the odd elements \( \{1, 3, 5\} \). There are \( 2^3 = 8 \) such subsets (including \( \emptyset \)).</p>
+      <p>Subtracting these from the total gives:</p>
+      \[ 64 - 8 = 56. \]
+      <p>Hence, \( 56 \) subsets of \( A \) contain at least one even number.</p>
+    </div>
+
+    <h2>3. Union, Intersection, Difference, and Complement of Sets</h2>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="3">
+      <h3>Core Set Operations</h3>
+      <p>Given sets \( A \) and \( B \) within a universal set \( U \), we define the following operations:</p>
+      <ul>
+        <li><strong>Union (\( A \cup B \)):</strong> The set of all elements that belong to \( A \) or \( B \) (or both):
+          \[ A \cup B = \{ x \in U : x \in A \text{ or } x \in B \}. \]
+          Wait — let us keep prose outside MathJax: \( A \cup B \) consists of every \( x \in U \) such that \( x \in A \) or \( x \in B \).</li>
+        <li><strong>Intersection (\( A \cap B \)):</strong> The set of all elements common to both \( A \) and \( B \):
+          \( A \cap B \) consists of every \( x \in U \) such that \( x \in A \) and \( x \in B \). If \( A \cap B = \emptyset \), then \( A \) and \( B \) are called <strong>disjoint sets</strong>.</li>
+        <li><strong>Difference (\( A - B \) or \( A \setminus B \)):</strong> The set of elements that belong to \( A \) but not to \( B \). Similarly, \( B - A \) contains elements in \( B \) but not in \( A \). Note that in general \( A - B \neq B - A \).</li>
+        <li><strong>Symmetric Difference (\( A \Delta B \)):</strong> The set of elements belonging to <em>exactly one</em> of \( A \) or \( B \):
+          \[ A \Delta B = (A - B) \cup (B - A) = (A \cup B) - (A \cap B). \]</li>
+        <li><strong>Complement (\( A' \) or \( A^c \)):</strong> The set of all elements in \( U \) that do not belong to \( A \):
+          \[ A' = U - A = \{ x \in U : x \notin A \}. \]
+          Key complement facts: \( (A')' = A \), \( U' = \emptyset \), \( \emptyset' = U \), \( A \cup A' = U \), and \( A \cap A' = \emptyset \). Also, \( A - B = A \cap B' \).</li>
+      </ul>
+
+      <div class="svg-figure">
+        <svg viewBox="0 0 640 240" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-label="Four Venn diagrams showing Union, Intersection, Difference A - B, and Complement A'">
+          <!-- Panel 1: Union -->
+          <g transform="translate(10, 10)">
+            <rect x="0" y="0" width="145" height="100" rx="6" fill="#F8FAFC" stroke="#1E293B" stroke-width="1.5"/>
+            <circle cx="52" cy="52" r="30" fill="#93C5FD" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
+            <circle cx="92" cy="52" r="30" fill="#93C5FD" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
+            <text x="36" y="56" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">A</text>
+            <text x="100" y="56" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">B</text>
+            <text x="72" y="118" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">A ∪ B</text>
+          </g>
+          <!-- Panel 2: Intersection -->
+          <g transform="translate(168, 10)">
+            <rect x="0" y="0" width="145" height="100" rx="6" fill="#F8FAFC" stroke="#1E293B" stroke-width="1.5"/>
+            <defs>
+              <clipPath id="clipA2">
+                <circle cx="52" cy="52" r="30"/>
+              </clipPath>
+            </defs>
+            <circle cx="52" cy="52" r="30" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+            <circle cx="92" cy="52" r="30" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+            <circle cx="92" cy="52" r="30" fill="#0D9488" fill-opacity="0.55" clip-path="url(#clipA2)"/>
+            <circle cx="52" cy="52" r="30" fill="none" stroke="#2563EB" stroke-width="1.5"/>
+            <circle cx="92" cy="52" r="30" fill="none" stroke="#2563EB" stroke-width="1.5"/>
+            <text x="34" y="56" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">A</text>
+            <text x="102" y="56" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">B</text>
+            <text x="72" y="118" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">A ∩ B</text>
+          </g>
+          <!-- Panel 3: Difference A - B -->
+          <g transform="translate(326, 10)">
+            <rect x="0" y="0" width="145" height="100" rx="6" fill="#F8FAFC" stroke="#1E293B" stroke-width="1.5"/>
+            <circle cx="52" cy="52" r="30" fill="#93C5FD" fill-opacity="0.75" stroke="#2563EB" stroke-width="1.5"/>
+            <circle cx="92" cy="52" r="30" fill="#F8FAFC" stroke="#2563EB" stroke-width="1.5"/>
+            <circle cx="52" cy="52" r="30" fill="none" stroke="#2563EB" stroke-width="1.5"/>
+            <text x="34" y="56" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">A</text>
+            <text x="102" y="56" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">B</text>
+            <text x="72" y="118" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">A − B</text>
+          </g>
+          <!-- Panel 4: Complement A' -->
+          <g transform="translate(484, 10)">
+            <rect x="0" y="0" width="145" height="100" rx="6" fill="#CCFBF1" stroke="#1E293B" stroke-width="1.5"/>
+            <circle cx="72" cy="52" r="28" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8"/>
+            <text x="68" y="57" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">A</text>
+            <text x="12" y="20" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F766E">U</text>
+            <text x="72" y="118" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">A′</text>
+          </g>
+          <!-- Bottom row: Symmetric Difference -->
+          <g transform="translate(247, 140)">
+            <rect x="0" y="0" width="145" height="75" rx="6" fill="#F8FAFC" stroke="#1E293B" stroke-width="1.5"/>
+            <circle cx="52" cy="38" r="24" fill="#93C5FD" fill-opacity="0.75" stroke="#2563EB" stroke-width="1.5"/>
+            <circle cx="92" cy="38" r="24" fill="#93C5FD" fill-opacity="0.75" stroke="#2563EB" stroke-width="1.5"/>
+            <circle cx="92" cy="38" r="24" fill="#F8FAFC" clip-path="url(#clipA2)"/>
+            <circle cx="52" cy="38" r="24" fill="none" stroke="#2563EB" stroke-width="1.5"/>
+            <circle cx="92" cy="38" r="24" fill="none" stroke="#2563EB" stroke-width="1.5"/>
+            <text x="36" y="42" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">A</text>
+            <text x="100" y="42" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">B</text>
+            <text x="72" y="92" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">A Δ B = (A − B) ∪ (B − A)</text>
+          </g>
+        </svg>
+        <div class="svg-caption">Venn diagrams for Union, Intersection, Difference, Complement, and Symmetric Difference.</div>
+      </div>
+    </section>
+
+    <div class="example-block" data-tutorial-kind="example" data-tutorial-id="ex5" data-tutorial-language="english">
+      <div class="example-title">Worked Example 5: Set Operations on Real Intervals</div>
+      <p>Let \( U = \mathbb{R} \), \( A = [-2, 5) \), and \( B = (1, 7] \). Find \( A \cup B \), \( A \cap B \), \( A - B \), \( B - A \), and \( A' \).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Carefully check the boundary points \( -2, 1, 5, 7 \):</p>
+      <ul>
+        <li>\( A \cup B = [-2, 7] \), because \( -2 \in A \) and \( 7 \in B \), and every point between them lies in \( A \) or \( B \).</li>
+        <li>\( A \cap B = (1, 5) \), because \( 1 \notin B \) and \( 5 \notin A \), while all points strictly between \( 1 \) and \( 5 \) belong to both.</li>
+        <li>\( A - B = [-2, 1] \): here \( 1 \in A \) and \( 1 \notin B \), so \( 1 \) remains in \( A - B \).</li>
+        <li>\( B - A = [5, 7] \): here \( 5 \in B \) and \( 5 \notin A \), so \( 5 \) remains in \( B - A \).</li>
+        <li>\( A' = \mathbb{R} - [-2, 5) = (-\infty, -2) \cup [5, \infty) \).</li>
+      </ul>
+    </div>
+
+    <h2>4. Algebraic Properties of Set Operations and Cardinality</h2>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="4">
+      <h3>Algebraic Laws of Sets</h3>
+      <p>Set operations obey algebraic identities analogous to arithmetic and Boolean algebra. Mastering these laws lets you simplify complex set expressions without drawing large Venn diagrams.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Law Name</th>
+            <th>Union Form</th>
+            <th>Intersection Form</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Idempotent</td>
+            <td>\( A \cup A = A \)</td>
+            <td>\( A \cap A = A \)</td>
+          </tr>
+          <tr>
+            <td>Identity</td>
+            <td>\( A \cup \emptyset = A \)</td>
+            <td>\( A \cap U = A \)</td>
+          </tr>
+          <tr>
+            <td>Domination</td>
+            <td>\( A \cup U = U \)</td>
+            <td>\( A \cap \emptyset = \emptyset \)</td>
+          </tr>
+          <tr>
+            <td>Commutative</td>
+            <td>\( A \cup B = B \cup A \)</td>
+            <td>\( A \cap B = B \cap A \)</td>
+          </tr>
+          <tr>
+            <td>Associative</td>
+            <td>\( (A \cup B) \cup C = A \cup (B \cup C) \)</td>
+            <td>\( (A \cap B) \cap C = A \cap (B \cap C) \)</td>
+          </tr>
+          <tr>
+            <td>Distributive</td>
+            <td>\( A \cup (B \cap C) = (A \cup B) \cap (A \cup C) \)</td>
+            <td>\( A \cap (B \cup C) = (A \cap B) \cup (A \cap C) \)</td>
+          </tr>
+          <tr>
+            <td>Absorption</td>
+            <td>\( A \cup (A \cap B) = A \)</td>
+            <td>\( A \cap (A \cup B) = A \)</td>
+          </tr>
+          <tr>
+            <td>De Morgan's Laws</td>
+            <td>\( (A \cup B)' = A' \cap B' \)</td>
+            <td>\( (A \cap B)' = A' \cup B' \)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><strong>Difference Variants of De Morgan's Laws:</strong></p>
+      \[ A - (B \cup C) = (A - B) \cap (A - C), \qquad A - (B \cap C) = (A - B) \cup (A - C). \]
+      <p><strong>Useful Equivalence:</strong> \( A \subseteq B \iff A \cup B = B \iff A \cap B = A \iff A - B = \emptyset \iff B' \subseteq A' \).</p>
+
+      <h3>Cardinality Formulas (Inclusion-Exclusion Principle)</h3>
+      <p>For finite sets \( A, B, C \), counting elements in unions requires subtracting overlaps so no element is counted more than once:</p>
+      <div class="formula-box">
+        <p><strong>Two Sets:</strong></p>
+        \[ n(A \cup B) = n(A) + n(B) - n(A \cap B) \]
+        \[ n(A - B) = n(A) - n(A \cap B), \qquad n(A \Delta B) = n(A) + n(B) - 2n(A \cap B) \]
+        <p><strong>Three Sets:</strong></p>
+        \[ n(A \cup B \cup C) = n(A) + n(B) + n(C) - n(A \cap B) - n(B \cap C) - n(C \cap A) + n(A \cap B \cap C) \]
+      </div>
+
+      <div class="svg-figure">
+        <svg viewBox="0 0 360 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-label="Three-set Venn diagram with labelled disjoint regions">
+          <rect x="8" y="8" width="344" height="234" rx="8" fill="#F8FAFC" stroke="#1E293B" stroke-width="1.5"/>
+          <circle cx="145" cy="100" r="65" fill="#93C5FD" fill-opacity="0.35" stroke="#2563EB" stroke-width="1.8"/>
+          <circle cx="215" cy="100" r="65" fill="#5EEAD4" fill-opacity="0.35" stroke="#0D9488" stroke-width="1.8"/>
+          <circle cx="180" cy="160" r="65" fill="#FDE68A" fill-opacity="0.35" stroke="#D97706" stroke-width="1.8"/>
+          <text x="86" y="50" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1D4ED8">A</text>
+          <text x="266" y="50" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0F766E">B</text>
+          <text x="176" y="236" font-family="sans-serif" font-size="14" font-weight="bold" fill="#B45309">C</text>
+          <text x="115" y="90" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">R1</text>
+          <text x="245" y="90" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">R2</text>
+          <text x="180" y="192" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">R3</text>
+          <text x="180" y="82" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">R4</text>
+          <text x="210" y="138" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">R5</text>
+          <text x="150" y="138" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">R6</text>
+          <text x="180" y="118" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F172A">R7</text>
+        </svg>
+        <div class="svg-caption">Disjoint regions of three sets: R1, R2, R3 (exactly one); R4, R5, R6 (exactly two); R7 (all three).</div>
+      </div>
+
+      <p>From the labelled regions above, we can write exact counts for three-set problems:</p>
+      <ul>
+        <li><strong>Number of elements in all three sets:</strong> \( n(R_7) = n(A \cap B \cap C) \).</li>
+        <li><strong>Number of elements in exactly two sets:</strong> \( n(R_4) + n(R_5) + n(R_6) = n(A \cap B) + n(B \cap C) + n(C \cap A) - 3n(A \cap B \cap C) \).</li>
+        <li><strong>Number of elements in exactly one set:</strong> \( n(A \cup B \cup C) - (\text{exactly two}) - (\text{all three}) \). (In algebraic symbols: \( n(A) + n(B) + n(C) - 2[n(A \cap B) + n(B \cap C) + n(C \cap A)] + 3n(A \cap B \cap C) \).)</li>
+      </ul>
+    </section>
+
+    <div class="example-block" data-tutorial-kind="example" data-tutorial-id="ex6" data-tutorial-language="english">
+      <div class="example-title">Worked Example 6: Simplifying Set Expressions Using Algebraic Laws</div>
+      <p>Simplify the following expressions for arbitrary sets \( A \) and \( B \):<br>
+      (a) \( (A \cup B) \cap (A \cup B') \)<br>
+      (b) \( [A \cap (A \cup B)'] \cup [B - (A \cap B)] \)</p>
+      <p><strong>Solution:</strong></p>
+      <p>(a) Apply the distributive law in reverse:</p>
+      \[ (A \cup B) \cap (A \cup B') = A \cup (B \cap B') = A \cup \emptyset = A. \]
+      <p>(b) For the first bracket, apply De Morgan's law and associativity:</p>
+      \[ A \cap (A \cup B)' = A \cap (A' \cap B') = (A \cap A') \cap B' = \emptyset \cap B' = \emptyset. \]
+      <p>For the second bracket, rewrite difference as intersection with complement:</p>
+      \[ B - (A \cap B) = B \cap (A \cap B)' = B \cap (A' \cup B') = (B \cap A') \cup (B \cap B') = (B \cap A') \cup \emptyset = B - A. \]
+      <p>Taking their union gives \( \emptyset \cup (B - A) = B - A \).</p>
+    </div>
+
+    <div class="example-block" data-tutorial-kind="example" data-tutorial-id="ex7" data-tutorial-language="english">
+      <div class="example-title">Worked Example 7: Three-Set Inclusion-Exclusion Survey Problem</div>
+      <p>In an assumed class survey of \( 120 \) students, \( 65 \) study Physics (\( P \)), \( 55 \) study Chemistry (\( C \)), and \( 50 \) study Mathematics (\( M \)). Furthermore, \( 25 \) study both \( P \) and \( C \), \( 20 \) study both \( C \) and \( M \), \( 22 \) study both \( P \) and \( M \), and \( 10 \) study all three. Find the number of students studying: (i) at least one subject, (ii) none of the three, (iii) exactly two subjects, and (iv) only Physics.</p>
+      <p><strong>Solution:</strong></p>
+      <p>(i) By the three-set inclusion-exclusion formula:</p>
+      \[ n(P \cup C \cup M) = 65 + 55 + 50 - 25 - 20 - 22 + 10 = 170 - 67 + 10 = 113. \]
+      <p>(ii) Students studying none of the three: \( 120 - 113 = 7 \).</p>
+      <p>(iii) Students studying exactly two subjects:</p>
+      \[ (25 - 10) + (20 - 10) + (22 - 10) = 15 + 10 + 12 = 37. \]
+      <p>(iv) Students studying only Physics: subtract those in \( P \cap C \) only (\( 15 \)), \( P \cap M \) only (\( 12 \)), and all three (\( 10 \)) from \( n(P) \):</p>
+      \[ 65 - (15 + 12 + 10) = 65 - 37 = 28. \]
+    </div>
+
+    <div class="example-block" data-tutorial-kind="example" data-tutorial-id="ex8" data-tutorial-language="english">
+      <div class="example-title">Worked Example 8: Bounding the Cardinality of an Intersection</div>
+      <p>In an assumed group of \( 100 \) people, \( 75 \) speak Hindi (\( H \)) and \( 60 \) speak English (\( E \)). Find the minimum and maximum possible number of people who speak both languages.</p>
+      <p><strong>Solution:</strong></p>
+      <p>For the upper bound, \( H \cap E \subseteq E \) and \( H \cap E \subseteq H \), so:</p>
+      \[ n(H \cap E) \le \min(n(H), n(E)) = \min(75, 60) = 60. \]
+      <p>For the lower bound, since \( H \cup E \subseteq U \), we must have \( n(H \cup E) \le 100 \):</p>
+      \[ n(H) + n(E) - n(H \cap E) \le 100 \implies 75 + 60 - n(H \cap E) \le 100 \implies n(H \cap E) \ge 35. \]
+      <p>Therefore, the number of people speaking both languages lies in the range \( 35 \le n(H \cap E) \le 60 \).</p>
+    </div>
+
+    <h2>5. JEE Main Practice Questions</h2>
+    <p>Attempt each question independently before checking the answer and worked solution. For numerical-answer questions, enter the exact integer value.</p>
+
+    <!-- Q1 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="question-header">
+        <span class="question-id">Question 1</span>
+        <span class="question-meta">Single-Correct MCQ | Difficulty: Easy</span>
+      </div>
+      <p>Which of the following sets is an empty set?</p>
+      <ul class="options-list">
+        <li>(A) \( \{ x \in \mathbb{R} : x^2 - 1 = 0 \} \)</li>
+        <li>(B) \( \{ x \in \mathbb{R} : x^2 + 4 = 0 \} \)</li>
+        <li>(C) \( \{ x \in \mathbb{Z} : x^2 = 9 \} \)</li>
+        <li>(D) \( \{ x \in \mathbb{N} : x < 2 \} \)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> For any real number \( x \in \mathbb{R} \), \( x^2 \ge 0 \), so \( x^2 + 4 \ge 4 > 0 \). Hence \( x^2 + 4 = 0 \) has no real solutions, making option (B) the empty set \( \emptyset \). Meanwhile, (A) is \( \{-1, 1\} \), (C) is \( \{-3, 3\} \), and (D) is \( \{1\} \).
+      </div>
+    </article>
+
+    <!-- Q2 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="question-header">
+        <span class="question-id">Question 2</span>
+        <span class="question-meta">Single-Correct MCQ | Difficulty: Medium</span>
+      </div>
+      <p>Let \( A = \{ x \in \mathbb{Z} : |2x - 1| \le 5 \} \) and \( B = \{ x \in \mathbb{N} : x^2 - 5x + 6 \le 0 \} \). Which of the following statements is true?</p>
+      <ul class="options-list">
+        <li>(A) \( n(A) = 5 \)</li>
+        <li>(B) \( B \subseteq A \) and \( n(A) = 6 \)</li>
+        <li>(C) \( A = B \)</li>
+        <li>(D) \( 0 \in B \)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Solving \( |2x - 1| \le 5 \) gives \( -5 \le 2x - 1 \le 5 \implies -4 \le 2x \le 6 \implies -2 \le x \le 3 \). Since \( x \in \mathbb{Z} \), \( A = \{-2, -1, 0, 1, 2, 3\} \) with \( n(A) = 6 \). For \( B \), \( (x - 2)(x - 3) \le 0 \implies 2 \le x \le 3 \), so \( B = \{2, 3\} \). Clearly \( B \subseteq A \) and \( n(A) = 6 \).
+      </div>
+    </article>
+
+    <!-- Q3 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="question-header">
+        <span class="question-id">Question 3</span>
+        <span class="question-meta">Single-Correct MCQ | Difficulty: Easy</span>
+      </div>
+      <p>If \( A = \{ a, \{b, c\} \} \), which of the following statements is correct?</p>
+      <ul class="options-list">
+        <li>(A) \( b \in A \)</li>
+        <li>(B) \( \{b, c\} \subseteq A \)</li>
+        <li>(C) \( \{\{b, c\}\} \subseteq A \)</li>
+        <li>(D) \( n(P(A)) = 8 \)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The set \( A \) has \( 2 \) elements: \( a \) and \( \{b, c\} \). Thus \( n(P(A)) = 2^2 = 4 \), ruling out (D). Neither \( b \) nor \( c \) is an element of \( A \), so (A) and (B) are false. Since \( \{b, c\} \in A \), forming a singleton set with it gives \( \{\{b, c\}\} \subseteq A \), which is (C).
+      </div>
+    </article>
+
+    <!-- Q4 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="question-header">
+        <span class="question-id">Question 4</span>
+        <span class="question-meta">Single-Correct MCQ | Difficulty: Medium</span>
+      </div>
+      <p>Let \( A = \{1, 2, 3, 4, 5\} \). How many subsets of \( A \) contain the element \( 1 \) but do not contain the element \( 5 \)?</p>
+      <ul class="options-list">
+        <li>(A) \( 4 \)</li>
+        <li>(B) \( 8 \)</li>
+        <li>(C) \( 16 \)</li>
+        <li>(D) \( 32 \)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Element \( 1 \) must be included (1 choice) and element \( 5 \) must be excluded (1 choice). Each of the remaining three elements \( 2, 3, 4 \) has \( 2 \) independent choices (included or excluded). Thus the number of such subsets is \( 2^3 = 8 \).
+      </div>
+    </article>
+
+    <!-- Q5 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="question-header">
+        <span class="question-id">Question 5</span>
+        <span class="question-meta">Numerical Answer | Difficulty: Hard</span>
+      </div>
+      <p>Two finite sets \( A \) and \( B \) have \( m \) and \( n \) elements respectively (\( m > n \)). If the number of proper subsets of \( A \) exceeds the number of proper subsets of \( B \) by \( 224 \), find the exact integer value of \( m + n \).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 13</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The number of proper subsets of \( A \) is \( 2^m - 1 \), and of \( B \) is \( 2^n - 1 \). Their difference is:
+        \[ (2^m - 1) - (2^n - 1) = 2^m - 2^n = 224. \]
+        Factoring out \( 2^n \) gives \( 2^n (2^{m-n} - 1) = 32 \times 7 = 2^5 (2^3 - 1) \). Comparing the power of \( 2 \) and the odd factor yields \( n = 5 \) and \( m - n = 3 \), so \( m = 8 \). Hence \( m + n = 8 + 5 = 13 \).
+      </div>
+    </article>
+
+    <!-- Q6 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="question-header">
+        <span class="question-id">Question 6</span>
+        <span class="question-meta">Single-Correct MCQ | Difficulty: Easy</span>
+      </div>
+      <p>If \( U = \{1, 2, 3, 4, 5, 6, 7, 8\} \), \( A = \{2, 4, 6, 8\} \), and \( B = \{3, 4, 5, 6\} \), then \( (A - B)' \) is:</p>
+      <ul class="options-list">
+        <li>(A) \( \{1, 3, 4, 5, 6, 7\} \)</li>
+        <li>(B) \( \{1, 3, 5, 7\} \)</li>
+        <li>(C) \( \{2, 8\} \)</li>
+        <li>(D) \( \{4, 6\} \)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> First compute \( A - B = \{2, 4, 6, 8\} - \{3, 4, 5, 6\} = \{2, 8\} \). Taking the complement in \( U \) gives \( (A - B)' = U - \{2, 8\} = \{1, 3, 4, 5, 6, 7\} \).
+      </div>
+    </article>
+
+    <!-- Q7 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="question-header">
+        <span class="question-id">Question 7</span>
+        <span class="question-meta">Single-Correct MCQ | Difficulty: Medium</span>
+      </div>
+      <p>Let \( A = (-3, 4] \) and \( B = [0, 6) \) be subsets of \( \mathbb{R} \). Then the symmetric difference \( A \Delta B \) is:</p>
+      <ul class="options-list">
+        <li>(A) \( (-3, 0] \cup [4, 6) \)</li>
+        <li>(B) \( (-3, 0) \cup (4, 6) \)</li>
+        <li>(C) \( [0, 4] \)</li>
+        <li>(D) \( (-3, 6) \)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Here \( A - B = (-3, 0) \) because \( 0 \in B \), and \( B - A = (4, 6) \) because \( 4 \in A \). Therefore, \( A \Delta B = (A - B) \cup (B - A) = (-3, 0) \cup (4, 6) \).
+      </div>
+    </article>
+
+    <!-- Q8 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="question-header">
+        <span class="question-id">Question 8</span>
+        <span class="question-meta">Single-Correct MCQ | Difficulty: Medium</span>
+      </div>
+      <p>For two sets \( A \) and \( B \), if \( A \cup B = A \cap B \), then which of the following must be true?</p>
+      <ul class="options-list">
+        <li>(A) \( A = \emptyset \)</li>
+        <li>(B) \( B = \emptyset \)</li>
+        <li>(C) \( A = B \)</li>
+        <li>(D) \( A \cap B = \emptyset \)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> We always have \( A \subseteq A \cup B \) and \( A \cap B \subseteq B \). Since \( A \cup B = A \cap B \), it follows that \( A \subseteq B \). By symmetry, \( B \subseteq A \cup B = A \cap B \subseteq A \), so \( B \subseteq A \). Hence \( A = B \).
+      </div>
+    </article>
+
+    <!-- Q9 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="question-header">
+        <span class="question-id">Question 9</span>
+        <span class="question-meta">Single-Correct MCQ | Difficulty: Easy</span>
+      </div>
+      <p>For any two sets \( A \) and \( B \) in a universal set \( U \), the expression \( (A \cap B')' \) is always equal to:</p>
+      <ul class="options-list">
+        <li>(A) \( A' \cap B \)</li>
+        <li>(B) \( A' \cup B \)</li>
+        <li>(C) \( A \cup B' \)</li>
+        <li>(D) \( A \cap B \)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> By De Morgan's law and the double-complement law, \( (A \cap B')' = A' \cup (B')' = A' \cup B \).
+      </div>
+    </article>
+
+    <!-- Q10 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="question-header">
+        <span class="question-id">Question 10</span>
+        <span class="question-meta">Single-Correct MCQ | Difficulty: Medium</span>
+      </div>
+      <p>For any two sets \( A \) and \( B \), the expression \( [A \cup (A \cap B)] \cap [B \cup (A' \cap B')] \) simplifies to:</p>
+      <ul class="options-list">
+        <li>(A) \( A \)</li>
+        <li>(B) \( B \)</li>
+        <li>(C) \( A \cap B \)</li>
+        <li>(D) \( A \cup B \)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> By the absorption law, \( A \cup (A \cap B) = A \). For the second bracket, distribute \( B \) over the intersection:
+        \[ B \cup (A' \cap B') = (B \cup A') \cap (B \cup B') = (B \cup A') \cap U = B \cup A'. \]
+        Taking the intersection with \( A \):
+        \[ A \cap (B \cup A') = (A \cap B) \cup (A \cap A') = (A \cap B) \cup \emptyset = A \cap B. \]
+      </div>
+    </article>
+
+    <!-- Q11 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="question-header">
+        <span class="question-id">Question 11</span>
+        <span class="question-meta">Numerical Answer | Difficulty: Hard</span>
+      </div>
+      <p>In an assumed survey of \( 200 \) readers, \( 110 \) read Newspaper X, \( 95 \) read Newspaper Y, and \( 85 \) read Newspaper Z. If \( 45 \) read both X and Y, \( 40 \) read both Y and Z, \( 35 \) read both X and Z, and \( 20 \) read all three, how many readers read <strong>exactly one</strong> of the three newspapers? (Enter an exact integer.)</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 110</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> First find the total number of readers reading at least one newspaper:
+        \[ n(X \cup Y \cup Z) = 110 + 95 + 85 - 45 - 40 - 35 + 20 = 190. \]
+        The number of readers reading exactly two newspapers is:
+        \[ (45 - 20) + (40 - 20) + (35 - 20) = 25 + 20 + 15 = 60. \]
+        Subtracting those who read exactly two (\( 60 \)) and all three (\( 20 \)) from \( 190 \) gives \( 190 - 60 - 20 = 110 \).
+      </div>
+    </article>
+
+    <!-- Q12 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="question-header">
+        <span class="question-id">Question 12</span>
+        <span class="question-meta">Numerical Answer | Difficulty: Hard</span>
+      </div>
+      <p>In an assumed college of \( 500 \) students, \( 320 \) play cricket and \( 270 \) play football. If \( p \) is the minimum possible number of students who play both sports and \( q \) is the maximum possible number of students who play both sports, find the exact integer value of \( q - p \).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 180</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \( C \) and \( F \) be the sets of cricket and football players. The maximum overlap is \( q = \min(320, 270) = 270 \). For the minimum overlap, \( n(C \cup F) \le 500 \) implies \( 320 + 270 - n(C \cap F) \le 500 \), so \( n(C \cap F) \ge 90 \), giving \( p = 90 \). Therefore, \( q - p = 270 - 90 = 180 \).
+      </div>
+    </article>
+
+    <!-- Q13 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="question-header">
+        <span class="question-id">Question 13</span>
+        <span class="question-meta">Numerical Answer | Difficulty: Medium</span>
+      </div>
+      <p>Find the cardinal number of the set \( S = \{ x \in \mathbb{Z} : x^2 - 2x - 15 < 0 \} \). (Enter an exact integer.)</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 7</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Factorize \( x^2 - 2x - 15 < 0 \) as \( (x - 5)(x + 3) < 0 \), which holds for \( -3 < x < 5 \). The integers in this open interval are \( \{-2, -1, 0, 1, 2, 3, 4\} \), so \( n(S) = 7 \).
+      </div>
+    </article>
+
+    <!-- Q14 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="question-header">
+        <span class="question-id">Question 14</span>
+        <span class="question-meta">Single-Correct MCQ | Difficulty: Medium</span>
+      </div>
+      <p>Let \( A = \emptyset \). What is the cardinal number of \( P(P(P(A))) \)?</p>
+      <ul class="options-list">
+        <li>(A) \( 1 \)</li>
+        <li>(B) \( 2 \)</li>
+        <li>(C) \( 4 \)</li>
+        <li>(D) \( 8 \)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since \( n(A) = 0 \), we have \( n(P(A)) = 2^0 = 1 \), then \( n(P(P(A))) = 2^1 = 2 \), and finally \( n(P(P(P(A)))) = 2^2 = 4 \).
+      </div>
+    </article>
+
+    <!-- Q15 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="question-header">
+        <span class="question-id">Question 15</span>
+        <span class="question-meta">Single-Correct MCQ | Difficulty: Hard</span>
+      </div>
+      <p>For any two non-empty sets \( A \) and \( B \), the expression \( (A - B) \cup (B - A) \cup (A \cap B) \) is equal to:</p>
+      <ul class="options-list">
+        <li>(A) \( A \)</li>
+        <li>(B) \( B \)</li>
+        <li>(C) \( A \cup B \)</li>
+        <li>(D) \( A \cap B \)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The three sets \( A - B \), \( B - A \), and \( A \cap B \) are pairwise disjoint and partition \( A \cup B \). Their union is therefore \( A \cup B \).
+      </div>
+    </article>
+
+    <!-- Q16 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="question-header">
+        <span class="question-id">Question 16</span>
+        <span class="question-meta">Single-Correct MCQ | Difficulty: Easy</span>
+      </div>
+      <p>If \( n(A) = 24 \), \( n(B) = 19 \), and \( n(A \cup B) = 35 \), then \( n(A \Delta B) \) is:</p>
+      <ul class="options-list">
+        <li>(A) \( 8 \)</li>
+        <li>(B) \( 16 \)</li>
+        <li>(C) \( 27 \)</li>
+        <li>(D) \( 35 \)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> First find \( n(A \cap B) = n(A) + n(B) - n(A \cup B) = 24 + 19 - 35 = 8 \). Then \( n(A \Delta B) = n(A \cup B) - n(A \cap B) = 35 - 8 = 27 \).
+      </div>
+    </article>
+
+    <h2>6. Common Pitfalls and Concise Revision Recap</h2>
+    <div class="recap-grid">
+      <h3>High-Yield JEE Main Pitfalls</h3>
+      <ul>
+        <li><strong>Membership vs. Subset:</strong> An element \( x \in A \) gives a subset \( \{x\} \subseteq A \). If \( \{x\} \in A \), then \( \{\{x\}\} \subseteq A \).</li>
+        <li><strong>Empty Set Traps:</strong> \( \emptyset \) has \( 0 \) elements; \( \{0\} \) and \( \{\emptyset\} \) each have \( 1 \) element. Always remember \( \emptyset \subseteq A \) for every set \( A \).</li>
+        <li><strong>Interval Endpoints:</strong> When taking \( A - B \) or \( A' \) for real intervals, always check whether each boundary point belongs to \( A \) or \( B \) individually.</li>
+        <li><strong>Inclusion-Exclusion Overcounting:</strong> When finding "only \( A \)" or "exactly two" in three-set problems, draw or mentally track the 7 disjoint regions so \( n(A \cap B \cap C) \) is not subtracted too many or too few times.</li>
+      </ul>
+      <h3>Quick Formula Summary</h3>
+      <ul>
+        <li>\( n(P(A)) = 2^{n(A)} \); proper subsets \( = 2^{n(A)} - 1 \).</li>
+        <li>\( (A \cup B)' = A' \cap B' \) and \( (A \cap B)' = A' \cup B' \).</li>
+        <li>\( n(A \cup B) = n(A) + n(B) - n(A \cap B) \).</li>
+        <li>\( n(A \cup B \cup C) = n(A) + n(B) + n(C) - n(A \cap B) - n(B \cap C) - n(C \cap A) + n(A \cap B \cap C) \).</li>
+      </ul>
+    </div>
+
+    <h2>7. Syllabus Coverage Checklist</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Syllabus Item &amp; Sub-Concept</th>
+          <th>Teaching Section</th>
+          <th>Worked Examples</th>
+          <th>Practice Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1a. Representation of sets (roster &amp; set-builder forms)</td>
+          <td>Section 1 (c1)</td>
+          <td>Example 1</td>
+          <td>Question 1, Question 2, Question 13</td>
+        </tr>
+        <tr>
+          <td>1b. Set membership (\( \in, \notin \)), cardinality, empty &amp; equal sets</td>
+          <td>Section 1 (c1)</td>
+          <td>Example 1, Example 2</td>
+          <td>Question 1, Question 2, Question 13</td>
+        </tr>
+        <tr>
+          <td>2a. Subsets, proper subsets, intervals as subsets of \( \mathbb{R} \)</td>
+          <td>Section 2 (c2)</td>
+          <td>Example 2, Example 4</td>
+          <td>Question 3, Question 4, Question 5</td>
+        </tr>
+        <tr>
+          <td>2b. Power sets, nested power sets, subset counting</td>
+          <td>Section 2 (c2)</td>
+          <td>Example 3, Example 4</td>
+          <td>Question 3, Question 4, Question 5, Question 14</td>
+        </tr>
+        <tr>
+          <td>3a. Union and intersection of sets</td>
+          <td>Section 3 (c3)</td>
+          <td>Example 5</td>
+          <td>Question 7, Question 8, Question 15</td>
+        </tr>
+        <tr>
+          <td>3b. Complement, difference, and symmetric difference of sets</td>
+          <td>Section 3 (c3)</td>
+          <td>Example 5</td>
+          <td>Question 6, Question 7, Question 15</td>
+        </tr>
+        <tr>
+          <td>4a. Algebraic laws (distributive, absorption, De Morgan's laws)</td>
+          <td>Section 4 (c4)</td>
+          <td>Example 6</td>
+          <td>Question 9, Question 10</td>
+        </tr>
+        <tr>
+          <td>4b. Cardinality &amp; inclusion-exclusion applications</td>
+          <td>Section 4 (c4)</td>
+          <td>Example 7, Example 8</td>
+          <td>Question 11, Question 12, Question 16</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

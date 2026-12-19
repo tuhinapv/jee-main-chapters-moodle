@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Permutations and Combinations — JEE Main Tutorial (English &amp; Bengali)</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']]
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'svg']
+  }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 24px 16px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", "Kohinoor Bangla", "SolaimanLipi", "Vrinda", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    color: #1E293B;
+    background-color: #F8FAFC;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: #FFFFFF;
+    padding: 32px;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+  }
+
+  h1 {
+    font-size: 1.9rem;
+    line-height: 1.25;
+    color: #0F172A;
+    margin: 0 0 8px 0;
+    border-bottom: 3px solid #2563EB;
+    padding-bottom: 10px;
+  }
+
+  h2 {
+    font-size: 1.45rem;
+    line-height: 1.3;
+    color: #1E3A8A;
+    margin: 32px 0 12px 0;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #CBD5E1;
+  }
+
+  h3 {
+    font-size: 1.18rem;
+    line-height: 1.35;
+    color: #0F172A;
+    margin: 16px 0 8px 0;
+  }
+
+  h4 {
+    font-size: 1.04rem;
+    line-height: 1.35;
+    color: #0D9488;
+    margin: 12px 0 6px 0;
+  }
+
+  p {
+    margin: 0 0 12px 0;
+    overflow-wrap: break-word;
+  }
+
+  ul, ol {
+    margin: 0 0 14px 0;
+    padding-left: 24px;
+  }
+
+  li {
+    margin-bottom: 6px;
+  }
+
+  .lang-badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+
+  .badge-en {
+    background-color: #DBEAFE;
+    color: #1E40AF;
+  }
+
+  .badge-bn {
+    background-color: #CCFBF1;
+    color: #115E59;
+  }
+
+  .card {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-left: 4px solid #2563EB;
+    border-radius: 6px;
+    padding: 18px 20px;
+    margin: 16px 0;
+    max-width: 100%;
+  }
+
+  .card-bn {
+    border-left-color: #0D9488;
+  }
+
+  .example-card {
+    background-color: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-left: 4px solid #2563EB;
+    border-radius: 6px;
+    padding: 18px 20px;
+    margin: 16px 0;
+    max-width: 100%;
+  }
+
+  .example-card.card-bn {
+    border-left-color: #0D9488;
+  }
+
+  .question-card {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-top: 3px solid #2563EB;
+    border-radius: 6px;
+    padding: 18px 20px;
+    margin: 18px 0;
+    max-width: 100%;
+  }
+
+  .question-card.card-bn {
+    border-top-color: #0D9488;
+  }
+
+  .formula-box {
+    background-color: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    max-width: 100%;
+  }
+
+  .note-box {
+    background-color: #F0FDFA;
+    border: 1px solid #99F6E4;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    max-width: 100%;
+  }
+
+  .answer-box {
+    background-color: #EFF6FF;
+    border-left: 3px solid #2563EB;
+    padding: 8px 12px;
+    margin: 10px 0;
+    font-weight: 600;
+  }
+
+  .solution-box {
+    background-color: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 4px;
+    padding: 12px 14px;
+    margin-top: 8px;
+  }
+
+  .options-list {
+    list-style-type: none;
+    padding-left: 8px;
+    margin: 10px 0;
+  }
+
+  .options-list li {
+    margin-bottom: 4px;
+  }
+
+  .diagram-wrap {
+    margin: 14px 0;
+    padding: 12px;
+    background-color: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    text-align: center;
+    max-width: 100%;
+  }
+
+  .diagram-wrap svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .diagram-caption {
+    font-size: 0.9rem;
+    color: #475569;
+    margin-top: 8px;
+    margin-bottom: 0;
+  }
+
+  table {
+    width: 100%;
+    max-width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.94rem;
+  }
+
+  th, td {
+    border: 1px solid #CBD5E1;
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: break-word;
+  }
+
+  th {
+    background-color: #EFF6FF;
+    color: #1E3A8A;
+    font-weight: 700;
+  }
+
+  .meta-line {
+    font-size: 0.9rem;
+    color: #475569;
+    margin-bottom: 8px;
+  }
+
+  .diff-tag {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 1px 7px;
+    border-radius: 3px;
+    background-color: #E2E8F0;
+    color: #334155;
+    margin-left: 6px;
+  }
+
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+
+  @media print {
+    body {
+      background-color: #FFFFFF;
+      padding: 0;
+      font-size: 11pt;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 100%;
+      border: none;
+      padding: 0;
+      border-radius: 0;
+    }
+
+    .card, .example-card, .question-card, .diagram-wrap, .formula-box, .note-box {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    h2, h3 {
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+  }
+
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+<div class="container">
+
+  <!-- TITLE & OVERVIEW (ENGLISH) -->
+  <header>
+    <h1>Permutations and Combinations</h1>
+    <p class="meta-line"><strong>Exam Target:</strong> JEE Main &nbsp;|&nbsp; <strong>Languages:</strong> English &amp; Bengali (বাংলা)</p>
+    <div class="card">
+      <span class="lang-badge badge-en">English — Overview &amp; Learning Objectives</span>
+      <p>Combinatorics is the branch of mathematics that counts discrete arrangements and selections without listing every possibility by hand. In JEE Main, Permutations and Combinations forms the backbone of counting problems, discrete probability, and binomial coefficients.</p>
+      <p><strong>Learning Objectives:</strong> After completing this tutorial, you will be able to:</p>
+      <ul>
+        <li>Apply the Fundamental Principle of Counting (Addition and Multiplication Principles) to multi-step and mutually exclusive tasks.</li>
+        <li>Distinguish clearly between ordered arrangements (permutations, \(P(n,r)\)) and unordered selections (combinations, \(C(n,r)\)).</li>
+        <li>Handle repetition of objects, identical objects (multisets), and circular arrangements accurately.</li>
+        <li>Solve constrained counting problems involving digits, words, dictionary rank, committees, and elementary geometry using systematic casework, the bundle method, the gap method, and complementary counting.</li>
+      </ul>
+    </div>
+
+    <!-- TITLE & OVERVIEW (BENGALI) -->
+    <div class="card card-bn" lang="bn">
+      <span class="lang-badge badge-bn">বাংলা — পরিচিতি ও শিক্ষণীয় উদ্দেশ্য</span>
+      <h2 style="margin-top:4px; border:none; padding:0; font-size:1.4rem;">বিন্যাস ও সমবায় (Permutations and Combinations)</h2>
+      <p>সমবায়তত্ত্ব (Combinatorics) হলো গণিতের সেই শাখা যেখানে প্রতিটি সম্ভাবনা আলাদাভাবে লিখে না দেখে বিচ্ছিন্ন (discrete) বিন্যাস ও নির্বাচনের সংখ্যা নির্ণয় করা হয়। JEE Main পরীক্ষায় গণনাভিত্তিক সমস্যা, সম্ভাবনা তত্ত্ব (Probability) এবং দ্বিপদ সহগ (Binomial Coefficients)-এর মূল ভিত্তি হলো বিন্যাস ও সমবায়।</p>
+      <p><strong>শিক্ষণীয় উদ্দেশ্য:</strong> এই টিউটোরিয়ালটি সম্পন্ন করার পর আপনি সক্ষম হবেন:</p>
+      <ul>
+        <li>বহু-ধাপবিশিষ্ট এবং পরস্পর বিচ্ছিন্ন (mutually exclusive) কাজের ক্ষেত্রে গণনার মৌলিক নীতি (যোগের নীতি ও গুণের নীতি) প্রয়োগ করতে।</li>
+        <li>ক্রম-সাপেক্ষ সাজানো (বিন্যাস, \(P(n,r)\)) এবং ক্রম-নিরপেক্ষ বাছাই (সমবায়, \(C(n,r)\))-এর মধ্যে স্পষ্ট পার্থক্য নির্ণয় করতে।</li>
+        <li>বস্তুর পুনরাবৃত্তি, অভিন্ন (identical) বস্তুর বিন্যাস এবং বৃত্তাকার বিন্যাস সঠিকভাবে নির্ণয় করতে।</li>
+        <li>অঙ্ক গঠন, শব্দ গঠন, অভিধান ক্রম (dictionary rank), কমিটি গঠন এবং প্রাথমিক জ্যামিতি-সংক্রান্ত শর্তাধীন গণনার সমস্যা ধাপে ধাপে কেস বিশ্লেষণ, বান্ডিল পদ্ধতি, ফাঁকা স্থান (gap) পদ্ধতি এবং পরিপূরক গণনার মাধ্যমে সমাধান করতে।</li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- SECTION 1: CORE CONCEPTS -->
+  <h2>Section 1: Core Concepts &amp; Principles &nbsp;|&nbsp; অধ্যায় ১: মূল ধারণা ও নীতিসমূহ</h2>
+
+  <!-- CONCEPT 1: ENGLISH -->
+  <section class="card" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge badge-en">English — Concept 1</span>
+    <h3>1.1 Fundamental Principle of Counting (FPC)</h3>
+    <p>Every counting problem breaks down into smaller decisions. The Fundamental Principle of Counting tells us when to <strong>multiply</strong> and when to <strong>add</strong> the counts of those decisions.</p>
+
+    <h4>Multiplication Principle (Sequential / Independent Choices — "AND")</h4>
+    <p>If a task consists of \(k\) successive steps such that Step 1 can be performed in \(m_1\) ways, Step 2 in \(m_2\) ways (for each choice in Step 1), and so on up to Step \(k\) in \(m_k\) ways, then the entire task can be performed in:</p>
+    <div class="formula-box">
+      \[N = m_1 \times m_2 \times \cdots \times m_k\]
+    </div>
+    <p><strong>Key Assumption:</strong> Every choice at one step must leave the <em>number</em> of available options at the next step well-defined (even if the specific options change, as when repetition is disallowed). If the number of choices at Step 2 depends on which option was picked in Step 1, you must split into separate cases first.</p>
+
+    <h4>Addition Principle (Mutually Exclusive Cases — "OR")</h4>
+    <p>If a task can be completed by performing any one of \(k\) mutually exclusive (non-overlapping) alternatives, where Alternative 1 has \(m_1\) ways, Alternative 2 has \(m_2\) ways, and so on, then the total number of ways to complete the task is:</p>
+    <div class="formula-box">
+      \[N = m_1 + m_2 + \cdots + m_k\]
+    </div>
+    <p><strong>Key Assumption:</strong> The alternatives must be <em>mutually exclusive</em> (no single outcome belongs to two alternatives) and <em>exhaustive</em> (all valid outcomes are covered). If two alternatives overlap, adding them double-counts the overlap.</p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 640 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fundamental Principle of Counting diagram">
+        <rect x="10" y="10" width="620" height="190" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+        <text x="320" y="34" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">Route Counting: Multiplication ("AND") vs Addition ("OR")</text>
+
+        <!-- Nodes -->
+        <circle cx="80" cy="115" r="22" fill="#2563EB"/>
+        <text x="80" y="120" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">A</text>
+
+        <circle cx="310" cy="85" r="22" fill="#0D9488"/>
+        <text x="310" y="90" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">B</text>
+
+        <circle cx="550" cy="115" r="22" fill="#1E293B"/>
+        <text x="550" y="120" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">C</text>
+
+        <!-- A to B paths (3 paths) -->
+        <path d="M 102 105 Q 195 55 288 80" fill="none" stroke="#2563EB" stroke-width="2"/>
+        <line x1="102" y1="112" x2="288" y2="85" stroke="#2563EB" stroke-width="2"/>
+        <path d="M 102 120 Q 195 115 288 92" fill="none" stroke="#2563EB" stroke-width="2"/>
+        <text x="195" y="64" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E40AF">3 routes (A to B)</text>
+
+        <!-- B to C paths (2 paths) -->
+        <path d="M 332 80 Q 440 55 528 105" fill="none" stroke="#0D9488" stroke-width="2"/>
+        <line x1="332" y1="90" x2="528" y2="112" stroke="#0D9488" stroke-width="2"/>
+        <text x="435" y="64" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#0F766E">2 routes (B to C)</text>
+
+        <!-- Direct A to C path (2 paths) -->
+        <path d="M 100 128 Q 315 178 530 128" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4"/>
+        <text x="315" y="175" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#334155">1 direct route (A to C)</text>
+
+        <text x="320" y="194" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Total A to C = (3 × 2) via B + 1 direct = 7 ways</text>
+      </svg>
+      <p class="diagram-caption">Figure 1.1: Sequential steps multiply (3 × 2 = 6), while mutually exclusive alternatives add (6 + 1 = 7).</p>
+    </div>
+  </section>
+
+  <!-- CONCEPT 1: BENGALI -->
+  <section class="card card-bn" lang="bn" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="bengali" data-syllabus-items="1">
+    <span class="lang-badge badge-bn">বাংলা — ধারণা ১</span>
+    <h3>১.১ গণনার মৌলিক নীতি (Fundamental Principle of Counting)</h3>
+    <p>প্রতিটি গণনার সমস্যাকে ছোট ছোট সিদ্ধান্তে ভেঙে নেওয়া যায়। গণনার মৌলিক নীতি আমাদের শেখায় কখন সিদ্ধান্তের সংখ্যাগুলো <strong>গুণ</strong> করতে হবে এবং কখন <strong>যোগ</strong> করতে হবে।</p>
+
+    <h4>গুণের নীতি (পর্যায়ক্রমিক বা স্বাধীন পছন্দ — "এবং")</h4>
+    <p>যদি কোনো কাজ \(k\)টি ধারাবাহিক ধাপে সম্পন্ন হয়, যেখানে প্রথম ধাপটি \(m_1\) উপায়ে, প্রথম ধাপের প্রতিটি পছন্দের জন্য দ্বিতীয় ধাপটি \(m_2\) উপায়ে, এবং এভাবে \(k\)-তম ধাপটি \(m_k\) উপায়ে করা যায়, তবে সম্পূর্ণ কাজটি সম্পন্ন করার মোট উপায় সংখ্যা:</p>
+    <div class="formula-box">
+      \[N = m_1 \times m_2 \times \cdots \times m_k\]
+    </div>
+    <p><strong>মূল শর্ত:</strong> একটি ধাপের প্রতিটি পছন্দ যেন পরবর্তী ধাপের উপলব্ধ পছন্দের <em>সংখ্যা</em>-কে সুনির্দিষ্ট রাখে (পুনরাবৃত্তি অনুমোদিত না হলে নির্দিষ্ট বিকল্পগুলো পরিবর্তিত হতে পারে, কিন্তু বিকল্পের সংখ্যা নির্দিষ্ট থাকতে হবে)। যদি দ্বিতীয় ধাপের পছন্দের সংখ্যা প্রথম ধাপের নির্দিষ্ট পছন্দের ওপর নির্ভর করে, তবে প্রথমে আলাদা আলাদা কেস (case) করে নিতে হবে।</p>
+
+    <h4>যোগের নীতি (পরস্পর বিচ্ছিন্ন বিকল্প — "অথবা")</h4>
+    <p>যদি কোনো কাজ \(k\)টি পরস্পর বিচ্ছিন্ন (mutually exclusive, অর্থাৎ কোনো সাধারণ অংশ নেই) বিকল্পের যেকোনো একটির মাধ্যমে সম্পন্ন করা যায়—যেখানে প্রথম বিকল্পটি \(m_1\) উপায়ে, দ্বিতীয় বিকল্পটি \(m_2\) উপায়ে ইত্যাদি করা যায়—তবে কাজটি সম্পন্ন করার মোট উপায় সংখ্যা:</p>
+    <div class="formula-box">
+      \[N = m_1 + m_2 + \cdots + m_k\]
+    </div>
+    <p><strong>মূল শর্ত:</strong> বিকল্পগুলো অবশ্যই <em>পরস্পর বিচ্ছিন্ন</em> হতে হবে (কোনো একটি ফলাফল যেন দুটি বিকল্পের মধ্যেই না পড়ে) এবং <em>সম্পূর্ণ</em> (exhaustive) হতে হবে। দুটি বিকল্পের মধ্যে সাধারণ অংশ থাকলে সরাসরি যোগ করলে সেই অংশটি দুবার গণনা হয়ে যাবে।</p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 640 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="গণনার মৌলিক নীতির চিত্র">
+        <rect x="10" y="10" width="620" height="190" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+        <text x="320" y="34" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">পথ গণনা: গুণের নীতি ("এবং") বনাম যোগের নীতি ("অথবা")</text>
+
+        <circle cx="80" cy="115" r="22" fill="#2563EB"/>
+        <text x="80" y="120" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">A</text>
+
+        <circle cx="310" cy="85" r="22" fill="#0D9488"/>
+        <text x="310" y="90" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">B</text>
+
+        <circle cx="550" cy="115" r="22" fill="#1E293B"/>
+        <text x="550" y="120" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">C</text>
+
+        <path d="M 102 105 Q 195 55 288 80" fill="none" stroke="#2563EB" stroke-width="2"/>
+        <line x1="102" y1="112" x2="288" y2="85" stroke="#2563EB" stroke-width="2"/>
+        <path d="M 102 120 Q 195 115 288 92" fill="none" stroke="#2563EB" stroke-width="2"/>
+        <text x="195" y="64" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E40AF">৩টি পথ (A থেকে B)</text>
+
+        <path d="M 332 80 Q 440 55 528 105" fill="none" stroke="#0D9488" stroke-width="2"/>
+        <line x1="332" y1="90" x2="528" y2="112" stroke="#0D9488" stroke-width="2"/>
+        <text x="435" y="64" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#0F766E">২টি পথ (B থেকে C)</text>
+
+        <path d="M 100 128 Q 315 178 530 128" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4"/>
+        <text x="315" y="175" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#334155">১টি সরাসরি পথ (A থেকে C)</text>
+
+        <text x="320" y="194" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">মোট A থেকে C = (৩ × ২) B হয়ে + ১টি সরাসরি = ৭ উপায়</text>
+      </svg>
+      <p class="diagram-caption">চিত্র ১.১: ধারাবাহিক ধাপগুলো গুণ হয় (৩ × ২ = ৬), আর পরস্পর বিচ্ছিন্ন বিকল্পগুলো যোগ হয় (৬ + ১ = ৭)।</p>
+    </div>
+  </section>
+
+  <!-- CONCEPT 2: ENGLISH -->
+  <section class="card" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge badge-en">English — Concept 2</span>
+    <h3>1.2 Factorial Notation &amp; Permutations \(P(n,r)\)</h3>
+    <p>For any positive integer \(n\), the <strong>factorial</strong> of \(n\), denoted \(n!\), is the product of the first \(n\) positive integers:</p>
+    <div class="formula-box">
+      \[n! = n(n-1)(n-2)\cdots 3 \cdot 2 \cdot 1, \qquad 0! = 1\]
+    </div>
+    <p><strong>Why is \(0! = 1\)?</strong> By the recurrence \(n! = n \cdot (n-1)!\), setting \(n = 1\) gives \(1! = 1 \cdot 0!\), which forces \(0! = 1\). Combinatorially, there is exactly \(1\) way to arrange zero objects (the empty arrangement).</p>
+
+    <h4>Meaning of \(P(n,r)\) (or \(^nP_r\))</h4>
+    <p>A <strong>permutation</strong> is an ordered arrangement of objects. The symbol \(P(n,r)\) (also written \(^nP_r\)) denotes the number of ordered arrangements of \(r\) objects chosen from \(n\) <strong>distinct</strong> objects, <strong>without repetition</strong>, where \(0 \le r \le n\).</p>
+    <p>Using the Multiplication Principle across \(r\) positions: the 1st position has \(n\) choices, the 2nd has \(n-1\) choices, ..., and the \(r\)-th position has \(n - r + 1\) choices. Multiplying these gives:</p>
+    <div class="formula-box">
+      \[^nP_r = n(n-1)(n-2)\cdots(n-r+1) = \frac{n!}{(n-r)!} \qquad (0 \le r \le n)\]
+    </div>
+    <ul>
+      <li>When \(r = n\), all \(n\) distinct objects are arranged in a row: \(^nP_n = \frac{n!}{0!} = n!\).</li>
+      <li>When \(r = 0\), \(^nP_0 = \frac{n!}{n!} = 1\).</li>
+      <li><strong>Permutations with repetition allowed:</strong> If each of the \(r\) positions can be filled by any of the \(n\) distinct objects (repetition permitted), each position has \(n\) choices, giving \(n^r\) arrangements. Do not use \(^nP_r\) when repetition is allowed.</li>
+    </ul>
+  </section>
+
+  <!-- CONCEPT 2: BENGALI -->
+  <section class="card card-bn" lang="bn" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="bengali" data-syllabus-items="2">
+    <span class="lang-badge badge-bn">বাংলা — ধারণা ২</span>
+    <h3>১.২ ফ্যাক্টোরিয়াল চিহ্ন এবং বিন্যাস \(P(n,r)\)</h3>
+    <p>যেকোনো ধনাত্মক পূর্ণসংখ্যা \(n\)-এর জন্য \(n\)-এর <strong>ফ্যাক্টোরিয়াল</strong> (বা গৌণিক), যা \(n!\) দ্বারা সূচিত হয়, তা হলো প্রথম \(n\)টি ধনাত্মক পূর্ণসংখ্যার গুণফল:</p>
+    <div class="formula-box">
+      \[n! = n(n-1)(n-2)\cdots 3 \cdot 2 \cdot 1, \qquad 0! = 1\]
+    </div>
+    <p><strong>\(0! = 1\) কেন হয়?</strong> \(n! = n \cdot (n-1)!\) সম্পর্কটিতে \(n = 1\) বসালে \(1! = 1 \cdot 0!\) পাওয়া যায়, যা থেকে \(0! = 1\) নির্ধারিত হয়। বিন্যাসের দৃষ্টিতেও শূন্যটি বস্তু সাজানোর ঠিক \(1\)টিই উপায় আছে (ফাঁকা বিন্যাস)।</p>
+
+    <h4>\(P(n,r)\) (বা \(^nP_r\))-এর অর্থ</h4>
+    <p><strong>বিন্যাস (Permutation)</strong> হলো বস্তুর ক্রম-সাপেক্ষ (ordered) সাজানো। \(P(n,r)\) (যা \(^nP_r\) হিসেবেও লেখা হয়) বলতে \(n\)টি <strong>ভিন্ন</strong> বস্তু থেকে <strong>পুনরাবৃত্তি ছাড়া</strong> \(r\)টি বস্তু নিয়ে সাজানোর মোট উপায় সংখ্যাকে বোঝায়, যেখানে \(0 \le r \le n\)।</p>
+    <p>\(r\)টি স্থানে গুণের নীতি প্রয়োগ করলে: ১ম স্থানের জন্য \(n\)টি পছন্দ, ২য় স্থানের জন্য \(n-1\)টি পছন্দ, ..., এবং \(r\)-তম স্থানের জন্য \(n - r + 1\)টি পছন্দ থাকে। এগুলো গুণ করলে পাই:</p>
+    <div class="formula-box">
+      \[^nP_r = n(n-1)(n-2)\cdots(n-r+1) = \frac{n!}{(n-r)!} \qquad (0 \le r \le n)\]
+    </div>
+    <ul>
+      <li>যখন \(r = n\), তখন সব \(n\)টি ভিন্ন বস্তুকে এক সারিতে সাজানোর উপায়: \(^nP_n = \frac{n!}{0!} = n!\)।</li>
+      <li>যখন \(r = 0\), তখন \(^nP_0 = \frac{n!}{n!} = 1\)।</li>
+      <li><strong>পুনরাবৃত্তি অনুমোদিত হলে বিন্যাস:</strong> যদি \(r\)টি স্থানের প্রতিটিই \(n\)টি ভিন্ন বস্তুর যেকোনো একটি দ্বারা পূরণ করা যায় (পুনরাবৃত্তি অনুমোদিত), তবে প্রতিটি স্থানে \(n\)টি পছন্দ থাকে এবং মোট বিন্যাস হয় \(n^r\)। পুনরাবৃত্তি অনুমোদিত হলে \(^nP_r\) ব্যবহার করবেন না।</li>
+    </ul>
+  </section>
+
+  <!-- CONCEPT 3: ENGLISH -->
+  <section class="card" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge badge-en">English — Concept 3</span>
+    <h3>1.3 Combinations \(C(n,r)\), Properties &amp; Permutation vs Combination</h3>
+    <p>A <strong>combination</strong> is an unordered selection (subset) of objects. The symbol \(C(n,r)\), also written \(^nC_r\) or \(\binom{n}{r}\), denotes the number of ways to select \(r\) objects from \(n\) <strong>distinct</strong> objects, without repetition and <strong>without regard to order</strong> (\(0 \le r \le n\)).</p>
+
+    <h4>Derivation from \(^nP_r\)</h4>
+    <p>Every unordered selection of \(r\) distinct objects can be arranged among themselves in \(r!\) ways to produce \(r!\) distinct permutations. Therefore:</p>
+    <div class="formula-box">
+      \[^nP_r = r! \cdot ^nC_r \implies ^nC_r = \frac{^nP_r}{r!} = \frac{n!}{r!(n-r)!} \qquad (0 \le r \le n)\]
+    </div>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 640 185" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Permutation vs Combination comparison">
+        <rect x="10" y="10" width="620" height="165" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+        <text x="320" y="34" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">Selecting 2 Objects from {A, B, C}: Order Matters vs Order Ignored</text>
+
+        <!-- Left box: Combination -->
+        <rect x="30" y="50" width="270" height="105" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+        <text x="165" y="72" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E40AF">Combination: C(3,2) = 3</text>
+        <text x="165" y="96" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">{A, B}   |   {A, C}   |   {B, C}</text>
+        <text x="165" y="122" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">Order does NOT matter</text>
+        <text x="165" y="140" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">AB and BA are the same group</text>
+
+        <!-- Right box: Permutation -->
+        <rect x="340" y="50" width="270" height="105" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+        <text x="475" y="72" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F766E">Permutation: P(3,2) = 6</text>
+        <text x="475" y="96" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">AB, BA  |  AC, CA  |  BC, CB</text>
+        <text x="475" y="122" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">Order MATTERS</text>
+        <text x="475" y="140" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">Each pair gives 2! = 2 arrangements</text>
+      </svg>
+      <p class="diagram-caption">Figure 1.2: Combinations count subsets; Permutations count ordered lists (\(P(n,r) = r! \cdot C(n,r)\)).</p>
+    </div>
+
+    <h4>Essential Identities of \(^nC_r\)</h4>
+    <ul>
+      <li><strong>Symmetry (Complementary) Property:</strong> \(^nC_r = ^nC_{n-r}\). Selecting \(r\) objects to include is equivalent to selecting \(n-r\) objects to leave out.</li>
+      <li><strong>Equality Condition:</strong> If \(^nC_x = ^nC_y\), then either \(x = y\) or \(x + y = n\).</li>
+      <li><strong>Pascal's Identity:</strong> \(^nC_r + ^nC_{r-1} = ^{n+1}C_r\) (for \(1 \le r \le n\)). Combinatorially, to choose \(r\) items from \(n+1\) items, either include a fixed item (\(^nC_{r-1}\) ways) or exclude it (\(^nC_r\) ways).</li>
+      <li><strong>Boundary Values:</strong> \(^nC_0 = ^nC_n = 1\), and \(^nC_1 = ^nC_{n-1} = n\).</li>
+      <li><strong>Total Non-Empty Subsets:</strong> \(^nC_1 + ^nC_2 + \cdots + ^nC_n = 2^n - 1\) (each of the \(n\) objects can be either chosen or not chosen, minus the empty choice).</li>
+    </ul>
+  </section>
+
+  <!-- CONCEPT 3: BENGALI -->
+  <section class="card card-bn" lang="bn" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="bengali" data-syllabus-items="2">
+    <span class="lang-badge badge-bn">বাংলা — ধারণা ৩</span>
+    <h3>১.৩ সমবায় \(C(n,r)\), ধর্মাবলী এবং বিন্যাস ও সমবায়ের পার্থক্য</h3>
+    <p><strong>সমবায় (Combination)</strong> হলো বস্তুর ক্রম-নিরপেক্ষ নির্বাচন বা বাছাই (subset)। \(C(n,r)\) (যা \(^nC_r\) বা \(\binom{n}{r}\) হিসেবেও লেখা হয়) বলতে \(n\)টি <strong>ভিন্ন</strong> বস্তু থেকে পুনরাবৃত্তি ছাড়া এবং <strong>ক্রম বিবেচনা না করে</strong> \(r\)টি বস্তু বাছাই করার মোট উপায় সংখ্যাকে বোঝায় (\(0 \le r \le n\))।</p>
+
+    <h4>\(^nP_r\) থেকে সূত্রের প্রতিপাদন</h4>
+    <p>\(r\)টি ভিন্ন বস্তুর প্রতিটি ক্রম-নিরপেক্ষ নির্বাচনকে নিজেদের মধ্যে \(r!\) উপায়ে সাজিয়ে \(r!\)টি ভিন্ন বিন্যাস পাওয়া যায়। সুতরাং:</p>
+    <div class="formula-box">
+      \[^nP_r = r! \cdot ^nC_r \implies ^nC_r = \frac{^nP_r}{r!} = \frac{n!}{r!(n-r)!} \qquad (0 \le r \le n)\]
+    </div>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 640 185" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="বিন্যাস বনাম সমবায়ের তুলনা">
+        <rect x="10" y="10" width="620" height="165" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+        <text x="320" y="34" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">{A, B, C} থেকে ২টি বস্তু নির্বাচন: ক্রম গুরুত্বপূর্ণ বনাম ক্রম-নিরপেক্ষ</text>
+
+        <rect x="30" y="50" width="270" height="105" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+        <text x="165" y="72" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E40AF">সমবায়: C(3,2) = 3</text>
+        <text x="165" y="96" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">{A, B}   |   {A, C}   |   {B, C}</text>
+        <text x="165" y="122" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">ক্রম গুরুত্বপূর্ণ নয়</text>
+        <text x="165" y="140" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">AB এবং BA একই দল</text>
+
+        <rect x="340" y="50" width="270" height="105" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+        <text x="475" y="72" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F766E">বিন্যাস: P(3,2) = 6</text>
+        <text x="475" y="96" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">AB, BA  |  AC, CA  |  BC, CB</text>
+        <text x="475" y="122" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">ক্রম গুরুত্বপূর্ণ</text>
+        <text x="475" y="140" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">প্রতিটি জোড়া ২! = ২টি বিন্যাস দেয়</text>
+      </svg>
+      <p class="diagram-caption">চিত্র ১.২: সমবায় উপসেট গণনা করে; বিন্যাস ক্রম-সাপেক্ষ তালিকা গণনা করে (\(P(n,r) = r! \cdot C(n,r)\))।</p>
+    </div>
+
+    <h4>\(^nC_r\)-এর গুরুত্বপূর্ণ অভেদসমূহ</h4>
+    <ul>
+      <li><strong>প্রতিসাম্য (পরিপূরক) ধর্ম:</strong> \(^nC_r = ^nC_{n-r}\)। \(r\)টি বস্তু নির্বাচন করা মানেই বাকি \(n-r\)টি বস্তু বাদ দেওয়ার জন্য নির্বাচন করা।</li>
+      <li><strong>সমতার শর্ত:</strong> যদি \(^nC_x = ^nC_y\) হয়, তবে হয় \(x = y\) অথবা \(x + y = n\)।</li>
+      <li><strong>প্যাসকেলের অভেদ:</strong> \(^nC_r + ^nC_{r-1} = ^{n+1}C_r\) (যেখানে \(1 \le r \le n\))। যুক্তি: \(n+1\)টি বস্তু থেকে \(r\)টি বস্তু বাছাই করতে হলে একটি নির্দিষ্ট বস্তুকে অন্তর্ভুক্ত করতে হবে (\(^nC_{r-1}\) উপায়) অথবা বাদ দিতে হবে (\(^nC_r\) উপায়)।</li>
+      <li><strong>প্রান্তিক মান:</strong> \(^nC_0 = ^nC_n = 1\), এবং \(^nC_1 = ^nC_{n-1} = n\)।</li>
+      <li><strong>মোট অ-শূন্য উপসেট সংখ্যা:</strong> \(^nC_1 + ^nC_2 + \cdots + ^nC_n = 2^n - 1\) (প্রতিটি বস্তু নেওয়ার বা না-নেওয়ার ২টি করে উপায়, বিয়োগ শূন্য বাছাই)।</li>
+    </ul>
+  </section>
+
+  <!-- CONCEPT 4: ENGLISH -->
+  <section class="card" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="2,3">
+    <span class="lang-badge badge-en">English — Concept 4</span>
+    <h3>1.4 Permutations of Identical Objects &amp; Circular Permutations</h3>
+
+    <h4>Permutations of Multisets (Objects Not All Distinct)</h4>
+    <p>Suppose there are \(n\) objects of which \(p\) are alike of one kind, \(q\) are alike of a second kind, \(r\) are alike of a third kind, and the remaining \(n - (p + q + r)\) are all distinct. In any arrangement, swapping the \(p\) identical objects among themselves does not create a new arrangement, so we divide \(n!\) by \(p!\), \(q!\), and \(r!\):</p>
+    <div class="formula-box">
+      \[N = \frac{n!}{p!\,q!\,r!}\]
+    </div>
+    <p><strong>Crucial Caution:</strong> When you need to <em>select</em> \(r\) objects from a multiset (such as forming \(4\)-letter words from `EXAMINATION`), you cannot directly apply \(^nC_r\) or \(\frac{n!}{p!q!}\). Instead, break into cases by frequency pattern (e.g., all \(4\) distinct; \(2\) alike and \(2\) distinct; \(2\) alike and \(2\) alike), select the letters for each pattern, and then multiply by the arrangement factor.</p>
+
+    <h4>Circular Permutations</h4>
+    <p>In a linear arrangement, shifting every object one step to the right produces a new row because there is a "first" and "last" seat. Around a circular table with no marked seats, only <em>relative</em> positions matter. Fixing one object to break rotational symmetry leaves \(n - 1\) objects to arrange in the remaining \(n - 1\) seats:</p>
+    <div class="formula-box">
+      \[\text{Circular arrangements of } n \text{ distinct objects} = (n - 1)! \qquad (n \ge 1)\]
+    </div>
+    <p><em>Wait—let us express that cleanly without prose in math:</em> For \(n \ge 1\) distinct objects around a circle, the number of distinct circular arrangements (where clockwise and anticlockwise orientations are treated as distinct, such as people around a table) is \((n - 1)!\).</p>
+    <p><strong>Necklace / Garland Case:</strong> If a circular arrangement can be flipped over in 3D space (so clockwise and anticlockwise orientations look identical, as with beads on a necklace), divide by \(2\) for \(n \ge 3\):</p>
+    <div class="formula-box">
+      \[\frac{(n - 1)!}{2} \qquad (n \ge 3)\]
+    </div>
+  </section>
+
+  <!-- CONCEPT 4: BENGALI -->
+  <section class="card card-bn" lang="bn" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="bengali" data-syllabus-items="2,3">
+    <span class="lang-badge badge-bn">বাংলা — ধারণা ৪</span>
+    <h3>১.৪ অভিন্ন বস্তুর বিন্যাস ও বৃত্তাকার বিন্যাস</h3>
+
+    <h4>অভিন্ন বস্তুর (Multiset) বিন্যাস</h4>
+    <p>ধরা যাক মোট \(n\)টি বস্তু আছে, যার মধ্যে \(p\)টি প্রথম প্রকারের অভিন্ন, \(q\)টি দ্বিতীয় প্রকারের অভিন্ন, \(r\)টি তৃতীয় প্রকারের অভিন্ন এবং অবশিষ্ট \(n - (p + q + r)\)টি বস্তু সম্পূর্ণ ভিন্ন। যেকোনো বিন্যাসে \(p\)টি অভিন্ন বস্তুকে নিজেদের মধ্যে অদলবদল করলে কোনো নতুন বিন্যাস তৈরি হয় না; তাই \(n!\)-কে \(p!\), \(q!\) এবং \(r!\) দিয়ে ভাগ করতে হয়:</p>
+    <div class="formula-box">
+      \[N = \frac{n!}{p!\,q!\,r!}\]
+    </div>
+    <p><strong>গুরুত্বপূর্ণ সতর্কতা:</strong> যখন কোনো অভিন্ন বস্তুযুক্ত সমষ্টি থেকে \(r\)টি বস্তু <em>বাছাই করে</em> সাজাতে হয় (যেমন `EXAMINATION` শব্দের অক্ষর থেকে \(4\)-অক্ষরের শব্দ গঠন), তখন সরাসরি \(^nC_r\) বা \(\frac{n!}{p!q!}\) ব্যবহার করা যায় না। বরং পুনরাবৃত্তির ধরন অনুযায়ী আলাদা কেস তৈরি করতে হয় (যেমন: সব \(4\)টি ভিন্ন; \(2\)টি এক ও \(2\)টি ভিন্ন; \(2\)টি এক ও বাকি \(2\)টি এক), প্রতিটি কেসের জন্য অক্ষর বাছাই করে তারপর বিন্যাস সংখ্যা দিয়ে গুণ করতে হয়।</p>
+
+    <h4>বৃত্তাকার বিন্যাস (Circular Permutations)</h4>
+    <p>রৈখিক বিন্যাসে প্রতিটি বস্তুকে এক ঘর ডানে সরালে একটি নতুন সারি পাওয়া যায়, কারণ সেখানে "প্রথম" ও "শেষ" স্থান আছে। কিন্তু চিহ্নবিহীন একটি গোল টেবিলের চারপাশে কেবল <em>আপেক্ষিক</em> অবস্থানই গুরুত্বপূর্ণ। ঘূর্ণন প্রতিসাম্য (rotational symmetry) ভাঙার জন্য একটি বস্তুকে স্থির রাখলে বাকি \(n - 1\)টি বস্তুকে অবশিষ্ট \(n - 1\)টি আসনে সাজানো যায়। সুতরাং, \(n \ge 1\)টি ভিন্ন বস্তুর বৃত্তাকার বিন্যাস সংখ্যা (যেখানে ঘড়ির কাঁটার দিক ও বিপরীত দিক ভিন্ন বলে গণ্য হয়, যেমন মানুষের আসন):</p>
+    <div class="formula-box">
+      \[(n - 1)! \qquad (n \ge 1)\]
+    </div>
+    <p><strong>মালা বা নেকলেসের ক্ষেত্র:</strong> যদি বৃত্তাকার বিন্যাসটিকে উল্টে দেওয়া যায় (ফলে ঘড়ির কাঁটার দিক ও বিপরীত দিক একই দেখায়, যেমন পুঁতির মালা), তবে \(n \ge 3\)-এর জন্য \(2\) দিয়ে ভাগ করতে হয়:</p>
+    <div class="formula-box">
+      \[\frac{(n - 1)!}{2} \qquad (n \ge 3)\]
+    </div>
+  </section>
+
+  <!-- CONCEPT 5: ENGLISH -->
+  <section class="card" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-badge badge-en">English — Concept 5</span>
+    <h3>1.5 Constrained Arrangements &amp; Number Formation</h3>
+    <p>Most JEE Main problems attach conditions to arrangements. Three core techniques handle almost all adjacency and digit constraints:</p>
+    <ol>
+      <li><strong>Bundle (Tie) Method — "Always Together":</strong> When \(k\) specific items must stay together, tie them into \(1\) single block. Arrange the remaining \((n - k)\) items plus this \(1\) block (total \(n - k + 1\) units), then multiply by the internal arrangements of the \(k\) items inside the bundle (\(k!\), or fewer if some are identical).</li>
+      <li><strong>Gap Method — "No Two Together":</strong> When \(k\) items must never be adjacent to one another, first arrange the other \(m\) items in \(m!\) ways. This creates \(m + 1\) gaps (including the two ends). Choose \(k\) gaps for the restricted items in \(^{m+1}C_k\) ways and arrange them in \(k!\) ways (giving \(^{m+1}P_k\) if they are distinct; \(^{m+1}C_k\) if they are identical).</li>
+      <li><strong>Complementary Counting — "Not All Together" or "At Least One":</strong> Count the total unrestricted arrangements and subtract the forbidden arrangements. <em>Warning:</em> "No two together" is NOT the complement of "all together" when \(k \ge 3\)! For \(k = 3\), arrangements where 2 are together and 1 is separate belong to neither "all 3 together" nor "no 2 together". Use the Gap Method for "no two together".</li>
+    </ol>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 640 165" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gap method illustration">
+        <rect x="10" y="10" width="620" height="145" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+        <text x="320" y="34" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">Gap Method: 4 Consonants (C) Create 5 Gaps for Vowels (V)</text>
+
+        <!-- Gaps and Consonants -->
+        <rect x="55" y="65" width="38" height="38" rx="4" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <text x="74" y="89" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F766E">G1</text>
+
+        <circle cx="130" cy="84" r="20" fill="#2563EB"/>
+        <text x="130" y="89" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">C1</text>
+
+        <rect x="167" y="65" width="38" height="38" rx="4" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <text x="186" y="89" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F766E">G2</text>
+
+        <circle cx="242" cy="84" r="20" fill="#2563EB"/>
+        <text x="242" y="89" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">C2</text>
+
+        <rect x="279" y="65" width="38" height="38" rx="4" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <text x="298" y="89" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F766E">G3</text>
+
+        <circle cx="354" cy="84" r="20" fill="#2563EB"/>
+        <text x="354" y="89" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">C3</text>
+
+        <rect x="391" y="65" width="38" height="38" rx="4" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <text x="410" y="89" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F766E">G4</text>
+
+        <circle cx="466" cy="84" r="20" fill="#2563EB"/>
+        <text x="466" y="89" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">C4</text>
+
+        <rect x="503" y="65" width="38" height="38" rx="4" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <text x="522" y="89" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F766E">G5</text>
+
+        <text x="320" y="134" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#334155">Place 3 distinct vowels into 3 of the 5 gaps: P(5, 3) = 60 ways</text>
+      </svg>
+      <p class="diagram-caption">Figure 1.3: The Gap Method guarantees no two restricted items are adjacent.</p>
+    </div>
+
+    <h4>Number Formation Rules</h4>
+    <ul>
+      <li><strong>Leading Zero Rule:</strong> An \(n\)-digit number cannot start with \(0\). Always fill the leading (most significant) digit first—or if there is a units-digit constraint (even/odd/divisible by \(5\)) and \(0\) is available, split into cases: Case 1 where units digit is \(0\), and Case 2 where units digit is non-zero.</li>
+      <li><strong>Sum of All Permuted Numbers:</strong> If \(n\) non-zero distinct digits \(d_1, d_2, \dots, d_n\) form all \(n!\) numbers without repetition, each digit appears in each place value \((n-1)!\) times. Thus the sum of all numbers is \((n-1)! \times (d_1 + d_2 + \cdots + d_n) \times \underbrace{11\cdots 1}_{n \text{ ones}}\).</li>
+    </ul>
+  </section>
+
+  <!-- CONCEPT 5: BENGALI -->
+  <section class="card card-bn" lang="bn" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="bengali" data-syllabus-items="3">
+    <span class="lang-badge badge-bn">বাংলা — ধারণা ৫</span>
+    <h3>১.৫ শর্তাধীন বিন্যাস ও সংখ্যা গঠন</h3>
+    <p>JEE Main-এর অধিকাংশ বিন্যাস সমস্যায় কিছু শর্ত যুক্ত থাকে। পাশাপাশি থাকা এবং অঙ্ক গঠনের প্রায় সব সমস্যাই তিনটি মূল কৌশলে সমাধান করা যায়:</p>
+    <ol>
+      <li><strong>বান্ডিল (বাঁধন) পদ্ধতি — "সবসময় একসাথে":</strong> যখন \(k\)টি নির্দিষ্ট বস্তুকে সবসময় একসাথে রাখতে হয়, তখন তাদেরকে \(1\)টি একক ব্লক হিসেবে বেঁধে ফেলুন। বাকি \((n - k)\)টি বস্তু এবং এই \(1\)টি ব্লককে (মোট \(n - k + 1\)টি একক) সাজান, তারপর বান্ডিলের ভেতরের \(k\)টি বস্তুর নিজেদের মধ্যে সাজানোর সংখ্যা (\(k!\), বা অভিন্ন বস্তু থাকলে ভাগসহ) দিয়ে গুণ করুন।</li>
+      <li><strong>ফাঁকা স্থান (Gap) পদ্ধতি — "কোনো দুটি পাশাপাশি নয়":</strong> যখন \(k\)টি বস্তু একে অপরের পাশে বসতে পারবে না, তখন প্রথমে বাকি \(m\)টি বস্তুকে \(m!\) উপায়ে সাজান। এতে (দুই প্রান্তসহ) \(m + 1\)টি ফাঁকা স্থান তৈরি হবে। এই \(m + 1\)টি স্থানের মধ্যে \(k\)টি স্থান বেছে নিয়ে বস্তুগুলো বসাতে হবে—ভিন্ন বস্তু হলে \(^{m+1}P_k\) উপায়ে, আর অভিন্ন বস্তু হলে \(^{m+1}C_k\) উপায়ে।</li>
+      <li><strong>পরিপূরক গণনা — "সবগুলো একসাথে নয়" বা "অন্তত একটি":</strong> মোট শর্তহীন বিন্যাস থেকে নিষিদ্ধ বিন্যাস বিয়োগ করুন। <em>সতর্কতা:</em> \(k \ge 3\) হলে "কোনো দুটি পাশাপাশি নয়" এবং "সবগুলো একসাথে নয়" এক জিনিস নয়! যেমন \(k = 3\) হলে, ২টি একসাথে এবং ১টি আলাদা থাকার বিন্যাসগুলো "সব ৩টি একসাথে" বা "কোনো ২টি পাশাপাশি নয়"—কোনোটিতেই পড়ে না।</li>
+    </ol>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 640 165" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ফাঁকা স্থান পদ্ধতির চিত্র">
+        <rect x="10" y="10" width="620" height="145" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+        <text x="320" y="34" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">ফাঁকা স্থান পদ্ধতি: ৪টি ব্যঞ্জনবর্ণ (C) স্বরবর্ণের (V) জন্য ৫টি ফাঁকা স্থান তৈরি করে</text>
+
+        <rect x="55" y="65" width="38" height="38" rx="4" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <text x="74" y="89" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F766E">G1</text>
+
+        <circle cx="130" cy="84" r="20" fill="#2563EB"/>
+        <text x="130" y="89" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">C1</text>
+
+        <rect x="167" y="65" width="38" height="38" rx="4" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <text x="186" y="89" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F766E">G2</text>
+
+        <circle cx="242" cy="84" r="20" fill="#2563EB"/>
+        <text x="242" y="89" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">C2</text>
+
+        <rect x="279" y="65" width="38" height="38" rx="4" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <text x="298" y="89" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F766E">G3</text>
+
+        <circle cx="354" cy="84" r="20" fill="#2563EB"/>
+        <text x="354" y="89" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">C3</text>
+
+        <rect x="391" y="65" width="38" height="38" rx="4" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <text x="410" y="89" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F766E">G4</text>
+
+        <circle cx="466" cy="84" r="20" fill="#2563EB"/>
+        <text x="466" y="89" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">C4</text>
+
+        <rect x="503" y="65" width="38" height="38" rx="4" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <text x="522" y="89" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F766E">G5</text>
+
+        <text x="320" y="134" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#334155">৫টি ফাঁকা স্থানের মধ্যে ৩টিতে ৩টি ভিন্ন স্বরবর্ণ বসানোর উপায়: P(5, 3) = ৬০</text>
+      </svg>
+      <p class="diagram-caption">চিত্র ১.৩: ফাঁকা স্থান পদ্ধতি নিশ্চিত করে যে কোনো দুটি শর্তাধীন বস্তু পাশাপাশি থাকবে না।</p>
+    </div>
+
+    <h4>সংখ্যা গঠনের নিয়ম</h4>
+    <ul>
+      <li><strong>প্রথম স্থানে শূন্য বর্জন:</strong> একটি \(n\)-অঙ্কের সংখ্যার প্রথম স্থানে \(0\) থাকতে পারে না। তাই প্রথমেই প্রথম স্থানটি পূরণ করুন—অথবা যদি এককের স্থানে শর্ত (জোড়/বিজোড়/\(5\) দ্বারা বিভাজ্য) থাকে এবং \(0\) অঙ্কটি তালিকায় থাকে, তবে দুটি কেসে ভাগ করুন: কেস ১ যেখানে এককের অঙ্ক \(0\), এবং কেস ২ যেখানে এককের অঙ্ক অ-শূন্য।</li>
+      <li><strong>সকল সংখ্যার যোগফল:</strong> \(n\)টি অ-শূন্য ভিন্ন অঙ্ক \(d_1, d_2, \dots, d_n\) দ্বারা পুনরাবৃত্তি ছাড়া গঠিত \(n!\)টি সংখ্যার প্রতিটিতে প্রতিটি অঙ্ক প্রতিটি স্থানীয় মানে \((n-1)!\) বার করে আসে। সুতরাং সব সংখ্যার যোগফল = \((n-1)! \times (d_1 + d_2 + \cdots + d_n) \times \underbrace{11\cdots 1}_{n}\)-এর \(n\)-অঙ্কের একক।</li>
+    </ul>
+  </section>
+
+  <!-- CONCEPT 6: ENGLISH -->
+  <section class="card" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-badge badge-en">English — Concept 6</span>
+    <h3>1.6 Dictionary Rank, Constrained Selections &amp; Elementary Geometry</h3>
+    <ul>
+      <li><strong>Dictionary (Lexicographical) Rank of a Word:</strong> Sort the letters of the word alphabetically. Count how many permutations start with letters alphabetically smaller than the target word's 1st letter; then fix the 1st letter and repeat for the 2nd letter, and so on. Finally, add \(1\) for the target word itself. (If letters repeat, divide each block count by the factorials of the remaining repeated letters.)</li>
+      <li><strong>Committee / Team Selection ("At Least" / "At Most"):</strong> Break the selection into mutually exclusive composition cases (using \(^nC_r\) for each subgroup and multiplying within a case, then adding across cases), or subtract the complementary forbidden cases from the unrestricted total.</li>
+      <li><strong>Elementary Geometry Counting:</strong>
+        <ul>
+          <li><strong>Straight Lines:</strong> From \(n\) points in a plane where \(m\) are collinear (and no other \(3\) are collinear), a line is determined by \(2\) points, but all \(\binom{m}{2}\) pairs on the collinear set yield the same \(1\) line:
+            \[L = ^nC_2 - ^mC_2 + 1\]
+          </li>
+          <li><strong>Triangles:</strong> Three non-collinear points determine a triangle:
+            \[T = ^nC_3 - ^mC_3\]
+          </li>
+          <li><strong>Diagonals of a Convex \(n\)-gon:</strong> Out of \(^nC_2\) pairs of vertices, \(n\) pairs form the sides of the polygon, so the number of diagonals is:
+            \[D = ^nC_2 - n = \frac{n(n-3)}{2} \qquad (n \ge 3)\]
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <!-- CONCEPT 6: BENGALI -->
+  <section class="card card-bn" lang="bn" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="bengali" data-syllabus-items="3">
+    <span class="lang-badge badge-bn">বাংলা — ধারণা ৬</span>
+    <h3>১.৬ অভিধান ক্রম (Dictionary Rank), শর্তাধীন বাছাই ও প্রাথমিক জ্যামিতি</h3>
+    <ul>
+      <li><strong>শব্দের অভিধান ক্রম:</strong> শব্দটির অক্ষরগুলোকে বর্ণানুক্রমে সাজান। প্রদত্ত শব্দের প্রথম অক্ষরের চেয়ে বর্ণানুক্রমে ছোট অক্ষর দিয়ে শুরু হওয়া মোট বিন্যাস সংখ্যা গণনা করুন; এরপর প্রথম অক্ষরটি স্থির রেখে দ্বিতীয় অক্ষরের জন্য একই প্রক্রিয়া পুনরাবৃত্তি করুন। সবশেষে প্রদত্ত শব্দটির নিজের অবস্থানের জন্য \(1\) যোগ করুন। (অক্ষরের পুনরাবৃত্তি থাকলে প্রতিটি ধাপে অবশিষ্ট অভিন্ন অক্ষরের ফ্যাক্টোরিয়াল দিয়ে ভাগ করতে হবে।)</li>
+      <li><strong>কমিটি বা দল নির্বাচন ("অন্তত" / "সর্বোচ্চ"):</strong> বাছাইটিকে পরস্পর বিচ্ছিন্ন কেসে ভাগ করুন (প্রতিটি উপদলের জন্য \(^nC_r\) ব্যবহার করে একটি কেসের ভেতরে গুণ করুন, এবং সব কেস যোগ করুন), অথবা মোট শর্তহীন বাছাই থেকে নিষিদ্ধ কেসগুলো বিয়োগ করুন।</li>
+      <li><strong>প্রাথমিক জ্যামিতিতে গণনা:</strong>
+        <ul>
+          <li><strong>সরলরেখা সংখ্যা:</strong> একটি সমতলে \(n\)টি বিন্দু থাকলে, যার মধ্যে \(m\)টি বিন্দু সমরেখ (এবং অন্য কোনো \(3\)টি বিন্দু সমরেখ নয়), প্রতিটি \(2\)টি বিন্দু একটি সরলরেখা গঠন করে, কিন্তু সমরেখ বিন্দুগুলোর \(\binom{m}{2}\)টি জোড়া কেবল \(1\)টিই সরলরেখা দেয়:
+            \[L = ^nC_2 - ^mC_2 + 1\]
+          </li>
+          <li><strong>ত্রিভুজ সংখ্যা:</strong> তিনটি অসমরেখ বিন্দু একটি ত্রিভুজ গঠন করে:
+            \[T = ^nC_3 - ^mC_3\]
+          </li>
+          <li><strong>উত্তল \(n\)-ভুজের কর্ণ সংখ্যা:</strong> শীর্ষবিন্দুগুলোর মোট \(^nC_2\)টি জোড়ার মধ্যে \(n\)টি জোড়া বহুভুজের বাহু গঠন করে, তাই কর্ণ সংখ্যা:
+            \[D = ^nC_2 - n = \frac{n(n-3)}{2} \qquad (n \ge 3)\]
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <!-- SECTION 2: WORKED EXAMPLES -->
+  <h2>Worked Examples &nbsp;|&nbsp; সমাধানসহ উদাহরণ</h2>
+
+  <!-- EXAMPLE 1: ENGLISH -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="english">
+    <span class="lang-badge badge-en">English — Worked Example 1</span>
+    <h3>Applying the Addition and Multiplication Principles to Route Counting</h3>
+    <p><strong>Problem:</strong> A student travels from City \(X\) to City \(Z\) via City \(Y\). There are \(4\) distinct bus routes from \(X\) to \(Y\) and \(3\) distinct train routes from \(Y\) to \(Z\). In addition, there are \(2\) direct flights from \(X\) to \(Z\). Find: (a) the total number of ways to travel from \(X\) to \(Z\), and (b) the number of ways to make a round trip \(X \to Z \to X\) via \(Y\) both ways without taking the exact same bus or train on the return journey.</p>
+    <p><strong>Solution:</strong></p>
+    <ul>
+      <li><strong>(a) One-way trip \(X \to Z\):</strong>
+        <ul>
+          <li>Via \(Y\): Choose a bus from \(X\) to \(Y\) (\(4\) ways) <strong>and</strong> a train from \(Y\) to \(Z\) (\(3\) ways). By the Multiplication Principle, this gives \(4 \times 3 = 12\) ways.</li>
+          <li>Direct flight: \(2\) ways.</li>
+          <li>Since traveling via \(Y\) and taking a direct flight are mutually exclusive, by the Addition Principle, total ways = \(12 + 2 = 14\).</li>
+        </ul>
+      </li>
+      <li><strong>(b) Round trip via \(Y\) without reusing the same routes:</strong>
+        <ul>
+          <li>Outbound \(X \to Y \to Z\): \(4 \times 3 = 12\) ways.</li>
+          <li>Return \(Z \to Y \to X\): Avoiding the outbound train leaves \(3 - 1 = 2\) train choices; avoiding the outbound bus leaves \(4 - 1 = 3\) bus choices. Thus return ways = \(2 \times 3 = 6\).</li>
+          <li>Total round trips = \(12 \times 6 = 72\) ways.</li>
+        </ul>
+      </li>
+    </ul>
+  </article>
+
+  <!-- EXAMPLE 1: BENGALI -->
+  <article class="example-card card-bn" lang="bn" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="bengali">
+    <span class="lang-badge badge-bn">বাংলা — উদাহরণ ১</span>
+    <h3>পথ গণনায় যোগ ও গুণের নীতির প্রয়োগ</h3>
+    <p><strong>সমস্যা:</strong> একজন শিক্ষার্থী \(X\) শহর থেকে \(Y\) শহর হয়ে \(Z\) শহরে ভ্রমণ করে। \(X\) থেকে \(Y\)-তে যাওয়ার \(4\)টি ভিন্ন বাস রুট এবং \(Y\) থেকে \(Z\)-এ যাওয়ার \(3\)টি ভিন্ন ট্রেন রুট আছে। এছাড়া \(X\) থেকে \(Z\)-এ যাওয়ার \(2\)টি সরাসরি বিমান আছে। নির্ণয় করো: (ক) \(X\) থেকে \(Z\)-এ যাওয়ার মোট উপায় সংখ্যা, এবং (খ) উভয় দিকে \(Y\) হয়ে \(X \to Z \to X\) রাউন্ড ট্রিপ করার মোট উপায় সংখ্যা, যেখানে ফেরার পথে আগের ব্যবহৃত বাস বা ট্রেন রুট ব্যবহার করা যাবে না।</p>
+    <p><strong>সমাধান:</strong></p>
+    <ul>
+      <li><strong>(ক) \(X \to Z\) একমুখী যাত্রা:</strong>
+        <ul>
+          <li>\(Y\) হয়ে: \(X\) থেকে \(Y\) বাস নির্বাচন (\(4\) উপায়) <strong>এবং</strong> \(Y\) থেকে \(Z\) ট্রেন নির্বাচন (\(3\) উপায়)। গুণের নীতি অনুযায়ী, উপায় = \(4 \times 3 = 12\)।</li>
+          <li>সরাসরি বিমান: \(2\) উপায়।</li>
+          <li>যেহেতু \(Y\) হয়ে যাওয়া এবং সরাসরি বিমানে যাওয়া পরস্পর বিচ্ছিন্ন, তাই যোগের নীতি অনুযায়ী মোট উপায় = \(12 + 2 = 14\)।</li>
+        </ul>
+      </li>
+      <li><strong>(খ) একই রুট পুনরায় ব্যবহার না করে \(Y\) হয়ে রাউন্ড ট্রিপ:</strong>
+        <ul>
+          <li>যাওয়া \(X \to Y \to Z\): \(4 \times 3 = 12\) উপায়।</li>
+          <li>ফেরা \(Z \to Y \to X\): যাওয়ার ট্রেনটি বাদ দিলে \(3 - 1 = 2\)টি ট্রেনের পছন্দ থাকে; যাওয়ার বাসটি বাদ দিলে \(4 - 1 = 3\)টি বাসের পছন্দ থাকে। সুতরাং ফেরার উপায় = \(2 \times 3 = 6\)।</li>
+          <li>মোট রাউন্ড ট্রিপ = \(12 \times 6 = 72\) উপায়।</li>
+        </ul>
+      </li>
+    </ul>
+  </article>
+
+  <!-- EXAMPLE 2: ENGLISH -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="english">
+    <span class="lang-badge badge-en">English — Worked Example 2</span>
+    <h3>Solving Equations Involving \(P(n,r)\) and \(C(n,r)\)</h3>
+    <p><strong>Problem:</strong> Find the positive integers \(n\) and \(r\) (with \(1 \le r \le n\)) such that \(^nP_r = 720\) and \(^nC_r = 120\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>Using the fundamental relation \(^nP_r = r! \cdot ^nC_r\):</p>
+    \[r! = \frac{^nP_r}{^nC_r} = \frac{720}{120} = 6 \implies r = 3\]
+    <p>Substituting \(r = 3\) into \(^nC_r = 120\):</p>
+    \[\frac{n(n-1)(n-2)}{3!} = 120 \implies n(n-1)(n-2) = 720\]
+    <p>Factoring \(720\) as a product of three consecutive integers gives \(720 = 10 \times 9 \times 8\). Since \(n(n-1)(n-2)\) is strictly increasing for \(n \ge 3\), the unique solution is \(n = 10\) and \(r = 3\).</p>
+  </article>
+
+  <!-- EXAMPLE 2: BENGALI -->
+  <article class="example-card card-bn" lang="bn" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="bengali">
+    <span class="lang-badge badge-bn">বাংলা — উদাহরণ ২</span>
+    <h3>\(P(n,r)\) এবং \(C(n,r)\) যুক্ত সমীকরণ সমাধান</h3>
+    <p><strong>সমস্যা:</strong> এমন ধনাত্মক পূর্ণসংখ্যা \(n\) এবং \(r\) (\(1 \le r \le n\)) নির্ণয় করো যাতে \(^nP_r = 720\) এবং \(^nC_r = 120\) হয়।</p>
+    <p><strong>সমাধান:</strong></p>
+    <p>মূল সম্পর্ক \(^nP_r = r! \cdot ^nC_r\) ব্যবহার করে পাই:</p>
+    \[r! = \frac{^nP_r}{^nC_r} = \frac{720}{120} = 6 \implies r = 3\]
+    <p>\(^nC_r = 120\) সমীকরণে \(r = 3\) বসিয়ে পাই:</p>
+    \[\frac{n(n-1)(n-2)}{3!} = 120 \implies n(n-1)(n-2) = 720\]
+    <p>\(720\)-কে তিনটি ক্রমিক পূর্ণসংখ্যার গুণফল হিসেবে লিখলে পাই \(720 = 10 \times 9 \times 8\)। যেহেতু \(n \ge 3\)-এর জন্য \(n(n-1)(n-2)\) ক্রমবর্ধমান, তাই অনন্য সমাধান হলো \(n = 10\) এবং \(r = 3\)।</p>
+  </article>
+
+  <!-- EXAMPLE 3: ENGLISH -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="english">
+    <span class="lang-badge badge-en">English — Worked Example 3</span>
+    <h3>Forming Even Numbers with Zero and No-Repetition Constraints</h3>
+    <p><strong>Problem:</strong> How many \(4\)-digit even numbers can be formed using the digits \(0, 1, 2, 3, 4, 5\) without repetition?</p>
+    <p><strong>Solution:</strong></p>
+    <p>A \(4\)-digit number cannot start with \(0\), and an even number must end in \(0, 2,\) or \(4\). Because \(0\) is restricted at the thousands place, we split into two mutually exclusive cases based on the units digit:</p>
+    <ul>
+      <li><strong>Case 1: Units digit is \(0\) (\(1\) choice).</strong>
+        Now \(0\) is already used, so the thousands place can be filled by any of the remaining \(5\) non-zero digits (\(5\) choices). The hundreds place has \(4\) choices, and the tens place has \(3\) choices:
+        \[5 \times 4 \times 3 \times 1 = 60\]
+      </li>
+      <li><strong>Case 2: Units digit is \(2\) or \(4\) (\(2\) choices).</strong>
+        The thousands place cannot be \(0\) and cannot equal the units digit, leaving \(4\) choices. For the hundreds place, \(0\) is now available along with the remaining \(3\) digits, giving \(4\) choices. The tens place has \(3\) choices:
+        \[4 \times 4 \times 3 \times 2 = 96\]
+      </li>
+    </ul>
+    <p>By the Addition Principle, total \(4\)-digit even numbers = \(60 + 96 = 156\).</p>
+  </article>
+
+  <!-- EXAMPLE 3: BENGALI -->
+  <article class="example-card card-bn" lang="bn" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="bengali">
+    <span class="lang-badge badge-bn">বাংলা — উদাহরণ ৩</span>
+    <h3>শূন্য ও পুনরাবৃত্তিহীনতার শর্তে জোড় সংখ্যা গঠন</h3>
+    <p><strong>সমস্যা:</strong> \(0, 1, 2, 3, 4, 5\) অঙ্কগুলো পুনরাবৃত্তি ছাড়া ব্যবহার করে কতগুলো \(4\)-অঙ্কের জোড় সংখ্যা গঠন করা যায়?</p>
+    <p><strong>সমাধান:</strong></p>
+    <p>একটি \(4\)-অঙ্কের সংখ্যার শুরুতে \(0\) থাকতে পারে না, এবং জোড় সংখ্যার এককের অঙ্ক অবশ্যই \(0, 2,\) অথবা \(4\) হতে হবে। যেহেতু হাজারের স্থানে \(0\) নিষিদ্ধ, তাই এককের অঙ্কের ওপর ভিত্তি করে দুটি পরস্পর বিচ্ছিন্ন কেসে ভাগ করা হলো:</p>
+    <ul>
+      <li><strong>কেস ১: এককের অঙ্ক \(0\) (\(1\)টি পছন্দ)।</strong>
+        এখন \(0\) ব্যবহৃত হয়ে গেছে, তাই হাজারের স্থানে বাকি \(5\)টি অ-শূন্য অঙ্কের যেকোনোটি বসতে পারে (\(5\)টি পছন্দ)। শতকের স্থানে \(4\)টি এবং দশকের স্থানে \(3\)টি পছন্দ থাকে:
+        \[5 \times 4 \times 3 \times 1 = 60\]
+      </li>
+      <li><strong>কেস ২: এককের অঙ্ক \(2\) অথবা \(4\) (\(2\)টি পছন্দ)।</strong>
+        হাজারের স্থানে \(0\) এবং এককের অঙ্কটি বসতে পারবে না, তাই \(4\)টি পছন্দ থাকে। শতকের স্থানে এখন \(0\) সহ অবশিষ্ট \(3\)টি অঙ্ক ব্যবহারযোগ্য, অর্থাৎ \(4\)টি পছন্দ। দশকের স্থানে \(3\)টি পছন্দ:
+        \[4 \times 4 \times 3 \times 2 = 96\]
+      </li>
+    </ul>
+    <p>যোগের নীতি অনুযায়ী, মোট \(4\)-অঙ্কের জোড় সংখ্যা = \(60 + 96 = 156\)।</p>
+  </article>
+
+  <!-- EXAMPLE 4: ENGLISH -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="english">
+    <span class="lang-badge badge-en">English — Worked Example 4</span>
+    <h3>Word Arrangements Using the Bundle and Gap Methods</h3>
+    <p><strong>Problem:</strong> Consider all arrangements of the letters of the word `TRIANGLE`. Find the number of arrangements in which: (a) all vowels are together, and (b) no two vowels are adjacent.</p>
+    <p><strong>Solution:</strong></p>
+    <p>`TRIANGLE` has \(8\) distinct letters: \(3\) vowels (`I, A, E`) and \(5\) consonants (`T, R, N, G, L`).</p>
+    <ul>
+      <li><strong>(a) All vowels together (Bundle Method):</strong>
+        Tie the \(3\) vowels into \(1\) unit. Together with the \(5\) consonants, there are \(6\) units, which can be arranged in \(6! = 720\) ways. Inside the vowel bundle, the \(3\) vowels can be arranged in \(3! = 6\) ways.
+        \[\text{Total} \implies 6! \times 3! = 720 \times 6 = 4320\]
+        <em>(Corrected notation: Total ways = \(6! \times 3! = 720 \times 6 = 4320\).)</em>
+      </li>
+      <li><strong>(b) No two vowels adjacent (Gap Method):</strong>
+        First arrange the \(5\) consonants in \(5! = 120\) ways. This creates \(6\) gaps (before, between, and after the consonants). Choose \(3\) gaps and arrange the \(3\) vowels in them in \(^6P_3 = 6 \times 5 \times 4 = 120\) ways.
+        \[5! \times ^6P_3 = 120 \times 120 = 14400\]
+      </li>
+    </ul>
+  </article>
+
+  <!-- EXAMPLE 4: BENGALI -->
+  <article class="example-card card-bn" lang="bn" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="bengali">
+    <span class="lang-badge badge-bn">বাংলা — উদাহরণ ৪</span>
+    <h3>বান্ডিল ও ফাঁকা স্থান পদ্ধতিতে শব্দের অক্ষর বিন্যাস</h3>
+    <p><strong>সমস্যা:</strong> `TRIANGLE` শব্দটির অক্ষরগুলোর সকল বিন্যাস বিবেচনা করো। কতগুলো বিন্যাসে: (ক) সবগুলো স্বরবর্ণ একসাথে থাকবে, এবং (খ) কোনো দুটি স্বরবর্ণ পাশাপাশি থাকবে না?</p>
+    <p><strong>সমাধান:</strong></p>
+    <p>`TRIANGLE` শব্দে \(8\)টি ভিন্ন অক্ষর আছে: \(3\)টি স্বরবর্ণ (`I, A, E`) এবং \(5\)টি ব্যঞ্জনবর্ণ (`T, R, N, G, L`)।</p>
+    <ul>
+      <li><strong>(ক) সব স্বরবর্ণ একসাথে (বান্ডিল পদ্ধতি):</strong>
+        \(3\)টি স্বরবর্ণকে \(1\)টি একক হিসেবে বাঁধুন। \(5\)টি ব্যঞ্জনবর্ণের সাথে মোট \(6\)টি একক হয়, যাদের সাজানো যায় \(6! = 720\) উপায়ে। বান্ডিলের ভেতরে \(3\)টি স্বরবর্ণ নিজেদের মধ্যে \(3! = 6\) উপায়ে সাজানো যায়। সুতরাং মোট উপায় = \(6! \times 3! = 720 \times 6 = 4320\)।
+      </li>
+      <li><strong>(খ) কোনো দুটি স্বরবর্ণ পাশাপাশি নয় (ফাঁকা স্থান পদ্ধতি):</strong>
+        প্রথমে \(5\)টি ব্যঞ্জনবর্ণকে \(5! = 120\) উপায়ে সাজান। এতে \(6\)টি ফাঁকা স্থান তৈরি হয়। সেই \(6\)টি স্থানে \(3\)টি স্বরবর্ণ বসানোর উপায় \(^6P_3 = 6 \times 5 \times 4 = 120\)।
+        \[5! \times ^6P_3 = 120 \times 120 = 14400\]
+      </li>
+    </ul>
+  </article>
+
+  <!-- EXAMPLE 5: ENGLISH -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="english">
+    <span class="lang-badge badge-en">English — Worked Example 5</span>
+    <h3>Permutations with Identical Letters</h3>
+    <p><strong>Problem:</strong> Find the number of distinct \(7\)-letter arrangements using all letters of the word `ARRANGE` such that the two `R`'s do not come together.</p>
+    <p><strong>Solution:</strong></p>
+    <p>The word `ARRANGE` has \(7\) letters: `A` (\(2\)), `R` (\(2\)), `N` (\(1\)), `G` (\(1\)), `E` (\(1\)).</p>
+    <p>Total distinct arrangements without restriction:</p>
+    \[\frac{7!}{2!\,2!} = \frac{5040}{4} = 1260\]
+    <p>Arrangements where the two `R`'s are together: bundle `RR` as \(1\) unit. Now we have \(6\) units (`RR, A, A, N, G, E`) with `A` repeated twice (and the two `R`'s are identical, so internal swaps give \(1\) way):</p>
+    \[\frac{6!}{2!} = \frac{720}{2} = 360\]
+    <p>Subtracting from the total gives \(1260 - 360 = 900\) arrangements where the two `R`'s are not together.</p>
+  </article>
+
+  <!-- EXAMPLE 5: BENGALI -->
+  <article class="example-card card-bn" lang="bn" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="bengali">
+    <span class="lang-badge badge-bn">বাংলা — উদাহরণ ৫</span>
+    <h3>অভিন্ন অক্ষরযুক্ত শব্দের বিন্যাস</h3>
+    <p><strong>সমস্যা:</strong> `ARRANGE` শব্দটির সব অক্ষর নিয়ে কতগুলো ভিন্ন \(7\)-অক্ষরের বিন্যাস তৈরি করা যায় যাতে দুটি `R` একসাথে না থাকে?</p>
+    <p><strong>সমাধান:</strong></p>
+    <p>`ARRANGE` শব্দে \(7\)টি অক্ষর আছে: `A` (\(2\)টি), `R` (\(2\)টি), `N` (\(1\)টি), `G` (\(1\)টি), `E` (\(1\)টি)।</p>
+    <p>শর্তহীন মোট ভিন্ন বিন্যাস:</p>
+    \[\frac{7!}{2!\,2!} = \frac{5040}{4} = 1260\]
+    <p>দুটি `R` একসাথে থাকার বিন্যাস: `RR`-কে \(1\)টি একক হিসেবে বাঁধুন। এখন মোট \(6\)টি একক (`RR, A, A, N, G, E`), যেখানে `A` দুইবার আছে (এবং দুটি `R` অভিন্ন হওয়ায় ভেতরে সাজানোর উপায় \(1\)):</p>
+    \[\frac{6!}{2!} = \frac{720}{2} = 360\]
+    <p>মোট বিন্যাস থেকে বিয়োগ করলে দুটি `R` একসাথে না থাকার বিন্যাস = \(1260 - 360 = 900\)।</p>
+  </article>
+
+  <!-- EXAMPLE 6: ENGLISH -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="english">
+    <span class="lang-badge badge-en">English — Worked Example 6</span>
+    <h3>Committee Selection with an "At Least" Constraint</h3>
+    <p><strong>Problem:</strong> From \(6\) physicists and \(4\) chemists, a research panel of \(5\) members is to be formed. In how many ways can this be done if the panel must include at least \(2\) chemists?</p>
+    <p><strong>Solution:</strong></p>
+    <p>Let \((c, p)\) denote selecting \(c\) chemists and \(p\) physicists such that \(c + p = 5\) and \(c \ge 2\):</p>
+    <ul>
+      <li><strong>Case \((2, 3)\):</strong> \(^4C_2 \times ^6C_3 = 6 \times 20 = 120\)</li>
+      <li><strong>Case \((3, 2)\):</strong> \(^4C_3 \times ^6C_2 = 4 \times 15 = 60\)</li>
+      <li><strong>Case \((4, 1)\):</strong> \(^4C_4 \times ^6C_1 = 1 \times 6 = 6\)</li>
+    </ul>
+    <p>Total ways = \(120 + 60 + 6 = 186\).</p>
+    <p><em>Check via Complementary Counting:</em> Total \(5\)-member panels = \(^{10}C_5 = 252\). Subtract \(0\) chemists (\(^{6}C_5 = 6\)) and \(1\) chemist (\(^{4}C_1 \times ^6C_4 = 4 \times 15 = 60\)): \(252 - 6 - 60 = 186\).</p>
+  </article>
+
+  <!-- EXAMPLE 6: BENGALI -->
+  <article class="example-card card-bn" lang="bn" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="bengali">
+    <span class="lang-badge badge-bn">বাংলা — উদাহরণ ৬</span>
+    <h3>"অন্তত" শর্তযুক্ত কমিটি নির্বাচন</h3>
+    <p><strong>সমস্যা:</strong> \(6\) জন পদার্থবিদ এবং \(4\) জন রসায়নবিদ থেকে \(5\) সদস্যের একটি গবেষণা প্যানেল গঠন করতে হবে। প্যানেলে অন্তত \(2\) জন রসায়নবিদ থাকলে কত উপায়ে প্যানেলটি গঠন করা যাবে?</p>
+    <p><strong>সমাধান:</strong></p>
+    <p>\((c, p)\) দ্বারা \(c\) জন রসায়নবিদ ও \(p\) জন পদার্থবিদ নির্বাচন বোঝালে, যেখানে \(c + p = 5\) এবং \(c \ge 2\):</p>
+    <ul>
+      <li><strong>কেস \((2, 3)\):</strong> \(^4C_2 \times ^6C_3 = 6 \times 20 = 120\)</li>
+      <li><strong>কেস \((3, 2)\):</strong> \(^4C_3 \times ^6C_2 = 4 \times 15 = 60\)</li>
+      <li><strong>কেস \((4, 1)\):</strong> \(^4C_4 \times ^6C_1 = 1 \times 6 = 6\)</li>
+    </ul>
+    <p>মোট উপায় = \(120 + 60 + 6 = 186\)।</p>
+    <p><em>পরিপূরক গণনায় যাচাই:</em> মোট \(5\)-সদস্যের প্যানেল = \(^{10}C_5 = 252\)। এর থেকে \(0\) জন রসায়নবিদ (\(^{6}C_5 = 6\)) এবং \(1\) জন রসায়নবিদ (\(^{4}C_1 \times ^6C_4 = 4 \times 15 = 60\)) বিয়োগ করলে পাই: \(252 - 6 - 60 = 186\)।</p>
+  </article>
+
+  <!-- EXAMPLE 7: ENGLISH -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e7" data-tutorial-language="english">
+    <span class="lang-badge badge-en">English — Worked Example 7</span>
+    <h3>Finding the Dictionary Rank of a Word</h3>
+    <p><strong>Problem:</strong> Find the rank of the word `MOTHER` when all permutations of its letters are listed in alphabetical (dictionary) order.</p>
+    <p><strong>Solution:</strong></p>
+    <p>Arrange the \(6\) distinct letters of `MOTHER` in alphabetical order: `E, H, M, O, R, T`.</p>
+    <ul>
+      <li>Words starting with `E`: \(5! = 120\)</li>
+      <li>Words starting with `H`: \(5! = 120\)</li>
+      <li>Words starting with `M` followed by `E` or `H`: \(2 \times 4! = 48\)</li>
+      <li>Next comes `MO...` (remaining letters: `E, H, R, T`):
+        <ul>
+          <li>`MOE...`: \(3! = 6\)</li>
+          <li>`MOH...`: \(3! = 6\)</li>
+          <li>`MOR...`: \(3! = 6\)</li>
+        </ul>
+      </li>
+      <li>Next comes `MOT...` (remaining letters: `E, H, R`):
+        <ul>
+          <li>`MOTE...`: \(2! = 2\)</li>
+        </ul>
+      </li>
+      <li>Next comes `MOTH...` (remaining letters: `E, R`):
+        <ul>
+          <li>The very first word here is `MOTHER`: \(1\)</li>
+        </ul>
+      </li>
+    </ul>
+    <p>Total rank of `MOTHER` = \(120 + 120 + 48 + 6 + 6 + 6 + 2 + 1 = 309\).</p>
+  </article>
+
+  <!-- EXAMPLE 7: BENGALI -->
+  <article class="example-card card-bn" lang="bn" data-tutorial-kind="example" data-tutorial-id="e7" data-tutorial-language="bengali">
+    <span class="lang-badge badge-bn">বাংলা — উদাহরণ ৭</span>
+    <h3>একটি শব্দের অভিধান ক্রম নির্ণয়</h3>
+    <p><strong>সমস্যা:</strong> `MOTHER` শব্দটির অক্ষরগুলোর সকল বিন্যাসকে বর্ণানুক্রমে (অভিধানের ক্রমে) সাজালে `MOTHER` শব্দটির ক্রম (rank) কত হবে?</p>
+    <p><strong>সমাধান:</strong></p>
+    <p>`MOTHER` শব্দের \(6\)টি ভিন্ন অক্ষরকে বর্ণানুক্রমে সাজালে পাওয়া যায়: `E, H, M, O, R, T`।</p>
+    <ul>
+      <li>`E` দিয়ে শুরু হওয়া শব্দ: \(5! = 120\)</li>
+      <li>`H` দিয়ে শুরু হওয়া শব্দ: \(5! = 120\)</li>
+      <li>`M`-এর পর `E` বা `H` দিয়ে শুরু হওয়া শব্দ: \(2 \times 4! = 48\)</li>
+      <li>এরপর আসে `MO...` (অবশিষ্ট অক্ষর: `E, H, R, T`):
+        <ul>
+          <li>`MOE...`: \(3! = 6\)</li>
+          <li>`MOH...`: \(3! = 6\)</li>
+          <li>`MOR...`: \(3! = 6\)</li>
+        </ul>
+      </li>
+      <li>এরপর আসে `MOT...` (অবশিষ্ট অক্ষর: `E, H, R`):
+        <ul>
+          <li>`MOTE...`: \(2! = 2\)</li>
+        </ul>
+      </li>
+      <li>এরপর আসে `MOTH...` (অবশিষ্ট অক্ষর: `E, R`):
+        <ul>
+          <li>এখানে প্রথম শব্দটিই `MOTHER`: \(1\)</li>
+        </ul>
+      </li>
+    </ul>
+    <p>`MOTHER` শব্দটির মোট ক্রম = \(120 + 120 + 48 + 6 + 6 + 6 + 2 + 1 = 309\)।</p>
+  </article>
+
+  <!-- SECTION 3: PRACTICE QUESTIONS -->
+  <h2>Section 3: Practice Questions (JEE Main Style) &nbsp;|&nbsp; অধ্যায় ৩: অনুশীলনী প্রশ্নাবলী (JEE Main মানের)</h2>
+  <p><em>Note: All questions below are original practice questions designed for JEE Main preparation. For numerical-answer questions, provide an exact integer.</em></p>
+  <p lang="bn"><em>দ্রষ্টব্য: নিচের প্রতিটি প্রশ্ন JEE Main প্রস্তুতির জন্য তৈরি অনুশীলনী প্রশ্ন। সংখ্যাসূচক উত্তরের (Numerical-answer) প্রশ্নগুলোতে সঠিক পূর্ণসংখ্যা উত্তর হিসেবে দিতে হবে।</em></p>
+
+  <!-- Q1 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge badge-en">English — Question 1</span><span class="diff-tag">Easy | Single-Correct MCQ</span>
+    <p><strong>Q1.</strong> A restaurant offers \(5\) starters, \(4\) main courses, and \(3\) desserts. A customer can either order a full meal (one starter, one main course, and one dessert) or order only one starter and one dessert. How many different meal choices does the customer have?</p>
+    <ul class="options-list">
+      <li>(A) \(60\)</li>
+      <li>(B) \(75\)</li>
+      <li>(C) \(72\)</li>
+      <li>(D) \(12\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(75\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> By the Multiplication Principle, a full meal can be chosen in \(5 \times 4 \times 3 = 60\) ways. Ordering only one starter and one dessert can be done in \(5 \times 3 = 15\) ways. Since these two options are mutually exclusive, by the Addition Principle the total number of choices is \(60 + 15 = 75\).</p>
+    </div>
+  </article>
+
+  <article class="question-card card-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="bengali" data-syllabus-items="1">
+    <span class="lang-badge badge-bn">বাংলা — প্রশ্ন ১</span><span class="diff-tag">সহজ | একক-সঠিক MCQ</span>
+    <p><strong>প্রশ্ন ১.</strong> একটি রেস্তোরাঁয় \(5\)টি স্টার্টার, \(4\)টি মেইন কোর্স এবং \(3\)টি ডেজার্ট পাওয়া যায়। একজন ক্রেতা হয় একটি সম্পূর্ণ খাবার (একটি স্টার্টার, একটি মেইন কোর্স ও একটি ডেজার্ট) অর্ডার করতে পারেন, অথবা কেবল একটি স্টার্টার ও একটি ডেজার্ট অর্ডার করতে পারেন। ক্রেতার কাছে মোট কতগুলো খাবারের বিকল্প আছে?</p>
+    <ul class="options-list">
+      <li>(A) \(60\)</li>
+      <li>(B) \(75\)</li>
+      <li>(C) \(72\)</li>
+      <li>(D) \(12\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \(75\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>সমাধান:</strong> গুণের নীতি অনুযায়ী, সম্পূর্ণ খাবার বেছে নেওয়া যায় \(5 \times 4 \times 3 = 60\) উপায়ে। কেবল একটি স্টার্টার ও একটি ডেজার্ট বেছে নেওয়া যায় \(5 \times 3 = 15\) উপায়ে। যেহেতু এই দুটি বিকল্প পরস্পর বিচ্ছিন্ন, তাই যোগের নীতি অনুযায়ী মোট বিকল্প সংখ্যা \(60 + 15 = 75\)।</p>
+    </div>
+  </article>
+
+  <!-- Q2 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge badge-en">English — Question 2</span><span class="diff-tag">Easy | Numerical</span>
+    <p><strong>Q2.</strong> How many \(3\)-digit odd numbers can be formed using the digits \(1, 2, 3, 4, 5, 6\) if repetition of digits is allowed? (Enter an exact integer.)</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(108\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> For the number to be odd, the units digit must be \(1, 3,\) or \(5\) (\(3\) choices). Since repetition is allowed, the tens digit has \(6\) choices and the hundreds digit has \(6\) choices. By the Multiplication Principle, total numbers = \(6 \times 6 \times 3 = 108\).</p>
+    </div>
+  </article>
+
+  <article class="question-card card-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="bengali" data-syllabus-items="1">
+    <span class="lang-badge badge-bn">বাংলা — প্রশ্ন ২</span><span class="diff-tag">সহজ | সংখ্যাসূচক</span>
+    <p><strong>প্রশ্ন ২.</strong> \(1, 2, 3, 4, 5, 6\) অঙ্কগুলো ব্যবহার করে কতগুলো \(3\)-অঙ্কের বিজোড় সংখ্যা গঠন করা যায়, যদি অঙ্কের পুনরাবৃত্তি অনুমোদিত হয়? (সঠিক পূর্ণসংখ্যা লেখো।)</p>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: \(108\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>সমাধান:</strong> সংখ্যাটি বিজোড় হতে হলে এককের অঙ্ক অবশ্যই \(1, 3,\) বা \(5\) হতে হবে (\(3\)টি পছন্দ)। যেহেতু পুনরাবৃত্তি অনুমোদিত, তাই দশকের স্থানে \(6\)টি এবং শতকের স্থানে \(6\)টি পছন্দ আছে। গুণের নীতি অনুযায়ী, মোট সংখ্যা = \(6 \times 6 \times 3 = 108\)।</p>
+    </div>
+  </article>
+
+  <!-- Q3 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge badge-en">English — Question 3</span><span class="diff-tag">Easy | Single-Correct MCQ</span>
+    <p><strong>Q3.</strong> If \(^{n}C_{12} = ^{n}C_{8}\), what is the value of \(^{n}C_{17}\)?</p>
+    <ul class="options-list">
+      <li>(A) \(1140\)</li>
+      <li>(B) \(380\)</li>
+      <li>(C) \(190\)</li>
+      <li>(D) \(6840\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(1140\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Since \(^{n}C_{x} = ^{n}C_{y}\) with \(x \neq y\) implies \(x + y = n\), we have \(n = 12 + 8 = 20\). Therefore,
+      \[^{20}C_{17} = ^{20}C_{3} = \frac{20 \times 19 \times 18}{3 \times 2 \times 1} = 20 \times 19 \times 3 = 1140.\]</p>
+    </div>
+  </article>
+
+  <article class="question-card card-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="bengali" data-syllabus-items="2">
+    <span class="lang-badge badge-bn">বাংলা — প্রশ্ন ৩</span><span class="diff-tag">সহজ | একক-সঠিক MCQ</span>
+    <p><strong>প্রশ্ন ৩.</strong> যদি \(^{n}C_{12} = ^{n}C_{8}\) হয়, তবে \(^{n}C_{17}\)-এর মান কত?</p>
+    <ul class="options-list">
+      <li>(A) \(1140\)</li>
+      <li>(B) \(380\)</li>
+      <li>(C) \(190\)</li>
+      <li>(D) \(6840\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (A) \(1140\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>সমাধান:</strong> যেহেতু \(^{n}C_{x} = ^{n}C_{y}\) এবং \(x \neq y\) হলে \(x + y = n\) হয়, তাই \(n = 12 + 8 = 20\)। অতএব,
+      \[^{20}C_{17} = ^{20}C_{3} = \frac{20 \times 19 \times 18}{3 \times 2 \times 1} = 20 \times 19 \times 3 = 1140।\]</p>
+    </div>
+  </article>
+
+  <!-- Q4 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge badge-en">English — Question 4</span><span class="diff-tag">Medium | Single-Correct MCQ</span>
+    <p><strong>Q4.</strong> If \(^{n-1}P_3 : ^{n+1}P_3 = 5 : 12\), find the value of \(n\).</p>
+    <ul class="options-list">
+      <li>(A) \(6\)</li>
+      <li>(B) \(7\)</li>
+      <li>(C) \(8\)</li>
+      <li>(D) \(9\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(8\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Here \(n - 1 \ge 3\), so \(n \ge 4\). Expanding the permutations:
+      \[\frac{(n-1)(n-2)(n-3)}{(n+1)n(n-1)} = \frac{5}{12} \implies \frac{(n-2)(n-3)}{n(n+1)} = \frac{5}{12}\]
+      Cross-multiplying gives \(12(n^2 - 5n + 6) = 5(n^2 + n) \implies 7n^2 - 65n + 72 = 0 \implies (7n - 9)(n - 8) = 0\). Since \(n\) is an integer, \(n = 8\).</p>
+    </div>
+  </article>
+
+  <article class="question-card card-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="bengali" data-syllabus-items="2">
+    <span class="lang-badge badge-bn">বাংলা — প্রশ্ন ৪</span><span class="diff-tag">মাঝারি | একক-সঠিক MCQ</span>
+    <p><strong>প্রশ্ন ৪.</strong> যদি \(^{n-1}P_3 : ^{n+1}P_3 = 5 : 12\) হয়, তবে \(n\)-এর মান নির্ণয় করো।</p>
+    <ul class="options-list">
+      <li>(A) \(6\)</li>
+      <li>(B) \(7\)</li>
+      <li>(C) \(8\)</li>
+      <li>(D) \(9\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (C) \(8\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>সমাধান:</strong> এখানে \(n - 1 \ge 3\), অর্থাৎ \(n \ge 4\)। বিন্যাসগুলো বিস্তৃত করে পাই:
+      \[\frac{(n-1)(n-2)(n-3)}{(n+1)n(n-1)} = \frac{5}{12} \implies \frac{(n-2)(n-3)}{n(n+1)} = \frac{5}{12}\]
+      বজ্রগুণন করে পাই \(12(n^2 - 5n + 6) = 5(n^2 + n) \implies 7n^2 - 65n + 72 = 0 \implies (7n - 9)(n - 8) = 0\)। যেহেতু \(n\) একটি পূর্ণসংখ্যা, তাই \(n = 8\)।</p>
+    </div>
+  </article>
+
+  <!-- Q5 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge badge-en">English — Question 5</span><span class="diff-tag">Medium | Numerical</span>
+    <p><strong>Q5.</strong> Evaluate the sum \(^{10}C_3 + ^{10}C_4 + ^{11}C_5 + ^{12}C_6\). (Enter an exact integer.)</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(1716\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Apply Pascal's identity \(^nC_r + ^nC_{r-1} = ^{n+1}C_r\) repeatedly from left to right:
+      \[^{10}C_3 + ^{10}C_4 = ^{11}C_4\]
+      \[^{11}C_4 + ^{11}C_5 = ^{12}C_5\]
+      \[^{12}C_5 + ^{12}C_6 = ^{13}C_6 = \frac{13 \times 12 \times 11 \times 10 \times 9 \times 8}{720} = 13 \times 12 \times 11 = 1716.\]</p>
+    </div>
+  </article>
+
+  <article class="question-card card-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="bengali" data-syllabus-items="2">
+    <span class="lang-badge badge-bn">বাংলা — প্রশ্ন ৫</span><span class="diff-tag">মাঝারি | সংখ্যাসূচক</span>
+    <p><strong>প্রশ্ন ৫.</strong> \(^{10}C_3 + ^{10}C_4 + ^{11}C_5 + ^{12}C_6\)-এর মান নির্ণয় করো। (সঠিক পূর্ণসংখ্যা লেখো।)</p>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: \(1716\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>সমাধান:</strong> বাম থেকে ডানে পরপর প্যাসকেলের অভেদ \(^nC_r + ^nC_{r-1} = ^{n+1}C_r\) প্রয়োগ করে পাই:
+      \[^{10}C_3 + ^{10}C_4 = ^{11}C_4\]
+      \[^{11}C_4 + ^{11}C_5 = ^{12}C_5\]
+      \[^{12}C_5 + ^{12}C_6 = ^{13}C_6 = \frac{13 \times 12 \times 11 \times 10 \times 9 \times 8}{720} = 13 \times 12 \times 11 = 1716।\]</p>
+    </div>
+  </article>
+
+  <!-- Q6 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="1,3">
+    <span class="lang-badge badge-en">English — Question 6</span><span class="diff-tag">Medium | Single-Correct MCQ</span>
+    <p><strong>Q6.</strong> How many \(4\)-digit numbers greater than \(3000\) can be formed using the digits \(0, 1, 2, 3, 4, 5\) without repetition?</p>
+    <ul class="options-list">
+      <li>(A) \(120\)</li>
+      <li>(B) \(180\)</li>
+      <li>(C) \(240\)</li>
+      <li>(D) \(300\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(180\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> For a \(4\)-digit number without repeated digits to exceed \(3000\), its thousands digit must be \(3, 4,\) or \(5\) (\(3\) choices; since digits are distinct, even the smallest such number \(3012 > 3000\)). The remaining \(3\) places can be filled from the remaining \(5\) digits in \(^5P_3 = 5 \times 4 \times 3 = 60\) ways. Total = \(3 \times 60 = 180\).</p>
+    </div>
+  </article>
+
+  <article class="question-card card-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="bengali" data-syllabus-items="1,3">
+    <span class="lang-badge badge-bn">বাংলা — প্রশ্ন ৬</span><span class="diff-tag">মাঝারি | একক-সঠিক MCQ</span>
+    <p><strong>প্রশ্ন ৬.</strong> \(0, 1, 2, 3, 4, 5\) অঙ্কগুলো পুনরাবৃত্তি ছাড়া ব্যবহার করে \(3000\)-এর চেয়ে বড় কতগুলো \(4\)-অঙ্কের সংখ্যা গঠন করা যায়?</p>
+    <ul class="options-list">
+      <li>(A) \(120\)</li>
+      <li>(B) \(180\)</li>
+      <li>(C) \(240\)</li>
+      <li>(D) \(300\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \(180\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>সমাধান:</strong> পুনরাবৃত্তিহীন কোনো \(4\)-অঙ্কের সংখ্যা \(3000\)-এর বড় হতে হলে তার হাজারের অঙ্ক অবশ্যই \(3, 4,\) বা \(5\) হতে হবে (\(3\)টি পছন্দ; যেহেতু অঙ্কগুলো ভিন্ন, তাই সবচেয়ে ছোট সংখ্যা \(3012 > 3000\))। বাকি \(3\)টি স্থান অবশিষ্ট \(5\)টি অঙ্ক দিয়ে \(^5P_3 = 5 \times 4 \times 3 = 60\) উপায়ে পূরণ করা যায়। মোট সংখ্যা = \(3 \times 60 = 180\)।</p>
+    </div>
+  </article>
+
+  <!-- Q7 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-badge badge-en">English — Question 7</span><span class="diff-tag">Medium | Single-Correct MCQ</span>
+    <p><strong>Q7.</strong> How many \(5\)-digit numbers divisible by \(5\) can be formed using the digits \(0, 1, 2, 3, 4, 5\) without repetition?</p>
+    <ul class="options-list">
+      <li>(A) \(192\)</li>
+      <li>(B) \(216\)</li>
+      <li>(C) \(240\)</li>
+      <li>(D) \(264\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(216\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> A number is divisible by \(5\) if its units digit is \(0\) or \(5\).
+      <ul>
+        <li>Case 1 (Units digit is \(0\)): First digit has \(5\) choices; remaining \(3\) places have \(4 \times 3 \times 2 = 24\) choices. Total = \(5 \times 24 = 120\).</li>
+        <li>Case 2 (Units digit is \(5\)): First digit cannot be \(0\) or \(5\) (\(4\) choices); remaining \(3\) places from the remaining \(4\) digits (including \(0\)) have \(4 \times 3 \times 2 = 24\) choices. Total = \(4 \times 24 = 96\).</li>
+      </ul>
+      Total = \(120 + 96 = 216\).</p>
+    </div>
+  </article>
+
+  <article class="question-card card-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="bengali" data-syllabus-items="3">
+    <span class="lang-badge badge-bn">বাংলা — প্রশ্ন ৭</span><span class="diff-tag">মাঝারি | একক-সঠিক MCQ</span>
+    <p><strong>প্রশ্ন ৭.</strong> \(0, 1, 2, 3, 4, 5\) অঙ্কগুলো পুনরাবৃত্তি ছাড়া ব্যবহার করে \(5\) দ্বারা বিভাজ্য কতগুলো \(5\)-অঙ্কের সংখ্যা গঠন করা যায়?</p>
+    <ul class="options-list">
+      <li>(A) \(192\)</li>
+      <li>(B) \(216\)</li>
+      <li>(C) \(240\)</li>
+      <li>(D) \(264\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \(216\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>সমাধান:</strong> কোনো সংখ্যা \(5\) দ্বারা বিভাজ্য হতে হলে তার এককের অঙ্ক \(0\) অথবা \(5\) হতে হবে।
+      <ul>
+        <li>কেস ১ (এককের অঙ্ক \(0\)): প্রথম অঙ্কের \(5\)টি পছন্দ; বাকি \(3\)টি স্থানে \(4 \times 3 \times 2 = 24\)টি পছন্দ। মোট = \(5 \times 24 = 120\)।</li>
+        <li>কেস ২ (এককের অঙ্ক \(5\)): প্রথম অঙ্ক \(0\) বা \(5\) হতে পারবে না (\(4\)টি পছন্দ); বাকি \(3\)টি স্থানে (\(0\) সহ অবশিষ্ট \(4\)টি অঙ্ক থেকে) \(4 \times 3 \times 2 = 24\)টি পছন্দ। মোট = \(4 \times 24 = 96\)।</li>
+      </ul>
+      মোট সংখ্যা = \(120 + 96 = 216\)।</p>
+    </div>
+  </article>
+
+  <!-- Q8 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="2,3">
+    <span class="lang-badge badge-en">English — Question 8</span><span class="diff-tag">Medium | Numerical</span>
+    <p><strong>Q8.</strong> In how many ways can \(5\) boys and \(4\) girls be seated in a row such that no two girls sit next to each other? (Enter an exact integer.)</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(43200\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Using the Gap Method, first seat the \(5\) boys in \(5! = 120\) ways. This creates \(6\) gaps (including the ends). Choose \(4\) of these \(6\) gaps for the \(4\) girls and arrange them in \(^6P_4 = 6 \times 5 \times 4 \times 3 = 360\) ways. Total ways = \(120 \times 360 = 43200\).</p>
+    </div>
+  </article>
+
+  <article class="question-card card-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="bengali" data-syllabus-items="2,3">
+    <span class="lang-badge badge-bn">বাংলা — প্রশ্ন ৮</span><span class="diff-tag">মাঝারি | সংখ্যাসূচক</span>
+    <p><strong>প্রশ্ন ৮.</strong> \(5\) জন বালক এবং \(4\) জন বালিকাকে এক সারিতে কত উপায়ে বসানো যায় যাতে কোনো দুইজন বালিকা পাশাপাশি না বসে? (সঠিক পূর্ণসংখ্যা লেখো।)</p>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: \(43200\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>সমাধান:</strong> ফাঁকা স্থান পদ্ধতিতে, প্রথমে \(5\) জন বালককে \(5! = 120\) উপায়ে বসান। এতে \(6\)টি ফাঁকা স্থান তৈরি হয়। এই \(6\)টি ফাঁকা স্থানে \(4\) জন বালিকাকে বসানোর উপায় \(^6P_4 = 6 \times 5 \times 4 \times 3 = 360\)। মোট উপায় = \(120 \times 360 = 43200\)।</p>
+    </div>
+  </article>
+
+  <!-- Q9 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="2,3">
+    <span class="lang-badge badge-en">English — Question 9</span><span class="diff-tag">Medium | Single-Correct MCQ</span>
+    <p><strong>Q9.</strong> Find the number of distinct permutations of the letters of the word `MISSISSIPPI` in which all four `I`'s do not come together.</p>
+    <ul class="options-list">
+      <li>(A) \(34650\)</li>
+      <li>(B) \(33810\)</li>
+      <li>(C) \(32970\)</li>
+      <li>(D) \(840\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(33810\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> `MISSISSIPPI` has \(11\) letters: `M`(\(1\)), `I`(\(4\)), `S`(\(4\)), `P`(\(2\)).
+      Total permutations = \(\frac{11!}{4!\,4!\,2!} = 34650\).
+      If all four `I`'s are bundled into \(1\) unit, there are \(8\) units (`IIII, M, S, S, S, S, P, P`), giving \(\frac{8!}{4!\,2!} = 840\) permutations.
+      Required permutations = \(34650 - 840 = 33810\).</p>
+    </div>
+  </article>
+
+  <article class="question-card card-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="bengali" data-syllabus-items="2,3">
+    <span class="lang-badge badge-bn">বাংলা — প্রশ্ন ৯</span><span class="diff-tag">মাঝারি | একক-সঠিক MCQ</span>
+    <p><strong>প্রশ্ন ৯.</strong> `MISSISSIPPI` শব্দটির অক্ষরগুলোর মোট কতগুলো ভিন্ন বিন্যাসে চারটি `I` একসাথে থাকবে না?</p>
+    <ul class="options-list">
+      <li>(A) \(34650\)</li>
+      <li>(B) \(33810\)</li>
+      <li>(C) \(32970\)</li>
+      <li>(D) \(840\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \(33810\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>সমাধান:</strong> `MISSISSIPPI` শব্দে \(11\)টি অক্ষর আছে: `M`(\(1\)), `I`(\(4\)), `S`(\(4\)), `P`(\(2\))।
+      মোট বিন্যাস = \(\frac{11!}{4!\,4!\,2!} = 34650\)।
+      চারটি `I`-কে \(1\)টি একক ধরলে মোট \(8\)টি একক হয় (`IIII, M, S, S, S, S, P, P`), যাদের বিন্যাস সংখ্যা \(\frac{8!}{4!\,2!} = 840\)।
+      নির্ণেয় বিন্যাস = \(34650 - 840 = 33810\)।</p>
+    </div>
+  </article>
+
+  <!-- Q10 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-badge badge-en">English — Question 10</span><span class="diff-tag">Medium | Single-Correct MCQ</span>
+    <p><strong>Q10.</strong> A student has to answer \(10\) out of \(13\) questions in an examination, choosing at least \(4\) from the first \(5\) questions. In how many ways can the student make the selection?</p>
+    <ul class="options-list">
+      <li>(A) \(140\)</li>
+      <li>(B) \(196\)</li>
+      <li>(C) \(286\)</li>
+      <li>(D) \(216\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(196\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> The student can choose either \(4\) or \(5\) questions from the first \(5\) questions, and the remaining from the other \(8\) questions:
+      <ul>
+        <li>\(4\) from first \(5\) and \(6\) from remaining \(8\): \(^5C_4 \times ^8C_6 = 5 \times 28 = 140\).</li>
+        <li>\(5\) from first \(5\) and \(5\) from remaining \(8\): \(^5C_5 \times ^8C_5 = 1 \times 56 = 56\).</li>
+      </ul>
+      Total ways = \(140 + 56 = 196\).</p>
+    </div>
+  </article>
+
+  <article class="question-card card-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="bengali" data-syllabus-items="3">
+    <span class="lang-badge badge-bn">বাংলা — প্রশ্ন ১০</span><span class="diff-tag">মাঝারি | একক-সঠিক MCQ</span>
+    <p><strong>প্রশ্ন ১০.</strong> একজন পরীক্ষার্থীকে \(13\)টি প্রশ্নের মধ্যে \(10\)টি প্রশ্নের উত্তর দিতে হবে, যেখানে প্রথম \(5\)টি প্রশ্ন থেকে অন্তত \(4\)টি প্রশ্ন বেছে নিতে হবে। পরীক্ষার্থী কত উপায়ে প্রশ্নগুলো নির্বাচন করতে পারবে?</p>
+    <ul class="options-list">
+      <li>(A) \(140\)</li>
+      <li>(B) \(196\)</li>
+      <li>(C) \(286\)</li>
+      <li>(D) \(216\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \(196\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>সমাধান:</strong> পরীক্ষার্থী প্রথম \(5\)টি প্রশ্ন থেকে \(4\)টি অথবা \(5\)টি প্রশ্ন নিতে পারে, এবং বাকি প্রশ্নগুলো অবশিষ্ট \(8\)টি প্রশ্ন থেকে নিতে হবে:
+      <ul>
+        <li>প্রথম \(5\)টি থেকে \(4\)টি এবং বাকি \(8\)টি থেকে \(6\)টি: \(^5C_4 \times ^8C_6 = 5 \times 28 = 140\)।</li>
+        <li>প্রথম \(5\)টি থেকে \(5\)টি এবং বাকি \(8\)টি থেকে \(5\)টি: \(^5C_5 \times ^8C_5 = 1 \times 56 = 56\)।</li>
+      </ul>
+      মোট উপায় = \(140 + 56 = 196\)।</p>
+    </div>
+  </article>
+
+  <!-- Q11 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-badge badge-en">English — Question 11</span><span class="diff-tag">Medium | Numerical</span>
+    <p><strong>Q11.</strong> There are \(12\) points in a plane, of which \(5\) are collinear and no other \(3\) points are collinear. Find the number of distinct triangles that can be formed using these \(12\) points as vertices. (Enter an exact integer.)</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(210\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Total triplets from \(12\) points = \(^{12}C_3 = \frac{12 \times 11 \times 10}{6} = 220\). Triplets formed from the \(5\) collinear points do not form a triangle, and there are \(^5C_3 = 10\) such triplets. Number of triangles = \(220 - 10 = 210\).</p>
+    </div>
+  </article>
+
+  <article class="question-card card-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="bengali" data-syllabus-items="3">
+    <span class="lang-badge badge-bn">বাংলা — প্রশ্ন ১১</span><span class="diff-tag">মাঝারি | সংখ্যাসূচক</span>
+    <p><strong>প্রশ্ন ১১.</strong> একটি সমতলে \(12\)টি বিন্দু আছে, যার মধ্যে \(5\)টি বিন্দু সমরেখ এবং অন্য কোনো \(3\)টি বিন্দু সমরেখ নয়। এই \(12\)টি বিন্দুকে শীর্ষবিন্দু ধরে কতগুলো ভিন্ন ত্রিভুজ গঠন করা যাবে? (সঠিক পূর্ণসংখ্যা লেখো।)</p>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: \(210\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>সমাধান:</strong> \(12\)টি বিন্দু থেকে মোট \(3\)-বিন্দু বিশিষ্ট দল = \(^{12}C_3 = \frac{12 \times 11 \times 10}{6} = 220\)। \(5\)টি সমরেখ বিন্দু থেকে গঠিত \(^5C_3 = 10\)টি দল কোনো ত্রিভুজ গঠন করে না। সুতরাং ত্রিভুজ সংখ্যা = \(220 - 10 = 210\)।</p>
+    </div>
+  </article>
+
+  <!-- Q12 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-badge badge-en">English — Question 12</span><span class="diff-tag">Medium | Single-Correct MCQ</span>
+    <p><strong>Q12.</strong> A convex polygon has \(54\) diagonals. How many sides does the polygon have?</p>
+    <ul class="options-list">
+      <li>(A) \(9\)</li>
+      <li>(B) \(10\)</li>
+      <li>(C) \(12\)</li>
+      <li>(D) \(14\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(12\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> A convex \(n\)-gon has \(\frac{n(n-3)}{2}\) diagonals. Setting \(\frac{n(n-3)}{2} = 54\) gives \(n^2 - 3n - 108 = 0 \implies (n - 12)(n + 9) = 0\). Since \(n > 0\), the polygon has \(n = 12\) sides.</p>
+    </div>
+  </article>
+
+  <article class="question-card card-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="bengali" data-syllabus-items="3">
+    <span class="lang-badge badge-bn">বাংলা — প্রশ্ন ১২</span><span class="diff-tag">মাঝারি | একক-সঠিক MCQ</span>
+    <p><strong>প্রশ্ন ১২.</strong> একটি উত্তল বহুভুজের \(54\)টি কর্ণ আছে। বহুভুজটির বাহুর সংখ্যা কত?</p>
+    <ul class="options-list">
+      <li>(A) \(9\)</li>
+      <li>(B) \(10\)</li>
+      <li>(C) \(12\)</li>
+      <li>(D) \(14\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (C) \(12\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>সমাধান:</strong> একটি উত্তল \(n\)-ভুজের কর্ণ সংখ্যা \(\frac{n(n-3)}{2}\)। শর্তানুযায়ী \(\frac{n(n-3)}{2} = 54 \implies n^2 - 3n - 108 = 0 \implies (n - 12)(n + 9) = 0\)। যেহেতু \(n > 0\), তাই বহুভুজটির বাহুর সংখ্যা \(n = 12\)।</p>
+    </div>
+  </article>
+
+  <!-- Q13 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="2,3">
+    <span class="lang-badge badge-en">English — Question 13</span><span class="diff-tag">Hard | Numerical</span>
+    <p><strong>Q13.</strong> Find the rank of the word `ZENITH` when all permutations of its letters are arranged in alphabetical (dictionary) order. (Enter an exact integer.)</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(616\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> The \(6\) distinct letters in alphabetical order are `E, H, I, N, T, Z`.
+      <ul>
+        <li>Words starting with `E, H, I, N, T`: \(5 \times 5! = 5 \times 120 = 600\).</li>
+        <li>Now fix `Z` (remaining: `E, H, I, N, T`). The next letter in `ZENITH` is `E`, so fix `ZE` (remaining: `H, I, N, T`).</li>
+        <li>`ZEH...`: \(3! = 6\); `ZEI...`: \(3! = 6\).</li>
+        <li>Now fix `ZEN` (remaining: `H, I, T`): `ZENH...`: \(2! = 2\).</li>
+        <li>Now fix `ZENI` (remaining: `H, T`): `ZENIH...`: \(1! = 1\), followed by `ZENITH`: \(1\).</li>
+      </ul>
+      Total rank = \(600 + 6 + 6 + 2 + 1 + 1 = 616\).</p>
+    </div>
+  </article>
+
+  <article class="question-card card-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="bengali" data-syllabus-items="2,3">
+    <span class="lang-badge badge-bn">বাংলা — প্রশ্ন ১৩</span><span class="diff-tag">কঠিন | সংখ্যাসূচক</span>
+    <p><strong>প্রশ্ন ১৩.</strong> `ZENITH` শব্দটির অক্ষরগুলোর সকল বিন্যাসকে বর্ণানুক্রমে (অভিধানের ক্রমে) সাজালে `ZENITH` শব্দটির ক্রম (rank) কত হবে? (সঠিক পূর্ণসংখ্যা লেখো।)</p>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: \(616\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>সমাধান:</strong> `ZENITH`-এর \(6\)টি ভিন্ন অক্ষরের বর্ণানুক্রম হলো `E, H, I, N, T, Z`।
+      <ul>
+        <li>`E, H, I, N, T` দিয়ে শুরু হওয়া শব্দ: \(5 \times 5! = 5 \times 120 = 600\)।</li>
+        <li>এবার `Z` স্থির (অবশিষ্ট: `E, H, I, N, T`)। পরবর্তী অক্ষর `E`, তাই `ZE` স্থির (অবশিষ্ট: `H, I, N, T`)।</li>
+        <li>`ZEH...`: \(3! = 6\); `ZEI...`: \(3! = 6\)।</li>
+        <li>এবার `ZEN` স্থির (অবশিষ্ট: `H, I, T`): `ZENH...`: \(2! = 2\)।</li>
+        <li>এবার `ZENI` স্থির (অবশিষ্ট: `H, T`): `ZENIH...`: \(1! = 1\), এবং তারপরেই `ZENITH`: \(1\)।</li>
+      </ul>
+      মোট ক্রম = \(600 + 6 + 6 + 2 + 1 + 1 = 616\)।</p>
+    </div>
+  </article>
+
+  <!-- Q14 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="2,3">
+    <span class="lang-badge badge-en">English — Question 14</span><span class="diff-tag">Hard | Single-Correct MCQ</span>
+    <p><strong>Q14.</strong> In how many ways can \(6\) persons be seated around a circular table if two particular persons, \(A\) and \(B\), must not sit next to each other?</p>
+    <ul class="options-list">
+      <li>(A) \(48\)</li>
+      <li>(B) \(72\)</li>
+      <li>(C) \(96\)</li>
+      <li>(D) \(120\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(72\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Total circular arrangements of \(6\) persons = \((6 - 1)! = 5! = 120\).
+      If \(A\) and \(B\) sit together, treat them as \(1\) unit. Then \(5\) units around a circle can be seated in \((5 - 1)! = 4! = 24\) ways, and \(A, B\) can swap in \(2! = 2\) ways, giving \(24 \times 2 = 48\) arrangements.
+      Required ways = \(120 - 48 = 72\).</p>
+    </div>
+  </article>
+
+  <article class="question-card card-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="bengali" data-syllabus-items="2,3">
+    <span class="lang-badge badge-bn">বাংলা — প্রশ্ন ১৪</span><span class="diff-tag">কঠিন | একক-সঠিক MCQ</span>
+    <p><strong>প্রশ্ন ১৪.</strong> \(6\) জন ব্যক্তিকে একটি গোল টেবিলের চারপাশে কত উপায়ে বসানো যাবে, যদি দুইজন নির্দিষ্ট ব্যক্তি \(A\) এবং \(B\) পাশাপাশি না বসেন?</p>
+    <ul class="options-list">
+      <li>(A) \(48\)</li>
+      <li>(B) \(72\)</li>
+      <li>(C) \(96\)</li>
+      <li>(D) \(120\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \(72\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>সমাধান:</strong> \(6\) জন ব্যক্তির মোট বৃত্তাকার বিন্যাস = \((6 - 1)! = 5! = 120\)।
+      যদি \(A\) এবং \(B\) পাশাপাশি বসেন, তবে তাঁদের \(1\)টি একক ধরলে মোট \(5\)টি একক বৃত্তাকারে \((5 - 1)! = 4! = 24\) উপায়ে বসতে পারে, এবং \(A, B\) নিজেদের মধ্যে \(2! = 2\) উপায়ে বসতে পারে। সুতরাং একসাথে বসার উপায় = \(24 \times 2 = 48\)।
+      নির্ণেয় উপায় = \(120 - 48 = 72\)।</p>
+    </div>
+  </article>
+
+  <!-- Q15 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="1,2,3">
+    <span class="lang-badge badge-en">English — Question 15</span><span class="diff-tag">Hard | Numerical</span>
+    <p><strong>Q15.</strong> Find the sum of all \(4\)-digit numbers that can be formed using the digits \(1, 2, 3, 4\) without repetition. (Enter an exact integer.)</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(66660\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> There are \(4! = 24\) such numbers. By symmetry, each of the \(4\) digits appears in each place value (units, tens, hundreds, thousands) exactly \(3! = 6\) times.
+      The sum of the digits in each place is \(6 \times (1 + 2 + 3 + 4) = 6 \times 10 = 60\).
+      Therefore, the total sum is \(60 \times (1000 + 100 + 10 + 1) = 60 \times 1111 = 66660\).</p>
+    </div>
+  </article>
+
+  <article class="question-card card-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="bengali" data-syllabus-items="1,2,3">
+    <span class="lang-badge badge-bn">বাংলা — প্রশ্ন ১৫</span><span class="diff-tag">কঠিন | সংখ্যাসূচক</span>
+    <p><strong>প্রশ্ন ১৫.</strong> \(1, 2, 3, 4\) অঙ্কগুলো পুনরাবৃত্তি ছাড়া ব্যবহার করে গঠিত সকল \(4\)-অঙ্কের সংখ্যার যোগফল নির্ণয় করো। (সঠিক পূর্ণসংখ্যা লেখো।)</p>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: \(66660\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>সমাধান:</strong> মোট \(4! = 24\)টি সংখ্যা গঠিত হয়। প্রতিসাম্য অনুযায়ী, \(4\)টি অঙ্কের প্রতিটিই প্রতিটি স্থানীয় মানে (একক, দশক, শতক, হাজার) ঠিক \(3! = 6\) বার করে আসে।
+      প্রতিটি স্থানীয় মানের অঙ্কগুলোর যোগফল = \(6 \times (1 + 2 + 3 + 4) = 6 \times 10 = 60\)।
+      সুতরাং, সব সংখ্যার মোট যোগফল = \(60 \times (1000 + 100 + 10 + 1) = 60 \times 1111 = 66660\)।</p>
+    </div>
+  </article>
+
+  <!-- Q16 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="english" data-syllabus-items="1,2,3">
+    <span class="lang-badge badge-en">English — Question 16</span><span class="diff-tag">Hard | Single-Correct MCQ</span>
+    <p><strong>Q16.</strong> How many \(4\)-letter words (with or without meaning) can be formed using the letters of the word `EXAMINATION`?</p>
+    <ul class="options-list">
+      <li>(A) \(1680\)</li>
+      <li>(B) \(2436\)</li>
+      <li>(C) \(2454\)</li>
+      <li>(D) \(2520\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(2454\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> `EXAMINATION` has \(11\) letters: `A`(\(2\)), `I`(\(2\)), `N`(\(2\)), and `E, X, M, T, O` (\(1\) each) — that is, \(8\) distinct letters with \(3\) available pairs. Split by letter-repetition pattern:
+      <ul>
+        <li><strong>All \(4\) distinct:</strong> Choose \(4\) from \(8\) distinct letters and arrange: \(^8C_4 \times 4! = 70 \times 24 = 1680\).</li>
+        <li><strong>\(2\) alike and \(2\) distinct:</strong> Choose \(1\) pair from \(3\) pairs (`A, I, N`), choose \(2\) distinct from the remaining \(7\) letters, and arrange: \(^3C_1 \times ^7C_2 \times \frac{4!}{2!} = 3 \times 21 \times 12 = 756\).</li>
+        <li><strong>\(2\) alike and \(2\) alike:</strong> Choose \(2\) pairs from \(3\) pairs and arrange: \(^3C_2 \times \frac{4!}{2!\,2!} = 3 \times 6 = 18\).</li>
+      </ul>
+      Total \(4\)-letter words = \(1680 + 756 + 18 = 2454\).</p>
+    </div>
+  </article>
+
+  <article class="question-card card-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="bengali" data-syllabus-items="1,2,3">
+    <span class="lang-badge badge-bn">বাংলা — প্রশ্ন ১৬</span><span class="diff-tag">কঠিন | একক-সঠিক MCQ</span>
+    <p><strong>প্রশ্ন ১৬.</strong> `EXAMINATION` শব্দটির অক্ষরগুলো থেকে কতগুলো \(4\)-অক্ষরের শব্দ (অর্থপূর্ণ বা অর্থহীন) গঠন করা যায়?</p>
+    <ul class="options-list">
+      <li>(A) \(1680\)</li>
+      <li>(B) \(2436\)</li>
+      <li>(C) \(2454\)</li>
+      <li>(D) \(2520\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (C) \(2454\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>সমাধান:</strong> `EXAMINATION` শব্দে \(11\)টি অক্ষর আছে: `A`(\(2\)), `I`(\(2\)), `N`(\(2\)), এবং `E, X, M, T, O` (\(1\)টি করে) — অর্থাৎ মোট \(8\)টি ভিন্ন অক্ষর এবং \(3\)টি জোড়া। পুনরাবৃত্তির ধরন অনুযায়ী ভাগ করে পাই:
+      <ul>
+        <li><strong>সব \(4\)টি ভিন্ন:</strong> \(8\)টি ভিন্ন অক্ষর থেকে \(4\)টি নিয়ে বিন্যাস = \(^8C_4 \times 4! = 70 \times 24 = 1680\)।</li>
+        <li><strong>\(2\)টি এক ও \(2\)টি ভিন্ন:</strong> \(3\)টি জোড়া (`A, I, N`) থেকে \(1\)টি জোড়া, অবশিষ্ট \(7\)টি ভিন্ন অক্ষর থেকে \(2\)টি নিয়ে বিন্যাস = \(^3C_1 \times ^7C_2 \times \frac{4!}{2!} = 3 \times 21 \times 12 = 756\)।</li>
+        <li><strong>\(2\)টি এক ও বাকি \(2\)টি এক:</strong> \(3\)টি জোড়া থেকে \(2\)টি জোড়া নিয়ে বিন্যাস = \(^3C_2 \times \frac{4!}{2!\,2!} = 3 \times 6 = 18\)।</li>
+      </ul>
+      মোট \(4\)-অক্ষরের শব্দ = \(1680 + 756 + 18 = 2454\)।</p>
+    </div>
+  </article>
+
+  <!-- SECTION 4: PITFALLS & REVISION -->
+  <h2>Section 4: Common Pitfalls &amp; Revision Recap &nbsp;|&nbsp; অধ্যায় ৪: সাধারণ ভুল ও পুনরালোচনা</h2>
+
+  <div class="card">
+    <span class="lang-badge badge-en">English — Common Pitfalls &amp; Quick Recap</span>
+    <ul>
+      <li><strong>Confusing \(^nP_r\) with \(n^r\):</strong> Use \(^nP_r\) only when repetition is <em>not</em> allowed; use \(n^r\) when repetition is allowed.</li>
+      <li><strong>Double-counting in "At Least" selections:</strong> Never do \(^nC_1 \times ^{n-1}C_{r-1}\) to count selections with "at least 1" item—that double-counts selections containing 2 or more of those items. Always split into exact disjoint cases or use Complementary Counting.</li>
+      <li><strong>Forgetting the leading-zero restriction:</strong> When \(0\) is one of the available digits and the units digit has a condition (even, odd, divisible by \(5\)), always separate the case where \(0\) is at the units place.</li>
+      <li><strong>"Not all together" vs "No two together":</strong> For \(3\) or more restricted items, `Total - (All together)` leaves cases where \(2\) items are still adjacent. Use the Gap Method for "no two together".</li>
+      <li><strong>Quick Formula Check:</strong>
+        \(^nP_r = \frac{n!}{(n-r)!}\); &nbsp;
+        \(^nC_r = \frac{n!}{r!(n-r)!}\); &nbsp;
+        \(^nC_r = ^nC_{n-r}\); &nbsp;
+        \(^nC_r + ^nC_{r-1} = ^{n+1}C_r\); &nbsp;
+        Multiset: \(\frac{n!}{p!q!r!}\); &nbsp;
+        Circular: \((n-1)!\).
+      </li>
+    </ul>
+  </div>
+
+  <div class="card card-bn" lang="bn">
+    <span class="lang-badge badge-bn">বাংলা — সাধারণ ভুল ও সংক্ষিপ্ত পুনরালোচনা</span>
+    <ul>
+      <li><strong>\(^nP_r\) এবং \(n^r\) গুলিয়ে ফেলা:</strong> পুনরাবৃত্তি <em>অনুমোদিত না হলে</em> \(^nP_r\) এবং পুনরাবৃত্তি <em>অনুমোদিত হলে</em> \(n^r\) ব্যবহার করুন।</li>
+      <li><strong>"অন্তত ১টি" বাছাইয়ে দ্বিগুণ গণনা:</strong> অন্তত \(1\)টি বিশেষ বস্তু থাকার শর্তে কখনোই \(^nC_1 \times ^{n-1}C_{r-1}\) করবেন না—এতে ২টি বা তার বেশি বিশেষ বস্তু থাকা বাছাইগুলো একাধিকবার গণনা হয়। সর্বদা আলাদা নিখুঁত কেস করুন অথবা পরিপূরক গণনা ব্যবহার করুন।</li>
+      <li><strong>প্রথম স্থানে শূন্যের শর্ত ভুলে যাওয়া:</strong> উপলব্ধ অঙ্কের মধ্যে \(0\) থাকলে এবং এককের স্থানে শর্ত (জোড়, বিজোড়, \(5\) দ্বারা বিভাজ্য) থাকলে এককের স্থানে \(0\) থাকার কেসটি আলাদা করে নিন।</li>
+      <li><strong>"সবগুলো একসাথে নয়" বনাম "কোনো দুটি পাশাপাশি নয়":</strong> \(3\)টি বা তার বেশি বস্তুর ক্ষেত্রে `মোট - (সব একসাথে)` করলে ২টি বস্তু পাশাপাশি থাকার কেসগুলো থেকে যায়। "কোনো দুটি পাশাপাশি নয়" প্রশ্নে সর্বদা ফাঁকা স্থান পদ্ধতি ব্যবহার করুন।</li>
+      <li><strong>সূত্র একনজরে:</strong>
+        \(^nP_r = \frac{n!}{(n-r)!}\); &nbsp;
+        \(^nC_r = \frac{n!}{r!(n-r)!}\); &nbsp;
+        \(^nC_r = ^nC_{n-r}\); &nbsp;
+        \(^nC_r + ^nC_{r-1} = ^{n+1}C_r\); &nbsp;
+        অভিন্ন বস্তু: \(\frac{n!}{p!q!r!}\); &nbsp;
+        বৃত্তাকার: \((n-1)!\)।
+      </li>
+    </ul>
+  </div>
+
+  <!-- SECTION 5: COVERAGE CHECKLIST -->
+  <h2>Section 5: Syllabus Coverage Checklist &nbsp;|&nbsp; অধ্যায় ৫: পাঠ্যক্রম কভারেজ চেকলিস্ট</h2>
+
+  <div class="card">
+    <span class="lang-badge badge-en">English — Coverage Checklist</span>
+    <table>
+      <thead>
+        <tr>
+          <th>Syllabus Item &amp; Concept</th>
+          <th>Teaching Section</th>
+          <th>Worked Examples</th>
+          <th>Practice Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1. Fundamental Principle of Counting — Multiplication Principle</td>
+          <td>Section 1.1 (Concept 1)</td>
+          <td>Example 1, Example 3</td>
+          <td>Q1, Q2, Q6, Q15</td>
+        </tr>
+        <tr>
+          <td>1. Fundamental Principle of Counting — Addition Principle &amp; Disjoint Cases</td>
+          <td>Section 1.1 (Concept 1)</td>
+          <td>Example 1, Example 3</td>
+          <td>Q1, Q6, Q7, Q16</td>
+        </tr>
+        <tr>
+          <td>2. Meaning of \(P(n,r)\), Factorial Notation &amp; Repetition</td>
+          <td>Section 1.2 (Concept 2)</td>
+          <td>Example 2, Example 4</td>
+          <td>Q2, Q4, Q8, Q13, Q15</td>
+        </tr>
+        <tr>
+          <td>2. Meaning of \(C(n,r)\), Properties &amp; Relation with \(P(n,r)\)</td>
+          <td>Section 1.3 (Concept 3)</td>
+          <td>Example 2, Example 6</td>
+          <td>Q3, Q5, Q10, Q11, Q12, Q16</td>
+        </tr>
+        <tr>
+          <td>2 &amp; 3. Permutations of Identical Objects &amp; Circular Permutations</td>
+          <td>Section 1.4 (Concept 4)</td>
+          <td>Example 5</td>
+          <td>Q9, Q14, Q16</td>
+        </tr>
+        <tr>
+          <td>3. Simple Applications: Number Formation &amp; Constrained Words</td>
+          <td>Section 1.5 (Concept 5)</td>
+          <td>Example 3, Example 4, Example 5</td>
+          <td>Q6, Q7, Q8, Q9, Q15, Q16</td>
+        </tr>
+        <tr>
+          <td>3. Simple Applications: Dictionary Rank, Committees &amp; Geometry</td>
+          <td>Section 1.6 (Concept 6)</td>
+          <td>Example 6, Example 7</td>
+          <td>Q10, Q11, Q12, Q13</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card card-bn" lang="bn">
+    <span class="lang-badge badge-bn">বাংলা — পাঠ্যক্রম কভারেজ চেকলিস্ট</span>
+    <table>
+      <thead>
+        <tr>
+          <th>পাঠ্যক্রমের বিষয় ও ধারণা</th>
+          <th>শিক্ষাদান অধ্যায়</th>
+          <th>সমাধানসহ উদাহরণ</th>
+          <th>অনুশীলনী প্রশ্ন</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>১. গণনার মৌলিক নীতি — গুণের নীতি</td>
+          <td>অধ্যায় ১.১ (ধারণা ১)</td>
+          <td>উদাহরণ ১, উদাহরণ ৩</td>
+          <td>প্রশ্ন ১, ২, ৬, ১৫</td>
+        </tr>
+        <tr>
+          <td>১. গণনার মৌলিক নীতি — যোগের নীতি ও বিচ্ছিন্ন কেস</td>
+          <td>অধ্যায় ১.১ (ধারণা ১)</td>
+          <td>উদাহরণ ১, উদাহরণ ৩</td>
+          <td>প্রশ্ন ১, ৬, ৭, ১৬</td>
+        </tr>
+        <tr>
+          <td>২. \(P(n,r)\)-এর অর্থ, ফ্যাক্টোরিয়াল চিহ্ন ও পুনরাবৃত্তি</td>
+          <td>অধ্যায় ১.২ (ধারণা ২)</td>
+          <td>উদাহরণ ২, উদাহরণ ৪</td>
+          <td>প্রশ্ন ২, ৪, ৮, ১৩, ১৫</td>
+        </tr>
+        <tr>
+          <td>২. \(C(n,r)\)-এর অর্থ, ধর্মাবলী ও \(P(n,r)\)-এর সাথে সম্পর্ক</td>
+          <td>অধ্যায় ১.৩ (ধারণা ৩)</td>
+          <td>উদাহরণ ২, উদাহরণ ৬</td>
+          <td>প্রশ্ন ৩, ৫, ১০, ১১, ১২, ১৬</td>
+        </tr>
+        <tr>
+          <td>২ ও ৩. অভিন্ন বস্তুর বিন্যাস ও বৃত্তাকার বিন্যাস</td>
+          <td>অধ্যায় ১.৪ (ধারণা ৪)</td>
+          <td>উদাহরণ ৫</td>
+          <td>প্রশ্ন ৯, ১৪, ১৬</td>
+        </tr>
+        <tr>
+          <td>৩. সরল প্রয়োগ: সংখ্যা গঠন ও শর্তাধীন শব্দ বিন্যাস</td>
+          <td>অধ্যায় ১.৫ (ধারণা ৫)</td>
+          <td>উদাহরণ ৩, উদাহরণ ৪, উদাহরণ ৫</td>
+          <td>প্রশ্ন ৬, ৭, ৮, ৯, ১৫, ১৬</td>
+        </tr>
+        <tr>
+          <td>৩. সরল প্রয়োগ: অভিধান ক্রম, কমিটি গঠন ও জ্যামিতি</td>
+          <td>অধ্যায় ১.৬ (ধারণা ৬)</td>
+          <td>উদাহরণ ৬, উদাহরণ ৭</td>
+          <td>প্রশ্ন ১০, ১১, ১২, ১৩</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+</body>
+</html>

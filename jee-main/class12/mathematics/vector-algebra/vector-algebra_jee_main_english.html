@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vector Algebra — JEE Main Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'svg']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      line-height: 1.65;
+      color: #1E293B;
+      background-color: #FFFFFF;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+      max-width: 900px;
+      background-color: #FFFFFF;
+    }
+
+    h1, h2, h3, h4 {
+      color: #0F172A;
+      line-height: 1.3;
+      margin-top: 1.5em;
+      margin-bottom: 0.6em;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-top: 0;
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      border-bottom: 1px solid #CBD5E1;
+      padding-bottom: 6px;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      color: #1E3A8A;
+    }
+
+    p {
+      margin: 0.7em 0;
+      overflow-wrap: break-word;
+    }
+
+    ul, ol {
+      margin: 0.6em 0 0.9em;
+      padding-left: 1.4em;
+    }
+
+    li {
+      margin-bottom: 0.4em;
+    }
+
+    .meta-banner {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #2563EB;
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+    }
+
+    .meta-banner p {
+      margin: 0.3em 0;
+      font-size: 0.95rem;
+    }
+
+    .concept-block {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-left: 4px solid #0D9488;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin: 20px 0;
+    }
+
+    .formula-box {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 5px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      max-width: 100%;
+    }
+
+    .callout-note {
+      background-color: #EFF6FF;
+      border-left: 4px solid #2563EB;
+      padding: 10px 14px;
+      margin: 12px 0;
+      border-radius: 4px;
+    }
+
+    .callout-warn {
+      background-color: #FEF2F2;
+      border-left: 4px solid #DC2626;
+      padding: 10px 14px;
+      margin: 12px 0;
+      border-radius: 4px;
+    }
+
+    .example-block {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #2563EB;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin: 20px 0;
+    }
+
+    .example-label {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #2563EB;
+      margin-bottom: 4px;
+    }
+
+    .question-block {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin: 20px 0;
+    }
+
+    .question-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      border-bottom: 1px solid #E2E8F0;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .question-title {
+      font-weight: 700;
+      color: #0F172A;
+      font-size: 1.05rem;
+    }
+
+    .question-tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #0D9488;
+      background-color: #F0FDFA;
+      border: 1px solid #99F6E4;
+      border-radius: 4px;
+      padding: 2px 8px;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 10px 0;
+    }
+
+    .options-list li {
+      padding: 4px 0;
+    }
+
+    .answer-box {
+      background-color: #F0FDFA;
+      border: 1px solid #99F6E4;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin-top: 12px;
+      font-weight: 600;
+      color: #0F766E;
+    }
+
+    .solution-box {
+      background-color: #F8FAFC;
+      border-top: 1px dashed #CBD5E1;
+      padding: 10px 12px;
+      margin-top: 8px;
+      border-radius: 0 0 4px 4px;
+    }
+
+    .figure-wrap {
+      margin: 16px auto;
+      padding: 10px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .figure-wrap svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .figure-caption {
+      font-size: 0.88rem;
+      color: #475569;
+      margin-top: 6px;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+
+    th {
+      background-color: #F1F5F9;
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #F8FAFC;
+    }
+
+    mjx-container {
+      max-width: 100%;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        max-width: 100%;
+        font-size: 11pt;
+      }
+
+      h1, h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      .figure-wrap,
+      .formula-box,
+      .example-block,
+      .question-block,
+      table {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .concept-block {
+        border-color: #94A3B8;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+
+  <header>
+    <h1>Vector Algebra</h1>
+    <div class="meta-banner">
+      <p><strong>Exam Standard:</strong> JEE Main &nbsp;|&nbsp; <strong>Language:</strong> English</p>
+      <p><strong>Syllabus Scope:</strong> (1) Vectors and scalars; addition and components in two and three dimensions; (2) Scalar (dot) product and vector (cross) product.</p>
+      <p><strong>Learning Objectives:</strong> Distinguish scalars from vectors; resolve vectors into 2D and 3D rectangular components; apply geometric laws of addition, direction cosines, and the section formula; compute and interpret scalar (dot) and vector (cross) products; and solve multi-step algebraic and geometric JEE Main problems.</p>
+    </div>
+  </header>
+
+  <section aria-labelledby="sec-theory">
+    <h2 id="sec-theory">1. Core Concepts and Theory</h2>
+
+    <!-- Concept 1 -->
+    <div class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-1" data-tutorial-language="english" data-syllabus-items="1">
+      <h3>1.1 Scalars, Vectors, and Fundamental Types of Vectors</h3>
+      <p>Physical and geometric quantities fall into two primary categories based on whether direction is required to specify them completely:</p>
+      <ul>
+        <li><strong>Scalar:</strong> A quantity completely specified by a real number (magnitude) and an appropriate unit. Examples include mass, temperature, distance, speed, and work. Scalars obey ordinary real-number arithmetic.</li>
+        <li><strong>Vector:</strong> A quantity specified by both a non-negative <em>magnitude</em> and a <em>direction</em> in space, and which obeys the triangle or parallelogram law of vector addition. Examples include displacement, velocity, force, and torque. Geometrically, a vector \(\overrightarrow{AB}\) is represented by a directed line segment from initial point \(A\) to terminal point \(B\), with magnitude \(|\overrightarrow{AB}|\).</li>
+      </ul>
+      <div class="callout-note">
+        <strong>Important Distinction:</strong> Having both magnitude and direction is necessary but not sufficient for a quantity to be a vector. For instance, electric current has magnitude and a flow direction in a wire, yet it adds algebraically rather than by the parallelogram law, so it is a scalar.
+      </div>
+      <p>Key classifications of vectors used throughout 2D and 3D geometry:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Vector Type</th>
+            <th>Definition and Condition</th>
+            <th>Key Property</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Zero (Null) Vector, \(\vec{0}\)</td>
+            <td>Initial and terminal points coincide; magnitude is \(0\).</td>
+            <td>Direction is indeterminate; \(\vec{a} + \vec{0} = \vec{a}\).</td>
+          </tr>
+          <tr>
+            <td>Unit Vector, \(\hat{a}\)</td>
+            <td>A vector of magnitude \(1\).</td>
+            <td>\(\hat{a} = \dfrac{\vec{a}}{|\vec{a}|}\) for \(\vec{a} \ne \vec{0}\).</td>
+          </tr>
+          <tr>
+            <td>Equal Vectors</td>
+            <td>Same magnitude and same direction, regardless of initial point.</td>
+            <td>Free vectors can be translated parallel to themselves.</td>
+          </tr>
+          <tr>
+            <td>Negative Vector, \(-\vec{a}\)</td>
+            <td>Same magnitude as \(\vec{a}\) but opposite direction.</td>
+            <td>\(\vec{a} + (-\vec{a}) = \vec{0}\).</td>
+          </tr>
+          <tr>
+            <td>Collinear (Parallel) Vectors</td>
+            <td>Parallel to the same line, irrespective of magnitude or sense.</td>
+            <td>\(\vec{b} = \lambda \vec{a}\) for some scalar \(\lambda \in \mathbb{R}\) (\(\vec{a} \ne \vec{0}\)).</td>
+          </tr>
+          <tr>
+            <td>Coplanar Vectors</td>
+            <td>Vectors lying in or parallel to the same plane.</td>
+            <td>Any two non-zero vectors are always coplanar.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Concept 2 -->
+    <div class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-2" data-tutorial-language="english" data-syllabus-items="1">
+      <h3>1.2 Vector Addition, Subtraction, and Scalar Multiplication</h3>
+      <p>Because vectors carry direction, adding two vectors \(\vec{a}\) and \(\vec{b}\) requires combining their directed displacements geometrically:</p>
+      <ul>
+        <li><strong>Triangle Law of Addition:</strong> Place the tail of \(\vec{b}\) at the head of \(\vec{a}\). The resultant \(\vec{a} + \vec{b}\) is the vector from the tail of \(\vec{a}\) to the head of \(\vec{b}\).</li>
+        <li><strong>Parallelogram Law of Addition:</strong> Place \(\vec{a}\) and \(\vec{b}\) with a common tail \(O\). Complete the parallelogram with \(\vec{a}\) and \(\vec{b}\) as adjacent sides; the diagonal starting from \(O\) represents \(\vec{a} + \vec{b}\), while the other diagonal represents \(\vec{a} - \vec{b}\) or \(\vec{b} - \vec{a}\) depending on orientation.</li>
+        <li><strong>Polygon Law:</strong> Extending the triangle law to \(n\) vectors placed head-to-tail, the resultant runs from the first tail to the last head. If the head of the last vector meets the tail of the first, their sum is \(\vec{0}\).</li>
+      </ul>
+
+      <div class="figure-wrap">
+        <svg viewBox="0 0 640 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Triangle law and parallelogram law of vector addition">
+          <defs>
+            <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+            </marker>
+            <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+            </marker>
+            <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+            </marker>
+          </defs>
+          <!-- Left: Triangle Law -->
+          <text x="140" y="24" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0F172A" text-anchor="middle">Triangle Law</text>
+          <line x1="40" y1="170" x2="180" y2="170" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+          <line x1="180" y1="170" x2="245" y2="70" stroke="#0D9488" stroke-width="2.5" marker-end="url(#arrow-teal)"/>
+          <line x1="40" y1="170" x2="245" y2="70" stroke="#1E293B" stroke-width="2.5" marker-end="url(#arrow-dark)"/>
+          <text x="110" y="190" font-family="sans-serif" font-size="13" fill="#2563EB" font-weight="bold">a</text>
+          <text x="222" y="125" font-family="sans-serif" font-size="13" fill="#0D9488" font-weight="bold">b</text>
+          <text x="120" y="108" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">a + b</text>
+          <text x="26" y="176" font-family="sans-serif" font-size="12" fill="#475569">O</text>
+
+          <!-- Divider -->
+          <line x1="315" y1="20" x2="315" y2="200" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4,4"/>
+
+          <!-- Right: Parallelogram Law -->
+          <text x="480" y="24" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0F172A" text-anchor="middle">Parallelogram Law</text>
+          <line x1="360" y1="170" x2="500" y2="170" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+          <line x1="360" y1="170" x2="425" y2="70" stroke="#0D9488" stroke-width="2.5" marker-end="url(#arrow-teal)"/>
+          <line x1="500" y1="170" x2="565" y2="70" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,4"/>
+          <line x1="425" y1="70" x2="565" y2="70" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,4"/>
+          <line x1="360" y1="170" x2="565" y2="70" stroke="#1E293B" stroke-width="2.5" marker-end="url(#arrow-dark)"/>
+          <text x="430" y="190" font-family="sans-serif" font-size="13" fill="#2563EB" font-weight="bold">a</text>
+          <text x="378" y="115" font-family="sans-serif" font-size="13" fill="#0D9488" font-weight="bold">b</text>
+          <text x="470" y="132" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">a + b</text>
+          <text x="346" y="176" font-family="sans-serif" font-size="12" fill="#475569">O</text>
+          <path d="M 388 170 A 28 28 0 0 0 375 147" fill="none" stroke="#64748B" stroke-width="1.5"/>
+          <text x="392" y="158" font-family="sans-serif" font-size="12" fill="#475569">θ</text>
+        </svg>
+        <div class="figure-caption">Figure 1: Geometric addition of vectors using the triangle law (left) and parallelogram law (right).</div>
+      </div>
+
+      <p>If \(\theta\) is the angle between \(\vec{a}\) and \(\vec{b}\) (with \(0 \le \theta \le \pi\) when placed tail-to-tail), applying the Law of Cosines to the triangle gives the magnitude of the resultant:</p>
+      <div class="formula-box">
+        \[
+          |\vec{a} + \vec{b}| = \sqrt{|\vec{a}|^2 + |\vec{b}|^2 + 2|\vec{a}||\vec{b}|\cos\theta}, \qquad |\vec{a} - \vec{b}| = \sqrt{|\vec{a}|^2 + |\vec{b}|^2 - 2|\vec{a}||\vec{b}|\cos\theta}
+        \]
+      </div>
+      <p><strong>Triangle Inequality:</strong> For any two vectors \(\vec{a}\) and \(\vec{b}\), since \(-1 \le \cos\theta \le 1\):</p>
+      <div class="formula-box">
+        \[
+          \bigl||\vec{a}| - |\vec{b}|\bigr| \le |\vec{a} + \vec{b}| \le |\vec{a}| + |\vec{b}|
+        \]
+      </div>
+      <p>Equality on the right holds when \(\theta = 0\) (same direction), and equality on the left holds when \(\theta = \pi\) (opposite directions).</p>
+      <p><strong>Scalar Multiplication:</strong> For a scalar \(k \in \mathbb{R}\), \(k\vec{a}\) has magnitude \(|k||\vec{a}|\). It points in the same direction as \(\vec{a}\) if \(k &gt; 0\), in the opposite direction if \(k &lt; 0\), and equals \(\vec{0}\) if \(k = 0\).</p>
+    </div>
+
+    <!-- Concept 3 -->
+    <div class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-3" data-tutorial-language="english" data-syllabus-items="1">
+      <h3>1.3 Position Vectors and Components in Two and Three Dimensions</h3>
+      <p>In a right-handed Cartesian coordinate system with origin \(O(0, 0, 0)\), let \(\hat{i}, \hat{j}, \hat{k}\) be the mutually perpendicular unit vectors along the positive \(x\)-, \(y\)-, and \(z\)-axes, respectively. Any point \(P(x, y, z)\) has a unique <strong>position vector</strong>:</p>
+      <div class="formula-box">
+        \[
+          \vec{r} = \overrightarrow{OP} = x\hat{i} + y\hat{j} + z\hat{k}, \qquad |\vec{r}| = \sqrt{x^2 + y^2 + z^2}
+        \]
+      </div>
+      <p>In two dimensions (the \(xy\)-plane), the \(z\)-component is zero: \(\vec{r} = x\hat{i} + y\hat{j}\) and \(|\vec{r}| = \sqrt{x^2 + y^2}\). The scalars \(x, y, z\) are the <strong>scalar components</strong> of \(\vec{r}\), while \(x\hat{i}, y\hat{j}, z\hat{k}\) are its <strong>vector components</strong>.</p>
+
+      <div class="figure-wrap">
+        <svg viewBox="0 0 420 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D position vector and rectangular components">
+          <defs>
+            <marker id="ax-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+            </marker>
+            <marker id="vec-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+            </marker>
+          </defs>
+          <!-- Axes -->
+          <line x1="150" y1="160" x2="150" y2="22" stroke="#475569" stroke-width="1.8" marker-end="url(#ax-arr)"/>
+          <line x1="150" y1="160" x2="365" y2="160" stroke="#475569" stroke-width="1.8" marker-end="url(#ax-arr)"/>
+          <line x1="150" y1="160" x2="55" y2="235" stroke="#475569" stroke-width="1.8" marker-end="url(#ax-arr)"/>
+          <text x="158" y="28" font-family="sans-serif" font-size="13" fill="#0F172A" font-weight="bold">z</text>
+          <text x="372" y="164" font-family="sans-serif" font-size="13" fill="#0F172A" font-weight="bold">y</text>
+          <text x="42" y="242" font-family="sans-serif" font-size="13" fill="#0F172A" font-weight="bold">x</text>
+          <text x="134" y="158" font-family="sans-serif" font-size="12" fill="#475569">O</text>
+
+          <!-- Box projections -->
+          <line x1="150" y1="160" x2="290" y2="160" stroke="#0D9488" stroke-width="2" stroke-dasharray="4,3"/>
+          <line x1="290" y1="160" x2="245" y2="195" stroke="#0D9488" stroke-width="2" stroke-dasharray="4,3"/>
+          <line x1="105" y1="195" x2="245" y2="195" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="4,3"/>
+          <line x1="245" y1="195" x2="245" y2="75" stroke="#0D9488" stroke-width="2" stroke-dasharray="4,3"/>
+
+          <!-- Vector r -->
+          <line x1="150" y1="160" x2="245" y2="75" stroke="#2563EB" stroke-width="2.8" marker-end="url(#vec-r)"/>
+          <circle cx="245" cy="75" r="3.5" fill="#2563EB"/>
+          <text x="254" y="72" font-family="sans-serif" font-size="13" fill="#0F172A" font-weight="bold">P(x, y, z)</text>
+          <text x="184" y="108" font-family="sans-serif" font-size="13" fill="#2563EB" font-weight="bold">r</text>
+          <text x="218" y="153" font-family="sans-serif" font-size="12" fill="#0D9488">y</text>
+          <text x="275" y="185" font-family="sans-serif" font-size="12" fill="#0D9488">x</text>
+          <text x="252" y="138" font-family="sans-serif" font-size="12" fill="#0D9488">z</text>
+        </svg>
+        <div class="figure-caption">Figure 2: Position vector r of P(x, y, z) resolved into orthogonal components along the x-, y-, and z-axes.</div>
+      </div>
+
+      <p><strong>Component-wise Operations:</strong> Let \(\vec{a} = a_1\hat{i} + a_2\hat{j} + a_3\hat{k}\) and \(\vec{b} = b_1\hat{i} + b_2\hat{j} + b_3\hat{k}\). Then:</p>
+      <ul>
+        <li>\(\vec{a} \pm \vec{b} = (a_1 \pm b_1)\hat{i} + (a_2 \pm b_2)\hat{j} + (a_3 \pm b_3)\hat{k}\)</li>
+        <li>\(k\vec{a} = (ka_1)\hat{i} + (ka_2)\hat{j} + (ka_3)\hat{k}\)</li>
+        <li>\(\vec{a} = \vec{b} \iff a_1 = b_1,\; a_2 = b_2,\; a_3 = b_3\)</li>
+        <li>Displacement from \(A(x_1, y_1, z_1)\) to \(B(x_2, y_2, z_2)\): \(\overrightarrow{AB} = \overrightarrow{OB} - \overrightarrow{OA} = (x_2 - x_1)\hat{i} + (y_2 - y_1)\hat{j} + (z_2 - z_1)\hat{k}\).</li>
+      </ul>
+    </div>
+
+    <!-- Concept 4 -->
+    <div class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-4" data-tutorial-language="english" data-syllabus-items="1">
+      <h3>1.4 Direction Cosines, Direction Ratios, and the Section Formula</h3>
+      <p>If a non-zero vector \(\vec{r} = x\hat{i} + y\hat{j} + z\hat{k}\) makes angles \(\alpha, \beta, \gamma\) with the positive \(x\)-, \(y\)-, and \(z\)-axes respectively, its <strong>direction cosines</strong> are:</p>
+      <div class="formula-box">
+        \[
+          l = \cos\alpha = \frac{x}{|\vec{r}|}, \qquad m = \cos\beta = \frac{y}{|\vec{r}|}, \qquad n = \cos\gamma = \frac{z}{|\vec{r}|}
+        \]
+      </div>
+      <p>Notice that the unit vector along \(\vec{r}\) is simply \(\hat{r} = l\hat{i} + m\hat{j} + n\hat{k}\). Because \(|\hat{r}| = 1\), direction cosines always satisfy the fundamental identity:</p>
+      <div class="formula-box">
+        \[
+          l^2 + m^2 + n^2 = 1 \qquad (\text{equivalently, } \cos^2\alpha + \cos^2\beta + \cos^2\gamma = 1)
+        \]
+      </div>
+      <p>Any three numbers \(a, b, c\) proportional to \(l, m, n\) (not all zero) are called <strong>direction ratios</strong> of \(\vec{r}\). The components \((x, y, z)\) themselves form one set of direction ratios. Given direction ratios \(a, b, c\), the direction cosines are \(\pm\frac{a}{\sqrt{a^2+b^2+c^2}}, \pm\frac{b}{\sqrt{a^2+b^2+c^2}}, \pm\frac{c}{\sqrt{a^2+b^2+c^2}}\).</p>
+
+      <p><strong>Section Formula:</strong> Let \(A\) and \(B\) have position vectors \(\vec{a}\) and \(\vec{b}\). A point \(P\) dividing segment \(AB\) in the ratio \(m : n\) (\(m, n &gt; 0\)) has position vector:</p>
+      <div class="formula-box">
+        \[
+          \vec{p} = \frac{m\vec{b} + n\vec{a}}{m + n} \quad \text{(internal division)}, \qquad \vec{p} = \frac{m\vec{b} - n\vec{a}}{m - n} \quad \text{(external division, } m \ne n\text{)}
+        \]
+      </div>
+      <p>Setting \(m = n = 1\) gives the midpoint \(\frac{\vec{a} + \vec{b}}{2}\). Extending this to a triangle \(ABC\) with vertices \(\vec{a}, \vec{b}, \vec{c}\), the centroid \(G\) divides each median internally in the ratio \(2 : 1\) and has position vector \(\vec{g} = \frac{\vec{a} + \vec{b} + \vec{c}}{3}\).</p>
+    </div>
+
+    <!-- Concept 5 -->
+    <div class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-5" data-tutorial-language="english" data-syllabus-items="2">
+      <h3>1.5 Scalar (Dot) Product, Angle Between Vectors, and Projections</h3>
+      <p>The <strong>scalar (dot) product</strong> of two non-zero vectors \(\vec{a}\) and \(\vec{b}\) inclined at an angle \(\theta \in [0, \pi]\) is a scalar defined by:</p>
+      <div class="formula-box">
+        \[
+          \vec{a} \cdot \vec{b} = |\vec{a}|\,|\vec{b}|\cos\theta
+        \]
+      </div>
+      <p>If either \(\vec{a} = \vec{0}\) or \(\vec{b} = \vec{0}\), then \(\vec{a}\cdot\vec{b} = 0\). For the standard basis vectors, \(\hat{i}\cdot\hat{i} = \hat{j}\cdot\hat{j} = \hat{k}\cdot\hat{k} = 1\) and \(\hat{i}\cdot\hat{j} = \hat{j}\cdot\hat{k} = \hat{k}\cdot\hat{i} = 0\). Using bilinearity and commutativity (\(\vec{a}\cdot\vec{b} = \vec{b}\cdot\vec{a}\)), the component formula is:</p>
+      <div class="formula-box">
+        \[
+          \vec{a}\cdot\vec{b} = a_1 b_1 + a_2 b_2 + a_3 b_3
+        \]
+      </div>
+      <p><strong>Key Consequences and Applications:</strong></p>
+      <ul>
+        <li><strong>Norm and Angle:</strong> \(\vec{a}\cdot\vec{a} = |\vec{a}|^2\), and the angle between non-zero vectors \(\vec{a}\) and \(\vec{b}\) is \(\cos\theta = \dfrac{\vec{a}\cdot\vec{b}}{|\vec{a}||\vec{b}|}\).</li>
+        <li><strong>Orthogonality Test:</strong> Two non-zero vectors \(\vec{a}\) and \(\vec{b}\) are perpendicular (\(\vec{a} \perp \vec{b}\)) if and only if \(\vec{a}\cdot\vec{b} = 0\).</li>
+        <li><strong>Cauchy–Schwarz Inequality:</strong> Since \(|\cos\theta| \le 1\), we always have \(|\vec{a}\cdot\vec{b}| \le |\vec{a}||\vec{b}|\), with equality if and only if \(\vec{a}\) and \(\vec{b}\) are collinear.</li>
+        <li><strong>Scalar and Vector Projections:</strong> The scalar projection of \(\vec{a}\) onto a non-zero vector \(\vec{b}\) is \(\vec{a}\cdot\hat{b} = \dfrac{\vec{a}\cdot\vec{b}}{|\vec{b}|}\), which can be positive, zero, or negative depending on whether \(\theta\) is acute, right, or obtuse. The vector projection of \(\vec{a}\) onto \(\vec{b}\) is:
+          \[
+            \vec{a}_{\parallel} = \left(\frac{\vec{a}\cdot\vec{b}}{|\vec{b}|^2}\right)\vec{b}
+          \]
+          and the component of \(\vec{a}\) perpendicular to \(\vec{b}\) is \(\vec{a}_{\perp} = \vec{a} - \vec{a}_{\parallel}\).</li>
+      </ul>
+
+      <div class="figure-wrap">
+        <svg viewBox="0 0 420 180" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Geometric interpretation of scalar projection">
+          <defs>
+            <marker id="dot-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+            </marker>
+            <marker id="dot-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+            </marker>
+          </defs>
+          <line x1="60" y1="135" x2="360" y2="135" stroke="#2563EB" stroke-width="2.5" marker-end="url(#dot-b)"/>
+          <line x1="60" y1="135" x2="230" y2="40" stroke="#0D9488" stroke-width="2.5" marker-end="url(#dot-a)"/>
+          <line x1="230" y1="40" x2="230" y2="135" stroke="#64748B" stroke-width="1.6" stroke-dasharray="4,3"/>
+          <rect x="218" y="123" width="12" height="12" fill="none" stroke="#64748B" stroke-width="1.4"/>
+          <line x1="60" y1="148" x2="230" y2="148" stroke="#1E293B" stroke-width="1.8"/>
+          <line x1="60" y1="143" x2="60" y2="153" stroke="#1E293B" stroke-width="1.8"/>
+          <line x1="230" y1="143" x2="230" y2="153" stroke="#1E293B" stroke-width="1.8"/>
+          <path d="M 95 135 A 35 35 0 0 0 88 118" fill="none" stroke="#475569" stroke-width="1.5"/>
+          <text x="100" y="126" font-family="sans-serif" font-size="13" fill="#475569">θ</text>
+          <text x="135" y="75" font-family="sans-serif" font-size="14" fill="#0D9488" font-weight="bold">a</text>
+          <text x="345" y="126" font-family="sans-serif" font-size="14" fill="#2563EB" font-weight="bold">b</text>
+          <text x="145" y="167" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold" text-anchor="middle">|a| cos θ</text>
+          <text x="45" y="140" font-family="sans-serif" font-size="12" fill="#475569">O</text>
+        </svg>
+        <div class="figure-caption">Figure 3: Scalar projection |a| cos θ of vector a along the direction of vector b.</div>
+      </div>
+
+      <div class="callout-warn">
+        <strong>Common Pitfall:</strong> In scalar algebra, \(xy = xz\) with \(x \ne 0\) implies \(y = z\). In vector algebra, \(\vec{a}\cdot\vec{b} = \vec{a}\cdot\vec{c}\) with \(\vec{a} \ne \vec{0}\) only implies \(\vec{a}\cdot(\vec{b} - \vec{c}) = 0\), meaning either \(\vec{b} = \vec{c}\) or \(\vec{a} \perp (\vec{b} - \vec{c})\). Never cancel \(\vec{a}\) across a dot product!
+      </div>
+    </div>
+
+    <!-- Concept 6 -->
+    <div class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-6" data-tutorial-language="english" data-syllabus-items="2">
+      <h3>1.6 Vector (Cross) Product, Determinant Form, and Geometric Applications</h3>
+      <p>The <strong>vector (cross) product</strong> of two non-zero vectors \(\vec{a}\) and \(\vec{b}\) inclined at an angle \(\theta \in [0, \pi]\) is a vector defined by:</p>
+      <div class="formula-box">
+        \[
+          \vec{a} \times \vec{b} = \bigl(|\vec{a}|\,|\vec{b}|\sin\theta\bigr)\,\hat{n}
+        \]
+      </div>
+      <p>where \(\hat{n}\) is a unit vector perpendicular to both \(\vec{a}\) and \(\vec{b}\) such that \((\vec{a}, \vec{b}, \hat{n})\) forms a <strong>right-handed system</strong> (if the fingers of the right hand curl from \(\vec{a}\) toward \(\vec{b}\) through \(\theta\), the thumb points along \(\hat{n}\)). If \(\vec{a}\) and \(\vec{b}\) are collinear (\(\theta = 0\) or \(\pi\)), or if either is \(\vec{0}\), then \(\vec{a} \times \vec{b} = \vec{0}\).</p>
+
+      <p><strong>Algebraic Properties and Component Formula:</strong></p>
+      <ul>
+        <li><strong>Anticommutativity:</strong> \(\vec{a} \times \vec{b} = -(\vec{b} \times \vec{a})\). Order matters!</li>
+        <li><strong>Basis Products:</strong> \(\hat{i}\times\hat{i} = \hat{j}\times\hat{j} = \hat{k}\times\hat{k} = \vec{0}\); cyclically, \(\hat{i}\times\hat{j} = \hat{k}\), \(\hat{j}\times\hat{k} = \hat{i}\), \(\hat{k}\times\hat{i} = \hat{j}\).</li>
+        <li><strong>Determinant Expansion:</strong> For \(\vec{a} = a_1\hat{i} + a_2\hat{j} + a_3\hat{k}\) and \(\vec{b} = b_1\hat{i} + b_2\hat{j} + b_3\hat{k}\):
+          \[
+            \vec{a} \times \vec{b} = \begin{vmatrix} \hat{i} & \hat{j} & \hat{k} \\ a_1 & a_2 & a_3 \\ b_1 & b_2 & b_3 \end{vmatrix} = (a_2 b_3 - a_3 b_2)\hat{i} - (a_1 b_3 - a_3 b_1)\hat{j} + (a_1 b_2 - a_2 b_1)\hat{k}
+          \]
+        </li>
+      </ul>
+
+      <div class="figure-wrap">
+        <svg viewBox="0 0 420 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Geometric area of parallelogram and normal vector from cross product">
+          <defs>
+            <marker id="cp-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+            </marker>
+            <marker id="cp-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+            </marker>
+            <marker id="cp-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+            </marker>
+          </defs>
+          <!-- Shaded parallelogram -->
+          <polygon points="80,170 280,170 350,95 150,95" fill="#EFF6FF" stroke="none"/>
+          <line x1="280" y1="170" x2="350" y2="95" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line x1="150" y1="95" x2="350" y2="95" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <!-- Height -->
+          <line x1="150" y1="95" x2="150" y2="170" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <text x="156" y="138" font-family="sans-serif" font-size="12" fill="#475569">|b| sin θ</text>
+          <!-- Vectors -->
+          <line x1="80" y1="170" x2="280" y2="170" stroke="#2563EB" stroke-width="2.5" marker-end="url(#cp-a)"/>
+          <line x1="80" y1="170" x2="150" y2="95" stroke="#0D9488" stroke-width="2.5" marker-end="url(#cp-b)"/>
+          <line x1="80" y1="170" x2="80" y2="30" stroke="#1E293B" stroke-width="2.5" marker-end="url(#cp-n)"/>
+          <rect x="80" y="158" width="12" height="12" fill="none" stroke="#475569" stroke-width="1.2"/>
+          <text x="180" y="190" font-family="sans-serif" font-size="14" fill="#2563EB" font-weight="bold">a</text>
+          <text x="102" y="128" font-family="sans-serif" font-size="14" fill="#0D9488" font-weight="bold">b</text>
+          <text x="90" y="42" font-family="sans-serif" font-size="14" fill="#1E293B" font-weight="bold">a × b</text>
+          <text x="108" y="162" font-family="sans-serif" font-size="12" fill="#475569">θ</text>
+        </svg>
+        <div class="figure-caption">Figure 4: The magnitude |a × b| equals the area of the parallelogram spanned by a and b, and its direction is normal to their plane.</div>
+      </div>
+
+      <p><strong>Geometric Area Formulas and Lagrange's Identity:</strong></p>
+      <ul>
+        <li><strong>Area of a Parallelogram:</strong> With adjacent sides \(\vec{a}\) and \(\vec{b}\), area \(A = |\vec{a} \times \vec{b}|\). With diagonals \(\vec{d}_1\) and \(\vec{d}_2\), area \(A = \frac{1}{2}|\vec{d}_1 \times \vec{d}_2|\).</li>
+        <li><strong>Area of a Triangle:</strong> With adjacent sides \(\vec{a}\) and \(\vec{b}\), area \(A = \frac{1}{2}|\vec{a} \times \vec{b}|\). For vertices \(A(\vec{a}), B(\vec{b}), C(\vec{c})\), area \(A = \frac{1}{2}|\overrightarrow{AB} \times \overrightarrow{AC}| = \frac{1}{2}|\vec{a}\times\vec{b} + \vec{b}\times\vec{c} + \vec{c}\times\vec{a}|\).</li>
+        <li><strong>Unit Normal Vector:</strong> The two unit vectors perpendicular to both non-collinear vectors \(\vec{a}\) and \(\vec{b}\) are \(\pm\dfrac{\vec{a}\times\vec{b}}{|\vec{a}\times\vec{b}|}\).</li>
+        <li><strong>Lagrange's Identity:</strong> Because \(\sin^2\theta + \cos^2\theta = 1\):
+          \[
+            |\vec{a} \times \vec{b}|^2 + (\vec{a}\cdot\vec{b})^2 = |\vec{a}|^2|\vec{b}|^2
+          \]
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="sec-examples">
+    <h2 id="sec-examples">2. Worked Examples</h2>
+
+    <!-- Example 1 -->
+    <div class="example-block" data-tutorial-kind="example" data-tutorial-id="example-1" data-tutorial-language="english">
+      <div class="example-label">Example 1</div>
+      <h3>Resolving Vectors, Unit Vector, and Collinearity in 3D</h3>
+      <p><strong>Problem:</strong> Suppose two displacement vectors from the origin are \(\vec{a} = 2\hat{i} - \hat{j} + 2\hat{k}\) and \(\vec{b} = -\hat{i} + 4\hat{j} + \hat{k}\) (in metres). Find: (a) the unit vector in the direction of \(\vec{c} = 2\vec{a} - \vec{b}\), and (b) the value of \(\lambda\) for which \(\vec{d} = 10\hat{i} + \lambda\hat{j} + 6\hat{k}\) is collinear with \(\vec{c}\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>(a) Compute \(\vec{c}\) component by component:</p>
+      \[
+        \vec{c} = 2(2\hat{i} - \hat{j} + 2\hat{k}) - (-\hat{i} + 4\hat{j} + \hat{k}) = 5\hat{i} - 6\hat{j} + 3\hat{k}
+      \]
+      <p>Its magnitude is \(|\vec{c}| = \sqrt{5^2 + (-6)^2 + 3^2} = \sqrt{25 + 36 + 9} = \sqrt{70}\,\mathrm{m}\). Therefore, the required unit vector is:</p>
+      \[
+        \hat{c} = \frac{\vec{c}}{|\vec{c}|} = \frac{1}{\sqrt{70}}(5\hat{i} - 6\hat{j} + 3\hat{k})
+      \]
+      <p>(b) For \(\vec{d}\) to be collinear with \(\vec{c}\), there must exist a scalar \(\mu\) such that \(\vec{d} = \mu\vec{c}\):</p>
+      \[
+        10\hat{i} + \lambda\hat{j} + 6\hat{k} = 5\mu\hat{i} - 6\mu\hat{j} + 3\mu\hat{k}
+      \]
+      <p>Equating the \(\hat{i}\)-components gives \(5\mu = 10 \implies \mu = 2\). Checking the \(\hat{k}\)-components gives \(3(2) = 6\), which is consistent. Equating the \(\hat{j}\)-components yields \(\lambda = -6\mu = -12\).</p>
+    </div>
+
+    <!-- Example 2 -->
+    <div class="example-block" data-tutorial-kind="example" data-tutorial-id="example-2" data-tutorial-language="english">
+      <div class="example-label">Example 2</div>
+      <h3>Applying the Section Formula to a Triangle Median</h3>
+      <p><strong>Problem:</strong> In \(\triangle ABC\), the position vectors of vertices \(A, B, C\) are \(\vec{a} = \hat{i} + 2\hat{j} - \hat{k}\), \(\vec{b} = 3\hat{i} - \hat{j} + 2\hat{k}\), and \(\vec{c} = 5\hat{i} + 3\hat{j} + 4\hat{k}\). Find the position vector of the point \(P\) that divides the median \(AD\) (where \(D\) is the midpoint of \(BC\)) internally in the ratio \(2 : 1\), and verify that \(P\) is the centroid of \(\triangle ABC\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>First, find the position vector \(\vec{d}\) of the midpoint \(D\) of \(BC\):</p>
+      \[
+        \vec{d} = \frac{\vec{b} + \vec{c}}{2} = \frac{(3+5)\hat{i} + (-1+3)\hat{j} + (2+4)\hat{k}}{2} = 4\hat{i} + \hat{j} + 3\hat{k}
+      \]
+      <p>Next, \(P\) divides \(AD\) internally in the ratio \(2 : 1\), so using the section formula with \(m = 2\) and \(n = 1\):</p>
+      \[
+        \vec{p} = \frac{2\vec{d} + 1\vec{a}}{2 + 1} = \frac{2(4\hat{i} + \hat{j} + 3\hat{k}) + (\hat{i} + 2\hat{j} - \hat{k})}{3} = \frac{9\hat{i} + 4\hat{j} + 5\hat{k}}{3} = 3\hat{i} + \frac{4}{3}\hat{j} + \frac{5}{3}\hat{k}
+      \]
+      <p>Computing the centroid directly gives \(\frac{\vec{a}+\vec{b}+\vec{c}}{3} = \frac{(1+3+5)\hat{i} + (2-1+3)\hat{j} + (-1+2+4)\hat{k}}{3} = 3\hat{i} + \frac{4}{3}\hat{j} + \frac{5}{3}\hat{k}\), which matches \(\vec{p}\).</p>
+    </div>
+
+    <!-- Example 3 -->
+    <div class="example-block" data-tutorial-kind="example" data-tutorial-id="example-3" data-tutorial-language="english">
+      <div class="example-label">Example 3</div>
+      <h3>Angle Between Vectors and Orthogonal Decomposition</h3>
+      <p><strong>Problem:</strong> Let \(\vec{u} = 2\hat{i} + \hat{j} - 2\hat{k}\) and \(\vec{v} = \hat{i} + 2\hat{j} - 2\hat{k}\). Find: (a) the angle \(\theta\) between \(\vec{u}\) and \(\vec{v}\), and (b) the decomposition \(\vec{u} = \vec{u}_{\parallel} + \vec{u}_{\perp}\), where \(\vec{u}_{\parallel}\) is parallel to \(\vec{v}\) and \(\vec{u}_{\perp}\) is perpendicular to \(\vec{v}\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>(a) Compute the magnitudes and dot product:</p>
+      \[
+        |\vec{u}| = \sqrt{2^2 + 1^2 + (-2)^2} = 3, \qquad |\vec{v}| = \sqrt{1^2 + 2^2 + (-2)^2} = 3
+      \]
+      \[
+        \vec{u}\cdot\vec{v} = 2(1) + 1(2) + (-2)(-2) = 8
+      \]
+      <p>Hence \(\cos\theta = \dfrac{\vec{u}\cdot\vec{v}}{|\vec{u}||\vec{v}|} = \dfrac{8}{9}\), so \(\theta = \arccos\!\left(\dfrac{8}{9}\right)\).</p>
+      <p>(b) The vector projection of \(\vec{u}\) onto \(\vec{v}\) is:</p>
+      \[
+        \vec{u}_{\parallel} = \left(\frac{\vec{u}\cdot\vec{v}}{|\vec{v}|^2}\right)\vec{v} = \frac{8}{9}(\hat{i} + 2\hat{j} - 2\hat{k}) = \frac{8}{9}\hat{i} + \frac{16}{9}\hat{j} - \frac{16}{9}\hat{k}
+      \]
+      <p>Subtracting from \(\vec{u}\) gives the orthogonal component:</p>
+      \[
+        \vec{u}_{\perp} = \vec{u} - \vec{u}_{\parallel} = \frac{10}{9}\hat{i} - \frac{7}{9}\hat{j} - \frac{2}{9}\hat{k}
+      \]
+      <p>Check: \(\vec{u}_{\perp}\cdot\vec{v} = \frac{10(1) - 7(2) - 2(-2)}{9} = \frac{10 - 14 + 4}{9} = 0\), confirming orthogonality.</p>
+    </div>
+
+    <!-- Example 4 -->
+    <div class="example-block" data-tutorial-kind="example" data-tutorial-id="example-4" data-tutorial-language="english">
+      <div class="example-label">Example 4</div>
+      <h3>Evaluating Pairwise Dot Products of Balanced Unit Vectors</h3>
+      <p><strong>Problem:</strong> Three unit vectors \(\hat{a}, \hat{b}, \hat{c}\) satisfy \(\hat{a} + \hat{b} + \hat{c} = \vec{0}\). Evaluate \(\hat{a}\cdot\hat{b} + \hat{b}\cdot\hat{c} + \hat{c}\cdot\hat{a}\) and determine the angle between \(\hat{a}\) and \(\hat{b}\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Take the squared magnitude of \(\hat{a} + \hat{b} + \hat{c} = \vec{0}\):</p>
+      \[
+        |\hat{a} + \hat{b} + \hat{c}|^2 = (\hat{a} + \hat{b} + \hat{c})\cdot(\hat{a} + \hat{b} + \hat{c}) = 0
+      \]
+      <p>Expanding and using \(|\hat{a}| = |\hat{b}| = |\hat{c}| = 1\):</p>
+      \[
+        1 + 1 + 1 + 2(\hat{a}\cdot\hat{b} + \hat{b}\cdot\hat{c} + \hat{c}\cdot\hat{a}) = 0 \implies \hat{a}\cdot\hat{b} + \hat{b}\cdot\hat{c} + \hat{c}\cdot\hat{a} = -\frac{3}{2}
+      \]
+      <p>To find the angle \(\theta\) between \(\hat{a}\) and \(\hat{b}\), rearrange \(\hat{a} + \hat{b} = -\hat{c}\) and square both sides:</p>
+      \[
+        |\hat{a}|^2 + |\hat{b}|^2 + 2\hat{a}\cdot\hat{b} = |-\hat{c}|^2 \implies 1 + 1 + 2\cos\theta = 1 \implies \cos\theta = -\frac{1}{2}
+      \]
+      <p>Since \(\theta \in [0, \pi]\), the angle between \(\hat{a}\) and \(\hat{b}\) is \(\theta = \frac{2\pi}{3}\) (or \(120°\)).</p>
+    </div>
+
+    <!-- Example 5 -->
+    <div class="example-block" data-tutorial-kind="example" data-tutorial-id="example-5" data-tutorial-language="english">
+      <div class="example-label">Example 5</div>
+      <h3>Finding a Unit Normal Vector and Triangle Area via Cross Product</h3>
+      <p><strong>Problem:</strong> Find the unit vectors perpendicular to both \(\vec{p} = 3\hat{i} - \hat{j} + 2\hat{k}\) and \(\vec{q} = \hat{i} + 2\hat{j} - \hat{k}\), and calculate the area of the triangle whose two adjacent sides are represented by \(\vec{p}\) and \(\vec{q}\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Compute \(\vec{p} \times \vec{q}\) using the determinant:</p>
+      \[
+        \vec{p} \times \vec{q} = \begin{vmatrix} \hat{i} & \hat{j} & \hat{k} \\ 3 & -1 & 2 \\ 1 & 2 & -1 \end{vmatrix} = \bigl((-1)(-1) - 2(2)\bigr)\hat{i} - \bigl(3(-1) - 2(1)\bigr)\hat{j} + \bigl(3(2) - (-1)(1)\bigr)\hat{k} = -3\hat{i} + 5\hat{j} + 7\hat{k}
+      \]
+      <p>Its magnitude is \(|\vec{p} \times \vec{q}| = \sqrt{(-3)^2 + 5^2 + 7^2} = \sqrt{9 + 25 + 49} = \sqrt{83}\). Therefore:</p>
+      <ul>
+        <li>Unit normal vectors: \(\pm\dfrac{1}{\sqrt{83}}(-3\hat{i} + 5\hat{j} + 7\hat{k})\).</li>
+        <li>Area of the triangle: \(A = \frac{1}{2}|\vec{p} \times \vec{q}| = \dfrac{\sqrt{83}}{2}\) square units.</li>
+      </ul>
+    </div>
+
+    <!-- Example 6 -->
+    <div class="example-block" data-tutorial-kind="example" data-tutorial-id="example-6" data-tutorial-language="english">
+      <div class="example-label">Example 6</div>
+      <h3>Applying Lagrange's Identity to Relate Cross and Dot Products</h3>
+      <p><strong>Problem:</strong> If \(|\vec{a}| = 5\), \(|\vec{b}| = 12\), and \(|\vec{a} \times \vec{b}| = 36\), find the possible values of \(|\vec{a}\cdot\vec{b}|\) and \(|\vec{a} + \vec{b}|\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>By Lagrange's identity, \(|\vec{a} \times \vec{b}|^2 + (\vec{a}\cdot\vec{b})^2 = |\vec{a}|^2 |\vec{b}|^2\):</p>
+      \[
+        36^2 + (\vec{a}\cdot\vec{b})^2 = 5^2 \cdot 12^2 = 3600 \implies (\vec{a}\cdot\vec{b})^2 = 3600 - 1296 = 2304 = 48^2
+      \]
+      <p>Thus \(|\vec{a}\cdot\vec{b}| = 48\), which means \(\vec{a}\cdot\vec{b} = \pm 48\). Now compute \(|\vec{a} + \vec{b}|^2\):</p>
+      \[
+        |\vec{a} + \vec{b}|^2 = |\vec{a}|^2 + |\vec{b}|^2 + 2(\vec{a}\cdot\vec{b}) = 25 + 144 \pm 96 = 169 \pm 96
+      \]
+      <p>Hence \(|\vec{a} + \vec{b}| = \sqrt{265}\) (when \(\vec{a}\cdot\vec{b} = 48\)) or \(|\vec{a} + \vec{b}| = \sqrt{73}\) (when \(\vec{a}\cdot\vec{b} = -48\)).</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="sec-practice">
+    <h2 id="sec-practice">3. Practice Questions (JEE Main Level)</h2>
+    <p>Attempt all 15 original practice questions below. Questions 1–4, 6–10, 12, and 14 are single-correct MCQs; Questions 5, 11, 13, and 15 are numerical-answer questions (provide exact integer values).</p>
+
+    <!-- Q1 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="question-1" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="question-header">
+        <span class="question-title">Question 1 (Single-Correct MCQ)</span>
+        <span class="question-tag">Easy &bull; Item 1</span>
+      </div>
+      <p>A particle moves from point \(A(1, -2, 3)\) to point \(B(4, 2, -9)\) in space (coordinates in metres). Which of the following is the unit vector along the displacement \(\overrightarrow{AB}\)?</p>
+      <ul class="options-list">
+        <li>(A) \(\dfrac{1}{13}(3\hat{i} + 4\hat{j} - 12\hat{k})\)</li>
+        <li>(B) \(\dfrac{1}{13}(3\hat{i} - 4\hat{j} + 12\hat{k})\)</li>
+        <li>(C) \(\dfrac{1}{\sqrt{11}}(3\hat{i} + 4\hat{j} - 12\hat{k})\)</li>
+        <li>(D) \(\dfrac{1}{13}(5\hat{i} - 6\hat{k})\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The displacement vector is \(\overrightarrow{AB} = (4 - 1)\hat{i} + (2 - (-2))\hat{j} + (-9 - 3)\hat{k} = 3\hat{i} + 4\hat{j} - 12\hat{k}\). Its magnitude is \(|\overrightarrow{AB}| = \sqrt{3^2 + 4^2 + (-12)^2} = \sqrt{9 + 16 + 144} = \sqrt{169} = 13\,\mathrm{m}\). Dividing \(\overrightarrow{AB}\) by \(13\) gives \(\dfrac{1}{13}(3\hat{i} + 4\hat{j} - 12\hat{k})\).
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="question-2" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="question-header">
+        <span class="question-title">Question 2 (Single-Correct MCQ)</span>
+        <span class="question-tag">Easy &bull; Item 1</span>
+      </div>
+      <p>If a vector \(\vec{r}\) makes angles \(\dfrac{\pi}{3}\) with the positive \(x\)-axis, \(\dfrac{\pi}{4}\) with the positive \(y\)-axis, and an acute angle \(\gamma\) with the positive \(z\)-axis, what is the value of \(\gamma\)?</p>
+      <ul class="options-list">
+        <li>(A) \(\dfrac{\pi}{6}\)</li>
+        <li>(B) \(\dfrac{\pi}{4}\)</li>
+        <li>(C) \(\dfrac{\pi}{3}\)</li>
+        <li>(D) \(\dfrac{2\pi}{3}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Using the direction cosine identity \(\cos^2\alpha + \cos^2\beta + \cos^2\gamma = 1\):
+        \[
+          \cos^2\!\left(\frac{\pi}{3}\right) + \cos^2\!\left(\frac{\pi}{4}\right) + \cos^2\gamma = 1 \implies \frac{1}{4} + \frac{1}{2} + \cos^2\gamma = 1 \implies \cos^2\gamma = \frac{1}{4}
+        \]
+        Since \(\gamma\) is acute, \(\cos\gamma = \dfrac{1}{2}\), which gives \(\gamma = \dfrac{\pi}{3}\).
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="question-3" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="question-header">
+        <span class="question-title">Question 3 (Single-Correct MCQ)</span>
+        <span class="question-tag">Medium &bull; Item 1</span>
+      </div>
+      <p>Two forces \(\vec{F}_1\) and \(\vec{F}_2\) of magnitudes \(6\,\mathrm{N}\) and \(10\,\mathrm{N}\) act at a point. If the magnitude of their resultant \(\vec{R} = \vec{F}_1 + \vec{F}_2\) is \(14\,\mathrm{N}\), what is the angle between \(\vec{F}_1\) and \(\vec{F}_2\)?</p>
+      <ul class="options-list">
+        <li>(A) \(30°\)</li>
+        <li>(B) \(45°\)</li>
+        <li>(C) \(60°\)</li>
+        <li>(D) \(120°\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> By the parallelogram law of addition, \(|\vec{R}|^2 = |\vec{F}_1|^2 + |\vec{F}_2|^2 + 2|\vec{F}_1||\vec{F}_2|\cos\theta\):
+        \[
+          14^2 = 6^2 + 10^2 + 2(6)(10)\cos\theta \implies 196 = 136 + 120\cos\theta \implies \cos\theta = \frac{60}{120} = \frac{1}{2}
+        \]
+        Therefore, \(\theta = 60°\).
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="question-4" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="question-header">
+        <span class="question-title">Question 4 (Single-Correct MCQ)</span>
+        <span class="question-tag">Medium &bull; Item 1</span>
+      </div>
+      <p>The position vectors of points \(P\) and \(Q\) are \(\vec{p} = 2\vec{a} + \vec{b}\) and \(\vec{q} = \vec{a} - 3\vec{b}\), respectively. What is the position vector of the point \(R\) that divides the line segment \(PQ\) externally in the ratio \(1 : 2\)?</p>
+      <ul class="options-list">
+        <li>(A) \(3\vec{a} + 5\vec{b}\)</li>
+        <li>(B) \(3\vec{a} - 5\vec{b}\)</li>
+        <li>(C) \(\dfrac{4}{3}\vec{a} - \dfrac{5}{3}\vec{b}\)</li>
+        <li>(D) \(-3\vec{a} - 5\vec{b}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Using the external section formula with \(m = 1\) and \(n = 2\):
+        \[
+          \vec{r} = \frac{m\vec{q} - n\vec{p}}{m - n} = \frac{1(\vec{a} - 3\vec{b}) - 2(2\vec{a} + \vec{b})}{1 - 2} = \frac{-3\vec{a} - 5\vec{b}}{-1} = 3\vec{a} + 5\vec{b}
+        \]
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="question-5" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="question-header">
+        <span class="question-title">Question 5 (Numerical-Answer)</span>
+        <span class="question-tag">Medium &bull; Item 1</span>
+      </div>
+      <p>The points \(A(2, 3, -1)\), \(B(5, 1, 2)\), and \(C(11, p, q)\) are collinear. Find the exact integer value of \(q - p\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 11</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Compute \(\overrightarrow{AB} = 3\hat{i} - 2\hat{j} + 3\hat{k}\) and \(\overrightarrow{AC} = 9\hat{i} + (p - 3)\hat{j} + (q + 1)\hat{k}\). Since \(A, B, C\) are collinear, \(\overrightarrow{AC} = k\,\overrightarrow{AB}\) for some scalar \(k\). Comparing the \(\hat{i}\)-components gives \(9 = 3k \implies k = 3\). Equating the remaining components:
+        \[
+          p - 3 = 3(-2) = -6 \implies p = -3, \qquad q + 1 = 3(3) = 9 \implies q = 8
+        \]
+        Hence \(q - p = 8 - (-3) = 11\).
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="question-6" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="question-header">
+        <span class="question-title">Question 6 (Single-Correct MCQ)</span>
+        <span class="question-tag">Easy &bull; Item 2</span>
+      </div>
+      <p>For what value of \(\alpha\) are the vectors \(\vec{u} = 2\hat{i} + \alpha\hat{j} + \hat{k}\) and \(\vec{v} = 4\hat{i} - 2\hat{j} - 2\hat{k}\) perpendicular to each other?</p>
+      <ul class="options-list">
+        <li>(A) \(1\)</li>
+        <li>(B) \(2\)</li>
+        <li>(C) \(3\)</li>
+        <li>(D) \(4\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Two non-zero vectors are perpendicular if and only if their dot product is zero:
+        \[
+          \vec{u}\cdot\vec{v} = 2(4) + \alpha(-2) + 1(-2) = 8 - 2\alpha - 2 = 0 \implies 2\alpha = 6 \implies \alpha = 3
+        \]
+      </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="question-7" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="question-header">
+        <span class="question-title">Question 7 (Single-Correct MCQ)</span>
+        <span class="question-tag">Medium &bull; Item 2</span>
+      </div>
+      <p>What is the vector projection of \(\vec{a} = 4\hat{i} + \hat{j} - 2\hat{k}\) onto \(\vec{b} = 2\hat{i} + 2\hat{j} - \hat{k}\)?</p>
+      <ul class="options-list">
+        <li>(A) \(\dfrac{4}{3}(2\hat{i} + 2\hat{j} - \hat{k})\)</li>
+        <li>(B) \(4(2\hat{i} + 2\hat{j} - \hat{k})\)</li>
+        <li>(C) \(\dfrac{4}{9}(2\hat{i} + 2\hat{j} - \hat{k})\)</li>
+        <li>(D) \(\dfrac{4}{3}(4\hat{i} + \hat{j} - 2\hat{k})\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Compute \(\vec{a}\cdot\vec{b} = 4(2) + 1(2) + (-2)(-1) = 8 + 2 + 2 = 12\), and \(|\vec{b}|^2 = 2^2 + 2^2 + (-1)^2 = 9\). The vector projection of \(\vec{a}\) onto \(\vec{b}\) is:
+        \[
+          \left(\frac{\vec{a}\cdot\vec{b}}{|\vec{b}|^2}\right)\vec{b} = \frac{12}{9}(2\hat{i} + 2\hat{j} - \hat{k}) = \frac{4}{3}(2\hat{i} + 2\hat{j} - \hat{k})
+        \]
+      </div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="question-8" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="question-header">
+        <span class="question-title">Question 8 (Single-Correct MCQ)</span>
+        <span class="question-tag">Medium &bull; Item 2</span>
+      </div>
+      <p>Let \(\vec{a}\) and \(\vec{b}\) be two vectors such that \(|\vec{a}| = 3\), \(|\vec{b}| = 4\), and \(|\vec{a} - \vec{b}| = \sqrt{13}\). What is the angle between \(\vec{a}\) and \(\vec{b}\)?</p>
+      <ul class="options-list">
+        <li>(A) \(\dfrac{\pi}{6}\)</li>
+        <li>(B) \(\dfrac{\pi}{4}\)</li>
+        <li>(C) \(\dfrac{\pi}{3}\)</li>
+        <li>(D) \(\dfrac{2\pi}{3}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Squaring \(|\vec{a} - \vec{b}|\) gives:
+        \[
+          |\vec{a} - \vec{b}|^2 = |\vec{a}|^2 + |\vec{b}|^2 - 2|\vec{a}||\vec{b}|\cos\theta \implies 13 = 9 + 16 - 2(3)(4)\cos\theta \implies 24\cos\theta = 12 \implies \cos\theta = \frac{1}{2}
+        \]
+        Hence \(\theta = \dfrac{\pi}{3}\).
+      </div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="question-9" data-tutorial-language="english" data-syllabus-items="1,2">
+      <div class="question-header">
+        <span class="question-title">Question 9 (Single-Correct MCQ)</span>
+        <span class="question-tag">Hard &bull; Items 1, 2</span>
+      </div>
+      <p>If \(\hat{a}\) and \(\hat{b}\) are two unit vectors inclined at an angle \(\theta\) (\(0 \le \theta \le \pi\)) such that \(|\hat{a} + \hat{b}| &lt; 1\), which interval must contain \(\theta\)?</p>
+      <ul class="options-list">
+        <li>(A) \(0 \le \theta &lt; \dfrac{\pi}{3}\)</li>
+        <li>(B) \(\dfrac{\pi}{3} &lt; \theta &lt; \dfrac{2\pi}{3}\)</li>
+        <li>(C) \(\dfrac{2\pi}{3} &lt; \theta \le \pi\)</li>
+        <li>(D) \(\dfrac{\pi}{2} &lt; \theta &lt; \dfrac{2\pi}{3}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Square the condition \(|\hat{a} + \hat{b}| &lt; 1\):
+        \[
+          |\hat{a} + \hat{b}|^2 = 1 + 1 + 2\cos\theta &lt; 1 \implies 2\cos\theta &lt; -1 \implies \cos\theta &lt; -\frac{1}{2}
+        \]
+        On the interval \([0, \pi]\), \(\cos\theta\) is strictly decreasing and equals \(-\frac{1}{2}\) at \(\frac{2\pi}{3}\). Thus \(\dfrac{2\pi}{3} &lt; \theta \le \pi\).
+      </div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="question-10" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="question-header">
+        <span class="question-title">Question 10 (Single-Correct MCQ)</span>
+        <span class="question-tag">Easy &bull; Item 2</span>
+      </div>
+      <p>If \(\vec{a} = 2\hat{i} - 3\hat{j} + \hat{k}\) and \(\vec{b} = \hat{i} + 4\hat{j} - 2\hat{k}\), what is \(\vec{a} \times \vec{b}\)?</p>
+      <ul class="options-list">
+        <li>(A) \(2\hat{i} + 5\hat{j} + 11\hat{k}\)</li>
+        <li>(B) \(2\hat{i} - 5\hat{j} + 11\hat{k}\)</li>
+        <li>(C) \(-2\hat{i} + 5\hat{j} - 11\hat{k}\)</li>
+        <li>(D) \(2\hat{i} + 3\hat{j} + 11\hat{k}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Expanding the determinant:
+        \[
+          \vec{a}\times\vec{b} = \begin{vmatrix} \hat{i} & \hat{j} & \hat{k} \\ 2 & -3 & 1 \\ 1 & 4 & -2 \end{vmatrix} = \bigl((-3)(-2) - 1(4)\bigr)\hat{i} - \bigl(2(-2) - 1(1)\bigr)\hat{j} + \bigl(2(4) - (-3)(1)\bigr)\hat{k} = 2\hat{i} + 5\hat{j} + 11\hat{k}
+        \]
+      </div>
+    </div>
+
+    <!-- Q11 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="question-11" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="question-header">
+        <span class="question-title">Question 11 (Numerical-Answer)</span>
+        <span class="question-tag">Medium &bull; Item 2</span>
+      </div>
+      <p>The two diagonals of a parallelogram are given by \(\vec{d}_1 = 3\hat{i} + \hat{j} - 2\hat{k}\) and \(\vec{d}_2 = \hat{i} - 3\hat{j} + 4\hat{k}\). Find the exact integer value of the square of the area of the parallelogram (in square units).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 75</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The area of a parallelogram with diagonals \(\vec{d}_1\) and \(\vec{d}_2\) is \(A = \frac{1}{2}|\vec{d}_1 \times \vec{d}_2|\). Compute the cross product:
+        \[
+          \vec{d}_1 \times \vec{d}_2 = \begin{vmatrix} \hat{i} & \hat{j} & \hat{k} \\ 3 & 1 & -2 \\ 1 & -3 & 4 \end{vmatrix} = (4 - 6)\hat{i} - (12 + 2)\hat{j} + (-9 - 1)\hat{k} = -2\hat{i} - 14\hat{j} - 10\hat{k}
+        \]
+        Then \(|\vec{d}_1 \times \vec{d}_2|^2 = (-2)^2 + (-14)^2 + (-10)^2 = 4 + 196 + 100 = 300\). Therefore, \(A^2 = \frac{1}{4}(300) = 75\).
+      </div>
+    </div>
+
+    <!-- Q12 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="question-12" data-tutorial-language="english" data-syllabus-items="1,2">
+      <div class="question-header">
+        <span class="question-title">Question 12 (Single-Correct MCQ)</span>
+        <span class="question-tag">Medium &bull; Items 1, 2</span>
+      </div>
+      <p>What is the area (in square units) of the triangle with vertices \(A(1, 1, 2)\), \(B(2, 3, 5)\), and \(C(1, 5, 5)\)?</p>
+      <ul class="options-list">
+        <li>(A) \(\dfrac{\sqrt{61}}{2}\)</li>
+        <li>(B) \(\sqrt{61}\)</li>
+        <li>(C) \(\dfrac{\sqrt{53}}{2}\)</li>
+        <li>(D) \(\dfrac{11}{2}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Find two adjacent side vectors: \(\overrightarrow{AB} = \hat{i} + 2\hat{j} + 3\hat{k}\) and \(\overrightarrow{AC} = 0\hat{i} + 4\hat{j} + 3\hat{k}\). Their cross product is:
+        \[
+          \overrightarrow{AB} \times \overrightarrow{AC} = \begin{vmatrix} \hat{i} & \hat{j} & \hat{k} \\ 1 & 2 & 3 \\ 0 & 4 & 3 \end{vmatrix} = -6\hat{i} - 3\hat{j} + 4\hat{k}
+        \]
+        Thus \(A = \frac{1}{2}|\overrightarrow{AB} \times \overrightarrow{AC}| = \frac{1}{2}\sqrt{(-6)^2 + (-3)^2 + 4^2} = \dfrac{\sqrt{61}}{2}\) square units.
+      </div>
+    </div>
+
+    <!-- Q13 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="question-13" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="question-header">
+        <span class="question-title">Question 13 (Numerical-Answer)</span>
+        <span class="question-tag">Hard &bull; Item 2</span>
+      </div>
+      <p>Let \(\vec{a}\) and \(\vec{b}\) be two vectors such that \(|\vec{a}| = 4\), \(|\vec{b}| = 5\), and \(\vec{a}\cdot\vec{b} = 12\). Find the exact integer value of \(|\vec{a} \times \vec{b}|\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 16</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> By Lagrange's identity, \(|\vec{a} \times \vec{b}|^2 + (\vec{a}\cdot\vec{b})^2 = |\vec{a}|^2|\vec{b}|^2\):
+        \[
+          |\vec{a} \times \vec{b}|^2 + 12^2 = 4^2 \cdot 5^2 = 400 \implies |\vec{a} \times \vec{b}|^2 = 400 - 144 = 256 \implies |\vec{a} \times \vec{b}| = 16
+        \]
+      </div>
+    </div>
+
+    <!-- Q14 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="question-14" data-tutorial-language="english" data-syllabus-items="1,2">
+      <div class="question-header">
+        <span class="question-title">Question 14 (Single-Correct MCQ)</span>
+        <span class="question-tag">Hard &bull; Items 1, 2</span>
+      </div>
+      <p>Let \(\vec{a} = \hat{i} + \hat{j} + \hat{k}\) and \(\vec{b} = \hat{i} - \hat{j}\). If a vector \(\vec{c}\) satisfies \(\vec{a} \times \vec{c} = \vec{b}\) and \(\vec{a}\cdot\vec{c} = 4\), what is \(\vec{c}\)?</p>
+      <ul class="options-list">
+        <li>(A) \(\hat{i} + \hat{j} + 2\hat{k}\)</li>
+        <li>(B) \(2\hat{i} + \hat{j} + \hat{k}\)</li>
+        <li>(C) \(\hat{i} + 2\hat{j} + \hat{k}\)</li>
+        <li>(D) \(2\hat{i} + 2\hat{j}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(\vec{c} = x\hat{i} + y\hat{j} + z\hat{k}\). Expanding \(\vec{a} \times \vec{c} = \vec{b}\) gives:
+        \[
+          (z - y)\hat{i} + (x - z)\hat{j} + (y - x)\hat{k} = \hat{i} - \hat{j}
+        \]
+        Equating components yields \(y - x = 0 \implies x = y\), and \(z - y = 1 \implies z = y + 1\). Substituting into \(\vec{a}\cdot\vec{c} = 4\):
+        \[
+          x + y + z = y + y + (y + 1) = 3y + 1 = 4 \implies y = 1
+        \]
+        Hence \(x = 1\), \(y = 1\), and \(z = 2\), so \(\vec{c} = \hat{i} + \hat{j} + 2\hat{k}\).
+      </div>
+    </div>
+
+    <!-- Q15 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="question-15" data-tutorial-language="english" data-syllabus-items="1,2">
+      <div class="question-header">
+        <span class="question-title">Question 15 (Numerical-Answer)</span>
+        <span class="question-tag">Hard &bull; Items 1, 2</span>
+      </div>
+      <p>Let \(\vec{a} = \hat{i} + \hat{j} + \hat{k}\) and \(\vec{b} = 2\hat{i} - \hat{j} + 2\hat{k}\). If \(\vec{c}\) is any unit vector, find the maximum possible value of \(\bigl(\vec{c} \cdot (\vec{a} \times \vec{b})\bigr)^2\) (exact integer).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 18</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> First compute \(\vec{a} \times \vec{b}\):
+        \[
+          \vec{a} \times \vec{b} = \begin{vmatrix} \hat{i} & \hat{j} & \hat{k} \\ 1 & 1 & 1 \\ 2 & -1 & 2 \end{vmatrix} = (2 + 1)\hat{i} - (2 - 2)\hat{j} + (-1 - 2)\hat{k} = 3\hat{i} - 3\hat{k}
+        \]
+        By the Cauchy–Schwarz inequality, \(|\vec{c} \cdot (\vec{a} \times \vec{b})| \le |\vec{c}|\,|\vec{a} \times \vec{b}|\). Since \(|\vec{c}| = 1\), the maximum value of \(\bigl(\vec{c} \cdot (\vec{a} \times \vec{b})\bigr)^2\) is \(|\vec{a} \times \vec{b}|^2 = 3^2 + (-3)^2 = 18\), achieved when \(\vec{c} = \pm\frac{1}{\sqrt{2}}(\hat{i} - \hat{k})\).
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="sec-pitfalls">
+    <h2 id="sec-pitfalls">4. Common Pitfalls and Concise Revision Recap</h2>
+    <ul>
+      <li><strong>No Vector Division or Cancellation:</strong> Never divide by a vector, and never cancel a vector from \(\vec{a}\cdot\vec{b} = \vec{a}\cdot\vec{c}\) or \(\vec{a}\times\vec{b} = \vec{a}\times\vec{c}\) unless additional orthogonality/collinearity information is known.</li>
+      <li><strong>Order in Cross Product:</strong> \(\vec{a}\times\vec{b} = -(\vec{b}\times\vec{a})\). Always check the sign of the \(\hat{j}\)-component in the \(3\times 3\) determinant expansion.</li>
+      <li><strong>Angle Convention:</strong> The angle \(\theta\) between two vectors is measured tail-to-tail in \([0, \pi]\). If one vector is drawn head-to-tail with the other, use \(\pi - \theta\) as the interior angle.</li>
+      <li><strong>Direction Cosines vs. Direction Ratios:</strong> Only direction cosines satisfy \(l^2 + m^2 + n^2 = 1\); direction ratios \((a, b, c)\) must be normalized by \(\sqrt{a^2 + b^2 + c^2}\) first.</li>
+      <li><strong>Quick Formula Recap:</strong>
+        \(|\vec{a}\pm\vec{b}|^2 = |\vec{a}|^2 + |\vec{b}|^2 \pm 2\vec{a}\cdot\vec{b}\); &nbsp;
+        \(\cos\theta = \dfrac{\vec{a}\cdot\vec{b}}{|\vec{a}||\vec{b}|}\); &nbsp;
+        \(|\vec{a}\times\vec{b}|^2 + (\vec{a}\cdot\vec{b})^2 = |\vec{a}|^2|\vec{b}|^2\); &nbsp;
+        Triangle area \(= \frac{1}{2}|\overrightarrow{AB}\times\overrightarrow{AC}|\).</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="sec-checklist">
+    <h2 id="sec-checklist">5. Syllabus Coverage Checklist</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Syllabus Item</th>
+          <th>Concept Covered</th>
+          <th>Teaching Section</th>
+          <th>Practice Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Item 1</td>
+          <td>Vectors vs. scalars &amp; types of vectors</td>
+          <td>Section 1.1 (concept-1)</td>
+          <td>Question 1</td>
+        </tr>
+        <tr>
+          <td>Item 1</td>
+          <td>Vector addition, subtraction &amp; scalar multiplication</td>
+          <td>Section 1.2 (concept-2)</td>
+          <td>Questions 3, 9</td>
+        </tr>
+        <tr>
+          <td>Item 1</td>
+          <td>Position vectors &amp; 2D/3D components</td>
+          <td>Section 1.3 (concept-3)</td>
+          <td>Questions 1, 5, 12, 14</td>
+        </tr>
+        <tr>
+          <td>Item 1</td>
+          <td>Direction cosines, direction ratios &amp; section formula</td>
+          <td>Section 1.4 (concept-4)</td>
+          <td>Questions 2, 4</td>
+        </tr>
+        <tr>
+          <td>Item 2</td>
+          <td>Scalar (dot) product, angle &amp; orthogonality</td>
+          <td>Section 1.5 (concept-5)</td>
+          <td>Questions 6, 8, 9, 14</td>
+        </tr>
+        <tr>
+          <td>Item 2</td>
+          <td>Vector projection &amp; Cauchy–Schwarz inequality</td>
+          <td>Section 1.5 (concept-5)</td>
+          <td>Questions 7, 15</td>
+        </tr>
+        <tr>
+          <td>Item 2</td>
+          <td>Vector (cross) product &amp; determinant form</td>
+          <td>Section 1.6 (concept-6)</td>
+          <td>Questions 10, 14, 15</td>
+        </tr>
+        <tr>
+          <td>Item 2</td>
+          <td>Area of triangle/parallelogram &amp; Lagrange's identity</td>
+          <td>Section 1.6 (concept-6)</td>
+          <td>Questions 11, 12, 13</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</body>
+</html>

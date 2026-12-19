@@ -1,0 +1,2011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sets — JEE Main Tutorial (English &amp; Hindi)</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'svg']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #FFFFFF;
+      color: #1E293B;
+      font-family: "Noto Sans", "Noto Sans Devanagari", "Kohinoor Devanagari", "Mangal", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 20px 48px 20px;
+    }
+
+    h1, h2, h3, h4 {
+      color: #0F172A;
+      line-height: 1.3;
+      margin-top: 1.4em;
+      margin-bottom: 0.55em;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 8px;
+      margin-top: 0;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      border-left: 4px solid #2563EB;
+      padding-left: 10px;
+      background-color: #F8FAFC;
+      padding-top: 6px;
+      padding-bottom: 6px;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      color: #1E3A8A;
+    }
+
+    h4 {
+      font-size: 1.02rem;
+      color: #0F766E;
+    }
+
+    p {
+      margin-top: 0.5em;
+      margin-bottom: 0.85em;
+      overflow-wrap: break-word;
+    }
+
+    ul, ol {
+      margin-top: 0.4em;
+      margin-bottom: 0.9em;
+      padding-left: 1.5em;
+    }
+
+    li {
+      margin-bottom: 0.4em;
+    }
+
+    .lang-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .badge-en {
+      background-color: #DBEAFE;
+      color: #1E40AF;
+      border: 1px solid #93C5FD;
+    }
+
+    .badge-hi {
+      background-color: #CCFBF1;
+      color: #115E59;
+      border: 1px solid #5EEAD4;
+    }
+
+    .intro-card,
+    .concept-block,
+    .example-block,
+    .question-block,
+    .recap-block,
+    .checklist-block {
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      background-color: #FFFFFF;
+      max-width: 100%;
+    }
+
+    .concept-block[data-tutorial-language="hindi"],
+    .example-block[data-tutorial-language="hindi"],
+    .question-block[data-tutorial-language="hindi"],
+    .intro-card.hi,
+    .recap-block.hi,
+    .checklist-block.hi {
+      background-color: #F8FAFC;
+      border-color: #99F6E4;
+    }
+
+    .example-block {
+      border-left: 4px solid #0D9488;
+    }
+
+    .question-block {
+      border-left: 4px solid #2563EB;
+    }
+
+    .callout {
+      background-color: #F1F5F9;
+      border-left: 4px solid #475569;
+      padding: 10px 14px;
+      margin: 12px 0;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .callout-warn {
+      background-color: #FEF2F2;
+      border-left: 4px solid #DC2626;
+      padding: 10px 14px;
+      margin: 12px 0;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .formula-box {
+      background-color: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      max-width: 100%;
+    }
+
+    .svg-figure {
+      margin: 16px 0;
+      padding: 12px;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      background-color: #F8FAFC;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .svg-figure svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .svg-caption {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-top: 8px;
+      margin-bottom: 0;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+
+    th {
+      background-color: #F1F5F9;
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 10px 0;
+    }
+
+    .options-list li {
+      padding: 5px 8px;
+      margin-bottom: 5px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 4px;
+    }
+
+    .answer-box {
+      margin-top: 12px;
+      padding: 8px 12px;
+      background-color: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      border-radius: 5px;
+      font-weight: 600;
+      color: #065F46;
+    }
+
+    .solution-box {
+      margin-top: 10px;
+      padding: 10px 14px;
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 5px;
+    }
+
+    .q-meta {
+      font-size: 0.85rem;
+      color: #475569;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    mjx-container {
+      max-width: 100%;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    @media print {
+      body {
+        font-size: 11pt;
+        background: #FFFFFF;
+        color: #000000;
+      }
+
+      main {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+
+      .intro-card,
+      .concept-block,
+      .example-block,
+      .question-block,
+      .recap-block,
+      .checklist-block {
+        border-color: #94A3B8;
+        padding: 12px 14px;
+        margin-bottom: 14px;
+      }
+
+      .example-block,
+      .question-block,
+      .svg-figure,
+      .answer-box,
+      .callout,
+      .callout-warn,
+      .formula-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      h2, h3, h4 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      table {
+        break-inside: auto;
+      }
+
+      tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+<main>
+
+  <!-- ==================== TITLE & OVERVIEW ==================== -->
+  <section class="intro-card en" lang="en">
+    <span class="lang-badge badge-en">English</span>
+    <h1>Sets — JEE Main Tutorial</h1>
+    <p><strong>Exam Alignment:</strong> JEE Main (Single-Correct MCQs and Numerical-Answer Questions)</p>
+    <p><strong>Chapter Overview:</strong> Set theory provides the foundational language of modern mathematics. In JEE Main, questions on sets test precision with notation, subset counting, Venn-diagram and inclusion-exclusion reasoning, interval operations on real numbers, and algebraic simplification of set expressions.</p>
+    <h3>Learning Objectives</h3>
+    <ul>
+      <li>Distinguish well-defined collections from ambiguous descriptions and represent sets in roster and set-builder forms.</li>
+      <li>Use membership (\(\in, \notin\)) and subset (\(\subseteq, \subset\)) symbols accurately, represent real intervals, and count subsets and power-set elements.</li>
+      <li>Perform union, intersection, difference, symmetric difference, and complement operations, and solve cardinality problems using Venn diagrams and inclusion-exclusion.</li>
+      <li>Apply algebraic properties of set operations—including distributive, absorption, and De Morgan's laws—to simplify expressions and verify identities.</li>
+    </ul>
+  </section>
+
+  <section class="intro-card hi" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी (Hindi)</span>
+    <h1>समुच्चय (Sets) — JEE Main ट्यूटोरियल</h1>
+    <p><strong>परीक्षा संरेखण:</strong> JEE Main (एकल-सही बहुविकल्पीय प्रश्न और संख्यात्मक-उत्तर प्रश्न)</p>
+    <p><strong>अध्याय का संक्षिप्त परिचय:</strong> समुच्चय सिद्धांत आधुनिक गणित की आधारभूत भाषा प्रदान करता है। JEE Main में समुच्चय पर आधारित प्रश्न संकेतन की सटीकता, उपसमुच्चयों की गणना, वेन-आरेख और समावेशन-अपवर्जन तर्क, वास्तविक संख्याओं के अंतरालों पर संक्रियाएँ, तथा समुच्चय व्यंजकों के बीजीय सरलीकरण की जाँच करते हैं।</p>
+    <h3>अधिगम उद्देश्य</h3>
+    <ul>
+      <li>सुपरिभाषित संग्रहों और अस्पष्ट विवरणों में अंतर करना तथा समुच्चयों को रोस्टर और समुच्चय-निर्माण रूप में निरूपित करना।</li>
+      <li>अवयवता (\(\in, \notin\)) और उपसमुच्चय (\(\subseteq, \subset\)) प्रतीकों का सही उपयोग करना, वास्तविक अंतरालों को दर्शाना, तथा उपसमुच्चयों व घात समुच्चय के अवयवों की गणना करना।</li>
+      <li>सम्मिलन, सर्वनिष्ठ, अंतर, सममित अंतर और पूरक संक्रियाएँ करना, तथा वेन-आरेख और समावेशन-अपवर्जन के प्रयोग से गणनांक संबंधी प्रश्न हल करना।</li>
+      <li>वितरण, अवशोषण और डी मॉर्गन के नियमों सहित समुच्चय संक्रियाओं के बीजीय गुणधर्मों का उपयोग करके व्यंजकों को सरल बनाना और सर्वसमिकाओं को सत्यापित करना।</li>
+    </ul>
+  </section>
+
+  <!-- ==================== SECTION 1: REPRESENTATION & MEMBERSHIP ==================== -->
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1" lang="en">
+    <span class="lang-badge badge-en">English — Concept 1</span>
+    <h2>1. Representation of Sets and Set Membership</h2>
+
+    <h3>1.1 Well-Defined Collections and Set Membership</h3>
+    <p>A <strong>set</strong> is a well-defined collection of distinct objects. "Well-defined" means there is an unambiguous rule to decide whether any given object belongs to the collection. For example, the collection of prime numbers less than \(10\) is a set, whereas the collection of "interesting books" is not a set because "interesting" depends on personal opinion.</p>
+    <p>The objects in a set are called its <strong>elements</strong> or <strong>members</strong>. Sets are usually denoted by capital letters (\(A, B, C, \dots\)) and elements by lowercase letters (\(a, b, c, \dots\)).</p>
+    <ul>
+      <li>If \(x\) is an element of set \(A\), we write \(x \in A\) (read as "\(x\) belongs to \(A\)").</li>
+      <li>If \(x\) is not an element of set \(A\), we write \(x \notin A\) (read as "\(x\) does not belong to \(A\)").</li>
+    </ul>
+
+    <h3>1.2 Ways of Representing a Set</h3>
+    <p><strong>1. Roster (Tabular) Form:</strong> All elements are listed inside curly braces \(\{\}\), separated by commas. Two key conventions apply:</p>
+    <ul>
+      <li><strong>Order does not matter:</strong> \(\{1, 2, 3\} = \{3, 1, 2\}\).</li>
+      <li><strong>Repetition is ignored:</strong> The set of distinct letters in the word "MATHEMATICS" is \(\{M, A, T, H, E, I, C, S\}\), which has \(8\) elements, not \(11\).</li>
+    </ul>
+    <p><strong>2. Set-Builder Form:</strong> Elements are described by a common defining property \(P(x)\) satisfied by every element \(x\) in the set and no element outside it, written as \(\{x : P(x)\}\) or \(\{x \mid P(x)\}\). For example, the set of even natural numbers less than \(10\) is written as:</p>
+    \[
+      A = \{x \in \mathbb{N} : x < 10,\; x = 2k,\; k \in \mathbb{N}\} = \{2, 4, 6, 8\}
+    \]
+
+    <h3>1.3 Standard Number Sets</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Symbol</th>
+          <th>Standard Set</th>
+          <th>Elements / Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>\(\mathbb{N}\)</td><td>Natural numbers</td><td>\(\{1, 2, 3, 4, \dots\}\)</td></tr>
+        <tr><td>\(\mathbb{W}\)</td><td>Whole numbers</td><td>\(\{0, 1, 2, 3, \dots\}\)</td></tr>
+        <tr><td>\(\mathbb{Z}\) or \(\mathbb{I}\)</td><td>Integers</td><td>\(\{\dots, -2, -1, 0, 1, 2, \dots\}\)</td></tr>
+        <tr><td>\(\mathbb{Q}\)</td><td>Rational numbers</td><td>\(\{p/q : p, q \in \mathbb{Z},\; q \neq 0\}\)</td></tr>
+        <tr><td>\(\mathbb{R}\)</td><td>Real numbers</td><td>All rational and irrational numbers</td></tr>
+        <tr><td>\(\mathbb{C}\)</td><td>Complex numbers</td><td>\(\{a + ib : a, b \in \mathbb{R},\; i^2 = -1\}\)</td></tr>
+      </tbody>
+    </table>
+    <p>Superscripts such as \(\mathbb{Z}^+\) or \(\mathbb{R}^+\) denote strictly positive elements of that set, while \(\mathbb{R} - \{0\}\) (or \(\mathbb{R}^*\)) denotes non-zero real numbers.</p>
+
+    <h3>1.4 Classification of Sets and Cardinality</h3>
+    <ul>
+      <li><strong>Empty (Null/Void) Set:</strong> A set containing no elements, denoted by \(\emptyset\) or \(\{\}\). For instance, \(\{x \in \mathbb{R} : x^2 + 1 = 0\} = \emptyset\). Note carefully: \(\{\emptyset\}\) is <em>not</em> an empty set; it is a set containing one element, namely \(\emptyset\).</li>
+      <li><strong>Singleton Set:</strong> A set containing exactly one element, such as \(\{0\}\) or \(\{x \in \mathbb{N} : x^2 = 9\} = \{3\}\).</li>
+      <li><strong>Finite and Infinite Sets:</strong> A set is finite if it is empty or its elements can be counted in a terminating process; otherwise it is infinite (such as \(\mathbb{N}\) or \(\mathbb{R}\)).</li>
+      <li><strong>Cardinal Number:</strong> The number of distinct elements in a finite set \(A\) is denoted by \(n(A)\) or \(|A|\). For the empty set, \(n(\emptyset) = 0\).</li>
+      <li><strong>Equal Sets (\(A = B\)):</strong> Two sets \(A\) and \(B\) are equal if they have the exact same elements: every \(x \in A\) satisfies \(x \in B\), and every \(y \in B\) satisfies \(y \in A\).</li>
+      <li><strong>Equivalent Sets (\(A \leftrightarrow B\)):</strong> Two finite sets \(A\) and \(B\) are equivalent if \(n(A) = n(B)\). Equal sets are always equivalent, but equivalent sets need not be equal (for example, \(\{1, 2\}\) and \(\{a, b\}\) are equivalent but not equal).</li>
+    </ul>
+  </section>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="hindi" data-syllabus-items="1" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — अवधारणा 1</span>
+    <h2>1. समुच्चयों का निरूपण और अवयवता</h2>
+
+    <h3>1.1 सुपरिभाषित संग्रह और अवयवता</h3>
+    <p><strong>समुच्चय (Set)</strong> भिन्न-भिन्न वस्तुओं का एक सुपरिभाषित संग्रह होता है। "सुपरिभाषित" का अर्थ है कि यह निर्णय लेने के लिए एक स्पष्ट नियम होना चाहिए कि कोई दी गई वस्तु संग्रह में है या नहीं। उदाहरण के लिए, \(10\) से छोटी अभाज्य संख्याओं का संग्रह एक समुच्चय है, जबकि "रोचक पुस्तकों" का संग्रह समुच्चय नहीं है क्योंकि "रोचक" व्यक्तिगत राय पर निर्भर करता है।</p>
+    <p>समुच्चय की वस्तुओं को उसके <strong>अवयव (Elements)</strong> या <strong>सदस्य</strong> कहते हैं। समुच्चयों को सामान्यतः बड़े अक्षरों (\(A, B, C, \dots\)) और अवयवों को छोटे अक्षरों (\(a, b, c, \dots\)) से दर्शाते हैं।</p>
+    <ul>
+      <li>यदि \(x\) समुच्चय \(A\) का अवयव है, तो हम \(x \in A\) लिखते हैं (पढ़ते हैं: "\(x\), \(A\) में है")।</li>
+      <li>यदि \(x\) समुच्चय \(A\) का अवयव नहीं है, तो हम \(x \notin A\) लिखते हैं (पढ़ते हैं: "\(x\), \(A\) में नहीं है")।</li>
+    </ul>
+
+    <h3>1.2 समुच्चय को निरूपित करने की विधियाँ</h3>
+    <p><strong>1. रोस्टर (सारणीबद्ध) रूप:</strong> सभी अवयवों को मझले कोष्ठक \(\{\}\) के भीतर अल्पविराम द्वारा अलग करके सूचीबद्ध किया जाता है। इसके दो मुख्य नियम हैं:</p>
+    <ul>
+      <li><strong>क्रम का महत्व नहीं होता:</strong> \(\{1, 2, 3\} = \{3, 1, 2\}\)।</li>
+      <li><strong>पुनरावृत्ति नहीं गिनी जाती:</strong> शब्द "MATHEMATICS" के भिन्न अक्षरों का समुच्चय \(\{M, A, T, H, E, I, C, S\}\) है, जिसमें \(11\) नहीं बल्कि \(8\) अवयव हैं।</li>
+    </ul>
+    <p><strong>2. समुच्चय-निर्माण रूप:</strong> अवयवों को एक ऐसे साझा गुणधर्म \(P(x)\) द्वारा व्यक्त किया जाता है जो समुच्चय के प्रत्येक अवयव में हो और बाहर किसी में न हो। इसे \(\{x : P(x)\}\) या \(\{x \mid P(x)\}\) लिखते हैं। उदाहरण के लिए, \(10\) से छोटी सम प्राकृत संख्याओं का समुच्चय इस प्रकार लिखा जाता है:</p>
+    \[
+      A = \{x \in \mathbb{N} : x < 10,\; x = 2k,\; k \in \mathbb{N}\} = \{2, 4, 6, 8\}
+    \]
+
+    <h3>1.3 मानक संख्या समुच्चय</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>प्रतीक</th>
+          <th>मानक समुच्चय</th>
+          <th>अवयव / विवरण</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>\(\mathbb{N}\)</td><td>प्राकृत संख्याएँ</td><td>\(\{1, 2, 3, 4, \dots\}\)</td></tr>
+        <tr><td>\(\mathbb{W}\)</td><td>पूर्ण संख्याएँ</td><td>\(\{0, 1, 2, 3, \dots\}\)</td></tr>
+        <tr><td>\(\mathbb{Z}\) या \(\mathbb{I}\)</td><td>पूर्णांक</td><td>\(\{\dots, -2, -1, 0, 1, 2, \dots\}\)</td></tr>
+        <tr><td>\(\mathbb{Q}\)</td><td>परिमेय संख्याएँ</td><td>\(\{p/q : p, q \in \mathbb{Z},\; q \neq 0\}\)</td></tr>
+        <tr><td>\(\mathbb{R}\)</td><td>वास्तविक संख्याएँ</td><td>सभी परिमेय और अपरिमेय संख्याएँ</td></tr>
+        <tr><td>\(\mathbb{C}\)</td><td>सम्मिश्र संख्याएँ</td><td>\(\{a + ib : a, b \in \mathbb{R},\; i^2 = -1\}\)</td></tr>
+      </tbody>
+    </table>
+    <p>\(\mathbb{Z}^+\) या \(\mathbb{R}^+\) जैसे मूर्धांक उस समुच्चय के केवल धनात्मक अवयवों को दर्शाते हैं, जबकि \(\mathbb{R} - \{0\}\) (या \(\mathbb{R}^*\)) अशून्य वास्तविक संख्याओं को दर्शाता है।</p>
+
+    <h3>1.4 समुच्चयों का वर्गीकरण और गणनांक</h3>
+    <ul>
+      <li><strong>रिक्त (शून्य) समुच्चय:</strong> ऐसा समुच्चय जिसमें कोई अवयव न हो; इसे \(\emptyset\) या \(\{\}\) से दर्शाते हैं। जैसे \(\{x \in \mathbb{R} : x^2 + 1 = 0\} = \emptyset\)। ध्यान दें: \(\{\emptyset\}\) रिक्त समुच्चय <em>नहीं</em> है; यह एक समुच्चय है जिसमें एक अवयव \(\emptyset\) है।</li>
+      <li><strong>एकल समुच्चय:</strong> ठीक एक अवयव वाला समुच्चय, जैसे \(\{0\}\) या \(\{x \in \mathbb{N} : x^2 = 9\} = \{3\}\)।</li>
+      <li><strong>परिमित और अपरिमित समुच्चय:</strong> यदि कोई समुच्चय रिक्त हो या उसके अवयवों की गिनती समाप्त हो सके, तो वह परिमित है; अन्यथा वह अपरिमित है (जैसे \(\mathbb{N}\) या \(\mathbb{R}\))।</li>
+      <li><strong>गणनांक (Cardinal Number):</strong> परिमित समुच्चय \(A\) में भिन्न अवयवों की संख्या को \(n(A)\) या \(|A|\) से दर्शाते हैं। रिक्त समुच्चय के लिए \(n(\emptyset) = 0\)।</li>
+      <li><strong>समान समुच्चय (\(A = B\)):</strong> दो समुच्चय \(A\) और \(B\) समान होते हैं यदि उनके अवयव बिल्कुल एक जैसे हों।</li>
+      <li><strong>तुल्य समुच्चय (\(A \leftrightarrow B\)):</strong> दो परिमित समुच्चय \(A\) और \(B\) तुल्य होते हैं यदि \(n(A) = n(B)\) हो। समान समुच्चय सदैव तुल्य होते हैं, पर तुल्य समुच्चय समान हों यह आवश्यक नहीं (जैसे \(\{1, 2\}\) और \(\{a, b\}\))।</li>
+    </ul>
+  </section>
+
+  <!-- Worked Examples for Section 1 -->
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="english" lang="en">
+    <span class="lang-badge badge-en">English — Worked Example 1</span>
+    <h3>Converting Between Roster and Set-Builder Forms</h3>
+    <p><strong>Problem:</strong> (a) Write \(A = \{x \in \mathbb{Z} : x^2 - 2x - 8 < 0\}\) in roster form and find \(n(A)\). (b) Write \(B = \{1/2, 2/5, 3/10, 4/17, 5/26\}\) in set-builder form.</p>
+    <p><strong>Solution:</strong></p>
+    <p>(a) Factor the quadratic inequality: \(x^2 - 2x - 8 = (x - 4)(x + 2) < 0\). This holds for \(-2 < x < 4\). Since \(x \in \mathbb{Z}\), the integers in this open interval are \(-1, 0, 1, 2, 3\). Thus:</p>
+    \[
+      A = \{-1, 0, 1, 2, 3\}, \qquad n(A) = 5
+    \]
+    <p>(b) Observe the pattern in \(B\): the numerators are \(1, 2, 3, 4, 5\) and the denominators are \(1^2 + 1 = 2\), \(2^2 + 1 = 5\), \(3^2 + 1 = 10\), \(4^2 + 1 = 17\), \(5^2 + 1 = 26\). Therefore:</p>
+    \[
+      B = \left\{ \frac{k}{k^2 + 1} : k \in \mathbb{N},\; 1 \le k \le 5 \right\}
+    \]
+  </article>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — हल किया गया उदाहरण 1</span>
+    <h3>रोस्टर और समुच्चय-निर्माण रूपों के बीच रूपांतरण</h3>
+    <p><strong>प्रश्न:</strong> (a) \(A = \{x \in \mathbb{Z} : x^2 - 2x - 8 < 0\}\) को रोस्टर रूप में लिखिए और \(n(A)\) ज्ञात कीजिए। (b) \(B = \{1/2, 2/5, 3/10, 4/17, 5/26\}\) को समुच्चय-निर्माण रूप में लिखिए।</p>
+    <p><strong>हल:</strong></p>
+    <p>(a) द्विघात असमिका का गुणनखंड कीजिए: \(x^2 - 2x - 8 = (x - 4)(x + 2) < 0\)। यह \(-2 < x < 4\) के लिए सत्य है। चूँकि \(x \in \mathbb{Z}\), इस खुले अंतराल में आने वाले पूर्णांक \(-1, 0, 1, 2, 3\) हैं। अतः:</p>
+    \[
+      A = \{-1, 0, 1, 2, 3\}, \qquad n(A) = 5
+    \]
+    <p>(b) \(B\) में प्रतिरूप देखिए: अंश \(1, 2, 3, 4, 5\) हैं और हर \(1^2 + 1 = 2\), \(2^2 + 1 = 5\), \(3^2 + 1 = 10\), \(4^2 + 1 = 17\), \(5^2 + 1 = 26\) हैं। अतः:</p>
+    \[
+      B = \left\{ \frac{k}{k^2 + 1} : k \in \mathbb{N},\; 1 \le k \le 5 \right\}
+    \]
+  </article>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="english" lang="en">
+    <span class="lang-badge badge-en">English — Worked Example 2</span>
+    <h3>Identifying Empty, Singleton, Finite, and Equal Sets</h3>
+    <p><strong>Problem:</strong> Determine which pairs among the following sets are equal, and state the cardinality of each set:</p>
+    \[
+      P = \{x \in \mathbb{R} : x^2 + 4 = 0\}, \quad Q = \{x \in \mathbb{N} : x^2 - 9 = 0\}, \quad R = \{3\}, \quad S = \{x \in \mathbb{Z} : |x| = 3\}
+    \]
+    <p><strong>Solution:</strong></p>
+    <ul>
+      <li>For \(P\): \(x^2 = -4\) has no real solution, so \(P = \emptyset\) (empty set) and \(n(P) = 0\).</li>
+      <li>For \(Q\): \(x^2 = 9\) gives \(x = 3\) or \(x = -3\), but \(x \in \mathbb{N}\) restricts \(x\) to \(3\). Hence \(Q = \{3\}\) (singleton set) and \(n(Q) = 1\).</li>
+      <li>For \(R\): \(R = \{3\}\) (singleton set) and \(n(R) = 1\).</li>
+      <li>For \(S\): \(|x| = 3\) for \(x \in \mathbb{Z}\) gives \(S = \{-3, 3\}\) (finite set) and \(n(S) = 2\).</li>
+    </ul>
+    <p>Comparing the elements, \(Q = R = \{3\}\), while no other pairs are equal.</p>
+  </article>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — हल किया गया उदाहरण 2</span>
+    <h3>रिक्त, एकल, परिमित और समान समुच्चयों की पहचान</h3>
+    <p><strong>प्रश्न:</strong> निम्नलिखित समुच्चयों में से कौन-से युग्म समान हैं, और प्रत्येक समुच्चय का गणनांक क्या है?</p>
+    \[
+      P = \{x \in \mathbb{R} : x^2 + 4 = 0\}, \quad Q = \{x \in \mathbb{N} : x^2 - 9 = 0\}, \quad R = \{3\}, \quad S = \{x \in \mathbb{Z} : |x| = 3\}
+    \]
+    <p><strong>हल:</strong></p>
+    <ul>
+      <li>\(P\) के लिए: \(x^2 = -4\) का कोई वास्तविक हल नहीं है, इसलिए \(P = \emptyset\) (रिक्त समुच्चय) और \(n(P) = 0\)।</li>
+      <li>\(Q\) के लिए: \(x^2 = 9\) से \(x = 3\) या \(x = -3\) मिलता है, परंतु \(x \in \mathbb{N}\) होने के कारण \(x = 3\) ही मान्य है। अतः \(Q = \{3\}\) (एकल समुच्चय) और \(n(Q) = 1\)।</li>
+      <li>\(R\) के लिए: \(R = \{3\}\) (एकल समुच्चय) और \(n(R) = 1\)।</li>
+      <li>\(S\) के लिए: \(x \in \mathbb{Z}\) के लिए \(|x| = 3\) से \(S = \{-3, 3\}\) (परिमित समुच्चय) और \(n(S) = 2\)।</li>
+    </ul>
+    <p>अवयवों की तुलना करने पर \(Q = R = \{3\}\), जबकि अन्य कोई युग्म समान नहीं है।</p>
+  </article>
+
+  <!-- ==================== SECTION 2: SUBSETS & POWER SETS ==================== -->
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="2" lang="en">
+    <span class="lang-badge badge-en">English — Concept 2</span>
+    <h2>2. Subsets, Intervals, and Power Sets</h2>
+
+    <h3>2.1 Subsets and Proper Subsets</h3>
+    <p>A set \(A\) is a <strong>subset</strong> of a set \(B\), written \(A \subseteq B\), if every element of \(A\) is also an element of \(B\):</p>
+    \[
+      A \subseteq B \iff (\forall x,\; x \in A \implies x \in B)
+    \]
+    <p>If \(A \subseteq B\), we also say \(B\) is a <strong>superset</strong> of \(A\) (\(B \supseteq A\)). Two key universal facts follow directly from the definition:</p>
+    <ul>
+      <li>Every set is a subset of itself: \(A \subseteq A\).</li>
+      <li>The empty set is a subset of every set: \(\emptyset \subseteq A\) (vacuously true, since \(\emptyset\) has no elements that could fail to be in \(A\)).</li>
+      <li>Two sets are equal if and only if each is a subset of the other: \(A = B \iff (A \subseteq B \text{ and } B \subseteq A)\).</li>
+    </ul>
+    <p>A set \(A\) is a <strong>proper subset</strong> of \(B\), written \(A \subset B\) (or \(A \subsetneq B\)), if \(A \subseteq B\) and \(A \neq B\) (meaning \(B\) contains at least one element not in \(A\)).</p>
+
+    <div class="callout-warn">
+      <strong>Common Misconception (\(\in\) vs \(\subseteq\)):</strong> Membership (\(\in\)) relates an <em>element</em> to a set, whereas subset (\(\subseteq\)) relates a <em>set</em> to another set. If \(S = \{1, \{2\}\}\), then \(1 \in S\) and \(\{2\} \in S\), so \(\{1\} \subseteq S\) and \(\{\{2\}\} \subseteq S\). However, \(2 \notin S\) and \(\{2\} \not\subseteq S\) because \(2\) itself is not an element of \(S\).
+    </div>
+
+    <h3>2.2 Intervals as Subsets of \(\mathbb{R}\)</h3>
+    <p>For real numbers \(a < b\), continuous segments of the real line are represented as intervals:</p>
+    <ul>
+      <li><strong>Open interval:</strong> \((a, b) = \{x \in \mathbb{R} : a < x < b\}\) (endpoints excluded).</li>
+      <li><strong>Closed interval:</strong> \([a, b] = \{x \in \mathbb{R} : a \le x \le b\}\) (endpoints included).</li>
+      <li><strong>Half-open intervals:</strong> \([a, b) = \{x \in \mathbb{R} : a \le x < b\}\) and \((a, b] = \{x \in \mathbb{R} : a < x \le b\}\).</li>
+      <li><strong>Unbounded intervals:</strong> \((a, \infty) = \{x \in \mathbb{R} : x > a\}\), \([a, \infty) = \{x \in \mathbb{R} : x \ge a\}\), \((-\infty, b) = \{x \in \mathbb{R} : x < b\}\), \((-\infty, \infty) = \mathbb{R}\). Note that \(\infty\) and \(-\infty\) are never enclosed in square brackets.</li>
+    </ul>
+
+    <div class="svg-figure">
+      <svg viewBox="0 0 600 170" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="600" height="170" fill="#F8FAFC" rx="6"/>
+        <!-- Open interval (a, b) -->
+        <text x="20" y="38" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">(a, b)</text>
+        <line x1="110" y1="34" x2="550" y2="34" stroke="#94A3B8" stroke-width="2"/>
+        <line x1="200" y1="34" x2="460" y2="34" stroke="#2563EB" stroke-width="5"/>
+        <circle cx="200" cy="34" r="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>
+        <circle cx="460" cy="34" r="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>
+        <text x="196" y="56" font-family="sans-serif" font-size="13" fill="#1E293B">a</text>
+        <text x="456" y="56" font-family="sans-serif" font-size="13" fill="#1E293B">b</text>
+
+        <!-- Closed interval [a, b] -->
+        <text x="20" y="92" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">[a, b]</text>
+        <line x1="110" y1="88" x2="550" y2="88" stroke="#94A3B8" stroke-width="2"/>
+        <line x1="200" y1="88" x2="460" y2="88" stroke="#0D9488" stroke-width="5"/>
+        <circle cx="200" cy="88" r="6" fill="#0D9488"/>
+        <circle cx="460" cy="88" r="6" fill="#0D9488"/>
+        <text x="196" y="110" font-family="sans-serif" font-size="13" fill="#1E293B">a</text>
+        <text x="456" y="110" font-family="sans-serif" font-size="13" fill="#1E293B">b</text>
+
+        <!-- Half-open interval [a, b) -->
+        <text x="20" y="146" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">[a, b)</text>
+        <line x1="110" y1="142" x2="550" y2="142" stroke="#94A3B8" stroke-width="2"/>
+        <line x1="200" y1="142" x2="460" y2="142" stroke="#2563EB" stroke-width="5"/>
+        <circle cx="200" cy="142" r="6" fill="#2563EB"/>
+        <circle cx="460" cy="142" r="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>
+        <text x="196" y="162" font-family="sans-serif" font-size="13" fill="#1E293B">a</text>
+        <text x="456" y="162" font-family="sans-serif" font-size="13" fill="#1E293B">b</text>
+      </svg>
+      <p class="svg-caption">Number-line representation of open, closed, and half-open intervals (hollow circle = excluded, solid dot = included).</p>
+    </div>
+
+    <h3>2.3 Universal Set and Power Set</h3>
+    <p>A <strong>universal set</strong> \(U\) is a fixed overarching set containing all objects under consideration in a given context (for example, \(\mathbb{R}\) when solving real inequalities).</p>
+    <p>The <strong>power set</strong> of a set \(A\), denoted by \(\mathcal{P}(A)\), is the set of all subsets of \(A\):</p>
+    \[
+      \mathcal{P}(A) = \{X : X \subseteq A\}
+    \]
+    <p><strong>Counting Subsets:</strong> Suppose \(n(A) = n\). To form a subset of \(A\), each of the \(n\) elements has \(2\) independent choices: either it is included in the subset or it is excluded. By the fundamental principle of counting, the total number of subsets is:</p>
+    <div class="formula-box">
+      \[
+        n(\mathcal{P}(A)) = 2^n
+      \]
+      <ul>
+        <li>Number of <strong>proper subsets</strong> of \(A\) (excluding \(A\) itself): \(2^n - 1\).</li>
+        <li>Number of <strong>non-empty proper subsets</strong> of \(A\) (for \(n \ge 1\), excluding both \(\emptyset\) and \(A\)): \(2^n - 2\).</li>
+      </ul>
+    </div>
+    <p>Note that \(\mathcal{P}(\emptyset) = \{\emptyset\}\), so \(n(\mathcal{P}(\emptyset)) = 2^0 = 1\), and \(n(\mathcal{P}(\mathcal{P}(\emptyset))) = 2^1 = 2\).</p>
+  </section>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="hindi" data-syllabus-items="2" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — अवधारणा 2</span>
+    <h2>2. उपसमुच्चय, अंतराल और घात समुच्चय</h2>
+
+    <h3>2.1 उपसमुच्चय और उचित उपसमुच्चय</h3>
+    <p>यदि समुच्चय \(A\) का प्रत्येक अवयव समुच्चय \(B\) का भी अवयव हो, तो \(A\) को \(B\) का <strong>उपसमुच्चय (Subset)</strong> कहते हैं और इसे \(A \subseteq B\) लिखते हैं:</p>
+    \[
+      A \subseteq B \iff (\forall x,\; x \in A \implies x \in B)
+    \]
+    <p>यदि \(A \subseteq B\), तो \(B\) को \(A\) का <strong>अधिसमुच्चय (Superset)</strong> कहते हैं (\(B \supseteq A\))। परिभाषा से दो महत्वपूर्ण तथ्य प्राप्त होते हैं:</p>
+    <ul>
+      <li>प्रत्येक समुच्चय स्वयं का उपसमुच्चय होता है: \(A \subseteq A\)।</li>
+      <li>रिक्त समुच्चय प्रत्येक समुच्चय का उपसमुच्चय होता है: \(\emptyset \subseteq A\)।</li>
+      <li>दो समुच्चय समान होते हैं यदि और केवल यदि वे एक-दूसरे के उपसमुच्चय हों: \(A = B \iff (A \subseteq B\) और \(B \subseteq A)\)।</li>
+    </ul>
+    <p>यदि \(A \subseteq B\) और \(A \neq B\) हो (अर्थात् \(B\) में कम से कम एक ऐसा अवयव हो जो \(A\) में न हो), तो \(A\) को \(B\) का <strong>उचित उपसमुच्चय (Proper Subset)</strong> कहते हैं और \(A \subset B\) (या \(A \subsetneq B\)) लिखते हैं।</p>
+
+    <div class="callout-warn">
+      <strong>सामान्य भ्रम (\(\in\) बनाम \(\subseteq\)):</strong> अवयवता (\(\in\)) किसी <em>अवयव</em> और समुच्चय के बीच का संबंध है, जबकि उपसमुच्चय (\(\subseteq\)) एक <em>समुच्चय</em> और दूसरे समुच्चय के बीच का संबंध है। यदि \(S = \{1, \{2\}\}\) है, तो \(1 \in S\) और \(\{2\} \in S\), इसलिए \(\{1\} \subseteq S\) और \(\{\{2\}\} \subseteq S\)। परंतु \(2 \notin S\) और \(\{2\} \not\subseteq S\) क्योंकि \(2\) स्वयं \(S\) का अवयव नहीं है।
+    </div>
+
+    <h3>2.2 \(\mathbb{R}\) के उपसमुच्चय के रूप में अंतराल</h3>
+    <p>वास्तविक संख्याओं \(a < b\) के लिए वास्तविक रेखा के सतत खंडों को अंतरालों के रूप में दर्शाया जाता है:</p>
+    <ul>
+      <li><strong>विवृत (खुला) अंतराल:</strong> \((a, b) = \{x \in \mathbb{R} : a < x < b\}\) (अंत्य बिंदु शामिल नहीं)।</li>
+      <li><strong>संवृत (बंद) अंतराल:</strong> \([a, b] = \{x \in \mathbb{R} : a \le x \le b\}\) (अंत्य बिंदु शामिल)।</li>
+      <li><strong>अर्ध-विवृत अंतराल:</strong> \([a, b) = \{x \in \mathbb{R} : a \le x < b\}\) और \((a, b] = \{x \in \mathbb{R} : a < x \le b\}\)।</li>
+      <li><strong>असीमित अंतराल:</strong> \((a, \infty) = \{x \in \mathbb{R} : x > a\}\), \([a, \infty) = \{x \in \mathbb{R} : x \ge a\}\), \((-\infty, b) = \{x \in \mathbb{R} : x < b\}\), \((-\infty, \infty) = \mathbb{R}\)। ध्यान दें कि \(\infty\) और \(-\infty\) पर कभी बड़ा कोष्ठक नहीं लगाते।</li>
+    </ul>
+
+    <div class="svg-figure">
+      <svg viewBox="0 0 600 170" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="600" height="170" fill="#F8FAFC" rx="6"/>
+        <text x="20" y="38" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">(a, b)</text>
+        <line x1="110" y1="34" x2="550" y2="34" stroke="#94A3B8" stroke-width="2"/>
+        <line x1="200" y1="34" x2="460" y2="34" stroke="#2563EB" stroke-width="5"/>
+        <circle cx="200" cy="34" r="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>
+        <circle cx="460" cy="34" r="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>
+        <text x="196" y="56" font-family="sans-serif" font-size="13" fill="#1E293B">a</text>
+        <text x="456" y="56" font-family="sans-serif" font-size="13" fill="#1E293B">b</text>
+
+        <text x="20" y="92" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">[a, b]</text>
+        <line x1="110" y1="88" x2="550" y2="88" stroke="#94A3B8" stroke-width="2"/>
+        <line x1="200" y1="88" x2="460" y2="88" stroke="#0D9488" stroke-width="5"/>
+        <circle cx="200" cy="88" r="6" fill="#0D9488"/>
+        <circle cx="460" cy="88" r="6" fill="#0D9488"/>
+        <text x="196" y="110" font-family="sans-serif" font-size="13" fill="#1E293B">a</text>
+        <text x="456" y="110" font-family="sans-serif" font-size="13" fill="#1E293B">b</text>
+
+        <text x="20" y="146" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">[a, b)</text>
+        <line x1="110" y1="142" x2="550" y2="142" stroke="#94A3B8" stroke-width="2"/>
+        <line x1="200" y1="142" x2="460" y2="142" stroke="#2563EB" stroke-width="5"/>
+        <circle cx="200" cy="142" r="6" fill="#2563EB"/>
+        <circle cx="460" cy="142" r="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>
+        <text x="196" y="162" font-family="sans-serif" font-size="13" fill="#1E293B">a</text>
+        <text x="456" y="162" font-family="sans-serif" font-size="13" fill="#1E293B">b</text>
+      </svg>
+      <p class="svg-caption">विवृत, संवृत और अर्ध-विवृत अंतरालों का संख्या-रेखा निरूपण (खोखला वृत्त = बाहर, ठोस बिंदु = शामिल)।</p>
+    </div>
+
+    <h3>2.3 सार्वत्रिक समुच्चय और घात समुच्चय</h3>
+    <p><strong>सार्वत्रिक समुच्चय (Universal Set)</strong> \(U\) किसी संदर्भ में विचाराधीन सभी वस्तुओं को समाहित करने वाला एक निश्चित मूल समुच्चय होता है।</p>
+    <p>किसी समुच्चय \(A\) का <strong>घात समुच्चय (Power Set)</strong>, जिसे \(\mathcal{P}(A)\) से दर्शाते हैं, \(A\) के सभी उपसमुच्चयों का समुच्चय होता है:</p>
+    \[
+      \mathcal{P}(A) = \{X : X \subseteq A\}
+    \]
+    <p><strong>उपसमुच्चयों की गणना:</strong> मान लीजिए \(n(A) = n\)। एक उपसमुच्चय बनाने के लिए \(n\) अवयवों में से प्रत्येक के पास \(2\) स्वतंत्र विकल्प हैं: या तो वह उपसमुच्चय में शामिल होगा या नहीं। अतः कुल उपसमुच्चयों की संख्या है:</p>
+    <div class="formula-box">
+      \[
+        n(\mathcal{P}(A)) = 2^n
+      \]
+      <ul>
+        <li>\(A\) के <strong>उचित उपसमुच्चयों</strong> की संख्या (स्वयं \(A\) को छोड़कर): \(2^n - 1\)।</li>
+        <li>\(A\) के <strong>अरिक्त उचित उपसमुच्चयों</strong> की संख्या (\(n \ge 1\) के लिए, \(\emptyset\) और \(A\) दोनों को छोड़कर): \(2^n - 2\)।</li>
+      </ul>
+    </div>
+    <p>ध्यान दें कि \(\mathcal{P}(\emptyset) = \{\emptyset\}\), इसलिए \(n(\mathcal{P}(\emptyset)) = 2^0 = 1\), और \(n(\mathcal{P}(\mathcal{P}(\emptyset))) = 2^1 = 2\)।</p>
+  </section>
+
+  <!-- Worked Examples for Section 2 -->
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="english" lang="en">
+    <span class="lang-badge badge-en">English — Worked Example 3</span>
+    <h3>Distinguishing Membership from Subset Relations and Forming a Power Set</h3>
+    <p><strong>Problem:</strong> Let \(A = \{1, \{2, 3\}\}\). (a) Determine whether each statement is true or false: (i) \(2 \in A\), (ii) \(\{2, 3\} \in A\), (iii) \(\{2, 3\} \subseteq A\), (iv) \(\{\{2, 3\}\} \subseteq A\). (b) Write \(\mathcal{P}(A)\) explicitly.</p>
+    <p><strong>Solution:</strong></p>
+    <p>(a) The set \(A\) has exactly two elements: the number \(1\) and the set \(\{2, 3\}\).</p>
+    <ul>
+      <li>(i) \(2 \in A\) is <strong>False</strong>, because \(2\) is inside \(\{2, 3\}\), not directly an element of \(A\).</li>
+      <li>(ii) \(\{2, 3\} \in A\) is <strong>True</strong>, because \(\{2, 3\}\) is listed as one of the elements of \(A\).</li>
+      <li>(iii) \(\{2, 3\} \subseteq A\) is <strong>False</strong>, because \(2 \in \{2, 3\}\) but \(2 \notin A\).</li>
+      <li>(iv) \(\{\{2, 3\}\} \subseteq A\) is <strong>True</strong>, because its only element \(\{2, 3\}\) belongs to \(A\).</li>
+    </ul>
+    <p>(b) Since \(n(A) = 2\), \(\mathcal{P}(A)\) has \(2^2 = 4\) subsets:</p>
+    \[
+      \mathcal{P}(A) = \bigl\{\emptyset,\; \{1\},\; \{\{2, 3\}\},\; \{1, \{2, 3\}\}\bigr\}
+    \]
+  </article>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — हल किया गया उदाहरण 3</span>
+    <h3>अवयवता और उपसमुच्चय संबंधों में अंतर तथा घात समुच्चय निर्माण</h3>
+    <p><strong>प्रश्न:</strong> मान लीजिए \(A = \{1, \{2, 3\}\}\)। (a) बताइए कि प्रत्येक कथन सत्य है या असत्य: (i) \(2 \in A\), (ii) \(\{2, 3\} \in A\), (iii) \(\{2, 3\} \subseteq A\), (iv) \(\{\{2, 3\}\} \subseteq A\)। (b) \(\mathcal{P}(A)\) को स्पष्ट रूप से लिखिए।</p>
+    <p><strong>हल:</strong></p>
+    <p>(a) समुच्चय \(A\) में ठीक दो अवयव हैं: संख्या \(1\) और समुच्चय \(\{2, 3\}\)।</p>
+    <ul>
+      <li>(i) \(2 \in A\) <strong>असत्य</strong> है, क्योंकि \(2\), \(\{2, 3\}\) के भीतर है, सीधे \(A\) का अवयव नहीं है।</li>
+      <li>(ii) \(\{2, 3\} \in A\) <strong>सत्य</strong> है, क्योंकि \(\{2, 3\}\) को \(A\) के एक अवयव के रूप में सूचीबद्ध किया गया है।</li>
+      <li>(iii) \(\{2, 3\} \subseteq A\) <strong>असत्य</strong> है, क्योंकि \(2 \in \{2, 3\}\) परंतु \(2 \notin A\)।</li>
+      <li>(iv) \(\{\{2, 3\}\} \subseteq A\) <strong>सत्य</strong> है, क्योंकि इसका एकमात्र अवयव \(\{2, 3\}\), \(A\) में है।</li>
+    </ul>
+    <p>(b) चूँकि \(n(A) = 2\), \(\mathcal{P}(A)\) में \(2^2 = 4\) उपसमुच्चय होंगे:</p>
+    \[
+      \mathcal{P}(A) = \bigl\{\emptyset,\; \{1\},\; \{\{2, 3\}\},\; \{1, \{2, 3\}\}\bigr\}
+    \]
+  </article>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="english" lang="en">
+    <span class="lang-badge badge-en">English — Worked Example 4</span>
+    <h3>Counting Subsets Under Constraints</h3>
+    <p><strong>Problem:</strong> Let \(S = \{1, 2, 3, 4, 5, 6, 7\}\). Find the number of subsets \(X \subseteq S\) such that \(X\) contains \(1\) and \(2\), but does not contain \(7\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>In constructing \(X \subseteq S\):</p>
+    <ul>
+      <li>Elements \(1\) and \(2\) must be included (\(1\) choice each).</li>
+      <li>Element \(7\) must be excluded (\(1\) choice).</li>
+      <li>Each of the remaining \(4\) elements \(\{3, 4, 5, 6\}\) can independently be either included or excluded (\(2\) choices each).</li>
+    </ul>
+    <p>Therefore, the required number of subsets is:</p>
+    \[
+      1 \times 1 \times 1 \times 2^4 = 16
+    \]
+  </article>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — हल किया गया उदाहरण 4</span>
+    <h3>प्रतिबंधों के अधीन उपसमुच्चयों की गणना</h3>
+    <p><strong>प्रश्न:</strong> मान लीजिए \(S = \{1, 2, 3, 4, 5, 6, 7\}\)। ऐसे उपसमुच्चयों \(X \subseteq S\) की संख्या ज्ञात कीजिए जिनमें \(1\) और \(2\) शामिल हों, परंतु \(7\) शामिल न हो।</p>
+    <p><strong>हल:</strong></p>
+    <p>\(X \subseteq S\) बनाने के लिए:</p>
+    <ul>
+      <li>अवयव \(1\) और \(2\) को अवश्य शामिल करना है (प्रत्येक के लिए \(1\) विकल्प)।</li>
+      <li>अवयव \(7\) को अवश्य बाहर रखना है (\(1\) विकल्प)।</li>
+      <li>शेष \(4\) अवयवों \(\{3, 4, 5, 6\}\) में से प्रत्येक को स्वतंत्र रूप से शामिल किया जा सकता है या छोड़ा जा सकता है (प्रत्येक के लिए \(2\) विकल्प)।</li>
+    </ul>
+    <p>अतः अभीष्ट उपसमुच्चयों की संख्या है:</p>
+    \[
+      1 \times 1 \times 1 \times 2^4 = 16
+    \]
+  </article>
+
+  <!-- ==================== SECTION 3: OPERATIONS ON SETS ==================== -->
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="3" lang="en">
+    <span class="lang-badge badge-en">English — Concept 3</span>
+    <h2>3. Union, Intersection, Difference, and Complement of Sets</h2>
+
+    <h3>3.1 Core Set Operations</h3>
+    <p>Let \(A\) and \(B\) be subsets of a universal set \(U\).</p>
+    <ul>
+      <li><strong>Union (\(A \cup B\)):</strong> Elements belonging to \(A\), or \(B\), or both:
+        \[
+          A \cup B = \{x \in U : x \in A \lor x \in B\}
+        \]
+      </li>
+      <li><strong>Intersection (\(A \cap B\)):</strong> Elements belonging to both \(A\) and \(B\):
+        \[
+          A \cap B = \{x \in U : x \in A \land x \in B\}
+        \]
+        If \(A \cap B = \emptyset\), then \(A\) and \(B\) are called <strong>disjoint sets</strong>.
+      </li>
+      <li><strong>Difference (\(A - B\) or \(A \setminus B\)):</strong> Elements in \(A\) that are not in \(B\):
+        \[
+          A - B = \{x \in U : x \in A \land x \notin B\} = A \cap B'
+        \]
+        Note that in general \(A - B \neq B - A\).
+      </li>
+      <li><strong>Symmetric Difference (\(A \Delta B\)):</strong> Elements belonging to \(A\) or \(B\) but not both:
+        \[
+          A \Delta B = (A - B) \cup (B - A) = (A \cup B) - (A \cap B)
+        \]
+      </li>
+      <li><strong>Complement (\(A'\) or \(A^c\)):</strong> Elements in the universal set \(U\) that are not in \(A\):
+        \[
+          A' = U - A = \{x \in U : x \notin A\}
+        \]
+      </li>
+    </ul>
+
+    <div class="svg-figure">
+      <svg viewBox="0 0 640 240" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="640" height="240" fill="#F8FAFC" rx="6"/>
+        <!-- Panel 1: A U B -->
+        <rect x="15" y="15" width="190" height="100" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+        <circle cx="85" cy="65" r="34" fill="#2563EB" fill-opacity="0.35" stroke="#1E293B" stroke-width="1.5"/>
+        <circle cx="135" cy="65" r="34" fill="#2563EB" fill-opacity="0.35" stroke="#1E293B" stroke-width="1.5"/>
+        <text x="22" y="30" font-family="sans-serif" font-size="11" fill="#475569">U</text>
+        <text x="64" y="69" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F172A">A</text>
+        <text x="148" y="69" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F172A">B</text>
+        <text x="110" y="108" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">A ∪ B</text>
+
+        <!-- Panel 2: A ∩ B -->
+        <rect x="225" y="15" width="190" height="100" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+        <defs>
+          <clipPath id="clipA_en"><circle cx="295" cy="65" r="34"/></clipPath>
+        </defs>
+        <circle cx="295" cy="65" r="34" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+        <circle cx="345" cy="65" r="34" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+        <circle cx="345" cy="65" r="34" fill="#0D9488" fill-opacity="0.55" clip-path="url(#clipA_en)"/>
+        <text x="232" y="30" font-family="sans-serif" font-size="11" fill="#475569">U</text>
+        <text x="274" y="69" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F172A">A</text>
+        <text x="358" y="69" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F172A">B</text>
+        <text x="320" y="108" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">A ∩ B</text>
+
+        <!-- Panel 3: A - B -->
+        <rect x="435" y="15" width="190" height="100" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+        <circle cx="505" cy="65" r="34" fill="#2563EB" fill-opacity="0.45" stroke="#1E293B" stroke-width="1.5"/>
+        <circle cx="555" cy="65" r="34" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+        <circle cx="505" cy="65" r="34" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+        <text x="442" y="30" font-family="sans-serif" font-size="11" fill="#475569">U</text>
+        <text x="484" y="69" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F172A">A</text>
+        <text x="568" y="69" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F172A">B</text>
+        <text x="530" y="108" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">A − B</text>
+
+        <!-- Panel 4: A Δ B -->
+        <rect x="115" y="128" width="190" height="100" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+        <defs>
+          <clipPath id="clipA2_en"><circle cx="185" cy="178" r="34"/></clipPath>
+        </defs>
+        <circle cx="185" cy="178" r="34" fill="#0D9488" fill-opacity="0.45" stroke="#1E293B" stroke-width="1.5"/>
+        <circle cx="235" cy="178" r="34" fill="#0D9488" fill-opacity="0.45" stroke="#1E293B" stroke-width="1.5"/>
+        <circle cx="235" cy="178" r="34" fill="#FFFFFF" clip-path="url(#clipA2_en)"/>
+        <circle cx="185" cy="178" r="34" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+        <circle cx="235" cy="178" r="34" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+        <text x="122" y="143" font-family="sans-serif" font-size="11" fill="#475569">U</text>
+        <text x="164" y="182" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F172A">A</text>
+        <text x="248" y="182" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F172A">B</text>
+        <text x="210" y="221" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">A Δ B</text>
+
+        <!-- Panel 5: A' -->
+        <rect x="335" y="128" width="190" height="100" fill="#2563EB" fill-opacity="0.25" stroke="#94A3B8" stroke-width="1.5"/>
+        <circle cx="430" cy="178" r="34" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+        <text x="342" y="143" font-family="sans-serif" font-size="11" fill="#1E293B">U</text>
+        <text x="425" y="182" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F172A">A</text>
+        <text x="430" y="221" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">A′</text>
+      </svg>
+      <p class="svg-caption">Venn diagrams for Union, Intersection, Difference, Symmetric Difference, and Complement.</p>
+    </div>
+
+    <h3>3.2 Cardinality Formulas (Inclusion-Exclusion Principle)</h3>
+    <p>For finite sets \(A, B, C \subseteq U\), counting elements in combined regions requires subtracting overlaps that were counted more than once:</p>
+    <div class="formula-box">
+      <ul>
+        <li>\(n(A \cup B) = n(A) + n(B) - n(A \cap B)\). If \(A\) and \(B\) are disjoint, \(n(A \cup B) = n(A) + n(B)\).</li>
+        <li>\(n(A - B) = n(A) - n(A \cap B) = n(A \cup B) - n(B)\).</li>
+        <li>\(n(A \Delta B) = n(A) + n(B) - 2n(A \cap B)\).</li>
+        <li>\(n(A') = n(U) - n(A)\).</li>
+        <li>For three sets:
+          \[
+            n(A \cup B \cup C) = n(A) + n(B) + n(C) - n(A \cap B) - n(B \cap C) - n(C \cap A) + n(A \cap B \cap C)
+          \]
+        </li>
+        <li>Number of elements in <strong>exactly two</strong> of \(A, B, C\):
+          \[
+            n(A \cap B) + n(B \cap C) + n(C \cap A) - 3n(A \cap B \cap C)
+          \]
+        </li>
+        <li>Number of elements in <strong>exactly one</strong> of \(A, B, C\):
+          \[
+            n(A) + n(B) + n(C) - 2\bigl(n(A \cap B) + n(B \cap C) + n(C \cap A)\bigr) + 3n(A \cap B \cap C)
+          \]
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="hindi" data-syllabus-items="3" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — अवधारणा 3</span>
+    <h2>3. समुच्चयों का सम्मिलन, सर्वनिष्ठ, अंतर और पूरक</h2>
+
+    <h3>3.1 मुख्य समुच्चय संक्रियाएँ</h3>
+    <p>मान लीजिए \(A\) और \(B\) किसी सार्वत्रिक समुच्चय \(U\) के उपसमुच्चय हैं।</p>
+    <ul>
+      <li><strong>सम्मिलन (\(A \cup B\)):</strong> वे अवयव जो \(A\) में, या \(B\) में, या दोनों में हों:
+        \[
+          A \cup B = \{x \in U : x \in A \lor x \in B\}
+        \]
+      </li>
+      <li><strong>सर्वनिष्ठ (\(A \cap B\)):</strong> वे अवयव जो \(A\) और \(B\) दोनों में उभयनिष्ठ हों:
+        \[
+          A \cap B = \{x \in U : x \in A \land x \in B\}
+        \]
+        यदि \(A \cap B = \emptyset\), तो \(A\) और \(B\) <strong>असंयुक्त समुच्चय (Disjoint Sets)</strong> कहलाते हैं।
+      </li>
+      <li><strong>अंतर (\(A - B\) या \(A \setminus B\)):</strong> \(A\) के वे अवयव जो \(B\) में नहीं हैं:
+        \[
+          A - B = \{x \in U : x \in A \land x \notin B\} = A \cap B'
+        \]
+        सामान्यतः \(A - B \neq B - A\)।
+      </li>
+      <li><strong>सममित अंतर (\(A \Delta B\)):</strong> वे अवयव जो \(A\) या \(B\) में से ठीक एक में हों:
+        \[
+          A \Delta B = (A - B) \cup (B - A) = (A \cup B) - (A \cap B)
+        \]
+      </li>
+      <li><strong>पूरक (\(A'\) या \(A^c\)):</strong> सार्वत्रिक समुच्चय \(U\) के वे अवयव जो \(A\) में नहीं हैं:
+        \[
+          A' = U - A = \{x \in U : x \notin A\}
+        \]
+      </li>
+    </ul>
+
+    <div class="svg-figure">
+      <svg viewBox="0 0 640 240" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="640" height="240" fill="#F8FAFC" rx="6"/>
+        <rect x="15" y="15" width="190" height="100" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+        <circle cx="85" cy="65" r="34" fill="#2563EB" fill-opacity="0.35" stroke="#1E293B" stroke-width="1.5"/>
+        <circle cx="135" cy="65" r="34" fill="#2563EB" fill-opacity="0.35" stroke="#1E293B" stroke-width="1.5"/>
+        <text x="22" y="30" font-family="sans-serif" font-size="11" fill="#475569">U</text>
+        <text x="64" y="69" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F172A">A</text>
+        <text x="148" y="69" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F172A">B</text>
+        <text x="110" y="108" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">A ∪ B</text>
+
+        <rect x="225" y="15" width="190" height="100" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+        <defs>
+          <clipPath id="clipA_hi"><circle cx="295" cy="65" r="34"/></clipPath>
+        </defs>
+        <circle cx="295" cy="65" r="34" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+        <circle cx="345" cy="65" r="34" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+        <circle cx="345" cy="65" r="34" fill="#0D9488" fill-opacity="0.55" clip-path="url(#clipA_hi)"/>
+        <text x="232" y="30" font-family="sans-serif" font-size="11" fill="#475569">U</text>
+        <text x="274" y="69" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F172A">A</text>
+        <text x="358" y="69" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F172A">B</text>
+        <text x="320" y="108" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">A ∩ B</text>
+
+        <rect x="435" y="15" width="190" height="100" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+        <circle cx="505" cy="65" r="34" fill="#2563EB" fill-opacity="0.45" stroke="#1E293B" stroke-width="1.5"/>
+        <circle cx="555" cy="65" r="34" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+        <circle cx="505" cy="65" r="34" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+        <text x="442" y="30" font-family="sans-serif" font-size="11" fill="#475569">U</text>
+        <text x="484" y="69" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F172A">A</text>
+        <text x="568" y="69" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F172A">B</text>
+        <text x="530" y="108" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">A − B</text>
+
+        <rect x="115" y="128" width="190" height="100" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+        <defs>
+          <clipPath id="clipA2_hi"><circle cx="185" cy="178" r="34"/></clipPath>
+        </defs>
+        <circle cx="185" cy="178" r="34" fill="#0D9488" fill-opacity="0.45" stroke="#1E293B" stroke-width="1.5"/>
+        <circle cx="235" cy="178" r="34" fill="#0D9488" fill-opacity="0.45" stroke="#1E293B" stroke-width="1.5"/>
+        <circle cx="235" cy="178" r="34" fill="#FFFFFF" clip-path="url(#clipA2_hi)"/>
+        <circle cx="185" cy="178" r="34" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+        <circle cx="235" cy="178" r="34" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+        <text x="122" y="143" font-family="sans-serif" font-size="11" fill="#475569">U</text>
+        <text x="164" y="182" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F172A">A</text>
+        <text x="248" y="182" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F172A">B</text>
+        <text x="210" y="221" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">A Δ B</text>
+
+        <rect x="335" y="128" width="190" height="100" fill="#2563EB" fill-opacity="0.25" stroke="#94A3B8" stroke-width="1.5"/>
+        <circle cx="430" cy="178" r="34" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+        <text x="342" y="143" font-family="sans-serif" font-size="11" fill="#1E293B">U</text>
+        <text x="425" y="182" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F172A">A</text>
+        <text x="430" y="221" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">A′</text>
+      </svg>
+      <p class="svg-caption">सम्मिलन, सर्वनिष्ठ, अंतर, सममित अंतर और पूरक के वेन आरेख।</p>
+    </div>
+
+    <h3>3.2 गणनांक सूत्र (समावेशन-अपवर्जन सिद्धांत)</h3>
+    <p>परिमित समुच्चयों \(A, B, C \subseteq U\) के लिए संयुक्त क्षेत्रों के अवयवों की गणना करते समय एक से अधिक बार गिने गए उभयनिष्ठ भागों को घटाया जाता है:</p>
+    <div class="formula-box">
+      <ul>
+        <li>\(n(A \cup B) = n(A) + n(B) - n(A \cap B)\)। यदि \(A\) और \(B\) असंयुक्त हैं, तो \(n(A \cup B) = n(A) + n(B)\)।</li>
+        <li>\(n(A - B) = n(A) - n(A \cap B) = n(A \cup B) - n(B)\)।</li>
+        <li>\(n(A \Delta B) = n(A) + n(B) - 2n(A \cap B)\)।</li>
+        <li>\(n(A') = n(U) - n(A)\)।</li>
+        <li>तीन समुच्चयों के लिए:
+          \[
+            n(A \cup B \cup C) = n(A) + n(B) + n(C) - n(A \cap B) - n(B \cap C) - n(C \cap A) + n(A \cap B \cap C)
+          \]
+        </li>
+        <li>\(A, B, C\) में से <strong>ठीक दो</strong> में स्थित अवयवों की संख्या:
+          \[
+            n(A \cap B) + n(B \cap C) + n(C \cap A) - 3n(A \cap B \cap C)
+          \]
+        </li>
+        <li>\(A, B, C\) में से <strong>ठीक एक</strong> में स्थित अवयवों की संख्या:
+          \[
+            n(A) + n(B) + n(C) - 2\bigl(n(A \cap B) + n(B \cap C) + n(C \cap A)\bigr) + 3n(A \cap B \cap C)
+          \]
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Worked Examples for Section 3 -->
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="english" lang="en">
+    <span class="lang-badge badge-en">English — Worked Example 5</span>
+    <h3>Computing Set Operations on Intervals of Real Numbers</h3>
+    <p><strong>Problem:</strong> Taking \(U = \mathbb{R}\), let \(A = [-2, 4)\) and \(B = (1, 6]\). Find \(A \cup B\), \(A \cap B\), \(A - B\), \(B - A\), and \(A'\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>Plotting both intervals on the real line and checking boundary points carefully:</p>
+    <ul>
+      <li>\(A \cup B = [-2, 6]\) (since \(-2 \in A\) and \(6 \in B\), both endpoints are included, and \((1, 4)\) overlaps).</li>
+      <li>\(A \cap B = (1, 4)\) (since \(1 \notin B\) and \(4 \notin A\), both endpoints are excluded).</li>
+      <li>\(A - B\): Elements in \([-2, 4)\) not in \((1, 6]\). Since \(1 \in A\) and \(1 \notin B\), \(1\) stays in \(A - B\). Thus \(A - B = [-2, 1]\).</li>
+      <li>\(B - A\): Elements in \((1, 6]\) not in \([-2, 4)\). Since \(4 \in B\) and \(4 \notin A\), \(4\) stays in \(B - A\). Thus \(B - A = [4, 6]\).</li>
+      <li>\(A' = \mathbb{R} - [-2, 4) = (-\infty, -2) \cup [4, \infty)\).</li>
+    </ul>
+  </article>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — हल किया गया उदाहरण 5</span>
+    <h3>वास्तविक संख्याओं के अंतरालों पर समुच्चय संक्रियाएँ</h3>
+    <p><strong>प्रश्न:</strong> \(U = \mathbb{R}\) लेते हुए, मान लीजिए \(A = [-2, 4)\) और \(B = (1, 6]\)। \(A \cup B\), \(A \cap B\), \(A - B\), \(B - A\), तथा \(A'\) ज्ञात कीजिए।</p>
+    <p><strong>हल:</strong></p>
+    <p>दोनों अंतरालों को वास्तविक रेखा पर दर्शाते हुए अंत्य बिंदुओं की सावधानी से जाँच करने पर:</p>
+    <ul>
+      <li>\(A \cup B = [-2, 6]\) (चूँकि \(-2 \in A\) और \(6 \in B\), दोनों अंत्य बिंदु शामिल हैं, तथा \((1, 4)\) उभयनिष्ठ है)।</li>
+      <li>\(A \cap B = (1, 4)\) (चूँकि \(1 \notin B\) और \(4 \notin A\), दोनों अंत्य बिंदु बाहर हैं)।</li>
+      <li>\(A - B\): \([-2, 4)\) के वे बिंदु जो \((1, 6]\) में नहीं हैं। चूँकि \(1 \in A\) और \(1 \notin B\), \(1\) अंतर में रहेगा। अतः \(A - B = [-2, 1]\)।</li>
+      <li>\(B - A\): \((1, 6]\) के वे बिंदु जो \([-2, 4)\) में नहीं हैं। चूँकि \(4 \in B\) और \(4 \notin A\), \(4\) अंतर में रहेगा। अतः \(B - A = [4, 6]\)।</li>
+      <li>\(A' = \mathbb{R} - [-2, 4) = (-\infty, -2) \cup [4, \infty)\)।</li>
+    </ul>
+  </article>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="english" lang="en">
+    <span class="lang-badge badge-en">English — Worked Example 6</span>
+    <h3>Solving a Three-Set Cardinality Problem Using Inclusion-Exclusion</h3>
+    <p><strong>Problem:</strong> In a coaching batch of \(150\) students, \(80\) like Mathematics (\(M\)), \(70\) like Physics (\(P\)), and \(60\) like Chemistry (\(C\)). Moreover, \(30\) like both \(M\) and \(P\), \(25\) like both \(P\) and \(C\), \(20\) like both \(C\) and \(M\), and \(10\) like all three subjects. Find the number of students who like: (a) at least one subject, (b) none of the three subjects, and (c) exactly two subjects.</p>
+    <p><strong>Solution:</strong></p>
+    <p>(a) By the inclusion-exclusion principle for three sets:</p>
+    \[
+      n(M \cup P \cup C) = 80 + 70 + 60 - (30 + 25 + 20) + 10 = 210 - 75 + 10 = 145
+    \]
+    <p>(b) Number of students liking none of the three subjects:</p>
+    \[
+      n\bigl((M \cup P \cup C)'\bigr) = 150 - 145 = 5
+    \]
+    <p>(c) Number of students liking exactly two subjects:</p>
+    \[
+      n(M \cap P) + n(P \cap C) + n(C \cap M) - 3\,n(M \cap P \cap C) = 30 + 25 + 20 - 3(10) = 75 - 30 = 45
+    \]
+  </article>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — हल किया गया उदाहरण 6</span>
+    <h3>समावेशन-अपवर्जन से तीन-समुच्चय गणनांक समस्या का हल</h3>
+    <p><strong>प्रश्न:</strong> \(150\) विद्यार्थियों के एक बैच में \(80\) को गणित (\(M\)), \(70\) को भौतिकी (\(P\)) और \(60\) को रसायन विज्ञान (\(C\)) पसंद है। इसके अतिरिक्त, \(30\) को \(M\) और \(P\) दोनों, \(25\) को \(P\) और \(C\) दोनों, \(20\) को \(C\) और \(M\) दोनों, तथा \(10\) को तीनों विषय पसंद हैं। उन विद्यार्थियों की संख्या ज्ञात कीजिए जिन्हें: (a) कम से कम एक विषय पसंद है, (b) तीनों में से कोई विषय पसंद नहीं है, और (c) ठीक दो विषय पसंद हैं।</p>
+    <p><strong>हल:</strong></p>
+    <p>(a) तीन समुच्चयों के लिए समावेशन-अपवर्जन सिद्धांत से:</p>
+    \[
+      n(M \cup P \cup C) = 80 + 70 + 60 - (30 + 25 + 20) + 10 = 210 - 75 + 10 = 145
+    \]
+    <p>(b) किसी भी विषय को पसंद न करने वाले विद्यार्थियों की संख्या:</p>
+    \[
+      n\bigl((M \cup P \cup C)'\bigr) = 150 - 145 = 5
+    \]
+    <p>(c) ठीक दो विषयों को पसंद करने वाले विद्यार्थियों की संख्या:</p>
+    \[
+      n(M \cap P) + n(P \cap C) + n(C \cap M) - 3\,n(M \cap P \cap C) = 30 + 25 + 20 - 3(10) = 75 - 30 = 45
+    \]
+  </article>
+
+  <!-- ==================== SECTION 4: ALGEBRAIC PROPERTIES ==================== -->
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="4" lang="en">
+    <span class="lang-badge badge-en">English — Concept 4</span>
+    <h2>4. Algebraic Properties of Set Operations</h2>
+
+    <h3>4.1 Fundamental Laws of Set Algebra</h3>
+    <p>Set operations obey a structured algebra analogous to Boolean algebra. For any subsets \(A, B, C\) of a universal set \(U\):</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Law Name</th>
+          <th>Union Form</th>
+          <th>Intersection Form</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Idempotent Laws</td><td>\(A \cup A = A\)</td><td>\(A \cap A = A\)</td></tr>
+        <tr><td>Identity Laws</td><td>\(A \cup \emptyset = A\)</td><td>\(A \cap U = A\)</td></tr>
+        <tr><td>Domination Laws</td><td>\(A \cup U = U\)</td><td>\(A \cap \emptyset = \emptyset\)</td></tr>
+        <tr><td>Commutative Laws</td><td>\(A \cup B = B \cup A\)</td><td>\(A \cap B = B \cap A\)</td></tr>
+        <tr><td>Associative Laws</td><td>\((A \cup B) \cup C = A \cup (B \cup C)\)</td><td>\((A \cap B) \cap C = A \cap (B \cap C)\)</td></tr>
+        <tr><td>Distributive Laws</td><td>\(A \cup (B \cap C) = (A \cup B) \cap (A \cup C)\)</td><td>\(A \cap (B \cup C) = (A \cap B) \cup (A \cap C)\)</td></tr>
+        <tr><td>De Morgan's Laws</td><td>\((A \cup B)' = A' \cap B'\)</td><td>\((A \cap B)' = A' \cup B'\)</td></tr>
+        <tr><td>Complement Laws</td><td>\(A \cup A' = U\)</td><td>\(A \cap A' = \emptyset\)</td></tr>
+        <tr><td>Absorption Laws</td><td>\(A \cup (A \cap B) = A\)</td><td>\(A \cap (A \cup B) = A\)</td></tr>
+      </tbody>
+    </table>
+
+    <h3>4.2 Additional Useful Identities</h3>
+    <ul>
+      <li><strong>Involution (Double Complement):</strong> \((A')' = A\), along with \(U' = \emptyset\) and \(\emptyset' = U\).</li>
+      <li><strong>Difference as Intersection:</strong> \(A - B = A \cap B'\). This is the standard bridge for converting set differences into intersections so that distributive and De Morgan's laws can be applied.</li>
+      <li><strong>Distributive Property of Difference:</strong> \(A - (B \cup C) = (A - B) \cap (A - C)\) and \(A - (B \cap C) = (A - B) \cup (A - C)\).</li>
+      <li><strong>Subset Equivalence:</strong> \(A \subseteq B \iff A \cap B = A \iff A \cup B = B \iff B' \subseteq A' \iff A - B = \emptyset\).</li>
+      <li><strong>Properties of Symmetric Difference:</strong> \(A \Delta B = B \Delta A\), \((A \Delta B) \Delta C = A \Delta (B \Delta C)\), \(A \Delta \emptyset = A\), and \(A \Delta A = \emptyset\).</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Problem-Solving Strategy:</strong> When simplifying a complex set expression in JEE Main, first rewrite every difference \(X - Y\) as \(X \cap Y'\), apply De Morgan's laws to push complements inside parentheses, and then factor or expand using the distributive and complement laws.
+    </div>
+  </section>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="hindi" data-syllabus-items="4" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — अवधारणा 4</span>
+    <h2>4. समुच्चय संक्रियाओं के बीजीय गुणधर्म</h2>
+
+    <h3>4.1 समुच्चय बीजगणित के आधारभूत नियम</h3>
+    <p>समुच्चय संक्रियाएँ बूलीय बीजगणित के समान एक सुव्यवस्थित बीजगणित का पालन करती हैं। किसी सार्वत्रिक समुच्चय \(U\) के किन्हीं उपसमुच्चयों \(A, B, C\) के लिए:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>नियम का नाम</th>
+          <th>सम्मिलन रूप</th>
+          <th>सर्वनिष्ठ रूप</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>वर्गसम नियम (Idempotent)</td><td>\(A \cup A = A\)</td><td>\(A \cap A = A\)</td></tr>
+        <tr><td>तत्समक नियम (Identity)</td><td>\(A \cup \emptyset = A\)</td><td>\(A \cap U = A\)</td></tr>
+        <tr><td>प्रभुत्व नियम (Domination)</td><td>\(A \cup U = U\)</td><td>\(A \cap \emptyset = \emptyset\)</td></tr>
+        <tr><td>क्रमविनिमेय नियम (Commutative)</td><td>\(A \cup B = B \cup A\)</td><td>\(A \cap B = B \cap A\)</td></tr>
+        <tr><td>साहचर्य नियम (Associative)</td><td>\((A \cup B) \cup C = A \cup (B \cup C)\)</td><td>\((A \cap B) \cap C = A \cap (B \cap C)\)</td></tr>
+        <tr><td>वितरण नियम (Distributive)</td><td>\(A \cup (B \cap C) = (A \cup B) \cap (A \cup C)\)</td><td>\(A \cap (B \cup C) = (A \cap B) \cup (A \cap C)\)</td></tr>
+        <tr><td>डी मॉर्गन नियम (De Morgan)</td><td>\((A \cup B)' = A' \cap B'\)</td><td>\((A \cap B)' = A' \cup B'\)</td></tr>
+        <tr><td>पूरक नियम (Complement)</td><td>\(A \cup A' = U\)</td><td>\(A \cap A' = \emptyset\)</td></tr>
+        <tr><td>अवशोषण नियम (Absorption)</td><td>\(A \cup (A \cap B) = A\)</td><td>\(A \cap (A \cup B) = A\)</td></tr>
+      </tbody>
+    </table>
+
+    <h3>4.2 अन्य उपयोगी सर्वसमिकाएँ</h3>
+    <ul>
+      <li><strong>द्वि-पूरक नियम:</strong> \((A')' = A\), तथा \(U' = \emptyset\) और \(\emptyset' = U\)।</li>
+      <li><strong>सर्वनिष्ठ के रूप में अंतर:</strong> \(A - B = A \cap B'\)। वितरण और डी मॉर्गन के नियम लगाने के लिए अंतर को सर्वनिष्ठ में बदलने का यह मानक सूत्र है।</li>
+      <li><strong>अंतर का वितरण गुणधर्म:</strong> \(A - (B \cup C) = (A - B) \cap (A - C)\) तथा \(A - (B \cap C) = (A - B) \cup (A - C)\)।</li>
+      <li><strong>उपसमुच्चय तुल्यता:</strong> \(A \subseteq B \iff A \cap B = A \iff A \cup B = B \iff B' \subseteq A' \iff A - B = \emptyset\)।</li>
+      <li><strong>सममित अंतर के गुणधर्म:</strong> \(A \Delta B = B \Delta A\), \((A \Delta B) \Delta C = A \Delta (B \Delta C)\), \(A \Delta \emptyset = A\), तथा \(A \Delta A = \emptyset\)।</li>
+    </ul>
+
+    <div class="callout">
+      <strong>समस्या-समाधान रणनीति:</strong> JEE Main में किसी जटिल समुच्चय व्यंजक को सरल बनाने के लिए सबसे पहले प्रत्येक अंतर \(X - Y\) को \(X \cap Y'\) के रूप में लिखें, फिर कोष्ठक के भीतर पूरक ले जाने के लिए डी मॉर्गन के नियम लगाएँ, और अंत में वितरण व पूरक नियमों से सरल करें।
+    </div>
+  </section>
+
+  <!-- Worked Examples for Section 4 -->
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e7" data-tutorial-language="english" lang="en">
+    <span class="lang-badge badge-en">English — Worked Example 7</span>
+    <h3>Simplifying a Set Expression Using Distributive and De Morgan's Laws</h3>
+    <p><strong>Problem:</strong> Simplify the set expression \(E = \bigl((A - B) \cup (A \cap B)\bigr) \cap (A' \cup B)'\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>First, rewrite \(A - B = A \cap B'\) and apply the distributive law to the first factor:</p>
+    \[
+      (A - B) \cup (A \cap B) = (A \cap B') \cup (A \cap B) = A \cap (B' \cup B) = A \cap U = A
+    \]
+    <p>Next, apply De Morgan's law and involution to the second factor:</p>
+    \[
+      (A' \cup B)' = (A')' \cap B' = A \cap B'
+    \]
+    <p>Combining both results:</p>
+    \[
+      E = A \cap (A \cap B') = (A \cap A) \cap B' = A \cap B' = A - B
+    \]
+  </article>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e7" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — हल किया गया उदाहरण 7</span>
+    <h3>वितरण और डी मॉर्गन नियमों से समुच्चय व्यंजक का सरलीकरण</h3>
+    <p><strong>प्रश्न:</strong> समुच्चय व्यंजक \(E = \bigl((A - B) \cup (A \cap B)\bigr) \cap (A' \cup B)'\) को सरल कीजिए।</p>
+    <p><strong>हल:</strong></p>
+    <p>सबसे पहले पहले गुणनखंड में \(A - B = A \cap B'\) लिखकर वितरण नियम लगाइए:</p>
+    \[
+      (A - B) \cup (A \cap B) = (A \cap B') \cup (A \cap B) = A \cap (B' \cup B) = A \cap U = A
+    \]
+    <p>अब दूसरे गुणनखंड पर डी मॉर्गन का नियम और द्वि-पूरक नियम लगाइए:</p>
+    \[
+      (A' \cup B)' = (A')' \cap B' = A \cap B'
+    \]
+    <p>दोनों परिणामों को मिलाने पर:</p>
+    \[
+      E = A \cap (A \cap B') = (A \cap A) \cap B' = A \cap B' = A - B
+    \]
+  </article>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e8" data-tutorial-language="english" lang="en">
+    <span class="lang-badge badge-en">English — Worked Example 8</span>
+    <h3>Proving a Set Identity Involving Symmetric Difference and Complements</h3>
+    <p><strong>Problem:</strong> Prove algebraically that for any two subsets \(A, B \subseteq U\), \(A' \Delta B' = A \Delta B\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>Use the definition \(X \Delta Y = (X \cap Y') \cup (Y \cap X')\) with \(X = A'\) and \(Y = B'\):</p>
+    \[
+      A' \Delta B' = \bigl(A' \cap (B')'\bigr) \cup \bigl(B' \cap (A')'\bigr)
+    \]
+    <p>By the involution law \((A')' = A\) and \((B')' = B\):</p>
+    \[
+      A' \Delta B' = (A' \cap B) \cup (B' \cap A)
+    \]
+    <p>By the commutative laws for \(\cup\) and \(\cap\):</p>
+    \[
+      (A' \cap B) \cup (B' \cap A) = (A \cap B') \cup (B \cap A') = (A - B) \cup (B - A) = A \Delta B
+    \]
+    <p>Hence \(A' \Delta B' = A \Delta B\).</p>
+  </article>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e8" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — हल किया गया उदाहरण 8</span>
+    <h3>सममित अंतर और पूरकों वाली समुच्चय सर्वसमिका की सिद्धि</h3>
+    <p><strong>प्रश्न:</strong> बीजीय विधि से सिद्ध कीजिए कि किन्हीं भी दो उपसमुच्चयों \(A, B \subseteq U\) के लिए \(A' \Delta B' = A \Delta B\) होता है।</p>
+    <p><strong>हल:</strong></p>
+    <p>\(X = A'\) और \(Y = B'\) के साथ परिभाषा \(X \Delta Y = (X \cap Y') \cup (Y \cap X')\) का उपयोग करने पर:</p>
+    \[
+      A' \Delta B' = \bigl(A' \cap (B')'\bigr) \cup \bigl(B' \cap (A')'\bigr)
+    \]
+    <p>द्वि-पूरक नियम \((A')' = A\) और \((B')' = B\) से:</p>
+    \[
+      A' \Delta B' = (A' \cap B) \cup (B' \cap A)
+    \]
+    <p>\(\cup\) और \(\cap\) के क्रमविनिमेय नियमों से:</p>
+    \[
+      (A' \cap B) \cup (B' \cap A) = (A \cap B') \cup (B \cap A') = (A - B) \cup (B - A) = A \Delta B
+    \]
+    <p>अतः \(A' \Delta B' = A \Delta B\)।</p>
+  </article>
+
+  <!-- ==================== SECTION 5: PRACTICE QUESTIONS ==================== -->
+  <section class="intro-card en" lang="en">
+    <span class="lang-badge badge-en">English — Practice Questions</span>
+    <h2>5. JEE Main Practice Questions</h2>
+    <p>Attempt all 16 practice questions (12 single-correct MCQs and 4 numerical-answer questions). For numerical-answer questions, enter the exact integer value.</p>
+  </section>
+
+  <section class="intro-card hi" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — अभ्यास प्रश्न</span>
+    <h2>5. JEE Main अभ्यास प्रश्न</h2>
+    <p>सभी 16 अभ्यास प्रश्नों (12 एकल-सही बहुविकल्पीय और 4 संख्यात्मक-उत्तर प्रश्न) को हल कीजिए। संख्यात्मक-उत्तर प्रश्नों के लिए सटीक पूर्णांक मान लिखिए।</p>
+  </section>
+
+  <!-- Q1 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1" lang="en">
+    <div class="q-meta">Question 1 | Single-Correct MCQ | Easy</div>
+    <p>Let \(A = \{x \in \mathbb{Z} : x^2 - 3x - 4 < 0\}\). What is the cardinal number \(n(A)\)?</p>
+    <ul class="options-list">
+      <li>(A) \(3\)</li>
+      <li>(B) \(4\)</li>
+      <li>(C) \(5\)</li>
+      <li>(D) \(6\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(4\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Factor the quadratic: \(x^2 - 3x - 4 = (x - 4)(x + 1) < 0\), which gives \(-1 < x < 4\). Since \(x \in \mathbb{Z}\), the elements of \(A\) are \(0, 1, 2, 3\). Hence \(A = \{0, 1, 2, 3\}\) and \(n(A) = 4\).
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="hindi" data-syllabus-items="1" lang="hi">
+    <div class="q-meta">प्रश्न 1 | एकल-सही बहुविकल्पीय | सरल</div>
+    <p>मान लीजिए \(A = \{x \in \mathbb{Z} : x^2 - 3x - 4 < 0\}\)। गणनांक \(n(A)\) क्या है?</p>
+    <ul class="options-list">
+      <li>(A) \(3\)</li>
+      <li>(B) \(4\)</li>
+      <li>(C) \(5\)</li>
+      <li>(D) \(6\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(4\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> द्विघात का गुणनखंड करने पर \(x^2 - 3x - 4 = (x - 4)(x + 1) < 0\), जिससे \(-1 < x < 4\) प्राप्त होता है। चूँकि \(x \in \mathbb{Z}\), \(A\) के अवयव \(0, 1, 2, 3\) हैं। अतः \(A = \{0, 1, 2, 3\}\) और \(n(A) = 4\)।
+    </div>
+  </article>
+
+  <!-- Q2 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1" lang="en">
+    <div class="q-meta">Question 2 | Single-Correct MCQ | Easy</div>
+    <p>Which of the following pairs of sets are equal?</p>
+    <ul class="options-list">
+      <li>(A) \(A = \{x \in \mathbb{R} : x^2 + 1 = 0\}\) and \(B = \{0\}\)</li>
+      <li>(B) \(A = \{x \in \mathbb{N} : x^2 = 16\}\) and \(B = \{-4, 4\}\)</li>
+      <li>(C) \(A = \{1, 2, 2, 3\}\) and \(B = \{x \in \mathbb{N} : x \le 3\}\)</li>
+      <li>(D) \(A = \emptyset\) and \(B = \{\emptyset\}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> In (A), \(A = \emptyset \neq \{0\}\). In (B), \(A = \{4\} \neq \{-4, 4\}\). In (C), repetition is ignored in roster form, so \(A = \{1, 2, 3\} = B\). In (D), \(n(\emptyset) = 0\) while \(n(\{\emptyset\}) = 1\), so they are unequal.
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="hindi" data-syllabus-items="1" lang="hi">
+    <div class="q-meta">प्रश्न 2 | एकल-सही बहुविकल्पीय | सरल</div>
+    <p>निम्नलिखित में से समुच्चयों का कौन-सा युग्म समान है?</p>
+    <ul class="options-list">
+      <li>(A) \(A = \{x \in \mathbb{R} : x^2 + 1 = 0\}\) और \(B = \{0\}\)</li>
+      <li>(B) \(A = \{x \in \mathbb{N} : x^2 = 16\}\) और \(B = \{-4, 4\}\)</li>
+      <li>(C) \(A = \{1, 2, 2, 3\}\) और \(B = \{x \in \mathbb{N} : x \le 3\}\)</li>
+      <li>(D) \(A = \emptyset\) और \(B = \{\emptyset\}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (C)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> (A) में \(A = \emptyset \neq \{0\}\)। (B) में \(A = \{4\} \neq \{-4, 4\}\)। (C) में रोस्टर रूप में पुनरावृत्ति नहीं गिनी जाती, इसलिए \(A = \{1, 2, 3\} = B\)। (D) में \(n(\emptyset) = 0\) जबकि \(n(\{\emptyset\}) = 1\), अतः वे असमान हैं।
+    </div>
+  </article>
+
+  <!-- Q3 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="1,2" lang="en">
+    <div class="q-meta">Question 3 | Single-Correct MCQ | Medium</div>
+    <p>Let \(S = \{1, \{2, 3\}, 4, \emptyset\}\). Which of the following statements is <strong>FALSE</strong>?</p>
+    <ul class="options-list">
+      <li>(A) \(\{2, 3\} \in S\)</li>
+      <li>(B) \(\{\{2, 3\}\} \subset S\)</li>
+      <li>(C) \(\emptyset \in S\)</li>
+      <li>(D) \(\{2, 3\} \subset S\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (D) \(\{2, 3\} \subset S\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> The elements of \(S\) are \(1\), \(\{2, 3\}\), \(4\), and \(\emptyset\). Thus \(\{2, 3\} \in S\) and \(\emptyset \in S\) are true, and \(\{\{2, 3\}\} \subset S\) is true. However, \(2 \notin S\) and \(3 \notin S\), so \(\{2, 3\}\) is not a subset of \(S\). Thus (D) is false.
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="hindi" data-syllabus-items="1,2" lang="hi">
+    <div class="q-meta">प्रश्न 3 | एकल-सही बहुविकल्पीय | मध्यम</div>
+    <p>मान लीजिए \(S = \{1, \{2, 3\}, 4, \emptyset\}\)। निम्नलिखित में से कौन-सा कथन <strong>असत्य</strong> है?</p>
+    <ul class="options-list">
+      <li>(A) \(\{2, 3\} \in S\)</li>
+      <li>(B) \(\{\{2, 3\}\} \subset S\)</li>
+      <li>(C) \(\emptyset \in S\)</li>
+      <li>(D) \(\{2, 3\} \subset S\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (D) \(\{2, 3\} \subset S\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> \(S\) के अवयव \(1\), \(\{2, 3\}\), \(4\) और \(\emptyset\) हैं। अतः \(\{2, 3\} \in S\) और \(\emptyset \in S\) सत्य हैं, तथा \(\{\{2, 3\}\} \subset S\) सत्य है। परंतु \(2 \notin S\) और \(3 \notin S\), इसलिए \(\{2, 3\}\), \(S\) का उपसमुच्चय नहीं है। अतः (D) असत्य है।
+    </div>
+  </article>
+
+  <!-- Q4 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="2" lang="en">
+    <div class="q-meta">Question 4 | Single-Correct MCQ | Medium</div>
+    <p>Two finite sets have \(m\) and \(n\) elements respectively. The total number of subsets of the first set is \(112\) more than the total number of subsets of the second set. What is the value of \(m + n\)?</p>
+    <ul class="options-list">
+      <li>(A) \(9\)</li>
+      <li>(B) \(10\)</li>
+      <li>(C) \(11\)</li>
+      <li>(D) \(12\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(11\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Given \(2^m - 2^n = 112\). Since \(112 = 16 \times 7 = 2^4 (2^3 - 1)\), factoring \(2^n\) out gives \(2^n(2^{m-n} - 1) = 2^4(2^3 - 1)\). Because \(2^{m-n} - 1\) is odd and \(2^n\) is a power of \(2\), we obtain \(n = 4\) and \(m - n = 3\), so \(m = 7\). Therefore, \(m + n = 7 + 4 = 11\).
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="hindi" data-syllabus-items="2" lang="hi">
+    <div class="q-meta">प्रश्न 4 | एकल-सही बहुविकल्पीय | मध्यम</div>
+    <p>दो परिमित समुच्चयों में क्रमशः \(m\) और \(n\) अवयव हैं। पहले समुच्चय के कुल उपसमुच्चयों की संख्या, दूसरे समुच्चय के कुल उपसमुच्चयों की संख्या से \(112\) अधिक है। \(m + n\) का मान क्या है?</p>
+    <ul class="options-list">
+      <li>(A) \(9\)</li>
+      <li>(B) \(10\)</li>
+      <li>(C) \(11\)</li>
+      <li>(D) \(12\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (C) \(11\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> दिया है \(2^m - 2^n = 112\)। चूँकि \(112 = 16 \times 7 = 2^4 (2^3 - 1)\), \(2^n\) उभयनिष्ठ लेने पर \(2^n(2^{m-n} - 1) = 2^4(2^3 - 1)\) प्राप्त होता है। चूँकि \(2^{m-n} - 1\) विषम है और \(2^n\), \(2\) की घात है, अतः \(n = 4\) और \(m - n = 3\), जिससे \(m = 7\) मिलता है। इसलिए \(m + n = 7 + 4 = 11\)।
+    </div>
+  </article>
+
+  <!-- Q5 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="2" lang="en">
+    <div class="q-meta">Question 5 | Numerical-Answer | Medium</div>
+    <p>Let \(A = \{1, 2, 3, 4, 5, 6\}\). Find the number of subsets of \(A\) that contain at least one even number.</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(56\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Total number of subsets of \(A\) is \(2^6 = 64\). Subsets containing no even number are precisely the subsets of \(\{1, 3, 5\}\), of which there are \(2^3 = 8\). Subtracting these from the total gives \(64 - 8 = 56\).
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="hindi" data-syllabus-items="2" lang="hi">
+    <div class="q-meta">प्रश्न 5 | संख्यात्मक-उत्तर | मध्यम</div>
+    <p>मान लीजिए \(A = \{1, 2, 3, 4, 5, 6\}\)। \(A\) के ऐसे उपसमुच्चयों की संख्या ज्ञात कीजिए जिनमें कम से कम एक सम संख्या हो।</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: \(56\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> \(A\) के कुल उपसमुच्चयों की संख्या \(2^6 = 64\) है। बिना किसी सम संख्या वाले उपसमुच्चय ठीक \(\{1, 3, 5\}\) के उपसमुच्चय हैं, जिनकी संख्या \(2^3 = 8\) है। कुल में से इन्हें घटाने पर \(64 - 8 = 56\) प्राप्त होता है।
+    </div>
+  </article>
+
+  <!-- Q6 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="2,3" lang="en">
+    <div class="q-meta">Question 6 | Single-Correct MCQ | Easy</div>
+    <p>If \(A = (-3, 5]\) and \(B = [1, 8)\) are intervals of real numbers, then \(A - B\) is equal to:</p>
+    <ul class="options-list">
+      <li>(A) \((-3, 1]\)</li>
+      <li>(B) \((-3, 1)\)</li>
+      <li>(C) \([-3, 1)\)</li>
+      <li>(D) \((5, 8)\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \((-3, 1)\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> \(A - B\) consists of real numbers in \((-3, 5]\) that do not lie in \([1, 8)\). Since \(1 \in B\), \(1\) is excluded from \(A - B\), and \(-3 \notin A\). Thus \(A - B = (-3, 1)\).
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="hindi" data-syllabus-items="2,3" lang="hi">
+    <div class="q-meta">प्रश्न 6 | एकल-सही बहुविकल्पीय | सरल</div>
+    <p>यदि वास्तविक संख्याओं के अंतराल \(A = (-3, 5]\) और \(B = [1, 8)\) हैं, तो \(A - B\) किसके बराबर है?</p>
+    <ul class="options-list">
+      <li>(A) \((-3, 1]\)</li>
+      <li>(B) \((-3, 1)\)</li>
+      <li>(C) \([-3, 1)\)</li>
+      <li>(D) \((5, 8)\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \((-3, 1)\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> \(A - B\) में \((-3, 5]\) की वे वास्तविक संख्याएँ आती हैं जो \([1, 8)\) में नहीं हैं। चूँकि \(1 \in B\), अतः \(1\) को हटाया जाएगा, और \(-3 \notin A\)। इसलिए \(A - B = (-3, 1)\)।
+    </div>
+  </article>
+
+  <!-- Q7 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="3" lang="en">
+    <div class="q-meta">Question 7 | Single-Correct MCQ | Medium</div>
+    <p>Out of \(120\) students in a class, \(70\) study Physics, \(55\) study Chemistry, and \(20\) study neither subject. How many students study Physics only?</p>
+    <ul class="options-list">
+      <li>(A) \(25\)</li>
+      <li>(B) \(30\)</li>
+      <li>(C) \(45\)</li>
+      <li>(D) \(50\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(45\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Let \(P\) and \(C\) be the sets of students studying Physics and Chemistry. Then \(n(P \cup C) = 120 - 20 = 100\). Using \(n(P \cup C) = n(P) + n(C) - n(P \cap C)\), we get \(100 = 70 + 55 - n(P \cap C) \implies n(P \cap C) = 25\). Students studying Physics only: \(n(P - C) = n(P) - n(P \cap C) = 70 - 25 = 45\).
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="hindi" data-syllabus-items="3" lang="hi">
+    <div class="q-meta">प्रश्न 7 | एकल-सही बहुविकल्पीय | मध्यम</div>
+    <p>एक कक्षा के \(120\) विद्यार्थियों में से \(70\) भौतिकी पढ़ते हैं, \(55\) रसायन विज्ञान पढ़ते हैं, और \(20\) दोनों में से कोई भी विषय नहीं पढ़ते। केवल भौतिकी पढ़ने वाले विद्यार्थियों की संख्या कितनी है?</p>
+    <ul class="options-list">
+      <li>(A) \(25\)</li>
+      <li>(B) \(30\)</li>
+      <li>(C) \(45\)</li>
+      <li>(D) \(50\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (C) \(45\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> मान लीजिए \(P\) और \(C\) क्रमशः भौतिकी और रसायन विज्ञान पढ़ने वाले विद्यार्थियों के समुच्चय हैं। तब \(n(P \cup C) = 120 - 20 = 100\)। सूत्र \(n(P \cup C) = n(P) + n(C) - n(P \cap C)\) से, \(100 = 70 + 55 - n(P \cap C) \implies n(P \cap C) = 25\)। केवल भौतिकी पढ़ने वाले विद्यार्थी: \(n(P - C) = 70 - 25 = 45\)।
+    </div>
+  </article>
+
+  <!-- Q8 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="3" lang="en">
+    <div class="q-meta">Question 8 | Numerical-Answer | Hard</div>
+    <p>Find the number of positive integers from \(1\) to \(300\) (inclusive) that are divisible by \(3\) or \(5\), but are not divisible by \(7\).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(120\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Let \(U = \{1, 2, \dots, 300\}\), and let \(A, B, C\) be the subsets of integers in \(U\) divisible by \(3, 5, 7\) respectively. We need \(n\bigl((A \cup B) - C\bigr) = n(A \cup B) - n\bigl((A \cap C) \cup (B \cap C)\bigr)\).
+      <br>First, \(n(A) = \lfloor 300/3 \rfloor = 100\), \(n(B) = \lfloor 300/5 \rfloor = 60\), and \(n(A \cap B) = \lfloor 300/15 \rfloor = 20\). Thus \(n(A \cup B) = 100 + 60 - 20 = 140\).
+      <br>Next, \(n(A \cap C) = \lfloor 300/21 \rfloor = 14\), \(n(B \cap C) = \lfloor 300/35 \rfloor = 8\), and \(n(A \cap B \cap C) = \lfloor 300/105 \rfloor = 2\). Thus \(n\bigl((A \cap C) \cup (B \cap C)\bigr) = 14 + 8 - 2 = 20\).
+      <br>Therefore, the required count is \(140 - 20 = 120\).
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="hindi" data-syllabus-items="3" lang="hi">
+    <div class="q-meta">प्रश्न 8 | संख्यात्मक-उत्तर | कठिन</div>
+    <p>\(1\) से \(300\) तक (दोनों सहित) ऐसे धनात्मक पूर्णांकों की संख्या ज्ञात कीजिए जो \(3\) या \(5\) से विभाज्य हैं, परंतु \(7\) से विभाज्य नहीं हैं।</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: \(120\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> मान लीजिए \(U = \{1, 2, \dots, 300\}\), तथा \(A, B, C\) क्रमशः \(3, 5, 7\) से विभाज्य पूर्णांकों के उपसमुच्चय हैं। हमें \(n\bigl((A \cup B) - C\bigr) = n(A \cup B) - n\bigl((A \cap C) \cup (B \cap C)\bigr)\) ज्ञात करना है।
+      <br>पहले, \(n(A) = \lfloor 300/3 \rfloor = 100\), \(n(B) = \lfloor 300/5 \rfloor = 60\), और \(n(A \cap B) = \lfloor 300/15 \rfloor = 20\)। अतः \(n(A \cup B) = 100 + 60 - 20 = 140\)।
+      <br>आगे, \(n(A \cap C) = \lfloor 300/21 \rfloor = 14\), \(n(B \cap C) = \lfloor 300/35 \rfloor = 8\), और \(n(A \cap B \cap C) = \lfloor 300/105 \rfloor = 2\)। अतः \(n\bigl((A \cap C) \cup (B \cap C)\bigr) = 14 + 8 - 2 = 20\)।
+      <br>इसलिए अभीष्ट संख्या \(140 - 20 = 120\) है।
+    </div>
+  </article>
+
+  <!-- Q9 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="3" lang="en">
+    <div class="q-meta">Question 9 | Single-Correct MCQ | Medium</div>
+    <p>For two finite sets \(A\) and \(B\), it is given that \(n(A) = 18\), \(n(B) = 22\), and \(n(A \Delta B) = 24\). What is the value of \(n(A \cup B)\)?</p>
+    <ul class="options-list">
+      <li>(A) \(28\)</li>
+      <li>(B) \(30\)</li>
+      <li>(C) \(32\)</li>
+      <li>(D) \(34\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(32\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Using \(n(A \Delta B) = n(A) + n(B) - 2n(A \cap B)\), we have \(24 = 18 + 22 - 2n(A \cap B) \implies 2n(A \cap B) = 16 \implies n(A \cap B) = 8\). Then \(n(A \cup B) = n(A) + n(B) - n(A \cap B) = 18 + 22 - 8 = 32\).
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="hindi" data-syllabus-items="3" lang="hi">
+    <div class="q-meta">प्रश्न 9 | एकल-सही बहुविकल्पीय | मध्यम</div>
+    <p>दो परिमित समुच्चयों \(A\) और \(B\) के लिए दिया है कि \(n(A) = 18\), \(n(B) = 22\), और \(n(A \Delta B) = 24\)। \(n(A \cup B)\) का मान क्या है?</p>
+    <ul class="options-list">
+      <li>(A) \(28\)</li>
+      <li>(B) \(30\)</li>
+      <li>(C) \(32\)</li>
+      <li>(D) \(34\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (C) \(32\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> सूत्र \(n(A \Delta B) = n(A) + n(B) - 2n(A \cap B)\) से, \(24 = 18 + 22 - 2n(A \cap B) \implies 2n(A \cap B) = 16 \implies n(A \cap B) = 8\)। तब \(n(A \cup B) = 18 + 22 - 8 = 32\)।
+    </div>
+  </article>
+
+  <!-- Q10 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="4" lang="en">
+    <div class="q-meta">Question 10 | Single-Correct MCQ | Easy</div>
+    <p>For any two subsets \(A\) and \(B\) of a universal set \(U\), the expression \((A \cup B)' \cup (A' \cap B)\) simplifies to:</p>
+    <ul class="options-list">
+      <li>(A) \(A'\)</li>
+      <li>(B) \(B'\)</li>
+      <li>(C) \(A \cap B'\)</li>
+      <li>(D) \(\emptyset\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(A'\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> By De Morgan's law, \((A \cup B)' = A' \cap B'\). Substituting this in:
+      \[
+        (A' \cap B') \cup (A' \cap B) = A' \cap (B' \cup B) = A' \cap U = A'
+      \]
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="hindi" data-syllabus-items="4" lang="hi">
+    <div class="q-meta">प्रश्न 10 | एकल-सही बहुविकल्पीय | सरल</div>
+    <p>किसी सार्वत्रिक समुच्चय \(U\) के किन्हीं दो उपसमुच्चयों \(A\) और \(B\) के लिए, व्यंजक \((A \cup B)' \cup (A' \cap B)\) सरल होकर किसके बराबर होता है?</p>
+    <ul class="options-list">
+      <li>(A) \(A'\)</li>
+      <li>(B) \(B'\)</li>
+      <li>(C) \(A \cap B'\)</li>
+      <li>(D) \(\emptyset\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A) \(A'\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> डी मॉर्गन के नियम से \((A \cup B)' = A' \cap B'\)। इसे रखने पर:
+      \[
+        (A' \cap B') \cup (A' \cap B) = A' \cap (B' \cup B) = A' \cap U = A'
+      \]
+    </div>
+  </article>
+
+  <!-- Q11 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="4" lang="en">
+    <div class="q-meta">Question 11 | Single-Correct MCQ | Medium</div>
+    <p>For any two sets \(A\) and \(B\), the set \(A \cap \bigl[(A' \cup B) \cap (B' \cup A)\bigr]\) is equal to:</p>
+    <ul class="options-list">
+      <li>(A) \(A\)</li>
+      <li>(B) \(B\)</li>
+      <li>(C) \(A \cap B\)</li>
+      <li>(D) \(A \cup B\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(A \cap B\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Using associativity and distributivity:
+      \[
+        A \cap (A' \cup B) = (A \cap A') \cup (A \cap B) = \emptyset \cup (A \cap B) = A \cap B
+      \]
+      Now intersect this with \((B' \cup A)\):
+      \[
+        (A \cap B) \cap (B' \cup A) = \bigl((A \cap B) \cap B'\bigr) \cup \bigl((A \cap B) \cap A\bigr) = \emptyset \cup (A \cap B) = A \cap B
+      \]
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="hindi" data-syllabus-items="4" lang="hi">
+    <div class="q-meta">प्रश्न 11 | एकल-सही बहुविकल्पीय | मध्यम</div>
+    <p>किन्हीं भी दो समुच्चयों \(A\) और \(B\) के लिए, समुच्चय \(A \cap \bigl[(A' \cup B) \cap (B' \cup A)\bigr]\) किसके बराबर है?</p>
+    <ul class="options-list">
+      <li>(A) \(A\)</li>
+      <li>(B) \(B\)</li>
+      <li>(C) \(A \cap B\)</li>
+      <li>(D) \(A \cup B\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (C) \(A \cap B\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> साहचर्य और वितरण नियमों के उपयोग से:
+      \[
+        A \cap (A' \cup B) = (A \cap A') \cup (A \cap B) = \emptyset \cup (A \cap B) = A \cap B
+      \]
+      अब इसका \((B' \cup A)\) के साथ सर्वनिष्ठ लेने पर:
+      \[
+        (A \cap B) \cap (B' \cup A) = \bigl((A \cap B) \cap B'\bigr) \cup \bigl((A \cap B) \cap A\bigr) = \emptyset \cup (A \cap B) = A \cap B
+      \]
+    </div>
+  </article>
+
+  <!-- Q12 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="2,4" lang="en">
+    <div class="q-meta">Question 12 | Single-Correct MCQ | Hard</div>
+    <p>Which of the following statements is always <strong>TRUE</strong> for arbitrary sets \(A\) and \(B\)?</p>
+    <ul class="options-list">
+      <li>(A) \(\mathcal{P}(A \cup B) = \mathcal{P}(A) \cup \mathcal{P}(B)\)</li>
+      <li>(B) \(\mathcal{P}(A \cap B) = \mathcal{P}(A) \cap \mathcal{P}(B)\)</li>
+      <li>(C) \(\mathcal{P}(A - B) = \mathcal{P}(A) - \mathcal{P}(B)\)</li>
+      <li>(D) \(\mathcal{P}(A \Delta B) = \mathcal{P}(A) \Delta \mathcal{P}(B)\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\mathcal{P}(A \cap B) = \mathcal{P}(A) \cap \mathcal{P}(B)\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> For any set \(X\), \(X \in \mathcal{P}(A \cap B) \iff X \subseteq A \cap B \iff (X \subseteq A \text{ and } X \subseteq B) \iff X \in \mathcal{P}(A) \cap \mathcal{P}(B)\). Thus (B) always holds.
+      <br>Counterexamples for the others with \(A = \{1\}, B = \{2\}\): in (A), \(\{1, 2\} \in \mathcal{P}(A \cup B)\) but \(\{1, 2\} \notin \mathcal{P}(A) \cup \mathcal{P}(B)\); in (C) and (D), \(\emptyset\) belongs to the left-hand side but not the right-hand side.
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="hindi" data-syllabus-items="2,4" lang="hi">
+    <div class="q-meta">प्रश्न 12 | एकल-सही बहुविकल्पीय | कठिन</div>
+    <p>किन्हीं भी दो स्वेच्छ समुच्चयों \(A\) और \(B\) के लिए निम्नलिखित में से कौन-सा कथन सदैव <strong>सत्य</strong> है?</p>
+    <ul class="options-list">
+      <li>(A) \(\mathcal{P}(A \cup B) = \mathcal{P}(A) \cup \mathcal{P}(B)\)</li>
+      <li>(B) \(\mathcal{P}(A \cap B) = \mathcal{P}(A) \cap \mathcal{P}(B)\)</li>
+      <li>(C) \(\mathcal{P}(A - B) = \mathcal{P}(A) - \mathcal{P}(B)\)</li>
+      <li>(D) \(\mathcal{P}(A \Delta B) = \mathcal{P}(A) \Delta \mathcal{P}(B)\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(\mathcal{P}(A \cap B) = \mathcal{P}(A) \cap \mathcal{P}(B)\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> किसी भी समुच्चय \(X\) के लिए, \(X \in \mathcal{P}(A \cap B) \iff X \subseteq A \cap B \iff (X \subseteq A\) और \(X \subseteq B) \iff X \in \mathcal{P}(A) \cap \mathcal{P}(B)\)। अतः (B) सदैव सत्य है।
+      <br>\(A = \{1\}, B = \{2\}\) लेकर अन्य विकल्पों की जाँच करने पर: (A) में \(\{1, 2\} \in \mathcal{P}(A \cup B)\) परंतु \(\{1, 2\} \notin \mathcal{P}(A) \cup \mathcal{P}(B)\); तथा (C) और (D) में \(\emptyset\) बाएँ पक्ष में है परंतु दाएँ पक्ष में नहीं।
+    </div>
+  </article>
+
+  <!-- Q13 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="3,4" lang="en">
+    <div class="q-meta">Question 13 | Single-Correct MCQ | Medium</div>
+    <p>For any three sets \(A, B, C\), the set \(A - (B \cup C)\) is equal to:</p>
+    <ul class="options-list">
+      <li>(A) \((A - B) \cup (A - C)\)</li>
+      <li>(B) \((A - B) \cap (A - C)\)</li>
+      <li>(C) \((A - B) - (B - C)\)</li>
+      <li>(D) \(A - (B \cap C)\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \((A - B) \cap (A - C)\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Convert the difference to intersection and apply De Morgan's law:
+      \[
+        A - (B \cup C) = A \cap (B \cup C)' = A \cap (B' \cap C') = (A \cap B') \cap (A \cap C') = (A - B) \cap (A - C)
+      \]
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="hindi" data-syllabus-items="3,4" lang="hi">
+    <div class="q-meta">प्रश्न 13 | एकल-सही बहुविकल्पीय | मध्यम</div>
+    <p>किन्हीं तीन समुच्चयों \(A, B, C\) के लिए, समुच्चय \(A - (B \cup C)\) किसके बराबर है?</p>
+    <ul class="options-list">
+      <li>(A) \((A - B) \cup (A - C)\)</li>
+      <li>(B) \((A - B) \cap (A - C)\)</li>
+      <li>(C) \((A - B) - (B - C)\)</li>
+      <li>(D) \(A - (B \cap C)\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \((A - B) \cap (A - C)\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> अंतर को सर्वनिष्ठ में बदलकर डी मॉर्गन का नियम लगाने पर:
+      \[
+        A - (B \cup C) = A \cap (B \cup C)' = A \cap (B' \cap C') = (A \cap B') \cap (A \cap C') = (A - B) \cap (A - C)
+      \]
+    </div>
+  </article>
+
+  <!-- Q14 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="3" lang="en">
+    <div class="q-meta">Question 14 | Numerical-Answer | Hard</div>
+    <p>Let \(U\) be a universal set with \(n(U) = 100\), and let \(A, B \subseteq U\) be subsets such that \(n(A) = 72\) and \(n(B) = 65\). If \(m\) and \(M\) are the minimum and maximum possible values of \(n(A \cap B)\) respectively, find \(M - m\).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(28\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Since \(A \cup B \subseteq U\), we must have \(n(A \cup B) \le 100\). Thus:
+      \[
+        n(A) + n(B) - n(A \cap B) \le 100 \implies 72 + 65 - n(A \cap B) \le 100 \implies n(A \cap B) \ge 37
+      \]
+      So \(m = 37\). Also, \(A \cap B \subseteq A\) and \(A \cap B \subseteq B\), so \(n(A \cap B) \le \min(72, 65) = 65\), giving \(M = 65\). Therefore, \(M - m = 65 - 37 = 28\).
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="hindi" data-syllabus-items="3" lang="hi">
+    <div class="q-meta">प्रश्न 14 | संख्यात्मक-उत्तर | कठिन</div>
+    <p>मान लीजिए \(U\) एक सार्वत्रिक समुच्चय है जिसमें \(n(U) = 100\), तथा \(A, B \subseteq U\) ऐसे उपसमुच्चय हैं कि \(n(A) = 72\) और \(n(B) = 65\)। यदि \(n(A \cap B)\) के न्यूनतम और अधिकतम संभावित मान क्रमशः \(m\) और \(M\) हैं, तो \(M - m\) ज्ञात कीजिए।</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: \(28\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> चूँकि \(A \cup B \subseteq U\), इसलिए \(n(A \cup B) \le 100\) होना चाहिए। अतः:
+      \[
+        n(A) + n(B) - n(A \cap B) \le 100 \implies 72 + 65 - n(A \cap B) \le 100 \implies n(A \cap B) \ge 37
+      \]
+      इसलिए \(m = 37\)। साथ ही, \(A \cap B \subseteq A\) और \(A \cap B \subseteq B\), इसलिए \(n(A \cap B) \le \min(72, 65) = 65\), जिससे \(M = 65\) मिलता है। अतः \(M - m = 65 - 37 = 28\)।
+    </div>
+  </article>
+
+  <!-- Q15 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="2,3" lang="en">
+    <div class="q-meta">Question 15 | Numerical-Answer | Hard</div>
+    <p>Let \(S = \{1, 2, 3, 4\}\). Find the number of ordered pairs \((A, B)\) of subsets of \(S\) such that \(A \cap B = \emptyset\).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(81\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> For the condition \(A \cap B = \emptyset\) to hold, no element of \(S\) can belong to both \(A\) and \(B\). Thus each element \(x \in S\) has exactly \(3\) valid possibilities: (1) \(x \in A\) and \(x \notin B\), (2) \(x \notin A\) and \(x \in B\), or (3) \(x \notin A\) and \(x \notin B\). Since the \(4\) elements make independent choices, the total number of ordered pairs \((A, B)\) is \(3^4 = 81\).
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="hindi" data-syllabus-items="2,3" lang="hi">
+    <div class="q-meta">प्रश्न 15 | संख्यात्मक-उत्तर | कठिन</div>
+    <p>मान लीजिए \(S = \{1, 2, 3, 4\}\)। \(S\) के उपसमुच्चयों के ऐसे क्रमित युग्मों \((A, B)\) की संख्या ज्ञात कीजिए जिनके लिए \(A \cap B = \emptyset\) हो।</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: \(81\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> \(A \cap B = \emptyset\) होने के लिए \(S\) का कोई भी अवयव \(A\) और \(B\) दोनों में नहीं हो सकता। अतः प्रत्येक अवयव \(x \in S\) के लिए ठीक \(3\) वैध संभावनाएँ हैं: (1) \(x \in A\) और \(x \notin B\), (2) \(x \notin A\) और \(x \in B\), या (3) \(x \notin A\) और \(x \notin B\)। चूँकि चारों अवयव स्वतंत्र रूप से चुने जाते हैं, क्रमित युग्मों \((A, B)\) की कुल संख्या \(3^4 = 81\) है।
+    </div>
+  </article>
+
+  <!-- Q16 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="english" data-syllabus-items="4" lang="en">
+    <div class="q-meta">Question 16 | Single-Correct MCQ | Medium</div>
+    <p>If \(A\) and \(B\) are two sets such that \(A \cap B = A \cup B\), then which of the following must hold?</p>
+    <ul class="options-list">
+      <li>(A) \(A \subset B\) and \(A \neq B\)</li>
+      <li>(B) \(B \subset A\) and \(B \neq A\)</li>
+      <li>(C) \(A = B\)</li>
+      <li>(D) \(A \cap B = \emptyset\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(A = B\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> For any two sets, \(A \cap B \subseteq A \subseteq A \cup B\) and \(A \cap B \subseteq B \subseteq A \cup B\). Since \(A \cap B = A \cup B\), both \(A\) and \(B\) are trapped between equal sets, forcing \(A = A \cap B = A \cup B = B\).
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="hindi" data-syllabus-items="4" lang="hi">
+    <div class="q-meta">प्रश्न 16 | एकल-सही बहुविकल्पीय | मध्यम</div>
+    <p>यदि \(A\) और \(B\) दो ऐसे समुच्चय हैं कि \(A \cap B = A \cup B\), तो निम्नलिखित में से क्या अवश्य सत्य होगा?</p>
+    <ul class="options-list">
+      <li>(A) \(A \subset B\) और \(A \neq B\)</li>
+      <li>(B) \(B \subset A\) और \(B \neq A\)</li>
+      <li>(C) \(A = B\)</li>
+      <li>(D) \(A \cap B = \emptyset\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (C) \(A = B\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> किन्हीं भी दो समुच्चयों के लिए, \(A \cap B \subseteq A \subseteq A \cup B\) तथा \(A \cap B \subseteq B \subseteq A \cup B\) होता है। चूँकि \(A \cap B = A \cup B\), अतः \(A\) और \(B\) दोनों दो समान समुच्चयों के बीच स्थित हैं, जिससे \(A = A \cap B = A \cup B = B\) सिद्ध होता है।
+    </div>
+  </article>
+
+  <!-- ==================== SECTION 6: PITFALLS & REVISION RECAP ==================== -->
+  <section class="recap-block en" lang="en">
+    <span class="lang-badge badge-en">English — Common Pitfalls &amp; Revision Recap</span>
+    <h2>6. Common Pitfalls and Concise Revision Recap</h2>
+    <h3>Common Pitfalls to Avoid</h3>
+    <ul>
+      <li><strong>Confusing \(\emptyset\) and \(\{\emptyset\}\):</strong> \(\emptyset\) has \(0\) elements, while \(\{\emptyset\}\) is a singleton set with \(1\) element.</li>
+      <li><strong>Mixing \(\in\) and \(\subseteq\):</strong> An element inside braces is a subset only if the element itself belongs to the parent set.</li>
+      <li><strong>Interval Endpoints Under Difference/Complement:</strong> When computing \(A - B\) or \(A'\), remember that excluding a closed endpoint leaves an open endpoint, and excluding an open endpoint leaves a closed endpoint.</li>
+      <li><strong>Forgetting the \(+n(A \cap B \cap C)\) Term:</strong> In three-set inclusion-exclusion, add back the triple intersection after subtracting all three pairwise intersections.</li>
+      <li><strong>Assuming \(\mathcal{P}(A \cup B) = \mathcal{P}(A) \cup \mathcal{P}(B)\):</strong> Power sets distribute over intersection, <em>not</em> over union.</li>
+    </ul>
+    <h3>Concise Revision Recap</h3>
+    <ul>
+      <li>\(n(\mathcal{P}(A)) = 2^{n(A)}\); proper subsets \(= 2^{n(A)} - 1\).</li>
+      <li>\(n(A \cup B) = n(A) + n(B) - n(A \cap B)\); \(n(A \Delta B) = n(A) + n(B) - 2n(A \cap B)\).</li>
+      <li>\(A - B = A \cap B'\); \((A \cup B)' = A' \cap B'\); \((A \cap B)' = A' \cup B'\).</li>
+    </ul>
+  </section>
+
+  <section class="recap-block hi" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — सामान्य त्रुटियाँ और संक्षिप्त पुनरावृत्ति</span>
+    <h2>6. सामान्य त्रुटियाँ और संक्षिप्त पुनरावृत्ति</h2>
+    <h3>बचने योग्य सामान्य त्रुटियाँ</h3>
+    <ul>
+      <li><strong>\(\emptyset\) और \(\{\emptyset\}\) में भ्रम:</strong> \(\emptyset\) में \(0\) अवयव हैं, जबकि \(\{\emptyset\}\) एक एकल समुच्चय है जिसमें \(1\) अवयव है।</li>
+      <li><strong>\(\in\) और \(\subseteq\) को मिलाना:</strong> कोष्ठक में लिखा अवयव उपसमुच्चय तभी होता है जब वह अवयव स्वयं मूल समुच्चय में उपस्थित हो।</li>
+      <li><strong>अंतर/पूरक में अंतराल के अंत्य बिंदु:</strong> \(A - B\) या \(A'\) निकालते समय याद रखें कि संवृत सिरा हटने पर विवृत सिरा बचता है, और विवृत सिरा हटने पर संवृत सिरा बचता है।</li>
+      <li><strong>\(+n(A \cap B \cap C)\) पद भूल जाना:</strong> तीन समुच्चयों के समावेशन-अपवर्जन में तीनों युग्म सर्वनिष्ठ घटाने के बाद तीनों का सर्वनिष्ठ वापस जोड़ना न भूलें।</li>
+      <li><strong>\(\mathcal{P}(A \cup B) = \mathcal{P}(A) \cup \mathcal{P}(B)\) मान लेना:</strong> घात समुच्चय सर्वनिष्ठ पर वितरित होता है, सम्मिलन पर <em>नहीं</em>।</li>
+    </ul>
+    <h3>संक्षिप्त पुनरावृत्ति</h3>
+    <ul>
+      <li>\(n(\mathcal{P}(A)) = 2^{n(A)}\); उचित उपसमुच्चय \(= 2^{n(A)} - 1\)।</li>
+      <li>\(n(A \cup B) = n(A) + n(B) - n(A \cap B)\); \(n(A \Delta B) = n(A) + n(B) - 2n(A \cap B)\)।</li>
+      <li>\(A - B = A \cap B'\); \((A \cup B)' = A' \cap B'\); \((A \cap B)' = A' \cup B'\)।</li>
+    </ul>
+  </section>
+
+  <!-- ==================== SECTION 7: COVERAGE CHECKLIST ==================== -->
+  <section class="checklist-block en" lang="en">
+    <span class="lang-badge badge-en">English — Coverage Checklist</span>
+    <h2>7. Syllabus Coverage Checklist</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Syllabus Item &amp; Concept</th>
+          <th>Teaching &amp; Examples</th>
+          <th>Practice Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1a. Well-defined sets, roster &amp; set-builder forms, standard number sets</td>
+          <td>Section 1 (1.1–1.3), Worked Example 1</td>
+          <td>Q1, Q2</td>
+        </tr>
+        <tr>
+          <td>1b. Set membership (\(\in, \notin\)), empty/singleton/finite/equal sets</td>
+          <td>Section 1 (1.1, 1.4), Worked Example 2</td>
+          <td>Q1, Q2, Q3</td>
+        </tr>
+        <tr>
+          <td>2a. Subsets, proper subsets, intervals of \(\mathbb{R}\), universal set</td>
+          <td>Section 2 (2.1–2.3), Worked Example 3</td>
+          <td>Q3, Q6</td>
+        </tr>
+        <tr>
+          <td>2b. Power sets and counting subsets</td>
+          <td>Section 2 (2.3), Worked Examples 3, 4</td>
+          <td>Q4, Q5, Q12, Q15</td>
+        </tr>
+        <tr>
+          <td>3a. Union, intersection, difference, symmetric difference, complement</td>
+          <td>Section 3 (3.1), Worked Example 5</td>
+          <td>Q6, Q9, Q13, Q15</td>
+        </tr>
+        <tr>
+          <td>3b. Venn diagrams and inclusion-exclusion cardinality formulas</td>
+          <td>Section 3 (3.1–3.2), Worked Example 6</td>
+          <td>Q7, Q8, Q9, Q14</td>
+        </tr>
+        <tr>
+          <td>4. Algebraic properties (distributive, De Morgan's, absorption, complement laws)</td>
+          <td>Section 4 (4.1–4.2), Worked Examples 7, 8</td>
+          <td>Q10, Q11, Q12, Q13, Q16</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="checklist-block hi" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — पाठ्यक्रम कवरेज जाँचसूची</span>
+    <h2>7. पाठ्यक्रम कवरेज जाँचसूची</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>पाठ्यक्रम विषय एवं अवधारणा</th>
+          <th>शिक्षण एवं उदाहरण</th>
+          <th>अभ्यास प्रश्न</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1a. सुपरिभाषित समुच्चय, रोस्टर व समुच्चय-निर्माण रूप, मानक संख्या समुच्चय</td>
+          <td>अनुभाग 1 (1.1–1.3), उदाहरण 1</td>
+          <td>प्रश्न 1, प्रश्न 2</td>
+        </tr>
+        <tr>
+          <td>1b. अवयवता (\(\in, \notin\)), रिक्त/एकल/परिमित/समान समुच्चय</td>
+          <td>अनुभाग 1 (1.1, 1.4), उदाहरण 2</td>
+          <td>प्रश्न 1, प्रश्न 2, प्रश्न 3</td>
+        </tr>
+        <tr>
+          <td>2a. उपसमुच्चय, उचित उपसमुच्चय, \(\mathbb{R}\) के अंतराल, सार्वत्रिक समुच्चय</td>
+          <td>अनुभाग 2 (2.1–2.3), उदाहरण 3</td>
+          <td>प्रश्न 3, प्रश्न 6</td>
+        </tr>
+        <tr>
+          <td>2b. घात समुच्चय और उपसमुच्चयों की गणना</td>
+          <td>अनुभाग 2 (2.3), उदाहरण 3, 4</td>
+          <td>प्रश्न 4, प्रश्न 5, प्रश्न 12, प्रश्न 15</td>
+        </tr>
+        <tr>
+          <td>3a. सम्मिलन, सर्वनिष्ठ, अंतर, सममित अंतर और पूरक</td>
+          <td>अनुभाग 3 (3.1), उदाहरण 5</td>
+          <td>प्रश्न 6, प्रश्न 9, प्रश्न 13, प्रश्न 15</td>
+        </tr>
+        <tr>
+          <td>3b. वेन आरेख और समावेशन-अपवर्जन गणनांक सूत्र</td>
+          <td>अनुभाग 3 (3.1–3.2), उदाहरण 6</td>
+          <td>प्रश्न 7, प्रश्न 8, प्रश्न 9, प्रश्न 14</td>
+        </tr>
+        <tr>
+          <td>4. बीजीय गुणधर्म (वितरण, डी मॉर्गन, अवशोषण, पूरक नियम)</td>
+          <td>अनुभाग 4 (4.1–4.2), उदाहरण 7, 8</td>
+          <td>प्रश्न 10, प्रश्न 11, प्रश्न 12, प्रश्न 13, प्रश्न 16</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</main>
+</body>
+</html>

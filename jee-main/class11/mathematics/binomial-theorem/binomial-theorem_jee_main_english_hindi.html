@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Binomial Theorem — JEE Main Tutorial (English &amp; Hindi)</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'svg']
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --ink: #1E293B;
+      --muted: #475569;
+      --primary: #2563EB;
+      --primary-soft: #EFF6FF;
+      --teal: #0D9488;
+      --teal-soft: #F0FDFA;
+      --amber: #B45309;
+      --amber-soft: #FFFBEB;
+      --surface: #F8FAFC;
+      --border: #CBD5E1;
+      --white: #FFFFFF;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: "Noto Sans", "Noto Sans Devanagari", "Kohinoor Devanagari", "Mangal", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 20px 48px 20px;
+      background-color: var(--white);
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #BFDBFE;
+    }
+
+    .badge.teal {
+      background-color: var(--teal-soft);
+      color: var(--teal);
+      border-color: #99F6E4;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      line-height: 1.25;
+      margin: 8px 0 6px 0;
+      color: var(--ink);
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      margin: 32px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+      color: var(--ink);
+    }
+
+    h3 {
+      font-size: 1.18rem;
+      line-height: 1.35;
+      margin: 20px 0 10px 0;
+      color: var(--primary);
+    }
+
+    h4 {
+      font-size: 1.04rem;
+      line-height: 1.35;
+      margin: 14px 0 8px 0;
+      color: var(--ink);
+    }
+
+    p {
+      margin: 0 0 12px 0;
+      overflow-wrap: break-word;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .lang-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 3px;
+      margin-bottom: 8px;
+    }
+
+    .lang-en {
+      background-color: #DBEAFE;
+      color: #1E40AF;
+    }
+
+    .lang-hi {
+      background-color: #CCFBF1;
+      color: #115E59;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin: 16px 0 22px 0;
+      background-color: var(--white);
+      max-width: 100%;
+    }
+
+    .card.concept {
+      border-left: 4px solid var(--primary);
+      background-color: #F8FAFC;
+    }
+
+    .card.concept[data-tutorial-language="hindi"] {
+      border-left-color: var(--teal);
+    }
+
+    .card.example {
+      border-left: 4px solid var(--amber);
+      background-color: var(--amber-soft);
+    }
+
+    .card.question {
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      background-color: var(--white);
+    }
+
+    .card.question[data-tutorial-language="hindi"] {
+      border-top-color: var(--teal);
+    }
+
+    .formula-box {
+      background-color: var(--white);
+      border: 1px solid #93C5FD;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      max-width: 100%;
+    }
+
+    .note-box {
+      background-color: #FEF3C7;
+      border-left: 4px solid #D97706;
+      padding: 10px 14px;
+      margin: 12px 0;
+      border-radius: 4px;
+    }
+
+    .figure-wrap {
+      margin: 16px 0;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background-color: var(--white);
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .figure-wrap svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .figure-caption {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 4px;
+      margin: 10px 0 12px 0;
+    }
+
+    .options-list li {
+      margin-bottom: 6px;
+    }
+
+    .answer-block {
+      background-color: var(--teal-soft);
+      border: 1px solid #99F6E4;
+      border-radius: 5px;
+      padding: 8px 12px;
+      margin: 10px 0;
+      font-weight: 600;
+    }
+
+    .solution-block {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 12px 14px;
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 20px 0;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+
+    th {
+      background-color: var(--primary-soft);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    mjx-container {
+      max-width: 100%;
+      white-space: normal;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 15mm;
+      }
+
+      html, body {
+        background-color: #FFFFFF;
+        font-size: 11pt;
+        line-height: 1.5;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+
+      .card.question, .card.example, .figure-wrap, .formula-box, .note-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      h2, h3, h4 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+<div class="container">
+
+  <header class="doc-header">
+    <div class="badge-row">
+      <span class="badge">JEE Main</span>
+      <span class="badge teal">English &amp; Hindi (Bilingual Interleaved)</span>
+    </div>
+    <h1>Binomial Theorem &amp;bull; द्विपद प्रमेय</h1>
+    <p><strong>Exam Context &amp; Scope:</strong> JEE Main Mathematics &mdash; Expansion of a binomial for a positive integral index, general term, middle term(s), and algebraic and numerical applications.</p>
+    <p><strong>परीक्षा संदर्भ एवं कार्यक्षेत्र:</strong> जेईई मेन (JEE Main) गणित &mdash; धनात्मक पूर्णांक घातांक के लिए द्विपद प्रसार, व्यापक पद, मध्य पद तथा बीजगणितीय और संख्यात्मक अनुप्रयोग।</p>
+  </header>
+
+  <!-- OVERVIEW & LEARNING OBJECTIVES -->
+  <section aria-label="Learning Objectives">
+    <div class="card">
+      <span class="lang-tag lang-en">English</span>
+      <h3>Learning Objectives</h3>
+      <ul>
+        <li>Understand the combinatorial meaning of binomial coefficients \(\binom{n}{r}\) and expand \((a + b)^n\) for any positive integer \(n\).</li>
+        <li>Determine any specific term using the general term \(T_{r+1}\), locate terms independent of a variable, and find terms counted from the end.</li>
+        <li>Identify the single middle term (when \(n\) is even) or the two middle terms (when \(n\) is odd) and relate them to the greatest binomial coefficient.</li>
+        <li>Apply the binomial theorem to divisibility and remainder problems, last digits of large powers, numerically greatest terms, integral-fractional part problems, and binomial coefficient series.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="lang-tag lang-hi">हिन्दी</span>
+      <h3>अधिगम उद्देश्य</h3>
+      <ul>
+        <li>द्विपद गुणांकों \(\binom{n}{r}\) के संचय-संबंधी अर्थ को समझना और किसी भी धनात्मक पूर्णांक \(n\) के लिए \((a + b)^n\) का प्रसार करना।</li>
+        <li>व्यापक पद \(T_{r+1}\) की सहायता से कोई भी विशिष्ट पद ज्ञात करना, चर से स्वतंत्र पद निकालना तथा अंत से गिने गए पद ज्ञात करना।</li>
+        <li>सम \(n\) के लिए एकल मध्य पद या विषम \(n\) के लिए दो मध्य पदों की पहचान करना और उन्हें महत्तम द्विपद गुणांक से जोड़ना।</li>
+        <li>भाज्यता एवं शेषफल समस्याओं, बड़ी घातों के अंतिम अंकों, संख्यात्मक रूप से महत्तम पद, पूर्णांक-भिन्नात्मक भाग समस्याओं और द्विपद गुणांक श्रेणियों में द्विपद प्रमेय का अनुप्रयोग करना।</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SECTION 1: DETAILED THEORY AND CONCEPTS -->
+  <section aria-label="Detailed Theory and Worked Examples">
+    <h2>1. Core Theory &amp; Worked Examples &bull; मुख्य सिद्धांत और हल किए गए उदाहरण</h2>
+
+    <!-- CONCEPT 1 (ENGLISH) -->
+    <article class="card concept" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag lang-en">English &bull; Syllabus Item 1</span>
+      <h3>1.1 Binomial Expansion for a Positive Integral Index</h3>
+      <p>A binomial is an algebraic expression containing two unlike terms, such as \(a + b\). When we raise \(a + b\) to a positive integer \(n\), we multiply \(n\) identical factors:</p>
+      \[
+        (a + b)^n = \underbrace{(a + b)(a + b)\cdots(a + b)}_{n}
+      \]
+      <p>Each term in the expanded product is formed by choosing either \(a\) or \(b\) from each of the \(n\) brackets. If we choose \(b\) from exactly \(r\) brackets (where \(0 \le r \le n\)), we automatically choose \(a\) from the remaining \(n - r\) brackets, producing \(a^{n-r} b^r\). The number of ways to select \(r\) brackets out of \(n\) to supply \(b\) is the combination count \(\binom{n}{r} = \frac{n!}{r!(n - r)!}\).</p>
+
+      <div class="formula-box">
+        <strong>Binomial Theorem (Positive Integral Index \(n \in \mathbb{Z}^+\)):</strong>
+        \[
+          (a + b)^n = \sum_{r=0}^{n} \binom{n}{r} a^{n-r} b^r = \binom{n}{0}a^n + \binom{n}{1}a^{n-1}b + \binom{n}{2}a^{n-2}b^2 + \dots + \binom{n}{n}b^n
+        \]
+      </div>
+
+      <h4>Key Structural Properties</h4>
+      <ul>
+        <li><strong>Number of terms:</strong> The expansion of \((a + b)^n\) contains \(n + 1\) distinct terms (corresponding to \(r = 0, 1, \dots, n\)).</li>
+        <li><strong>Sum of exponents:</strong> In every term \(\binom{n}{r}a^{n-r}b^r\), the sum of the powers of \(a\) and \(b\) is \((n - r) + r = n\).</li>
+        <li><strong>Symmetry of coefficients:</strong> Since \(\binom{n}{r} = \binom{n}{n - r}\), coefficients equidistant from the beginning and the end are equal.</li>
+        <li><strong>Alternating signs:</strong> Replacing \(b\) with \(-b\) gives \((a - b)^n = \sum_{r=0}^{n} (-1)^r \binom{n}{r} a^{n-r} b^r\).</li>
+        <li><strong>Standard forms with \(1\) and \(x\):</strong>
+          \[
+            (1 + x)^n = \sum_{r=0}^{n} \binom{n}{r} x^r, \qquad (1 - x)^n = \sum_{r=0}^{n} (-1)^r \binom{n}{r} x^r
+          \]
+        </li>
+        <li><strong>Sum and difference of conjugate expansions:</strong>
+          \[
+            (a + b)^n + (a - b)^n = 2\left[\binom{n}{0}a^n + \binom{n}{2}a^{n-2}b^2 + \binom{n}{4}a^{n-4}b^4 + \dots\right]
+          \]
+          \[
+            (a + b)^n - (a - b)^n = 2\left[\binom{n}{1}a^{n-1}b + \binom{n}{3}a^{n-3}b^3 + \binom{n}{5}a^{n-5}b^5 + \dots\right]
+          \]
+          When \(n\) is even, \((a+b)^n + (a-b)^n\) has \(\frac{n}{2} + 1\) terms and \((a+b)^n - (a-b)^n\) has \(\frac{n}{2}\) terms. When \(n\) is odd, each has \(\frac{n + 1}{2}\) terms.
+        </li>
+        <li><strong>Sum of coefficients:</strong> For any polynomial \(P(x)\) obtained from a binomial expansion, setting \(x = 1\) gives the sum of all coefficients \(P(1)\). The sum of coefficients of even powers of \(x\) is \(\frac{P(1) + P(-1)}{2}\), and for odd powers it is \(\frac{P(1) - P(-1)}{2}\).</li>
+      </ul>
+
+      <div class="note-box">
+        <strong>Scope &amp; Validity Note:</strong> For a non-negative integer \(n\), the sum \(\sum_{r=0}^{n} \binom{n}{r} x^r\) is finite and holds for <em>all</em> real or complex values of \(x\). (Infinite series expansions for negative or fractional indices require \(|x| &lt; 1\) and lie outside this positive-integral-index scope.)
+      </div>
+
+      <h4>Pascal's Triangle &amp; Coefficient Generation</h4>
+      <p>Each binomial coefficient satisfies Pascal's identity \(\binom{n}{r} + \binom{n}{r-1} = \binom{n+1}{r}\). Arranging these coefficients in rows produces Pascal's Triangle, where each interior entry is the sum of the two entries directly above it.</p>
+
+      <div class="figure-wrap">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="100%" height="auto" role="img" aria-label="Pascal's Triangle for n = 0 to 4">
+          <rect x="0" y="0" width="640" height="240" fill="#F8FAFC" rx="8" />
+          <!-- Row labels -->
+          <text x="24" y="42" font-size="13" font-weight="600" fill="#475569">n = 0</text>
+          <text x="24" y="84" font-size="13" font-weight="600" fill="#475569">n = 1</text>
+          <text x="24" y="126" font-size="13" font-weight="600" fill="#475569">n = 2</text>
+          <text x="24" y="168" font-size="13" font-weight="600" fill="#475569">n = 3</text>
+          <text x="24" y="210" font-size="13" font-weight="600" fill="#475569">n = 4</text>
+
+          <!-- Sum labels -->
+          <text x="530" y="42" font-size="13" font-weight="600" fill="#0D9488">Sum = 1 (2⁰)</text>
+          <text x="530" y="84" font-size="13" font-weight="600" fill="#0D9488">Sum = 2 (2¹)</text>
+          <text x="530" y="126" font-size="13" font-weight="600" fill="#0D9488">Sum = 4 (2²)</text>
+          <text x="530" y="168" font-size="13" font-weight="600" fill="#0D9488">Sum = 8 (2³)</text>
+          <text x="530" y="210" font-size="13" font-weight="600" fill="#0D9488">Sum = 16 (2⁴)</text>
+
+          <!-- Addition arrows for 3 + 3 = 6 -->
+          <line x1="265" y1="176" x2="294" y2="194" stroke="#2563EB" stroke-width="2" />
+          <line x1="335" y1="176" x2="306" y2="194" stroke="#2563EB" stroke-width="2" />
+
+          <!-- Row 0 -->
+          <circle cx="300" cy="36" r="15" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+          <text x="300" y="41" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">1</text>
+
+          <!-- Row 1 -->
+          <circle cx="265" cy="78" r="15" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+          <text x="265" y="83" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">1</text>
+          <circle cx="335" cy="78" r="15" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+          <text x="335" y="83" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">1</text>
+
+          <!-- Row 2 -->
+          <circle cx="230" cy="120" r="15" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+          <text x="230" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">1</text>
+          <circle cx="300" cy="120" r="15" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+          <text x="300" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">2</text>
+          <circle cx="370" cy="120" r="15" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+          <text x="370" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">1</text>
+
+          <!-- Row 3 -->
+          <circle cx="195" cy="162" r="15" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+          <text x="195" y="167" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">1</text>
+          <circle cx="265" cy="162" r="15" fill="#DBEAFE" stroke="#2563EB" stroke-width="2" />
+          <text x="265" y="167" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">3</text>
+          <circle cx="335" cy="162" r="15" fill="#DBEAFE" stroke="#2563EB" stroke-width="2" />
+          <text x="335" y="167" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">3</text>
+          <circle cx="405" cy="162" r="15" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+          <text x="405" y="167" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">1</text>
+
+          <!-- Row 4 -->
+          <circle cx="160" cy="204" r="15" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+          <text x="160" y="209" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">1</text>
+          <circle cx="230" cy="204" r="15" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+          <text x="230" y="209" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">4</text>
+          <circle cx="300" cy="204" r="15" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+          <text x="300" y="209" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">6</text>
+          <circle cx="370" cy="204" r="15" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+          <text x="370" y="209" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">4</text>
+          <circle cx="440" cy="204" r="15" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+          <text x="440" y="209" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">1</text>
+        </svg>
+        <div class="figure-caption">Pascal's Triangle up to \(n = 4\): each row is symmetric, sums to \(2^n\), and satisfies \(\binom{3}{1} + \binom{3}{2} = 3 + 3 = 6 = \binom{4}{2}\).</div>
+      </div>
+    </article>
+
+    <!-- CONCEPT 1 (HINDI) -->
+    <article class="card concept" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-tag lang-hi">हिन्दी &bull; पाठ्यक्रम बिंदु 1</span>
+      <h3>1.1 धनात्मक पूर्णांक घातांक के लिए द्विपद प्रसार</h3>
+      <p>द्विपद एक ऐसा बीजीय व्यंजक है जिसमें दो असमान पद होते हैं, जैसे \(a + b\)। जब हम \(a + b\) की घात एक धनात्मक पूर्णांक \(n\) लेते हैं, तो हम \(n\) समान गुणनखंडों को गुणा करते हैं:</p>
+      \[
+        (a + b)^n = \underbrace{(a + b)(a + b)\cdots(a + b)}_{n}
+      \]
+      <p>प्रसारित गुणनफल का प्रत्येक पद इन \(n\) कोष्ठकों में से प्रत्येक से या तो \(a\) या \(b\) चुनकर बनता है। यदि हम ठीक \(r\) कोष्ठकों (जहाँ \(0 \le r \le n\)) से \(b\) चुनते हैं, तो शेष \(n - r\) कोष्ठकों से स्वतः ही \(a\) चुना जाता है, जिससे \(a^{n-r} b^r\) प्राप्त होता है। \(n\) में से \(r\) कोष्ठक चुनने के तरीकों की संख्या संचय \(\binom{n}{r} = \frac{n!}{r!(n - r)!}\) है।</p>
+
+      <div class="formula-box">
+        <strong>द्विपद प्रमेय (धनात्मक पूर्णांक घातांक \(n \in \mathbb{Z}^+\)):</strong>
+        \[
+          (a + b)^n = \sum_{r=0}^{n} \binom{n}{r} a^{n-r} b^r = \binom{n}{0}a^n + \binom{n}{1}a^{n-1}b + \binom{n}{2}a^{n-2}b^2 + \dots + \binom{n}{n}b^n
+        \]
+      </div>
+
+      <h4>मुख्य संरचनात्मक गुणधर्म</h4>
+      <ul>
+        <li><strong>पदों की संख्या:</strong> \((a + b)^n\) के प्रसार में \(n + 1\) भिन्न पद होते हैं (जो \(r = 0, 1, \dots, n\) के संगत हैं)।</li>
+        <li><strong>घातांकों का योग:</strong> प्रत्येक पद \(\binom{n}{r}a^{n-r}b^r\) में \(a\) और \(b\) की घातों का योग \((n - r) + r = n\) होता है।</li>
+        <li><strong>गुणांकों की सममिति:</strong> चूँकि \(\binom{n}{r} = \binom{n}{n - r}\), इसलिए प्रारंभ और अंत से समान दूरी पर स्थित पदों के गुणांक बराबर होते हैं।</li>
+        <li><strong>एकांतर चिह्न:</strong> \(b\) के स्थान पर \(-b\) रखने पर \((a - b)^n = \sum_{r=0}^{n} (-1)^r \binom{n}{r} a^{n-r} b^r\) प्राप्त होता है।</li>
+        <li><strong>\(1\) और \(x\) के साथ मानक रूप:</strong>
+          \[
+            (1 + x)^n = \sum_{r=0}^{n} \binom{n}{r} x^r, \qquad (1 - x)^n = \sum_{r=0}^{n} (-1)^r \binom{n}{r} x^r
+          \]
+        </li>
+        <li><strong>संयुग्मी प्रसारों का योग और अंतर:</strong>
+          \[
+            (a + b)^n + (a - b)^n = 2\left[\binom{n}{0}a^n + \binom{n}{2}a^{n-2}b^2 + \binom{n}{4}a^{n-4}b^4 + \dots\right]
+          \]
+          \[
+            (a + b)^n - (a - b)^n = 2\left[\binom{n}{1}a^{n-1}b + \binom{n}{3}a^{n-3}b^3 + \binom{n}{5}a^{n-5}b^5 + \dots\right]
+          \]
+          जब \(n\) सम हो, तो \((a+b)^n + (a-b)^n\) में \(\frac{n}{2} + 1\) पद और \((a+b)^n - (a-b)^n\) में \(\frac{n}{2}\) पद होते हैं। जब \(n\) विषम हो, तो प्रत्येक में \(\frac{n + 1}{2}\) पद होते हैं।
+        </li>
+        <li><strong>गुणांकों का योग:</strong> द्विपद प्रसार से प्राप्त किसी बहुपद \(P(x)\) के लिए, \(x = 1\) रखने पर सभी गुणांकों का योग \(P(1)\) मिलता है। \(x\) की सम घातों के गुणांकों का योग \(\frac{P(1) + P(-1)}{2}\) तथा विषम घातों के गुणांकों का योग \(\frac{P(1) - P(-1)}{2}\) होता है।</li>
+      </ul>
+
+      <div class="note-box">
+        <strong>कार्यक्षेत्र एवं वैधता टिप्पणी:</strong> ऋणेतर पूर्णांक \(n\) के लिए योग \(\sum_{r=0}^{n} \binom{n}{r} x^r\) परिमित होता है और \(x\) के <em>सभी</em> वास्तविक या सम्मिश्र मानों के लिए सत्य है। (ऋणात्मक या भिन्नात्मक घातांकों के अनंत श्रेणी प्रसारों के लिए \(|x| &lt; 1\) आवश्यक होता है और वे इस पाठ्यक्रम सीमा से बाहर हैं।)
+      </div>
+
+      <h4>पास्कल त्रिभुज एवं गुणांक निर्माण</h4>
+      <p>प्रत्येक द्विपद गुणांक पास्कल सर्वसमिका \(\binom{n}{r} + \binom{n}{r-1} = \binom{n+1}{r}\) को संतुष्ट करता है। इन गुणांकों को पंक्तियों में व्यवस्थित करने पर पास्कल त्रिभुज प्राप्त होता है, जहाँ प्रत्येक आंतरिक संख्या अपने ठीक ऊपर स्थित दो संख्याओं का योग होती है।</p>
+
+      <div class="figure-wrap">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="100%" height="auto" role="img" aria-label="n = 0 से 4 के लिए पास्कल त्रिभुज">
+          <rect x="0" y="0" width="640" height="240" fill="#F8FAFC" rx="8" />
+          <text x="24" y="42" font-size="13" font-weight="600" fill="#475569">n = 0</text>
+          <text x="24" y="84" font-size="13" font-weight="600" fill="#475569">n = 1</text>
+          <text x="24" y="126" font-size="13" font-weight="600" fill="#475569">n = 2</text>
+          <text x="24" y="168" font-size="13" font-weight="600" fill="#475569">n = 3</text>
+          <text x="24" y="210" font-size="13" font-weight="600" fill="#475569">n = 4</text>
+
+          <text x="520" y="42" font-size="13" font-weight="600" fill="#0D9488">योग = 1 (2⁰)</text>
+          <text x="520" y="84" font-size="13" font-weight="600" fill="#0D9488">योग = 2 (2¹)</text>
+          <text x="520" y="126" font-size="13" font-weight="600" fill="#0D9488">योग = 4 (2²)</text>
+          <text x="520" y="168" font-size="13" font-weight="600" fill="#0D9488">योग = 8 (2³)</text>
+          <text x="520" y="210" font-size="13" font-weight="600" fill="#0D9488">योग = 16 (2⁴)</text>
+
+          <line x1="265" y1="176" x2="294" y2="194" stroke="#2563EB" stroke-width="2" />
+          <line x1="335" y1="176" x2="306" y2="194" stroke="#2563EB" stroke-width="2" />
+
+          <circle cx="300" cy="36" r="15" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+          <text x="300" y="41" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">1</text>
+
+          <circle cx="265" cy="78" r="15" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+          <text x="265" y="83" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">1</text>
+          <circle cx="335" cy="78" r="15" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+          <text x="335" y="83" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">1</text>
+
+          <circle cx="230" cy="120" r="15" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+          <text x="230" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">1</text>
+          <circle cx="300" cy="120" r="15" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+          <text x="300" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">2</text>
+          <circle cx="370" cy="120" r="15" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+          <text x="370" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">1</text>
+
+          <circle cx="195" cy="162" r="15" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+          <text x="195" y="167" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">1</text>
+          <circle cx="265" cy="162" r="15" fill="#DBEAFE" stroke="#2563EB" stroke-width="2" />
+          <text x="265" y="167" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">3</text>
+          <circle cx="335" cy="162" r="15" fill="#DBEAFE" stroke="#2563EB" stroke-width="2" />
+          <text x="335" y="167" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">3</text>
+          <circle cx="405" cy="162" r="15" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+          <text x="405" y="167" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">1</text>
+
+          <circle cx="160" cy="204" r="15" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+          <text x="160" y="209" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">1</text>
+          <circle cx="230" cy="204" r="15" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+          <text x="230" y="209" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">4</text>
+          <circle cx="300" cy="204" r="15" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+          <text x="300" y="209" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">6</text>
+          <circle cx="370" cy="204" r="15" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+          <text x="370" y="209" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">4</text>
+          <circle cx="440" cy="204" r="15" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+          <text x="440" y="209" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">1</text>
+        </svg>
+        <div class="figure-caption">\(n = 4\) तक का पास्कल त्रिभुज: प्रत्येक पंक्ति सममित है, इसका योग \(2^n\) है, और \(\binom{3}{1} + \binom{3}{2} = 3 + 3 = 6 = \binom{4}{2}\)।</div>
+      </div>
+    </article>
+
+    <!-- WORKED EXAMPLE 1 (ENGLISH) -->
+    <article class="card example" data-tutorial-kind="example" data-tutorial-id="ex1" data-tutorial-language="english">
+      <span class="lang-tag lang-en">English &bull; Worked Example 1</span>
+      <h4>Expanding a Binomial and Finding Sums of Coefficients</h4>
+      <p><strong>Problem:</strong> (a) Expand \((2x - 3)^4\) using the binomial theorem. (b) For \(Q(x) = (1 + 2x)^6\), find the sum of all coefficients and the sum of the coefficients of even powers of \(x\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>(a) Applying the expansion for \((a - b)^4\) with \(a = 2x\) and \(b = 3\):</p>
+      \[
+        (2x - 3)^4 = \binom{4}{0}(2x)^4 - \binom{4}{1}(2x)^3(3) + \binom{4}{2}(2x)^2(3)^2 - \binom{4}{3}(2x)(3)^3 + \binom{4}{4}(3)^4
+      \]
+      \[
+        = 1(16x^4) - 4(8x^3)(3) + 6(4x^2)(9) - 4(2x)(27) + 1(81) = 16x^4 - 96x^3 + 216x^2 - 216x + 81
+      \]
+      <p>(b) For \(Q(x) = (1 + 2x)^6\), the sum of all coefficients is obtained by setting \(x = 1\):</p>
+      \[
+        Q(1) = (1 + 2)^6 = 3^6 = 729
+      \]
+      <p>Setting \(x = -1\) gives \(Q(-1) = (1 - 2)^6 = (-1)^6 = 1\). Therefore, the sum of the coefficients of even powers of \(x\) is:</p>
+      \[
+        \frac{Q(1) + Q(-1)}{2} = \frac{729 + 1}{2} = 365
+      \]
+    </article>
+
+    <!-- WORKED EXAMPLE 1 (HINDI) -->
+    <article class="card example" data-tutorial-kind="example" data-tutorial-id="ex1" data-tutorial-language="hindi">
+      <span class="lang-tag lang-hi">हिन्दी &bull; हल किया गया उदाहरण 1</span>
+      <h4>द्विपद का प्रसार और गुणांकों का योग ज्ञात करना</h4>
+      <p><strong>प्रश्न:</strong> (a) द्विपद प्रमेय का उपयोग करके \((2x - 3)^4\) का प्रसार कीजिए। (b) \(Q(x) = (1 + 2x)^6\) के लिए सभी गुणांकों का योग तथा \(x\) की सम घातों के गुणांकों का योग ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>(a) \(a = 2x\) और \(b = 3\) के साथ \((a - b)^4\) का प्रसार करने पर:</p>
+      \[
+        (2x - 3)^4 = \binom{4}{0}(2x)^4 - \binom{4}{1}(2x)^3(3) + \binom{4}{2}(2x)^2(3)^2 - \binom{4}{3}(2x)(3)^3 + \binom{4}{4}(3)^4
+      \]
+      \[
+        = 1(16x^4) - 4(8x^3)(3) + 6(4x^2)(9) - 4(2x)(27) + 1(81) = 16x^4 - 96x^3 + 216x^2 - 216x + 81
+      \]
+      <p>(b) \(Q(x) = (1 + 2x)^6\) के लिए, \(x = 1\) रखने पर सभी गुणांकों का योग प्राप्त होता है:</p>
+      \[
+        Q(1) = (1 + 2)^6 = 3^6 = 729
+      \]
+      <p>\(x = -1\) रखने पर \(Q(-1) = (1 - 2)^6 = (-1)^6 = 1\) प्राप्त होता है। अतः \(x\) की सम घातों के गुणांकों का योग है:</p>
+      \[
+        \frac{Q(1) + Q(-1)}{2} = \frac{729 + 1}{2} = 365
+      \]
+    </article>
+
+    <!-- CONCEPT 2 (ENGLISH) -->
+    <article class="card concept" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-tag lang-en">English &bull; Syllabus Item 2</span>
+      <h3>1.2 General Term, Term from the End, and Middle Term(s)</h3>
+      <p>Rather than writing out all \(n + 1\) terms of \((a + b)^n\), we can access any term directly through the <strong>general term</strong>, denoted \(T_{r+1}\).</p>
+
+      <div class="formula-box">
+        <strong>General Term of \((a + b)^n\):</strong>
+        \[
+          T_{r+1} = \binom{n}{r} a^{n-r} b^r \qquad (0 \le r \le n,\ r \in \mathbb{Z})
+        \]
+        For \((a - b)^n\), the general term is \(T_{r+1} = (-1)^r \binom{n}{r} a^{n-r} b^r\).
+      </div>
+
+      <p>Notice the index shift: the \(k\)-th term from the beginning corresponds to \(r = k - 1\) (so \(T_1\) has \(r = 0\), \(T_2\) has \(r = 1\), and so on). To find the coefficient of \(x^m\) in \((a x^p + b x^q)^n\), write \(T_{r+1}\), collect the total power of \(x\), equate that exponent to \(m\), and solve for \(r\). A valid term exists only if \(r\) is an integer satisfying \(0 \le r \le n\). For the <strong>term independent of \(x\)</strong> (the constant term), set the exponent of \(x\) equal to \(0\).</p>
+
+      <h4>\(p\)-th Term from the End</h4>
+      <p>Since \((a + b)^n\) has \(n + 1\) terms, the \(p\)-th term from the end is the \((n + 1 - p + 1) = (n - p + 2)\)-th term from the beginning. Equivalently, reversing the binomial to \((b + a)^n\) turns the \(p\)-th term from the end into the \(p\)-th term from the beginning of \((b + a)^n\).</p>
+
+      <h4>Middle Term(s)</h4>
+      <p>Because there are \(n + 1\) terms in \((a + b)^n\), the parity of \(n\) determines whether there is one middle term or two:</p>
+      <ul>
+        <li><strong>Case 1 (\(n\) is even):</strong> \(n + 1\) is odd, so there is a unique middle term at position \(\frac{n}{2} + 1\), namely \(T_{\frac{n}{2}+1}\) (obtained by setting \(r = \frac{n}{2}\)).</li>
+        <li><strong>Case 2 (\(n\) is odd):</strong> \(n + 1\) is even, so there are two middle terms at positions \(\frac{n+1}{2}\) and \(\frac{n+3}{2}\), namely \(T_{\frac{n+1}{2}}\) (with \(r = \frac{n-1}{2}\)) and \(T_{\frac{n+3}{2}}\) (with \(r = \frac{n+1}{2}\)).</li>
+      </ul>
+      <p>In \((1 + x)^n\), the binomial coefficients peak at the middle: \(\binom{n}{n/2}\) is the unique greatest binomial coefficient when \(n\) is even, while \(\binom{n}{(n-1)/2} = \binom{n}{(n+1)/2}\) are the two equal greatest binomial coefficients when \(n\) is odd.</p>
+
+      <div class="figure-wrap">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 175" width="100%" height="auto" role="img" aria-label="Middle terms for even n = 4 and odd n = 5">
+          <rect x="0" y="0" width="640" height="175" fill="#F8FAFC" rx="8" />
+          <!-- Even n = 4 -->
+          <text x="20" y="34" font-size="13" font-weight="700" fill="#1E293B">n = 4 (even, 5 terms):</text>
+          <rect x="190" y="16" width="54" height="28" rx="4" fill="#EFF6FF" stroke="#2563EB" />
+          <text x="217" y="35" text-anchor="middle" font-size="13" fill="#1E293B">T₁</text>
+          <rect x="254" y="16" width="54" height="28" rx="4" fill="#EFF6FF" stroke="#2563EB" />
+          <text x="281" y="35" text-anchor="middle" font-size="13" fill="#1E293B">T₂</text>
+          <rect x="318" y="16" width="54" height="28" rx="4" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+          <text x="345" y="35" text-anchor="middle" font-size="13" font-weight="700" fill="#0F766E">T₃</text>
+          <rect x="382" y="16" width="54" height="28" rx="4" fill="#EFF6FF" stroke="#2563EB" />
+          <text x="409" y="35" text-anchor="middle" font-size="13" fill="#1E293B">T₄</text>
+          <rect x="446" y="16" width="54" height="28" rx="4" fill="#EFF6FF" stroke="#2563EB" />
+          <text x="473" y="35" text-anchor="middle" font-size="13" fill="#1E293B">T₅</text>
+          <text x="345" y="62" text-anchor="middle" font-size="12" font-weight="600" fill="#0D9488">1 middle term: T(n/2 + 1)</text>
+
+          <!-- Odd n = 5 -->
+          <text x="20" y="112" font-size="13" font-weight="700" fill="#1E293B">n = 5 (odd, 6 terms):</text>
+          <rect x="190" y="94" width="50" height="28" rx="4" fill="#EFF6FF" stroke="#2563EB" />
+          <text x="215" y="113" text-anchor="middle" font-size="13" fill="#1E293B">T₁</text>
+          <rect x="248" y="94" width="50" height="28" rx="4" fill="#EFF6FF" stroke="#2563EB" />
+          <text x="273" y="113" text-anchor="middle" font-size="13" fill="#1E293B">T₂</text>
+          <rect x="306" y="94" width="50" height="28" rx="4" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+          <text x="331" y="113" text-anchor="middle" font-size="13" font-weight="700" fill="#0F766E">T₃</text>
+          <rect x="364" y="94" width="50" height="28" rx="4" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+          <text x="389" y="113" text-anchor="middle" font-size="13" font-weight="700" fill="#0F766E">T₄</text>
+          <rect x="422" y="94" width="50" height="28" rx="4" fill="#EFF6FF" stroke="#2563EB" />
+          <text x="447" y="113" text-anchor="middle" font-size="13" fill="#1E293B">T₅</text>
+          <rect x="480" y="94" width="50" height="28" rx="4" fill="#EFF6FF" stroke="#2563EB" />
+          <text x="505" y="113" text-anchor="middle" font-size="13" fill="#1E293B">T₆</text>
+          <text x="360" y="142" text-anchor="middle" font-size="12" font-weight="600" fill="#0D9488">2 middle terms: T((n+1)/2) and T((n+3)/2)</text>
+        </svg>
+        <div class="figure-caption">Term indexing and middle term positions for even \(n\) (single middle term) and odd \(n\) (two middle terms).</div>
+      </div>
+    </article>
+
+    <!-- CONCEPT 2 (HINDI) -->
+    <article class="card concept" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="hindi" data-syllabus-items="2">
+      <span class="lang-tag lang-hi">हिन्दी &bull; पाठ्यक्रम बिंदु 2</span>
+      <h3>1.2 व्यापक पद, अंत से पद और मध्य पद</h3>
+      <p>\((a + b)^n\) के सभी \(n + 1\) पदों को लिखने के बजाय, हम <strong>व्यापक पद</strong> (जिसे \(T_{r+1}\) से दर्शाते हैं) के माध्यम से कोई भी पद सीधे प्राप्त कर सकते हैं।</p>
+
+      <div class="formula-box">
+        <strong>\((a + b)^n\) का व्यापक पद:</strong>
+        \[
+          T_{r+1} = \binom{n}{r} a^{n-r} b^r \qquad (0 \le r \le n,\ r \in \mathbb{Z})
+        \]
+        \((a - b)^n\) के लिए व्यापक पद \(T_{r+1} = (-1)^r \binom{n}{r} a^{n-r} b^r\) होता है।
+      </div>
+
+      <p>सूचकांक अंतर पर ध्यान दें: प्रारंभ से \(k\)-वाँ पद \(r = k - 1\) के संगत होता है (अर्थात् \(T_1\) में \(r = 0\), \(T_2\) में \(r = 1\), इत्यादि)। \((a x^p + b x^q)^n\) में \(x^m\) का गुणांक ज्ञात करने के लिए, \(T_{r+1}\) लिखें, \(x\) की कुल घात एकत्र करें, उस घातांक को \(m\) के बराबर रखें और \(r\) के लिए हल करें। एक वैध पद तभी मौजूद होता है जब \(r\) एक पूर्णांक हो और \(0 \le r \le n\) को संतुष्ट करे। <strong>\(x\) से स्वतंत्र पद</strong> (अचर पद) के लिए \(x\) के घातांक को \(0\) के बराबर रखें।</p>
+
+      <h4>अंत से \(p\)-वाँ पद</h4>
+      <p>चूँकि \((a + b)^n\) में \(n + 1\) पद होते हैं, इसलिए अंत से \(p\)-वाँ पद प्रारंभ से \((n + 1 - p + 1) = (n - p + 2)\)-वाँ पद होता है। समतुल्य रूप से, द्विपद को \((b + a)^n\) के रूप में उलटने पर अंत से \(p\)-वाँ पद \((b + a)^n\) के प्रारंभ से \(p\)-वाँ पद बन जाता है।</p>
+
+      <h4>मध्य पद</h4>
+      <p>चूँकि \((a + b)^n\) में \(n + 1\) पद होते हैं, इसलिए \(n\) की समता या विषमता तय करती है कि एक मध्य पद होगा या दो:</p>
+      <ul>
+        <li><strong>स्थिति 1 (\(n\) सम है):</strong> \(n + 1\) विषम है, अतः स्थान \(\frac{n}{2} + 1\) पर एक अद्वितीय मध्य पद \(T_{\frac{n}{2}+1}\) होता है (जो \(r = \frac{n}{2}\) रखने पर मिलता है)।</li>
+        <li><strong>स्थिति 2 (\(n\) विषम है):</strong> \(n + 1\) सम है, अतः स्थान \(\frac{n+1}{2}\) और \(\frac{n+3}{2}\) पर दो मध्य पद \(T_{\frac{n+1}{2}}\) (\(r = \frac{n-1}{2}\) के साथ) तथा \(T_{\frac{n+3}{2}}\) (\(r = \frac{n+1}{2}\) के साथ) होते हैं।</li>
+      </ul>
+      <p>\((1 + x)^n\) में द्विपद गुणांक मध्य में अधिकतम होते हैं: जब \(n\) सम हो तो \(\binom{n}{n/2}\) अद्वितीय महत्तम द्विपद गुणांक होता है, जबकि \(n\) विषम होने पर \(\binom{n}{(n-1)/2} = \binom{n}{(n+1)/2}\) दो समान महत्तम द्विपद गुणांक होते हैं।</p>
+
+      <div class="figure-wrap">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 175" width="100%" height="auto" role="img" aria-label="सम n = 4 और विषम n = 5 के लिए मध्य पद">
+          <rect x="0" y="0" width="640" height="175" fill="#F8FAFC" rx="8" />
+          <text x="20" y="34" font-size="13" font-weight="700" fill="#1E293B">n = 4 (सम, 5 पद):</text>
+          <rect x="190" y="16" width="54" height="28" rx="4" fill="#EFF6FF" stroke="#2563EB" />
+          <text x="217" y="35" text-anchor="middle" font-size="13" fill="#1E293B">T₁</text>
+          <rect x="254" y="16" width="54" height="28" rx="4" fill="#EFF6FF" stroke="#2563EB" />
+          <text x="281" y="35" text-anchor="middle" font-size="13" fill="#1E293B">T₂</text>
+          <rect x="318" y="16" width="54" height="28" rx="4" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+          <text x="345" y="35" text-anchor="middle" font-size="13" font-weight="700" fill="#0F766E">T₃</text>
+          <rect x="382" y="16" width="54" height="28" rx="4" fill="#EFF6FF" stroke="#2563EB" />
+          <text x="409" y="35" text-anchor="middle" font-size="13" fill="#1E293B">T₄</text>
+          <rect x="446" y="16" width="54" height="28" rx="4" fill="#EFF6FF" stroke="#2563EB" />
+          <text x="473" y="35" text-anchor="middle" font-size="13" fill="#1E293B">T₅</text>
+          <text x="345" y="62" text-anchor="middle" font-size="12" font-weight="600" fill="#0D9488">1 मध्य पद: T(n/2 + 1)</text>
+
+          <text x="20" y="112" font-size="13" font-weight="700" fill="#1E293B">n = 5 (विषम, 6 पद):</text>
+          <rect x="190" y="94" width="50" height="28" rx="4" fill="#EFF6FF" stroke="#2563EB" />
+          <text x="215" y="113" text-anchor="middle" font-size="13" fill="#1E293B">T₁</text>
+          <rect x="248" y="94" width="50" height="28" rx="4" fill="#EFF6FF" stroke="#2563EB" />
+          <text x="273" y="113" text-anchor="middle" font-size="13" fill="#1E293B">T₂</text>
+          <rect x="306" y="94" width="50" height="28" rx="4" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+          <text x="331" y="113" text-anchor="middle" font-size="13" font-weight="700" fill="#0F766E">T₃</text>
+          <rect x="364" y="94" width="50" height="28" rx="4" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+          <text x="389" y="113" text-anchor="middle" font-size="13" font-weight="700" fill="#0F766E">T₄</text>
+          <rect x="422" y="94" width="50" height="28" rx="4" fill="#EFF6FF" stroke="#2563EB" />
+          <text x="447" y="113" text-anchor="middle" font-size="13" fill="#1E293B">T₅</text>
+          <rect x="480" y="94" width="50" height="28" rx="4" fill="#EFF6FF" stroke="#2563EB" />
+          <text x="505" y="113" text-anchor="middle" font-size="13" fill="#1E293B">T₆</text>
+          <text x="360" y="142" text-anchor="middle" font-size="12" font-weight="600" fill="#0D9488">2 मध्य पद: T((n+1)/2) और T((n+3)/2)</text>
+        </svg>
+        <div class="figure-caption">सम \(n\) (एकल मध्य पद) और विषम \(n\) (दो मध्य पद) के लिए पद सूचकांक और मध्य पद की स्थितियाँ।</div>
+      </div>
+    </article>
+
+    <!-- WORKED EXAMPLE 2 (ENGLISH) -->
+    <article class="card example" data-tutorial-kind="example" data-tutorial-id="ex2" data-tutorial-language="english">
+      <span class="lang-tag lang-en">English &bull; Worked Example 2</span>
+      <h4>Finding a Specific Term and the Term Independent of \(x\)</h4>
+      <p><strong>Problem:</strong> In the expansion of \(\left(2x^2 - \frac{1}{x}\right)^9\) (assuming \(x \neq 0\)), find: (a) the 5th term from the beginning, and (b) the term independent of \(x\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>The general term is:</p>
+      \[
+        T_{r+1} = \binom{9}{r} (2x^2)^{9-r} \left(-\frac{1}{x}\right)^r = \binom{9}{r} 2^{9-r} (-1)^r x^{18 - 2r - r} = \binom{9}{r} 2^{9-r} (-1)^r x^{18 - 3r}
+      \]
+      <p>(a) For the 5th term, set \(r + 1 = 5\), so \(r = 4\):</p>
+      \[
+        T_5 = \binom{9}{4} 2^{9-4} (-1)^4 x^{18 - 12} = 126 \times 32 \times 1 \cdot x^6 = 4032 x^6
+      \]
+      <p>(b) For the term independent of \(x\), equate the exponent of \(x\) to \(0\):</p>
+      \[
+        18 - 3r = 0 \implies r = 6
+      \]
+      <p>Since \(r = 6\) is an integer with \(0 \le 6 \le 9\), the 7th term is independent of \(x\):</p>
+      \[
+        T_7 = \binom{9}{6} 2^{9-6} (-1)^6 = 84 \times 8 \times 1 = 672
+      \]
+    </article>
+
+    <!-- WORKED EXAMPLE 2 (HINDI) -->
+    <article class="card example" data-tutorial-kind="example" data-tutorial-id="ex2" data-tutorial-language="hindi">
+      <span class="lang-tag lang-hi">हिन्दी &bull; हल किया गया उदाहरण 2</span>
+      <h4>विशिष्ट पद और \(x\) से स्वतंत्र पद ज्ञात करना</h4>
+      <p><strong>प्रश्न:</strong> \(\left(2x^2 - \frac{1}{x}\right)^9\) (मान लें \(x \neq 0\)) के प्रसार में ज्ञात कीजिए: (a) प्रारंभ से 5वाँ पद, और (b) \(x\) से स्वतंत्र पद।</p>
+      <p><strong>हल:</strong></p>
+      <p>व्यापक पद है:</p>
+      \[
+        T_{r+1} = \binom{9}{r} (2x^2)^{9-r} \left(-\frac{1}{x}\right)^r = \binom{9}{r} 2^{9-r} (-1)^r x^{18 - 2r - r} = \binom{9}{r} 2^{9-r} (-1)^r x^{18 - 3r}
+      \]
+      <p>(a) 5वें पद के लिए \(r + 1 = 5\), अर्थात् \(r = 4\) रखें:</p>
+      \[
+        T_5 = \binom{9}{4} 2^{9-4} (-1)^4 x^{18 - 12} = 126 \times 32 \times 1 \cdot x^6 = 4032 x^6
+      \]
+      <p>(b) \(x\) से स्वतंत्र पद के लिए \(x\) के घातांक को \(0\) के बराबर रखें:</p>
+      \[
+        18 - 3r = 0 \implies r = 6
+      \]
+      <p>चूँकि \(r = 6\) एक पूर्णांक है और \(0 \le 6 \le 9\) को संतुष्ट करता है, इसलिए 7वाँ पद \(x\) से स्वतंत्र है:</p>
+      \[
+        T_7 = \binom{9}{6} 2^{9-6} (-1)^6 = 84 \times 8 \times 1 = 672
+      \]
+    </article>
+
+    <!-- WORKED EXAMPLE 3 (ENGLISH) -->
+    <article class="card example" data-tutorial-kind="example" data-tutorial-id="ex3" data-tutorial-language="english">
+      <span class="lang-tag lang-en">English &bull; Worked Example 3</span>
+      <h4>Finding Middle Terms for Even and Odd Indices</h4>
+      <p><strong>Problem:</strong> Find the middle term(s) in the expansions of (a) \(\left(\frac{x}{3} + 9y\right)^{10}\) and (b) \(\left(x - \frac{1}{x}\right)^7\) (\(x \neq 0\)).</p>
+      <p><strong>Solution:</strong></p>
+      <p>(a) Here \(n = 10\) (even), so there is one middle term at position \(\frac{10}{2} + 1 = 6\), i.e., \(T_6\) (\(r = 5\)):</p>
+      \[
+        T_6 = \binom{10}{5} \left(\frac{x}{3}\right)^5 (9y)^5 = 252 \cdot \frac{x^5}{3^5} \cdot (3^2)^5 y^5 = 252 \times 3^5 x^5 y^5 = 252 \times 243 x^5 y^5 = 61236 x^5 y^5
+      \]
+      <p>(b) Here \(n = 7\) (odd), so there are two middle terms: \(T_{\frac{7+1}{2}} = T_4\) (\(r = 3\)) and \(T_{\frac{7+3}{2}} = T_5\) (\(r = 4\)):</p>
+      \[
+        T_4 = \binom{7}{3} x^{7-3} \left(-\frac{1}{x}\right)^3 = 35 \cdot x^4 \cdot \left(-\frac{1}{x^3}\right) = -35x
+      \]
+      \[
+        T_5 = \binom{7}{4} x^{7-4} \left(-\frac{1}{x}\right)^4 = 35 \cdot x^3 \cdot \frac{1}{x^4} = \frac{35}{x}
+      \]
+    </article>
+
+    <!-- WORKED EXAMPLE 3 (HINDI) -->
+    <article class="card example" data-tutorial-kind="example" data-tutorial-id="ex3" data-tutorial-language="hindi">
+      <span class="lang-tag lang-hi">हिन्दी &bull; हल किया गया उदाहरण 3</span>
+      <h4>सम और विषम घातांकों के लिए मध्य पद ज्ञात करना</h4>
+      <p><strong>प्रश्न:</strong> निम्नलिखित प्रसारों में मध्य पद ज्ञात कीजिए: (a) \(\left(\frac{x}{3} + 9y\right)^{10}\) और (b) \(\left(x - \frac{1}{x}\right)^7\) (\(x \neq 0\))।</p>
+      <p><strong>हल:</strong></p>
+      <p>(a) यहाँ \(n = 10\) (सम) है, अतः स्थान \(\frac{10}{2} + 1 = 6\) पर एक मध्य पद \(T_6\) (\(r = 5\)) होगा:</p>
+      \[
+        T_6 = \binom{10}{5} \left(\frac{x}{3}\right)^5 (9y)^5 = 252 \cdot \frac{x^5}{3^5} \cdot (3^2)^5 y^5 = 252 \times 3^5 x^5 y^5 = 252 \times 243 x^5 y^5 = 61236 x^5 y^5
+      \]
+      <p>(b) यहाँ \(n = 7\) (विषम) है, अतः दो मध्य पद \(T_{\frac{7+1}{2}} = T_4\) (\(r = 3\)) और \(T_{\frac{7+3}{2}} = T_5\) (\(r = 4\)) होंगे:</p>
+      \[
+        T_4 = \binom{7}{3} x^{7-3} \left(-\frac{1}{x}\right)^3 = 35 \cdot x^4 \cdot \left(-\frac{1}{x^3}\right) = -35x
+      \]
+      \[
+        T_5 = \binom{7}{4} x^{7-4} \left(-\frac{1}{x}\right)^4 = 35 \cdot x^3 \cdot \frac{1}{x^4} = \frac{35}{x}
+      \]
+    </article>
+
+    <!-- WORKED EXAMPLE 4 (ENGLISH) -->
+    <article class="card example" data-tutorial-kind="example" data-tutorial-id="ex4" data-tutorial-language="english">
+      <span class="lang-tag lang-en">English &bull; Worked Example 4</span>
+      <h4>Finding a Term Counted from the End</h4>
+      <p><strong>Problem:</strong> Find the 4th term from the end in the expansion of \(\left(\frac{3}{x^2} - \frac{x^3}{6}\right)^7\) (\(x \neq 0\)).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Here \(n = 7\), so the expansion has \(8\) terms. The 4th term from the end is the \((7 - 4 + 2) = 5\)-th term from the beginning, corresponding to \(r = 4\):</p>
+      \[
+        T_5 = \binom{7}{4} \left(\frac{3}{x^2}\right)^{7-4} \left(-\frac{x^3}{6}\right)^4 = 35 \cdot \frac{3^3}{x^6} \cdot \frac{x^{12}}{6^4}
+      \]
+      <p>Simplifying the numerical factor \(\frac{27}{1296} = \frac{1}{48}\):</p>
+      \[
+        T_5 = 35 \cdot \frac{x^6}{48} = \frac{35}{48} x^6
+      \]
+    </article>
+
+    <!-- WORKED EXAMPLE 4 (HINDI) -->
+    <article class="card example" data-tutorial-kind="example" data-tutorial-id="ex4" data-tutorial-language="hindi">
+      <span class="lang-tag lang-hi">हिन्दी &bull; हल किया गया उदाहरण 4</span>
+      <h4>अंत से गिना गया पद ज्ञात करना</h4>
+      <p><strong>प्रश्न:</strong> \(\left(\frac{3}{x^2} - \frac{x^3}{6}\right)^7\) (\(x \neq 0\)) के प्रसार में अंत से 4वाँ पद ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>यहाँ \(n = 7\) है, अतः प्रसार में \(8\) पद हैं। अंत से 4वाँ पद प्रारंभ से \((7 - 4 + 2) = 5\)-वाँ पद होगा, जो \(r = 4\) के संगत है:</p>
+      \[
+        T_5 = \binom{7}{4} \left(\frac{3}{x^2}\right)^{7-4} \left(-\frac{x^3}{6}\right)^4 = 35 \cdot \frac{3^3}{x^6} \cdot \frac{x^{12}}{6^4}
+      \]
+      <p>संख्यात्मक गुणनखंड \(\frac{27}{1296} = \frac{1}{48}\) को सरल करने पर:</p>
+      \[
+        T_5 = 35 \cdot \frac{x^6}{48} = \frac{35}{48} x^6
+      \]
+    </article>
+
+    <!-- CONCEPT 3 (ENGLISH) -->
+    <article class="card concept" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="lang-tag lang-en">English &bull; Syllabus Item 3</span>
+      <h3>1.3 Simple Applications of the Binomial Theorem</h3>
+      <p>Beyond direct algebraic expansion, the binomial theorem is a versatile tool for number theory, inequalities, and series evaluation at the JEE Main level.</p>
+
+      <h4>1. Divisibility, Remainders, and Last Digits</h4>
+      <p>To find the remainder when \(a^m\) is divided by \(d\), rewrite \(a^m\) (by grouping powers of \(a\)) in the form \((kd \pm 1)^p\) or \((kd + c)^p\) where \(kd\) is a multiple of \(d\). Expanding \((kd \pm 1)^p\) gives:</p>
+      \[
+        (kd \pm 1)^p = qd + (\pm 1)^p
+      \]
+      <p>for some integer \(q\) (so \(qd\) is a multiple of \(d\)). If the remainder turns out negative (say \(-r_0\) with \(0 &lt; r_0 &lt; d\)), convert it to the positive remainder \(d - r_0\). Similarly, to find the last two digits of a power, reduce modulo \(100\) by writing the base as \(10k \pm 1\) or \(100k + c\).</p>
+
+      <h4>2. Numerically Greatest Term (NGT)</h4>
+      <p>For \((a + b)^n\) with \(a, b \neq 0\), we compare consecutive term magnitudes using the ratio:</p>
+      \[
+        \frac{|T_{r+1}|}{|T_r|} = \frac{\binom{n}{r} |a|^{n-r} |b|^r}{\binom{n}{r-1} |a|^{n-r+1} |b|^{r-1}} = \frac{n - r + 1}{r} \left|\frac{b}{a}\right|
+      \]
+      <p>The term magnitudes increase as long as \(\frac{|T_{r+1}|}{|T_r|} \ge 1\), which simplifies to:</p>
+      \[
+        r \le \frac{(n + 1)\left|\frac{b}{a}\right|}{1 + \left|\frac{b}{a}\right|} = m
+      \]
+      <ul>
+        <li>If \(m\) is <strong>not an integer</strong>, let \(r = \lfloor m \rfloor\) (greatest integer less than \(m\)). Then \(T_{r+1}\) is the unique numerically greatest term.</li>
+        <li>If \(m\) <strong>is an integer</strong>, then \(|T_m| = |T_{m+1}|\), and both \(T_m\) and \(T_{m+1}\) are numerically greatest terms.</li>
+      </ul>
+
+      <h4>3. Integral and Fractional Parts</h4>
+      <p>For expressions of the form \((\sqrt{A} + B)^n = I + f\), where \(I \in \mathbb{Z}^+\) and \(0 &lt; f &lt; 1\), introduce the conjugate \(f' = (\sqrt{A} - B)^n\) chosen so that \(0 &lt; \sqrt{A} - B &lt; 1\) (hence \(0 &lt; f' &lt; 1\)). Adding or subtracting \(I + f\) and \(f'\) cancels all irrational terms with odd powers of \(\sqrt{A}\), yielding an integer. Because \(0 &lt; f + f' &lt; 2\) (or \(-1 &lt; f - f' &lt; 1\)), this forces \(f + f' = 1\) (or \(f = f'\)), enabling exact evaluation of \((I + f)(1 - f)\).</p>
+
+      <h4>4. Binomial Coefficient Series &amp; Rational/Irrational Terms</h4>
+      <p>Key identities derived from \((1 + x)^n = \sum_{r=0}^n \binom{n}{r} x^r\) include:</p>
+      <ul>
+        <li>\(\sum_{r=0}^n \binom{n}{r} = 2^n\) and \(\sum_{r=0}^n (-1)^r \binom{n}{r} = 0\).</li>
+        <li>Sum of even-indexed coefficients = Sum of odd-indexed coefficients = \(2^{n-1}\) (for \(n \ge 1\)).</li>
+        <li>Absorption identity: \(r \binom{n}{r} = n \binom{n-1}{r-1}\) (for \(r \ge 1\)) and \(\frac{\binom{n}{r}}{r + 1} = \frac{1}{n + 1}\binom{n+1}{r+1}\).</li>
+      </ul>
+    </article>
+
+    <!-- CONCEPT 3 (HINDI) -->
+    <article class="card concept" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="hindi" data-syllabus-items="3">
+      <span class="lang-tag lang-hi">हिन्दी &bull; पाठ्यक्रम बिंदु 3</span>
+      <h3>1.3 द्विपद प्रमेय के सरल अनुप्रयोग</h3>
+      <p>सीधे बीजीय प्रसार के अतिरिक्त, जेईई मेन स्तर पर संख्या सिद्धांत, असमिकाओं और श्रेणी योगफल के लिए द्विपद प्रमेय एक अत्यंत उपयोगी उपकरण है।</p>
+
+      <h4>1. भाज्यता, शेषफल और अंतिम अंक</h4>
+      <p>जब \(a^m\) को \(d\) से विभाजित करने पर शेषफल ज्ञात करना हो, तो \(a^m\) को (घातों को समूहित करके) \((kd \pm 1)^p\) या \((kd + c)^p\) के रूप में लिखें, जहाँ \(kd\), \(d\) का गुणज है। \((kd \pm 1)^p\) का प्रसार करने पर:</p>
+      \[
+        (kd \pm 1)^p = qd + (\pm 1)^p
+      \]
+      <p>जहाँ \(q\) एक पूर्णांक है (अर्थात् \(qd\), \(d\) का गुणज है)। यदि शेषफल ऋणात्मक आए (मान लें \(-r_0\) जहाँ \(0 &lt; r_0 &lt; d\)), तो इसे धनात्मक शेषफल \(d - r_0\) में बदलें। इसी प्रकार, किसी घात के अंतिम दो अंक ज्ञात करने के लिए आधार को \(10k \pm 1\) या \(100k + c\) के रूप में लिखकर \(100\) से विभाजित करें।</p>
+
+      <h4>2. संख्यात्मक रूप से महत्तम पद</h4>
+      <p>\(a, b \neq 0\) के साथ \((a + b)^n\) के लिए, हम क्रमागत पदों के परिमाणों की तुलना इस अनुपात से करते हैं:</p>
+      \[
+        \frac{|T_{r+1}|}{|T_r|} = \frac{\binom{n}{r} |a|^{n-r} |b|^r}{\binom{n}{r-1} |a|^{n-r+1} |b|^{r-1}} = \frac{n - r + 1}{r} \left|\frac{b}{a}\right|
+      \]
+      <p>पदों के परिमाण तब तक बढ़ते हैं जब तक \(\frac{|T_{r+1}|}{|T_r|} \ge 1\) हो, जो सरल होकर बनता है:</p>
+      \[
+        r \le \frac{(n + 1)\left|\frac{b}{a}\right|}{1 + \left|\frac{b}{a}\right|} = m
+      \]
+      <ul>
+        <li>यदि \(m\) <strong>पूर्णांक नहीं है</strong>, तो \(r = \lfloor m \rfloor\) (\(m\) से छोटा महत्तम पूर्णांक) लें। तब \(T_{r+1}\) अद्वितीय संख्यात्मक रूप से महत्तम पद होता है।</li>
+        <li>यदि \(m\) <strong>एक पूर्णांक है</strong>, तो \(|T_m| = |T_{m+1}|\), और \(T_m\) तथा \(T_{m+1}\) दोनों संख्यात्मक रूप से महत्तम पद होते हैं।</li>
+      </ul>
+
+      <h4>3. पूर्णांक और भिन्नात्मक भाग</h4>
+      <p>\((\sqrt{A} + B)^n = I + f\) (जहाँ \(I \in \mathbb{Z}^+\) और \(0 &lt; f &lt; 1\)) के रूप के व्यंजकों के लिए संयुग्मी \(f' = (\sqrt{A} - B)^n\) इस प्रकार चुनें कि \(0 &lt; \sqrt{A} - B &lt; 1\) (अतः \(0 &lt; f' &lt; 1\))। \(I + f\) और \(f'\) को जोड़ने या घटाने से \(\sqrt{A}\) की विषम घातों वाले सभी अपरिमेय पद निरस्त हो जाते हैं और एक पूर्णांक प्राप्त होता है। चूँकि \(0 &lt; f + f' &lt; 2\) (या \(-1 &lt; f - f' &lt; 1\)), इसलिए \(f + f' = 1\) (या \(f = f'\)) प्राप्त होता है, जिससे \((I + f)(1 - f)\) का सटीक मान निकाला जा सकता है।</p>
+
+      <h4>4. द्विपद गुणांक श्रेणियाँ एवं परिमेय/अपरिमेय पद</h4>
+      <p>\((1 + x)^n = \sum_{r=0}^n \binom{n}{r} x^r\) से प्राप्त प्रमुख सर्वसमिकाएँ हैं:</p>
+      <ul>
+        <li>\(\sum_{r=0}^n \binom{n}{r} = 2^n\) तथा \(\sum_{r=0}^n (-1)^r \binom{n}{r} = 0\)।</li>
+        <li>सम-सूचकांक गुणांकों का योग = विषम-सूचकांक गुणांकों का योग = \(2^{n-1}\) (\(n \ge 1\) के लिए)।</li>
+        <li>अवशोषण सर्वसमिका: \(r \binom{n}{r} = n \binom{n-1}{r-1}\) (\(r \ge 1\) के लिए) तथा \(\frac{\binom{n}{r}}{r + 1} = \frac{1}{n + 1}\binom{n+1}{r+1}\)।</li>
+      </ul>
+    </article>
+
+    <!-- WORKED EXAMPLE 5 (ENGLISH) -->
+    <article class="card example" data-tutorial-kind="example" data-tutorial-id="ex5" data-tutorial-language="english">
+      <span class="lang-tag lang-en">English &bull; Worked Example 5</span>
+      <h4>Finding Remainders Using Binomial Expansion</h4>
+      <p><strong>Problem:</strong> Find the remainder when \(7^{103}\) is divided by \(25\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Notice that \(7^2 = 49 = 50 - 1\), and \(50\) is a multiple of \(25\). Rewrite \(7^{103}\) as:</p>
+      \[
+        7^{103} = 7 \cdot (7^2)^{51} = 7 \cdot (50 - 1)^{51}
+      \]
+      <p>Expanding \((50 - 1)^{51}\) by the binomial theorem:</p>
+      \[
+        (50 - 1)^{51} = \sum_{r=0}^{50} \binom{51}{r} 50^{51-r} (-1)^r + (-1)^{51} = 50 k - 1
+      \]
+      <p>for some integer \(k\) (since every term up to \(r = 50\) contains a factor of \(50\), which is divisible by \(25\)). Multiplying by \(7\):</p>
+      \[
+        7^{103} = 7(50k - 1) = 350k - 7 = 25(14k - 1) + 18
+      \]
+      <p>Since \(0 \le 18 &lt; 25\), the remainder is \(18\).</p>
+    </article>
+
+    <!-- WORKED EXAMPLE 5 (HINDI) -->
+    <article class="card example" data-tutorial-kind="example" data-tutorial-id="ex5" data-tutorial-language="hindi">
+      <span class="lang-tag lang-hi">हिन्दी &bull; हल किया गया उदाहरण 5</span>
+      <h4>द्विपद प्रसार द्वारा शेषफल ज्ञात करना</h4>
+      <p><strong>प्रश्न:</strong> \(7^{103}\) को \(25\) से विभाजित करने पर शेषफल ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>ध्यान दें कि \(7^2 = 49 = 50 - 1\), और \(50\), \(25\) का गुणज है। \(7^{103}\) को इस प्रकार लिखें:</p>
+      \[
+        7^{103} = 7 \cdot (7^2)^{51} = 7 \cdot (50 - 1)^{51}
+      \]
+      <p>द्विपद प्रमेय से \((50 - 1)^{51}\) का प्रसार करने पर:</p>
+      \[
+        (50 - 1)^{51} = \sum_{r=0}^{50} \binom{51}{r} 50^{51-r} (-1)^r + (-1)^{51} = 50 k - 1
+      \]
+      <p>जहाँ \(k\) एक पूर्णांक है (क्योंकि \(r = 50\) तक के प्रत्येक पद में \(50\) का गुणनखंड है, जो \(25\) से विभाज्य है)। \(7\) से गुणा करने पर:</p>
+      \[
+        7^{103} = 7(50k - 1) = 350k - 7 = 25(14k - 1) + 18
+      \]
+      <p>चूँकि \(0 \le 18 &lt; 25\), अतः शेषफल \(18\) है।</p>
+    </article>
+
+    <!-- WORKED EXAMPLE 6 (ENGLISH) -->
+    <article class="card example" data-tutorial-kind="example" data-tutorial-id="ex6" data-tutorial-language="english">
+      <span class="lang-tag lang-en">English &bull; Worked Example 6</span>
+      <h4>Finding the Numerically Greatest Term</h4>
+      <p><strong>Problem:</strong> Find the numerically greatest term in the expansion of \((3 - 5x)^{11}\) when \(x = \frac{2}{5}\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Here \(n = 11\), \(a = 3\), and \(b = -5x = -5\left(\frac{2}{5}\right) = -2\). Thus \(\left|\frac{b}{a}\right| = \frac{2}{3}\).</p>
+      <p>Compute the threshold \(m\):</p>
+      \[
+        m = \frac{(n + 1)\left|\frac{b}{a}\right|}{1 + \left|\frac{b}{a}\right|} = \frac{12 \cdot \frac{2}{3}}{1 + \frac{2}{3}} = \frac{8}{\frac{5}{3}} = \frac{24}{5} = 4.8
+      \]
+      <p>Since \(m = 4.8\) is not an integer, let \(r = \lfloor 4.8 \rfloor = 4\). Therefore, \(T_{r+1} = T_5\) is the unique numerically greatest term:</p>
+      \[
+        T_5 = \binom{11}{4} 3^{11-4} (-2)^4 = 330 \times 2187 \times 16 = 11547360
+      \]
+    </article>
+
+    <!-- WORKED EXAMPLE 6 (HINDI) -->
+    <article class="card example" data-tutorial-kind="example" data-tutorial-id="ex6" data-tutorial-language="hindi">
+      <span class="lang-tag lang-hi">हिन्दी &bull; हल किया गया उदाहरण 6</span>
+      <h4>संख्यात्मक रूप से महत्तम पद ज्ञात करना</h4>
+      <p><strong>प्रश्न:</strong> जब \(x = \frac{2}{5}\) हो, तो \((3 - 5x)^{11}\) के प्रसार में संख्यात्मक रूप से महत्तम पद ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>यहाँ \(n = 11\), \(a = 3\), तथा \(b = -5x = -5\left(\frac{2}{5}\right) = -2\) है। अतः \(\left|\frac{b}{a}\right| = \frac{2}{3}\)।</p>
+      <p>सीमा मान \(m\) की गणना करें:</p>
+      \[
+        m = \frac{(n + 1)\left|\frac{b}{a}\right|}{1 + \left|\frac{b}{a}\right|} = \frac{12 \cdot \frac{2}{3}}{1 + \frac{2}{3}} = \frac{8}{\frac{5}{3}} = \frac{24}{5} = 4.8
+      \]
+      <p>चूँकि \(m = 4.8\) पूर्णांक नहीं है, इसलिए \(r = \lfloor 4.8 \rfloor = 4\) लें। अतः \(T_{r+1} = T_5\) अद्वितीय संख्यात्मक रूप से महत्तम पद है:</p>
+      \[
+        T_5 = \binom{11}{4} 3^{11-4} (-2)^4 = 330 \times 2187 \times 16 = 11547360
+      \]
+    </article>
+
+    <!-- WORKED EXAMPLE 7 (ENGLISH) -->
+    <article class="card example" data-tutorial-kind="example" data-tutorial-id="ex7" data-tutorial-language="english">
+      <span class="lang-tag lang-en">English &bull; Worked Example 7</span>
+      <h4>Evaluating a Binomial Coefficient Series</h4>
+      <p><strong>Problem:</strong> Evaluate the sum \(S = \sum_{r=0}^{n} (r + 1)\binom{n}{r}\) for any positive integer \(n\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Split the sum into two parts:</p>
+      \[
+        S = \sum_{r=0}^{n} r\binom{n}{r} + \sum_{r=0}^{n} \binom{n}{r}
+      \]
+      <p>For the first sum, the \(r = 0\) term is \(0\), and for \(r \ge 1\) we apply \(r\binom{n}{r} = n\binom{n-1}{r-1}\):</p>
+      \[
+        \sum_{r=1}^{n} r\binom{n}{r} = n \sum_{r=1}^{n} \binom{n-1}{r-1} = n \cdot 2^{n-1}
+      \]
+      <p>The second sum is \(\sum_{r=0}^{n} \binom{n}{r} = 2^n\). Combining both:</p>
+      \[
+        S = n \cdot 2^{n-1} + 2^n = (n + 2)2^{n-1}
+      \]
+    </article>
+
+    <!-- WORKED EXAMPLE 7 (HINDI) -->
+    <article class="card example" data-tutorial-kind="example" data-tutorial-id="ex7" data-tutorial-language="hindi">
+      <span class="lang-tag lang-hi">हिन्दी &bull; हल किया गया उदाहरण 7</span>
+      <h4>द्विपद गुणांक श्रेणी का योगफल ज्ञात करना</h4>
+      <p><strong>प्रश्न:</strong> किसी भी धनात्मक पूर्णांक \(n\) के लिए योग \(S = \sum_{r=0}^{n} (r + 1)\binom{n}{r}\) का मान ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>योग को दो भागों में विभाजित करें:</p>
+      \[
+        S = \sum_{r=0}^{n} r\binom{n}{r} + \sum_{r=0}^{n} \binom{n}{r}
+      \]
+      <p>पहले योग में \(r = 0\) वाला पद \(0\) है, और \(r \ge 1\) के लिए \(r\binom{n}{r} = n\binom{n-1}{r-1}\) का उपयोग करने पर:</p>
+      \[
+        \sum_{r=1}^{n} r\binom{n}{r} = n \sum_{r=1}^{n} \binom{n-1}{r-1} = n \cdot 2^{n-1}
+      \]
+      <p>दूसरा योग \(\sum_{r=0}^{n} \binom{n}{r} = 2^n\) है। दोनों को जोड़ने पर:</p>
+      \[
+        S = n \cdot 2^{n-1} + 2^n = (n + 2)2^{n-1}
+      \]
+    </article>
+  </section>
+
+  <!-- SECTION 2: PRACTICE QUESTIONS -->
+  <section aria-label="Practice Questions">
+    <h2>2. JEE Main Practice Questions &bull; जेईई मेन अभ्यास प्रश्न</h2>
+
+    <!-- Q1 -->
+    <article class="card question" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag lang-en">English &bull; Question 1 (Single-Correct MCQ)</span>
+      <p><strong>Q1.</strong> The number of non-zero terms in the expansion of \((1 + 3\sqrt{2}\,x)^9 + (1 - 3\sqrt{2}\,x)^9\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(4\)</li>
+        <li>(B) \(5\)</li>
+        <li>(C) \(9\)</li>
+        <li>(D) \(10\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (B) \(5\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Using \((1 + y)^n + (1 - y)^n = 2\left[\binom{n}{0} + \binom{n}{2}y^2 + \binom{n}{4}y^4 + \dots\right]\) with \(n = 9\) and \(y = 3\sqrt{2}\,x\), all odd powers of \(y\) cancel out. Only the even values \(r = 0, 2, 4, 6, 8\) survive, giving \(\frac{9 + 1}{2} = 5\) non-zero terms.
+      </div>
+    </article>
+
+    <article class="card question" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-tag lang-hi">हिन्दी &bull; प्रश्न 1 (एकल-विकल्प बहुविकल्पीय)</span>
+      <p><strong>प्र.1.</strong> \((1 + 3\sqrt{2}\,x)^9 + (1 - 3\sqrt{2}\,x)^9\) के प्रसार में शून्येतर पदों की संख्या है:</p>
+      <ul class="options-list">
+        <li>(A) \(4\)</li>
+        <li>(B) \(5\)</li>
+        <li>(C) \(9\)</li>
+        <li>(D) \(10\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: (B) \(5\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>हल:</strong> \(n = 9\) और \(y = 3\sqrt{2}\,x\) के साथ \((1 + y)^n + (1 - y)^n = 2\left[\binom{n}{0} + \binom{n}{2}y^2 + \binom{n}{4}y^4 + \dots\right]\) का उपयोग करने पर \(y\) की सभी विषम घातें निरस्त हो जाती हैं। केवल सम मान \(r = 0, 2, 4, 6, 8\) शेष रहते हैं, जिससे \(\frac{9 + 1}{2} = 5\) शून्येतर पद प्राप्त होते हैं।
+      </div>
+    </article>
+
+    <!-- Q2 -->
+    <article class="card question" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag lang-en">English &bull; Question 2 (Single-Correct MCQ)</span>
+      <p><strong>Q2.</strong> The sum of the coefficients of the odd powers of \(x\) in the expansion of \((1 - 2x)^7\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(-1094\)</li>
+        <li>(B) \(1094\)</li>
+        <li>(C) \(-1093\)</li>
+        <li>(D) \(1093\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (A) \(-1094\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(P(x) = (1 - 2x)^7\). Then \(P(1) = (1 - 2)^7 = -1\) and \(P(-1) = (1 + 2)^7 = 3^7 = 2187\). The sum of the coefficients of odd powers of \(x\) is \(\frac{P(1) - P(-1)}{2} = \frac{-1 - 2187}{2} = -1094\).
+      </div>
+    </article>
+
+    <article class="card question" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-tag lang-hi">हिन्दी &bull; प्रश्न 2 (एकल-विकल्प बहुविकल्पीय)</span>
+      <p><strong>प्र.2.</strong> \((1 - 2x)^7\) के प्रसार में \(x\) की विषम घातों के गुणांकों का योग है:</p>
+      <ul class="options-list">
+        <li>(A) \(-1094\)</li>
+        <li>(B) \(1094\)</li>
+        <li>(C) \(-1093\)</li>
+        <li>(D) \(1093\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: (A) \(-1094\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>हल:</strong> माना \(P(x) = (1 - 2x)^7\)। तब \(P(1) = (1 - 2)^7 = -1\) और \(P(-1) = (1 + 2)^7 = 3^7 = 2187\)। \(x\) की विषम घातों के गुणांकों का योग \(\frac{P(1) - P(-1)}{2} = \frac{-1 - 2187}{2} = -1094\) है।
+      </div>
+    </article>
+
+    <!-- Q3 -->
+    <article class="card question" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-tag lang-en">English &bull; Question 3 (Single-Correct MCQ)</span>
+      <p><strong>Q3.</strong> The coefficient of \(x^4\) in the expansion of \(\left(x^2 - \frac{2}{x}\right)^8\) (\(x \neq 0\)) is:</p>
+      <ul class="options-list">
+        <li>(A) \(560\)</li>
+        <li>(B) \(-1120\)</li>
+        <li>(C) \(1120\)</li>
+        <li>(D) \(2240\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (C) \(1120\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> The general term is \(T_{r+1} = \binom{8}{r}(x^2)^{8-r}\left(-\frac{2}{x}\right)^r = \binom{8}{r}(-2)^r x^{16 - 3r}\). Setting \(16 - 3r = 4\) gives \(3r = 12 \implies r = 4\). Hence the coefficient is \(\binom{8}{4}(-2)^4 = 70 \times 16 = 1120\).
+      </div>
+    </article>
+
+    <article class="card question" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="hindi" data-syllabus-items="2">
+      <span class="lang-tag lang-hi">हिन्दी &bull; प्रश्न 3 (एकल-विकल्प बहुविकल्पीय)</span>
+      <p><strong>प्र.3.</strong> \(\left(x^2 - \frac{2}{x}\right)^8\) (\(x \neq 0\)) के प्रसार में \(x^4\) का गुणांक है:</p>
+      <ul class="options-list">
+        <li>(A) \(560\)</li>
+        <li>(B) \(-1120\)</li>
+        <li>(C) \(1120\)</li>
+        <li>(D) \(2240\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: (C) \(1120\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>हल:</strong> व्यापक पद \(T_{r+1} = \binom{8}{r}(x^2)^{8-r}\left(-\frac{2}{x}\right)^r = \binom{8}{r}(-2)^r x^{16 - 3r}\) है। \(16 - 3r = 4\) रखने पर \(3r = 12 \implies r = 4\) मिलता है। अतः गुणांक \(\binom{8}{4}(-2)^4 = 70 \times 16 = 1120\) है।
+      </div>
+    </article>
+
+    <!-- Q4 -->
+    <article class="card question" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-tag lang-en">English &bull; Question 4 (Numerical Answer)</span>
+      <p><strong>Q4.</strong> Find the exact integer value of the term independent of \(x\) in the expansion of \(\left(\sqrt{x} + \frac{2}{x^2}\right)^{10}\) (\(x &gt; 0\)).</p>
+      <div class="answer-block" data-tutorial-part="answer">Answer: \(180\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> The general term is \(T_{r+1} = \binom{10}{r} (x^{1/2})^{10-r} (2x^{-2})^r = \binom{10}{r} 2^r x^{\frac{10-r}{2} - 2r}\). Setting the exponent of \(x\) to \(0\) gives \(\frac{10 - r}{2} - 2r = 0 \implies 10 - 5r = 0 \implies r = 2\). Thus the constant term is \(T_3 = \binom{10}{2} 2^2 = 45 \times 4 = 180\).
+      </div>
+    </article>
+
+    <article class="card question" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="hindi" data-syllabus-items="2">
+      <span class="lang-tag lang-hi">हिन्दी &bull; प्रश्न 4 (संख्यात्मक उत्तर)</span>
+      <p><strong>प्र.4.</strong> \(\left(\sqrt{x} + \frac{2}{x^2}\right)^{10}\) (\(x &gt; 0\)) के प्रसार में \(x\) से स्वतंत्र पद का सटीक पूर्णांक मान ज्ञात कीजिए।</p>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: \(180\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>हल:</strong> व्यापक पद \(T_{r+1} = \binom{10}{r} (x^{1/2})^{10-r} (2x^{-2})^r = \binom{10}{r} 2^r x^{\frac{10-r}{2} - 2r}\) है। \(x\) के घातांक को \(0\) के बराबर रखने पर \(\frac{10 - r}{2} - 2r = 0 \implies 10 - 5r = 0 \implies r = 2\) प्राप्त होता है। अतः अचर पद \(T_3 = \binom{10}{2} 2^2 = 45 \times 4 = 180\) है।
+      </div>
+    </article>
+
+    <!-- Q5 -->
+    <article class="card question" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="1,2">
+      <span class="lang-tag lang-en">English &bull; Question 5 (Single-Correct MCQ)</span>
+      <p><strong>Q5.</strong> For a positive integer \(n\), if \(A\) is the coefficient of the middle term in \((1 + x)^{2n}\), and \(B, C\) are the coefficients of the two middle terms in \((1 + x)^{2n-1}\), then:</p>
+      <ul class="options-list">
+        <li>(A) \(A = B + C\)</li>
+        <li>(B) \(A = 2(B + C)\)</li>
+        <li>(C) \(2A = B + C\)</li>
+        <li>(D) \(A = B \cdot C\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (A) \(A = B + C\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since \(2n\) is even, the unique middle term of \((1 + x)^{2n}\) has coefficient \(A = \binom{2n}{n}\). Since \(2n - 1\) is odd, the two middle terms of \((1 + x)^{2n-1}\) have coefficients \(B = \binom{2n-1}{n-1}\) and \(C = \binom{2n-1}{n}\). By Pascal's identity, \(B + C = \binom{2n-1}{n-1} + \binom{2n-1}{n} = \binom{2n}{n} = A\).
+      </div>
+    </article>
+
+    <article class="card question" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="hindi" data-syllabus-items="1,2">
+      <span class="lang-tag lang-hi">हिन्दी &bull; प्रश्न 5 (एकल-विकल्प बहुविकल्पीय)</span>
+      <p><strong>प्र.5.</strong> किसी धनात्मक पूर्णांक \(n\) के लिए, यदि \((1 + x)^{2n}\) में मध्य पद का गुणांक \(A\) है, तथा \((1 + x)^{2n-1}\) में दो मध्य पदों के गुणांक \(B\) और \(C\) हैं, तो:</</p>
+      <ul class="options-list">
+        <li>(A) \(A = B + C\)</li>
+        <li>(B) \(A = 2(B + C)\)</li>
+        <li>(C) \(2A = B + C\)</li>
+        <li>(D) \(A = B \cdot C\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: (A) \(A = B + C\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>हल:</strong> चूँकि \(2n\) सम है, इसलिए \((1 + x)^{2n}\) के एकल मध्य पद का गुणांक \(A = \binom{2n}{n}\) है। चूँकि \(2n - 1\) विषम है, इसलिए \((1 + x)^{2n-1}\) के दो मध्य पदों के गुणांक \(B = \binom{2n-1}{n-1}\) और \(C = \binom{2n-1}{n}\) हैं। पास्कल सर्वसमिका से \(B + C = \binom{2n-1}{n-1} + \binom{2n-1}{n} = \binom{2n}{n} = A\)।
+      </div>
+    </article>
+
+    <!-- Q6 -->
+    <article class="card question" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="1,2">
+      <span class="lang-tag lang-en">English &bull; Question 6 (Numerical Answer)</span>
+      <p><strong>Q6.</strong> In the expansion of \((1 + x)^{18}\), the coefficients of the \((2r + 1)\)-th term and the \((r + 4)\)-th term are equal. Given that \(r &gt; 3\), find the integer value of \(r\).</p>
+      <div class="answer-block" data-tutorial-part="answer">Answer: \(5\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> The \((2r + 1)\)-th term has coefficient \(\binom{18}{2r}\), and the \((r + 4)\)-th term has coefficient \(\binom{18}{r+3}\). Since \(\binom{18}{2r} = \binom{18}{r+3}\), either \(2r = r + 3 \implies r = 3\) (excluded since \(r &gt; 3\)) or \(2r + (r + 3) = 18 \implies 3r = 15 \implies r = 5\).
+      </div>
+    </article>
+
+    <article class="card question" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="hindi" data-syllabus-items="1,2">
+      <span class="lang-tag lang-hi">हिन्दी &bull; प्रश्न 6 (संख्यात्मक उत्तर)</span>
+      <p><strong>प्र.6.</strong> \((1 + x)^{18}\) के प्रसार में \((2r + 1)\)-वें पद और \((r + 4)\)-वें पद के गुणांक बराबर हैं। यह दिया गया है कि \(r &gt; 3\), तो \(r\) का पूर्णांक मान ज्ञात कीजिए।</p>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: \(5\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>हल:</strong> \((2r + 1)\)-वें पद का गुणांक \(\binom{18}{2r}\) है और \((r + 4)\)-वें पद का गुणांक \(\binom{18}{r+3}\) है। चूँकि \(\binom{18}{2r} = \binom{18}{r+3}\), अतः या तो \(2r = r + 3 \implies r = 3\) (जो \(r &gt; 3\) के कारण अमान्य है) या \(2r + (r + 3) = 18 \implies 3r = 15 \implies r = 5\)।
+      </div>
+    </article>
+
+    <!-- Q7 -->
+    <article class="card question" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-tag lang-en">English &bull; Question 7 (Single-Correct MCQ)</span>
+      <p><strong>Q7.</strong> The 6th term from the end in the expansion of \(\left(2x - \frac{1}{x^2}\right)^{10}\) (\(x \neq 0\)) is:</p>
+      <ul class="options-list">
+        <li>(A) \(-\frac{8064}{x^5}\)</li>
+        <li>(B) \(\frac{8064}{x^5}\)</li>
+        <li>(C) \(-\frac{4032}{x^5}\)</li>
+        <li>(D) \(\frac{4032}{x^5}\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (A) \(-\frac{8064}{x^5}\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> The 6th term from the end in an expansion with \(10 + 1 = 11\) terms is the \((10 - 6 + 2) = 6\)-th term from the beginning, so \(r = 5\). Thus \(T_6 = \binom{10}{5}(2x)^5 \left(-\frac{1}{x^2}\right)^5 = 252 \cdot 32 x^5 \cdot (-x^{-10}) = -\frac{8064}{x^5}\).
+      </div>
+    </article>
+
+    <article class="card question" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="hindi" data-syllabus-items="2">
+      <span class="lang-tag lang-hi">हिन्दी &bull; प्रश्न 7 (एकल-विकल्प बहुविकल्पीय)</span>
+      <p><strong>प्र.7.</strong> \(\left(2x - \frac{1}{x^2}\right)^{10}\) (\(x \neq 0\)) के प्रसार में अंत से 6वाँ पद है:</p>
+      <ul class="options-list">
+        <li>(A) \(-\frac{8064}{x^5}\)</li>
+        <li>(B) \(\frac{8064}{x^5}\)</li>
+        <li>(C) \(-\frac{4032}{x^5}\)</li>
+        <li>(D) \(\frac{4032}{x^5}\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: (A) \(-\frac{8064}{x^5}\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>हल:</strong> \(10 + 1 = 11\) पदों वाले प्रसार में अंत से 6वाँ पद प्रारंभ से \((10 - 6 + 2) = 6\)-वाँ पद है, अतः \(r = 5\)। इसलिए \(T_6 = \binom{10}{5}(2x)^5 \left(-\frac{1}{x^2}\right)^5 = 252 \cdot 32 x^5 \cdot (-x^{-10}) = -\frac{8064}{x^5}\)।
+      </div>
+    </article>
+
+    <!-- Q8 -->
+    <article class="card question" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="lang-tag lang-en">English &bull; Question 8 (Numerical Answer)</span>
+      <p><strong>Q8.</strong> Find the remainder when \(3^{202}\) is divided by \(5\).</p>
+      <div class="answer-block" data-tutorial-part="answer">Answer: \(4\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Write \(3^{202} = (3^2)^{101} = 9^{101} = (10 - 1)^{101}\). Expanding by the binomial theorem, every term except the last contains a factor of \(10\) (which is divisible by \(5\)). Thus \(3^{202} = 10k + (-1)^{101} = 10k - 1 = 5(2k - 1) + 4\). The remainder is \(4\).
+      </div>
+    </article>
+
+    <article class="card question" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="hindi" data-syllabus-items="3">
+      <span class="lang-tag lang-hi">हिन्दी &bull; प्रश्न 8 (संख्यात्मक उत्तर)</span>
+      <p><strong>प्र.8.</strong> \(3^{202}\) को \(5\) से विभाजित करने पर शेषफल ज्ञात कीजिए।</p>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: \(4\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>हल:</strong> \(3^{202} = (3^2)^{101} = 9^{101} = (10 - 1)^{101}\) लिखें। द्विपद प्रमेय से प्रसार करने पर अंतिम पद को छोड़कर प्रत्येक पद में \(10\) का गुणनखंड है (जो \(5\) से विभाज्य है)। अतः \(3^{202} = 10k + (-1)^{101} = 10k - 1 = 5(2k - 1) + 4\)। शेषफल \(4\) है।
+      </div>
+    </article>
+
+    <!-- Q9 -->
+    <article class="card question" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="lang-tag lang-en">English &bull; Question 9 (Single-Correct MCQ)</span>
+      <p><strong>Q9.</strong> The last two digits of \(21^{13}\) are:</p>
+      <ul class="options-list">
+        <li>(A) \(21\)</li>
+        <li>(B) \(41\)</li>
+        <li>(C) \(61\)</li>
+        <li>(D) \(81\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (C) \(61\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Write \(21^{13} = (1 + 20)^{13} = 1 + \binom{13}{1}(20) + \binom{13}{2}(20)^2 + \dots\). Every term from \(r = 2\) onward contains \(20^2 = 400\), which is divisible by \(100\). Therefore \(21^{13} = 1 + 260 + 100k = 100(k + 2) + 61\), so the last two digits are \(61\).
+      </div>
+    </article>
+
+    <article class="card question" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="hindi" data-syllabus-items="3">
+      <span class="lang-tag lang-hi">हिन्दी &bull; प्रश्न 9 (एकल-विकल्प बहुविकल्पीय)</span>
+      <p><strong>प्र.9.</strong> \(21^{13}\) के अंतिम दो अंक हैं:</p>
+      <ul class="options-list">
+        <li>(A) \(21\)</li>
+        <li>(B) \(41\)</li>
+        <li>(C) \(61\)</li>
+        <li>(D) \(81\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: (C) \(61\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>हल:</strong> \(21^{13} = (1 + 20)^{13} = 1 + \binom{13}{1}(20) + \binom{13}{2}(20)^2 + \dots\) लिखें। \(r = 2\) से आगे के प्रत्येक पद में \(20^2 = 400\) है, जो \(100\) से विभाज्य है। अतः \(21^{13} = 1 + 260 + 100k = 100(k + 2) + 61\), इसलिए अंतिम दो अंक \(61\) हैं।
+      </div>
+    </article>
+
+    <!-- Q10 -->
+    <article class="card question" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="1,3">
+      <span class="lang-tag lang-en">English &bull; Question 10 (Single-Correct MCQ)</span>
+      <p><strong>Q10.</strong> The value of \(\sum_{r=0}^{10} (-1)^r \binom{10}{r} 3^{10-r} 2^r\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(0\)</li>
+        <li>(B) \(1\)</li>
+        <li>(C) \(5^{10}\)</li>
+        <li>(D) \(1024\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (B) \(1\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Comparing with \((a - b)^n = \sum_{r=0}^n (-1)^r \binom{n}{r} a^{n-r} b^r\) for \(n = 10\), \(a = 3\), and \(b = 2\), the sum equals \((3 - 2)^{10} = 1^{10} = 1\).
+      </div>
+    </article>
+
+    <article class="card question" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="hindi" data-syllabus-items="1,3">
+      <span class="lang-tag lang-hi">हिन्दी &bull; प्रश्न 10 (एकल-विकल्प बहुविकल्पीय)</span>
+      <p><strong>प्र.10.</strong> \(\sum_{r=0}^{10} (-1)^r \binom{10}{r} 3^{10-r} 2^r\) का मान है:</p>
+      <ul class="options-list">
+        <li>(A) \(0\)</li>
+        <li>(B) \(1\)</li>
+        <li>(C) \(5^{10}\)</li>
+        <li>(D) \(1024\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: (B) \(1\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>हल:</strong> \(n = 10\), \(a = 3\) और \(b = 2\) के लिए \((a - b)^n = \sum_{r=0}^n (-1)^r \binom{n}{r} a^{n-r} b^r\) से तुलना करने पर यह योग \((3 - 2)^{10} = 1^{10} = 1\) के बराबर है।
+      </div>
+    </article>
+
+    <!-- Q11 -->
+    <article class="card question" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="2,3">
+      <span class="lang-tag lang-en">English &bull; Question 11 (Single-Correct MCQ)</span>
+      <p><strong>Q11.</strong> The coefficient of \(x^5\) in the expansion of \((1 + x + x^2)(1 - x)^7\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(-21\)</li>
+        <li>(B) \(21\)</li>
+        <li>(C) \(-49\)</li>
+        <li>(D) \(49\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (A) \(-21\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> In \((1 + x + x^2)(1 - x)^7\), the \(x^5\) term is obtained by multiplying the coefficients of \(x^5\), \(x^4\), and \(x^3\) in \((1 - x)^7\) by \(1\), \(x\), and \(x^2\) respectively. Since the general term of \((1 - x)^7\) is \((-1)^r \binom{7}{r} x^r\), the required coefficient is:
+        \[
+          (-1)^5\binom{7}{5} + (-1)^4\binom{7}{4} + (-1)^3\binom{7}{3} = -21 + 35 - 35 = -21
+        \]
+      </div>
+    </article>
+
+    <article class="card question" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="hindi" data-syllabus-items="2,3">
+      <span class="lang-tag lang-hi">हिन्दी &bull; प्रश्न 11 (एकल-विकल्प बहुविकल्पीय)</span>
+      <p><strong>प्र.11.</strong> \((1 + x + x^2)(1 - x)^7\) के प्रसार में \(x^5\) का गुणांक है:</p>
+      <ul class="options-list">
+        <li>(A) \(-21\)</li>
+        <li>(B) \(21\)</li>
+        <li>(C) \(-49\)</li>
+        <li>(D) \(49\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: (A) \(-21\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>हल:</strong> \((1 + x + x^2)(1 - x)^7\) में \(x^5\) वाला पद \((1 - x)^7\) में \(x^5\), \(x^4\) और \(x^3\) के गुणांकों को क्रमशः \(1\), \(x\) और \(x^2\) से गुणा करने पर प्राप्त होता है। चूँकि \((1 - x)^7\) का व्यापक पद \((-1)^r \binom{7}{r} x^r\) है, इसलिए अभीष्ट गुणांक है:
+        \[
+          (-1)^5\binom{7}{5} + (-1)^4\binom{7}{4} + (-1)^3\binom{7}{3} = -21 + 35 - 35 = -21
+        \]
+      </div>
+    </article>
+
+    <!-- Q12 -->
+    <article class="card question" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="lang-tag lang-en">English &bull; Question 12 (Numerical Answer)</span>
+      <p><strong>Q12.</strong> Find the value of the numerically greatest term in the expansion of \((2 + 3x)^9\) when \(x = \frac{1}{3}\).</p>
+      <div class="answer-block" data-tutorial-part="answer">Answer: \(5376\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> With \(a = 2\), \(b = 3x = 1\), and \(n = 9\), we have \(\left|\frac{b}{a}\right| = \frac{1}{2}\). Compute \(m = \frac{(9 + 1) \cdot \frac{1}{2}}{1 + \frac{1}{2}} = \frac{5}{3/2} = \frac{10}{3} \approx 3.33\). Since \(m\) is not an integer, \(r = \lfloor 3.33 \rfloor = 3\). Thus \(T_4\) is the numerically greatest term, with value \(T_4 = \binom{9}{3} 2^6 (1)^3 = 84 \times 64 = 5376\).
+      </div>
+    </article>
+
+    <article class="card question" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="hindi" data-syllabus-items="3">
+      <span class="lang-tag lang-hi">हिन्दी &bull; प्रश्न 12 (संख्यात्मक उत्तर)</span>
+      <p><strong>प्र.12.</strong> जब \(x = \frac{1}{3}\) हो, तो \((2 + 3x)^9\) के प्रसार में संख्यात्मक रूप से महत्तम पद का मान ज्ञात कीजिए।</p>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: \(5376\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>हल:</strong> \(a = 2\), \(b = 3x = 1\) और \(n = 9\) के साथ, \(\left|\frac{b}{a}\right| = \frac{1}{2}\) है। \(m = \frac{(9 + 1) \cdot \frac{1}{2}}{1 + \frac{1}{2}} = \frac{5}{3/2} = \frac{10}{3} \approx 3.33\)। चूँकि \(m\) पूर्णांक नहीं है, इसलिए \(r = \lfloor 3.33 \rfloor = 3\)। अतः \(T_4\) संख्यात्मक रूप से महत्तम पद है, जिसका मान \(T_4 = \binom{9}{3} 2^6 (1)^3 = 84 \times 64 = 5376\) है।
+      </div>
+    </article>
+
+    <!-- Q13 -->
+    <article class="card question" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-tag lang-en">English &bull; Question 13 (Single-Correct MCQ)</span>
+      <p><strong>Q13.</strong> If the 2nd, 3rd, and 4th terms in the expansion of \((x + a)^n\) (where \(x \neq 0, a \neq 0\)) are \(240\), \(720\), and \(1080\) respectively, then the value of \(n\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(4\)</li>
+        <li>(B) \(5\)</li>
+        <li>(C) \(6\)</li>
+        <li>(D) \(7\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (B) \(5\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Taking ratios of consecutive terms:
+        \[
+          \frac{T_3}{T_2} = \frac{\binom{n}{2} x^{n-2} a^2}{\binom{n}{1} x^{n-1} a} = \frac{n - 1}{2} \cdot \frac{a}{x} = \frac{720}{240} = 3 \implies \frac{a}{x} = \frac{6}{n - 1}
+        \]
+        \[
+          \frac{T_4}{T_3} = \frac{\binom{n}{3} x^{n-3} a^3}{\binom{n}{2} x^{n-2} a^2} = \frac{n - 2}{3} \cdot \frac{a}{x} = \frac{1080}{720} = \frac{3}{2}
+        \]
+        Substituting \(\frac{a}{x} = \frac{6}{n - 1}\) into the second equation gives \(\frac{n - 2}{3} \cdot \frac{6}{n - 1} = \frac{3}{2} \implies \frac{2(n - 2)}{n - 1} = \frac{3}{2} \implies 4n - 8 = 3n - 3 \implies n = 5\).
+      </div>
+    </article>
+
+    <article class="card question" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="hindi" data-syllabus-items="2">
+      <span class="lang-tag lang-hi">हिन्दी &bull; प्रश्न 13 (एकल-विकल्प बहुविकल्पीय)</span>
+      <p><strong>प्र.13.</strong> यदि \((x + a)^n\) (जहाँ \(x \neq 0, a \neq 0\)) के प्रसार में 2रा, 3रा और 4वाँ पद क्रमशः \(240\), \(720\) और \(1080\) हैं, तो \(n\) का मान है:</p>
+      <ul class="options-list">
+        <li>(A) \(4\)</li>
+        <li>(B) \(5\)</li>
+        <li>(C) \(6\)</li>
+        <li>(D) \(7\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: (B) \(5\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>हल:</strong> क्रमागत पदों का अनुपात लेने पर:
+        \[
+          \frac{T_3}{T_2} = \frac{\binom{n}{2} x^{n-2} a^2}{\binom{n}{1} x^{n-1} a} = \frac{n - 1}{2} \cdot \frac{a}{x} = \frac{720}{240} = 3 \implies \frac{a}{x} = \frac{6}{n - 1}
+        \]
+        \[
+          \frac{T_4}{T_3} = \frac{\binom{n}{3} x^{n-3} a^3}{\binom{n}{2} x^{n-2} a^2} = \frac{n - 2}{3} \cdot \frac{a}{x} = \frac{1080}{720} = \frac{3}{2}
+        \]
+        दूसरे समीकरण में \(\frac{a}{x} = \frac{6}{n - 1}\) रखने पर \(\frac{n - 2}{3} \cdot \frac{6}{n - 1} = \frac{3}{2} \implies \frac{2(n - 2)}{n - 1} = \frac{3}{2} \implies 4n - 8 = 3n - 3 \implies n = 5\)।
+      </div>
+    </article>
+
+    <!-- Q14 -->
+    <article class="card question" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="2,3">
+      <span class="lang-tag lang-en">English &bull; Question 14 (Numerical Answer)</span>
+      <p><strong>Q14.</strong> Find the sum of all rational terms in the expansion of \(\left(\sqrt{2} + 3^{1/3}\right)^6\).</p>
+      <div class="answer-block" data-tutorial-part="answer">Answer: \(17\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> The general term is \(T_{r+1} = \binom{6}{r} 2^{(6-r)/2} 3^{r/3}\) for \(0 \le r \le 6\). For \(T_{r+1}\) to be rational, \(6 - r\) must be divisible by \(2\) (so \(r\) is even) and \(r\) must be divisible by \(3\). In \(\{0, 1, 2, 3, 4, 5, 6\}\), the only values satisfying both conditions are \(r = 0\) and \(r = 6\). Thus:
+        \[
+          T_1 + T_7 = \binom{6}{0}2^3 3^0 + \binom{6}{6}2^0 3^2 = 8 + 9 = 17
+        \]
+      </div>
+    </article>
+
+    <article class="card question" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="hindi" data-syllabus-items="2,3">
+      <span class="lang-tag lang-hi">हिन्दी &bull; प्रश्न 14 (संख्यात्मक उत्तर)</span>
+      <p><strong>प्र.14.</strong> \(\left(\sqrt{2} + 3^{1/3}\right)^6\) के प्रसार में सभी परिमेय पदों का योग ज्ञात कीजिए।</p>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: \(17\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>हल:</strong> \(0 \le r \le 6\) के लिए व्यापक पद \(T_{r+1} = \binom{6}{r} 2^{(6-r)/2} 3^{r/3}\) है। \(T_{r+1}\) के परिमेय होने के लिए \(6 - r\) को \(2\) से विभाज्य होना चाहिए (अर्थात् \(r\) सम हो) और \(r\) को \(3\) से विभाज्य होना चाहिए। \(\{0, 1, 2, 3, 4, 5, 6\}\) में दोनों शर्तों को संतुष्ट करने वाले केवल \(r = 0\) और \(r = 6\) हैं। अतः:
+        \[
+          T_1 + T_7 = \binom{6}{0}2^3 3^0 + \binom{6}{6}2^0 3^2 = 8 + 9 = 17
+        \]
+      </div>
+    </article>
+
+    <!-- Q15 -->
+    <article class="card question" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="1,3">
+      <span class="lang-tag lang-en">English &bull; Question 15 (Single-Correct MCQ)</span>
+      <p><strong>Q15.</strong> For a positive integer \(n\), let \((7 + 4\sqrt{3})^n = I + f\), where \(I\) is a positive integer and \(0 &lt; f &lt; 1\). The value of \((I + f)(1 - f)\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(0\)</li>
+        <li>(B) \(1\)</li>
+        <li>(C) \(2\)</li>
+        <li>(D) \(7^n\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (B) \(1\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(f' = (7 - 4\sqrt{3})^n\). Since \(4\sqrt{3} = \sqrt{48} \approx 6.928\), we have \(0 &lt; 7 - 4\sqrt{3} &lt; 1\), so \(0 &lt; f' &lt; 1\). Adding gives:
+        \[
+          I + f + f' = (7 + 4\sqrt{3})^n + (7 - 4\sqrt{3})^n = 2\left[\binom{n}{0}7^n + \binom{n}{2}7^{n-2}(48) + \dots\right]
+        \]
+        which is an even integer. Since \(I\) is an integer, \(f + f'\) must be an integer. Because \(0 &lt; f + f' &lt; 2\), we obtain \(f + f' = 1\), so \(1 - f = f'\). Therefore:
+        \[
+          (I + f)(1 - f) = (7 + 4\sqrt{3})^n (7 - 4\sqrt{3})^n = (49 - 48)^n = 1^n = 1
+        \]
+      </div>
+    </article>
+
+    <article class="card question" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="hindi" data-syllabus-items="1,3">
+      <span class="lang-tag lang-hi">हिन्दी &bull; प्रश्न 15 (एकल-विकल्प बहुविकल्पीय)</span>
+      <p><strong>प्र.15.</strong> किसी धनात्मक पूर्णांक \(n\) के लिए, माना \((7 + 4\sqrt{3})^n = I + f\), जहाँ \(I\) एक धनात्मक पूर्णांक है और \(0 &lt; f &lt; 1\)। तब \((I + f)(1 - f)\) का मान है:</p>
+      <ul class="options-list">
+        <li>(A) \(0\)</li>
+        <li>(B) \(1\)</li>
+        <li>(C) \(2\)</li>
+        <li>(D) \(7^n\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: (B) \(1\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>हल:</strong> माना \(f' = (7 - 4\sqrt{3})^n\)। चूँकि \(4\sqrt{3} = \sqrt{48} \approx 6.928\), इसलिए \(0 &lt; 7 - 4\sqrt{3} &lt; 1\), अतः \(0 &lt; f' &lt; 1\)। दोनों को जोड़ने पर:
+        \[
+          I + f + f' = (7 + 4\sqrt{3})^n + (7 - 4\sqrt{3})^n = 2\left[\binom{n}{0}7^n + \binom{n}{2}7^{n-2}(48) + \dots\right]
+        \]
+        जो कि एक सम पूर्णांक है। चूँकि \(I\) एक पूर्णांक है, इसलिए \(f + f'\) भी एक पूर्णांक होना चाहिए। चूँकि \(0 &lt; f + f' &lt; 2\), अतः \(f + f' = 1\), जिससे \(1 - f = f'\) प्राप्त होता है। इसलिए:
+        \[
+          (I + f)(1 - f) = (7 + 4\sqrt{3})^n (7 - 4\sqrt{3})^n = (49 - 48)^n = 1^n = 1
+        \]
+      </div>
+    </article>
+
+    <!-- Q16 -->
+    <article class="card question" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="english" data-syllabus-items="1,3">
+      <span class="lang-tag lang-en">English &bull; Question 16 (Numerical Answer)</span>
+      <p><strong>Q16.</strong> Find the exact integer value of \(9 \sum_{r=0}^{8} \frac{\binom{8}{r}}{r + 1}\).</p>
+      <div class="answer-block" data-tutorial-part="answer">Answer: \(511\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Using the identity \(\frac{\binom{n}{r}}{r + 1} = \frac{1}{n + 1}\binom{n + 1}{r + 1}\) with \(n = 8\), we get \(\frac{\binom{8}{r}}{r + 1} = \frac{1}{9}\binom{9}{r + 1}\). Multiplying by \(9\) and summing from \(r = 0\) to \(8\):
+        \[
+          9 \sum_{r=0}^{8} \frac{\binom{8}{r}}{r + 1} = \sum_{r=0}^{8} \binom{9}{r + 1} = \sum_{k=1}^{9} \binom{9}{k} = 2^9 - \binom{9}{0} = 512 - 1 = 511
+        \]
+      </div>
+    </article>
+
+    <article class="card question" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="hindi" data-syllabus-items="1,3">
+      <span class="lang-tag lang-hi">हिन्दी &bull; प्रश्न 16 (संख्यात्मक उत्तर)</span>
+      <p><strong>प्र.16.</strong> \(9 \sum_{r=0}^{8} \frac{\binom{8}{r}}{r + 1}\) का सटीक पूर्णांक मान ज्ञात कीजिए।</p>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: \(511\)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>हल:</strong> \(n = 8\) के साथ सर्वसमिका \(\frac{\binom{n}{r}}{r + 1} = \frac{1}{n + 1}\binom{n + 1}{r + 1}\) का उपयोग करने पर \(\frac{\binom{8}{r}}{r + 1} = \frac{1}{9}\binom{9}{r + 1}\) प्राप्त होता है। \(9\) से गुणा करके \(r = 0\) से \(8\) तक योग करने पर:
+        \[
+          9 \sum_{r=0}^{8} \frac{\binom{8}{r}}{r + 1} = \sum_{r=0}^{8} \binom{9}{r + 1} = \sum_{k=1}^{9} \binom{9}{k} = 2^9 - \binom{9}{0} = 512 - 1 = 511
+        \]
+      </div>
+    </article>
+  </section>
+
+  <!-- SECTION 3: COMMON PITFALLS & REVISION RECAP -->
+  <section aria-label="Common Pitfalls and Revision Recap">
+    <h2>3. Common Pitfalls &amp; Revision Recap &bull; सामान्य त्रुटियाँ और पुनरावृत्ति सारांश</h2>
+
+    <div class="card">
+      <span class="lang-tag lang-en">English</span>
+      <h3>Common Pitfalls to Avoid</h3>
+      <ul>
+        <li><strong>Index-shift error in \(T_{r+1}\):</strong> The \(k\)-th term is \(T_k\), which corresponds to \(r = k - 1\), <em>not</em> \(r = k\). Always write \(T_{r+1}\) first and match \(r + 1 = k\).</li>
+        <li><strong>Sign error in \((a - b)^n\):</strong> Do not drop the \((-1)^r\) factor when computing the coefficient of \(x^m\) in expressions like \((x^2 - \frac{2}{x})^8\).</li>
+        <li><strong>Confusing "term" with "coefficient":</strong> The middle term includes the variable powers (e.g., \(x^5 y^5\)), whereas the middle coefficient omits the variables.</li>
+        <li><strong>Negative remainder in divisibility:</strong> Writing \((10 - 1)^{101} = 10k - 1\) gives \(-1\), which must be converted to a positive remainder \(5 - 1 = 4\) (when dividing by \(5\)) or \(10 - 1 = 9\) (when dividing by \(10\)).</li>
+      </ul>
+
+      <h3>Quick Formula Recap</h3>
+      <ul>
+        <li>\((a + b)^n = \sum_{r=0}^n \binom{n}{r} a^{n-r} b^r\) (\(n + 1\) terms).</li>
+        <li>General term: \(T_{r+1} = \binom{n}{r} a^{n-r} b^r\).</li>
+        <li>\(p\)-th term from the end = \((n - p + 2)\)-th term from the beginning.</li>
+        <li>Middle term(s): \(T_{\frac{n}{2}+1}\) if \(n\) is even; \(T_{\frac{n+1}{2}}\) and \(T_{\frac{n+3}{2}}\) if \(n\) is odd.</li>
+        <li>Sum of all coefficients of \(P(x)\) is \(P(1)\); even-power sum is \(\frac{P(1)+P(-1)}{2}\); odd-power sum is \(\frac{P(1)-P(-1)}{2}\).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="lang-tag lang-hi">हिन्दी</span>
+      <h3>बचने योग्य सामान्य त्रुटियाँ</h3>
+      <ul>
+        <li><strong>\(T_{r+1}\) में सूचकांक-विस्थापन की त्रुटि:</strong> \(k\)-वाँ पद \(T_k\) होता है, जो \(r = k - 1\) के संगत है, \(r = k\) के नहीं। हमेशा पहले \(T_{r+1}\) लिखें और \(r + 1 = k\) से मिलान करें।</li>
+        <li><strong>\((a - b)^n\) में चिह्न की त्रुटि:</strong> \((x^2 - \frac{2}{x})^8\) जैसे व्यंजकों में \(x^m\) का गुणांक निकालते समय \((-1)^r\) गुणनखंड न भूलें।</li>
+        <li><strong>"पद" और "गुणांक" में भ्रम:</strong> मध्य पद में चर की घातें (जैसे \(x^5 y^5\)) शामिल होती हैं, जबकि मध्य गुणांक में केवल संख्यात्मक भाग होता है।</li>
+        <li><strong>भाज्यता में ऋणात्मक शेषफल:</strong> \((10 - 1)^{101} = 10k - 1\) से \(-1\) मिलता है, जिसे धनात्मक शेषफल \(5 - 1 = 4\) (जब \(5\) से भाग दें) या \(10 - 1 = 9\) (जब \(10\) से भाग दें) में बदलना आवश्यक है।</li>
+      </ul>
+
+      <h3>त्वरित सूत्र सारांश</h3>
+      <ul>
+        <li>\((a + b)^n = \sum_{r=0}^n \binom{n}{r} a^{n-r} b^r\) (\(n + 1\) पद)।</li>
+        <li>व्यापक पद: \(T_{r+1} = \binom{n}{r} a^{n-r} b^r\)।</li>
+        <li>अंत से \(p\)-वाँ पद = प्रारंभ से \((n - p + 2)\)-वाँ पद।</li>
+        <li>मध्य पद: यदि \(n\) सम है तो \(T_{\frac{n}{2}+1}\); यदि \(n\) विषम है तो \(T_{\frac{n+1}{2}}\) और \(T_{\frac{n+3}{2}}\)।</li>
+        <li>\(P(x)\) के सभी गुणांकों का योग \(P(1)\); सम-घात गुणांकों का योग \(\frac{P(1)+P(-1)}{2}\); विषम-घात गुणांकों का योग \(\frac{P(1)-P(-1)}{2}\)।</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SECTION 4: COVERAGE CHECKLIST -->
+  <section aria-label="Syllabus Coverage Checklist">
+    <h2>4. Syllabus Coverage Checklist &bull; पाठ्यक्रम कवरेज जाँच सूची</h2>
+
+    <div class="card">
+      <span class="lang-tag lang-en">English</span>
+      <table>
+        <thead>
+          <tr>
+            <th>Syllabus Concept</th>
+            <th>Teaching Section(s)</th>
+            <th>Worked Example(s)</th>
+            <th>Practice Question(s)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1. Expansion for a positive integral index (formula, Pascal's triangle, term count, coefficient sums)</td>
+            <td>Section 1.1</td>
+            <td>Worked Example 1</td>
+            <td>Q1, Q2, Q5, Q6, Q10, Q15, Q16</td>
+          </tr>
+          <tr>
+            <td>2a. General term \(T_{r+1}\), coefficient of \(x^k\), term independent of \(x\), term from the end</td>
+            <td>Section 1.2</td>
+            <td>Worked Examples 2, 4</td>
+            <td>Q3, Q4, Q6, Q7, Q11, Q13, Q14</td>
+          </tr>
+          <tr>
+            <td>2b. Middle term(s) for even and odd \(n\), greatest binomial coefficient</td>
+            <td>Section 1.2</td>
+            <td>Worked Example 3</td>
+            <td>Q5</td>
+          </tr>
+          <tr>
+            <td>3. Simple applications (divisibility/remainders, last digits, numerically greatest term, integral/fractional part, binomial series)</td>
+            <td>Section 1.3</td>
+            <td>Worked Examples 5, 6, 7</td>
+            <td>Q8, Q9, Q10, Q11, Q12, Q14, Q15, Q16</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <span class="lang-tag lang-hi">हिन्दी</span>
+      <table>
+        <thead>
+          <tr>
+            <th>पाठ्यक्रम अवधारणा</th>
+            <th>शिक्षण अनुभाग</th>
+            <th>हल किए गए उदाहरण</th>
+            <th>अभ्यास प्रश्न</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1. धनात्मक पूर्णांक घातांक के लिए प्रसार (सूत्र, पास्कल त्रिभुज, पदों की संख्या, गुणांकों का योग)</td>
+            <td>अनुभाग 1.1</td>
+            <td>उदाहरण 1</td>
+            <td>प्र.1, प्र.2, प्र.5, प्र.6, प्र.10, प्र.15, प्र.16</td>
+          </tr>
+          <tr>
+            <td>2a. व्यापक पद \(T_{r+1}\), \(x^k\) का गुणांक, \(x\) से स्वतंत्र पद, अंत से पद</td>
+            <td>अनुभाग 1.2</td>
+            <td>उदाहरण 2, 4</td>
+            <td>प्र.3, प्र.4, प्र.6, प्र.7, प्र.11, प्र.13, प्र.14</td>
+          </tr>
+          <tr>
+            <td>2b. सम और विषम \(n\) के लिए मध्य पद, महत्तम द्विपद गुणांक</td>
+            <td>अनुभाग 1.2</td>
+            <td>उदाहरण 3</td>
+            <td>प्र.5</td>
+          </tr>
+          <tr>
+            <td>3. सरल अनुप्रयोग (भाज्यता/शेषफल, अंतिम अंक, संख्यात्मक रूप से महत्तम पद, पूर्णांक/भिन्नात्मक भाग, द्विपद श्रेणियाँ)</td>
+            <td>अनुभाग 1.3</td>
+            <td>उदाहरण 5, 6, 7</td>
+            <td>प्र.8, प्र.9, प्र.10, प्र.11, प्र.12, प्र.14, प्र.15, प्र.16</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

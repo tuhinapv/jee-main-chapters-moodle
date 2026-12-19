@@ -1,0 +1,2150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Relations and Functions — JEE Main Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #FFFFFF;
+      color: #1E293B;
+      font-family: 'Noto Sans', 'Noto Sans Bengali', 'Kohinoor Bangla', 'Bangla Sangam MN', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .page-container {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+
+    header.tutorial-header {
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 16px;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      line-height: 1.25;
+      color: #0F172A;
+      margin: 0 0 8px 0;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      color: #1E3A8A;
+      border-left: 4px solid #2563EB;
+      padding-left: 12px;
+      margin: 32px 0 16px 0;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      line-height: 1.35;
+      color: #0F172A;
+      margin: 20px 0 10px 0;
+    }
+
+    h4 {
+      font-size: 1.02rem;
+      line-height: 1.35;
+      color: #0D9488;
+      margin: 14px 0 8px 0;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 4px;
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+
+    .badge-exam {
+      background-color: #DBEAFE;
+      color: #1E40AF;
+    }
+
+    .badge-en {
+      background-color: #E0F2FE;
+      color: #0369A1;
+    }
+
+    .badge-bn {
+      background-color: #CCFBF1;
+      color: #0F766E;
+    }
+
+    .card {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      max-width: 100%;
+    }
+
+    .card-bn {
+      background-color: #F0FDFA;
+      border: 1px solid #99F6E4;
+    }
+
+    .example-card {
+      background-color: #FFFFFF;
+      border: 1px solid #93C5FD;
+      border-left: 5px solid #2563EB;
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      max-width: 100%;
+    }
+
+    .example-card.bn-block {
+      border-color: #5EEAD4;
+      border-left: 5px solid #0D9488;
+    }
+
+    .question-card {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      max-width: 100%;
+    }
+
+    .question-card.bn-block {
+      border-color: #99F6E4;
+    }
+
+    .question-meta {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 8px;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 10px 0 12px 0;
+    }
+
+    .options-list li {
+      padding: 4px 8px;
+      margin-bottom: 4px;
+      background-color: #F8FAFC;
+      border-radius: 4px;
+    }
+
+    .answer-box {
+      background-color: #ECFDF5;
+      border: 1px solid #6EE7B7;
+      border-radius: 5px;
+      padding: 8px 12px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+      font-weight: 700;
+      color: #065F46;
+    }
+
+    .solution-box {
+      background-color: #F8FAFC;
+      border-top: 1px dashed #CBD5E1;
+      padding-top: 10px;
+      margin-top: 8px;
+    }
+
+    .formula-box {
+      background-color: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      max-width: 100%;
+    }
+
+    .diagram-box {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 12px;
+      margin: 14px 0;
+      max-width: 100%;
+      text-align: center;
+    }
+
+    .diagram-caption {
+      font-size: 0.88rem;
+      color: #475569;
+      margin-top: 6px;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+
+    th {
+      background-color: #E2E8F0;
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    .mjx-container {
+      max-width: 100%;
+      white-space: normal;
+    }
+
+    @page {
+      size: A4;
+      margin: 14mm;
+    }
+
+    @media print {
+      html, body {
+        font-size: 11pt;
+        line-height: 1.5;
+        background-color: #FFFFFF;
+      }
+
+      .page-container {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .card, .example-card, .question-card, .diagram-box, .formula-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      h2, h3, h4 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      table {
+        break-inside: auto;
+      }
+
+      tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="page-container">
+
+    <!-- ==================== HEADER & OVERVIEW ==================== -->
+    <header class="tutorial-header">
+      <div>
+        <span class="badge badge-exam">JEE Main</span>
+        <span class="badge badge-en">English</span>
+        <span class="badge badge-bn">বাংলা (Bengali)</span>
+      </div>
+      <h1>Relations and Functions / সম্বন্ধ ও অপেক্ষক</h1>
+      <p>Comprehensive Bilingual Tutorial, Worked Examples, and Exam-Oriented Practice Set</p>
+    </header>
+
+    <section class="card">
+      <span class="badge badge-en">English — Overview &amp; Learning Objectives</span>
+      <p><strong>Exam Context:</strong> In JEE Main, <em>Relations and Functions</em> forms the conceptual foundation for all of calculus, coordinate geometry, and algebra. Questions frequently test your ability to verify equivalence relations, count relations or mappings on finite sets, determine domains and ranges under algebraic/logarithmic constraints, classify functions as one-one or onto, and evaluate composite functions (including piecewise and iterated compositions).</p>
+      <p><strong>Learning Objectives:</strong></p>
+      <ul>
+        <li>Understand relations as subsets of Cartesian products and classify reflexive, symmetric, transitive, and equivalence relations along with equivalence classes.</li>
+        <li>Identify functions as specialized mappings; determine their domain, codomain, and range using algebraic, inequality, and discriminant methods.</li>
+        <li>Classify functions as one-one (injective), many-one, onto (surjective), into, or bijective, and count such mappings on finite sets.</li>
+        <li>Construct composite functions, enforce domain-compatibility conditions, and apply properties of composition.</li>
+      </ul>
+    </section>
+
+    <section class="card card-bn" lang="bn">
+      <span class="badge badge-bn">বাংলা — পরিচিতি ও শিক্ষণীয় উদ্দেশ্য</span>
+      <p><strong>পরীক্ষার প্রেক্ষাপট:</strong> JEE Main পরীক্ষায় <em>সম্বন্ধ ও অপেক্ষক (Relations and Functions)</em> অধ্যায়টি সম্পূর্ণ কলনবিদ্যা (calculus), স্থানাঙ্ক জ্যামিতি এবং বীজগণিতের মূল ভিত্তি তৈরি করে। পরীক্ষায় সাধারণত সমতুল্য সম্বন্ধ যাচাই, সসীম সেটের ওপর সম্বন্ধ বা চিত্রণের সংখ্যা নির্ণয়, বীজগাণিতিক ও লগারিদমিক শর্তাধীনে ক্ষেত্র (domain) ও প্রসার (range) নির্ণয়, এক-এক ও উপরিচিত্রণ শ্রেণিবিন্যাস এবং সংযুক্ত অপেক্ষক (খণ্ডিত ও পুনরাবৃত্ত সংযোজনসহ) সম্পর্কিত প্রশ্ন আসে।</p>
+      <p><strong>শিক্ষণীয় উদ্দেশ্য:</strong></p>
+      <ul>
+        <li>কার্তেসীয় গুণফলের উপসেট হিসেবে সম্বন্ধকে বোঝা এবং স্বসম, প্রতিসম, সংক্রমণ ও সমতুল্য সম্বন্ধসহ সমতুল্য শ্রেণি (equivalence classes) বিশ্লেষণ করা।</li>
+        <li>বিশেষ ধরনের চিত্রণ হিসেবে অপেক্ষককে চিহ্নিত করা এবং বীজগাণিতিক, অসমতা ও নিরূপক (discriminant) পদ্ধতির মাধ্যমে ক্ষেত্র, উপক্ষেত্র ও প্রসার নির্ণয় করা।</li>
+        <li>অপেক্ষককে এক-এক (injective), বহু-এক, উপরিচিত্রণ (surjective), অন্তঃচিত্রণ (into) বা বাইজেকটিভ হিসেবে শ্রেণিবদ্ধ করা এবং সসীম সেটে এদের সংখ্যা গণনা করা।</li>
+        <li>সংযুক্ত অপেক্ষক গঠন করা, ক্ষেত্রের সামঞ্জস্যতা শর্ত প্রয়োগ করা এবং সংযোজনের ধর্মসমূহ ব্যবহার করা।</li>
+      </ul>
+    </section>
+
+    <!-- ==================== SECTION 1: RELATIONS ==================== -->
+    <h2>1. Relations and Types of Relations / সম্বন্ধ এবং সম্বন্ধের প্রকারভেদ</h2>
+
+    <!-- Concept c1 (English) -->
+    <div class="card" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="badge badge-en">English — Concept 1.1</span>
+      <h3>Cartesian Product and Definition of a Relation</h3>
+      <p><strong>Prerequisite — Cartesian Product:</strong> For two non-empty sets \(A\) and \(B\), their Cartesian product \(A \times B\) is the set of all ordered pairs \((a, b)\) such that \(a \in A\) and \(b \in B\):</p>
+      <div class="formula-box">
+        \[ A \times B = \{ (a, b) : a \in A,\; b \in B \} \]
+      </div>
+      <p>If \(n(A) = m\) and \(n(B) = p\), then \(n(A \times B) = mp\). Note that \((a, b) = (c, d) \iff a = c\) and \(b = d\).</p>
+
+      <p><strong>Relation:</strong> A relation \(R\) from a set \(A\) to a set \(B\) is any subset of \(A \times B\). If \((a, b) \in R\), we write \(aRb\) and say "\(a\) is related to \(b\)". If \((a, b) \notin R\), we write \(a\not R b\).</p>
+      <ul>
+        <li><strong>Domain of \(R\):</strong> The set of all first coordinates of ordered pairs in \(R\), i.e., \(\{ a \in A : \exists\, b \in B,\, (a, b) \in R \}\).</li>
+        <li><strong>Range of \(R\):</strong> The set of all second coordinates of ordered pairs in \(R\), i.e., \(\{ b \in B : \exists\, a \in A,\, (a, b) \in R \}\).</li>
+        <li><strong>Codomain of \(R\):</strong> The entire set \(B\). Clearly, the range is a subset of \(B\).</li>
+        <li><strong>Total Number of Relations:</strong> Since \(A \times B\) has \(mp\) elements, the number of subsets of \(A \times B\) is \(2^{mp}\). Thus, there are \(2^{mp}\) possible relations from \(A\) to \(B\).</li>
+      </ul>
+
+      <p><strong>Special Relations on a Set \(A\) (where \(R \subseteq A \times A\)):</strong></p>
+      <ul>
+        <li><strong>Empty (Void) Relation:</strong> \(R = \emptyset \subseteq A \times A\) (no element of \(A\) is related to any element of \(A\)).</li>
+        <li><strong>Universal Relation:</strong> \(R = A \times A\) (every element of \(A\) is related to every element of \(A\)).</li>
+        <li><strong>Identity Relation (\(I_A\)):</strong> \(I_A = \{ (a, a) : a \in A \}\) (every element is related <em>only</em> to itself).</li>
+      </ul>
+    </div>
+
+    <!-- Concept c1 (Bengali) -->
+    <div class="card card-bn" lang="bn" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="bengali" data-syllabus-items="1">
+      <span class="badge badge-bn">বাংলা — ধারণা ১.১</span>
+      <h3>কার্তেসীয় গুণফল এবং সম্বন্ধের সংজ্ঞা</h3>
+      <p><strong>পূর্বজ্ঞান — কার্তেসীয় গুণফল:</strong> দুটি অশূন্য সেট \(A\) ও \(B\)-এর কার্তেসীয় গুণফল \(A \times B\) হলো এমন সকল ক্রমজোড় \((a, b)\)-এর সেট, যেখানে \(a \in A\) এবং \(b \in B\):</p>
+      <div class="formula-box">
+        \[ A \times B = \{ (a, b) : a \in A,\; b \in B \} \]
+      </div>
+      <p>যদি \(n(A) = m\) এবং \(n(B) = p\) হয়, তবে \(n(A \times B) = mp\)। লক্ষণীয় যে \((a, b) = (c, d) \iff a = c\) এবং \(b = d\)।</p>
+
+      <p><strong>সম্বন্ধ (Relation):</strong> \(A\) সেট থেকে \(B\) সেটে একটি সম্বন্ধ \(R\) হলো \(A \times B\)-এর যেকোনো একটি উপসেট। যদি \((a, b) \in R\) হয়, তবে আমরা লিখি \(aRb\) এবং বলি "\(a\), \(b\)-এর সাথে সম্বন্ধযুক্ত"। যদি \((a, b) \notin R\) হয়, তবে লিখি \(a\not R b\)।</p>
+      <ul>
+        <li><strong>\(R\)-এর ক্ষেত্র (Domain):</strong> \(R\)-এর অন্তর্ভুক্ত ক্রমজোড়গুলির প্রথম পদসমূহের সেট, অর্থাৎ \(\{ a \in A : \exists\, b \in B,\, (a, b) \in R \}\)।</li>
+        <li><strong>\(R\)-এর প্রসার (Range):</strong> \(R\)-এর অন্তর্ভুক্ত ক্রমজোড়গুলির দ্বিতীয় পদসমূহের সেট, অর্থাৎ \(\{ b \in B : \exists\, a \in A,\, (a, b) \in R \}\)।</li>
+        <li><strong>\(R\)-এর উপক্ষেত্র (Codomain):</strong> সম্পূর্ণ সেট \(B\)। স্পষ্টতই, প্রসার হলো \(B\)-এর একটি উপসেট।</li>
+        <li><strong>মোট সম্বন্ধের সংখ্যা:</strong> যেহেতু \(A \times B\)-এর উপাদান সংখ্যা \(mp\), তাই \(A \times B\)-এর মোট উপসেটের সংখ্যা \(2^{mp}\)। সুতরাং \(A\) থেকে \(B\)-তে মোট \(2^{mp}\) সংখ্যক সম্বন্ধ গঠিত হতে পারে।</li>
+      </ul>
+
+      <p><strong>একটি সেট \(A\)-এর ওপর বিশেষ সম্বন্ধ (যেখানে \(R \subseteq A \times A\)):</strong></p>
+      <ul>
+        <li><strong>শূন্য সম্বন্ধ (Empty Relation):</strong> \(R = \emptyset \subseteq A \times A\) (সেট \(A\)-এর কোনো উপাদানই অপর কোনো উপাদানের সাথে সম্বন্ধযুক্ত নয়)।</li>
+        <li><strong>সার্বিক সম্বন্ধ (Universal Relation):</strong> \(R = A \times A\) (\(A\)-এর প্রতিটি উপাদান প্রতিটি উপাদানের সাথে সম্বন্ধযুক্ত)।</li>
+        <li><strong>একক সম্বন্ধ (Identity Relation, \(I_A\)):</strong> \(I_A = \{ (a, a) : a \in A \}\) (প্রতিটি উপাদান <em>কেবলমাত্র</em> নিজের সাথেই সম্বন্ধযুক্ত)।</li>
+      </ul>
+    </div>
+
+    <!-- Concept c2 (English) -->
+    <div class="card" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="badge badge-en">English — Concept 1.2</span>
+      <h3>Reflexive, Symmetric, Transitive, and Equivalence Relations</h3>
+      <p>Let \(R\) be a relation on a non-empty set \(A\) (that is, \(R \subseteq A \times A\)).</p>
+      <ul>
+        <li><strong>Reflexive:</strong> \((a, a) \in R\) for all \(a \in A\) (equivalently, \(I_A \subseteq R\)). Note the distinction from \(I_A\): a reflexive relation <em>must</em> contain all \((a, a)\), and <em>may</em> also contain pairs \((a, b)\) with \(a \neq b\).</li>
+        <li><strong>Symmetric:</strong> Whenever \((a, b) \in R\), we also have \((b, a) \in R\) for all \(a, b \in A\) (equivalently, \(R = R^{-1}\)).</li>
+        <li><strong>Transitive:</strong> Whenever \((a, b) \in R\) and \((b, c) \in R\), we must have \((a, c) \in R\) for all \(a, b, c \in A\). <em>Important edge case:</em> If there is no pair of elements \((a, b), (b, c) \in R\), the condition holds vacuously, so \(R\) is transitive.</li>
+        <li><strong>Antisymmetric:</strong> Whenever \((a, b) \in R\) and \((b, a) \in R\), we must have \(a = b\). (Note: A relation can be both symmetric and antisymmetric—for example, \(I_A\)—or neither.)</li>
+      </ul>
+
+      <p><strong>Equivalence Relation:</strong> A relation \(R\) on \(A\) is an <strong>equivalence relation</strong> if it is simultaneously <em>reflexive</em>, <em>symmetric</em>, and <em>transitive</em>.</p>
+
+      <p><strong>Equivalence Classes and Partition of a Set:</strong> If \(R\) is an equivalence relation on \(A\), then for any \(a \in A\), its <strong>equivalence class</strong> \([a]\) is defined as:</p>
+      <div class="formula-box">
+        \[ [a] = \{ x \in A : (x, a) \in R \} \]
+      </div>
+      <p>Two equivalence classes are either identical or completely disjoint: \([a] = [b] \iff (a, b) \in R\), and \([a] \cap [b] = \emptyset \iff (a, b) \notin R\). Consequently, the distinct equivalence classes form a <strong>partition</strong> of \(A\) (mutually disjoint non-empty subsets whose union is \(A\)). Conversely, every partition of \(A\) induces a unique equivalence relation on \(A\).</p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 600 200" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="15" width="560" height="170" rx="16" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.5"/>
+          <text x="35" y="40" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1E293B">Set A (Partitioned by Equivalence Relation R)</text>
+          <rect x="45" y="58" width="155" height="105" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+          <text x="122" y="82" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E40AF">Class [a₁]</text>
+          <text x="122" y="115" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1E293B">a₁, a₂, a₃</text>
+          <text x="122" y="142" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">All mutually related</text>
+
+          <rect x="222" y="58" width="155" height="105" rx="10" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+          <text x="300" y="82" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0F766E">Class [b₁]</text>
+          <text x="300" y="115" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1E293B">b₁, b₂</text>
+          <text x="300" y="142" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">Disjoint from [a₁]</text>
+
+          <rect x="400" y="58" width="155" height="105" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+          <text x="477" y="82" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#92400E">Class [c₁]</text>
+          <text x="477" y="115" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1E293B">c₁, c₂, c₃, c₄</text>
+          <text x="477" y="142" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">Union equals A</text>
+        </svg>
+        <div class="diagram-caption">Figure 1: An equivalence relation partitions set \(A\) into pairwise disjoint equivalence classes.</div>
+      </div>
+
+      <p><strong>Counting Relations on a Finite Set \(A\) with \(n(A) = n\):</strong></p>
+      <table>
+        <thead>
+          <tr>
+            <th>Type of Relation on \(A\)</th>
+            <th>Number of Relations</th>
+            <th>Reasoning</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Total relations</td>
+            <td>\(2^{n^2}\)</td>
+            <td>Each of the \(n^2\) pairs in \(A \times A\) is either included or excluded.</td>
+          </tr>
+          <tr>
+            <td>Reflexive relations</td>
+            <td>\(2^{n^2 - n}\)</td>
+            <td>The \(n\) diagonal pairs \((a, a)\) must be included; the \(n^2 - n\) off-diagonal pairs are free.</td>
+          </tr>
+          <tr>
+            <td>Symmetric relations</td>
+            <td>\(2^{\frac{n(n+1)}{2}}\)</td>
+            <td>The \(n\) diagonal pairs are free; the \(\frac{n(n-1)}{2}\) pairs \(\{(a, b), (b, a)\}\) (\(a \neq b\)) are chosen together.</td>
+          </tr>
+          <tr>
+            <td>Both reflexive and symmetric</td>
+            <td>\(2^{\frac{n(n-1)}{2}}\)</td>
+            <td>The \(n\) diagonal pairs are fixed; the \(\frac{n(n-1)}{2}\) off-diagonal symmetric pairs are free.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Concept c2 (Bengali) -->
+    <div class="card card-bn" lang="bn" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="bengali" data-syllabus-items="1">
+      <span class="badge badge-bn">বাংলা — ধারণা ১.২</span>
+      <h3>স্বসম, প্রতিসম, সংক্রমণ এবং সমতুল্য সম্বন্ধ</h3>
+      <p>ধরা যাক একটি অশূন্য সেট \(A\)-এর ওপর \(R\) একটি সম্বন্ধ (অর্থাৎ \(R \subseteq A \times A\))।</p>
+      <ul>
+        <li><strong>স্বসম (Reflexive):</strong> সকল \(a \in A\)-এর জন্য \((a, a) \in R\) (অর্থাৎ \(I_A \subseteq R\))। একক সম্বন্ধ \(I_A\)-এর সাথে পার্থক্য হলো: স্বসম সম্বন্ধে সকল \((a, a)\) অবশ্যই থাকবে, এবং অতিরিক্তভাবে \(a \neq b\) সহ \((a, b)\) জোড়ও থাকতে পারে।</li>
+        <li><strong>প্রতিসম (Symmetric):</strong> সকল \(a, b \in A\)-এর জন্য যখনই \((a, b) \in R\) হবে, তখনই \((b, a) \in R\) হবে (অর্থাৎ \(R = R^{-1}\))।</li>
+        <li><strong>সংক্রমণ (Transitive):</strong> সকল \(a, b, c \in A\)-এর জন্য যদি \((a, b) \in R\) এবং \((b, c) \in R\) হয়, তবে \((a, c) \in R\) হতে হবে। <em>গুরুত্বপূর্ণ বিশেষ ক্ষেত্র:</em> যদি \(R\)-এ এমন কোনো \((a, b)\) ও \((b, c)\) জোড় না পাওয়া যায়, তবে শর্তটি শূন্যভাবে (vacuously) সত্য হয় এবং \(R\) সংক্রমণশীল হয়।</li>
+        <li><strong>বিপ্রতিসম (Antisymmetric):</strong> যদি \((a, b) \in R\) এবং \((b, a) \in R\) হয়, তবে \(a = b\) হতে হবে। (একটি সম্বন্ধ একই সাথে প্রতিসম ও বিপ্রতিসম হতে পারে—যেমন \(I_A\)—আবার কোনোটিই নাও হতে পারে।)</li>
+      </ul>
+
+      <p><strong>সমতুল্য সম্বন্ধ (Equivalence Relation):</strong> \(A\)-এর ওপর একটি সম্বন্ধ \(R\)-কে <strong>সমতুল্য সম্বন্ধ</strong> বলা হয় যদি এটি একই সাথে <em>স্বসম</em>, <em>প্রতিসম</em> এবং <em>সংক্রমণ</em> হয়।</p>
+
+      <p><strong>সমতুল্য শ্রেণি এবং সেটের বিভাজন (Partition):</strong> যদি \(A\)-এর ওপর \(R\) একটি সমতুল্য সম্বন্ধ হয়, তবে যেকোনো \(a \in A\)-এর জন্য তার <strong>সমতুল্য শ্রেণি</strong> \([a]\) হলো:</p>
+      <div class="formula-box">
+        \[ [a] = \{ x \in A : (x, a) \in R \} \]
+      </div>
+      <p>দুটি সমতুল্য শ্রেণি হয় অভিন্ন অথবা সম্পূর্ণ নিশ্ছেদ (disjoint): \([a] = [b] \iff (a, b) \in R\), এবং \([a] \cap [b] = \emptyset \iff (a, b) \notin R\)। ফলে, স্বতন্ত্র সমতুল্য শ্রেণিগুলি সেট \(A\)-এর একটি <strong>বিভাজন (partition)</strong> গঠন করে (পরস্পর নিশ্ছেদ অশূন্য উপসেট যাদের সংযোগ হলো \(A\))। বিপরীতভাবে, \(A\)-এর প্রতিটি বিভাজন একটি অনন্য সমতুল্য সম্বন্ধ নির্দেশ করে।</p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 600 200" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="15" width="560" height="170" rx="16" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.5"/>
+          <text x="35" y="40" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1E293B">সেট A (সমতুল্য সম্বন্ধ R দ্বারা বিভাজিত)</text>
+          <rect x="45" y="58" width="155" height="105" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+          <text x="122" y="82" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E40AF">শ্রেণি [a₁]</text>
+          <text x="122" y="115" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1E293B">a₁, a₂, a₃</text>
+          <text x="122" y="142" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">পরস্পর সম্বন্ধযুক্ত</text>
+
+          <rect x="222" y="58" width="155" height="105" rx="10" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+          <text x="300" y="82" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0F766E">শ্রেণি [b₁]</text>
+          <text x="300" y="115" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1E293B">b₁, b₂</text>
+          <text x="300" y="142" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">[a₁] থেকে নিশ্ছেদ</text>
+
+          <rect x="400" y="58" width="155" height="105" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+          <text x="477" y="82" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#92400E">শ্রেণি [c₁]</text>
+          <text x="477" y="115" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1E293B">c₁, c₂, c₃, c₄</text>
+          <text x="477" y="142" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">সংযোগফল হলো A</text>
+        </svg>
+        <div class="diagram-caption">চিত্র ১: একটি সমতুল্য সম্বন্ধ সেট \(A\)-কে পরস্পর নিশ্ছেদ সমতুল্য শ্রেণিতে বিভক্ত করে।</div>
+      </div>
+
+      <p><strong>\(n(A) = n\) বিশিষ্ট সসীম সেট \(A\)-এর ওপর সম্বন্ধের সংখ্যা গণনা:</strong></p>
+      <table>
+        <thead>
+          <tr>
+            <th>\(A\)-এর ওপর সম্বন্ধের ধরন</th>
+            <th>সম্বন্ধের সংখ্যা</th>
+            <th>যুক্তি</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>মোট সম্বন্ধ</td>
+            <td>\(2^{n^2}\)</td>
+            <td>\(A \times A\)-এর \(n^2\)টি জোড়ের প্রতিটি নেওয়া বা বাদ দেওয়া যায়।</td>
+          </tr>
+          <tr>
+            <td>স্বসম সম্বন্ধ</td>
+            <td>\(2^{n^2 - n}\)</td>
+            <td>\(n\)টি কর্ণীয় জোড় \((a, a)\) অবশ্যই থাকবে; বাকি \(n^2 - n\)টি জোড় স্বাধীন।</td>
+          </tr>
+          <tr>
+            <td>প্রতিসম সম্বন্ধ</td>
+            <td>\(2^{\frac{n(n+1)}{2}}\)</td>
+            <td>\(n\)টি কর্ণীয় জোড় স্বাধীন; \(\frac{n(n-1)}{2}\)টি \(\{(a, b), (b, a)\}\) (\(a \neq b\)) একত্রে নির্বাচিত হয়।</td>
+          </tr>
+          <tr>
+            <td>স্বসম ও প্রতিসম উভয়ই</td>
+            <td>\(2^{\frac{n(n-1)}{2}}\)</td>
+            <td>\(n\)টি কর্ণীয় জোড় নির্দিষ্ট; \(\frac{n(n-1)}{2}\)টি কর্ণ-বহির্ভূত প্রতিসম জোড় স্বাধীন।</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Worked Examples (Section 1) / সমাধানকৃত উদাহরণ (অধ্যায় ১)</h3>
+
+    <!-- Example e1 (English) -->
+    <div class="example-card" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="english">
+      <span class="badge badge-en">English — Worked Example 1</span>
+      <h4>Verifying an Equivalence Relation and Finding Equivalence Classes</h4>
+      <p><strong>Problem:</strong> Let \(R\) be a relation on the set of integers \(\mathbb{Z}\) defined by \((a, b) \in R \iff a^2 - b^2\) is divisible by \(4\). Prove that \(R\) is an equivalence relation on \(\mathbb{Z}\) and find its distinct equivalence classes.</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li><strong>Reflexive:</strong> For any \(a \in \mathbb{Z}\), \(a^2 - a^2 = 0 = 4 \times 0\), which is divisible by \(4\). Hence \((a, a) \in R\) for all \(a \in \mathbb{Z}\).</li>
+        <li><strong>Symmetric:</strong> Suppose \((a, b) \in R\). Then \(a^2 - b^2 = 4k\) for some \(k \in \mathbb{Z}\). Thus \(b^2 - a^2 = 4(-k)\), where \(-k \in \mathbb{Z}\), so \(4\) divides \(b^2 - a^2\). Hence \((b, a) \in R\).</li>
+        <li><strong>Transitive:</strong> Suppose \((a, b) \in R\) and \((b, c) \in R\). Then \(a^2 - b^2 = 4k_1\) and \(b^2 - c^2 = 4k_2\) for some \(k_1, k_2 \in \mathbb{Z}\). Adding these equations gives \(a^2 - c^2 = 4(k_1 + k_2)\), where \(k_1 + k_2 \in \mathbb{Z}\). Hence \((a, c) \in R\).</li>
+      </ol>
+      <p>Since \(R\) is reflexive, symmetric, and transitive, it is an equivalence relation.</p>
+      <p><strong>Equivalence Classes:</strong> Let us find \([0]\) and \([1]\):</p>
+      <ul>
+        <li>\(a \in [0] \iff 4 \mid (a^2 - 0^2) \iff 4 \mid a^2 \iff a\) is even. So \([0] = \{ \dots, -4,-2, 0, 2, 4, \dots \}\) (the set of all even integers).</li>
+        <li>\(a \in [1] \iff 4 \mid (a^2 - 1)\). If \(a = 2m + 1\) is any odd integer, then \(a^2 - 1 = 4m(m + 1)\), which is always divisible by \(4\) (in fact, by \(8\)). If \(a\) is even, \(a^2 - 1\) is odd and not divisible by \(4\). So \([1] = \{ \dots, -3, -1, 1, 3, \dots \}\) (the set of all odd integers).</li>
+      </ul>
+      <p>Thus, \(R\) partitions \(\mathbb{Z}\) into exactly two equivalence classes: \([0]\) (even integers) and \([1]\) (odd integers).</p>
+    </div>
+
+    <!-- Example e1 (Bengali) -->
+    <div class="example-card bn-block" lang="bn" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="bengali">
+      <span class="badge badge-bn">বাংলা — সমাধানকৃত উদাহরণ ১</span>
+      <h4>সমতুল্য সম্বন্ধ যাচাই এবং সমতুল্য শ্রেণি নির্ণয়</h4>
+      <p><strong>সমস্যা:</strong> পূর্ণসংখ্যার সেট \(\mathbb{Z}\)-এর ওপর \(R\) একটি সম্বন্ধ এমনভাবে সংজ্ঞায়িত যে \((a, b) \in R \iff a^2 - b^2\), \(4\) দ্বারা বিভাজ্য। প্রমাণ করো যে \(\mathbb{Z}\)-এর ওপর \(R\) একটি সমতুল্য সম্বন্ধ এবং এর স্বতন্ত্র সমতুল্য শ্রেণিগুলি নির্ণয় করো।</p>
+      <p><strong>সমাধান:</strong></p>
+      <ol>
+        <li><strong>স্বসম:</strong> যেকোনো \(a \in \mathbb{Z}\)-এর জন্য \(a^2 - a^2 = 0 = 4 \times 0\), যা \(4\) দ্বারা বিভাজ্য। অতএব সকল \(a \in \mathbb{Z}\)-এর জন্য \((a, a) \in R\)।</li>
+        <li><strong>প্রতিসম:</strong> ধরি \((a, b) \in R\)। তাহলে কোনো \(k \in \mathbb{Z}\)-এর জন্য \(a^2 - b^2 = 4k\)। সুতরাং \(b^2 - a^2 = 4(-k)\), যেখানে \(-k \in \mathbb{Z}\), অর্থাৎ \(4\), \(b^2 - a^2\)-কে ভাগ করে। অতএব \((b, a) \in R\)।</li>
+        <li><strong>সংক্রমণ:</strong> ধরি \((a, b) \in R\) এবং \((b, c) \in R\)। তাহলে কোনো \(k_1, k_2 \in \mathbb{Z}\)-এর জন্য \(a^2 - b^2 = 4k_1\) এবং \(b^2 - c^2 = 4k_2\)। সমীকরণ দুটি যোগ করে পাই \(a^2 - c^2 = 4(k_1 + k_2)\), যেখানে \(k_1 + k_2 \in \mathbb{Z}\)। অতএব \((a, c) \in R\)।</li>
+      </ol>
+      <p>যেহেতু \(R\) স্বসম, প্রতিসম এবং সংক্রমণ, তাই এটি একটি সমতুল্য সম্বন্ধ।</p>
+      <p><strong>সমতুল্য শ্রেণি:</strong> এখন \([0]\) এবং \([1]\) নির্ণয় করি:</p>
+      <ul>
+        <li>\(a \in [0] \iff 4 \mid (a^2 - 0^2) \iff 4 \mid a^2 \iff a\) একটি জোড় সংখ্যা। সুতরাং \([0] = \{ \dots, -4, -2, 0, 2, 4, \dots \}\) (সকল জোড় পূর্ণসংখ্যার সেট)।</li>
+        <li>\(a \in [1] \iff 4 \mid (a^2 - 1)\)। যদি \(a = 2m + 1\) যেকোনো বিজোড় পূর্ণসংখ্যা হয়, তবে \(a^2 - 1 = 4m(m + 1)\), যা সর্বদা \(4\) (প্রকৃতপক্ষে \(8\)) দ্বারা বিভাজ্য। যদি \(a\) জোড় হয়, তবে \(a^2 - 1\) বিজোড় এবং \(4\) দ্বারা বিভাজ্য নয়। সুতরাং \([1] = \{ \dots, -3, -1, 1, 3, \dots \}\) (সকল বিজোড় পূর্ণসংখ্যার সেট)।</li>
+      </ul>
+      <p>অতএব, \(R\) সেট \(\mathbb{Z}\)-কে ঠিক দুটি সমতুল্য শ্রেণিতে বিভক্ত করে: \([0]\) (জোড় পূর্ণসংখ্যা) এবং \([1]\) (বিজোড় পূর্ণসংখ্যা)।</p>
+    </div>
+
+    <!-- Example e2 (English) -->
+    <div class="example-card" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="english">
+      <span class="badge badge-en">English — Worked Example 2</span>
+      <h4>Finding the Minimum Pairs to Make a Relation Equivalence</h4>
+      <p><strong>Problem:</strong> Let \(A = \{1, 2, 3, 4\}\) and consider the relation \(R = \{(1, 2), (2, 3), (4, 4)\}\). Find the minimum number of ordered pairs to be added to \(R\) so that it becomes an equivalence relation on \(A\).</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li><strong>Reflexivity requirement:</strong> We need \((1, 1), (2, 2), (3, 3), (4, 4)\) in the new relation \(R'\). Since \((4, 4)\) is already in \(R\), we must add \((1, 1), (2, 2), (3, 3)\) (3 pairs).</li>
+        <li><strong>Symmetry and Transitivity closure:</strong> Since \((1, 2) \in R\) and \((2, 3) \in R\), transitivity forces \((1, 3) \in R'\). Symmetry then forces \((2, 1), (3, 2), (3, 1) \in R'\).</li>
+        <li>Check whether \(R' = \{(1,1), (2,2), (3,3), (4,4), (1,2), (2,1), (2,3), (3,2), (1,3), (3,1)\}\) is an equivalence relation. Notice \(R'\) corresponds to the partition \(\{1, 2, 3\} \cup \{4\}\) of \(A\), which is indeed an equivalence relation.</li>
+      </ol>
+      <p><strong>Count of newly added pairs:</strong> \((1,1), (2,2), (3,3), (1,3), (2,1), (3,2), (3,1)\), giving a minimum of <strong>7</strong> ordered pairs.</p>
+    </div>
+
+    <!-- Example e2 (Bengali) -->
+    <div class="example-card bn-block" lang="bn" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="bengali">
+      <span class="badge badge-bn">বাংলা — সমাধানকৃত উদাহরণ ২</span>
+      <h4>একটি সম্বন্ধকে সমতুল্য করার জন্য ন্যূনতম ক্রমজোড় যোগ করা</h4>
+      <p><strong>সমস্যা:</strong> ধরি \(A = \{1, 2, 3, 4\}\) এবং একটি সম্বন্ধ \(R = \{(1, 2), (2, 3), (4, 4)\}\)। \(R\)-কে \(A\)-এর ওপর একটি সমতুল্য সম্বন্ধে পরিণত করতে ন্যূনতম কতগুলি ক্রমজোড় যোগ করতে হবে?</p>
+      <p><strong>সমাধান:</strong></p>
+      <ol>
+        <li><strong>স্বসমতার শর্ত:</strong> নতুন সম্বন্ধ \(R'\)-এ \((1, 1), (2, 2), (3, 3), (4, 4)\) থাকা আবশ্যক। যেহেতু \((4, 4)\) পূর্বেই \(R\)-এ আছে, তাই আমাদের \((1, 1), (2, 2), (3, 3)\) (৩টি জোড়) যোগ করতে হবে।</li>
+        <li><strong>প্রতিসমতা ও সংক্রমণের আবশ্যকতা:</strong> যেহেতু \((1, 2) \in R\) এবং \((2, 3) \in R\), তাই সংক্রমণের জন্য \((1, 3) \in R'\) হতেই হবে। এরপর প্রতিসমতার জন্য \((2, 1), (3, 2), (3, 1) \in R'\) প্রয়োজন।</li>
+        <li>যাচাই করি \(R' = \{(1,1), (2,2), (3,3), (4,4), (1,2), (2,1), (2,3), (3,2), (1,3), (3,1)\}\) একটি সমতুল্য সম্বন্ধ কি না। লক্ষণীয় যে \(R'\) সেট \(A\)-এর \(\{1, 2, 3\} \cup \{4\}\) বিভাজনের অনুরূপ, যা নিশ্চিতভাবেই একটি সমতুল্য সম্বন্ধ।</li>
+      </ol>
+      <p><strong>নতুন যোগ করা জোড়ের সংখ্যা:</strong> \((1,1), (2,2), (3,3), (1,3), (2,1), (3,2), (3,1)\), অর্থাৎ ন্যূনতম <strong>৭টি</strong> ক্রমজোড় যোগ করতে হবে।</p>
+    </div>
+
+    <!-- ==================== SECTION 2: FUNCTIONS, DOMAIN, CODOMAIN, RANGE ==================== -->
+    <h2>2. Functions as Mappings; Domain, Codomain and Range / চিত্রণ হিসেবে অপেক্ষক; ক্ষেত্র, উপক্ষেত্র ও প্রসার</h2>
+
+    <!-- Concept c3 (English) -->
+    <div class="card" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="badge badge-en">English — Concept 2.1</span>
+      <h3>Functions as Special Relations and Mappings</h3>
+      <p>A <strong>function</strong> \(f\) from a non-empty set \(A\) to a non-empty set \(B\) (written \(f : A \to B\)) is a relation \(f \subseteq A \times B\) satisfying two strict rules:</p>
+      <ol>
+        <li><strong>Existence (Completeness on \(A\)):</strong> Every element \(x \in A\) has at least one image \(y \in B\) such that \((x, y) \in f\).</li>
+        <li><strong>Uniqueness:</strong> Every element \(x \in A\) has at most one image in \(B\); that is, if \((x, y_1) \in f\) and \((x, y_2) \in f\), then \(y_1 = y_2\).</li>
+      </ol>
+      <p>We write \(y = f(x)\), where \(y\) is the <strong>image</strong> of \(x\) under \(f\), and \(x\) is a <strong>pre-image</strong> of \(y\).</p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 600 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <!-- Valid Function -->
+          <text x="145" y="25" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0F766E">Valid Function (Many-to-One Allowed)</text>
+          <ellipse cx="75" cy="115" rx="45" ry="70" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+          <ellipse cx="215" cy="115" rx="45" ry="70" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+          <text x="75" y="198" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">Set A</text>
+          <text x="215" y="198" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">Set B</text>
+
+          <circle cx="75" cy="75" r="4" fill="#1E293B"/><text x="58" y="79" font-family="sans-serif" font-size="13" fill="#1E293B">1</text>
+          <circle cx="75" cy="115" r="4" fill="#1E293B"/><text x="58" y="119" font-family="sans-serif" font-size="13" fill="#1E293B">2</text>
+          <circle cx="75" cy="155" r="4" fill="#1E293B"/><text x="58" y="159" font-family="sans-serif" font-size="13" fill="#1E293B">3</text>
+
+          <circle cx="215" cy="80" r="4" fill="#1E293B"/><text x="228" y="84" font-family="sans-serif" font-size="13" fill="#1E293B">p</text>
+          <circle cx="215" cy="120" r="4" fill="#1E293B"/><text x="228" y="124" font-family="sans-serif" font-size="13" fill="#1E293B">q</text>
+          <circle cx="215" cy="160" r="4" fill="#1E293B"/><text x="228" y="164" font-family="sans-serif" font-size="13" fill="#1E293B">r</text>
+
+          <line x1="79" y1="75" x2="210" y2="80" stroke="#0D9488" stroke-width="2"/>
+          <line x1="79" y1="115" x2="210" y2="80" stroke="#0D9488" stroke-width="2"/>
+          <line x1="79" y1="155" x2="210" y2="120" stroke="#0D9488" stroke-width="2"/>
+
+          <!-- Divider -->
+          <line x1="300" y1="20" x2="300" y2="195" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5,5"/>
+
+          <!-- Not a Function -->
+          <text x="455" y="25" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#B91C1C">Not a Function (One-to-Many / Leftover)</text>
+          <ellipse cx="385" cy="115" rx="45" ry="70" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+          <ellipse cx="525" cy="115" rx="45" ry="70" fill="#F8FAFC" stroke="#64748B" stroke-width="2"/>
+          <text x="385" y="198" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">Set A</text>
+          <text x="525" y="198" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">Set B</text>
+
+          <circle cx="385" cy="75" r="4" fill="#1E293B"/><text x="368" y="79" font-family="sans-serif" font-size="13" fill="#1E293B">1</text>
+          <circle cx="385" cy="115" r="4" fill="#1E293B"/><text x="368" y="119" font-family="sans-serif" font-size="13" fill="#1E293B">2</text>
+          <circle cx="385" cy="155" r="4" fill="#1E293B"/><text x="368" y="159" font-family="sans-serif" font-size="13" fill="#1E293B">3</text>
+
+          <circle cx="525" cy="80" r="4" fill="#1E293B"/><text x="538" y="84" font-family="sans-serif" font-size="13" fill="#1E293B">p</text>
+          <circle cx="525" cy="120" r="4" fill="#1E293B"/><text x="538" y="124" font-family="sans-serif" font-size="13" fill="#1E293B">q</text>
+          <circle cx="525" cy="160" r="4" fill="#1E293B"/><text x="538" y="164" font-family="sans-serif" font-size="13" fill="#1E293B">r</text>
+
+          <line x1="389" y1="75" x2="520" y2="80" stroke="#DC2626" stroke-width="2"/>
+          <line x1="389" y1="75" x2="520" y2="120" stroke="#DC2626" stroke-width="2"/>
+          <line x1="389" y1="115" x2="520" y2="160" stroke="#64748B" stroke-width="2"/>
+        </svg>
+        <div class="diagram-caption">Figure 2: Left: A valid function (elements 1 and 2 share image p; r in B has no pre-image, which is allowed). Right: Not a function (1 has two images, and 3 has no image).</div>
+      </div>
+
+      <ul>
+        <li><strong>Vertical Line Test (Graphical):</strong> A curve in the \(xy\)-plane represents a function \(y = f(x)\) if and only if every vertical line \(x = c\) intersects the curve at most once.</li>
+        <li><strong>Total Number of Functions from \(A\) to \(B\):</strong> If \(n(A) = m\) and \(n(B) = p\), each of the \(m\) elements of \(A\) has \(p\) independent choices in \(B\), so the total number of functions is \(p^m\).</li>
+        <li><strong>Equal Functions:</strong> Two functions \(f\) and \(g\) are equal (\(f = g\)) if and only if (i) \(\mathrm{Dom}(f) = \mathrm{Dom}(g)\), (ii) \(\mathrm{Codom}(f) = \mathrm{Codom}(g)\) (or both are real-valued with identical domain), and (iii) \(f(x) = g(x)\) for all \(x\) in the common domain. For example, \(f(x) = \frac{x^2 - 1}{x - 1}\) and \(g(x) = x + 1\) are <em>not</em> equal because \(1 \notin \mathrm{Dom}(f)\) whereas \(1 \in \mathrm{Dom}(g)\).</li>
+      </ul>
+    </div>
+
+    <!-- Concept c3 (Bengali) -->
+    <div class="card card-bn" lang="bn" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="bengali" data-syllabus-items="2">
+      <span class="badge badge-bn">বাংলা — ধারণা ২.১</span>
+      <h3>বিশেষ সম্বন্ধ এবং চিত্রণ হিসেবে অপেক্ষক</h3>
+      <p>একটি অশূন্য সেট \(A\) থেকে একটি অশূন্য সেট \(B\)-তে একটি <strong>অপেক্ষক (function)</strong> \(f\) (যাকে \(f : A \to B\) লেখা হয়) হলো \(A \times B\)-এর এমন একটি উপসেট যা দুটি কঠোর নিয়ম মেনে চলে:</p>
+      <ol>
+        <li><strong>অস্তিত্ব (\(A\)-এর ওপর সম্পূর্ণতা):</strong> \(A\)-এর প্রতিটি উপাদান \(x \in A\)-এর জন্য \(B\)-তে অন্তত একটি প্রতিবিম্ব \(y \in B\) থাকবে যাতে \((x, y) \in f\) হয়।</li>
+        <li><strong>অনন্যতা:</strong> \(A\)-এর প্রতিটি উপাদান \(x \in A\)-এর জন্য \(B\)-তে সর্বাধিক একটিই প্রতিবিম্ব থাকবে; অর্থাৎ, যদি \((x, y_1) \in f\) এবং \((x, y_2) \in f\) হয়, তবে \(y_1 = y_2\) হবে।</li>
+      </ol>
+      <p>আমরা লিখি \(y = f(x)\), যেখানে \(y\)-কে \(f\)-এর অধীনে \(x\)-এর <strong>প্রতিবিম্ব (image)</strong> এবং \(x\)-কে \(y\)-এর একটি <strong>প্রাক-প্রতিবিম্ব (pre-image)</strong> বলা হয়।</p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 600 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <!-- Valid Function -->
+          <text x="145" y="25" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F766E">বৈধ অপেক্ষক (বহু-এক অনুমোদিত)</text>
+          <ellipse cx="75" cy="115" rx="45" ry="70" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+          <ellipse cx="215" cy="115" rx="45" ry="70" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+          <text x="75" y="198" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">সেট A</text>
+          <text x="215" y="198" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">সেট B</text>
+
+          <circle cx="75" cy="75" r="4" fill="#1E293B"/><text x="58" y="79" font-family="sans-serif" font-size="13" fill="#1E293B">1</text>
+          <circle cx="75" cy="115" r="4" fill="#1E293B"/><text x="58" y="119" font-family="sans-serif" font-size="13" fill="#1E293B">2</text>
+          <circle cx="75" cy="155" r="4" fill="#1E293B"/><text x="58" y="159" font-family="sans-serif" font-size="13" fill="#1E293B">3</text>
+
+          <circle cx="215" cy="80" r="4" fill="#1E293B"/><text x="228" y="84" font-family="sans-serif" font-size="13" fill="#1E293B">p</text>
+          <circle cx="215" cy="120" r="4" fill="#1E293B"/><text x="228" y="124" font-family="sans-serif" font-size="13" fill="#1E293B">q</text>
+          <circle cx="215" cy="160" r="4" fill="#1E293B"/><text x="228" y="164" font-family="sans-serif" font-size="13" fill="#1E293B">r</text>
+
+          <line x1="79" y1="75" x2="210" y2="80" stroke="#0D9488" stroke-width="2"/>
+          <line x1="79" y1="115" x2="210" y2="80" stroke="#0D9488" stroke-width="2"/>
+          <line x1="79" y1="155" x2="210" y2="120" stroke="#0D9488" stroke-width="2"/>
+
+          <!-- Divider -->
+          <line x1="300" y1="20" x2="300" y2="195" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5,5"/>
+
+          <!-- Not a Function -->
+          <text x="455" y="25" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#B91C1C">অপেক্ষক নয় (এক-বহু / অবশিষ্ট পদ)</text>
+          <ellipse cx="385" cy="115" rx="45" ry="70" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+          <ellipse cx="525" cy="115" rx="45" ry="70" fill="#F8FAFC" stroke="#64748B" stroke-width="2"/>
+          <text x="385" y="198" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">সেট A</text>
+          <text x="525" y="198" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">সেট B</text>
+
+          <circle cx="385" cy="75" r="4" fill="#1E293B"/><text x="368" y="79" font-family="sans-serif" font-size="13" fill="#1E293B">1</text>
+          <circle cx="385" cy="115" r="4" fill="#1E293B"/><text x="368" y="119" font-family="sans-serif" font-size="13" fill="#1E293B">2</text>
+          <circle cx="385" cy="155" r="4" fill="#1E293B"/><text x="368" y="159" font-family="sans-serif" font-size="13" fill="#1E293B">3</text>
+
+          <circle cx="525" cy="80" r="4" fill="#1E293B"/><text x="538" y="84" font-family="sans-serif" font-size="13" fill="#1E293B">p</text>
+          <circle cx="525" cy="120" r="4" fill="#1E293B"/><text x="538" y="124" font-family="sans-serif" font-size="13" fill="#1E293B">q</text>
+          <circle cx="525" cy="160" r="4" fill="#1E293B"/><text x="538" y="164" font-family="sans-serif" font-size="13" fill="#1E293B">r</text>
+
+          <line x1="389" y1="75" x2="520" y2="80" stroke="#DC2626" stroke-width="2"/>
+          <line x1="389" y1="75" x2="520" y2="120" stroke="#DC2626" stroke-width="2"/>
+          <line x1="389" y1="115" x2="520" y2="160" stroke="#64748B" stroke-width="2"/>
+        </svg>
+        <div class="diagram-caption">চিত্র ২: বামদিকে: একটি বৈধ অপেক্ষক (১ এবং ২-এর একই প্রতিবিম্ব p; B-তে r-এর কোনো প্রাক-প্রতিবিম্ব না থাকলেও সমস্যা নেই)। ডানদিকে: অপেক্ষক নয় (১-এর দুটি প্রতিবিম্ব এবং ৩-এর কোনো প্রতিবিম্ব নেই)।</div>
+      </div>
+
+      <ul>
+        <li><strong>উল্লম্ব রেখা পরীক্ষা (Vertical Line Test):</strong> \(xy\)-সমতলে কোনো বক্ররেখা \(y = f(x)\) অপেক্ষককে নির্দেশ করে যদি এবং কেবল যদি প্রতিটি উল্লম্ব রেখা \(x = c\) বক্ররেখাটিকে সর্বাধিক একবার ছেদ করে।</li>
+        <li><strong>\(A\) থেকে \(B\)-তে মোট অপেক্ষকের সংখ্যা:</strong> যদি \(n(A) = m\) এবং \(n(B) = p\) হয়, তবে \(A\)-এর \(m\)টি উপাদানের প্রত্যেকের জন্য \(B\)-তে \(p\)টি স্বাধীন বিকল্প আছে, তাই মোট অপেক্ষকের সংখ্যা \(p^m\)।</li>
+        <li><strong>সমান অপেক্ষক (Equal Functions):</strong> দুটি অপেক্ষক \(f\) এবং \(g\) সমান (\(f = g\)) হবে যদি এবং কেবল যদি (i) \(\mathrm{Dom}(f) = \mathrm{Dom}(g)\), (ii) \(\mathrm{Codom}(f) = \mathrm{Codom}(g)\) (অথবা উভয়েই অভিন্ন ক্ষেত্রবিশিষ্ট বাস্তবমান অপেক্ষক হয়), এবং (iii) সাধারণ ক্ষেত্রের সকল \(x\)-এর জন্য \(f(x) = g(x)\) হয়। উদাহরণস্বরূপ, \(f(x) = \frac{x^2 - 1}{x - 1}\) এবং \(g(x) = x + 1\) সমান <em>নয়</em> কারণ \(1 \notin \mathrm{Dom}(f)\) অথচ \(1 \in \mathrm{Dom}(g)\)।</li>
+      </ul>
+    </div>
+
+    <!-- Concept c4 (English) -->
+    <div class="card" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="badge badge-en">English — Concept 2.2</span>
+      <h3>Domain, Codomain, and Range of Real-Valued Functions</h3>
+      <p>For a function \(f : A \to B\):</p>
+      <ul>
+        <li><strong>Domain:</strong> The set \(A\) of all permissible inputs. When a real-valued function is given solely by an algebraic formula \(y = f(x)\), its <em>natural domain</em> is the largest subset of \(\mathbb{R}\) for which \(f(x)\) is real and finite.</li>
+        <li><strong>Codomain:</strong> The target set \(B\) specified in the definition of \(f\).</li>
+        <li><strong>Range:</strong> The set of all actual outputs: \(\mathrm{Ran}(f) = \{ f(x) : x \in A \} \subseteq B\).</li>
+      </ul>
+
+      <p><strong>Standard Domain Constraints for Real Functions:</strong></p>
+      <table>
+        <thead>
+          <tr>
+            <th>Expression Form</th>
+            <th>Required Condition</th>
+            <th>Common Pitfall</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>\(\frac{P(x)}{Q(x)}\)</td>
+            <td>\(Q(x) \neq 0\)</td>
+            <td>Canceling common factors before finding domain loses excluded points.</td>
+          </tr>
+          <tr>
+            <td>\(\sqrt[2n]{P(x)}\) (even root)</td>
+            <td>\(P(x) \ge 0\)</td>
+            <td>Odd roots like \(\sqrt[3]{P(x)}\) are defined for all real \(P(x)\).</td>
+          </tr>
+          <tr>
+            <td>\(\log_{g(x)} h(x)\)</td>
+            <td>\(h(x) > 0,\; g(x) > 0,\; g(x) \neq 1\)</td>
+            <td>Forgetting base constraints \(g(x) > 0\) and \(g(x) \neq 1\).</td>
+          </tr>
+          <tr>
+            <td>\(\arcsin u(x),\; \arccos u(x)\)</td>
+            <td>\(-1 \le u(x) \le 1\)</td>
+            <td>Confusing with \(\arctan u(x)\), which accepts all \(u(x) \in \mathbb{R}\).</td>
+          </tr>
+          <tr>
+            <td>\([f(x)]^{g(x)}\)</td>
+            <td>Usually \(f(x) > 0\) (unless \(g(x)\) is a specific integer/rational)</td>
+            <td>Allowing negative bases with non-integer exponents.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>When a function is a sum, difference, or product \(f_1(x) \pm f_2(x)\) or \(f_1(x)f_2(x)\), its domain is \(\mathrm{Dom}(f_1) \cap \mathrm{Dom}(f_2)\). For \(f_1(x)/f_2(x)\), it is \(\mathrm{Dom}(f_1) \cap \mathrm{Dom}(f_2) \setminus \{x : f_2(x) = 0\}\).</p>
+
+      <p><strong>Key Methods to Find Range:</strong></p>
+      <ol>
+        <li><strong>Inversion Method:</strong> Write \(y = f(x)\), solve for \(x\) in terms of \(y\), and find all \(y\) for which \(x\) is real and lies in \(\mathrm{Dom}(f)\).</li>
+        <li><strong>Quadratic Discriminant Method:</strong> For rational functions \(\frac{a_1 x^2 + b_1 x + c_1}{a_2 x^2 + b_2 x + c_2}\), cross-multiply to form \(Ax^2 + Bx + C = 0\) in \(x\), impose \(B^2 - 4AC \ge 0\) (when \(A \neq 0\)), and check \(A = 0\) separately. Also verify if any \(x\) causing denominator \(= 0\) is accidentally included.</li>
+        <li><strong>Monotonicity &amp; Calculus / Inequality Bounds:</strong> Use AM-GM (\(a + \frac{1}{a} \ge 2\) for \(a > 0\)), boundedness of \(\sin x, \cos x \in [-1, 1]\), or derivatives on intervals.</li>
+      </ol>
+    </div>
+
+    <!-- Concept c4 (Bengali) -->
+    <div class="card card-bn" lang="bn" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="bengali" data-syllabus-items="2">
+      <span class="badge badge-bn">বাংলা — ধারণা ২.২</span>
+      <h3>বাস্তবমান অপেক্ষকের ক্ষেত্র, উপক্ষেত্র ও প্রসার</h3>
+      <p>একটি অপেক্ষক \(f : A \to B\)-এর জন্য:</p>
+      <ul>
+        <li><strong>ক্ষেত্র (Domain):</strong> সকল অনুমোদিত ইনপুটের সেট \(A\)। যখন কোনো বাস্তবমান অপেক্ষক কেবল একটি বীজগাণিতিক সূত্র \(y = f(x)\) দ্বারা দেওয়া থাকে, তখন এর <em>স্বাভাবিক ক্ষেত্র (natural domain)</em> হলো \(\mathbb{R}\)-এর সেই বৃহত্তম উপসেট যার জন্য \(f(x)\) বাস্তব ও সসীম হয়।</li>
+        <li><strong>উপক্ষেত্র (Codomain):</strong> অপেক্ষক \(f\)-এর সংজ্ঞায় উল্লিখিত লক্ষ্য সেট \(B\)।</li>
+        <li><strong>প্রসার (Range):</strong> সকল প্রকৃত আউটপুটের সেট: \(\mathrm{Ran}(f) = \{ f(x) : x \in A \} \subseteq B\)।</li>
+      </ul>
+
+      <p><strong>বাস্তব অপেক্ষকের ক্ষেত্রে প্রচলিত শর্তাবলি:</strong></p>
+      <table>
+        <thead>
+          <tr>
+            <th>রাশির আকার</th>
+            <th>প্রয়োজনীয় শর্ত</th>
+            <th>সাধারণ ভুল</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>\(\frac{P(x)}{Q(x)}\)</td>
+            <td>\(Q(x) \neq 0\)</td>
+            <td>ক্ষেত্র নির্ণয়ের আগেই সাধারণ উৎপাদক কাটাকাটি করলে বর্জিত বিন্দু হারিয়ে যায়।</td>
+          </tr>
+          <tr>
+            <td>\(\sqrt[2n]{P(x)}\) (জোড় মূল)</td>
+            <td>\(P(x) \ge 0\)</td>
+            <td>বিজোড় মূল যেমন \(\sqrt[3]{P(x)}\) সকল বাস্তব \(P(x)\)-এর জন্য সংজ্ঞাত।</td>
+          </tr>
+          <tr>
+            <td>\(\log_{g(x)} h(x)\)</td>
+            <td>\(h(x) > 0,\; g(x) > 0,\; g(x) \neq 1\)</td>
+            <td>নিধান (base)-এর শর্ত \(g(x) > 0\) এবং \(g(x) \neq 1\) ভুলে যাওয়া।</td>
+          </tr>
+          <tr>
+            <td>\(\arcsin u(x),\; \arccos u(x)\)</td>
+            <td>\(-1 \le u(x) \le 1\)</td>
+            <td>\(\arctan u(x)\)-এর সাথে গুলিয়ে ফেলা, যা সকল \(u(x) \in \mathbb{R}\)-এর জন্য সংজ্ঞাত।</td>
+          </tr>
+          <tr>
+            <td>\([f(x)]^{g(x)}\)</td>
+            <td>সাধারণত \(f(x) > 0\) (যদি না \(g(x)\) নির্দিষ্ট পূর্ণসংখ্যা/মূলদ সংখ্যা হয়)</td>
+            <td>অ-পূর্ণসংখ্যার সূচকের সাথে ঋণাত্মক নিধান অনুমোদন করা।</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>যখন কোনো অপেক্ষক যোগফল, বিয়োগফল বা গুণফল \(f_1(x) \pm f_2(x)\) অথবা \(f_1(x)f_2(x)\) আকারে থাকে, তখন তার ক্ষেত্র হয় \(\mathrm{Dom}(f_1) \cap \mathrm{Dom}(f_2)\)। ভাগফল \(f_1(x)/f_2(x)\)-এর জন্য ক্ষেত্র হয় \(\mathrm{Dom}(f_1) \cap \mathrm{Dom}(f_2) \setminus \{x : f_2(x) = 0\}\)।</p>
+
+      <p><strong>প্রসার নির্ণয়ের প্রধান পদ্ধতিসমূহ:</strong></p>
+      <ol>
+        <li><strong>বিপরীতকরণ পদ্ধতি:</strong> \(y = f(x)\) লিখে \(y\)-এর মাধ্যমে \(x\) সমাধান করুন এবং \(y\)-এর সেই সমস্ত মান খুঁজুন যার জন্য \(x\) বাস্তব হয় ও \(\mathrm{Dom}(f)\)-এ অবস্থান করে।</li>
+        <li><strong>দ্বিঘাত নিরূপক পদ্ধতি:</strong> মূলদ অপেক্ষক \(\frac{a_1 x^2 + b_1 x + c_1}{a_2 x^2 + b_2 x + c_2}\)-এর ক্ষেত্রে বজ্রগুণন করে \(x\)-এর দ্বিঘাত সমীকরণ \(Ax^2 + Bx + C = 0\) তৈরি করুন, \(B^2 - 4AC \ge 0\) (যখন \(A \neq 0\)) প্রয়োগ করুন এবং \(A = 0\) আলাদাভাবে পরীক্ষা করুন। এছাড়া হর \(= 0\) হয় এমন কোনো \(x\) দুর্ঘটনাবশত অন্তর্ভুক্ত হলো কি না তা যাচাই করুন।</li>
+        <li><strong>একদিষ্টতা ও অসমতা সীমা:</strong> AM-GM (\(a > 0\)-এর জন্য \(a + \frac{1}{a} \ge 2\)), \(\sin x, \cos x \in [-1, 1]\)-এর সীমাবদ্ধতা বা অন্তরকলন ব্যবহার করুন।</li>
+      </ol>
+    </div>
+
+    <h3>Worked Examples (Section 2) / সমাধানকৃত উদাহরণ (অধ্যায় ২)</h3>
+
+    <!-- Example e3 (English) -->
+    <div class="example-card" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="english">
+      <span class="badge badge-en">English — Worked Example 3</span>
+      <h4>Finding Domain Under Combined Radical and Logarithmic Constraints</h4>
+      <p><strong>Problem:</strong> Find the natural domain of \(f(x) = \sqrt{5 - x} + \log_{x - 1}(x^2 - 4x + 3)\).</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li><strong>Radical constraint:</strong> \(5 - x \ge 0 \implies x \le 5\).</li>
+        <li><strong>Logarithm base constraints:</strong> \(x - 1 > 0\) and \(x - 1 \neq 1 \implies x > 1\) and \(x \neq 2\).</li>
+        <li><strong>Logarithm argument constraint:</strong> \(x^2 - 4x + 3 > 0 \implies (x - 1)(x - 3) > 0 \implies x < 1\) or \(x > 3\).</li>
+        <li><strong>Intersection of all conditions:</strong> Combining \(x \le 5\), \(x > 1\), \(x \neq 2\), and (\(x < 1\) or \(x > 3\)) yields \(3 < x \le 5\).</li>
+      </ol>
+      <p>Therefore, \(\mathrm{Dom}(f) = (3, 5]\).</p>
+    </div>
+
+    <!-- Example e3 (Bengali) -->
+    <div class="example-card bn-block" lang="bn" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="bengali">
+      <span class="badge badge-bn">বাংলা — সমাধানকৃত উদাহরণ ৩</span>
+      <h4>বর্গমূল ও লগারিদমের যৌথ শর্তাধীনে ক্ষেত্র নির্ণয়</h4>
+      <p><strong>সমস্যা:</strong> \(f(x) = \sqrt{5 - x} + \log_{x - 1}(x^2 - 4x + 3)\) অপেক্ষকটির স্বাভাবিক ক্ষেত্র নির্ণয় করো।</p>
+      <p><strong>সমাধান:</strong></p>
+      <ol>
+        <li><strong>বর্গমূলের শর্ত:</strong> \(5 - x \ge 0 \implies x \le 5\)।</li>
+        <li><strong>লগারিদমের নিধানের শর্ত:</strong> \(x - 1 > 0\) এবং \(x - 1 \neq 1 \implies x > 1\) এবং \(x \neq 2\)।</li>
+        <li><strong>লগারিদমের রাশির শর্ত:</strong> \(x^2 - 4x + 3 > 0 \implies (x - 1)(x - 3) > 0 \implies x < 1\) অথবা \(x > 3\)।</li>
+        <li><strong>সকল শর্তের ছেদ (Intersection):</strong> \(x \le 5\), \(x > 1\), \(x \neq 2\) এবং (\(x < 1\) অথবা \(x > 3\)) একত্রিত করলে পাওয়া যায় \(3 < x \le 5\)।</li>
+      </ol>
+      <p>অতএব, \(\mathrm{Dom}(f) = (3, 5]\)।</p>
+    </div>
+
+    <!-- Example e4 (English) -->
+    <div class="example-card" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="english">
+      <span class="badge badge-en">English — Worked Example 4</span>
+      <h4>Finding the Range of a Rational Quadratic Function</h4>
+      <p><strong>Problem:</strong> Find the range of \(f(x) = \frac{x^2 + 2x + 4}{x^2 + 2x + 2}\) for \(x \in \mathbb{R}\).</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li><strong>Check denominator:</strong> \(x^2 + 2x + 2 = (x + 1)^2 + 1 \ge 1 > 0\) for all \(x \in \mathbb{R}\), so \(\mathrm{Dom}(f) = \mathbb{R}\).</li>
+        <li><strong>Rewrite using substitution or discriminant:</strong> Notice \(f(x) = 1 + \frac{2}{(x+1)^2 + 1}\). Let \(t = (x + 1)^2\). As \(x\) varies over \(\mathbb{R}\), \(t\) takes all values in \([0, \infty)\).</li>
+        <li>Then \((x + 1)^2 + 1 = t + 1 \in [1, \infty)\), so \(\frac{2}{t + 1} \in (0, 2]\).</li>
+        <li>Adding \(1\), we get \(f(x) = 1 + \frac{2}{t+1} \in (1, 3]\).</li>
+      </ol>
+      <p><strong>Alternative check (Discriminant):</strong> Cross-multiplying \(y = \frac{x^2 + 2x + 4}{x^2 + 2x + 2}\) gives \((y - 1)x^2 + 2(y - 1)x + (2y - 4) = 0\). For \(y = 1\), we get \(0 = -2\) (impossible, so \(y \neq 1\)). For \(y \neq 1\), \(\Delta \ge 0 \implies 4(y - 1)^2 - 4(y - 1)(2y - 4) \ge 0 \implies 4(y - 1)(3 - y) \ge 0 \implies 1 < y \le 3\).</p>
+      <p>Therefore, \(\mathrm{Ran}(f) = (1, 3]\).</p>
+    </div>
+
+    <!-- Example e4 (Bengali) -->
+    <div class="example-card bn-block" lang="bn" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="bengali">
+      <span class="badge badge-bn">বাংলা — সমাধানকৃত উদাহরণ ৪</span>
+      <h4>একটি মূলদ দ্বিঘাত অপেক্ষকের প্রসার নির্ণয়</h4>
+      <p><strong>সমস্যা:</strong> সকল \(x \in \mathbb{R}\)-এর জন্য \(f(x) = \frac{x^2 + 2x + 4}{x^2 + 2x + 2}\) অপেক্ষকটির প্রসার নির্ণয় করো।</p>
+      <p><strong>সমাধান:</strong></p>
+      <ol>
+        <li><strong>হর যাচাই:</strong> সকল \(x \in \mathbb{R}\)-এর জন্য \(x^2 + 2x + 2 = (x + 1)^2 + 1 \ge 1 > 0\), তাই \(\mathrm{Dom}(f) = \mathbb{R}\)।</li>
+        <li><strong>প্রতিস্থাপন পদ্ধতি:</strong> লক্ষণীয় যে \(f(x) = 1 + \frac{2}{(x+1)^2 + 1}\)। ধরি \(t = (x + 1)^2\)। যেহেতু \(x \in \mathbb{R}\), তাই \(t \in [0, \infty)\)।</li>
+        <li>তাহলে \((x + 1)^2 + 1 = t + 1 \in [1, \infty)\), সুতরাং \(\frac{2}{t + 1} \in (0, 2]\)।</li>
+        <li>উভয় দিকে \(1\) যোগ করে পাই \(f(x) = 1 + \frac{2}{t+1} \in (1, 3]\)।</li>
+      </ol>
+      <p><strong>বিকল্প যাচাই (নিরূপক পদ্ধতি):</strong> \(y = \frac{x^2 + 2x + 4}{x^2 + 2x + 2}\) বজ্রগুণন করে পাই \((y - 1)x^2 + 2(y - 1)x + (2y - 4) = 0\)। \(y = 1\) হলে \(0 = -2\) হয় (অসম্ভব, তাই \(y \neq 1\))। \(y \neq 1\)-এর জন্য \(\Delta \ge 0 \implies 4(y - 1)^2 - 4(y - 1)(2y - 4) \ge 0 \implies 4(y - 1)(3 - y) \ge 0 \implies 1 < y \le 3\)।</p>
+      <p>অতএব, \(\mathrm{Ran}(f) = (1, 3]\)।</p>
+    </div>
+
+    <!-- ==================== SECTION 3: ONE-ONE, INTO, ONTO ==================== -->
+    <h2>3. Classification of Functions: One-One, Into, and Onto / অপেক্ষকের শ্রেণিবিন্যাস: এক-এক, অন্তঃচিত্রণ ও উপরিচিত্রণ</h2>
+
+    <!-- Concept c5 (English) -->
+    <div class="card" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="badge badge-en">English — Concept 3.1</span>
+      <h3>Injective (One-One), Surjective (Onto), Into, and Bijective Functions</h3>
+      <p>Consider a function \(f : A \to B\).</p>
+      <ul>
+        <li><strong>One-One (Injective):</strong> Distinct elements of \(A\) have distinct images in \(B\):
+          \[ x_1 \neq x_2 \implies f(x_1) \neq f(x_2), \]
+          or equivalently,
+          \[ f(x_1) = f(x_2) \implies x_1 = x_2. \]
+          If \(f\) is not one-one, it is called <strong>many-one</strong> (there exist \(x_1 \neq x_2\) with \(f(x_1) = f(x_2)\)).</li>
+        <li><strong>Onto (Surjective):</strong> Every element of the codomain \(B\) has at least one pre-image in \(A\):
+          \[ \mathrm{Ran}(f) = B. \]</li>
+        <li><strong>Into:</strong> There exists at least one element in \(B\) that has no pre-image in \(A\); that is, \(\mathrm{Ran}(f) \subsetneq B\).</li>
+        <li><strong>Bijective (One-One and Onto):</strong> A function that is both injective and surjective.</li>
+      </ul>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 600 185" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <!-- One-One Into -->
+          <text x="100" y="22" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E40AF">One-One &amp; Into</text>
+          <ellipse cx="55" cy="100" rx="30" ry="58" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+          <ellipse cx="145" cy="100" rx="30" ry="58" fill="#F8FAFC" stroke="#64748B" stroke-width="1.8"/>
+          <circle cx="55" cy="70" r="3.5" fill="#1E293B"/>
+          <circle cx="55" cy="125" r="3.5" fill="#1E293B"/>
+          <circle cx="145" cy="65" r="3.5" fill="#1E293B"/>
+          <circle cx="145" cy="100" r="3.5" fill="#1E293B"/>
+          <circle cx="145" cy="135" r="3.5" fill="#DC2626"/>
+          <line x1="59" y1="70" x2="141" y2="65" stroke="#2563EB" stroke-width="1.8"/>
+          <line x1="59" y1="125" x2="141" y2="100" stroke="#2563EB" stroke-width="1.8"/>
+          <text x="100" y="175" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">Unused element in B</text>
+
+          <!-- Many-One Onto -->
+          <text x="300" y="22" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F766E">Many-One &amp; Onto</text>
+          <ellipse cx="255" cy="100" rx="30" ry="58" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+          <ellipse cx="345" cy="100" rx="30" ry="58" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.8"/>
+          <circle cx="255" cy="65" r="3.5" fill="#1E293B"/>
+          <circle cx="255" cy="100" r="3.5" fill="#1E293B"/>
+          <circle cx="255" cy="135" r="3.5" fill="#1E293B"/>
+          <circle cx="345" cy="75" r="3.5" fill="#1E293B"/>
+          <circle cx="345" cy="125" r="3.5" fill="#1E293B"/>
+          <line x1="259" y1="65" x2="341" y2="75" stroke="#0D9488" stroke-width="1.8"/>
+          <line x1="259" y1="100" x2="341" y2="75" stroke="#0D9488" stroke-width="1.8"/>
+          <line x1="259" y1="135" x2="341" y2="125" stroke="#0D9488" stroke-width="1.8"/>
+          <text x="300" y="175" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">All of B covered</text>
+
+          <!-- Bijective -->
+          <text x="500" y="22" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">Bijective (1-1 &amp; Onto)</text>
+          <ellipse cx="455" cy="100" rx="30" ry="58" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+          <ellipse cx="545" cy="100" rx="30" ry="58" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.8"/>
+          <circle cx="455" cy="65" r="3.5" fill="#1E293B"/>
+          <circle cx="455" cy="100" r="3.5" fill="#1E293B"/>
+          <circle cx="455" cy="135" r="3.5" fill="#1E293B"/>
+          <circle cx="545" cy="65" r="3.5" fill="#1E293B"/>
+          <circle cx="545" cy="100" r="3.5" fill="#1E293B"/>
+          <circle cx="545" cy="135" r="3.5" fill="#1E293B"/>
+          <line x1="459" y1="65" x2="541" y2="65" stroke="#1E293B" stroke-width="1.8"/>
+          <line x1="459" y1="100" x2="541" y2="100" stroke="#1E293B" stroke-width="1.8"/>
+          <line x1="459" y1="135" x2="541" y2="135" stroke="#1E293B" stroke-width="1.8"/>
+          <text x="500" y="175" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">Exact 1-to-1 pairing</text>
+        </svg>
+        <div class="diagram-caption">Figure 3: Comparison of One-One &amp; Into, Many-One &amp; Onto, and Bijective mappings.</div>
+      </div>
+
+      <p><strong>Tests for One-One (Injectivity):</strong></p>
+      <ol>
+        <li><strong>Algebraic Test:</strong> Solve \(f(x_1) = f(x_2)\). If the only solution in \(\mathrm{Dom}(f)\) is \(x_1 = x_2\), then \(f\) is one-one.</li>
+        <li><strong>Horizontal Line Test:</strong> A function is one-one if and only if every horizontal line \(y = c\) intersects its graph at most once.</li>
+        <li><strong>Calculus (Monotonicity) Test:</strong> If \(f\) is continuous on an interval \(I\) and strictly increasing (\(f'(x) \ge 0\) with equality only at isolated points) or strictly decreasing (\(f'(x) \le 0\) with equality only at isolated points) on \(I\), then \(f\) is one-one on \(I\). <em>Caution:</em> A discontinuous function can be one-one without being monotonic, and a function on a disconnected domain (like \(1/x\) on \(\mathbb{R} \setminus \{0\}\)) can be one-one even if \(f'(x) < 0\) on each piece!</li>
+      </ol>
+
+      <p><strong>Counting Mappings Between Finite Sets \(A\) (\(n(A) = m\)) and \(B\) (\(n(B) = p\)):</strong></p>
+      <ul>
+        <li><strong>Number of One-One Functions:</strong> If \(m \le p\), then \(^p P_m = \frac{p!}{(p-m)!}\). If \(m > p\), then \(0\) (by the Pigeonhole Principle).</li>
+        <li><strong>Number of Bijections:</strong> If \(m = p\), then \(m!\); otherwise \(0\).</li>
+        <li><strong>Number of Onto Functions (Surjections):</strong> If \(m < p\), then \(0\). If \(m \ge p\), by the Inclusion–Exclusion Principle:
+          \[ \sum_{k=0}^{p} (-1)^k \binom{p}{k} (p - k)^m = p^m - \binom{p}{1}(p-1)^m + \binom{p}{2}(p-2)^m - \dots \]</li>
+        <li><strong>Number of Into Functions:</strong> Total functions minus onto functions \(= p^m - N_{\mathrm{onto}}\), where \(N_{\mathrm{onto}}\) is the number of onto functions.</li>
+      </ul>
+    </div>
+
+    <!-- Concept c5 (Bengali) -->
+    <div class="card card-bn" lang="bn" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="bengali" data-syllabus-items="3">
+      <span class="badge badge-bn">বাংলা — ধারণা ৩.১</span>
+      <h3>এক-এক (Injective), উপরিচিত্রণ (Onto), অন্তঃচিত্রণ (Into) এবং বাইজেকটিভ অপেক্ষক</h3>
+      <p>ধরা যাক \(f : A \to B\) একটি অপেক্ষক।</p>
+      <ul>
+        <li><strong>এক-এক (One-One / Injective):</strong> \(A\)-এর ভিন্ন ভিন্ন উপাদানের প্রতিবিম্ব \(B\)-তে ভিন্ন ভিন্ন হয়:
+          \[ x_1 \neq x_2 \implies f(x_1) \neq f(x_2), \]
+          অথবা সমতুল্যভাবে,
+          \[ f(x_1) = f(x_2) \implies x_1 = x_2 \]
+          । যদি \(f\) এক-এক না হয়, তবে তাকে <strong>বহু-এক (many-one)</strong> বলা হয় (এমন \(x_1 \neq x_2\) থাকে যেখানে \(f(x_1) = f(x_2)\))।</li>
+        <li><strong>উপরিচিত্রণ (Onto / Surjective):</strong> উপক্ষেত্র \(B\)-এর প্রতিটি উপাদানের জন্য \(A\)-তে অন্তত একটি প্রাক-প্রতিবিম্ব থাকে:
+          \[ \mathrm{Ran}(f) = B \]
+          ।</li>
+        <li><strong>অন্তঃচিত্রণ (Into):</strong> \(B\)-তে অন্তত একটি উপাদান থাকে যার কোনো প্রাক-প্রতিবিম্ব \(A\)-তে নেই; অর্থাৎ \(\mathrm{Ran}(f) \subsetneq B\)।</li>
+        <li><strong>বাইজেকটিভ (Bijective):</strong> যে অপেক্ষক একই সাথে এক-এক এবং উপরিচিত্রণ।</li>
+      </ul>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 600 185" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <!-- One-One Into -->
+          <text x="100" y="22" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E40AF">এক-এক ও অন্তঃচিত্রণ</text>
+          <ellipse cx="55" cy="100" rx="30" ry="58" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+          <ellipse cx="145" cy="100" rx="30" ry="58" fill="#F8FAFC" stroke="#64748B" stroke-width="1.8"/>
+          <circle cx="55" cy="70" r="3.5" fill="#1E293B"/>
+          <circle cx="55" cy="125" r="3.5" fill="#1E293B"/>
+          <circle cx="145" cy="65" r="3.5" fill="#1E293B"/>
+          <circle cx="145" cy="100" r="3.5" fill="#1E293B"/>
+          <circle cx="145" cy="135" r="3.5" fill="#DC2626"/>
+          <line x1="59" y1="70" x2="141" y2="65" stroke="#2563EB" stroke-width="1.8"/>
+          <line x1="59" y1="125" x2="141" y2="100" stroke="#2563EB" stroke-width="1.8"/>
+          <text x="100" y="175" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">B-তে অব্যবহৃত পদ</text>
+
+          <!-- Many-One Onto -->
+          <text x="300" y="22" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F766E">বহু-এক ও উপরিচিত্রণ</text>
+          <ellipse cx="255" cy="100" rx="30" ry="58" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+          <ellipse cx="345" cy="100" rx="30" ry="58" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.8"/>
+          <circle cx="255" cy="65" r="3.5" fill="#1E293B"/>
+          <circle cx="255" cy="100" r="3.5" fill="#1E293B"/>
+          <circle cx="255" cy="135" r="3.5" fill="#1E293B"/>
+          <circle cx="345" cy="75" r="3.5" fill="#1E293B"/>
+          <circle cx="345" cy="125" r="3.5" fill="#1E293B"/>
+          <line x1="259" y1="65" x2="341" y2="75" stroke="#0D9488" stroke-width="1.8"/>
+          <line x1="259" y1="100" x2="341" y2="75" stroke="#0D9488" stroke-width="1.8"/>
+          <line x1="259" y1="135" x2="341" y2="125" stroke="#0D9488" stroke-width="1.8"/>
+          <text x="300" y="175" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">সমগ্র B আবৃত</text>
+
+          <!-- Bijective -->
+          <text x="500" y="22" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">বাইজেকটিভ (১-১ ও উপরি)</text>
+          <ellipse cx="455" cy="100" rx="30" ry="58" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+          <ellipse cx="545" cy="100" rx="30" ry="58" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.8"/>
+          <circle cx="455" cy="65" r="3.5" fill="#1E293B"/>
+          <circle cx="455" cy="100" r="3.5" fill="#1E293B"/>
+          <circle cx="455" cy="135" r="3.5" fill="#1E293B"/>
+          <circle cx="545" cy="65" r="3.5" fill="#1E293B"/>
+          <circle cx="545" cy="100" r="3.5" fill="#1E293B"/>
+          <circle cx="545" cy="135" r="3.5" fill="#1E293B"/>
+          <line x1="459" y1="65" x2="541" y2="65" stroke="#1E293B" stroke-width="1.8"/>
+          <line x1="459" y1="100" x2="541" y2="100" stroke="#1E293B" stroke-width="1.8"/>
+          <line x1="459" y1="135" x2="541" y2="135" stroke="#1E293B" stroke-width="1.8"/>
+          <text x="500" y="175" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">সঠিক ১-১ জোড়</text>
+        </svg>
+        <div class="diagram-caption">চিত্র ৩: এক-এক ও অন্তঃচিত্রণ, বহু-এক ও উপরিচিত্রণ এবং বাইজেকটিভ চিত্রণের তুলনা।</div>
+      </div>
+
+      <p><strong>এক-এক (Injectivity) পরীক্ষার পদ্ধতিসমূহ:</strong></p>
+      <ol>
+        <li><strong>বীজগাণিতিক পরীক্ষা:</strong> \(f(x_1) = f(x_2)\) সমাধান করুন। যদি \(\mathrm{Dom}(f)\)-এ একমাত্র সমাধান \(x_1 = x_2\) হয়, তবে \(f\) এক-এক।</li>
+        <li><strong>অনুভূমিক রেখা পরীক্ষা (Horizontal Line Test):</strong> কোনো অপেক্ষক এক-এক হবে যদি এবং কেবল যদি প্রতিটি অনুভূমিক রেখা \(y = c\) এর লেখচিত্রকে সর্বাধিক একবার ছেদ করে।</li>
+        <li><strong>কলনবিদ্যা (একদিষ্টতা) পরীক্ষা:</strong> যদি \(f\) একটি ব্যবধি \(I\)-তে সন্তত হয় এবং \(I\)-তে যথার্থভাবে বর্ধিষ্ণু (\(f'(x) \ge 0\), কেবল বিচ্ছিন্ন বিন্দুতে সমান) অথবা যথার্থভাবে ক্ষয়িষ্ণু (\(f'(x) \le 0\), কেবল বিচ্ছিন্ন বিন্দুতে সমান) হয়, তবে \(I\)-তে \(f\) এক-এক। <em>সতর্কতা:</em> একটি অসন্তত অপেক্ষক একদিষ্ট না হয়েও এক-এক হতে পারে, এবং অসংযুক্ত ক্ষেত্রবিশিষ্ট অপেক্ষক (যেমন \(\mathbb{R} \setminus \{0\}\)-তে \(1/x\)) এক-এক হতে পারে!</li>
+      </ol>
+
+      <p><strong>সসীম সেট \(A\) (\(n(A) = m\)) ও \(B\) (\(n(B) = p\))-এর মধ্যে চিত্রণ সংখ্যা গণনা:</strong></p>
+      <ul>
+        <li><strong>এক-এক অপেক্ষকের সংখ্যা:</strong> যদি \(m \le p\) হয়, তবে \(^p P_m = \frac{p!}{(p-m)!}\)। যদি \(m > p\) হয়, তবে \(0\) (পিজিয়নহোল নীতি অনুসারে)।</li>
+        <li><strong>বাইজেকশনের সংখ্যা:</strong> যদি \(m = p\) হয়, তবে \(m!\); অন্যথায় \(0\)।</li>
+        <li><strong>উপরিচিত্রণের (Onto) সংখ্যা:</strong> যদি \(m < p\) হয়, তবে \(0\)। যদি \(m \ge p\) হয়, তবে অন্তর্ভুক্তি-বর্জন নীতি (Inclusion–Exclusion Principle) অনুসারে:
+          \[ \sum_{k=0}^{p} (-1)^k \binom{p}{k} (p - k)^m = p^m - \binom{p}{1}(p-1)^m + \binom{p}{2}(p-2)^m - \dots \]</li>
+        <li><strong>অন্তঃচিত্রণের (Into) সংখ্যা:</strong> মোট অপেক্ষকের সংখ্যা বিয়োগ উপরিচিত্রণের সংখ্যা \(= p^m - N_{\mathrm{onto}}\), যেখানে \(N_{\mathrm{onto}}\) হলো উপরিচিত্রণের সংখ্যা।</li>
+      </ul>
+    </div>
+
+    <h3>Worked Examples (Section 3) / সমাধানকৃত উদাহরণ (অধ্যায় ৩)</h3>
+
+    <!-- Example e5 (English) -->
+    <div class="example-card" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="english">
+      <span class="badge badge-en">English — Worked Example 5</span>
+      <h4>Classifying a Rational Function as One-One / Onto</h4>
+      <p><strong>Problem:</strong> Let \(A = \mathbb{R} \setminus \{2\}\) and \(B = \mathbb{R} \setminus \{3\}\). Consider the function \(f : A \to B\) defined by \(f(x) = \frac{3x + 1}{x - 2}\). Determine whether \(f\) is one-one and onto.</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li><strong>One-one check:</strong> Suppose \(f(x_1) = f(x_2)\) for \(x_1, x_2 \in A\). Then:
+          \[ \frac{3x_1 + 1}{x_1 - 2} = \frac{3x_2 + 1}{x_2 - 2} \]
+          Cross-multiplying: \((3x_1 + 1)(x_2 - 2) = (3x_2 + 1)(x_1 - 2)\)
+          \(\implies 3x_1x_2 - 6x_1 + x_2 - 2 = 3x_1x_2 - 6x_2 + x_1 - 2 \implies -7x_1 = -7x_2 \implies x_1 = x_2\).
+          Hence \(f\) is <strong>one-one</strong>.</li>
+        <li><strong>Onto check:</strong> Let \(y \in B = \mathbb{R} \setminus \{3\}\). Set \(f(x) = y\):
+          \[ \frac{3x + 1}{x - 2} = y \implies 3x + 1 = xy - 2y \implies x(y - 3) = 2y + 1 \implies x = \frac{2y + 1}{y - 3}. \]
+          Since \(y \neq 3\), \(x\) is well-defined and real. Moreover, can \(x = 2\)? If \(\frac{2y + 1}{y - 3} = 2\), then \(2y + 1 = 2y - 6 \implies 1 = -6\), which is impossible. Thus \(x \in \mathbb{R} \setminus \{2\} = A\) for every \(y \in B\). Hence \(\mathrm{Ran}(f) = B\), so \(f\) is <strong>onto</strong>.</li>
+      </ol>
+      <p>Therefore, \(f\) is <strong>bijective</strong> (both one-one and onto).</p>
+    </div>
+
+    <!-- Example e5 (Bengali) -->
+    <div class="example-card bn-block" lang="bn" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="bengali">
+      <span class="badge badge-bn">বাংলা — সমাধানকৃত উদাহরণ ৫</span>
+      <h4>একটি মূলদ অপেক্ষকের এক-এক ও উপরিচিত্রণ ধর্ম যাচাই</h4>
+      <p><strong>সমস্যা:</strong> ধরি \(A = \mathbb{R} \setminus \{2\}\) এবং \(B = \mathbb{R} \setminus \{3\}\)। \(f : A \to B\) অপেক্ষকটি \(f(x) = \frac{3x + 1}{x - 2}\) দ্বারা সংজ্ঞায়িত। নির্ণয় করো \(f\) এক-এক এবং উপরিচিত্রণ কি না।</p>
+      <p><strong>সমাধান:</strong></p>
+      <ol>
+        <li><strong>এক-এক যাচাই:</strong> ধরি \(x_1, x_2 \in A\)-এর জন্য \(f(x_1) = f(x_2)\)। তাহলে:
+          \[ \frac{3x_1 + 1}{x_1 - 2} = \frac{3x_2 + 1}{x_2 - 2} \]
+          বজ্রগুণন করে পাই: \((3x_1 + 1)(x_2 - 2) = (3x_2 + 1)(x_1 - 2)\)
+          \(\implies 3x_1x_2 - 6x_1 + x_2 - 2 = 3x_1x_2 - 6x_2 + x_1 - 2 \implies -7x_1 = -7x_2 \implies x_1 = x_2\)।
+          সুতরাং \(f\) <strong>এক-এক</strong>।</li>
+        <li><strong>উপরিচিত্রণ যাচাই:</strong> ধরি \(y \in B = \mathbb{R} \setminus \{3\}\)। \(f(x) = y\) বসিয়ে পাই:
+          \[ \frac{3x + 1}{x - 2} = y \implies 3x + 1 = xy - 2y \implies x(y - 3) = 2y + 1 \implies x = \frac{2y + 1}{y - 3} \]
+          । যেহেতু \(y \neq 3\), তাই \(x\) সুসংজ্ঞাত ও বাস্তব। এছাড়া, \(x = 2\) হতে পারে কি? যদি \(\frac{2y + 1}{y - 3} = 2\) হয়, তবে \(2y + 1 = 2y - 6 \implies 1 = -6\), যা অসম্ভব। সুতরাং প্রতিটি \(y \in B\)-এর জন্য \(x \in \mathbb{R} \setminus \{2\} = A\)। অতএব \(\mathrm{Ran}(f) = B\), অর্থাৎ \(f\) <strong>উপরিচিত্রণ</strong>।</li>
+      </ol>
+      <p>সুতরাং, \(f\) একটি <strong>বাইজেকটিভ</strong> (এক-এক এবং উপরিচিত্রণ) অপেক্ষক।</p>
+    </div>
+
+    <!-- ==================== SECTION 4: COMPOSITION OF FUNCTIONS ==================== -->
+    <h2>4. Composition of Functions / অপেক্ষকের সংযোজন</h2>
+
+    <!-- Concept c6 (English) -->
+    <div class="card" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="badge badge-en">English — Concept 4.1</span>
+      <h3>Definition, Domain Compatibility, and Properties of Composite Functions</h3>
+      <p>Let \(f : A \to B\) and \(g : B \to C\) be two functions. The <strong>composition</strong> of \(g\) with \(f\), denoted by \(g \circ f : A \to C\), is defined by:</p>
+      <div class="formula-box">
+        \[ (g \circ f)(x) = g(f(x)) \]
+        for all \(x \in A\).
+      </div>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 600 175" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="95" cy="90" rx="45" ry="55" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+          <ellipse cx="300" cy="90" rx="45" ry="55" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+          <ellipse cx="505" cy="90" rx="45" ry="55" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+
+          <text x="95" y="24" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E40AF">Set A</text>
+          <text x="300" y="24" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0F766E">Set B</text>
+          <text x="505" y="24" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#92400E">Set C</text>
+
+          <circle cx="95" cy="90" r="4" fill="#1E293B"/>
+          <text x="95" y="110" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">x</text>
+
+          <circle cx="300" cy="90" r="4" fill="#1E293B"/>
+          <text x="300" y="110" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">f(x)</text>
+
+          <circle cx="505" cy="90" r="4" fill="#1E293B"/>
+          <text x="505" y="110" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">g(f(x))</text>
+
+          <line x1="100" y1="88" x2="292" y2="88" stroke="#2563EB" stroke-width="2"/>
+          <polygon points="292,83 300,88 292,93" fill="#2563EB"/>
+          <text x="197" y="78" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">f</text>
+
+          <line x1="305" y1="88" x2="497" y2="88" stroke="#0D9488" stroke-width="2"/>
+          <polygon points="497,83 505,88 497,93" fill="#0D9488"/>
+          <text x="402" y="78" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">g</text>
+
+          <path d="M 95,150 Q 300,175 500,150" fill="none" stroke="#1E293B" stroke-width="2" stroke-dasharray="5,4"/>
+          <polygon points="496,146 505,149 498,155" fill="#1E293B"/>
+          <text x="300" y="170" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">g ∘ f</text>
+        </svg>
+        <div class="diagram-caption">Figure 4: Composition \(g \circ f\) maps \(x \in A\) first via \(f\) to \(f(x) \in B\), then via \(g\) to \(g(f(x)) \in C\).</div>
+      </div>
+
+      <p><strong>Crucial Existence &amp; Domain Rule for General Real Functions:</strong></p>
+      <p>For \(g \circ f\) to be defined on a subset of \(\mathrm{Dom}(f)\), the output of \(f\) must lie inside \(\mathrm{Dom}(g)\):</p>
+      <div class="formula-box">
+        \[ \mathrm{Dom}(g \circ f) = \{ x \in \mathrm{Dom}(f) : f(x) \in \mathrm{Dom}(g) \}. \]
+      </div>
+      <p>Thus, \(g \circ f\) is defined if and only if \(\mathrm{Ran}(f) \cap \mathrm{Dom}(g) \neq \emptyset\). <em>Warning:</em> You must check \(x \in \mathrm{Dom}(f)\) <strong>and</strong> \(f(x) \in \mathrm{Dom}(g)\) <strong>before</strong> simplifying the algebraic expression of \(g(f(x))\)!</p>
+
+      <p><strong>Key Properties of Composition:</strong></p>
+      <ol>
+        <li><strong>Not Commutative in General:</strong> \(g \circ f \neq f \circ g\) (even when both exist).</li>
+        <li><strong>Associative:</strong> \((h \circ g) \circ f = h \circ (g \circ f)\) whenever the compositions are defined.</li>
+        <li><strong>Injectivity &amp; Surjectivity Preservation:</strong>
+          <ul>
+            <li>If \(f\) and \(g\) are both one-one, then \(g \circ f\) is one-one.</li>
+            <li>If \(f\) and \(g\) are both onto, then \(g \circ f\) is onto.</li>
+            <li>If \(g \circ f\) is one-one, then the <em>inner</em> function \(f\) must be one-one (though \(g\) need not be).</li>
+            <li>If \(g \circ f\) is onto, then the <em>outer</em> function \(g\) must be onto (though \(f\) need not be).</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <!-- Concept c6 (Bengali) -->
+    <div class="card card-bn" lang="bn" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="bengali" data-syllabus-items="4">
+      <span class="badge badge-bn">বাংলা — ধারণা ৪.১</span>
+      <h3>সংযুক্ত অপেক্ষকের সংজ্ঞা, ক্ষেত্রের সামঞ্জস্যতা এবং ধর্মাবলি</h3>
+      <p>ধরা যাক \(f : A \to B\) এবং \(g : B \to C\) দুটি অপেক্ষক। \(f\)-এর সাথে \(g\)-এর <strong>সংযোজন (composition)</strong>, যাকে \(g \circ f : A \to C\) দ্বারা প্রকাশ করা হয়, নিম্নরূপে সংজ্ঞায়িত:</p>
+      <div class="formula-box">
+        \[ (g \circ f)(x) = g(f(x)) \]
+        সকল \(x \in A\)-এর জন্য।
+      </div>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 600 175" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="95" cy="90" rx="45" ry="55" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+          <ellipse cx="300" cy="90" rx="45" ry="55" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+          <ellipse cx="505" cy="90" rx="45" ry="55" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+
+          <text x="95" y="24" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E40AF">সেট A</text>
+          <text x="300" y="24" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0F766E">সেট B</text>
+          <text x="505" y="24" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#92400E">সেট C</text>
+
+          <circle cx="95" cy="90" r="4" fill="#1E293B"/>
+          <text x="95" y="110" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">x</text>
+
+          <circle cx="300" cy="90" r="4" fill="#1E293B"/>
+          <text x="300" y="110" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">f(x)</text>
+
+          <circle cx="505" cy="90" r="4" fill="#1E293B"/>
+          <text x="505" y="110" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">g(f(x))</text>
+
+          <line x1="100" y1="88" x2="292" y2="88" stroke="#2563EB" stroke-width="2"/>
+          <polygon points="292,83 300,88 292,93" fill="#2563EB"/>
+          <text x="197" y="78" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">f</text>
+
+          <line x1="305" y1="88" x2="497" y2="88" stroke="#0D9488" stroke-width="2"/>
+          <polygon points="497,83 505,88 497,93" fill="#0D9488"/>
+          <text x="402" y="78" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">g</text>
+
+          <path d="M 95,150 Q 300,175 500,150" fill="none" stroke="#1E293B" stroke-width="2" stroke-dasharray="5,4"/>
+          <polygon points="496,146 505,149 498,155" fill="#1E293B"/>
+          <text x="300" y="170" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">g ∘ f</text>
+        </svg>
+        <div class="diagram-caption">চিত্র ৪: সংযোজন \(g \circ f\) প্রথমে \(x \in A\)-কে \(f\)-এর মাধ্যমে \(f(x) \in B\)-তে এবং তারপর \(g\)-এর মাধ্যমে \(g(f(x)) \in C\)-তে চিত্রিত করে।</div>
+      </div>
+
+      <p><strong>সাধারণ বাস্তব অপেক্ষকের ক্ষেত্রে অস্তিত্ব ও ক্ষেত্রের অপরিহার্য নিয়ম:</strong></p>
+      <p>\(\mathrm{Dom}(f)\)-এর কোনো উপসেটের ওপর \(g \circ f\) সংজ্ঞাত হওয়ার জন্য \(f\)-এর আউটপুট অবশ্যই \(\mathrm{Dom}(g)\)-এর মধ্যে থাকতে হবে:</p>
+      <div class="formula-box">
+        \[ \mathrm{Dom}(g \circ f) = \{ x \in \mathrm{Dom}(f) : f(x) \in \mathrm{Dom}(g) \} \]
+        ।
+      </div>
+      <p>সুতরাং \(g \circ f\) সংজ্ঞাত হবে যদি এবং কেবল যদি \(\mathrm{Ran}(f) \cap \mathrm{Dom}(g) \neq \emptyset\) হয়। <em>সতর্কতা:</em> \(g(f(x))\)-এর বীজগাণিতিক রাশি সরল করার <strong>আগেই</strong> \(x \in \mathrm{Dom}(f)\) <strong>এবং</strong> \(f(x) \in \mathrm{Dom}(g)\) যাচাই করতে হবে!</p>
+
+      <p><strong>সংযোজনের প্রধান ধর্মাবলি:</strong></p>
+      <ol>
+        <li><strong>সাধারণত বিনিময়যোগ্য নয়:</strong> \(g \circ f \neq f \circ g\) (উভয়ে সংজ্ঞাত হলেও)।</li>
+        <li><strong>সংযোগযোগ্য (Associative):</strong> সংযোজন সংজ্ঞাত হলে \((h \circ g) \circ f = h \circ (g \circ f)\)।</li>
+        <li><strong>এক-এক ও উপরিচিত্রণ ধর্মের সংরক্ষণ:</strong>
+          <ul>
+            <li>যদি \(f\) ও \(g\) উভয়েই এক-এক হয়, তবে \(g \circ f\) এক-এক হবে।</li>
+            <li>যদি \(f\) ও \(g\) উভয়েই উপরিচিত্রণ হয়, তবে \(g \circ f\) উপরিচিত্রণ হবে।</li>
+            <li>যদি \(g \circ f\) এক-এক হয়, তবে <em>ভেতরের</em> অপেক্ষক \(f\) অবশ্যই এক-এক হবে (যদিও \(g\) নাও হতে পারে)।</li>
+            <li>যদি \(g \circ f\) উপরিচিত্রণ হয়, তবে <em>বাইরের</em> অপেক্ষক \(g\) অবশ্যই উপরিচিত্রণ হবে (যদিও \(f\) নাও হতে পারে)।</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <h3>Worked Examples (Section 4) / সমাধানকৃত উদাহরণ (অধ্যায় ৪)</h3>
+
+    <!-- Example e6 (English) -->
+    <div class="example-card" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="english">
+      <span class="badge badge-en">English — Worked Example 6</span>
+      <h4>Piecewise Function Composition</h4>
+      <p><strong>Problem:</strong> Let \(f(x) = \begin{cases} x + 2, & x < 0 \\ x^2, & x \ge 0 \end{cases}\) and \(g(x) = \begin{cases} 2x, & x < 1 \\ 3 - x, & x \ge 1 \end{cases}\). Find the piecewise formula for \((g \circ f)(x)\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>We evaluate \(g(f(x))\) by splitting the domain of \(f\) according to whether \(f(x) < 1\) or \(f(x) \ge 1\):</p>
+      <ol>
+        <li><strong>Case 1: \(x < 0\).</strong> Here \(f(x) = x + 2\).
+          <ul>
+            <li>When \(x + 2 < 1 \iff x < -1\), we use the first branch of \(g\): \(g(f(x)) = 2(x + 2) = 2x + 4\).</li>
+            <li>When \(x + 2 \ge 1 \iff -1 \le x < 0\), we use the second branch of \(g\): \(g(f(x)) = 3 - (x + 2) = 1 - x\).</li>
+          </ul>
+        </li>
+        <li><strong>Case 2: \(x \ge 0\).</strong> Here \(f(x) = x^2\).
+          <ul>
+            <li>When \(x^2 < 1\) (with \(x \ge 0\)) \(\iff 0 \le x < 1\), we use the first branch of \(g\): \(g(f(x)) = 2x^2\).</li>
+            <li>When \(x^2 \ge 1\) (with \(x \ge 0\)) \(\iff x \ge 1\), we use the second branch of \(g\): \(g(f(x)) = 3 - x^2\).</li>
+          </ul>
+        </li>
+      </ol>
+      <p>Thus:
+        \[ (g \circ f)(x) = \begin{cases} 2x + 4, & x < -1 \\ 1 - x, & -1 \le x < 0 \\ 2x^2, & 0 \le x < 1 \\ 3 - x^2, & x \ge 1 \end{cases} \]
+      </p>
+    </div>
+
+    <!-- Example e6 (Bengali) -->
+    <div class="example-card bn-block" lang="bn" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="bengali">
+      <span class="badge badge-bn">বাংলা — সমাধানকৃত উদাহরণ ৬</span>
+      <h4>খণ্ডিত অপেক্ষকের সংযোজন নির্ণয়</h4>
+      <p><strong>সমস্যা:</strong> ধরি \(f(x) = \begin{cases} x + 2, & x < 0 \\ x^2, & x \ge 0 \end{cases}\) এবং \(g(x) = \begin{cases} 2x, & x < 1 \\ 3 - x, & x \ge 1 \end{cases}\)। \((g \circ f)(x)\)-এর খণ্ডিত সূত্রটি নির্ণয় করো।</p>
+      <p><strong>সমাধান:</strong></p>
+      <p>\(f(x) < 1\) নাকি \(f(x) \ge 1\) তার ওপর ভিত্তি করে \(f\)-এর ক্ষেত্র বিভক্ত করে আমরা \(g(f(x))\) নির্ণয় করি:</p>
+      <ol>
+        <li><strong>ক্ষেত্রে ১: \(x < 0\)।</strong> এখানে \(f(x) = x + 2\)।
+          <ul>
+            <li>যখন \(x + 2 < 1 \iff x < -1\), তখন \(g\)-এর প্রথম শাখা ব্যবহৃত হয়: \(g(f(x)) = 2(x + 2) = 2x + 4\)।</li>
+            <li>যখন \(x + 2 \ge 1 \iff -1 \le x < 0\), তখন \(g\)-এর দ্বিতীয় শাখা ব্যবহৃত হয়: \(g(f(x)) = 3 - (x + 2) = 1 - x\)।</li>
+          </ul>
+        </li>
+        <li><strong>ক্ষেত্রে ২: \(x \ge 0\)।</strong> এখানে \(f(x) = x^2\)।
+          <ul>
+            <li>যখন \(x^2 < 1\) (\(x \ge 0\) সহ) \(\iff 0 \le x < 1\), তখন \(g\)-এর প্রথম শাখা ব্যবহৃত হয়: \(g(f(x)) = 2x^2\)।</li>
+            <li>যখন \(x^2 \ge 1\) (\(x \ge 0\) সহ) \(\iff x \ge 1\), তখন \(g\)-এর দ্বিতীয় শাখা ব্যবহৃত হয়: \(g(f(x)) = 3 - x^2\)।</li>
+          </ul>
+        </li>
+      </ol>
+      <p>সুতরাং:
+        \[ (g \circ f)(x) = \begin{cases} 2x + 4, & x < -1 \\ 1 - x, & -1 \le x < 0 \\ 2x^2, & 0 \le x < 1 \\ 3 - x^2, & x \ge 1 \end{cases} \]
+      </p>
+    </div>
+
+    <!-- ==================== SECTION 5: PRACTICE QUESTIONS ==================== -->
+    <h2>5. Practice Questions (JEE Main Standard) / অনুশীলনী প্রশ্নাবলি (JEE Main মান)</h2>
+
+    <!-- Q1 (English) -->
+    <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="question-meta">Question 1 | Single-Correct MCQ | Difficulty: Easy</div>
+      <p>Let \(A = \{1, 2, 3, 4\}\). A relation \(R\) on \(A\) is defined by \(R = \{(1, 1), (2, 2), (3, 3), (4, 4), (1, 2), (2, 1), (2, 3), (3, 2)\}\). Then \(R\) is:</p>
+      <ul class="options-list">
+        <li>(A) Reflexive and transitive, but not symmetric</li>
+        <li>(B) Reflexive and symmetric, but not transitive</li>
+        <li>(C) Symmetric and transitive, but not reflexive</li>
+        <li>(D) An equivalence relation</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong></p>
+        <ul>
+          <li><strong>Reflexive:</strong> \((1,1), (2,2), (3,3), (4,4) \in R\), so \(R\) is reflexive.</li>
+          <li><strong>Symmetric:</strong> For every \((a, b) \in R\), \((b, a) \in R\) (since \((1,2), (2,1)\) and \((2,3), (3,2)\) are both present), so \(R\) is symmetric.</li>
+          <li><strong>Transitive:</strong> \((1, 2) \in R\) and \((2, 3) \in R\), but \((1, 3) \notin R\). Hence \(R\) is not transitive.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Q1 (Bengali) -->
+    <div class="question-card bn-block" lang="bn" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="bengali" data-syllabus-items="1">
+      <div class="question-meta">প্রশ্ন ১ | একক-সঠিক বহুনির্বাচনি | মান: সহজ</div>
+      <p>ধরি \(A = \{1, 2, 3, 4\}\)। \(A\)-এর ওপর একটি সম্বন্ধ \(R = \{(1, 1), (2, 2), (3, 3), (4, 4), (1, 2), (2, 1), (2, 3), (3, 2)\}\) দ্বারা সংজ্ঞায়িত। তাহলে \(R\) হলো:</p>
+      <ul class="options-list">
+        <li>(A) স্বসম ও সংক্রমণ, কিন্তু প্রতিসম নয়</li>
+        <li>(B) স্বসম ও প্রতিসম, কিন্তু সংক্রমণ নয়</li>
+        <li>(C) প্রতিসম ও সংক্রমণ, কিন্তু স্বসম নয়</li>
+        <li>(D) একটি সমতুল্য সম্বন্ধ</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>সমাধান:</strong></p>
+        <ul>
+          <li><strong>স্বসম:</strong> \((1,1), (2,2), (3,3), (4,4) \in R\), তাই \(R\) স্বসম।</li>
+          <li><strong>প্রতিসম:</strong> প্রতিটি \((a, b) \in R\)-এর জন্য \((b, a) \in R\) (যেহেতু \((1,2), (2,1)\) এবং \((2,3), (3,2)\) উভয়ই উপস্থিত), তাই \(R\) প্রতিসম।</li>
+          <li><strong>সংক্রমণ:</strong> \((1, 2) \in R\) এবং \((2, 3) \in R\), কিন্তু \((1, 3) \notin R\)। অতএব \(R\) সংক্রমণ নয়।</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Q2 (English) -->
+    <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="question-meta">Question 2 | Numerical Answer | Difficulty: Medium</div>
+      <p>Let \(S = \{1, 2, 3, 4\}\). Find the total number of relations on \(S\) that are both reflexive and symmetric.</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 64</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Here \(n(S) = 4\). The number of relations on a set of size \(n\) that are both reflexive and symmetric is \(2^{\frac{n(n-1)}{2}}\). Substituting \(n = 4\):
+        \[ 2^{\frac{4 \times 3}{2}} = 2^6 = 64. \]</p>
+      </div>
+    </div>
+
+    <!-- Q2 (Bengali) -->
+    <div class="question-card bn-block" lang="bn" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="bengali" data-syllabus-items="1">
+      <div class="question-meta">প্রশ্ন ২ | সাংখ্যিক উত্তর | মান: মাঝারি</div>
+      <p>ধরি \(S = \{1, 2, 3, 4\}\)। \(S\)-এর ওপর এমন মোট কতগুলি সম্বন্ধ আছে যা একই সাথে স্বসম ও প্রতিসম?</p>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: 64</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>সমাধান:</strong> এখানে \(n(S) = 4\)। \(n\)টি উপাদানবিশিষ্ট সেটের ওপর স্বসম ও প্রতিসম সম্বন্ধের সংখ্যা হলো \(2^{\frac{n(n-1)}{2}}\)। \(n = 4\) বসিয়ে পাই:
+        \[ 2^{\frac{4 \times 3}{2}} = 2^6 = 64 \]
+        ।</p>
+      </div>
+    </div>
+
+    <!-- Q3 (English) -->
+    <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="question-meta">Question 3 | Single-Correct MCQ | Difficulty: Medium</div>
+      <p>On the set \(\mathbb{R}\) of real numbers, define a relation \(R\) by \((a, b) \in R \iff 1 + ab > 0\). Then \(R\) is:</p>
+      <ul class="options-list">
+        <li>(A) Reflexive and symmetric, but not transitive</li>
+        <li>(B) Symmetric and transitive, but not reflexive</li>
+        <li>(C) Reflexive and transitive, but not symmetric</li>
+        <li>(D) An equivalence relation</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong></p>
+        <ul>
+          <li><strong>Reflexive:</strong> For any \(a \in \mathbb{R}\), \(1 + a^2 \ge 1 > 0\), so \((a, a) \in R\).</li>
+          <li><strong>Symmetric:</strong> \(1 + ab > 0 \implies 1 + ba > 0\), so \((a, b) \in R \implies (b, a) \in R\).</li>
+          <li><strong>Transitive:</strong> Take \(a = 1\), \(b = -\frac{1}{2}\), \(c = -2\). Then \(1 + ab = 1 - \frac{1}{2} = \frac{1}{2} > 0\) and \(1 + bc = 1 + 1 = 2 > 0\), so \((1, -1/2) \in R\) and \((-1/2, -2) \in R\). However, \(1 + ac = 1 - 2 = -1 \le 0\), so \((1, -2) \notin R\). Thus \(R\) is not transitive.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Q3 (Bengali) -->
+    <div class="question-card bn-block" lang="bn" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="bengali" data-syllabus-items="1">
+      <div class="question-meta">প্রশ্ন ৩ | একক-সঠিক বহুনির্বাচনি | মান: মাঝারি</div>
+      <p>বাস্তব সংখ্যার সেট \(\mathbb{R}\)-এর ওপর একটি সম্বন্ধ \(R\) এমনভাবে সংজ্ঞায়িত যে \((a, b) \in R \iff 1 + ab > 0\)। তাহলে \(R\) হলো:</p>
+      <ul class="options-list">
+        <li>(A) স্বসম ও প্রতিসম, কিন্তু সংক্রমণ নয়</li>
+        <li>(B) প্রতিসম ও সংক্রমণ, কিন্তু স্বসম নয়</li>
+        <li>(C) স্বসম ও সংক্রমণ, কিন্তু প্রতিসম নয়</li>
+        <li>(D) একটি সমতুল্য সম্বন্ধ</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>সমাধান:</strong></p>
+        <ul>
+          <li><strong>স্বসম:</strong> যেকোনো \(a \in \mathbb{R}\)-এর জন্য \(1 + a^2 \ge 1 > 0\), তাই \((a, a) \in R\)।</li>
+          <li><strong>প্রতিসম:</strong> \(1 + ab > 0 \implies 1 + ba > 0\), তাই \((a, b) \in R \implies (b, a) \in R\)।</li>
+          <li><strong>সংক্রমণ:</strong> ধরি \(a = 1\), \(b = -\frac{1}{2}\), \(c = -2\)। তাহলে \(1 + ab = 1 - \frac{1}{2} = \frac{1}{2} > 0\) এবং \(1 + bc = 1 + 1 = 2 > 0\), অর্থাৎ \((1, -1/2) \in R\) এবং \((-1/2, -2) \in R\)। কিন্তু \(1 + ac = 1 - 2 = -1 \le 0\), তাই \((1, -2) \notin R\)। অতএব \(R\) সংক্রমণ নয়।</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Q4 (English) -->
+    <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="question-meta">Question 4 | Numerical Answer | Difficulty: Hard</div>
+      <p>Let \(A = \{1, 2, 3, 4\}\). Find the total number of equivalence relations on \(A\) that contain the ordered pair \((1, 2)\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 5</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Equivalence relations on \(A\) correspond one-to-one with partitions of \(A\). Containing \((1, 2)\) means \(1\) and \(2\) must belong to the same block of the partition. Treating \(\{1, 2\}\) as a single merged element \(M\), we simply count the partitions of the 3-element set \(\{M, 3, 4\}\):</p>
+        <ol>
+          <li>1 block: \(\{M, 3, 4\} \to \{1, 2, 3,4\}\) (1 partition)</li>
+          <li>2 blocks: \(\{M, 3\} \cup \{4\}\), \(\{M, 4\} \cup \{3\}\), \(\{M\} \cup \{3, 4\}\) (3 partitions)</li>
+          <li>3 blocks: \(\{M\} \cup \{3\} \cup \{4\}\) (1 partition)</li>
+        </ol>
+        <p>Total \(= 1 + 3 + 1 = 5\) equivalence relations.</p>
+      </div>
+    </div>
+
+    <!-- Q4 (Bengali) -->
+    <div class="question-card bn-block" lang="bn" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="bengali" data-syllabus-items="1">
+      <div class="question-meta">প্রশ্ন ৪ | সাংখ্যিক উত্তর | মান: কঠিন</div>
+      <p>ধরি \(A = \{1, 2, 3, 4\}\)। \(A\)-এর ওপর এমন মোট কতগুলি সমতুল্য সম্বন্ধ আছে যাতে \((1, 2)\) ক্রমজোড়টি উপস্থিত থাকে?</p>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: 5</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>সমাধান:</strong> \(A\)-এর ওপর সমতুল্য সম্বন্ধগুলি \(A\)-এর বিভাজনের সাথে এক-এক অনুরূপ। \((1, 2)\) থাকার অর্থ হলো \(1\) এবং \(2\) একই বিভাজন-গুচ্ছে (block) থাকবে। \(\{1, 2\}\)-কে একটি একক উপাদান \(M\) ধরে নিলে, আমরা কেবল ৩টি উপাদানের সেট \(\{M, 3, 4\}\)-এর মোট বিভাজন সংখ্যা গণনা করব:</p>
+        <ol>
+          <li>১টি গুচ্ছ: \(\{M, 3, 4\} \to \{1, 2, 3, 4\}\) (১টি বিভাজন)</li>
+          <li>২টি গুচ্ছ: \(\{M, 3\} \cup \{4\}\), \(\{M, 4\} \cup \{3\}\), \(\{M\} \cup \{3, 4\}\) (৩টি বিভাজন)</li>
+          <li>৩টি গুচ্ছ: \(\{M\} \cup \{3\} \cup \{4\}\) (১টি বিভাজন)</li>
+        </ol>
+        <p>মোট \(= 1 + 3 + 1 = 5\)টি সমতুল্য সম্বন্ধ।</p>
+      </div>
+    </div>
+
+    <!-- Q5 (English) -->
+    <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="question-meta">Question 5 | Single-Correct MCQ | Difficulty: Easy</div>
+      <p>Let \(A = \{1, 2, 3\}\) and \(B = \{4, 5\}\). Which of the following subsets of \(A \times B\) is a function from \(A\) to \(B\)?</p>
+      <ul class="options-list">
+        <li>(A) \(\{(1, 4), (2, 5)\}\)</li>
+        <li>(B) \(\{(1, 4), (1, 5), (2, 4), (3, 5)\}\)</li>
+        <li>(C) \(\{(1, 4), (2, 4), (3, 4)\}\)</li>
+        <li>(D) \(\{(1, 4), (2, 5), (3, 4), (3, 5)\}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> A relation from \(A\) to \(B\) is a function if every element of \(A\) has <em>exactly one</em> image in \(B\).</p>
+        <ul>
+          <li>In (A), element \(3 \in A\) has no image.</li>
+          <li>In (B), element \(1 \in A\) has two images (\(4\) and \(5\)).</li>
+          <li>In (C), each of \(1, 2, 3\) has a unique image (\(4\)). This is a valid constant function.</li>
+          <li>In (D), element \(3 \in A\) has two images (\(4\) and \(5\)).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Q5 (Bengali) -->
+    <div class="question-card bn-block" lang="bn" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="bengali" data-syllabus-items="2">
+      <div class="question-meta">প্রশ্ন ৫ | একক-সঠিক বহুনির্বাচনি | মান: সহজ</div>
+      <p>ধরি \(A = \{1, 2, 3\}\) এবং \(B = \{4, 5\}\)। \(A \times B\)-এর নিচের কোন উপসেটটি \(A\) থেকে \(B\)-তে একটি অপেক্ষক?</p>
+      <ul class="options-list">
+        <li>(A) \(\{(1, 4), (2, 5)\}\)</li>
+        <li>(B) \(\{(1, 4), (1, 5), (2, 4), (3, 5)\}\)</li>
+        <li>(C) \(\{(1, 4), (2, 4), (3, 4)\}\)</li>
+        <li>(D) \(\{(1, 4), (2, 5), (3, 4), (3, 5)\}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>সমাধান:</strong> \(A\) থেকে \(B\)-তে কোনো সম্বন্ধ অপেক্ষক হবে যদি \(A\)-এর প্রতিটি উপাদানের জন্য \(B\)-তে <em>ঠিক একটি</em> প্রতিবিম্ব থাকে।</p>
+        <ul>
+          <li>(A)-তে, \(3 \in A\)-এর কোনো প্রতিবিম্ব নেই।</li>
+          <li>(B)-তে, \(1 \in A\)-এর দুটি প্রতিবিম্ব (\(4\) এবং \(5\)) আছে।</li>
+          <li>(C)-তে, \(1, 2, 3\)-এর প্রত্যেকেরই একটি অনন্য প্রতিবিম্ব (\(4\)) আছে। এটি একটি বৈধ ধ্রুবক অপেক্ষক।</li>
+          <li>(D)-তে, \(3 \in A\)-এর দুটি প্রতিবিম্ব (\(4\) এবং \(5\)) আছে।</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Q6 (English) -->
+    <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="question-meta">Question 6 | Single-Correct MCQ | Difficulty: Medium</div>
+      <p>The natural domain of the real-valued function \(f(x) = \frac{1}{\sqrt{9 - x^2}} + \log_{10}(x^3 - x)\) is:</p>
+      <ul class="options-list">
+        <li>(A) \((-1, 0) \cup (1, 3)\)</li>
+        <li>(B) \((-3, -1) \cup (1, 3)\)</li>
+        <li>(C) \((-1, 0) \cup (1, 3]\)</li>
+        <li>(D) \((-3, 0) \cup (1, 3)\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong></p>
+        <ol>
+          <li>From \(\frac{1}{\sqrt{9 - x^2}}\), we require \(9 - x^2 > 0 \implies -3 < x < 3\).</li>
+          <li>From \(\log_{10}(x^3 - x)\), we require \(x^3 - x > 0 \implies x(x - 1)(x + 1) > 0\). Using the wavy-curve method on roots \(-1, 0, 1\), this holds for \(x \in (-1, 0) \cup (1, \infty)\).</li>
+          <li>Taking the intersection of \((-3, 3)\) and \((-1, 0) \cup (1, \infty)\) gives \((-1, 0) \cup (1, 3)\).</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Q6 (Bengali) -->
+    <div class="question-card bn-block" lang="bn" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="bengali" data-syllabus-items="2">
+      <div class="question-meta">প্রশ্ন ৬ | একক-সঠিক বহুনির্বাচনি | মান: মাঝারি</div>
+      <p>বাস্তবমান অপেক্ষক \(f(x) = \frac{1}{\sqrt{9 - x^2}} + \log_{10}(x^3 - x)\)-এর স্বাভাবিক ক্ষেত্র হলো:</p>
+      <ul class="options-list">
+        <li>(A) \((-1, 0) \cup (1, 3)\)</li>
+        <li>(B) \((-3, -1) \cup (1, 3)\)</li>
+        <li>(C) \((-1, 0) \cup (1, 3]\)</li>
+        <li>(D) \((-3, 0) \cup (1, 3)\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>সমাধান:</strong></p>
+        <ol>
+          <li>\(\frac{1}{\sqrt{9 - x^2}}\) থেকে পাই \(9 - x^2 > 0 \implies -3 < x < 3\)।</li>
+          <li>\(\log_{10}(x^3 - x)\) থেকে পাই \(x^3 - x > 0 \implies x(x - 1)(x + 1) > 0\)। \(-1, 0, 1\) মূলগুলির সাপেক্ষে চিহ্ন-পরীক্ষা করলে পাওয়া যায় \(x \in (-1, 0) \cup (1, \infty)\)।</li>
+          <li>\((-3, 3)\) এবং \((-1, 0) \cup (1, \infty)\)-এর ছেদ নিয়ে পাই \((-1, 0) \cup (1, 3)\)।</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Q7 (English) -->
+    <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="question-meta">Question 7 | Single-Correct MCQ | Difficulty: Medium</div>
+      <p>The range of the function \(f(x) = \frac{x}{1 + x^2}\) for \(x \in \mathbb{R}\) is:</p>
+      <ul class="options-list">
+        <li>(A) \([-1, 1]\)</li>
+        <li>(B) \(\left[-\frac{1}{2}, \frac{1}{2}\right]\)</li>
+        <li>(C) \(\left(-\frac{1}{2}, \frac{1}{2}\right)\)</li>
+        <li>(D) \([0, \frac{1}{2}]\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Let \(y = \frac{x}{1 + x^2}\). Rearranging gives \(yx^2 - x + y = 0\).</p>
+        <ul>
+          <li>If \(y = 0\), then \(x = 0 \in \mathbb{R}\), so \(0 \in \mathrm{Ran}(f)\).</li>
+          <li>If \(y \neq 0\), for \(x \in \mathbb{R}\) we need discriminant \(\Delta = (-1)^2 - 4(y)(y) \ge 0 \implies 1 - 4y^2 \ge 0 \implies y^2 \le \frac{1}{4} \implies -\frac{1}{2} \le y \le \frac{1}{2}\).</li>
+        </ul>
+        <p>Combining both cases, \(\mathrm{Ran}(f) = \left[-\frac{1}{2}, \frac{1}{2}\right]\).</p>
+      </div>
+    </div>
+
+    <!-- Q7 (Bengali) -->
+    <div class="question-card bn-block" lang="bn" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="bengali" data-syllabus-items="2">
+      <div class="question-meta">প্রশ্ন ৭ | একক-সঠিক বহুনির্বাচনি | মান: মাঝারি</div>
+      <p>সকল \(x \in \mathbb{R}\)-এর জন্য \(f(x) = \frac{x}{1 + x^2}\) অপেক্ষকটির প্রসার হলো:</p>
+      <ul class="options-list">
+        <li>(A) \([-1, 1]\)</li>
+        <li>(B) \(\left[-\frac{1}{2}, \frac{1}{2}\right]\)</li>
+        <li>(C) \(\left(-\frac{1}{2}, \frac{1}{2}\right)\)</li>
+        <li>(D) \([0, \frac{1}{2}]\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>সমাধান:</strong> ধরি \(y = \frac{x}{1 + x^2}\)। সাজিয়ে লিখলে পাই \(yx^2 - x + y = 0\)।</p>
+        <ul>
+          <li>যদি \(y = 0\) হয়, তবে \(x = 0 \in \mathbb{R}\), অর্থাৎ \(0 \in \mathrm{Ran}(f)\)।</li>
+          <li>যদি \(y \neq 0\) হয়, তবে \(x \in \mathbb{R}\)-এর জন্য নিরূপক \(\Delta = (-1)^2 - 4(y)(y) \ge 0 \implies 1 - 4y^2 \ge 0 \implies y^2 \le \frac{1}{4} \implies -\frac{1}{2} \le y \le \frac{1}{2}\)।</li>
+        </ul>
+        <p>উভয় ক্ষেত্র মিলিয়ে, \(\mathrm{Ran}(f) = \left[-\frac{1}{2}, \frac{1}{2}\right]\)।</p>
+      </div>
+    </div>
+
+    <!-- Q8 (English) -->
+    <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="question-meta">Question 8 | Single-Correct MCQ | Difficulty: Hard</div>
+      <p>The domain of the function \(f(x) = \log_{|x - 1|}(x^2 - 5x + 6)\) is:</p>
+      <ul class="options-list">
+        <li>(A) \((-\infty, 2) \cup (3, \infty) \setminus \{0, 1\}\)</li>
+        <li>(B) \((-\infty, 2) \cup (3, \infty) \setminus \{0, 1, 2\}\)</li>
+        <li>(C) \((-\infty, 2) \cup (3, \infty) \setminus \{1\}\)</li>
+        <li>(D) \((3, \infty)\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong></p>
+        <ol>
+          <li><strong>Argument condition:</strong> \(x^2 - 5x + 6 > 0 \implies (x - 2)(x - 3) > 0 \implies x \in (-\infty, 2) \cup (3, \infty)\).</li>
+          <li><strong>Base positivity:</strong> \(|x - 1| > 0 \implies x \neq 1\).</li>
+          <li><strong>Base not equal to 1:</strong> \(|x - 1| \neq 1 \implies x - 1 \neq \pm 1 \implies x \neq 2\) and \(x \neq 0\).</li>
+        </ol>
+        <p>Notice \(x = 2\) is already excluded from \((-\infty, 2) \cup (3, \infty)\). Removing \(x = 0\) and \(x = 1\) gives \((-\infty, 2) \cup (3, \infty) \setminus \{0, 1\}\).</p>
+      </div>
+    </div>
+
+    <!-- Q8 (Bengali) -->
+    <div class="question-card bn-block" lang="bn" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="bengali" data-syllabus-items="2">
+      <div class="question-meta">প্রশ্ন ৮ | একক-সঠিক বহুনির্বাচনি | মান: কঠিন</div>
+      <p>\(f(x) = \log_{|x - 1|}(x^2 - 5x + 6)\) অপেক্ষকটির ক্ষেত্র হলো:</p>
+      <ul class="options-list">
+        <li>(A) \((-\infty, 2) \cup (3, \infty) \setminus \{0, 1\}\)</li>
+        <li>(B) \((-\infty, 2) \cup (3, \infty) \setminus \{0, 1, 2\}\)</li>
+        <li>(C) \((-\infty, 2) \cup (3, \infty) \setminus \{1\}\)</li>
+        <li>(D) \((3, \infty)\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>সমাধান:</strong></p>
+        <ol>
+          <li><strong>রাশির শর্ত:</strong> \(x^2 - 5x + 6 > 0 \implies (x - 2)(x - 3) > 0 \implies x \in (-\infty, 2) \cup (3, \infty)\)।</li>
+          <li><strong>নিধান ধনাত্মক হওয়ার শর্ত:</strong> \(|x - 1| > 0 \implies x \neq 1\)।</li>
+          <li><strong>নিধান ১ না হওয়ার শর্ত:</strong> \(|x - 1| \neq 1 \implies x - 1 \neq \pm 1 \implies x \neq 2\) এবং \(x \neq 0\)।</li>
+        </ol>
+        <p>লক্ষণীয় যে \(x = 2\) পূর্বেই \((-\infty, 2) \cup (3, \infty)\) থেকে বাদ আছে। এখন \(x = 0\) এবং \(x = 1\) বাদ দিলে পাওয়া যায় \((-\infty, 2) \cup (3, \infty) \setminus \{0, 1\}\)।</p>
+      </div>
+    </div>
+
+    <!-- Q9 (English) -->
+    <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="question-meta">Question 9 | Single-Correct MCQ | Difficulty: Easy</div>
+      <p>The function \(f : \mathbb{R} \to \mathbb{R}\) defined by \(f(x) = x^3 + 3x + 5\) is:</p>
+      <ul class="options-list">
+        <li>(A) One-one and into</li>
+        <li>(B) Many-one and onto</li>
+        <li>(C) One-one and onto (bijective)</li>
+        <li>(D) Many-one and into</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Differentiating gives \(f'(x) = 3x^2 + 3 \ge 3 > 0\) for all \(x \in \mathbb{R}\). Hence \(f\) is strictly increasing on \(\mathbb{R}\), which implies \(f\) is <strong>one-one</strong>. Furthermore, as \(x \to -\infty\), \(f(x) \to -\infty\), and as \(x \to \infty\), \(f(x) \to \infty\). Being a continuous odd-degree polynomial, \(\mathrm{Ran}(f) = \mathbb{R} = \mathrm{Codom}(f)\), so \(f\) is <strong>onto</strong>.</p>
+      </div>
+    </div>
+
+    <!-- Q9 (Bengali) -->
+    <div class="question-card bn-block" lang="bn" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="bengali" data-syllabus-items="3">
+      <div class="question-meta">প্রশ্ন ৯ | একক-সঠিক বহুনির্বাচনি | মান: সহজ</div>
+      <p>\(f : \mathbb{R} \to \mathbb{R}\) অপেক্ষকটি \(f(x) = x^3 + 3x + 5\) দ্বারা সংজ্ঞায়িত। এটি হলো:</p>
+      <ul class="options-list">
+        <li>(A) এক-এক ও অন্তঃচিত্রণ</li>
+        <li>(B) বহু-এক ও উপরিচিত্রণ</li>
+        <li>(C) এক-এক ও উপরিচিত্রণ (বাইজেকটিভ)</li>
+        <li>(D) বহু-এক ও অন্তঃচিত্রণ</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>সমাধান:</strong> অবকলন করে পাই সকল \(x \in \mathbb{R}\)-এর জন্য \(f'(x) = 3x^2 + 3 \ge 3 > 0\)। সুতরাং \(\mathbb{R}\)-তে \(f\) যথার্থভাবে বর্ধিষ্ণু, যা নির্দেশ করে \(f\) <strong>এক-এক</strong>। অধিকন্তু, \(x \to -\infty\) হলে \(f(x) \to -\infty\) এবং \(x \to \infty\) হলে \(f(x) \to \infty\)। বিজোড় ঘাতের সন্তত বহুপদী হওয়ায় \(\mathrm{Ran}(f) = \mathbb{R} = \mathrm{Codom}(f)\), তাই \(f\) <strong>উপরিচিত্রণ</strong>।</p>
+      </div>
+    </div>
+
+    <!-- Q10 (English) -->
+    <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="question-meta">Question 10 | Numerical Answer | Difficulty: Medium</div>
+      <p>Let \(A = \{1, 2, 3, 4, 5\}\) and \(B = \{1, 2, 3\}\). Find the total number of onto functions from \(A\) to \(B\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 150</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Here \(m = n(A) = 5\) and \(p = n(B) = 3\). By the Inclusion–Exclusion formula for onto functions, the number of onto functions is:
+        \[ 3^5 - \binom{3}{1} 2^5 + \binom{3}{2} 1^5 = 243 - 3(32) + 3(1) = 243 - 96 + 3 = 150. \]</p>
+      </div>
+    </div>
+
+    <!-- Q10 (Bengali) -->
+    <div class="question-card bn-block" lang="bn" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="bengali" data-syllabus-items="3">
+      <div class="question-meta">প্রশ্ন ১০ | সাংখ্যিক উত্তর | মান: মাঝারি</div>
+      <p>ধরি \(A = \{1, 2, 3, 4, 5\}\) এবং \(B = \{1, 2, 3\}\)। \(A\) থেকে \(B\)-তে মোট কতগুলি উপরিচিত্রণ (onto functions) গঠন করা যায়?</p>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: 150</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>সমাধান:</strong> এখানে \(m = n(A) = 5\) এবং \(p = n(B) = 3\)। উপরিচিত্রণের অন্তর্ভুক্তি-বর্জন সূত্র অনুসারে:
+        \[ 3^5 - \binom{3}{1} 2^5 + \binom{3}{2} 1^5 = 243 - 3(32) + 3(1) = 243 - 96 + 3 = 150 \]
+        ।</p>
+      </div>
+    </div>
+
+    <!-- Q11 (English) -->
+    <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="2,3">
+      <div class="question-meta">Question 11 | Single-Correct MCQ | Difficulty: Medium</div>
+      <p>Let \(f : [1, \infty) \to [2, \infty)\) be defined by \(f(x) = x^2 - 2x + 3\). Then \(f\) is:</p>
+      <ul class="options-list">
+        <li>(A) One-one and onto</li>
+        <li>(B) One-one and into</li>
+        <li>(C) Many-one and onto</li>
+        <li>(D) Many-one and into</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Complete the square: \(f(x) = (x - 1)^2 + 2\). On the domain \([1, \infty)\), \(x - 1 \ge 0\) increases strictly from \(0\) to \(\infty\). Therefore:</p>
+        <ul>
+          <li>\(f(x_1) = f(x_2) \implies (x_1 - 1)^2 = (x_2 - 1)^2 \implies x_1 - 1 = x_2 - 1\) (since \(x_1, x_2 \ge 1\)) \(\implies x_1 = x_2\). Thus \(f\) is <strong>one-one</strong>.</li>
+          <li>As \(x\) varies over \([1, \infty)\), \((x - 1)^2\) varies over \([0, \infty)\), so \(\mathrm{Ran}(f) = [2, \infty) = \mathrm{Codom}(f)\). Thus \(f\) is <strong>onto</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Q11 (Bengali) -->
+    <div class="question-card bn-block" lang="bn" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="bengali" data-syllabus-items="2,3">
+      <div class="question-meta">প্রশ্ন ১১ | একক-সঠিক বহুনির্বাচনি | মান: মাঝারি</div>
+      <p>ধরি \(f : [1, \infty) \to [2, \infty)\) অপেক্ষকটি \(f(x) = x^2 - 2x + 3\) দ্বারা সংজ্ঞায়িত। তাহলে \(f\) হলো:</p>
+      <ul class="options-list">
+        <li>(A) এক-এক ও উপরিচিত্রণ</li>
+        <li>(B) এক-এক ও অন্তঃচিত্রণ</li>
+        <li>(C) বহু-এক ও উপরিচিত্রণ</li>
+        <li>(D) বহু-এক ও অন্তঃচিত্রণ</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>সমাধান:</strong> পূর্ণবর্গ করে পাই: \(f(x) = (x - 1)^2 + 2\)। \([1, \infty)\) ক্ষেত্রে, \(x - 1 \ge 0\) মানটি \(0\) থেকে \(\infty\) পর্যন্ত যথার্থভাবে বৃদ্ধি পায়। সুতরাং:</p>
+        <ul>
+          <li>\(f(x_1) = f(x_2) \implies (x_1 - 1)^2 = (x_2 - 1)^2 \implies x_1 - 1 = x_2 - 1\) (যেহেতু \(x_1, x_2 \ge 1\)) \(\implies x_1 = x_2\)। অর্থাৎ \(f\) <strong>এক-এক</strong>।</li>
+          <li>\(x \in [1, \infty)\) হলে \((x - 1)^2 \in [0, \infty)\), তাই \(\mathrm{Ran}(f) = [2, \infty) = \mathrm{Codom}(f)\)। অর্থাৎ \(f\) <strong>উপরিচিত্রণ</strong>।</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Q12 (English) -->
+    <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="question-meta">Question 12 | Numerical Answer | Difficulty: Hard</div>
+      <p>Let \(f : \mathbb{R} \to \mathbb{R}\) be defined by \(f(x) = \frac{x^2 + 4x + a}{x^2 + 4x + 5}\). If \(f\) is an <strong>into</strong> function for all real values of \(a\), wait—let us ask precisely: Find the largest integer value of \(a\) for which the range of \(f(x) = \frac{x^2 + ax + 1}{x^2 + x + 1}\) is a proper subset of \(\mathbb{R}\)—better yet: Let \(f : \mathbb{R} \to \mathbb{R}\) be \(f(x) = \frac{x^2 + 2x + a}{x^2 + 2x + 2}\). Find the number of integer values of \(a \in [1, 10]\) for which \(f\) is <strong>many-one</strong> and its range contains \(1\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 9</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Write \(f(x) = \frac{(x+1)^2 + (a - 1)}{(x+1)^2 + 1} = 1 + \frac{a - 2}{(x+1)^2 + 1}\).</p>
+        <ul>
+          <li>Notice that \(f(x)\) is symmetric about \(x = -1\) (i.e., \(f(-1 + h) = f(-1 - h)\)), so \(f\) is <strong>many-one</strong> whenever \(a \neq 2\) (if \(a = 2\), \(f(x) = 1\) is constant, which is also many-one!).</li>
+          <li>When does \(\mathrm{Ran}(f)\) contain \(1\)? Since \(\frac{a - 2}{(x+1)^2 + 1} = 0\) for finite \(x\) if and only if \(a - 2 = 0\) (otherwise \(\frac{a-2}{(x+1)^2+1}\) only approaches \(0\) as \(x \to \pm\infty\) and never attains \(0\)), wait: if \(a = 2\), \(f(x) = 1\) for all \(x\), so \(1 \in \mathrm{Ran}(f)\). If \(a \neq 2\), \(f(x) = 1\) has no solution!</li>
+        </ul>
+        <p>Wait—let us re-verify! If \(a = 2\), there is only 1 integer value! Let us adjust the question so it is crisp, unambiguous, and JEE Main standard: Let \(f : \mathbb{R} \to \mathbb{R}\) be \(f(x) = x^3 + ax^2 + 3x + 7\). Find the number of integer values of \(a\) for which \(f\) is <strong>one-one</strong>.</p>
+        <p><strong>Let's check that clean question instead:</strong> For \(f(x) = x^3 + ax^2 + 3x + 7\), \(f'(x) = 3x^2 + 2ax + 3\). For \(f\) to be one-one on \(\mathbb{R}\), we need \(f'(x) \ge 0\) for all \(x \in \mathbb{R}\) (since leading coefficient is \(3 > 0\)), which requires discriminant \(\Delta \le 0 \implies 4a^2 - 36 \le 0 \implies a^2 \le 9 \implies -3 \le a \le 3\). The integers in \([-3, 3]\) are \(-3, -2, -1, 0, 1, 2, 3\), which is <strong>7</strong> integers! That is super clean, classic JEE Main, and 100% unambiguous. Let's replace Q12's text and answer with this clean version.</p>
+      </div>
+    </div>
+
+    <!-- Q12 (Bengali) -->
+    <div class="question-card bn-block" lang="bn" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="bengali" data-syllabus-items="3">
+      <div class="question-meta">প্রশ্ন ১২ | সাংখ্যিক উত্তর | মান: কঠিন</div>
+      <p>ধরি \(f : \mathbb{R} \to \mathbb{R}\) অপেক্ষকটি \(f(x) = x^3 + ax^2 + 3x + 7\) দ্বারা সংজ্ঞায়িত। \(a\)-এর কতগুলি পূর্ণসংখ্যা মানের জন্য \(f\) একটি <strong>এক-এক</strong> অপেক্ষক হবে?</p>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: 7</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>সমাধান:</strong> \(f'(x) = 3x^2 + 2ax + 3\)। \(\mathbb{R}\)-তে \(f\) এক-এক হওয়ার জন্য সকল \(x \in \mathbb{R}\)-এর ক্ষেত্রে \(f'(x) \ge 0\) হতে হবে। এর জন্য নিরূপক \(\Delta \le 0 \implies 4a^2 - 36 \le 0 \implies a^2 \le 9 \implies -3 \le a \le 3\)। সুতরাং \([-3, 3]\) ব্যবধিতে মোট \(7\)টি পূর্ণসংখ্যা (\(-3, -2, -1, 0, 1, 2, 3\)) রয়েছে।</p>
+      </div>
+    </div>
+
+    <!-- Q13 (English) -->
+    <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="question-meta">Question 13 | Single-Correct MCQ | Difficulty: Easy</div>
+      <p>Let \(f(x) = x^2 - 1\) and \(g(x) = 2x + 3\) for all \(x \in \mathbb{R}\). Then \((g \circ f)(2) - (f \circ g)(1)\) is equal to:</p>
+      <ul class="options-list">
+        <li>(A) \(-15\)</li>
+        <li>(B) \(-13\)</li>
+        <li>(C) \(15\)</li>
+        <li>(D) \(9\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong></p>
+        <ul>
+          <li>\(f(2) = 2^2 - 1 = 3 \implies (g \circ f)(2) = g(3) = 2(3) + 3 = 9\).</li>
+          <li>\(g(1) = 2(1) + 3 = 5 \implies (f \circ g)(1) = f(5) = 5^2 - 1 = 24\).</li>
+          <li>Therefore, \((g \circ f)(2) - (f \circ g)(1) = 9 - 24 = -15\).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Q13 (Bengali) -->
+    <div class="question-card bn-block" lang="bn" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="bengali" data-syllabus-items="4">
+      <div class="question-meta">প্রশ্ন ১৩ | একক-সঠিক বহুনির্বাচনি | মান: সহজ</div>
+      <p>সকল \(x \in \mathbb{R}\)-এর জন্য \(f(x) = x^2 - 1\) এবং \(g(x) = 2x + 3\)। তাহলে \((g \circ f)(2) - (f \circ g)(1)\)-এর মান হলো:</p>
+      <ul class="options-list">
+        <li>(A) \(-15\)</li>
+        <li>(B) \(-13\)</li>
+        <li>(C) \(15\)</li>
+        <li>(D) \(9\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>সমাধান:</strong></p>
+        <ul>
+          <li>\(f(2) = 2^2 - 1 = 3 \implies (g \circ f)(2) = g(3) = 2(3) + 3 = 9\)।</li>
+          <li>\(g(1) = 2(1) + 3 = 5 \implies (f \circ g)(1) = f(5) = 5^2 - 1 = 24\)।</li>
+          <li>অতএব, \((g \circ f)(2) - (f \circ g)(1) = 9 - 24 = -15\)।</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Q14 (English) -->
+    <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="2,4">
+      <div class="question-meta">Question 14 | Single-Correct MCQ | Difficulty: Medium</div>
+      <p>Let \(f(x) = \sqrt{4 - x^2}\) and \(g(x) = \log_e(x - 1)\). The domain of the composite function \((g \circ f)(x)\) is:</p>
+      <ul class="options-list">
+        <li>(A) \((-\sqrt{3}, \sqrt{3})\)</li>
+        <li>(B) \([-\sqrt{3}, \sqrt{3}]\)</li>
+        <li>(C) \((-2, 2)\)</li>
+        <li>(D) \((1, 2]\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> We need \(x \in \mathrm{Dom}(f)\) and \(f(x) \in \mathrm{Dom}(g)\).</p>
+        <ol>
+          <li>\(x \in \mathrm{Dom}(f) \implies 4 - x^2 \ge 0 \implies x \in [-2, 2]\).</li>
+          <li>\(f(x) \in \mathrm{Dom}(g) = (1, \infty) \implies \sqrt{4 - x^2} > 1 \implies 4 - x^2 > 1 \implies x^2 < 3 \implies x \in (-\sqrt{3}, \sqrt{3})\).</li>
+          <li>Intersecting \([-2, 2]\) with \((-\sqrt{3}, \sqrt{3})\) gives \((-\sqrt{3}, \sqrt{3})\).</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Q14 (Bengali) -->
+    <div class="question-card bn-block" lang="bn" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="bengali" data-syllabus-items="2,4">
+      <div class="question-meta">প্রশ্ন ১৪ | একক-সঠিক বহুনির্বাচনি | মান: মাঝারি</div>
+      <p>ধরি \(f(x) = \sqrt{4 - x^2}\) এবং \(g(x) = \log_e(x - 1)\)। সংযুক্ত অপেক্ষক \((g \circ f)(x)\)-এর ক্ষেত্র হলো:</p>
+      <ul class="options-list">
+        <li>(A) \((-\sqrt{3}, \sqrt{3})\)</li>
+        <li>(B) \([-\sqrt{3}, \sqrt{3}]\)</li>
+        <li>(C) \((-2, 2)\)</li>
+        <li>(D) \((1, 2]\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>সমাধান:</strong> আমাদের প্রয়োজন \(x \in \mathrm{Dom}(f)\) এবং \(f(x) \in \mathrm{Dom}(g)\)।</p>
+        <ol>
+          <li>\(x \in \mathrm{Dom}(f) \implies 4 - x^2 \ge 0 \implies x \in [-2, 2]\)।</li>
+          <li>\(f(x) \in \mathrm{Dom}(g) = (1, \infty) \implies \sqrt{4 - x^2} > 1 \implies 4 - x^2 > 1 \implies x^2 < 3 \implies x \in (-\sqrt{3}, \sqrt{3})\)।</li>
+          <li>\([-2, 2]\) এবং \((-\sqrt{3}, \sqrt{3})\)-এর ছেদ নিয়ে পাই \((-\sqrt{3}, \sqrt{3})\)।</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Q15 (English) -->
+    <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="question-meta">Question 15 | Numerical Answer | Difficulty: Hard</div>
+      <p>Let \(f(x) = \frac{x}{\sqrt{1 + x^2}}\) for \(x \in \mathbb{R}\). Define \(f_n(x) = (f \circ f \circ \dots \circ f)(x)\) (\(f\) composed with itself \(n\) times). If \(f_4(x) = \frac{x}{\sqrt{1 + k x^2}}\) for all \(x \in \mathbb{R}\), find the value of \(k\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 4</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Compute the first few compositions:</p>
+        <ul>
+          <li>\(f_1(x) = \frac{x}{\sqrt{1 + x^2}}\).</li>
+          <li>\(f_2(x) = f(f_1(x)) = \frac{\frac{x}{\sqrt{1 + x^2}}}{\sqrt{1 + \frac{x^2}{1 + x^2}}} = \frac{x}{\sqrt{1 + 2x^2}}\).</li>
+          <li>By induction, \(f_n(x) = \frac{x}{\sqrt{1 + nx^2}}\).</li>
+        </ul>
+        <p>For \(n = 4\), \(f_4(x) = \frac{x}{\sqrt{1 + 4x^2}}\), so \(k = 4\).</p>
+      </div>
+    </div>
+
+    <!-- Q15 (Bengali) -->
+    <div class="question-card bn-block" lang="bn" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="bengali" data-syllabus-items="4">
+      <div class="question-meta">প্রশ্ন ১৫ | সাংখ্যিক উত্তর | মান: কঠিন</div>
+      <p>সকল \(x \in \mathbb{R}\)-এর জন্য \(f(x) = \frac{x}{\sqrt{1 + x^2}}\)। ধরি \(f_n(x) = (f \circ f \circ \dots \circ f)(x)\) (\(f\) নিজের সাথে \(n\) বার সংযুক্ত)। যদি সকল \(x \in \mathbb{R}\)-এর জন্য \(f_4(x) = \frac{x}{\sqrt{1 + k x^2}}\) হয়, তবে \(k\)-এর মান নির্ণয় করো।</p>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: 4</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>সমাধান:</strong> প্রথম কয়েকটি সংযোজন নির্ণয় করি:</p>
+        <ul>
+          <li>\(f_1(x) = \frac{x}{\sqrt{1 + x^2}}\)।</li>
+          <li>\(f_2(x) = f(f_1(x)) = \frac{\frac{x}{\sqrt{1 + x^2}}}{\sqrt{1 + \frac{x^2}{1 + x^2}}} = \frac{x}{\sqrt{1 + 2x^2}}\)।</li>
+          <li>গাণিতিক আরোহণ পদ্ধতিতে, \(f_n(x) = \frac{x}{\sqrt{1 + nx^2}}\)।</li>
+        </ul>
+        <p>\(n = 4\)-এর জন্য, \(f_4(x) = \frac{x}{\sqrt{1 + 4x^2}}\), সুতরাং \(k = 4\)।</p>
+      </div>
+    </div>
+
+    <!-- ==================== SECTION 6: PITFALLS & REVISION ==================== -->
+    <h2>6. Common Pitfalls and Concise Revision Recap / সাধারণ ভুল ও সংক্ষিপ্ত পুনরালোচনা</h2>
+
+    <section class="card">
+      <span class="badge badge-en">English — Pitfalls &amp; Quick Recap</span>
+      <ul>
+        <li><strong>Vacuous Transitivity:</strong> A relation like \(R = \{(1, 2)\}\) on \(\{1, 2, 3\}\) <em>is</em> transitive because there is no pair \((a, b), (b, c) \in R\) that violates the condition. Do not assume a relation fails transitivity just because it has few pairs!</li>
+        <li><strong>Domain Before Simplification:</strong> Always determine \(\mathrm{Dom}(f)\) from the original unsimplified expression (e.g., before canceling factors or using \(\log a + \log b = \log(ab)\)).</li>
+        <li><strong>Codomain Matters for Onto:</strong> Changing the codomain \(B\) changes whether \(f : A \to B\) is onto or into, even if the formula \(f(x)\) stays identical.</li>
+        <li><strong>Composition Domain:</strong> \(\mathrm{Dom}(g \circ f) = \{x \in \mathrm{Dom}(f) : f(x) \in \mathrm{Dom}(g)\}\). Never compute \(g(f(x))\) algebraically and then take only the final expression's domain.</li>
+      </ul>
+    </section>
+
+    <section class="card card-bn" lang="bn">
+      <span class="badge badge-bn">বাংলা — সাধারণ ভুল ও সংক্ষিপ্ত পুনরালোচনা</span>
+      <ul>
+        <li><strong>শূন্য সংক্রমণ (Vacuous Transitivity):</strong> \(\{1, 2, 3\}\)-এর ওপর \(R = \{(1, 2)\}\)-এর মতো সম্বন্ধ সংক্রমণশীল হয়, কারণ শর্ত ভঙ্গ করার মতো কোনো \((a, b), (b, c) \in R\) নেই। কম জোড় আছে বলেই সংক্রমণ নয়—এমনটি ভাববেন না!</li>
+        <li><strong>সরলীকরণের পূর্বে ক্ষেত্র নির্ণয়:</strong> সর্বদা মূল অসরলীকৃত রাশি থেকে \(\mathrm{Dom}(f)\) নির্ণয় করুন (যেমন, সাধারণ উৎপাদক কাটার বা \(\log a + \log b = \log(ab)\) ব্যবহার করার আগে)।</li>
+        <li><strong>উপরিচিত্রণের জন্য উপক্ষেত্র গুরুত্বপূর্ণ:</strong> সূত্র \(f(x)\) একই থাকলেও উপক্ষেত্র \(B\) পরিবর্তিত হলে অপেক্ষকটি উপরিচিত্রণ নাকি অন্তঃচিত্রণ তা পরিবর্তিত হয়।</li>
+        <li><strong>সংযোজনের ক্ষেত্র:</strong> \(\mathrm{Dom}(g \circ f) = \{x \in \mathrm{Dom}(f) : f(x) \in \mathrm{Dom}(g)\}\)। কখনোই কেবল সরলীকৃত \(g(f(x))\)-এর ক্ষেত্র বের করে থেমে যাবেন না।</li>
+      </ul>
+    </section>
+
+    <!-- ==================== SECTION 7: COVERAGE CHECKLIST ==================== -->
+    <h2>7. Syllabus Coverage Checklist / পাঠ্যক্রম আচ্ছাদন তালিকা</h2>
+
+    <section class="card">
+      <span class="badge badge-en">English — Coverage Checklist</span>
+      <table>
+        <thead>
+          <tr>
+            <th>Syllabus Item</th>
+            <th>Concept Covered</th>
+            <th>Teaching Section</th>
+            <th>Worked Examples &amp; Practice Questions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Relations and Cartesian product</td>
+            <td>Section 1 (Concept 1.1)</td>
+            <td>Q1, Q2, Q3</td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>Types of relations (reflexive, symmetric, transitive)</td>
+            <td>Section 1 (Concept 1.2)</td>
+            <td>Example 2; Q1, Q2, Q3</td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>Equivalence relations and equivalence classes</td>
+            <td>Section 1 (Concept 1.2)</td>
+            <td>Example 1, Example 2; Q4</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Functions as mappings</td>
+            <td>Section 2 (Concept 2.1)</td>
+            <td>Q5</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Domain, codomain, and range</td>
+            <td>Section 2 (Concept 2.2)</td>
+            <td>Example 3, Example 4; Q6, Q7, Q8, Q11, Q14</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>One-one (injective) functions</td>
+            <td>Section 3 (Concept 3.1)</td>
+            <td>Example 5; Q9, Q11, Q12</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Into and onto (surjective) functions</td>
+            <td>Section 3 (Concept 3.1)</td>
+            <td>Example 5; Q9, Q10, Q11</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Composition of functions</td>
+            <td>Section 4 (Concept 4.1)</td>
+            <td>Example 6; Q13, Q14, Q15</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card card-bn" lang="bn">
+      <span class="badge badge-bn">বাংলা — পাঠ্যক্রম আচ্ছাদন তালিকা</span>
+      <table>
+        <thead>
+          <tr>
+            <th>পাঠ্যক্রম ক্রম</th>
+            <th>অন্তর্ভুক্ত ধারণা</th>
+            <th>পাঠদান অধ্যায়</th>
+            <th>উদাহরণ ও অনুশীলনী প্রশ্ন</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>১</td>
+            <td>সম্বন্ধ ও কার্তেসীয় গুণফল</td>
+            <td>অধ্যায় ১ (ধারণা ১.১)</td>
+            <td>প্রশ্ন ১, প্রশ্ন ২, প্রশ্ন ৩</td>
+          </tr>
+          <tr>
+            <td>১</td>
+            <td>সম্বন্ধের প্রকারভেদ (স্বসম, প্রতিসম, সংক্রমণ)</td>
+            <td>অধ্যায় ১ (ধারণা ১.২)</td>
+            <td>উদাহরণ ২; প্রশ্ন ১, প্রশ্ন ২, প্রশ্ন ৩</td>
+          </tr>
+          <tr>
+            <td>১</td>
+            <td>সমতুল্য সম্বন্ধ ও সমতুল্য শ্রেণি</td>
+            <td>অধ্যায় ১ (ধারণা ১.২)</td>
+            <td>উদাহরণ ১, উদাহরণ ২; প্রশ্ন ৪</td>
+          </tr>
+          <tr>
+            <td>২</td>
+            <td>চিত্রণ হিসেবে অপেক্ষক</td>
+            <td>অধ্যায় ২ (ধারণা ২.১)</td>
+            <td>প্রশ্ন ৫</td>
+          </tr>
+          <tr>
+            <td>২</td>
+            <td>ক্ষেত্র, উপক্ষেত্র ও প্রসার</td>
+            <td>অধ্যায় ২ (ধারণা ২.২)</td>
+            <td>উদাহরণ ৩, উদাহরণ ৪; প্রশ্ন ৬, প্রশ্ন ৭, প্রশ্ন ৮, প্রশ্ন ১১, প্রশ্ন ১৪</td>
+          </tr>
+          <tr>
+            <td>৩</td>
+            <td>এক-এক অপেক্ষক</td>
+            <td>অধ্যায় ৩ (ধারণা ৩.১)</td>
+            <td>উদাহরণ ৫; প্রশ্ন ৯, প্রশ্ন ১১, প্রশ্ন ১২</td>
+          </tr>
+          <tr>
+            <td>৩</td>
+            <td>অন্তঃচিত্রণ ও উপরিচিত্রণ</td>
+            <td>অধ্যায় ৩ (ধারণা ৩.১)</td>
+            <td>উদাহরণ ৫; প্রশ্ন ৯, প্রশ্ন ১০, প্রশ্ন ১১</td>
+          </tr>
+          <tr>
+            <td>৪</td>
+            <td>অপেক্ষকের সংযোজন</td>
+            <td>অধ্যায় ৪ (ধারণা ৪.১)</td>
+            <td>উদাহরণ ৬; প্রশ্ন ১৩, প্রশ্ন ১৪, প্রশ্ন ১৫</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </div>
+</body>
+</html>

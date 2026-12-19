@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matrices — JEE Main Tutorial (English &amp; Bengali)</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: false
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'svg']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans Bengali", "Bangla Sangam MN", "Kohinoor Bangla", "Vrinda", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      color: #1E293B;
+      background-color: #FFFFFF;
+    }
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 20px 40px 20px;
+    }
+    h1, h2, h3, h4 {
+      color: #0F172A;
+      line-height: 1.3;
+      margin-top: 1.5em;
+      margin-bottom: 0.6em;
+    }
+    h1 {
+      font-size: 1.9rem;
+      margin-top: 0;
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 8px;
+    }
+    h2 {
+      font-size: 1.45rem;
+      border-left: 4px solid #2563EB;
+      padding-left: 10px;
+    }
+    h3 {
+      font-size: 1.18rem;
+      color: #1E3A8A;
+    }
+    h4 {
+      font-size: 1.04rem;
+      color: #0F766E;
+    }
+    p {
+      margin: 0 0 0.9em 0;
+      overflow-wrap: break-word;
+    }
+    ul, ol {
+      margin: 0 0 1em 0;
+      padding-left: 1.4em;
+    }
+    li {
+      margin-bottom: 0.45em;
+    }
+    .lang-block {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      max-width: 100%;
+    }
+    .lang-block-bn {
+      background-color: #F0FDFA;
+      border: 1px solid #99F6E4;
+    }
+    .lang-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      background-color: #2563EB;
+      color: #FFFFFF;
+    }
+    .lang-badge-bn {
+      background-color: #0D9488;
+      color: #FFFFFF;
+    }
+    .meta-bar {
+      font-size: 0.92rem;
+      color: #334155;
+      background-color: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+    .formula-box {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #0D9488;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      max-width: 100%;
+    }
+    .note-box {
+      background-color: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid #D97706;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 12px 0;
+    }
+    .example-card {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-top: 3px solid #0D9488;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      max-width: 100%;
+    }
+    .question-card {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-top: 3px solid #2563EB;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      max-width: 100%;
+    }
+    .q-meta {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 6px;
+    }
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 10px 0;
+    }
+    .options-list li {
+      padding: 4px 8px;
+      margin-bottom: 4px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 4px;
+    }
+    .answer-box {
+      background-color: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      border-radius: 5px;
+      padding: 8px 12px;
+      margin: 10px 0 8px 0;
+      font-weight: 600;
+      color: #065F46;
+    }
+    .solution-box {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 5px;
+      padding: 10px 12px;
+      margin-top: 6px;
+    }
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 0.93rem;
+      table-layout: fixed;
+    }
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+    th {
+      background-color: #E2E8F0;
+      color: #0F172A;
+      font-weight: 700;
+    }
+    .svg-wrap {
+      margin: 14px 0;
+      text-align: center;
+      max-width: 100%;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    mjx-container {
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+    @page {
+      size: A4;
+      margin: 16mm;
+    }
+    @media print {
+      body {
+        background-color: #FFFFFF;
+        color: #000000;
+        font-size: 10.5pt;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .lang-block, .example-card, .question-card, .svg-wrap, .formula-box, .note-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      h2, h3, h4 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="container">
+
+    <!-- HEADER & OVERVIEW: ENGLISH -->
+    <section class="lang-block">
+      <span class="lang-badge">English</span>
+      <h1>Matrices — JEE Main Study Tutorial</h1>
+      <div class="meta-bar">
+        <strong>Exam Standard:</strong> JEE Main &nbsp;|&nbsp;
+        <strong>Scope:</strong> (1) Matrices, their orders, types and algebra; (2) Addition, scalar multiplication and multiplication of matrices
+      </div>
+      <p>
+        Matrices provide a compact rectangular arrangement of numbers or functions that turns multi-variable linear relationships into single algebraic expressions. In JEE Main, questions from this chapter frequently test careful index manipulation, classification of special matrices, transpose and trace identities, and non-commutative matrix multiplication.
+      </p>
+      <h3>Learning Objectives</h3>
+      <ul>
+        <li>Represent data and index rules using an \(m \times n\) matrix and determine its order and entries.</li>
+        <li>Classify matrices (row, column, square, diagonal, scalar, identity, triangular, zero, symmetric, skew-symmetric) and compute the trace and transpose.</li>
+        <li>Perform matrix addition, subtraction, and scalar multiplication, and verify matrix equality.</li>
+        <li>Apply the row-by-column rule for matrix multiplication, evaluate powers and matrix polynomials, and recognize where matrix algebra differs from real-number algebra.</li>
+      </ul>
+    </section>
+
+    <!-- HEADER & OVERVIEW: BENGALI -->
+    <section class="lang-block lang-block-bn" lang="bn">
+      <span class="lang-badge lang-badge-bn">বাংলা (Bengali)</span>
+      <h1>ম্যাট্রিক্স — JEE Main পাঠ্য সহায়িকা</h1>
+      <div class="meta-bar">
+        <strong>পরীক্ষার মান:</strong> JEE Main &nbsp;|&nbsp;
+        <strong>পাঠ্যক্রম:</strong> (১) ম্যাট্রিক্স, তাদের ক্রম, প্রকারভেদ ও বীজগণিত; (২) ম্যাট্রিক্সের যোগ, স্কেলার গুণন ও গুণন
+      </div>
+      <p>
+        ম্যাট্রিক্স হলো সংখ্যা বা অপেক্ষকের একটি সুবিন্যস্ত আয়তাকার সজ্জা, যা একাধিক চলরাশির রৈখিক সম্পর্ককে একটি একক বীজগাণিতিক রাশিতে প্রকাশ করে। JEE Main পরীক্ষায় এই অধ্যায় থেকে সাধারণত সূচকভিত্তিক পদ নির্ণয়, বিশেষ ধরনের ম্যাট্রিক্স শনাক্তকরণ, পরিবর্ত (ট্রান্সপোজ) ও ট্রেস সংক্রান্ত অভেদ, এবং অ-বিনিময়যোগ্য ম্যাট্রিক্স গুণনের ওপর প্রশ্ন আসে।
+      </p>
+      <h3>শিখন উদ্দেশ্য</h3>
+      <ul>
+        <li>\(m \times n\) ম্যাট্রিক্সের মাধ্যমে সূচকীয় নিয়ম প্রকাশ করা এবং ম্যাট্রিক্সের ক্রম ও পদ নির্ণয় করা।</li>
+        <li>বিভিন্ন প্রকার ম্যাট্রিক্স (সারি, স্তম্ভ, বর্গ, কর্ণ, স্কেলার, একক বা অভেদ, ত্রিভুজাকার, শূন্য, প্রতিসম, বিপ্রতিসম) চেনা এবং ট্রেস ও পরিবর্ত ম্যাট্রিক্স নির্ণয় করা।</li>
+        <li>ম্যাট্রিক্সের যোগ, বিয়োগ, স্কেলার গুণন এবং দুটি ম্যাট্রিক্সের সমতা প্রয়োগ করা।</li>
+        <li>সারি-স্তম্ভ নিয়মে ম্যাট্রিক্স গুণন, ম্যাট্রিক্সের ঘাত ও বহুপদী রাশি নির্ণয় করা এবং বাস্তব সংখ্যার বীজগণিতের সাথে ম্যাট্রিক্স বীজগণিতের পার্থক্য বোঝা।</li>
+      </ul>
+    </section>
+
+    <!-- CONCEPT 1: ENGLISH -->
+    <section class="lang-block" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-badge">English</span>
+      <h2>1. Matrix Definition, Notation, Order, and Construction</h2>
+      <p>
+        A <strong>matrix</strong> is a rectangular array of \(mn\) numbers (real or complex) or functions arranged in \(m\) horizontal lines called <strong>rows</strong> and \(n\) vertical lines called <strong>columns</strong>, enclosed within square brackets \([\,\cdot\,]\) or parentheses \((\,\cdot\,)\). Matrices are usually denoted by capital letters such as \(A, B, C\), while their entries (elements) are denoted by lowercase letters with double subscripts.
+      </p>
+      <div class="formula-box">
+        \[
+          A = [a_{ij}]_{m \times n} =
+          \begin{bmatrix}
+            a_{11} & a_{12} & \cdots & a_{1j} & \cdots & a_{1n} \\
+            a_{21} & a_{22} & \cdots & a_{2j} & \cdots & a_{2n} \\
+            \vdots & \vdots & \ddots & \vdots & \ddots & \vdots \\
+            a_{i1} & a_{i2} & \cdots & a_{ij} & \cdots & a_{in} \\
+            \vdots & \vdots & \ddots & \vdots & \ddots & \vdots \\
+            a_{m1} & a_{m2} & \cdots & a_{mj} & \cdots & a_{mn}
+          \end{bmatrix}
+        \]
+      </div>
+      <ul>
+        <li><strong>Order of a Matrix:</strong> A matrix having \(m\) rows and \(n\) columns is said to be of <strong>order</strong> \(m \times n\) (read as “\(m\) by \(n\)”). Never multiply \(m\) and \(n\) when stating the order.</li>
+        <li><strong>Total Number of Elements:</strong> An \(m \times n\) matrix contains exactly \(m \cdot n\) elements.</li>
+        <li><strong>Position Index \((i, j)\):</strong> The element \(a_{ij}\) lies at the intersection of the \(i\)-th row (\(1 \le i \le m\)) and the \(j\)-th column (\(1 \le j \le n\)).</li>
+        <li><strong>Construction from a Rule:</strong> If a formula for \(a_{ij}\) is given in terms of \(i\) and \(j\), evaluate it for every valid pair \((i, j)\) to write the complete matrix.</li>
+      </ul>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 560 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="560" height="220" fill="#F8FAFC" rx="8" />
+          <text x="280" y="24" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#1E293B">Structure of an m × n Matrix A = [a_ij]</text>
+          <!-- Matrix Brackets -->
+          <path d="M135,48 L120,48 L120,185 L135,185" fill="none" stroke="#1E293B" stroke-width="3" />
+          <path d="M425,48 L440,48 L440,185 L425,185" fill="none" stroke="#1E293B" stroke-width="3" />
+          <!-- Row i highlight -->
+          <rect x="132" y="102" width="296" height="30" fill="#DBEAFE" rx="4" />
+          <!-- Col j highlight -->
+          <rect x="262" y="54" width="64" height="126" fill="#CCFBF1" fill-opacity="0.7" rx="4" />
+          <!-- Intersection cell a_ij -->
+          <rect x="262" y="102" width="64" height="30" fill="#2563EB" rx="4" />
+          <text x="294" y="122" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">a_ij</text>
+          <!-- Other sample entries -->
+          <text x="175" y="76" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">a_11</text>
+          <text x="294" y="76" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#0F766E">a_1j</text>
+          <text x="392" y="76" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">a_1n</text>
+          <text x="175" y="122" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E3A8A">a_i1</text>
+          <text x="392" y="122" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E3A8A">a_in</text>
+          <text x="175" y="168" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">a_m1</text>
+          <text x="294" y="168" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#0F766E">a_mj</text>
+          <text x="392" y="168" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">a_mn</text>
+          <!-- Labels -->
+          <line x1="65" y1="117" x2="115" y2="117" stroke="#2563EB" stroke-width="2" />
+          <text x="60" y="121" text-anchor="end" font-family="sans-serif" font-size="12" font-weight="700" fill="#2563EB">Row i</text>
+          <line x1="294" y1="36" x2="294" y2="52" stroke="#0D9488" stroke-width="2" />
+          <text x="294" y="206" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#0D9488">Column j (j = 1 to n)</text>
+          <text x="455" y="121" text-anchor="start" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E293B">Order: m × n</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- CONCEPT 1: BENGALI -->
+    <section class="lang-block lang-block-bn" lang="bn" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="bengali" data-syllabus-items="1">
+      <span class="lang-badge lang-badge-bn">বাংলা (Bengali)</span>
+      <h2>১. ম্যাট্রিক্সের সংজ্ঞা, প্রতীক, ক্রম এবং গঠন</h2>
+      <p>
+        \(mn\) সংখ্যক সংখ্যা (বাস্তব বা জটিল) বা অপেক্ষককে \(m\) সংখ্যক অনুভূমিক রেখা (যাদের <strong>সারি</strong> বা row বলে) এবং \(n\) সংখ্যক উল্লম্ব রেখায় (যাদের <strong>স্তম্ভ</strong> বা column বলে) সাজিয়ে তৃতীয় বন্ধনী \([\,\cdot\,]\) বা প্রথম বন্ধনীর \((\,\cdot\,)\) মধ্যে আবদ্ধ করলে যে আয়তাকার সজ্জা পাওয়া যায়, তাকে <strong>ম্যাট্রিক্স</strong> বলে। ম্যাট্রিক্সকে সাধারণত বড় হাতের অক্ষর \(A, B, C\) দিয়ে এবং এর পদগুলিকে (elements) দ্বৈত-সূচকযুক্ত ছোট হাতের অক্ষর দিয়ে প্রকাশ করা হয়।
+      </p>
+      <div class="formula-box">
+        \[
+          A = [a_{ij}]_{m \times n} =
+          \begin{bmatrix}
+            a_{11} & a_{12} & \cdots & a_{1j} & \cdots & a_{1n} \\
+            a_{21} & a_{22} & \cdots & a_{2j} & \cdots & a_{2n} \\
+            \vdots & \vdots & \ddots & \vdots & \ddots & \vdots \\
+            a_{i1} & a_{i2} & \cdots & a_{ij} & \cdots & a_{in} \\
+            \vdots & \vdots & \ddots & \vdots & \ddots & \vdots \\
+            a_{m1} & a_{m2} & \cdots & a_{mj} & \cdots & a_{mn}
+          \end{bmatrix}
+        \]
+      </div>
+      <ul>
+        <li><strong>ম্যাট্রিক্সের ক্রম (Order):</strong> কোনো ম্যাট্রিক্সে \(m\) সংখ্যক সারি এবং \(n\) সংখ্যক স্তম্ভ থাকলে তার <strong>ক্রম</strong> হলো \(m \times n\) (“\(m\) বাই \(n\)”)। ক্রম লেখার সময় \(m\) ও \(n\)-কে গুণ করে একটি সংখ্যা লেখা যাবে না।</li>
+        <li><strong>মোট পদের সংখ্যা:</strong> একটি \(m \times n\) ক্রমের ম্যাট্রিক্সে ঠিক \(m \cdot n\) সংখ্যক পদ থাকে।</li>
+        <li><strong>অবস্থান সূচক \((i, j)\):</strong> \(a_{ij}\) পদটি \(i\)-তম সারি (\(1 \le i \le m\)) এবং \(j\)-তম স্তম্ভের (\(1 \le j \le n\)) ছেদবিন্দুতে অবস্থিত।</li>
+        <li><strong>নিয়ম থেকে গঠন:</strong> \(i\) ও \(j\)-এর সাপেক্ষে \(a_{ij}\)-এর কোনো সূত্র দেওয়া থাকলে, প্রতিটি বৈধ \((i, j)\) জোড়ার জন্য মান বের করে সম্পূর্ণ ম্যাট্রিক্সটি গঠন করা যায়।</li>
+      </ul>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 560 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="560" height="220" fill="#F8FAFC" rx="8" />
+          <text x="280" y="24" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#1E293B">m × n ক্রমের ম্যাট্রিক্স A = [a_ij]-এর গঠন</text>
+          <path d="M135,48 L120,48 L120,185 L135,185" fill="none" stroke="#1E293B" stroke-width="3" />
+          <path d="M425,48 L440,48 L440,185 L425,185" fill="none" stroke="#1E293B" stroke-width="3" />
+          <rect x="132" y="102" width="296" height="30" fill="#DBEAFE" rx="4" />
+          <rect x="262" y="54" width="64" height="126" fill="#CCFBF1" fill-opacity="0.7" rx="4" />
+          <rect x="262" y="102" width="64" height="30" fill="#2563EB" rx="4" />
+          <text x="294" y="122" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">a_ij</text>
+          <text x="175" y="76" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">a_11</text>
+          <text x="294" y="76" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#0F766E">a_1j</text>
+          <text x="392" y="76" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">a_1n</text>
+          <text x="175" y="122" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E3A8A">a_i1</text>
+          <text x="392" y="122" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E3A8A">a_in</text>
+          <text x="175" y="168" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">a_m1</text>
+          <text x="294" y="168" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#0F766E">a_mj</text>
+          <text x="392" y="168" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">a_mn</text>
+          <line x1="70" y1="117" x2="115" y2="117" stroke="#2563EB" stroke-width="2" />
+          <text x="65" y="121" text-anchor="end" font-family="sans-serif" font-size="12" font-weight="700" fill="#2563EB">i-তম সারি</text>
+          <line x1="294" y1="36" x2="294" y2="52" stroke="#0D9488" stroke-width="2" />
+          <text x="294" y="206" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#0D9488">j-তম স্তম্ভ (j = 1 থেকে n)</text>
+          <text x="452" y="121" text-anchor="start" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E293B">ক্রম: m × n</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- CONCEPT 2: ENGLISH -->
+    <section class="lang-block" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-badge">English</span>
+      <h2>2. Classification and Special Types of Matrices</h2>
+      <p>
+        Matrices are classified according to their order and the pattern of their entries. Understanding these definitions prevents common traps in JEE Main multiple-choice questions.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Matrix Type</th>
+            <th>Defining Condition</th>
+            <th>Key Example / Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Row Matrix</strong></td>
+            <td>\(m = 1\) (order \(1 \times n\))</td>
+            <td>\(\begin{bmatrix} 3 & -1 & 4 \end{bmatrix}\) (only one row)</td>
+          </tr>
+          <tr>
+            <td><strong>Column Matrix</strong></td>
+            <td>\(n = 1\) (order \(m \times 1\))</td>
+            <td>\(\begin{bmatrix} 2 \\ 5 \end{bmatrix}\) (only one column)</td>
+          </tr>
+          <tr>
+            <td><strong>Rectangular Matrix</strong></td>
+            <td>\(m \neq n\)</td>
+            <td>Number of rows differs from columns</td>
+          </tr>
+          <tr>
+            <td><strong>Square Matrix</strong></td>
+            <td>\(m = n\) (order \(n\))</td>
+            <td>Elements \(a_{11}, a_{22}, \dots, a_{nn}\) form the <strong>principal diagonal</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Zero (Null) Matrix</strong></td>
+            <td>\(a_{ij} = 0\) for all \(i, j\)</td>
+            <td>Denoted by \(O_{m \times n}\) or \(O\); can be rectangular or square</td>
+          </tr>
+          <tr>
+            <td><strong>Diagonal Matrix</strong></td>
+            <td>Square matrix with \(a_{ij} = 0\) for all \(i \neq j\)</td>
+            <td>Diagonal entries \(a_{ii}\) may be zero or non-zero; denoted \(\mathrm{diag}(d_1, \dots, d_n)\)</td>
+          </tr>
+          <tr>
+            <td><strong>Scalar Matrix</strong></td>
+            <td>Diagonal matrix with \(a_{ii} = k\) for all \(i\)</td>
+            <td>Every scalar matrix is diagonal, but not conversely; \(kI_n\)</td>
+          </tr>
+          <tr>
+            <td><strong>Identity (Unit) Matrix</strong></td>
+            <td>Scalar matrix with \(a_{ii} = 1\) for all \(i\)</td>
+            <td>Denoted \(I_n\); \(a_{ij} = 1\) if \(i=j\), else \(0\)</td>
+          </tr>
+          <tr>
+            <td><strong>Upper Triangular Matrix</strong></td>
+            <td>Square matrix with \(a_{ij} = 0\) for all \(i &gt; j\)</td>
+            <td>All entries strictly below the principal diagonal are \(0\)</td>
+          </tr>
+          <tr>
+            <td><strong>Lower Triangular Matrix</strong></td>
+            <td>Square matrix with \(a_{ij} = 0\) for all \(i &lt; j\)</td>
+            <td>All entries strictly above the principal diagonal are \(0\)</td>
+          </tr>
+        </tbody>
+      </table>
+      <h3>Trace of a Square Matrix</h3>
+      <p>
+        For a square matrix \(A = [a_{ij}]_{n \times n}\), the <strong>trace</strong> of \(A\), written \(\mathrm{tr}(A)\), is the sum of its principal diagonal elements:
+      </p>
+      <div class="formula-box">
+        \[\mathrm{tr}(A) = \sum_{i=1}^{n} a_{ii} = a_{11} + a_{22} + \cdots + a_{nn}\]
+      </div>
+      <p>
+        The trace is defined <em>only</em> for square matrices. Moreover, \(\mathrm{tr}(I_n) = n\) and \(\mathrm{tr}(O_n) = 0\).
+      </p>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 560 150" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="560" height="150" fill="#F8FAFC" rx="8" />
+          <!-- Diagonal Matrix -->
+          <text x="95" y="24" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#1E293B">Diagonal Matrix</text>
+          <rect x="45" y="34" width="100" height="96" fill="#FFFFFF" stroke="#1E293B" stroke-width="2" rx="4" />
+          <rect x="52" y="40" width="26" height="24" fill="#DBEAFE" rx="3" />
+          <rect x="82" y="70" width="26" height="24" fill="#DBEAFE" rx="3" />
+          <rect x="112" y="100" width="26" height="24" fill="#DBEAFE" rx="3" />
+          <text x="65" y="57" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#2563EB">d₁</text>
+          <text x="95" y="57" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#64748B">0</text>
+          <text x="125" y="57" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#64748B">0</text>
+          <text x="65" y="87" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#64748B">0</text>
+          <text x="95" y="87" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#2563EB">d₂</text>
+          <text x="125" y="87" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#64748B">0</text>
+          <text x="65" y="117" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#64748B">0</text>
+          <text x="95" y="117" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#64748B">0</text>
+          <text x="125" y="117" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#2563EB">d₃</text>
+
+          <!-- Upper Triangular -->
+          <text x="280" y="24" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#1E293B">Upper Triangular</text>
+          <rect x="230" y="34" width="100" height="96" fill="#FFFFFF" stroke="#1E293B" stroke-width="2" rx="4" />
+          <polygon points="236,39 324,39 324,124" fill="#CCFBF1" />
+          <text x="250" y="57" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#0F766E">*</text>
+          <text x="280" y="57" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#0F766E">*</text>
+          <text x="310" y="57" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#0F766E">*</text>
+          <text x="250" y="87" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#64748B">0</text>
+          <text x="280" y="87" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#0F766E">*</text>
+          <text x="310" y="87" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#0F766E">*</text>
+          <text x="250" y="117" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#64748B">0</text>
+          <text x="280" y="117" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#64748B">0</text>
+          <text x="310" y="117" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#0F766E">*</text>
+
+          <!-- Lower Triangular -->
+          <text x="465" y="24" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#1E293B">Lower Triangular</text>
+          <rect x="415" y="34" width="100" height="96" fill="#FFFFFF" stroke="#1E293B" stroke-width="2" rx="4" />
+          <polygon points="421,39 421,124 509,124" fill="#DBEAFE" />
+          <text x="435" y="57" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">*</text>
+          <text x="465" y="57" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#64748B">0</text>
+          <text x="495" y="57" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#64748B">0</text>
+          <text x="435" y="87" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">*</text>
+          <text x="465" y="87" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">*</text>
+          <text x="495" y="87" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#64748B">0</text>
+          <text x="435" y="117" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">*</text>
+          <text x="465" y="117" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">*</text>
+          <text x="495" y="117" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">*</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- CONCEPT 2: BENGALI -->
+    <section class="lang-block lang-block-bn" lang="bn" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="bengali" data-syllabus-items="1">
+      <span class="lang-badge lang-badge-bn">বাংলা (Bengali)</span>
+      <h2>২. ম্যাট্রিক্সের শ্রেণিবিভাগ ও বিশেষ প্রকারভেদ</h2>
+      <p>
+        ক্রম এবং পদের বিন্যাসের ওপর ভিত্তি করে ম্যাট্রিক্সকে বিভিন্ন শ্রেণিতে ভাগ করা হয়। JEE Main-এর বহুনির্বাচনী প্রশ্নে সাধারণ ভুল এড়াতে এই সংজ্ঞাগুলি স্পষ্টভাবে জানা জরুরি।
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>ম্যাট্রিক্সের ধরন</th>
+            <th>সংজ্ঞাগত শর্ত</th>
+            <th>মূল উদাহরণ / মন্তব্য</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>সারি ম্যাট্রিক্স</strong></td>
+            <td>\(m = 1\) (ক্রম \(1 \times n\))</td>
+            <td>\(\begin{bmatrix} 3 & -1 & 4 \end{bmatrix}\) (মাত্র একটি সারি)</td>
+          </tr>
+          <tr>
+            <td><strong>স্তম্ভ ম্যাট্রিক্স</strong></td>
+            <td>\(n = 1\) (ক্রম \(m \times 1\))</td>
+            <td>\(\begin{bmatrix} 2 \\ 5 \end{bmatrix}\) (মাত্র একটি স্তম্ভ)</td>
+          </tr>
+          <tr>
+            <td><strong>আয়তাকার ম্যাট্রিক্স</strong></td>
+            <td>\(m \neq n\)</td>
+            <td>সারি ও স্তম্ভের সংখ্যা অসমান</td>
+          </tr>
+          <tr>
+            <td><strong>বর্গ ম্যাট্রিক্স</strong></td>
+            <td>\(m = n\) (ক্রম \(n\))</td>
+            <td>\(a_{11}, a_{22}, \dots, a_{nn}\) পদগুলি <strong>মুখ্য কর্ণ</strong> (principal diagonal) গঠন করে</td>
+          </tr>
+          <tr>
+            <td><strong>শূন্য (Null) ম্যাট্রিক্স</strong></td>
+            <td>সকল \(i, j\)-এর জন্য \(a_{ij} = 0\)</td>
+            <td>\(O_{m \times n}\) বা \(O\) দ্বারা চিহ্নিত; আয়তাকার বা বর্গ উভয়ই হতে পারে</td>
+          </tr>
+          <tr>
+            <td><strong>কর্ণ ম্যাট্রিক্স</strong></td>
+            <td>বর্গ ম্যাট্রিক্স, যেখানে সকল \(i \neq j\)-এর জন্য \(a_{ij} = 0\)</td>
+            <td>কর্ণের পদ \(a_{ii}\) শূন্য বা অশূন্য হতে পারে; \(\mathrm{diag}(d_1, \dots, d_n)\) রূপে লেখা হয়</td>
+          </tr>
+          <tr>
+            <td><strong>স্কেলার ম্যাট্রিক্স</strong></td>
+            <td>কর্ণ ম্যাট্রিক্স, যেখানে সকল \(i\)-এর জন্য \(a_{ii} = k\)</td>
+            <td>প্রতিটি স্কেলার ম্যাট্রিক্সই কর্ণ ম্যাট্রিক্স, কিন্তু বিপরীতটি সর্বদা সত্য নয়; \(kI_n\)</td>
+          </tr>
+          <tr>
+            <td><strong>একক (অভেদ) ম্যাট্রিক্স</strong></td>
+            <td>স্কেলার ম্যাট্রিক্স, যেখানে সকল \(i\)-এর জন্য \(a_{ii} = 1\)</td>
+            <td>\(I_n\) দ্বারা চিহ্নিত; \(i=j\) হলে \(a_{ij} = 1\), অন্যথায় \(0\)</td>
+          </tr>
+          <tr>
+            <td><strong>ঊর্ধ্ব-ত্রিভুজাকার ম্যাট্রিক্স</strong></td>
+            <td>বর্গ ম্যাট্রিক্স, যেখানে সকল \(i &gt; j\)-এর জন্য \(a_{ij} = 0\)</td>
+            <td>মুখ্য কর্ণের নিচের সমস্ত পদ \(0\)</td>
+          </tr>
+          <tr>
+            <td><strong>নিম্ন-ত্রিভুজাকার ম্যাট্রিক্স</strong></td>
+            <td>বর্গ ম্যাট্রিক্স, যেখানে সকল \(i &lt; j\)-এর জন্য \(a_{ij} = 0\)</td>
+            <td>মুখ্য কর্ণের উপরের সমস্ত পদ \(0\)</td>
+          </tr>
+        </tbody>
+      </table>
+      <h3>বর্গ ম্যাট্রিক্সের ট্রেস (Trace)</h3>
+      <p>
+        \(A = [a_{ij}]_{n \times n}\) একটি বর্গ ম্যাট্রিক্স হলে, \(A\)-এর <strong>ট্রেস</strong> \(\mathrm{tr}(A)\) হলো এর মুখ্য কর্ণের পদগুলির সমষ্টি:
+      </p>
+      <div class="formula-box">
+        \[\mathrm{tr}(A) = \sum_{i=1}^{n} a_{ii} = a_{11} + a_{22} + \cdots + a_{nn}\]
+      </div>
+      <p>
+        ট্রেস <em>কেবলমাত্র</em> বর্গ ম্যাট্রিক্সের জন্যই সংজ্ঞায়িত। এছাড়া \(\mathrm{tr}(I_n) = n\) এবং \(\mathrm{tr}(O_n) = 0\)।
+      </p>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 560 150" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="560" height="150" fill="#F8FAFC" rx="8" />
+          <text x="95" y="24" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#1E293B">কর্ণ ম্যাট্রিক্স</text>
+          <rect x="45" y="34" width="100" height="96" fill="#FFFFFF" stroke="#1E293B" stroke-width="2" rx="4" />
+          <rect x="52" y="40" width="26" height="24" fill="#DBEAFE" rx="3" />
+          <rect x="82" y="70" width="26" height="24" fill="#DBEAFE" rx="3" />
+          <rect x="112" y="100" width="26" height="24" fill="#DBEAFE" rx="3" />
+          <text x="65" y="57" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#2563EB">d₁</text>
+          <text x="95" y="57" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#64748B">0</text>
+          <text x="125" y="57" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#64748B">0</text>
+          <text x="65" y="87" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#64748B">0</text>
+          <text x="95" y="87" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#2563EB">d₂</text>
+          <text x="125" y="87" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#64748B">0</text>
+          <text x="65" y="117" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#64748B">0</text>
+          <text x="95" y="117" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#64748B">0</text>
+          <text x="125" y="117" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#2563EB">d₃</text>
+
+          <text x="280" y="24" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#1E293B">ঊর্ধ্ব-ত্রিভুজাকার</text>
+          <rect x="230" y="34" width="100" height="96" fill="#FFFFFF" stroke="#1E293B" stroke-width="2" rx="4" />
+          <polygon points="236,39 324,39 324,124" fill="#CCFBF1" />
+          <text x="250" y="57" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#0F766E">*</text>
+          <text x="280" y="57" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#0F766E">*</text>
+          <text x="310" y="57" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#0F766E">*</text>
+          <text x="250" y="87" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#64748B">0</text>
+          <text x="280" y="87" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#0F766E">*</text>
+          <text x="310" y="87" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#0F766E">*</text>
+          <text x="250" y="117" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#64748B">0</text>
+          <text x="280" y="117" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#64748B">0</text>
+          <text x="310" y="117" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#0F766E">*</text>
+
+          <text x="465" y="24" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#1E293B">নিম্ন-ত্রিভুজাকার</text>
+          <rect x="415" y="34" width="100" height="96" fill="#FFFFFF" stroke="#1E293B" stroke-width="2" rx="4" />
+          <polygon points="421,39 421,124 509,124" fill="#DBEAFE" />
+          <text x="435" y="57" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">*</text>
+          <text x="465" y="57" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#64748B">0</text>
+          <text x="495" y="57" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#64748B">0</text>
+          <text x="435" y="87" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">*</text>
+          <text x="465" y="87" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">*</text>
+          <text x="495" y="87" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#64748B">0</text>
+          <text x="435" y="117" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">*</text>
+          <text x="465" y="117" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">*</text>
+          <text x="495" y="117" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">*</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- CONCEPT 3: ENGLISH -->
+    <section class="lang-block" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-badge">English</span>
+      <h2>3. Equality of Matrices, Transpose, and Symmetric / Skew-Symmetric Matrices</h2>
+      <h3>Equality of Two Matrices</h3>
+      <p>
+        Two matrices \(A = [a_{ij}]\) and \(B = [b_{ij}]\) are <strong>equal</strong> (\(A = B\)) if and only if:
+      </p>
+      <ol>
+        <li>They have the exact same order (\(m \times n\)).</li>
+        <li>Every corresponding entry is equal: \(a_{ij} = b_{ij}\) for all \(1 \le i \le m\) and \(1 \le j \le n\).</li>
+      </ol>
+
+      <h3>Transpose of a Matrix</h3>
+      <p>
+        If \(A = [a_{ij}]_{m \times n}\), the <strong>transpose</strong> of \(A\), denoted by \(A^T\) or \(A'\), is the \(n \times m\) matrix obtained by interchanging the rows and columns of \(A\):
+      </p>
+      <div class="formula-box">
+        \[A^T = [b_{ji}]_{n \times m}, \quad b_{ji} = a_{ij}\]
+      </div>
+      <ul>
+        <li><strong>Double Transpose:</strong> \((A^T)^T = A\).</li>
+        <li><strong>Scalar Multiple:</strong> \((kA)^T = kA^T\) for any scalar \(k\).</li>
+        <li><strong>Sum / Difference:</strong> \((A \pm B)^T = A^T \pm B^T\) (for matrices of the same order).</li>
+        <li><strong>Trace Invariance:</strong> For a square matrix \(A\), \(\mathrm{tr}(A^T) = \mathrm{tr}(A)\).</li>
+      </ul>
+
+      <h3>Symmetric and Skew-Symmetric Matrices</h3>
+      <ul>
+        <li><strong>Symmetric Matrix:</strong> A square matrix \(A\) is symmetric if \(A^T = A\), i.e., \(a_{ji} = a_{ij}\) for all \(i, j\).</li>
+        <li><strong>Skew-Symmetric Matrix:</strong> A square matrix \(A\) is skew-symmetric if \(A^T = -A\), i.e., \(a_{ji} = -a_{ij}\) for all \(i, j\). Setting \(j = i\) gives \(a_{ii} = -a_{ii} \implies a_{ii} = 0\). Thus, <strong>every principal diagonal element of a skew-symmetric matrix is zero</strong>, and \(\mathrm{tr}(A) = 0\).</li>
+      </ul>
+      <div class="formula-box">
+        <strong>Unique Decomposition Theorem:</strong> Any square matrix \(A\) can be uniquely written as the sum of a symmetric matrix \(P\) and a skew-symmetric matrix \(Q\):
+        \[A = P + Q, \quad P = \frac{1}{2}(A + A^T), \quad Q = \frac{1}{2}(A - A^T)\]
+      </div>
+      <p>
+        <strong>Algebraic Check:</strong> \(P^T = \frac{1}{2}(A^T + (A^T)^T) = \frac{1}{2}(A^T + A) = P\), and \(Q^T = \frac{1}{2}(A^T - A) = -Q\).
+      </p>
+      <p>
+        <strong>Special Algebraic Square Matrices (for JEE Main):</strong> A square matrix \(A\) is called <em>idempotent</em> if \(A^2 = A\); <em>involutory</em> if \(A^2 = I\); <em>nilpotent</em> of index \(k\) if \(A^k = O\) for some positive integer \(k\) (and \(A^{k-1} \neq O\)); and <em>orthogonal</em> if \(AA^T = A^T A = I\).
+      </p>
+    </section>
+
+    <!-- CONCEPT 3: BENGALI -->
+    <section class="lang-block lang-block-bn" lang="bn" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="bengali" data-syllabus-items="1">
+      <span class="lang-badge lang-badge-bn">বাংলা (Bengali)</span>
+      <h2>৩. ম্যাট্রিক্সের সমতা, পরিবর্ত (ট্রান্সপোজ) এবং প্রতিসম ও বিপ্রতিসম ম্যাট্রিক্স</h2>
+      <h3>দুটি ম্যাট্রিক্সের সমতা</h3>
+      <p>
+        দুটি ম্যাট্রিক্স \(A = [a_{ij}]\) এবং \(B = [b_{ij}]\)-কে <strong>সমান</strong> (\(A = B\)) বলা হয় যদি ও কেবল যদি:
+      </p>
+      <ol>
+        <li>উভয় ম্যাট্রিক্সের ক্রম একই (\(m \times n\)) হয়।</li>
+        <li>সকল \(1 \le i \le m\) এবং \(1 \le j \le n\)-এর জন্য অনুরূপ পদগুলি সমান হয়, অর্থাৎ \(a_{ij} = b_{ij}\)।</li>
+      </ol>
+
+      <h3>ম্যাট্রিক্সের পরিবর্ত (Transpose)</h3>
+      <p>
+        \(A = [a_{ij}]_{m \times n}\) হলে, \(A\)-এর সারি ও স্তম্ভ পরস্পর বিনিময় করে যে \(n \times m\) ম্যাট্রিক্স পাওয়া যায়, তাকে \(A\)-এর <strong>পরিবর্ত ম্যাট্রিক্স</strong> বলে এবং \(A^T\) বা \(A'\) দ্বারা প্রকাশ করা হয়:
+      </p>
+      <div class="formula-box">
+        \[A^T = [b_{ji}]_{n \times m}, \quad b_{ji} = a_{ij}\]
+      </div>
+      <ul>
+        <li><strong>দ্বৈত পরিবর্ত:</strong> \((A^T)^T = A\)।</li>
+        <li><strong>স্কেলার গুণিতক:</strong> যেকোনো স্কেলার \(k\)-এর জন্য \((kA)^T = kA^T\)।</li>
+        <li><strong>যোগ / বিয়োগ:</strong> \((A \pm B)^T = A^T \pm B^T\) (একই ক্রমের ম্যাট্রিক্সের ক্ষেত্রে)।</li>
+        <li><strong>ট্রেস অপরিবর্তনীয়তা:</strong> বর্গ ম্যাট্রিক্স \(A\)-এর জন্য \(\mathrm{tr}(A^T) = \mathrm{tr}(A)\)।</li>
+      </ul>
+
+      <h3>প্রতিসম ও বিপ্রতিসম ম্যাট্রিক্স</h3>
+      <ul>
+        <li><strong>প্রতিসম ম্যাট্রিক্স (Symmetric):</strong> কোনো বর্গ ম্যাট্রিক্স \(A\) প্রতিসম হবে যদি \(A^T = A\) হয়, অর্থাৎ সকল \(i, j\)-এর জন্য \(a_{ji} = a_{ij}\)।</li>
+        <li><strong>বিপ্রতিসম ম্যাট্রিক্স (Skew-Symmetric):</strong> কোনো বর্গ ম্যাট্রিক্স \(A\) বিপ্রতিসম হবে যদি \(A^T = -A\) হয়, অর্থাৎ সকল \(i, j\)-এর জন্য \(a_{ji} = -a_{ij}\)। এখানে \(j = i\) বসালে \(a_{ii} = -a_{ii} \implies a_{ii} = 0\) পাওয়া যায়। সুতরাং, <strong>বিপ্রতিসম ম্যাট্রিক্সের মুখ্য কর্ণের প্রতিটি পদ শূন্য</strong> এবং \(\mathrm{tr}(A) = 0\)।</li>
+      </ul>
+      <div class="formula-box">
+        <strong>অনন্য বিভাজন উপপাদ্য:</strong> যেকোনো বর্গ ম্যাট্রিক্স \(A\)-কে একটি প্রতিসম ম্যাট্রিক্স \(P\) এবং একটি বিপ্রতিসম ম্যাট্রিক্স \(Q\)-এর সমষ্টি রূপে অনন্যভাবে প্রকাশ করা যায়:
+        \[A = P + Q, \quad P = \frac{1}{2}(A + A^T), \quad Q = \frac{1}{2}(A - A^T)\]
+      </div>
+      <p>
+        <strong>বীজগাণিতিক যাচাই:</strong> \(P^T = \frac{1}{2}(A^T + (A^T)^T) = \frac{1}{2}(A^T + A) = P\) এবং \(Q^T = \frac{1}{2}(A^T - A) = -Q\)।
+      </p>
+      <p>
+        <strong>বিশেষ বীজগাণিতিক বর্গ ম্যাট্রিক্স (JEE Main-এর জন্য):</strong> কোনো বর্গ ম্যাট্রিক্স \(A\)-কে <em>সমঘাতী (idempotent)</em> বলা হয় যদি \(A^2 = A\) হয়; <em>অন্তর্বর্তী (involutory)</em> বলা হয় যদি \(A^2 = I\) হয়; \(k\) সূচকের <em>শূন্যঘাতী (nilpotent)</em> বলা হয় যদি কোনো ধনাত্মক পূর্ণসংখ্যা \(k\)-এর জন্য \(A^k = O\) (এবং \(A^{k-1} \neq O\)) হয়; এবং <em>লম্ব (orthogonal)</em> বলা হয় যদি \(AA^T = A^T A = I\) হয়।
+      </p>
+    </section>
+
+    <!-- CONCEPT 4: ENGLISH -->
+    <section class="lang-block" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-badge">English</span>
+      <h2>4. Matrix Addition, Subtraction, and Scalar Multiplication</h2>
+      <h3>Addition and Subtraction</h3>
+      <p>
+        Two matrices \(A = [a_{ij}]\) and \(B = [b_{ij}]\) are <strong>conformable for addition</strong> if and only if they have the <strong>same order</strong> \(m \times n\). Their sum \(A + B\) and difference \(A - B\) are defined element-wise:
+      </p>
+      <div class="formula-box">
+        \[A + B = [a_{ij} + b_{ij}]_{m \times n}, \qquad A - B = [a_{ij} - b_{ij}]_{m \times n}\]
+      </div>
+      <ul>
+        <li><strong>Commutativity:</strong> \(A + B = B + A\).</li>
+        <li><strong>Associativity:</strong> \((A + B) + C = A + (B + C)\).</li>
+        <li><strong>Additive Identity:</strong> \(A + O = O + A = A\), where \(O\) is the zero matrix of order \(m \times n\).</li>
+        <li><strong>Additive Inverse:</strong> \(A + (-A) = O\), where \(-A = [-a_{ij}]\).</li>
+        <li><strong>Trace of Sum:</strong> For square matrices \(A, B\) of order \(n\), \(\mathrm{tr}(A \pm B) = \mathrm{tr}(A) \pm \mathrm{tr}(B)\).</li>
+      </ul>
+
+      <h3>Scalar Multiplication</h3>
+      <p>
+        If \(k\) is any scalar (real or complex number) and \(A = [a_{ij}]_{m \times n}\), then \(kA\) is obtained by multiplying <em>every</em> entry of \(A\) by \(k\):
+      </p>
+      <div class="formula-box">
+        \[kA = [k\,a_{ij}]_{m \times n}\]
+      </div>
+      <ul>
+        <li><strong>Distributivity over Matrix Addition:</strong> \(k(A + B) = kA + kB\).</li>
+        <li><strong>Distributivity over Scalar Addition:</strong> \((k_1 + k_2)A = k_1 A + k_2 A\).</li>
+        <li><strong>Associativity:</strong> \(k_1(k_2 A) = (k_1 k_2)A\).</li>
+        <li><strong>Trace Scaling:</strong> For a square matrix \(A\), \(\mathrm{tr}(kA) = k\,\mathrm{tr}(A)\).</li>
+      </ul>
+    </section>
+
+    <!-- CONCEPT 4: BENGALI -->
+    <section class="lang-block lang-block-bn" lang="bn" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="bengali" data-syllabus-items="2">
+      <span class="lang-badge lang-badge-bn">বাংলা (Bengali)</span>
+      <h2>৪. ম্যাট্রিক্সের যোগ, বিয়োগ এবং স্কেলার গুণন</h2>
+      <h3>যোগ ও বিয়োগ</h3>
+      <p>
+        দুটি ম্যাট্রিক্স \(A = [a_{ij}]\) এবং \(B = [b_{ij}]\) <strong>যোগের উপযোগী</strong> হবে যদি ও কেবল যদি তাদের <strong>ক্রম সমান</strong> (\(m \times n\)) হয়। তাদের যোগফল \(A + B\) এবং বিয়োগফল \(A - B\) পদ-ভিত্তিকভাবে সংজ্ঞায়িত:
+      </p>
+      <div class="formula-box">
+        \[A + B = [a_{ij} + b_{ij}]_{m \times n}, \qquad A - B = [a_{ij} - b_{ij}]_{m \times n}\]
+      </div>
+      <ul>
+        <li><strong>বিনিময় নিয়ম:</strong> \(A + B = B + A\)।</li>
+        <li><strong>সংযোগ নিয়ম:</strong> \((A + B) + C = A + (B + C)\)।</li>
+        <li><strong>যোগের একক (Additive Identity):</strong> \(A + O = O + A = A\), যেখানে \(O\) হলো \(m \times n\) ক্রমের শূন্য ম্যাট্রিক্স।</li>
+        <li><strong>যোগাত্মক বিপরীত:</strong> \(A + (-A) = O\), যেখানে \(-A = [-a_{ij}]\)।</li>
+        <li><strong>যোগফলের ট্রেস:</strong> \(n\) ক্রমের বর্গ ম্যাট্রিক্স \(A, B\)-এর জন্য \(\mathrm{tr}(A \pm B) = \mathrm{tr}(A) \pm \mathrm{tr}(B)\)।</li>
+      </ul>
+
+      <h3>স্কেলার গুণন</h3>
+      <p>
+        \(k\) একটি স্কেলার (বাস্তব বা জটিল সংখ্যা) এবং \(A = [a_{ij}]_{m \times n}\) হলে, \(A\)-এর <em>প্রতিটি</em> পদকে \(k\) দ্বারা গুণ করে \(kA\) পাওয়া যায়:
+      </p>
+      <div class="formula-box">
+        \[kA = [k\,a_{ij}]_{m \times n}\]
+      </div>
+      <ul>
+        <li><strong>ম্যাট্রিক্স যোগের ওপর বণ্টন নিয়ম:</strong> \(k(A + B) = kA + kB\)।</li>
+        <li><strong>স্কেলার যোগের ওপর বণ্টন নিয়ম:</strong> \((k_1 + k_2)A = k_1 A + k_2 A\)।</li>
+        <li><strong>সংযোগ নিয়ম:</strong> \(k_1(k_2 A) = (k_1 k_2)A\)।</li>
+        <li><strong>ট্রেসের স্কেলিং:</strong> বর্গ ম্যাট্রিক্স \(A\)-এর জন্য \(\mathrm{tr}(kA) = k\,\mathrm{tr}(A)\)।</li>
+      </ul>
+    </section>
+
+    <!-- CONCEPT 5: ENGLISH -->
+    <section class="lang-block" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-badge">English</span>
+      <h2>5. Matrix Multiplication and Its Algebraic Properties</h2>
+      <h3>Conformability and the Row-by-Column Rule</h3>
+      <p>
+        The product \(AB\) is defined if and only if the number of <strong>columns of \(A\)</strong> equals the number of <strong>rows of \(B\)</strong>. If \(A = [a_{ij}]_{m \times n}\) and \(B = [b_{jk}]_{n \times p}\), then \(C = AB\) is a matrix of order \(m \times p\) whose \((i, k)\)-th entry is the dot product of the \(i\)-th row of \(A\) and the \(k\)-th column of \(B\):
+      </p>
+      <div class="formula-box">
+        \[c_{ik} = \sum_{r=1}^{n} a_{ir} b_{rk} = a_{i1}b_{1k} + a_{i2}b_{2k} + \cdots + a_{in}b_{nk}\]
+      </div>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 560 175" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="560" height="175" fill="#F8FAFC" rx="8" />
+          <text x="280" y="22" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#1E293B">Conformability and Row-by-Column Rule: A(m×n) · B(n×p) = C(m×p)</text>
+          <!-- Matrix A -->
+          <rect x="40" y="45" width="120" height="80" fill="#FFFFFF" stroke="#1E293B" stroke-width="2" rx="4" />
+          <rect x="44" y="73" width="112" height="22" fill="#DBEAFE" rx="3" />
+          <text x="100" y="88" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">Row i of A (length n)</text>
+          <text x="100" y="145" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E293B">A : m × n</text>
+          <!-- Dot -->
+          <text x="180" y="90" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#1E293B">×</text>
+          <!-- Matrix B -->
+          <rect x="200" y="36" width="90" height="98" fill="#FFFFFF" stroke="#1E293B" stroke-width="2" rx="4" />
+          <rect x="233" y="40" width="24" height="90" fill="#CCFBF1" rx="3" />
+          <text x="245" y="88" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#0F766E">Col k</text>
+          <text x="245" y="152" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E293B">B : n × p</text>
+          <!-- Equals -->
+          <text x="315" y="90" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#1E293B">=</text>
+          <!-- Matrix C -->
+          <rect x="340" y="45" width="90" height="80" fill="#FFFFFF" stroke="#1E293B" stroke-width="2" rx="4" />
+          <rect x="372" y="73" width="26" height="22" fill="#2563EB" rx="3" />
+          <text x="385" y="88" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">c_ik</text>
+          <text x="385" y="145" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E293B">C : m × p</text>
+          <!-- Note -->
+          <text x="495" y="76" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#0D9488">Inner dims</text>
+          <text x="495" y="92" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#0D9488">must match (n = n)</text>
+        </svg>
+      </div>
+
+      <h3>Key Properties and Deviations from Real-Number Algebra</h3>
+      <ul>
+        <li><strong>Non-Commutativity:</strong> In general, \(AB \neq BA\). Even when both \(AB\) and \(BA\) are defined, they may have different orders or different entries. If \(AB = BA\), \(A\) and \(B\) are said to <em>commute</em>.</li>
+        <li><strong>Zero Divisors Exist:</strong> \(AB = O\) does <em>not</em> imply \(A = O\) or \(B = O\). Two non-zero matrices can multiply to give a zero matrix.</li>
+        <li><strong>Cancellation Law Fails:</strong> \(AB = AC\) with \(A \neq O\) does <em>not</em> imply \(B = C\) in general.</li>
+        <li><strong>Associativity:</strong> \((AB)C = A(BC)\) whenever the products are defined.</li>
+        <li><strong>Distributivity:</strong> \(A(B + C) = AB + AC\) and \((A + B)C = AC + BC\) whenever conformable.</li>
+        <li><strong>Multiplicative Identity:</strong> For \(A_{m \times n}\), \(I_m A = A\) and \(A I_n = A\).</li>
+        <li><strong>Reversal Law for Transpose:</strong> \((AB)^T = B^T A^T\) (order reverses!).</li>
+        <li><strong>Trace of a Product:</strong> Whenever \(AB\) and \(BA\) are both square (i.e. \(A\) is \(m \times n\) and \(B\) is \(n \times m\)), \(\mathrm{tr}(AB) = \mathrm{tr}(BA)\).</li>
+        <li><strong>Positive Integral Powers and Polynomials:</strong> For a square matrix \(A\), \(A^1 = A\), \(A^{k+1} = A^k A\), and \(A^0 = I\). A matrix polynomial \(f(A) = c_0 I + c_1 A + c_2 A^2 + \cdots + c_r A^r\) replaces the constant term \(c_0\) with \(c_0 I\).</li>
+      </ul>
+      <div class="note-box">
+        <strong>Algebraic Expansion Warning:</strong> \((A + B)^2 = A^2 + AB + BA + B^2\). It equals \(A^2 + 2AB + B^2\) if and only if \(AB = BA\). Similarly, \((A+B)(A-B) = A^2 - AB + BA - B^2\).
+      </div>
+    </section>
+
+    <!-- CONCEPT 5: BENGALI -->
+    <section class="lang-block lang-block-bn" lang="bn" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="bengali" data-syllabus-items="2">
+      <span class="lang-badge lang-badge-bn">বাংলা (Bengali)</span>
+      <h2>৫. ম্যাট্রিক্স গুণন এবং এর বীজগাণিতিক ধর্মাবলি</h2>
+      <h3>গুণনের উপযোগিতা এবং সারি-স্তম্ভ নিয়ম</h3>
+      <p>
+        \(AB\) গুণফলটি সংজ্ঞায়িত হবে যদি ও কেবল যদি <strong>\(A\)-এর স্তম্ভ সংখ্যা</strong> এবং <strong>\(B\)-এর সারি সংখ্যা</strong> সমান হয়। যদি \(A = [a_{ij}]_{m \times n}\) এবং \(B = [b_{jk}]_{n \times p}\) হয়, তবে \(C = AB\) হবে একটি \(m \times p\) ক্রমের ম্যাট্রিক্স, যার \((i, k)\)-তম পদ হলো \(A\)-এর \(i\)-তম সারি এবং \(B\)-এর \(k\)-তম স্তম্ভের ডট গুণফল:
+      </p>
+      <div class="formula-box">
+        \[c_{ik} = \sum_{r=1}^{n} a_{ir} b_{rk} = a_{i1}b_{1k} + a_{i2}b_{2k} + \cdots + a_{in}b_{nk}\]
+      </div>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 560 175" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="560" height="175" fill="#F8FAFC" rx="8" />
+          <text x="280" y="22" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#1E293B">গুণনের উপযোগিতা ও সারি-স্তম্ভ নিয়ম: A(m×n) · B(n×p) = C(m×p)</text>
+          <rect x="40" y="45" width="120" height="80" fill="#FFFFFF" stroke="#1E293B" stroke-width="2" rx="4" />
+          <rect x="44" y="73" width="112" height="22" fill="#DBEAFE" rx="3" />
+          <text x="100" y="88" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#1E3A8A">A-এর i-তম সারি (দৈর্ঘ্য n)</text>
+          <text x="100" y="145" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E293B">A : m × n</text>
+          <text x="180" y="90" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#1E293B">×</text>
+          <rect x="200" y="36" width="90" height="98" fill="#FFFFFF" stroke="#1E293B" stroke-width="2" rx="4" />
+          <rect x="233" y="40" width="24" height="90" fill="#CCFBF1" rx="3" />
+          <text x="245" y="88" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#0F766E">স্তম্ভ k</text>
+          <text x="245" y="152" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E293B">B : n × p</text>
+          <text x="315" y="90" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#1E293B">=</text>
+          <rect x="340" y="45" width="90" height="80" fill="#FFFFFF" stroke="#1E293B" stroke-width="2" rx="4" />
+          <rect x="372" y="73" width="26" height="22" fill="#2563EB" rx="3" />
+          <text x="385" y="88" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">c_ik</text>
+          <text x="385" y="145" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E293B">C : m × p</text>
+          <text x="495" y="76" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#0D9488">অন্তর্বর্তী মাত্রা</text>
+          <text x="495" y="92" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#0D9488">সমান হবে (n = n)</text>
+        </svg>
+      </div>
+
+      <h3>মূল ধর্মাবলি ও বাস্তব সংখ্যার বীজগণিতের সাথে পার্থক্য</h3>
+      <ul>
+        <li><strong>বিনিময় নিয়ম প্রযোজ্য নয়:</strong> সাধারণত \(AB \neq BA\)। এমনকি \(AB\) ও \(BA\) উভয়ই সংজ্ঞায়িত হলেও তাদের ক্রম বা পদ ভিন্ন হতে পারে। যদি \(AB = BA\) হয়, তবে \(A\) ও \(B\)-কে <em>বিনিময়ী (commuting)</em> বলা হয়।</li>
+        <li><strong>শূন্য ভাজকের অস্তিত্ব:</strong> \(AB = O\) হলেই \(A = O\) বা \(B = O\) হবে এমন <em>নয়</em>। দুটি অশূন্য ম্যাট্রিক্সের গুণফল শূন্য ম্যাট্রিক্স হতে পারে।</li>
+        <li><strong>বর্জন নিয়ম প্রযোজ্য নয়:</strong> \(A \neq O\) এবং \(AB = AC\) হলেও সাধারণত \(B = C\) লেখা যায় না।</li>
+        <li><strong>সংযোগ নিয়ম:</strong> গুণফল সংজ্ঞায়িত হলে \((AB)C = A(BC)\)।</li>
+        <li><strong>বণ্টন নিয়ম:</strong> উপযোগী হলে \(A(B + C) = AB + AC\) এবং \((A + B)C = AC + BC\)।</li>
+        <li><strong>গুণনের একক:</strong> \(A_{m \times n}\)-এর জন্য \(I_m A = A\) এবং \(A I_n = A\)।</li>
+        <li><strong>পরিবর্তের বিপরীতক্রম নিয়ম:</strong> \((AB)^T = B^T A^T\) (ক্রম উল্টে যায়!)।</li>
+        <li><strong>গুণফলের ট্রেস:</strong> \(AB\) এবং \(BA\) উভয়ই বর্গ ম্যাট্রিক্স হলে (অর্থাৎ \(A\) হলো \(m \times n\) এবং \(B\) হলো \(n \times m\)), \(\mathrm{tr}(AB) = \mathrm{tr}(BA)\)।</li>
+        <li><strong>ধনাত্মক পূর্ণসাংখ্যিক ঘাত ও বহুপদী রাশি:</strong> বর্গ ম্যাট্রিক্স \(A\)-এর জন্য \(A^1 = A\), \(A^{k+1} = A^k A\), এবং \(A^0 = I\)। কোনো ম্যাট্রিক্স বহুপদী \(f(A) = c_0 I + c_1 A + c_2 A^2 + \cdots + c_r A^r\)-তে ধ্রুবক পদ \(c_0\)-এর স্থানে \(c_0 I\) বসে।</li>
+      </ul>
+      <div class="note-box">
+        <strong>বীজগাণিতিক বিস্তারের সতর্কতা:</strong> \((A + B)^2 = A^2 + AB + BA + B^2\)। এটি \(A^2 + 2AB + B^2\)-এর সমান হবে যদি ও কেবল যদি \(AB = BA\) হয়। একইভাবে, \((A+B)(A-B) = A^2 - AB + BA - B^2\)।
+      </div>
+    </section>
+
+    <!-- WORKED EXAMPLES SECTION HEADING -->
+    <section class="lang-block">
+      <span class="lang-badge">English</span>
+      <h2>Worked Examples</h2>
+    </section>
+    <section class="lang-block lang-block-bn" lang="bn">
+      <span class="lang-badge lang-badge-bn">বাংলা (Bengali)</span>
+      <h2>সমাধানসহ উদাহরণ</h2>
+    </section>
+
+    <!-- EXAMPLE 1: ENGLISH -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="english">
+      <span class="lang-badge">English</span>
+      <h3>Example 1: Constructing a Matrix from an Index Rule and Finding Its Trace</h3>
+      <p>
+        Construct the \(3 \times 3\) matrix \(A = [a_{ij}]\) whose entries are defined by \(a_{ij} = 2i - j\) for \(i \ge j\) and \(a_{ij} = i + 2j\) for \(i &lt; j\), and evaluate \(\mathrm{tr}(A)\).
+      </p>
+      <p><strong>Solution:</strong></p>
+      <p>Evaluate each row using the piecewise rule for \(i, j \in \{1, 2, 3\}\):</p>
+      <ul>
+        <li>Row 1 (\(i=1\)): \(a_{11} = 2(1)-1 = 1\), \(a_{12} = 1+2(2) = 5\), \(a_{13} = 1+2(3) = 7\).</li>
+        <li>Row 2 (\(i=2\)): \(a_{21} = 2(2)-1 = 3\), \(a_{22} = 2(2)-2 = 2\), \(a_{23} = 2+2(3) = 8\).</li>
+        <li>Row 3 (\(i=3\)): \(a_{31} = 2(3)-1 = 5\), \(a_{32} = 2(3)-2 = 4\), \(a_{33} = 2(3)-3 = 3\).</li>
+      </ul>
+      <div class="formula-box">
+        \[
+          A = \begin{bmatrix} 1 & 5 & 7 \\ 3 & 2 & 8 \\ 5 & 4 & 3 \end{bmatrix}, \qquad
+          \mathrm{tr}(A) = a_{11} + a_{22} + a_{33} = 1 + 2 + 3 = 6
+        \]
+      </div>
+    </article>
+
+    <!-- EXAMPLE 1: BENGALI -->
+    <article class="example-card lang-block-bn" lang="bn" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="bengali">
+      <span class="lang-badge lang-badge-bn">বাংলা (Bengali)</span>
+      <h3>উদাহরণ ১: সূচকীয় নিয়ম থেকে ম্যাট্রিক্স গঠন এবং ট্রেস নির্ণয়</h3>
+      <p>
+        একটি \(3 \times 3\) ম্যাট্রিক্স \(A = [a_{ij}]\) গঠন করো যেখানে \(i \ge j\)-এর জন্য \(a_{ij} = 2i - j\) এবং \(i &lt; j\)-এর জন্য \(a_{ij} = i + 2j\), এবং \(\mathrm{tr}(A)\) নির্ণয় করো।
+      </p>
+      <p><strong>সমাধান:</strong></p>
+      <p>\(i, j \in \{1, 2, 3\}\)-এর জন্য খণ্ডিত নিয়মটি প্রয়োগ করে প্রতিটি সারির পদ নির্ণয় করি:</p>
+      <ul>
+        <li>১ম সারি (\(i=1\)): \(a_{11} = 2(1)-1 = 1\), \(a_{12} = 1+2(2) = 5\), \(a_{13} = 1+2(3) = 7\)।</li>
+        <li>২য় সারি (\(i=2\)): \(a_{21} = 2(2)-1 = 3\), \(a_{22} = 2(2)-2 = 2\), \(a_{23} = 2+2(3) = 8\)।</li>
+        <li>৩য় সারি (\(i=3\)): \(a_{31} = 2(3)-1 = 5\), \(a_{32} = 2(3)-2 = 4\), \(a_{33} = 2(3)-3 = 3\)।</li>
+      </ul>
+      <div class="formula-box">
+        \[
+          A = \begin{bmatrix} 1 & 5 & 7 \\ 3 & 2 & 8 \\ 5 & 4 & 3 \end{bmatrix}, \qquad
+          \mathrm{tr}(A) = a_{11} + a_{22} + a_{33} = 1 + 2 + 3 = 6
+        \]
+      </div>
+    </article>
+
+    <!-- EXAMPLE 2: ENGLISH -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="english">
+      <span class="lang-badge">English</span>
+      <h3>Example 2: Matrix Equality and Symmetric / Skew-Symmetric Decomposition</h3>
+      <p>
+        (a) Find \(x\) and \(y\) if \(\begin{bmatrix} 2x+y & 4 \\ 5 & x-2y \end{bmatrix} = \begin{bmatrix} 7 & 4 \\ 5 & -4 \end{bmatrix}\).<br />
+        (b) Express \(B = \begin{bmatrix} 2 & 5 \\ -1 & 4 \end{bmatrix}\) as \(P + Q\), where \(P\) is symmetric and \(Q\) is skew-symmetric.
+      </p>
+      <p><strong>Solution:</strong></p>
+      <p>
+        (a) By equality of matrices, corresponding entries match: \(2x + y = 7\) and \(x - 2y = -4\). From the second equation, \(x = 2y - 4\). Substituting into the first: \(2(2y - 4) + y = 7 \implies 5y = 15 \implies y = 3\), and \(x = 2(3) - 4 = 2\).
+      </p>
+      <p>
+        (b) Taking the transpose, \(B^T = \begin{bmatrix} 2 & -1 \\ 5 & 4 \end{bmatrix}\). Then:
+      </p>
+      <div class="formula-box">
+        \[
+          P = \frac{1}{2}(B + B^T) = \begin{bmatrix} 2 & 2 \\ 2 & 4 \end{bmatrix}, \qquad
+          Q = \frac{1}{2}(B - B^T) = \begin{bmatrix} 0 & 3 \\ -3 & 0 \end{bmatrix}
+        \]
+      </div>
+      <p>Here \(P^T = P\), \(Q^T = -Q\), and \(P + Q = B\).</p>
+    </article>
+
+    <!-- EXAMPLE 2: BENGALI -->
+    <article class="example-card lang-block-bn" lang="bn" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="bengali">
+      <span class="lang-badge lang-badge-bn">বাংলা (Bengali)</span>
+      <h3>উদাহরণ ২: ম্যাট্রিক্সের সমতা এবং প্রতিসম ও বিপ্রতিসম অংশে বিভাজন</h3>
+      <p>
+        (ক) যদি \(\begin{bmatrix} 2x+y & 4 \\ 5 & x-2y \end{bmatrix} = \begin{bmatrix} 7 & 4 \\ 5 & -4 \end{bmatrix}\) হয়, তবে \(x\) ও \(y\) নির্ণয় করো।<br />
+        (খ) \(B = \begin{bmatrix} 2 & 5 \\ -1 & 4 \end{bmatrix}\)-কে \(P + Q\) আকারে প্রকাশ করো, যেখানে \(P\) প্রতিসম এবং \(Q\) বিপ্রতিসম।
+      </p>
+      <p><strong>সমাধান:</strong></p>
+      <p>
+        (ক) ম্যাট্রিক্সের সমতা অনুযায়ী অনুরূপ পদগুলি সমান: \(2x + y = 7\) এবং \(x - 2y = -4\)। দ্বিতীয় সমীকরণ থেকে \(x = 2y - 4\)। প্রথম সমীকরণে বসিয়ে পাই: \(2(2y - 4) + y = 7 \implies 5y = 15 \implies y = 3\), এবং \(x = 2(3) - 4 = 2\)।
+      </p>
+      <p>
+        (খ) পরিবর্ত নিয়ে পাই, \(B^T = \begin{bmatrix} 2 & -1 \\ 5 & 4 \end{bmatrix}\)। অতএব:
+      </p>
+      <div class="formula-box">
+        \[
+          P = \frac{1}{2}(B + B^T) = \begin{bmatrix} 2 & 2 \\ 2 & 4 \end{bmatrix}, \qquad
+          Q = \frac{1}{2}(B - B^T) = \begin{bmatrix} 0 & 3 \\ -3 & 0 \end{bmatrix}
+        \]
+      </div>
+      <p>এখানে \(P^T = P\), \(Q^T = -Q\), এবং \(P + Q = B\)।</p>
+    </article>
+
+    <!-- EXAMPLE 3: ENGLISH -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="english">
+      <span class="lang-badge">English</span>
+      <h3>Example 3: Determining Symmetry of Matrix Expressions via Transpose</h3>
+      <p>
+        Let \(A\) and \(B\) be square matrices of the same order. (a) If \(A\) and \(B\) are symmetric, determine whether \(AB - BA\) is symmetric or skew-symmetric. (b) If \(A\) is skew-symmetric and \(B\) is any square matrix, determine whether \(B^T A B\) is symmetric or skew-symmetric.
+      </p>
+      <p><strong>Solution:</strong></p>
+      <p>
+        (a) Given \(A^T = A\) and \(B^T = B\). Using \((XY)^T = Y^T X^T\):
+        \[(AB - BA)^T = (AB)^T - (BA)^T = B^T A^T - A^T B^T = BA - AB = -(AB - BA)\]
+        Thus, \(AB - BA\) is <strong>skew-symmetric</strong>.
+      </p>
+      <p>
+        (b) Given \(A^T = -A\). Taking the transpose of \(B^T A B\):
+        \[(B^T A B)^T = B^T A^T (B^T)^T = B^T (-A) B = -(B^T A B)\]
+        Thus, \(B^T A B\) is <strong>skew-symmetric</strong>.
+      </p>
+    </article>
+
+    <!-- EXAMPLE 3: BENGALI -->
+    <article class="example-card lang-block-bn" lang="bn" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="bengali">
+      <span class="lang-badge lang-badge-bn">বাংলা (Bengali)</span>
+      <h3>উদাহরণ ৩: পরিবর্ত ধর্ম ব্যবহার করে ম্যাট্রিক্স রাশির প্রতিসাম্য নির্ণয়</h3>
+      <p>
+        ধরো \(A\) ও \(B\) একই ক্রমের দুটি বর্গ ম্যাট্রিক্স। (ক) \(A\) ও \(B\) উভয়েই প্রতিসম হলে \(AB - BA\) প্রতিসম না বিপ্রতিসম তা নির্ণয় করো। (খ) \(A\) বিপ্রতিসম এবং \(B\) যেকোনো বর্গ ম্যাট্রিক্স হলে \(B^T A B\) প্রতিসম না বিপ্রতিসম তা নির্ণয় করো।
+      </p>
+      <p><strong>সমাধান:</strong></p>
+      <p>
+        (ক) প্রদত্ত \(A^T = A\) এবং \(B^T = B\)। \((XY)^T = Y^T X^T\) ব্যবহার করে পাই:
+        \[(AB - BA)^T = (AB)^T - (BA)^T = B^T A^T - A^T B^T = BA - AB = -(AB - BA)\]
+        সুতরাং, \(AB - BA\) একটি <strong>বিপ্রতিসম</strong> ম্যাট্রিক্স।
+      </p>
+      <p>
+        (খ) প্রদত্ত \(A^T = -A\)। \(B^T A B\)-এর পরিবর্ত নিয়ে পাই:
+        \[(B^T A B)^T = B^T A^T (B^T)^T = B^T (-A) B = -(B^T A B)\]
+        সুতরাং, \(B^T A B\) একটি <strong>বিপ্রতিসম</strong> ম্যাট্রিক্স।
+      </p>
+    </article>
+
+    <!-- EXAMPLE 4: ENGLISH -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="english">
+      <span class="lang-badge">English</span>
+      <h3>Example 4: Solving a Linear Matrix Equation Using Addition and Scalar Multiplication</h3>
+      <p>
+        Given \(A = \begin{bmatrix} 1 & -2 \\ 3 & 4 \end{bmatrix}\) and \(B = \begin{bmatrix} 5 & 0 \\ -1 & 2 \end{bmatrix}\), find the matrix \(X\) satisfying \(2A + 3X = 5B\).
+      </p>
+      <p><strong>Solution:</strong></p>
+      <p>Rearrange to isolate \(3X = 5B - 2A\):</p>
+      <div class="formula-box">
+        \[
+          5B - 2A = 5\begin{bmatrix} 5 & 0 \\ -1 & 2 \end{bmatrix} - 2\begin{bmatrix} 1 & -2 \\ 3 & 4 \end{bmatrix}
+          = \begin{bmatrix} 25 & 0 \\ -5 & 10 \end{bmatrix} - \begin{bmatrix} 2 & -4 \\ 6 & 8 \end{bmatrix}
+          = \begin{bmatrix} 23 & 4 \\ -11 & 2 \end{bmatrix}
+        \]
+      </div>
+      <p>Multiplying both sides by the scalar \(\frac{1}{3}\):</p>
+      <div class="formula-box">
+        \[
+          X = \frac{1}{3}\begin{bmatrix} 23 & 4 \\ -11 & 2 \end{bmatrix} = \begin{bmatrix} 23/3 & 4/3 \\ -11/3 & 2/3 \end{bmatrix}
+        \]
+      </div>
+    </article>
+
+    <!-- EXAMPLE 4: BENGALI -->
+    <article class="example-card lang-block-bn" lang="bn" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="bengali">
+      <span class="lang-badge lang-badge-bn">বাংলা (Bengali)</span>
+      <h3>উদাহরণ ৪: যোগ ও স্কেলার গুণনের মাধ্যমে রৈখিক ম্যাট্রিক্স সমীকরণ সমাধান</h3>
+      <p>
+        \(A = \begin{bmatrix} 1 & -2 \\ 3 & 4 \end{bmatrix}\) এবং \(B = \begin{bmatrix} 5 & 0 \\ -1 & 2 \end{bmatrix}\) হলে, \(2A + 3X = 5B\) সমীকরণ থেকে \(X\) ম্যাট্রিক্সটি নির্ণয় করো।
+      </p>
+      <p><strong>সমাধান:</strong></p>
+      <p>পক্ষান্তর করে পাই \(3X = 5B - 2A\):</p>
+      <div class="formula-box">
+        \[
+          5B - 2A = 5\begin{bmatrix} 5 & 0 \\ -1 & 2 \end{bmatrix} - 2\begin{bmatrix} 1 & -2 \\ 3 & 4 \end{bmatrix}
+          = \begin{bmatrix} 25 & 0 \\ -5 & 10 \end{bmatrix} - \begin{bmatrix} 2 & -4 \\ 6 & 8 \end{bmatrix}
+          = \begin{bmatrix} 23 & 4 \\ -11 & 2 \end{bmatrix}
+        \]
+      </div>
+      <p>উভয় পক্ষকে \(\frac{1}{3}\) স্কেলার দ্বারা গুণ করে পাই:</p>
+      <div class="formula-box">
+        \[
+          X = \frac{1}{3}\begin{bmatrix} 23 & 4 \\ -11 & 2 \end{bmatrix} = \begin{bmatrix} 23/3 & 4/3 \\ -11/3 & 2/3 \end{bmatrix}
+        \]
+      </div>
+    </article>
+
+    <!-- EXAMPLE 5: ENGLISH -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="english">
+      <span class="lang-badge">English</span>
+      <h3>Example 5: Finding Higher Powers of a Matrix by Pattern Recognition</h3>
+      <p>
+        Let \(A = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix}\). Find a general formula for \(A^n\) for any positive integer \(n\), and hence write \(A^{10}\).
+      </p>
+      <p><strong>Solution:</strong></p>
+      <p>Compute the first few powers using the row-by-column rule:</p>
+      <div class="formula-box">
+        \[
+          A^2 = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix}\begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} 1 & 4 \\ 0 & 1 \end{bmatrix}, \qquad
+          A^3 = A^2 A = \begin{bmatrix} 1 & 4 \\ 0 & 1 \end{bmatrix}\begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} 1 & 6 \\ 0 & 1 \end{bmatrix}
+        \]
+      </div>
+      <p>
+        Assume \(A^k = \begin{bmatrix} 1 & 2k \\ 0 & 1 \end{bmatrix}\). Then \(A^{k+1} = A^k A = \begin{bmatrix} 1 & 2k+2 \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} 1 & 2(k+1) \\ 0 & 1 \end{bmatrix}\). By mathematical induction, \(A^n = \begin{bmatrix} 1 & 2n \\ 0 & 1 \end{bmatrix}\) for all positive integers \(n\). Setting \(n = 10\) gives:
+      </p>
+      <div class="formula-box">
+        \[A^{10} = \begin{bmatrix} 1 & 20 \\ 0 & 1 \end{bmatrix}\]
+      </div>
+    </article>
+
+    <!-- EXAMPLE 5: BENGALI -->
+    <article class="example-card lang-block-bn" lang="bn" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="bengali">
+      <span class="lang-badge lang-badge-bn">বাংলা (Bengali)</span>
+      <h3>উদাহরণ ৫: ধারা শনাক্তকরণের মাধ্যমে ম্যাট্রিক্সের উচ্চতর ঘাত নির্ণয়</h3>
+      <p>
+        \(A = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix}\) হলে, যেকোনো ধনাত্মক পূর্ণসংখ্যা \(n\)-এর জন্য \(A^n\)-এর সাধারণ সূত্র নির্ণয় করো এবং সেখান থেকে \(A^{10}\) লেখো।
+      </p>
+      <p><strong>সমাধান:</strong></p>
+      <p>সারি-স্তম্ভ নিয়মে প্রথম কয়েকটি ঘাত নির্ণয় করি:</p>
+      <div class="formula-box">
+        \[
+          A^2 = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix}\begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} 1 & 4 \\ 0 & 1 \end{bmatrix}, \qquad
+          A^3 = A^2 A = \begin{bmatrix} 1 & 4 \\ 0 & 1 \end{bmatrix}\begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} 1 & 6 \\ 0 & 1 \end{bmatrix}
+        \]
+      </div>
+      <p>
+        ধরি \(A^k = \begin{bmatrix} 1 & 2k \\ 0 & 1 \end{bmatrix}\)। তবে \(A^{k+1} = A^k A = \begin{bmatrix} 1 & 2k+2 \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} 1 & 2(k+1) \\ 0 & 1 \end{bmatrix}\)। গাণিতিক আরোহ তত্ত্ব অনুসারে, সকল ধনাত্মক পূর্ণসংখ্যা \(n\)-এর জন্য \(A^n = \begin{bmatrix} 1 & 2n \\ 0 & 1 \end{bmatrix}\)। \(n = 10\) বসিয়ে পাই:
+      </p>
+      <div class="formula-box">
+        \[A^{10} = \begin{bmatrix} 1 & 20 \\ 0 & 1 \end{bmatrix}\]
+      </div>
+    </article>
+
+    <!-- EXAMPLE 6: ENGLISH -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="english">
+      <span class="lang-badge">English</span>
+      <h3>Example 6: Evaluating a Matrix Polynomial and Zero Divisors</h3>
+      <p>
+        (a) For \(A = \begin{bmatrix} 2 & 3 \\ 1 & 2 \end{bmatrix}\), evaluate \(f(A) = A^2 - 4A + I_2\).<br />
+        (b) Construct two non-zero \(2 \times 2\) matrices \(P\) and \(Q\) such that \(PQ = O_2\).
+      </p>
+      <p><strong>Solution:</strong></p>
+      <p>(a) First compute \(A^2\):</p>
+      <div class="formula-box">
+        \[
+          A^2 = \begin{bmatrix} 2 & 3 \\ 1 & 2 \end{bmatrix}\begin{bmatrix} 2 & 3 \\ 1 & 2 \end{bmatrix} = \begin{bmatrix} 7 & 12 \\ 4 & 7 \end{bmatrix}
+        \]
+      </div>
+      <p>Now substitute into \(f(A)\):</p>
+      <div class="formula-box">
+        \[
+          A^2 - 4A + I_2 = \begin{bmatrix} 7 & 12 \\ 4 & 7 \end{bmatrix} - \begin{bmatrix} 8 & 12 \\ 4 & 8 \end{bmatrix} + \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} 0 & 0 \\ 0 & 0 \end{bmatrix} = O_2
+        \]
+      </div>
+      <p>
+        (b) Choose \(P = \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix} \neq O_2\) and \(Q = \begin{bmatrix} 0 & 0 \\ 0 & 1 \end{bmatrix} \neq O_2\). Then \(PQ = \begin{bmatrix} 0 & 0 \\ 0 & 0 \end{bmatrix} = O_2\).
+      </p>
+    </article>
+
+    <!-- EXAMPLE 6: BENGALI -->
+    <article class="example-card lang-block-bn" lang="bn" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="bengali">
+      <span class="lang-badge lang-badge-bn">বাংলা (Bengali)</span>
+      <h3>উদাহরণ ৬: ম্যাট্রিক্স বহুপদী রাশির মান নির্ণয় এবং শূন্য ভাজক</h3>
+      <p>
+        (ক) \(A = \begin{bmatrix} 2 & 3 \\ 1 & 2 \end{bmatrix}\) হলে, \(f(A) = A^2 - 4A + I_2\) নির্ণয় করো।<br />
+        (খ) এমন দুটি অশূন্য \(2 \times 2\) ম্যাট্রিক্স \(P\) ও \(Q\) গঠন করো যাতে \(PQ = O_2\) হয়।
+      </p>
+      <p><strong>সমাধান:</strong></p>
+      <p>(ক) প্রথমে \(A^2\) নির্ণয় করি:</p>
+      <div class="formula-box">
+        \[
+          A^2 = \begin{bmatrix} 2 & 3 \\ 1 & 2 \end{bmatrix}\begin{bmatrix} 2 & 3 \\ 1 & 2 \end{bmatrix} = \begin{bmatrix} 7 & 12 \\ 4 & 7 \end{bmatrix}
+        \]
+      </div>
+      <p>এবার \(f(A)\)-তে মান বসিয়ে পাই:</p>
+      <div class="formula-box">
+        \[
+          A^2 - 4A + I_2 = \begin{bmatrix} 7 & 12 \\ 4 & 7 \end{bmatrix} - \begin{bmatrix} 8 & 12 \\ 4 & 8 \end{bmatrix} + \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} 0 & 0 \\ 0 & 0 \end{bmatrix} = O_2
+        \]
+      </div>
+      <p>
+        (খ) ধরি \(P = \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix} \neq O_2\) এবং \(Q = \begin{bmatrix} 0 & 0 \\ 0 & 1 \end{bmatrix} \neq O_2\)। তবে \(PQ = \begin{bmatrix} 0 & 0 \\ 0 & 0 \end{bmatrix} = O_2\)।
+      </p>
+    </article>
+
+    <!-- PRACTICE QUESTIONS HEADING -->
+    <section class="lang-block">
+      <span class="lang-badge">English</span>
+      <h2>JEE Main Practice Questions</h2>
+      <p>Solve each question independently before checking the answer and worked solution.</p>
+    </section>
+    <section class="lang-block lang-block-bn" lang="bn">
+      <span class="lang-badge lang-badge-bn">বাংলা (Bengali)</span>
+      <h2>JEE Main অনুশীলনী প্রশ্নাবলি</h2>
+      <p>উত্তর ও সমাধান দেখার আগে প্রতিটি প্রশ্ন নিজে সমাধান করার চেষ্টা করো।</p>
+    </section>
+
+    <!-- Q1 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-badge">English</span>
+      <div class="q-meta">Question 1 &nbsp;|&nbsp; Single-Correct MCQ &nbsp;|&nbsp; Difficulty: Easy</div>
+      <p>A matrix contains exactly \(12\) elements. How many different possible orders can this matrix have?</p>
+      <ul class="options-list">
+        <li>(A) \(4\)</li>
+        <li>(B) \(5\)</li>
+        <li>(C) \(6\)</li>
+        <li>(D) \(8\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(6\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> If a matrix has order \(m \times n\), then \(mn = 12\) where \(m, n\) are positive integers. The ordered pairs \((m, n)\) are \((1, 12), (12, 1), (2, 6), (6, 2), (3, 4), (4, 3)\), giving \(6\) distinct orders.
+      </div>
+    </article>
+
+    <article class="question-card lang-block-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="bengali" data-syllabus-items="1">
+      <span class="lang-badge lang-badge-bn">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ১ &nbsp;|&nbsp; একক-সঠিক MCQ &nbsp;|&nbsp; স্তর: সহজ</div>
+      <p>একটি ম্যাট্রিক্সে ঠিক \(12\)টি পদ রয়েছে। ম্যাট্রিক্সটির কতগুলি ভিন্ন ক্রম (order) হতে পারে?</p>
+      <ul class="options-list">
+        <li>(A) \(4\)</li>
+        <li>(B) \(5\)</li>
+        <li>(C) \(6\)</li>
+        <li>(D) \(8\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (C) \(6\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> ম্যাট্রিক্সের ক্রম \(m \times n\) হলে \(mn = 12\), যেখানে \(m, n\) ধনাত্মক পূর্ণসংখ্যা। সম্ভাব্য ক্রমজোড় \((m, n)\) হলো \((1, 12), (12, 1), (2, 6), (6, 2), (3, 4), (4, 3)\), অর্থাৎ মোট \(6\)টি ভিন্ন ক্রম সম্ভব।
+      </div>
+    </article>
+
+    <!-- Q2 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-badge">English</span>
+      <div class="q-meta">Question 2 &nbsp;|&nbsp; Single-Correct MCQ &nbsp;|&nbsp; Difficulty: Easy</div>
+      <p>Which of the following is a scalar matrix but <em>not</em> an identity matrix?</p>
+      <ul class="options-list">
+        <li>(A) \(\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}\)</li>
+        <li>(B) \(\begin{bmatrix} 3 & 0 \\ 0 & 3 \end{bmatrix}\)</li>
+        <li>(C) \(\begin{bmatrix} 3 & 0 \\ 0 & 2 \end{bmatrix}\)</li>
+        <li>(D) \(\begin{bmatrix} 0 & 3 \\ 3 & 0 \end{bmatrix}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\begin{bmatrix} 3 & 0 \\ 0 & 3 \end{bmatrix}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> A scalar matrix is a diagonal matrix with all diagonal entries equal to the same constant \(k\). Option (A) has \(k = 1\) (identity matrix). Option (C) has unequal diagonal entries (diagonal, not scalar). Option (D) has non-zero off-diagonal entries. Option (B) has \(k = 3 \neq 1\), so it is a scalar matrix but not an identity matrix.
+      </div>
+    </article>
+
+    <article class="question-card lang-block-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="bengali" data-syllabus-items="1">
+      <span class="lang-badge lang-badge-bn">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ২ &nbsp;|&nbsp; একক-সঠিক MCQ &nbsp;|&nbsp; স্তর: সহজ</div>
+      <p>নিচের কোনটি একটি স্কেলার ম্যাট্রিক্স কিন্তু একক (অভেদ) ম্যাট্রিক্স <em>নয়</em>?</p>
+      <ul class="options-list">
+        <li>(A) \(\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}\)</li>
+        <li>(B) \(\begin{bmatrix} 3 & 0 \\ 0 & 3 \end{bmatrix}\)</li>
+        <li>(C) \(\begin{bmatrix} 3 & 0 \\ 0 & 2 \end{bmatrix}\)</li>
+        <li>(D) \(\begin{bmatrix} 0 & 3 \\ 3 & 0 \end{bmatrix}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \(\begin{bmatrix} 3 & 0 \\ 0 & 3 \end{bmatrix}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> স্কেলার ম্যাট্রিক্স হলো এমন একটি কর্ণ ম্যাট্রিক্স যার মুখ্য কর্ণের সব পদ একই ধ্রুবক \(k\)-এর সমান। (A)-তে \(k = 1\) (একক ম্যাট্রিক্স)। (C)-তে কর্ণের পদ দুটি অসমান। (D)-তে কর্ণের বাইরের পদগুলি অশূন্য। (B)-তে \(k = 3 \neq 1\), তাই এটি স্কেলার ম্যাট্রিক্স কিন্তু একক ম্যাট্রিক্স নয়।
+      </div>
+    </article>
+
+    <!-- Q3 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-badge">English</span>
+      <div class="q-meta">Question 3 &nbsp;|&nbsp; Single-Correct MCQ &nbsp;|&nbsp; Difficulty: Easy</div>
+      <p>If \(\begin{bmatrix} x - y & 2x + z \\ 2x - y & 3z + w \end{bmatrix} = \begin{bmatrix} -1 & 5 \\ 0 & 13 \end{bmatrix}\), then what is the value of \(x + y + z + w\)?</p>
+      <ul class="options-list">
+        <li>(A) \(8\)</li>
+        <li>(B) \(9\)</li>
+        <li>(C) \(10\)</li>
+        <li>(D) \(12\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(10\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Equating corresponding entries: \(x - y = -1\) and \(2x - y = 0\). Subtracting gives \(x = 1\), so \(y = 2\). Next, \(2(1) + z = 5 \implies z = 3\), and \(3(3) + w = 13 \implies w = 4\). Therefore, \(x + y + z + w = 1 + 2 + 3 + 4 = 10\).
+      </div>
+    </article>
+
+    <article class="question-card lang-block-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="bengali" data-syllabus-items="1">
+      <span class="lang-badge lang-badge-bn">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ৩ &nbsp;|&nbsp; একক-সঠিক MCQ &nbsp;|&nbsp; স্তর: সহজ</div>
+      <p>যদি \(\begin{bmatrix} x - y & 2x + z \\ 2x - y & 3z + w \end{bmatrix} = \begin{bmatrix} -1 & 5 \\ 0 & 13 \end{bmatrix}\) হয়, তবে \(x + y + z + w\)-এর মান কত?</p>
+      <ul class="options-list">
+        <li>(A) \(8\)</li>
+        <li>(B) \(9\)</li>
+        <li>(C) \(10\)</li>
+        <li>(D) \(12\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (C) \(10\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> অনুরূপ পদ সমান করে পাই: \(x - y = -1\) এবং \(2x - y = 0\)। বিয়োগ করলে \(x = 1\), ফলে \(y = 2\)। এরপর \(2(1) + z = 5 \implies z = 3\) এবং \(3(3) + w = 13 \implies w = 4\)। সুতরাং \(x + y + z + w = 1 + 2 + 3 + 4 = 10\)।
+      </div>
+    </article>
+
+    <!-- Q4 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-badge">English</span>
+      <div class="q-meta">Question 4 &nbsp;|&nbsp; Single-Correct MCQ &nbsp;|&nbsp; Difficulty: Medium</div>
+      <p>If \(A = \begin{bmatrix} 0 & a - 2 & 3 \\ 4 & b + 1 & -5 \\ c + 1 & 5 & 0 \end{bmatrix}\) is a skew-symmetric matrix, then what is \(a + b + c\)?</p>
+      <ul class="options-list">
+        <li>(A) \(-7\)</li>
+        <li>(B) \(-5\)</li>
+        <li>(C) \(3\)</li>
+        <li>(D) \(7\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(-7\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> For a skew-symmetric matrix, \(a_{ii} = 0\) and \(a_{ij} = -a_{ji}\). Thus \(b + 1 = 0 \implies b = -1\); \(a - 2 = -4 \implies a = -2\); and \(c + 1 = -3 \implies c = -4\). Hence, \(a + b + c = -2 + (-1) + (-4) = -7\).
+      </div>
+    </article>
+
+    <article class="question-card lang-block-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="bengali" data-syllabus-items="1">
+      <span class="lang-badge lang-badge-bn">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ৪ &nbsp;|&nbsp; একক-সঠিক MCQ &nbsp;|&nbsp; স্তর: মাঝারি</div>
+      <p>যদি \(A = \begin{bmatrix} 0 & a - 2 & 3 \\ 4 & b + 1 & -5 \\ c + 1 & 5 & 0 \end{bmatrix}\) একটি বিপ্রতিসম ম্যাট্রিক্স হয়, তবে \(a + b + c\)-এর মান কত?</p>
+      <ul class="options-list">
+        <li>(A) \(-7\)</li>
+        <li>(B) \(-5\)</li>
+        <li>(C) \(3\)</li>
+        <li>(D) \(7\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (A) \(-7\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> বিপ্রতিসম ম্যাট্রিক্সের ক্ষেত্রে \(a_{ii} = 0\) এবং \(a_{ij} = -a_{ji}\)। সুতরাং \(b + 1 = 0 \implies b = -1\); \(a - 2 = -4 \implies a = -2\); এবং \(c + 1 = -3 \implies c = -4\)। অতএব \(a + b + c = -2 + (-1) + (-4) = -7\)।
+      </div>
+    </article>
+
+    <!-- Q5 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-badge">English</span>
+      <div class="q-meta">Question 5 &nbsp;|&nbsp; Single-Correct MCQ &nbsp;|&nbsp; Difficulty: Medium</div>
+      <p>Let \(A = \begin{bmatrix} 4 & 7 \\ 1 & -2 \end{bmatrix}\) be written as \(A = P + Q\), where \(P = [p_{ij}]\) is symmetric and \(Q = [q_{ij}]\) is skew-symmetric. What is the value of \(p_{12} - q_{21}\)?</p>
+      <ul class="options-list">
+        <li>(A) \(1\)</li>
+        <li>(B) \(4\)</li>
+        <li>(C) \(7\)</li>
+        <li>(D) \(-1\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(7\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> \(P = \frac{1}{2}(A + A^T) = \begin{bmatrix} 4 & 4 \\ 4 & -2 \end{bmatrix}\) gives \(p_{12} = 4\). \(Q = \frac{1}{2}(A - A^T) = \begin{bmatrix} 0 & 3 \\ -3 & 0 \end{bmatrix}\) gives \(q_{21} = -3\). Thus \(p_{12} - q_{21} = 4 - (-3) = 7\).
+      </div>
+    </article>
+
+    <article class="question-card lang-block-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="bengali" data-syllabus-items="1">
+      <span class="lang-badge lang-badge-bn">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ৫ &nbsp;|&nbsp; একক-সঠিক MCQ &nbsp;|&nbsp; স্তর: মাঝারি</div>
+      <p>\(A = \begin{bmatrix} 4 & 7 \\ 1 & -2 \end{bmatrix}\)-কে \(A = P + Q\) রূপে প্রকাশ করা হলো, যেখানে \(P = [p_{ij}]\) প্রতিসম এবং \(Q = [q_{ij}]\) বিপ্রতিসম। \(p_{12} - q_{21}\)-এর মান কত?</p>
+      <ul class="options-list">
+        <li>(A) \(1\)</li>
+        <li>(B) \(4\)</li>
+        <li>(C) \(7\)</li>
+        <li>(D) \(-1\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (C) \(7\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> \(P = \frac{1}{2}(A + A^T) = \begin{bmatrix} 4 & 4 \\ 4 & -2 \end{bmatrix}\) থেকে \(p_{12} = 4\)। \(Q = \frac{1}{2}(A - A^T) = \begin{bmatrix} 0 & 3 \\ -3 & 0 \end{bmatrix}\) থেকে \(q_{21} = -3\)। সুতরাং \(p_{12} - q_{21} = 4 - (-3) = 7\)।
+      </div>
+    </article>
+
+    <!-- Q6 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-badge">English</span>
+      <div class="q-meta">Question 6 &nbsp;|&nbsp; Numerical Answer (Integer) &nbsp;|&nbsp; Difficulty: Medium</div>
+      <p>Let \(A = [a_{ij}]_{4 \times 4}\) be a square matrix defined by \(a_{ij} = i^2 - j + 3\). Find \(\mathrm{tr}(A + A^T)\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(64\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since \(\mathrm{tr}(A + A^T) = \mathrm{tr}(A) + \mathrm{tr}(A^T) = 2\,\mathrm{tr}(A)\), we only need the diagonal elements \(a_{ii} = i^2 - i + 3\) for \(i = 1, 2, 3, 4\): \(a_{11} = 3\), \(a_{22} = 5\), \(a_{33} = 9\), \(a_{44} = 15\). Thus \(\mathrm{tr}(A) = 3 + 5 + 9 + 15 = 32\), and \(\mathrm{tr}(A + A^T) = 2 \times 32 = 64\).
+      </div>
+    </article>
+
+    <article class="question-card lang-block-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="bengali" data-syllabus-items="1">
+      <span class="lang-badge lang-badge-bn">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ৬ &nbsp;|&nbsp; সংখ্যামূলক উত্তর (পূর্ণসংখ্যা) &nbsp;|&nbsp; স্তর: মাঝারি</div>
+      <p>\(A = [a_{ij}]_{4 \times 4}\) একটি বর্গ ম্যাট্রিক্স যেখানে \(a_{ij} = i^2 - j + 3\)। \(\mathrm{tr}(A + A^T)\)-এর মান নির্ণয় করো।</p>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: \(64\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> যেহেতু \(\mathrm{tr}(A + A^T) = \mathrm{tr}(A) + \mathrm{tr}(A^T) = 2\,\mathrm{tr}(A)\), তাই কেবল কর্ণের পদ \(a_{ii} = i^2 - i + 3\) (\(i = 1, 2, 3, 4\)) প্রয়োজন: \(a_{11} = 3\), \(a_{22} = 5\), \(a_{33} = 9\), \(a_{44} = 15\)। সুতরাং \(\mathrm{tr}(A) = 3 + 5 + 9 + 15 = 32\), এবং \(\mathrm{tr}(A + A^T) = 2 \times 32 = 64\)।
+      </div>
+    </article>
+
+    <!-- Q7 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-badge">English</span>
+      <div class="q-meta">Question 7 &nbsp;|&nbsp; Single-Correct MCQ &nbsp;|&nbsp; Difficulty: Easy</div>
+      <p>Let \(A\) be a \(3 \times 4\) matrix, \(B\) be a \(4 \times 2\) matrix, and \(C\) be a \(3 \times 2\) matrix. Which of the following matrix expressions is defined?</p>
+      <ul class="options-list">
+        <li>(A) \(AB + C^T\)</li>
+        <li>(B) \(BA + C\)</li>
+        <li>(C) \(AB + C\)</li>
+        <li>(D) \(AC + B\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(AB + C\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> \(A\) is \(3 \times 4\) and \(B\) is \(4 \times 2\), so \(AB\) is defined and has order \(3 \times 2\). Since \(C\) also has order \(3 \times 2\), \(AB + C\) is defined. In (A), \(C^T\) is \(2 \times 3\), which cannot be added to \(3 \times 2\). Both \(BA\) and \(AC\) are undefined because inner dimensions do not match.
+      </div>
+    </article>
+
+    <article class="question-card lang-block-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="bengali" data-syllabus-items="2">
+      <span class="lang-badge lang-badge-bn">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ৭ &nbsp;|&nbsp; একক-সঠিক MCQ &nbsp;|&nbsp; স্তর: সহজ</div>
+      <p>\(A\) একটি \(3 \times 4\) ম্যাট্রিক্স, \(B\) একটি \(4 \times 2\) ম্যাট্রিক্স এবং \(C\) একটি \(3 \times 2\) ম্যাট্রিক্স। নিচের কোন ম্যাট্রিক্স রাশিটি সংজ্ঞায়িত?</p>
+      <ul class="options-list">
+        <li>(A) \(AB + C^T\)</li>
+        <li>(B) \(BA + C\)</li>
+        <li>(C) \(AB + C\)</li>
+        <li>(D) \(AC + B\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (C) \(AB + C\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> \(A\) হলো \(3 \times 4\) এবং \(B\) হলো \(4 \times 2\), তাই \(AB\) সংজ্ঞায়িত এবং এর ক্রম \(3 \times 2\)। যেহেতু \(C\)-এর ক্রমও \(3 \times 2\), তাই \(AB + C\) সংজ্ঞায়িত। (A)-তে \(C^T\)-এর ক্রম \(2 \times 3\), যা \(3 \times 2\)-এর সাথে যোগ করা যায় না। \(BA\) এবং \(AC\) উভয়ই অসংজ্ঞায়িত।
+      </div>
+    </article>
+
+    <!-- Q8 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-badge">English</span>
+      <div class="q-meta">Question 8 &nbsp;|&nbsp; Single-Correct MCQ &nbsp;|&nbsp; Difficulty: Medium</div>
+      <p>If \(2X + Y = \begin{bmatrix} 4 & 4 \\ 7 & 3 \end{bmatrix}\) and \(X + 2Y = \begin{bmatrix} 5 & -1 \\ 2 & 6 \end{bmatrix}\), then what is \(\mathrm{tr}(X - Y)\)?</p>
+      <ul class="options-list">
+        <li>(A) \(-4\)</li>
+        <li>(B) \(4\)</li>
+        <li>(C) \(2\)</li>
+        <li>(D) \(-2\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(-4\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Subtracting the second equation from the first directly gives \((2X + Y) - (X + 2Y) = X - Y = \begin{bmatrix} 4 - 5 & 4 - (-1) \\ 7 - 2 & 3 - 6 \end{bmatrix} = \begin{bmatrix} -1 & 5 \\ 5 & -3 \end{bmatrix}\). Therefore, \(\mathrm{tr}(X - Y) = -1 + (-3) = -4\).
+      </div>
+    </article>
+
+    <article class="question-card lang-block-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="bengali" data-syllabus-items="2">
+      <span class="lang-badge lang-badge-bn">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ৮ &nbsp;|&nbsp; একক-সঠিক MCQ &nbsp;|&nbsp; স্তর: মাঝারি</div>
+      <p>যদি \(2X + Y = \begin{bmatrix} 4 & 4 \\ 7 & 3 \end{bmatrix}\) এবং \(X + 2Y = \begin{bmatrix} 5 & -1 \\ 2 & 6 \end{bmatrix}\) হয়, তবে \(\mathrm{tr}(X - Y)\)-এর মান কত?</p>
+      <ul class="options-list">
+        <li>(A) \(-4\)</li>
+        <li>(B) \(4\)</li>
+        <li>(C) \(2\)</li>
+        <li>(D) \(-2\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (A) \(-4\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> প্রথম সমীকরণ থেকে দ্বিতীয় সমীকরণ বিয়োগ করলে সরাসরি পাওয়া যায় \((2X + Y) - (X + 2Y) = X - Y = \begin{bmatrix} 4 - 5 & 4 - (-1) \\ 7 - 2 & 3 - 6 \end{bmatrix} = \begin{bmatrix} -1 & 5 \\ 5 & -3 \end{bmatrix}\)। সুতরাং \(\mathrm{tr}(X - Y) = -1 + (-3) = -4\)।
+      </div>
+    </article>
+
+    <!-- Q9 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-badge">English</span>
+      <div class="q-meta">Question 9 &nbsp;|&nbsp; Single-Correct MCQ &nbsp;|&nbsp; Difficulty: Medium</div>
+      <p>If \(A\) and \(B\) are symmetric matrices of the same order, which of the following is <em>always</em> symmetric?</p>
+      <ul class="options-list">
+        <li>(A) \(AB\)</li>
+        <li>(B) \(AB - BA\)</li>
+        <li>(C) \(ABA\)</li>
+        <li>(D) \(A^2 B - B A^2\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(ABA\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since \(A^T = A\) and \(B^T = B\), we test \((ABA)^T = A^T B^T A^T = ABA\), so \(ABA\) is always symmetric. By contrast, \((AB)^T = BA\) (not necessarily \(AB\)), while \(AB - BA\) and \(A^2B - BA^2\) are skew-symmetric.
+      </div>
+    </article>
+
+    <article class="question-card lang-block-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="bengali" data-syllabus-items="2">
+      <span class="lang-badge lang-badge-bn">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ৯ &nbsp;|&nbsp; একক-সঠিক MCQ &nbsp;|&nbsp; স্তর: মাঝারি</div>
+      <p>\(A\) ও \(B\) একই ক্রমের দুটি প্রতিসম ম্যাট্রিক্স হলে, নিচের কোনটি <em>সর্বদা</em> প্রতিসম হবে?</p>
+      <ul class="options-list">
+        <li>(A) \(AB\)</li>
+        <li>(B) \(AB - BA\)</li>
+        <li>(C) \(ABA\)</li>
+        <li>(D) \(A^2 B - B A^2\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (C) \(ABA\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> যেহেতু \(A^T = A\) এবং \(B^T = B\), তাই \((ABA)^T = A^T B^T A^T = ABA\); অর্থাৎ \(ABA\) সর্বদা প্রতিসম। অন্যদিকে \((AB)^T = BA\) (যা সর্বদা \(AB\)-এর সমান নয়), এবং \(AB - BA\) ও \(A^2B - BA^2\) হলো বিপ্রতিসম।
+      </div>
+    </article>
+
+    <!-- Q10 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-badge">English</span>
+      <div class="q-meta">Question 10 &nbsp;|&nbsp; Single-Correct MCQ &nbsp;|&nbsp; Difficulty: Medium</div>
+      <p>Let \(A = \begin{bmatrix} 2 & -4 \\ -1 & 2 \end{bmatrix}\) and \(B = \begin{bmatrix} 2 & x \\ 1 & 3 \end{bmatrix}\). If \(AB = O_2\), what is the value of \(x\)?</p>
+      <ul class="options-list">
+        <li>(A) \(3\)</li>
+        <li>(B) \(4\)</li>
+        <li>(C) \(6\)</li>
+        <li>(D) \(-6\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(6\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Computing the product \(AB\):
+        \[AB = \begin{bmatrix} 4 - 4 & 2x - 12 \\ -2 + 2 & -x + 6 \end{bmatrix} = \begin{bmatrix} 0 & 2x - 12 \\ 0 & 6 - x \end{bmatrix}\]
+        Setting \(AB = O_2\) gives \(2x - 12 = 0\) and \(6 - x = 0\), both yielding \(x = 6\).
+      </div>
+    </article>
+
+    <article class="question-card lang-block-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="bengali" data-syllabus-items="2">
+      <span class="lang-badge lang-badge-bn">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ১০ &nbsp;|&nbsp; একক-সঠিক MCQ &nbsp;|&nbsp; স্তর: মাঝারি</div>
+      <p>\(A = \begin{bmatrix} 2 & -4 \\ -1 & 2 \end{bmatrix}\) এবং \(B = \begin{bmatrix} 2 & x \\ 1 & 3 \end{bmatrix}\)। যদি \(AB = O_2\) হয়, তবে \(x\)-এর মান কত?</p>
+      <ul class="options-list">
+        <li>(A) \(3\)</li>
+        <li>(B) \(4\)</li>
+        <li>(C) \(6\)</li>
+        <li>(D) \(-6\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (C) \(6\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> \(AB\) গুণফল নির্ণয় করে পাই:
+        \[AB = \begin{bmatrix} 4 - 4 & 2x - 12 \\ -2 + 2 & -x + 6 \end{bmatrix} = \begin{bmatrix} 0 & 2x - 12 \\ 0 & 6 - x \end{bmatrix}\]
+        \(AB = O_2\) বসালে \(2x - 12 = 0\) এবং \(6 - x = 0\) পাই, উভয় থেকেই \(x = 6\) পাওয়া যায়।
+      </div>
+    </article>
+
+    <!-- Q11 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-badge">English</span>
+      <div class="q-meta">Question 11 &nbsp;|&nbsp; Single-Correct MCQ &nbsp;|&nbsp; Difficulty: Hard</div>
+      <p>Let \(A = \begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix}\) with \(\theta = \frac{\pi}{6}\). Which matrix equals \(A^6\)?</p>
+      <ul class="options-list">
+        <li>(A) \(I_2\)</li>
+        <li>(B) \(-I_2\)</li>
+        <li>(C) \(A\)</li>
+        <li>(D) \(O_2\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(-I_2\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Computing \(A^2\) using trigonometric addition identities:
+        \[A^2 = \begin{bmatrix} \cos^2\theta - \sin^2\theta & -2\sin\theta\cos\theta \\ 2\sin\theta\cos\theta & \cos^2\theta - \sin^2\theta \end{bmatrix} = \begin{bmatrix} \cos 2\theta & -\sin 2\theta \\ \sin 2\theta & \cos 2\theta \end{bmatrix}\]
+        By induction, \(A^n = \begin{bmatrix} \cos(n\theta) & -\sin(n\theta) \\ \sin(n\theta) & \cos(n\theta) \end{bmatrix}\). For \(n = 6\) and \(\theta = \frac{\pi}{6}\), \(6\theta = \pi\), so \(A^6 = \begin{bmatrix} -1 & 0 \\ 0 & -1 \end{bmatrix} = -I_2\).
+      </div>
+    </article>
+
+    <article class="question-card lang-block-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="bengali" data-syllabus-items="2">
+      <span class="lang-badge lang-badge-bn">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ১১ &nbsp;|&nbsp; একক-সঠিক MCQ &nbsp;|&nbsp; স্তর: কঠিন</div>
+      <p>\(A = \begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix}\) যেখানে \(\theta = \frac{\pi}{6}\)। নিচের কোনটি \(A^6\)-এর সমান?</p>
+      <ul class="options-list">
+        <li>(A) \(I_2\)</li>
+        <li>(B) \(-I_2\)</li>
+        <li>(C) \(A\)</li>
+        <li>(D) \(O_2\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \(-I_2\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> ত্রিকোণমিতিক যোগের সূত্র ব্যবহার করে \(A^2\) নির্ণয় করি:
+        \[A^2 = \begin{bmatrix} \cos^2\theta - \sin^2\theta & -2\sin\theta\cos\theta \\ 2\sin\theta\cos\theta & \cos^2\theta - \sin^2\theta \end{bmatrix} = \begin{bmatrix} \cos 2\theta & -\sin 2\theta \\ \sin 2\theta & \cos 2\theta \end{bmatrix}\]
+        গাণিতিক আরোহে পাই \(A^n = \begin{bmatrix} \cos(n\theta) & -\sin(n\theta) \\ \sin(n\theta) & \cos(n\theta) \end{bmatrix}\)। \(n = 6\) এবং \(\theta = \frac{\pi}{6}\) হলে \(6\theta = \pi\), তাই \(A^6 = \begin{bmatrix} -1 & 0 \\ 0 & -1 \end{bmatrix} = -I_2\)।
+      </div>
+    </article>
+
+    <!-- Q12 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-badge">English</span>
+      <div class="q-meta">Question 12 &nbsp;|&nbsp; Numerical Answer (Integer) &nbsp;|&nbsp; Difficulty: Hard</div>
+      <p>Let \(A = \begin{bmatrix} 3 & -2 \\ 4 & -2 \end{bmatrix}\). If \(A^2 = kA - 2I_2\), find the value of \(k\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(1\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Compute \(A^2\):
+        \[A^2 = \begin{bmatrix} 3 & -2 \\ 4 & -2 \end{bmatrix}\begin{bmatrix} 3 & -2 \\ 4 & -2 \end{bmatrix} = \begin{bmatrix} 9 - 8 & -6 + 4 \\ 12 - 8 & -8 + 4 \end{bmatrix} = \begin{bmatrix} 1 & -2 \\ 4 & -4 \end{bmatrix}\]
+        Then \(kA = A^2 + 2I_2 = \begin{bmatrix} 1 + 2 & -2 \\ 4 & -4 + 2 \end{bmatrix} = \begin{bmatrix} 3 & -2 \\ 4 & -2 \end{bmatrix} = A\). Comparing entries gives \(k = 1\).
+      </div>
+    </article>
+
+    <article class="question-card lang-block-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="bengali" data-syllabus-items="2">
+      <span class="lang-badge lang-badge-bn">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ১২ &nbsp;|&nbsp; সংখ্যামূলক উত্তর (পূর্ণসংখ্যা) &nbsp;|&nbsp; স্তর: কঠিন</div>
+      <p>\(A = \begin{bmatrix} 3 & -2 \\ 4 & -2 \end{bmatrix}\) এবং \(A^2 = kA - 2I_2\) হলে, \(k\)-এর মান নির্ণয় করো।</p>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: \(1\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> \(A^2\) নির্ণয় করে পাই:
+        \[A^2 = \begin{bmatrix} 3 & -2 \\ 4 & -2 \end{bmatrix}\begin{bmatrix} 3 & -2 \\ 4 & -2 \end{bmatrix} = \begin{bmatrix} 9 - 8 & -6 + 4 \\ 12 - 8 & -8 + 4 \end{bmatrix} = \begin{bmatrix} 1 & -2 \\ 4 & -4 \end{bmatrix}\]
+        অতএব \(kA = A^2 + 2I_2 = \begin{bmatrix} 1 + 2 & -2 \\ 4 & -4 + 2 \end{bmatrix} = \begin{bmatrix} 3 & -2 \\ 4 & -2 \end{bmatrix} = A\)। পদ তুলনা করে পাই \(k = 1\)।
+      </div>
+    </article>
+
+    <!-- Q13 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="1,2">
+      <span class="lang-badge">English</span>
+      <div class="q-meta">Question 13 &nbsp;|&nbsp; Single-Correct MCQ &nbsp;|&nbsp; Difficulty: Hard</div>
+      <p>If \(A\) and \(B\) are two square matrices of the same order such that \((A + B)^2 = A^2 + B^2\), which of the following must hold?</p>
+      <ul class="options-list">
+        <li>(A) \(AB = BA\)</li>
+        <li>(B) \(AB = -BA\)</li>
+        <li>(C) \(A = O\) or \(B = O\)</li>
+        <li>(D) \(AB = I\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(AB = -BA\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Expanding \((A + B)^2 = (A + B)(A + B) = A^2 + AB + BA + B^2\). Since \((A + B)^2 = A^2 + B^2\), subtracting \(A^2 + B^2\) from both sides yields \(AB + BA = O\), i.e., \(AB = -BA\).
+      </div>
+    </article>
+
+    <article class="question-card lang-block-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="bengali" data-syllabus-items="1,2">
+      <span class="lang-badge lang-badge-bn">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ১৩ &nbsp;|&nbsp; একক-সঠিক MCQ &nbsp;|&nbsp; স্তর: কঠিন</div>
+      <p>\(A\) ও \(B\) একই ক্রমের দুটি বর্গ ম্যাট্রিক্স এবং \((A + B)^2 = A^2 + B^2\) হলে, নিচের কোনটি অবশ্যই সত্য হবে?</p>
+      <ul class="options-list">
+        <li>(A) \(AB = BA\)</li>
+        <li>(B) \(AB = -BA\)</li>
+        <li>(C) \(A = O\) অথবা \(B = O\)</li>
+        <li>(D) \(AB = I\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \(AB = -BA\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> বিস্তার করে পাই \((A + B)^2 = (A + B)(A + B) = A^2 + AB + BA + B^2\)। যেহেতু \((A + B)^2 = A^2 + B^2\), উভয় পক্ষ থেকে \(A^2 + B^2\) বাদ দিলে \(AB + BA = O\), অর্থাৎ \(AB = -BA\) পাওয়া যায়।
+      </div>
+    </article>
+
+    <!-- Q14 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="1,2">
+      <span class="lang-badge">English</span>
+      <div class="q-meta">Question 14 &nbsp;|&nbsp; Numerical Answer (Integer) &nbsp;|&nbsp; Difficulty: Medium</div>
+      <p>Let \(A = \begin{bmatrix} 1 & -2 & 3 \\ 0 & 4 & -1 \end{bmatrix}\). Find \(\mathrm{tr}(A A^T)\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(31\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Here \(A\) is \(2 \times 3\) and \(A^T\) is \(3 \times 2\), so \(AA^T\) is \(2 \times 2\):
+        \[AA^T = \begin{bmatrix} 1 & -2 & 3 \\ 0 & 4 & -1 \end{bmatrix}\begin{bmatrix} 1 & 0 \\ -2 & 4 \\ 3 & -1 \end{bmatrix} = \begin{bmatrix} 1+4+9 & 0-8-3 \\ 0-8-3 & 0+16+1 \end{bmatrix} = \begin{bmatrix} 14 & -11 \\ -11 & 17 \end{bmatrix}\]
+        Thus \(\mathrm{tr}(AA^T) = 14 + 17 = 31\) (which equals the sum of squares of all entries of \(A\)).
+      </div>
+    </article>
+
+    <article class="question-card lang-block-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="bengali" data-syllabus-items="1,2">
+      <span class="lang-badge lang-badge-bn">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ১৪ &nbsp;|&nbsp; সংখ্যামূলক উত্তর (পূর্ণসংখ্যা) &nbsp;|&nbsp; স্তর: মাঝারি</div>
+      <p>\(A = \begin{bmatrix} 1 & -2 & 3 \\ 0 & 4 & -1 \end{bmatrix}\) হলে, \(\mathrm{tr}(A A^T)\)-এর মান নির্ণয় করো।</p>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: \(31\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> এখানে \(A\) হলো \(2 \times 3\) এবং \(A^T\) হলো \(3 \times 2\), তাই \(AA^T\) হবে \(2 \times 2\) ক্রমের:
+        \[AA^T = \begin{bmatrix} 1 & -2 & 3 \\ 0 & 4 & -1 \end{bmatrix}\begin{bmatrix} 1 & 0 \\ -2 & 4 \\ 3 & -1 \end{bmatrix} = \begin{bmatrix} 1+4+9 & 0-8-3 \\ 0-8-3 & 0+16+1 \end{bmatrix} = \begin{bmatrix} 14 & -11 \\ -11 & 17 \end{bmatrix}\]
+        সুতরাং \(\mathrm{tr}(AA^T) = 14 + 17 = 31\) (যা \(A\)-এর সকল পদের বর্গের সমষ্টির সমান)।
+      </div>
+    </article>
+
+    <!-- Q15 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="1,2">
+      <span class="lang-badge">English</span>
+      <div class="q-meta">Question 15 &nbsp;|&nbsp; Numerical Answer (Integer) &nbsp;|&nbsp; Difficulty: Hard</div>
+      <p>Let \(A\) be a square matrix satisfying \(A^2 = A\) and \(I\) be the identity matrix of the same order. If \((I + A)^4 - 15A = kI\), find the value of \(k\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(1\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since \(I\) and \(A\) commute (\(IA = AI = A\)) and \(A^2 = A\):
+        \[(I + A)^2 = I + 2A + A^2 = I + 2A + A = I + 3A\]
+        Squaring again gives:
+        \[(I + A)^4 = (I + 3A)^2 = I + 6A + 9A^2 = I + 6A + 9A = I + 15A\]
+        Therefore, \((I + A)^4 - 15A = I = 1 \cdot I\), so \(k = 1\).
+      </div>
+    </article>
+
+    <article class="question-card lang-block-bn" lang="bn" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="bengali" data-syllabus-items="1,2">
+      <span class="lang-badge lang-badge-bn">বাংলা (Bengali)</span>
+      <div class="q-meta">প্রশ্ন ১৫ &nbsp;|&nbsp; সংখ্যামূলক উত্তর (পূর্ণসংখ্যা) &nbsp;|&nbsp; স্তর: কঠিন</div>
+      <p>\(A\) একটি বর্গ ম্যাট্রিক্স যা \(A^2 = A\) শর্ত মেনে চলে এবং \(I\) হলো একই ক্রমের একক ম্যাট্রিক্স। যদি \((I + A)^4 - 15A = kI\) হয়, তবে \(k\)-এর মান নির্ণয় করো।</p>
+      <div class="answer-box" data-tutorial-part="answer">উত্তর: \(1\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>সমাধান:</strong> যেহেতু \(I\) ও \(A\) বিনিময়ী (\(IA = AI = A\)) এবং \(A^2 = A\):
+        \[(I + A)^2 = I + 2A + A^2 = I + 2A + A = I + 3A\]
+        পুনরায় বর্গ করে পাই:
+        \[(I + A)^4 = (I + 3A)^2 = I + 6A + 9A^2 = I + 6A + 9A = I + 15A\]
+        সুতরাং \((I + A)^4 - 15A = I = 1 \cdot I\), অর্থাৎ \(k = 1\)।
+      </div>
+    </article>
+
+    <!-- COMMON PITFALLS & REVISION RECAP: ENGLISH -->
+    <section class="lang-block">
+      <span class="lang-badge">English</span>
+      <h2>Common Pitfalls and Concise Revision Recap</h2>
+      <h3>Common Pitfalls</h3>
+      <ul>
+        <li><strong>Treating Matrix Multiplication as Commutative:</strong> Never assume \(AB = BA\) or \((A+B)^2 = A^2 + 2AB + B^2\) unless \(A\) and \(B\) are known to commute (for example, \(A\) and \(I\), or \(A\) and \(A^k\)).</li>
+        <li><strong>Applying Real-Number Cancellation:</strong> \(AB = O\) does not force \(A = O\) or \(B = O\), and \(AB = AC\) (\(A \neq O\)) does not force \(B = C\).</li>
+        <li><strong>Forgetting Order Reversal in Transpose:</strong> \((AB)^T = B^T A^T\), not \(A^T B^T\).</li>
+        <li><strong>Adding Constant Terms Directly to Matrices:</strong> In a matrix polynomial \(f(A)\), a constant \(c\) must be written as \(cI\), never as a scalar added to a matrix.</li>
+        <li><strong>Misreading Diagonal vs. Scalar vs. Skew-Symmetric:</strong> Diagonal matrices can have \(0\) on the diagonal; skew-symmetric matrices <em>must</em> have all \(0\)s on the principal diagonal.</li>
+      </ul>
+      <h3>Concise Revision Recap</h3>
+      <ul>
+        <li><strong>Order &amp; Trace:</strong> \(A_{m \times n}\) has \(mn\) entries; \(\mathrm{tr}(A) = \sum a_{ii}\) (square only); \(\mathrm{tr}(A^T) = \mathrm{tr}(A)\); \(\mathrm{tr}(AB) = \mathrm{tr}(BA)\).</li>
+        <li><strong>Transpose &amp; Symmetry:</strong> \((A \pm B)^T = A^T \pm B^T\); \((kA)^T = kA^T\); \((AB)^T = B^T A^T\); \(A = \frac{1}{2}(A+A^T) + \frac{1}{2}(A-A^T)\).</li>
+        <li><strong>Addition &amp; Scalar Multiplication:</strong> Defined only for identical orders; \(k(A+B) = kA + kB\).</li>
+        <li><strong>Multiplication:</strong> \(A_{m\times n} B_{n\times p} = C_{m\times p}\) with \(c_{ik} = \sum_{r=1}^n a_{ir}b_{rk}\); associative and distributive, but generally non-commutative.</li>
+      </ul>
+    </section>
+
+    <!-- COMMON PITFALLS & REVISION RECAP: BENGALI -->
+    <section class="lang-block lang-block-bn" lang="bn">
+      <span class="lang-badge lang-badge-bn">বাংলা (Bengali)</span>
+      <h2>সাধারণ ভুলসমূহ ও সংক্ষিপ্ত পুনরালোচনা</h2>
+      <h3>সাধারণ ভুলসমূহ</h3>
+      <ul>
+        <li><strong>ম্যাট্রিক্স গুণনকে বিনিময়যোগ্য ধরে নেওয়া:</strong> \(A\) ও \(B\) বিনিময়ী না হলে (যেমন \(A\) ও \(I\), অথবা \(A\) ও \(A^k\)) কখনোই \(AB = BA\) বা \((A+B)^2 = A^2 + 2AB + B^2\) ধরা যাবে না।</li>
+        <li><strong>বাস্তব সংখ্যার বর্জন নিয়ম প্রয়োগ করা:</strong> \(AB = O\) হলেই \(A = O\) বা \(B = O\) হয় না, এবং \(AB = AC\) (\(A \neq O\)) হলেই \(B = C\) হয় না।</li>
+        <li><strong>পরিবর্তে ক্রম উল্টে যাওয়া ভুলে যাওয়া:</strong> \((AB)^T = B^T A^T\), কখনোই \(A^T B^T\) নয়।</li>
+        <li><strong>ম্যাট্রিক্সের সাথে সরাসরি ধ্রুবক যোগ করা:</strong> ম্যাট্রিক্স বহুপদী \(f(A)\)-তে ধ্রুবক \(c\)-কে অবশ্যই \(cI\) রূপে লিখতে হবে।</li>
+        <li><strong>কর্ণ, স্কেলার ও বিপ্রতিসম ম্যাট্রিক্সের শর্ত গুলিয়ে ফেলা:</strong> কর্ণ ম্যাট্রিক্সের কর্ণে \(0\) থাকতে পারে; বিপ্রতিসম ম্যাট্রিক্সের মুখ্য কর্ণের সব পদ <em>অবশ্যই</em> \(0\) হতে হবে।</li>
+      </ul>
+      <h3>সংক্ষিপ্ত পুনরালোচনা</h3>
+      <ul>
+        <li><strong>ক্রম ও ট্রেস:</strong> \(A_{m \times n}\)-এ \(mn\) সংখ্যক পদ থাকে; \(\mathrm{tr}(A) = \sum a_{ii}\) (শুধু বর্গ ম্যাট্রিক্স); \(\mathrm{tr}(A^T) = \mathrm{tr}(A)\); \(\mathrm{tr}(AB) = \mathrm{tr}(BA)\)।</li>
+        <li><strong>পরিবর্ত ও প্রতিসাম্য:</strong> \((A \pm B)^T = A^T \pm B^T\); \((kA)^T = kA^T\); \((AB)^T = B^T A^T\); \(A = \frac{1}{2}(A+A^T) + \frac{1}{2}(A-A^T)\)।</li>
+        <li><strong>যোগ ও স্কেলার গুণন:</strong> কেবল সমান ক্রমের জন্য সংজ্ঞায়িত; \(k(A+B) = kA + kB\)।</li>
+        <li><strong>গুণন:</strong> \(A_{m\times n} B_{n\times p} = C_{m\times p}\) যেখানে \(c_{ik} = \sum_{r=1}^n a_{ir}b_{rk}\); সংযোগ ও বণ্টন নিয়ম মানে, কিন্তু সাধারণত বিনিময়যোগ্য নয়।</li>
+      </ul>
+    </section>
+
+    <!-- COVERAGE CHECKLIST: ENGLISH -->
+    <section class="lang-block">
+      <span class="lang-badge">English</span>
+      <h2>Syllabus Coverage Checklist</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Syllabus Item &amp; Concept</th>
+            <th>Teaching Section</th>
+            <th>Worked Examples</th>
+            <th>Practice Questions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Item 1a:</strong> Matrix notation, order \(m \times n\), total elements, construction from \(a_{ij}\)</td>
+            <td>Section 1 (c1)</td>
+            <td>Example 1 (e1)</td>
+            <td>q1, q6</td>
+          </tr>
+          <tr>
+            <td><strong>Item 1b:</strong> Types of matrices (row, column, square, zero, diagonal, scalar, identity, triangular) &amp; trace</td>
+            <td>Section 2 (c2)</td>
+            <td>Example 1 (e1)</td>
+            <td>q2, q6, q14</td>
+          </tr>
+          <tr>
+            <td><strong>Item 1c:</strong> Equality of matrices, transpose, symmetric &amp; skew-symmetric matrices, special algebraic types</td>
+            <td>Section 3 (c3)</td>
+            <td>Example 2 (e2), Example 3 (e3)</td>
+            <td>q3, q4, q5, q13, q15</td>
+          </tr>
+          <tr>
+            <td><strong>Item 2a:</strong> Matrix addition, subtraction, scalar multiplication, and linear matrix equations</td>
+            <td>Section 4 (c4)</td>
+            <td>Example 4 (e4)</td>
+            <td>q7, q8</td>
+          </tr>
+          <tr>
+            <td><strong>Item 2b:</strong> Matrix multiplication, conformability, non-commutativity, zero divisors, transpose/trace of products, powers &amp; polynomials</td>
+            <td>Section 5 (c5)</td>
+            <td>Example 3 (e3), Example 5 (e5), Example 6 (e6)</td>
+            <td>q7, q9, q10, q11, q12, q13, q14, q15</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- COVERAGE CHECKLIST: BENGALI -->
+    <section class="lang-block lang-block-bn" lang="bn">
+      <span class="lang-badge lang-badge-bn">বাংলা (Bengali)</span>
+      <h2>পাঠ্যক্রম অন্তর্ভুক্তি তালিকা</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>পাঠ্যক্রম পদ ও ধারণা</th>
+            <th>পাঠ্য অংশ</th>
+            <th>সমাধানসহ উদাহরণ</th>
+            <th>অনুশীলনী প্রশ্ন</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>পদ ১ক:</strong> ম্যাট্রিক্সের প্রতীক, ক্রম \(m \times n\), মোট পদ সংখ্যা, \(a_{ij}\) থেকে গঠন</td>
+            <td>অংশ ১ (c1)</td>
+            <td>উদাহরণ ১ (e1)</td>
+            <td>q1, q6</td>
+          </tr>
+          <tr>
+            <td><strong>পদ ১খ:</strong> ম্যাট্রিক্সের প্রকারভেদ (সারি, স্তম্ভ, বর্গ, শূন্য, কর্ণ, স্কেলার, একক, ত্রিভুজাকার) ও ট্রেস</td>
+            <td>অংশ ২ (c2)</td>
+            <td>উদাহরণ ১ (e1)</td>
+            <td>q2, q6, q14</td>
+          </tr>
+          <tr>
+            <td><strong>পদ ১গ:</strong> ম্যাট্রিক্সের সমতা, পরিবর্ত, প্রতিসম ও বিপ্রতিসম ম্যাট্রিক্স, বিশেষ বীজগাণিতিক প্রকারভেদ</td>
+            <td>অংশ ৩ (c3)</td>
+            <td>উদাহরণ ২ (e2), উদাহরণ ৩ (e3)</td>
+            <td>q3, q4, q5, q13, q15</td>
+          </tr>
+          <tr>
+            <td><strong>পদ ২ক:</strong> ম্যাট্রিক্সের যোগ, বিয়োগ, স্কেলার গুণন ও রৈখিক ম্যাট্রিক্স সমীকরণ</td>
+            <td>অংশ ৪ (c4)</td>
+            <td>উদাহরণ ৪ (e4)</td>
+            <td>q7, q8</td>
+          </tr>
+          <tr>
+            <td><strong>পদ ২খ:</strong> ম্যাট্রিক্স গুণন, উপযোগিতা, অ-বিনিময়যোগ্যতা, শূন্য ভাজক, গুণফলের পরিবর্ত ও ট্রেস, ঘাত ও বহুপদী রাশি</td>
+            <td>অংশ ৫ (c5)</td>
+            <td>উদাহরণ ৩ (e3), উদাহরণ ৫ (e5), উদাহরণ ৬ (e6)</td>
+            <td>q7, q9, q10, q11, q12, q13, q14, q15</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </div>
+</body>
+</html>

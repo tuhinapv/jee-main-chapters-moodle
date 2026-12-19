@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Motion in a Plane — JEE Main Tutorial (English &amp; Bengali)</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'svg']
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #F8FAFC;
+      color: #1E293B;
+      font-family: 'Noto Sans Bengali', 'Hind Siliguri', 'Kohinoor Bangla', 'Vrinda', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 920px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 20px 48px 20px;
+      background-color: #FFFFFF;
+    }
+    h1, h2, h3, h4 {
+      color: #0F172A;
+      line-height: 1.3;
+      margin-top: 1.4em;
+      margin-bottom: 0.6em;
+      overflow-wrap: break-word;
+    }
+    h1 {
+      font-size: 1.9rem;
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 10px;
+      margin-top: 0;
+    }
+    h2 {
+      font-size: 1.45rem;
+      border-left: 4px solid #2563EB;
+      padding-left: 12px;
+      background-color: #F1F5F9;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+    h3 {
+      font-size: 1.18rem;
+      color: #1E3A8A;
+    }
+    p, li {
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+    ul, ol {
+      padding-left: 22px;
+      margin-top: 8px;
+      margin-bottom: 14px;
+    }
+    li {
+      margin-bottom: 6px;
+    }
+    .lang-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+    .badge-en {
+      background-color: #DBEAFE;
+      color: #1E40AF;
+    }
+    .badge-bn {
+      background-color: #CCFBF1;
+      color: #0F766E;
+    }
+    .meta-box, .concept-block, .example-card, .question-card, .recap-box, .checklist-box {
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      background-color: #FFFFFF;
+      max-width: 100%;
+    }
+    .meta-box {
+      background-color: #F8FAFC;
+      border-left: 4px solid #0D9488;
+    }
+    .concept-block[data-tutorial-language="bengali"],
+    .meta-box.bn-block,
+    .recap-box.bn-block,
+    .checklist-box.bn-block {
+      background-color: #F8FAFC;
+      border-color: #99F6E4;
+    }
+    .example-card {
+      border-left: 4px solid #2563EB;
+      background-color: #F8FAFC;
+    }
+    .question-card {
+      border-left: 4px solid #0D9488;
+      background-color: #FFFFFF;
+    }
+    .formula-box {
+      background-color: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      max-width: 100%;
+    }
+    .note-box {
+      background-color: #FEF3C7;
+      border-left: 4px solid #D97706;
+      padding: 10px 14px;
+      margin: 12px 0;
+      border-radius: 4px;
+    }
+    .svg-box {
+      margin: 16px 0;
+      padding: 12px;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      background-color: #FFFFFF;
+      text-align: center;
+      max-width: 100%;
+    }
+    .svg-box svg {
+      max-width: 540px;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .svg-caption {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-top: 8px;
+    }
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.94rem;
+    }
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+    th {
+      background-color: #E2E8F0;
+      color: #0F172A;
+      font-weight: 700;
+    }
+    .options-list {
+      list-style-type: none;
+      padding-left: 6px;
+      margin: 10px 0;
+    }
+    .options-list li {
+      margin-bottom: 5px;
+    }
+    .answer-box {
+      background-color: #ECFDF5;
+      border-left: 3px solid #0D9488;
+      padding: 8px 12px;
+      margin-top: 10px;
+      font-weight: 600;
+    }
+    .solution-box {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      padding: 10px 12px;
+      margin-top: 8px;
+      border-radius: 4px;
+    }
+    .section-divider {
+      border: 0;
+      border-top: 2px solid #E2E8F0;
+      margin: 28px 0;
+    }
+    mjx-container {
+      max-width: 100% !important;
+      white-space: normal !important;
+    }
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+    @media print {
+      body {
+        background-color: #FFFFFF;
+        font-size: 11pt;
+      }
+      .container {
+        padding: 0;
+        max-width: 100%;
+      }
+      .example-card, .question-card, .svg-box, .formula-box, .note-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+<div class="container">
+
+  <!-- TITLE & OVERVIEW -->
+  <header>
+    <h1>Motion in a Plane / সমতলে গতি</h1>
+    <div class="meta-box">
+      <span class="lang-badge badge-en">English</span>
+      <p><strong>Exam Standard:</strong> JEE Main &nbsp;|&nbsp; <strong>Topic Scope:</strong> Projectile Motion &amp; Uniform Circular Motion</p>
+      <p><strong>Overview:</strong> Motion in a plane extends one-dimensional kinematics into two perpendicular dimensions. In JEE Main, this chapter focuses on two cornerstone models: (1) <strong>projectile motion</strong> under uniform gravity, where horizontal and vertical motions are independent, and (2) <strong>uniform circular motion</strong>, where a particle moves at constant speed along a circular path under a continuous radially inward centripetal acceleration.</p>
+      <p><strong>Learning Objectives:</strong></p>
+      <ul>
+        <li>Resolve two-dimensional position, velocity, and acceleration vectors into orthogonal components.</li>
+        <li>Derive and apply the equations of trajectory, time of flight, maximum height, and horizontal range for ground-to-ground, elevated, and inclined-plane projectiles.</li>
+        <li>Relate angular variables (\(\theta, \omega, T, f\)) to linear speed \(v\) in uniform circular motion.</li>
+        <li>Analyze centripetal acceleration and centripetal force in horizontal circular turns, conical pendulums, and banked tracks.</li>
+      </ul>
+    </div>
+
+    <div class="meta-box bn-block" lang="bn">
+      <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+      <p><strong>পরীক্ষার মান:</strong> JEE Main &nbsp;|&nbsp; <strong>পাঠ্যসূচির পরিধি:</strong> প্রাস গতি (Projectile Motion) এবং সুষম বৃত্তীয় গতি (Uniform Circular Motion)</p>
+      <p><strong>সংক্ষিপ্ত পরিচিতি:</strong> সমতলে গতি একমাত্রিক গতিবিদ্যাকে দুটি পরস্পর লম্ব মাত্রায় বিস্তৃত করে। JEE Main পরীক্ষায় এই অধ্যায়ে মূলত দুটি গুরুত্বপূর্ণ মডেলের ওপর জোর দেওয়া হয়: (১) সুষম অভিকর্ষের অধীনে <strong>প্রাস গতি</strong>, যেখানে অনুভূমিক ও উল্লম্ব গতি পরস্পর স্বাধীন, এবং (২) <strong>সুষম বৃত্তীয় গতি</strong>, যেখানে একটি কণা বৃত্তাকার পথে ধ্রুব দ্রুতিতে কিন্তু অবিরাম ব্যাসার্ধ বরাবর কেন্দ্রমুখী ত্বরণ নিয়ে চলে।</p>
+      <p><strong>শিক্ষণীয় উদ্দেশ্যসমূহ:</strong></p>
+      <ul>
+        <li>দ্বিমাত্রিক অবস্থান, বেগ এবং ত্বরণ ভেক্টরকে দুটি পরস্পর লম্ব উপাংশে বিভাজন করা।</li>
+                <li>ভূমি-থেকে-ভূমি, উচ্চতা থেকে নিক্ষিপ্ত এবং নততলে প্রাসের ক্ষেত্রে সঞ্চারপথ, উড্ডয়নকাল, সর্বাধিক উচ্চতা ও অনুভূমিক পাল্লার সমীকরণ নির্ণয় ও প্রয়োগ করা।</li>
+        <li>সুষম বৃত্তীয় গতিতে কৌণিক রাশিসমূহ (\(\theta, \omega, T, f\)) এবং রৈখিক দ্রুতি \(v\)-এর মধ্যে সম্পর্ক স্থাপন করা।</li>
+        <li>অনুভূমিক বৃত্তাকার বাঁক, শঙ্কু দোলক এবং ব্যাংকিং যুক্ত রাস্তায় কেন্দ্রমুখী ত্বরণ ও কেন্দ্রমুখী বল বিশ্লেষণ করা।</li>
+      </ul>
+    </div>
+  </header>
+
+  <hr class="section-divider">
+
+  <!-- SECTION 1: TWO-DIMENSIONAL KINEMATICS & INDEPENDENCE OF MOTION -->
+  <h2>1. Vector Description of Plane Motion / সমতলে গতির ভেক্টর বিবরণ</h2>
+
+  <section data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1" class="concept-block">
+    <span class="lang-badge badge-en">English</span>
+    <h3>Orthogonal Decomposition in a Plane</h3>
+    <p>To analyze motion in the \(xy\)-plane, we resolve the position vector \(\vec{r}\), velocity vector \(\vec{v}\), and acceleration vector \(\vec{a}\) along two mutually perpendicular axes, \(x\) and \(y\):</p>
+    <div class="formula-box">
+      \[
+      \vec{r} = x\hat{i} + y\hat{j}, \qquad \vec{v} = \frac{d\vec{r}}{dt} = v_x\hat{i} + v_y\hat{j}, \qquad \vec{a} = \frac{d\vec{v}}{dt} = a_x\hat{i} + a_y\hat{j}
+      \]
+    </div>
+    <p><strong>Principle of Independence of Motion:</strong> When \(a_x\) depends only on \(x, v_x, t\) and \(a_y\) depends only on \(y, v_y, t\) (for instance, when \(\vec{a}\) is constant), the motions along the \(x\)-axis and \(y\)-axis evolve completely independently, linked only by the common time parameter \(t\).</p>
+    <p>When acceleration is constant (\(\vec{a} = a_x\hat{i} + a_y\hat{j}\)), the standard kinematic equations apply separately to each axis:</p>
+    <div class="formula-box">
+      \[
+      v_x = u_x + a_x t, \qquad x = x_0 + u_x t + \frac{1}{2}a_x t^2, \qquad v_x^2 = u_x^2 + 2a_x(x - x_0)
+      \]
+      \[
+      v_y = u_y + a_y t, \qquad y = y_0 + u_y t + \frac{1}{2}a_y t^2, \qquad v_y^2 = u_y^2 + 2a_y(y - y_0)
+      \]
+    </div>
+    <p><strong>Condition for Curved vs. Straight Path:</strong> If the initial velocity \(\vec{u}\) and constant acceleration \(\vec{a}\) are collinear (angle \(0^\circ\) or \(180^\circ\)), the particle moves in a straight line. Whenever \(\vec{u}\) and \(\vec{a}\) are non-collinear and \(\vec{a}\) is constant, the path is a parabola.</p>
+  </section>
+
+  <section data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="bengali" data-syllabus-items="1" class="concept-block" lang="bn">
+    <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+    <h3>সমতলে লম্ব উপাংশ বিভাজন</h3>
+    <p>\(xy\)-সমতলে কোনো কণার গতি বিশ্লেষণ করার জন্য আমরা অবস্থান ভেক্টর \(\vec{r}\), বেগ ভেক্টর \(\vec{v}\) এবং ত্বরণ ভেক্টর \(\vec{a}\)-কে দুটি পরস্পর লম্ব অক্ষ \(x\) ও \(y\) বরাবর বিভাজিত করি:</p>
+    <div class="formula-box">
+      \[
+      \vec{r} = x\hat{i} + y\hat{j}, \qquad \vec{v} = \frac{d\vec{r}}{dt} = v_x\hat{i} + v_y\hat{j}, \qquad \vec{a} = \frac{d\vec{v}}{dt} = a_x\hat{i} + a_y\hat{j}
+      \]
+    </div>
+    <p><strong>গতির স্বাধীনতা নীতি:</strong> যখন \(a_x\) কেবল \(x, v_x, t\)-এর ওপর এবং \(a_y\) কেবল \(y, v_y, t\)-এর ওপর নির্ভর করে (যেমন, যখন \(\vec{a}\) ধ্রুবক হয়), তখন \(x\)-অক্ষ এবং \(y\)-অক্ষ বরাবর গতি সম্পূর্ণ স্বাধীনভাবে সম্পন্ন হয়; উভয় গতির মধ্যে একমাত্র সাধারণ সংযোগ হলো সময় \(t\)।</p>
+    <p>ত্বরণ ধ্রুবক হলে (\(\vec{a} = a_x\hat{i} + a_y\hat{j}\)), প্রতিটি অক্ষের জন্য পৃথকভাবে প্রচলিত গতিসমীকরণ প্রযোজ্য হয়:</p>
+    <div class="formula-box">
+      \[
+      v_x = u_x + a_x t, \qquad x = x_0 + u_x t + \frac{1}{2}a_x t^2, \qquad v_x^2 = u_x^2 + 2a_x(x - x_0)
+      \]
+      \[
+      v_y = u_y + a_y t, \qquad y = y_0 + u_y t + \frac{1}{2}a_y t^2, \qquad v_y^2 = u_y^2 + 2a_y(y - y_0)
+      \]
+    </div>
+    <p><strong>বক্রপথ বনাম সরলরৈখিক পথের শর্ত:</strong> যদি প্রাথমিক বেগ \(\vec{u}\) এবং ধ্রুব ত্বরণ \(\vec{a}\) সমরেখ হয় (মধ্যবর্তী কোণ \(0^\circ\) বা \(180^\circ\)), তবে কণাটি সরলরেখায় চলে। যখন \(\vec{u}\) এবং ধ্রুব \(\vec{a}\) সমরেখ হয় না, তখন সঞ্চারপথ একটি অধিবৃত্ত (parabola) হয়।</p>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- SECTION 2: GROUND-TO-GROUND PROJECTILE MOTION -->
+  <h2>2. Ground-to-Ground Projectile Motion / ভূমি-থেকে-ভূমি প্রাস গতি</h2>
+
+  <section data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="1" class="concept-block">
+    <span class="lang-badge badge-en">English</span>
+    <h3>Standard Model, Assumptions, and Key Equations</h3>
+    <p>Consider a particle launched from the origin \((0,0)\) on level horizontal ground with initial speed \(u\) at an angle \(\theta\) (\(0^\circ &lt; \theta &lt; 90^\circ\)) above the horizontal. Under standard JEE Main assumptions: (i) air resistance is neglected, (ii) Earth's curvature and rotation are ignored, and (iii) acceleration due to gravity \(g\) is uniform and vertically downward.</p>
+    <p>Choosing \(+x\) horizontally forward and \(+y\) vertically upward:</p>
+    <ul>
+      <li>Initial velocity components: \(u_x = u\cos\theta\), \(u_y = u\sin\theta\).</li>
+      <li>Acceleration components: \(a_x = 0\), \(a_y = -g\).</li>
+      <li>At any time \(t\): \(v_x = u\cos\theta\) (constant), \(v_y = u\sin\theta - gt\), \(x = (u\cos\theta)t\), and \(y = (u\sin\theta)t - \frac{1}{2}gt^2\).</li>
+    </ul>
+
+    <div class="svg-box">
+      <svg viewBox="0 0 520 240" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ground-to-ground projectile trajectory diagram">
+        <line x1="35" y1="205" x2="490" y2="205" stroke="#1E293B" stroke-width="2"/>
+        <line x1="50" y1="220" x2="50" y2="25" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4,4"/>
+        <!-- Parabolic path -->
+        <path d="M 50 205 Q 250 15 450 205" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <!-- Initial velocity vector -->
+        <line x1="50" y1="205" x2="115" y2="140" stroke="#0D9488" stroke-width="2.5"/>
+        <polygon points="118,137 107,140 115,148" fill="#0D9488"/>
+        <!-- Components at launch -->
+        <line x1="50" y1="205" x2="115" y2="205" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="3,3"/>
+        <line x1="115" y1="205" x2="115" y2="140" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="3,3"/>
+        <!-- Angle arc -->
+        <path d="M 80 205 A 30 30 0 0 0 71 184" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+        <!-- Maximum height -->
+        <line x1="250" y1="110" x2="250" y2="205" stroke="#D97706" stroke-width="1.8" stroke-dasharray="5,4"/>
+        <circle cx="250" cy="110" r="4" fill="#2563EB"/>
+        <!-- Velocity at top -->
+        <line x1="250" y1="110" x2="305" y2="110" stroke="#0D9488" stroke-width="2"/>
+        <polygon points="310,110 301,106 301,114" fill="#0D9488"/>
+        <!-- Gravity arrow -->
+        <line x1="395" y1="65" x2="395" y2="105" stroke="#DC2626" stroke-width="2"/>
+        <polygon points="395,111 391,102 399,102" fill="#DC2626"/>
+        <!-- Range marker -->
+        <line x1="50" y1="215" x2="450" y2="215" stroke="#1E293B" stroke-width="1.2"/>
+        <circle cx="450" cy="205" r="4" fill="#2563EB"/>
+        <!-- Labels -->
+        <text x="28" y="32" font-family="sans-serif" font-size="13" fill="#475569">y</text>
+        <text x="492" y="209" font-family="sans-serif" font-size="13" fill="#475569">x</text>
+        <text x="118" y="133" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">u</text>
+        <text x="85" y="196" font-family="sans-serif" font-size="13" fill="#1E293B">θ</text>
+        <text x="256" y="160" font-family="sans-serif" font-size="13" font-weight="bold" fill="#D97706">H</text>
+        <text x="275" y="102" font-family="sans-serif" font-size="12" fill="#0D9488">v = u cos θ</text>
+        <text x="403" y="90" font-family="sans-serif" font-size="13" font-weight="bold" fill="#DC2626">g</text>
+        <text x="242" y="232" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">R</text>
+      </svg>
+      <div class="svg-caption">Figure 1: Parabolic trajectory of a ground-to-ground projectile showing maximum height \(H\), range \(R\), and horizontal velocity at the apex.</div>
+    </div>
+
+    <div class="formula-box">
+      <p><strong>Time of Flight (\(T\)):</strong> Setting \(y = 0\) at landing (\(t &gt; 0\)) gives:</p>
+      \[
+      T = \frac{2u\sin\theta}{g} = \frac{2u_y}{g}
+      \]
+      <p><strong>Maximum Height (\(H\)):</strong> At the apex, \(v_y = 0\), so \(0 = u_y^2 - 2gH\):</p>
+      \[
+      H = \frac{u^2\sin^2\theta}{2g} = \frac{u_y^2}{2g}
+      \]
+      <p><strong>Horizontal Range (\(R\)):</strong> Since \(v_x = u\cos\theta\) is constant, \(R = u_x T\):</p>
+      \[
+      R = \frac{u^2\sin 2\theta}{g} = \frac{2 u_x u_y}{g}
+      \]
+      <p><strong>Equation of Trajectory:</strong> Eliminating \(t = \dfrac{x}{u\cos\theta}\) from \(y = (u\sin\theta)t - \frac{1}{2}gt^2\):</p>
+      \[
+      y = x\tan\theta - \frac{g x^2}{2u^2\cos^2\theta} = x\tan\theta\left(1 - \frac{x}{R}\right)
+      \]
+    </div>
+
+    <p><strong>Important Properties &amp; Misconceptions:</strong></p>
+    <ul>
+      <li><strong>Speed at the apex:</strong> The velocity at the highest point is <em>not</em> zero; it is purely horizontal with magnitude \(u\cos\theta\), perpendicular to \(\vec{g}\).</li>
+      <li><strong>Maximum range and complementary angles:</strong> For a fixed launch speed \(u\) on level ground, \(R\) is maximum when \(\sin 2\theta = 1\), i.e., \(\theta = 45^\circ\), giving \(R_{\max} = \dfrac{u^2}{g}\). Two complementary angles \(\theta\) and \(90^\circ - \theta\) yield the same range \(R\) because \(\sin(2(90^\circ - \theta)) = \sin 2\theta\), though their times of flight and maximum heights differ.</li>
+      <li><strong>Symmetry:</strong> Time of ascent equals time of descent (\(T/2\)). At equal heights on the way up and down, speeds are equal and velocity vectors make equal angles with the horizontal.</li>
+    </ul>
+  </section>
+
+  <section data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="bengali" data-syllabus-items="1" class="concept-block" lang="bn">
+    <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+    <h3>আদর্শ মডেল, অনুমিতি এবং মূল সমীকরণসমূহ</h3>
+    <p>ধরা যাক সমতল অনুভূমিক ভূমির মূলবিন্দু \((0,0)\) থেকে একটি কণাকে অনুভূমিকের সাথে \(\theta\) (\(0^\circ &lt; \theta &lt; 90^\circ\)) কোণে \(u\) প্রাথমিক দ্রুতিতে নিক্ষেপ করা হলো। JEE Main-এর আদর্শ অনুমিতি অনুসারে: (i) বায়ুর বাধা উপেক্ষণীয়, (ii) পৃথিবীর বক্রতা ও আবর্তন উপেক্ষিত, এবং (iii) অভিকর্ষজ ত্বরণ \(g\) সুষম ও উল্লম্বভাবে নিচের দিকে ক্রিয়াশীল।</p>
+    <p>সম্মুখ অনুভূমিক দিককে \(+x\) এবং ঊর্ধ্বমুখী উল্লম্ব দিককে \(+y\) ধরলে:</p>
+    <ul>
+      <li>প্রাথমিক বেগের উপাংশ: \(u_x = u\cos\theta\), \(u_y = u\sin\theta\)।</li>
+      <li>ত্বরণের উপাংশ: \(a_x = 0\), \(a_y = -g\)।</li>
+      <li>যেকোনো সময় \(t\)-তে: \(v_x = u\cos\theta\) (ধ্রুবক), \(v_y = u\sin\theta - gt\), \(x = (u\cos\theta)t\), এবং \(y = (u\sin\theta)t - \frac{1}{2}gt^2\)।</li>
+    </ul>
+
+    <div class="svg-box">
+      <svg viewBox="0 0 520 240" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ভূমি-থেকে-ভূমি প্রাসের সঞ্চারপথ চিত্র">
+        <line x1="35" y1="205" x2="490" y2="205" stroke="#1E293B" stroke-width="2"/>
+        <line x1="50" y1="220" x2="50" y2="25" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4,4"/>
+        <path d="M 50 205 Q 250 15 450 205" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <line x1="50" y1="205" x2="115" y2="140" stroke="#0D9488" stroke-width="2.5"/>
+        <polygon points="118,137 107,140 115,148" fill="#0D9488"/>
+        <line x1="50" y1="205" x2="115" y2="205" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="3,3"/>
+        <line x1="115" y1="205" x2="115" y2="140" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="3,3"/>
+        <path d="M 80 205 A 30 30 0 0 0 71 184" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+        <line x1="250" y1="110" x2="250" y2="205" stroke="#D97706" stroke-width="1.8" stroke-dasharray="5,4"/>
+        <circle cx="250" cy="110" r="4" fill="#2563EB"/>
+        <line x1="250" y1="110" x2="305" y2="110" stroke="#0D9488" stroke-width="2"/>
+        <polygon points="310,110 301,106 301,114" fill="#0D9488"/>
+        <line x1="395" y1="65" x2="395" y2="105" stroke="#DC2626" stroke-width="2"/>
+        <polygon points="395,111 391,102 399,102" fill="#DC2626"/>
+        <line x1="50" y1="215" x2="450" y2="215" stroke="#1E293B" stroke-width="1.2"/>
+        <circle cx="450" cy="205" r="4" fill="#2563EB"/>
+        <text x="28" y="32" font-family="sans-serif" font-size="13" fill="#475569">y</text>
+        <text x="492" y="209" font-family="sans-serif" font-size="13" fill="#475569">x</text>
+        <text x="118" y="133" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">u</text>
+        <text x="85" y="196" font-family="sans-serif" font-size="13" fill="#1E293B">θ</text>
+        <text x="256" y="160" font-family="sans-serif" font-size="13" font-weight="bold" fill="#D97706">H</text>
+        <text x="275" y="102" font-family="sans-serif" font-size="12" fill="#0D9488">v = u cos θ</text>
+        <text x="403" y="90" font-family="sans-serif" font-size="13" font-weight="bold" fill="#DC2626">g</text>
+        <text x="242" y="232" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">R</text>
+      </svg>
+      <div class="svg-caption">চিত্র ১: ভূমি-থেকে-ভূমি প্রাসের অধিবৃত্তাকার সঞ্চারপথ, যেখানে সর্বাধিক উচ্চতা \(H\), পাল্লা \(R\), এবং শীর্ষবিন্দুতে অনুভূমিক বেগ প্রদর্শিত হয়েছে।</div>
+    </div>
+
+    <div class="formula-box">
+      <p><strong>উড্ডয়নকাল (\(T\)):</strong> ভূমিতে পতনের সময় \(y = 0\) (\(t &gt; 0\)) বসালে পাওয়া যায়:</p>
+      \[
+      T = \frac{2u\sin\theta}{g} = \frac{2u_y}{g}
+      \]
+      <p><strong>সর্বাধিক উচ্চতা (\(H\)):</strong> শীর্ষবিন্দুতে \(v_y = 0\), তাই \(0 = u_y^2 - 2gH\):</p>
+      \[
+      H = \frac{u^2\sin^2\theta}{2g} = \frac{u_y^2}{2g}
+      \]
+      <p><strong>অনুভূমিক পাল্লা (\(R\)):</strong> যেহেতু \(v_x = u\cos\theta\) ধ্রুবক, তাই \(R = u_x T\):</p>
+      \[
+      R = \frac{u^2\sin 2\theta}{g} = \frac{2 u_x u_y}{g}
+      \]
+      <p><strong>সঞ্চারপথের সমীকরণ:</strong> \(y = (u\sin\theta)t - \frac{1}{2}gt^2\) সমীকরণ থেকে \(t = \dfrac{x}{u\cos\theta}\) অপনয়ন করলে:</p>
+      \[
+      y = x\tan\theta - \frac{g x^2}{2u^2\cos^2\theta} = x\tan\theta\left(1 - \frac{x}{R}\right)
+      \]
+    </div>
+
+    <p><strong>গুরুত্বপূর্ণ বৈশিষ্ট্য ও প্রচলিত ভ্রান্তি:</strong></p>
+    <ul>
+      <li><strong>শীর্ষবিন্দুতে দ্রুতি:</strong> সর্বোচ্চ বিন্দুতে বেগ শূন্য <em>নয়</em>; সেখানে বেগ সম্পূর্ণ অনুভূমিক ও এর মান \(u\cos\theta\), যা \(\vec{g}\)-এর সাথে লম্ব।</li>
+      <li><strong>সর্বাধিক পাল্লা ও পূরক কোণ:</strong> সমতল ভূমিতে নির্দিষ্ট নিক্ষেপ দ্রুতি \(u\)-এর জন্য \(\sin 2\theta = 1\) অর্থাৎ \(\theta = 45^\circ\) হলে \(R\) সর্বাধিক হয় এবং \(R_{\max} = \dfrac{u^2}{g}\)। দুটি পূরক কোণ \(\theta\) এবং \(90^\circ - \theta\)-এর জন্য পাল্লা \(R\) সমান হয়, কারণ \(\sin(2(90^\circ - \theta)) = \sin 2\theta\), যদিও তাদের উড্ডয়নকাল ও সর্বাধিক উচ্চতা ভিন্ন হয়।</li>
+      <li><strong>প্রতিসাম্য:</strong> উত্থানকাল ও পতনকাল সমান (\(T/2\))। আরোহণ ও অবতরণের সময় সমান উচ্চতায় দ্রুতি সমান থাকে এবং বেগ ভেক্টর অনুভূমিকের সাথে সমান কোণ তৈরি করে।</li>
+    </ul>
+  </section>
+
+  <!-- SECTION 3: PROJECTILE FROM A HEIGHT & ON AN INCLINED PLANE -->
+  <h2>3. Projection from a Height &amp; on an Inclined Plane / উচ্চতা থেকে নিক্ষেপ ও নততলে প্রাস</h2>
+
+  <section data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="1" class="concept-block">
+    <span class="lang-badge badge-en">English</span>
+    <h3>Horizontal / Oblique Projection from Height \(h\) and Inclined-Plane Projection</h3>
+    <p><strong>A. Projection from an Elevated Point (Height \(h\)):</strong></p>
+    <p>When a particle is projected horizontally with speed \(u\) from height \(h\) above level ground (\(u_x = u, u_y = 0\)):</p>
+    <ul>
+      <li>Vertical fall equation (taking downward as positive or \(y = -h\)): \(h = \frac{1}{2}gt^2 \implies t = \sqrt{\frac{2h}{g}}\). Notice \(t\) is independent of \(u\)!</li>
+      <li>Horizontal range from the base: \(R = u\sqrt{\frac{2h}{g}}\).</li>
+      <li>Impact speed on the ground: \(v = \sqrt{u^2 + 2gh}\), making an angle \(\phi\) below horizontal where \(\tan\phi = \frac{\sqrt{2gh}}{u}\).</li>
+    </ul>
+    <p>If projected obliquely at angle \(\theta\) above the horizontal from height \(h\), use \(y = -h = (u\sin\theta)t - \frac{1}{2}gt^2\) directly as a quadratic in \(t\). Do <em>not</em> blindly apply \(T = \frac{2u\sin\theta}{g}\) or \(R = \frac{u^2\sin 2\theta}{g}\), because landing height differs from launch height.</p>
+
+    <p><strong>B. Projectile Motion on an Inclined Plane:</strong></p>
+    <p>Suppose an incline makes an angle \(\beta\) with the horizontal, and a particle is projected up the incline from the base with speed \(u\) at angle \(\alpha\) to the incline (so angle with horizontal is \(\alpha + \beta\)). Choose axes <em>along</em> the incline (\(x'\)) and <em>perpendicular</em> to the incline (\(y'\)):</p>
+    <div class="formula-box">
+      \[
+      u_{x'} = u\cos\alpha, \qquad u_{y'} = u\sin\alpha, \qquad a_{x'} = -g\sin\beta, \qquad a_{y'} = -g\cos\beta
+      \]
+    </div>
+    <p>Setting \(y' = 0\) when the particle strikes the incline gives the time of flight and range along the incline:</p>
+    <div class="formula-box">
+      \[
+      T = \frac{2u\sin\alpha}{g\cos\beta}, \qquad R_{\text{inc}} = u_{x'}T + \frac{1}{2}a_{x'}T^2 = \frac{u^2}{g\cos^2\beta}\left[\sin(2\alpha + \beta) - \sin\beta\right]
+      \]
+    </div>
+    <p>For maximum range up the incline, \(\sin(2\alpha + \beta) = 1 \implies 2\alpha + \beta = 90^\circ\), giving \(\alpha = 45^\circ - \frac{\beta}{2}\) and \(R_{\max,\text{up}} = \frac{u^2}{g(1 + \sin\beta)}\). For projection <em>down</em> the incline (angle \(\alpha\) with the incline), \(a_{x'} = +g\sin\beta\), \(T = \frac{2u\sin\alpha}{g\cos\beta}\), and \(R_{\max} = \frac{u^2}{g(1 - \sin\beta)}\) at \(\alpha = 45^\circ + \frac{\beta}{2}\).</p>
+    <div class="note-box">
+      <strong>Key Insight:</strong> When a projectile strikes an inclined plane perpendicularly, its velocity component along the incline is zero at impact: \(v_{x'} = u\cos\alpha - (g\sin\beta)T = 0\), which gives \(\cot\alpha = 2\tan\beta\) (up the incline).
+    </div>
+  </section>
+
+  <section data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="bengali" data-syllabus-items="1" class="concept-block" lang="bn">
+    <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+    <h3>\(h\) উচ্চতা থেকে অনুভূমিক/তির্যক নিক্ষেপ এবং নততলে প্রাস গতি</h3>
+    <p><strong>ক. উচ্চ স্থান (\(h\) উচ্চতা) থেকে নিক্ষেপ:</strong></p>
+    <p>সমতল ভূমি থেকে \(h\) উচ্চতায় অবস্থিত কোনো বিন্দু থেকে একটি কণাকে \(u\) দ্রুতিতে অনুভূমিকভাবে নিক্ষেপ করা হলে (\(u_x = u, u_y = 0\)):</p>
+    <ul>
+      <li>উল্লম্ব পতন সমীকরণ (নিচের দিককে ধনাত্মক ধরে বা \(y = -h\)): \(h = \frac{1}{2}gt^2 \implies t = \sqrt{\frac{2h}{g}}\)। লক্ষণীয় যে \(t\)-এর মান \(u\)-এর ওপর নির্ভরশীল নয়!</li>
+      <li>পাদদেশ থেকে অনুভূমিক পাল্লা: \(R = u\sqrt{\frac{2h}{g}}\)।</li>
+      <li>ভূমিতে আঘাতের মুহূর্তে দ্রুতি: \(v = \sqrt{u^2 + 2gh}\), যা অনুভূমিকের নিচে \(\phi\) কোণে ক্রিয়া করে যেখানে \(\tan\phi = \frac{\sqrt{2gh}}{u}\)।</li>
+    </ul>
+    <p>যদি \(h\) উচ্চতা থেকে অনুভূমিকের সাথে \(\theta\) কোণে তির্যকভাবে ওপরের দিকে নিক্ষেপ করা হয়, তবে সরাসরি \(y = -h = (u\sin\theta)t - \frac{1}{2}gt^2\) দ্বিঘাত সমীকরণ ব্যবহার করে \(t\) নির্ণয় করতে হবে। এক্ষেত্রে \(T = \frac{2u\sin\theta}{g}\) বা \(R = \frac{u^2\sin 2\theta}{g}\) সূত্র সরাসরি ব্যবহার করা <em>যাবে না</em>, কারণ নিক্ষেপের উচ্চতা ও পতনের উচ্চতা ভিন্ন।</p>
+
+    <p><strong>খ. নততলে প্রাস গতি:</strong></p>
+    <p>ধরা যাক একটি নততল অনুভূমিকের সাথে \(\beta\) কোণে আনত এবং নততলের পাদদেশ থেকে একটি কণাকে নততলের সাথে \(\alpha\) কোণে \(u\) দ্রুতিতে নততল বরাবর ওপরের দিকে নিক্ষেপ করা হলো (অর্থাৎ অনুভূমিকের সাথে কোণ \(\alpha + \beta\))। নততল বরাবর (\(x'\)) এবং নততলের সাথে লম্বভাবে (\(y'\)) অক্ষ নির্বাচন করলে:</p>
+    <div class="formula-box">
+      \[
+      u_{x'} = u\cos\alpha, \qquad u_{y'} = u\sin\alpha, \qquad a_{x'} = -g\sin\beta, \qquad a_{y'} = -g\cos\beta
+      \]
+    </div>
+    <p>কণাটি নততলে আঘাত করার মুহূর্তে \(y' = 0\) বসালে নততল বরাবর উড্ডয়নকাল ও পাল্লা পাওয়া যায়:</p>
+    <div class="formula-box">
+      \[
+      T = \frac{2u\sin\alpha}{g\cos\beta}, \qquad R' = u_{x'}T + \frac{1}{2}a_{x'}T^2 = \frac{u^2}{g\cos^2\beta}\left[\sin(2\alpha + \beta) - \sin\beta\right]
+      \]
+    </div>
+    <p>নততলের ওপরের দিকে সর্বাধিক পাল্লার জন্য \(\sin(2\alpha + \beta) = 1 \implies 2\alpha + \beta = 90^\circ\), অর্থাৎ \(\alpha = 45^\circ - \frac{\beta}{2}\) এবং \(R_{\max} = \frac{u^2}{g(1 + \sin\beta)}\)। নততলের <em>নিচের</em> দিকে নিক্ষেপের ক্ষেত্রে (নততলের সাথে \(\alpha\) কোণে), \(a_{x'} = +g\sin\beta\), \(T = \frac{2u\sin\alpha}{g\cos\beta}\), এবং \(\alpha = 45^\circ + \frac{\beta}{2}\) কোণে \(R_{\max} = \frac{u^2}{g(1 - \sin\beta)}\)।</p>
+    <div class="note-box">
+      <strong>গুরুত্বপূর্ণ অন্তর্দৃষ্টি:</strong> যখন একটি প্রাস কোনো নততলকে লম্বভাবে আঘাত করে, তখন আঘাতের মুহূর্তে নততল বরাবর বেগের উপাংশ শূন্য হয়: \(v_{x'} = u\cos\alpha - (g\sin\beta)T = 0\), যেখান থেকে পাওয়া যায় \(\cot\alpha = 2\tan\beta\) (ওপরের দিকে নিক্ষেপের ক্ষেত্রে)।
+    </div>
+  </section>
+
+  <!-- WORKED EXAMPLES FOR PROJECTILE MOTION -->
+  <h3>Worked Examples: Projectile Motion / সমাধানসহ উদাহরণ: প্রাস গতি</h3>
+
+  <article data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="english" class="example-card">
+    <span class="lang-badge badge-en">English</span>
+    <h4>Example 1: Speed and Direction of a Projectile at a Given Instant</h4>
+    <p><strong>Problem:</strong> A ball is projected from level ground with speed \(40\,\mathrm{m/s}\) at an angle of \(60^\circ\) above the horizontal. Taking \(g = 10\,\mathrm{m/s^2}\) (assumed standard value), find the speed of the ball and the angle its velocity makes with the horizontal after \(t = 2\,\mathrm{s}\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>Resolve the initial velocity into horizontal and vertical components:</p>
+    \[
+    u_x = u\cos 60^\circ = 40 \times \frac{1}{2} = 20\,\mathrm{m/s}, \qquad u_y = u\sin 60^\circ = 40 \times \frac{\sqrt{3}}{2} = 20\sqrt{3}\,\mathrm{m/s}
+    \]
+    <p>At \(t = 2\,\mathrm{s}\):</p>
+    \[
+    v_x = u_x = 20\,\mathrm{m/s}, \qquad v_y = u_y - gt = 20\sqrt{3} - 10(2) = 20(\sqrt{3} - 1)\,\mathrm{m/s} \approx 14.64\,\mathrm{m/s}
+    \]
+    <p>Since \(v_y &gt; 0\), the ball is still ascending. Its speed is:</p>
+    \[
+    v = \sqrt{v_x^2 + v_y^2} = \sqrt{20^2 + [20(\sqrt{3}-1)]^2} = 20\sqrt{1 + 3 - 2\sqrt{3} + 1} = 20\sqrt{5 - 2\sqrt{3}}\,\mathrm{m/s} \approx 24.79\,\mathrm{m/s}
+    \]
+    <p>The angle \(\alpha\) above the horizontal satisfies:</p>
+    \[
+    \tan\alpha = \frac{v_y}{v_x} = \frac{20(\sqrt{3}-1)}{20} = \sqrt{3} - 1 \approx 0.732 \implies \alpha = \tan^{-1}(\sqrt{3} - 1) \approx 36.2^\circ
+    \]
+  </article>
+
+  <article data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="bengali" class="example-card" lang="bn">
+    <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+    <h4>উদাহরণ ১: নির্দিষ্ট মুহূর্তে প্রাসের দ্রুতি ও দিক নির্ণয়</h4>
+    <p><strong>সমস্যা:</strong> সমতল ভূমি থেকে একটি বলকে অনুভূমিকের সাথে \(60^\circ\) কোণে \(40\,\mathrm{m/s}\) দ্রুতিতে নিক্ষেপ করা হলো। \(g = 10\,\mathrm{m/s^2}\) (আদর্শ অনুমান) ধরে, \(t = 2\,\mathrm{s}\) পরে বলটির দ্রুতি এবং অনুভূমিকের সাথে এর বেগের কোণ নির্ণয় করো।</p>
+    <p><strong>সমাধান:</strong></p>
+    <p>প্রাথমিক বেগকে অনুভূমিক ও উল্লম্ব উপাংশে বিভাজন করি:</p>
+    \[
+    u_x = u\cos 60^\circ = 40 \times \frac{1}{2} = 20\,\mathrm{m/s}, \qquad u_y = u\sin 60^\circ = 40 \times \frac{\sqrt{3}}{2} = 20\sqrt{3}\,\mathrm{m/s}
+    \]
+    <p>\(t = 2\,\mathrm{s}\) সময়ে:</p>
+    \[
+    v_x = u_x = 20\,\mathrm{m/s}, \qquad v_y = u_y - gt = 20\sqrt{3} - 10(2) = 20(\sqrt{3} - 1)\,\mathrm{m/s} \approx 14.64\,\mathrm{m/s}
+    \]
+    <p>যেহেতু \(v_y &gt; 0\), বলটি তখনও ওপরের দিকে উঠছে। এর দ্রুতি হবে:</p>
+    \[
+    v = \sqrt{v_x^2 + v_y^2} = \sqrt{20^2 + [20(\sqrt{3}-1)]^2} = 20\sqrt{1 + 3 - 2\sqrt{3} + 1} = 20\sqrt{5 - 2\sqrt{3}}\,\mathrm{m/s} \approx 24.79\,\mathrm{m/s}
+    \]
+    <p>অনুভূমিকের সাথে ঊর্ধ্বমুখী কোণ \(\alpha\) নির্ণয় করা যায়:</p>
+    \[
+    \tan\alpha = \frac{v_y}{v_x} = \frac{20(\sqrt{3}-1)}{20} = \sqrt{3} - 1 \approx 0.732 \implies \alpha = \tan^{-1}(\sqrt{3} - 1) \approx 36.2^\circ
+    \]
+  </article>
+
+  <article data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="english" class="example-card">
+    <span class="lang-badge badge-en">English</span>
+    <h4>Example 2: Using the Trajectory Equation to Clear an Obstacle</h4>
+    <p><strong>Problem:</strong> A stone is thrown from level ground to just clear a vertical wall of height \(8\,\mathrm{m}\) located at a horizontal distance of \(16\,\mathrm{m}\) from the launch point, and it lands \(48\,\mathrm{m}\) beyond the wall. Taking \(g = 10\,\mathrm{m/s^2}\) (assumed standard value), find the launch angle \(\theta\) and the initial speed \(u\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>The total horizontal range is \(R = 16\,\mathrm{m} + 48\,\mathrm{m} = 64\,\mathrm{m}\). Using the trajectory equation in range form, \(y = x\tan\theta\left(1 - \frac{x}{R}\right)\), at the top of the wall \((x, y) = (16\,\mathrm{m}, 8\,\mathrm{m})\):</p>
+    \[
+    8 = 16\tan\theta\left(1 - \frac{16}{64}\right) = 16\tan\theta\left(\frac{3}{4}\right) = 12\tan\theta
+    \]
+    \[
+    \tan\theta = \frac{8}{12} = \frac{2}{3} \implies \theta = \tan^{-1}\left(\frac{2}{3}\right)
+    \]
+    <p>Now use \(R = \frac{u^2\sin 2\theta}{g} = \frac{2u^2\tan\theta}{g(1 + \tan^2\theta)}\):</p>
+    \[
+    64 = \frac{2u^2 (2/3)}{10(1 + 4/9)} = \frac{4u^2/3}{130/9} = \frac{12u^2}{130}
+    \]
+    \[
+    u^2 = \frac{64 \times 130}{12} = \frac{2080}{3} \implies u = \sqrt{\frac{2080}{3}}\,\mathrm{m/s} \approx 26.33\,\mathrm{m/s}
+    \]
+  </article>
+
+  <article data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="bengali" class="example-card" lang="bn">
+    <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+    <h4>উদাহরণ ২: সঞ্চারপথের সমীকরণের সাহায্যে বাধা অতিক্রম করা</h4>
+    <p><strong>সমস্যা:</strong> সমতল ভূমি থেকে একটি পাথরকে নিক্ষেপ করা হলো যাতে সেটি নিক্ষেপ বিন্দু থেকে \(16\,\mathrm{m}\) অনুভূমিক দূরত্বে অবস্থিত \(8\,\mathrm{m}\) উচ্চতার একটি উল্লম্ব দেয়ালের ঠিক ওপর দিয়ে যায় এবং দেয়াল থেকে \(48\,\mathrm{m}\) দূরে ভূমিতে পড়ে। \(g = 10\,\mathrm{m/s^2}\) (আদর্শ অনুমান) ধরে নিক্ষেপ কোণ \(\theta\) এবং প্রাথমিক দ্রুতি \(u\) নির্ণয় করো।</p>
+    <p><strong>সমাধান:</strong></p>
+    <p>মোট অনুভূমিক পাল্লা \(R = 16\,\mathrm{m} + 48\,\mathrm{m} = 64\,\mathrm{m}\)। পাল্লা আকারে সঞ্চারপথের সমীকরণ \(y = x\tan\theta\left(1 - \frac{x}{R}\right)\)-এ দেয়ালের শীর্ষবিন্দুর স্থানাঙ্ক \((x, y) = (16\,\mathrm{m}, 8\,\mathrm{m})\) বসিয়ে পাই:</p>
+    \[
+    8 = 16\tan\theta\left(1 - \frac{16}{64}\right) = 16\tan\theta\left(\frac{3}{4}\right) = 12\tan\theta
+    \]
+    \[
+    \tan\theta = \frac{8}{12} = \frac{2}{3} \implies \theta = \tan^{-1}\left(\frac{2}{3}\right)
+    \]
+    <p>এখন \(R = \frac{u^2\sin 2\theta}{g} = \frac{2u^2\tan\theta}{g(1 + \tan^2\theta)}\) সূত্র ব্যবহার করে পাই:</p>
+    \[
+    64 = \frac{2u^2 (2/3)}{10(1 + 4/9)} = \frac{4u^2/3}{130/9} = \frac{12u^2}{130}
+    \]
+    \[
+    u^2 = \frac{64 \times 130}{12} = \frac{2080}{3} \implies u = \sqrt{\frac{2080}{3}}\,\mathrm{m/s} \approx 26.33\,\mathrm{m/s}
+    \]
+  </article>
+
+  <article data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="english" class="example-card">
+    <span class="lang-badge badge-en">English</span>
+    <h4>Example 3: Oblique Projection from a Tower &amp; Inclined-Plane Check</h4>
+    <p><strong>Problem:</strong> A particle is projected from the top of a \(45\,\mathrm{m}\) high cliff at speed \(20\,\mathrm{m/s}\) and angle \(30^\circ\) above the horizontal. Taking \(g = 10\,\mathrm{m/s^2}\) (assumed standard value), find the time taken to hit the level ground below and the horizontal distance covered from the base of the cliff.</p>
+    <p><strong>Solution:</strong></p>
+    <p>Take the launch point as \((0, 0)\), with \(+y\) upward. The ground is at \(y = -45\,\mathrm{m}\).</p>
+    \[
+    u_x = 20\cos 30^\circ = 10\sqrt{3}\,\mathrm{m/s}, \qquad u_y = 20\sin 30^\circ = 10\,\mathrm{m/s}
+    \]
+    <p>Using \(y = u_y t - \frac{1}{2}gt^2\):</p>
+    \[
+    -45 = 10t - 5t^2 \implies 5t^2 - 10t - 45 = 0 \implies t^2 - 2t - 9 = 0
+    \]
+    <p>Solving the quadratic for \(t &gt; 0\):</p>
+    \[
+    t = \frac{2 + \sqrt{4 + 36}}{2} = 1 + \sqrt{10}\,\mathrm{s} \approx 4.16\,\mathrm{s}
+    \]
+    <p>The horizontal distance from the base of the cliff is:</p>
+    \[
+    x = u_x t = 10\sqrt{3}(1 + \sqrt{10}) \approx 17.32 \times 4.162 \approx 72.1\,\mathrm{m}
+    \]
+  </article>
+
+  <article data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="bengali" class="example-card" lang="bn">
+    <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+    <h4>উদাহরণ ৩: উঁচু স্থান থেকে তির্যক নিক্ষেপ</h4>
+    <p><strong>সমস্যা:</strong> \(45\,\mathrm{m}\) উঁচু একটি খাড়া পাহাড়ের চূড়া থেকে একটি কণাকে অনুভূমিকের সাথে \(30^\circ\) কোণে ওপরের দিকে \(20\,\mathrm{m/s}\) দ্রুতিতে নিক্ষেপ করা হলো। \(g = 10\,\mathrm{m/s^2}\) (আদর্শ অনুমান) ধরে নিচের সমতল ভূমিতে আঘাত করতে কণাটির কত সময় লাগবে এবং পাহাড়ের পাদদেশ থেকে এটি কত অনুভূমিক দূরত্বে পড়বে তা নির্ণয় করো।</p>
+    <p><strong>সমাধান:</strong></p>
+    <p>নিক্ষেপ বিন্দুকে \((0, 0)\) এবং \(+y\)-কে ঊর্ধ্বমুখী ধরলে ভূমি \(y = -45\,\mathrm{m}\) তলে অবস্থিত।</p>
+    \[
+    u_x = 20\cos 30^\circ = 10\sqrt{3}\,\mathrm{m/s}, \qquad u_y = 20\sin 30^\circ = 10\,\mathrm{m/s}
+    \]
+    <p>\(y = u_y t - \frac{1}{2}gt^2\) সমীকরণে মান বসিয়ে পাই:</p>
+    \[
+    -45 = 10t - 5t^2 \implies 5t^2 - 10t - 45 = 0 \implies t^2 - 2t - 9 = 0
+    \]
+    <p>\(t &gt; 0\)-এর জন্য দ্বিঘাত সমীকরণ সমাধান করে পাই:</p>
+    \[
+    t = \frac{2 + \sqrt{4 + 36}}{2} = 1 + \sqrt{10}\,\mathrm{s} \approx 4.16\,\mathrm{s}
+    \]
+    <p>পাহাড়ের পাদদেশ থেকে অনুভূমিক দূরত্ব হবে:</p>
+    \[
+    x = u_x t = 10\sqrt{3}(1 + \sqrt{10}) \approx 17.32 \times 4.162 \approx 72.1\,\mathrm{m}
+    \]
+  </article>
+
+  <hr class="section-divider">
+
+  <!-- SECTION 4: UNIFORM CIRCULAR MOTION -->
+  <h2>4. Uniform Circular Motion (UCM) / সুষম বৃত্তীয় গতি</h2>
+
+  <section data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="1" class="concept-block">
+    <span class="lang-badge badge-en">English</span>
+    <h3>Kinematics of Uniform Circular Motion &amp; Centripetal Acceleration</h3>
+    <p>A particle moving along a circular path of constant radius \(r\) with <strong>constant speed</strong> \(v\) is said to be in <strong>uniform circular motion (UCM)</strong>. Even though the speed \(v = |\vec{v}|\) is constant, the direction of the velocity vector \(\vec{v}\) changes continuously along the tangent, so the particle is <em>always accelerating</em>.</p>
+
+    <div class="svg-box">
+      <svg viewBox="0 0 460 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Uniform circular motion diagram showing radius, tangential velocity, and centripetal acceleration">
+        <!-- Circle -->
+        <circle cx="150" cy="115" r="80" fill="none" stroke="#2563EB" stroke-width="2.2"/>
+        <circle cx="150" cy="115" r="3.5" fill="#1E293B"/>
+        <!-- Radius vector to P -->
+        <line x1="150" y1="115" x2="219" y2="75" stroke="#1E293B" stroke-width="1.8"/>
+        <circle cx="219" cy="75" r="4" fill="#2563EB"/>
+        <!-- Reference horizontal line -->
+        <line x1="150" y1="115" x2="230" y2="115" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <path d="M 180 115 A 30 30 0 0 0 176 100" fill="none" stroke="#1E293B" stroke-width="1.4"/>
+        <!-- Tangential velocity vector -->
+        <line x1="219" y1="75" x2="189" y2="23" stroke="#0D9488" stroke-width="2.4"/>
+        <polygon points="186,18 187,28 195,24" fill="#0D9488"/>
+        <!-- Centripetal acceleration vector -->
+        <line x1="219" y1="75" x2="177" y2="99" stroke="#DC2626" stroke-width="2.4"/>
+        <polygon points="172,102 182,101 178,94" fill="#DC2626"/>
+        <!-- Labels -->
+        <text x="140" y="130" font-family="sans-serif" font-size="13" fill="#1E293B">O</text>
+        <text x="184" y="109" font-family="sans-serif" font-size="13" fill="#1E293B">θ</text>
+        <text x="178" y="88" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">r</text>
+        <text x="226" y="75" font-family="sans-serif" font-size="13" fill="#1E293B">P</text>
+        <text x="196" y="25" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">v</text>
+        <text x="160" y="96" font-family="sans-serif" font-size="13" font-weight="bold" fill="#DC2626">a_c</text>
+        <!-- Vector summary on right -->
+        <rect x="275" y="45" width="165" height="130" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+        <text x="290" y="72" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F172A">UCM Key Relations</text>
+        <text x="290" y="98" font-family="sans-serif" font-size="12.5" fill="#1E293B">v = ω r</text>
+        <text x="290" y="122" font-family="sans-serif" font-size="12.5" fill="#DC2626">a_c = v² / r = ω² r</text>
+        <text x="290" y="146" font-family="sans-serif" font-size="12.5" fill="#0D9488">v ⊥ a_c  (a_t = 0)</text>
+      </svg>
+      <div class="svg-caption">Figure 2: In uniform circular motion, velocity \(\vec{v}\) is tangential and centripetal acceleration \(\vec{a}_c\) is directed radially inward toward center \(O\).</div>
+    </div>
+
+    <div class="formula-box">
+      <p><strong>Angular Variables:</strong></p>
+      <ul>
+        <li><strong>Angular displacement (\(\theta\)):</strong> \(\theta = \frac{s}{r}\) (in radians), where \(s\) is arc length.</li>
+        <li><strong>Angular velocity (\(\omega\)):</strong> \(\omega = \frac{d\theta}{dt}\) (constant in UCM). Related to time period \(T\) and frequency \(f\) by \(\omega = \frac{2\pi}{T} = 2\pi f\).</li>
+        <li><strong>Linear speed:</strong> \(v = \omega r\) (vectorially, \(\vec{v} = \vec{\omega} \times \vec{r}\)).</li>
+      </ul>
+      <p><strong>Centripetal Acceleration (\(\vec{a}_c\)):</strong> Differentiating \(\vec{r} = r(\cos\omega t\,\hat{i} + \sin\omega t\,\hat{j})\) twice gives \(\vec{a}_c = -\omega^2 \vec{r}\):</p>
+      \[
+      a_c = \frac{v^2}{r} = \omega^2 r = \omega v = \frac{4\pi^2 r}{T^2}
+      \]
+    </div>
+
+    <p><strong>Crucial Distinctions &amp; Misconceptions:</strong></p>
+    <ul>
+      <li><strong>Is \(\vec{a}_c\) constant in UCM?</strong> <em>No!</em> Its <strong>magnitude</strong> \(v^2/r\) is constant, but its <strong>direction</strong> continuously changes to point toward the center. Therefore, UCM is <em>not</em> a motion with constant acceleration vector; you cannot apply \(\vec{v} = \vec{u} + \vec{a}t\) here.</li>
+      <li><strong>Tangential acceleration (\(a_t\)):</strong> In UCM, speed is constant, so \(a_t = \frac{dv}{dt} = 0\). Total acceleration is purely radial: \(|\vec{a}| = a_c\).</li>
+      <li><strong>Change in velocity over angular displacement \(\Delta\theta\):</strong> \(|\Delta\vec{v}| = 2v\sin\left(\frac{\Delta\theta}{2}\right)\). Over a half circle (\(\Delta\theta = \pi\)), \(|\Delta\vec{v}| = 2v\); over a full circle, \(\Delta\vec{v} = \vec{0}\).</li>
+    </ul>
+  </section>
+
+  <section data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="bengali" data-syllabus-items="1" class="concept-block" lang="bn">
+    <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+    <h3>সুষম বৃত্তীয় গতির গতিবিদ্যা ও কেন্দ্রমুখী ত্বরণ</h3>
+    <p>যখন কোনো কণা ধ্রুব ব্যাসার্ধ \(r\)-এর একটি বৃত্তাকার পথে <strong>ধ্রুব দ্রুতি</strong> \(v\)-তে চলে, তখন তার গতিকে <strong>সুষম বৃত্তীয় গতি (UCM)</strong> বলে। যদিও দ্রুতি \(v = |\vec{v}|\) ধ্রুবক থাকে, কিন্তু স্পর্শক বরাবর বেগ ভেক্টর \(\vec{v}\)-এর দিক অবিরাম পরিবর্তিত হয়; তাই কণাটির <em>সর্বদা ত্বরণ থাকে</em>।</p>
+
+    <div class="svg-box">
+      <svg viewBox="0 0 460 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="সুষম বৃত্তীয় গতির চিত্র যেখানে ব্যাসার্ধ, স্পর্শকীয় বেগ এবং কেন্দ্রমুখী ত্বরণ দেখানো হয়েছে">
+        <circle cx="150" cy="115" r="80" fill="none" stroke="#2563EB" stroke-width="2.2"/>
+        <circle cx="150" cy="115" r="3.5" fill="#1E293B"/>
+        <line x1="150" y1="115" x2="219" y2="75" stroke="#1E293B" stroke-width="1.8"/>
+        <circle cx="219" cy="75" r="4" fill="#2563EB"/>
+        <line x1="150" y1="115" x2="230" y2="115" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <path d="M 180 115 A 30 30 0 0 0 176 100" fill="none" stroke="#1E293B" stroke-width="1.4"/>
+        <line x1="219" y1="75" x2="189" y2="23" stroke="#0D9488" stroke-width="2.4"/>
+        <polygon points="186,18 187,28 195,24" fill="#0D9488"/>
+        <line x1="219" y1="75" x2="177" y2="99" stroke="#DC2626" stroke-width="2.4"/>
+        <polygon points="172,102 182,101 178,94" fill="#DC2626"/>
+        <text x="140" y="130" font-family="sans-serif" font-size="13" fill="#1E293B">O</text>
+        <text x="184" y="109" font-family="sans-serif" font-size="13" fill="#1E293B">θ</text>
+        <text x="178" y="88" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">r</text>
+        <text x="226" y="75" font-family="sans-serif" font-size="13" fill="#1E293B">P</text>
+        <text x="196" y="25" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">v</text>
+        <text x="160" y="96" font-family="sans-serif" font-size="13" font-weight="bold" fill="#DC2626">a_c</text>
+        <rect x="275" y="45" width="165" height="130" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+        <text x="290" y="72" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F172A">UCM মূল সম্পর্ক</text>
+        <text x="290" y="98" font-family="sans-serif" font-size="12.5" fill="#1E293B">v = ω r</text>
+        <text x="290" y="122" font-family="sans-serif" font-size="12.5" fill="#DC2626">a_c = v² / r = ω² r</text>
+        <text x="290" y="146" font-family="sans-serif" font-size="12.5" fill="#0D9488">v ⊥ a_c  (a_t = 0)</text>
+      </svg>
+      <div class="svg-caption">চিত্র ২: সুষম বৃত্তীয় গতিতে বেগ \(\vec{v}\) স্পর্শক বরাবর এবং কেন্দ্রমুখী ত্বরণ \(\vec{a}_c\) ব্যাসার্ধ বরাবর কেন্দ্র \(O\)-এর দিকে ক্রিয়া করে।</div>
+    </div>
+
+    <div class="formula-box">
+      <p><strong>কৌণিক রাশিসমূহ:</strong></p>
+      <ul>
+        <li><strong>কৌণিক সরণ (\(\theta\)):</strong> \(\theta = \frac{s}{r}\) (রেডিয়ান এককে), যেখানে \(s\) হলো বৃত্তচাপের দৈর্ঘ্য।</li>
+        <li><strong>কৌণিক বেগ (\(\omega\)):</strong> \(\omega = \frac{d\theta}{dt}\) (UCM-এ ধ্রুবক)। পর্যায়কাল \(T\) ও কম্পাঙ্ক \(f\)-এর সাথে সম্পর্ক: \(\omega = \frac{2\pi}{T} = 2\pi f\)।</li>
+        <li><strong>রৈখিক দ্রুতি:</strong> \(v = \omega r\) (ভেক্টর রূপে, \(\vec{v} = \vec{\omega} \times \vec{r}\))।</li>
+      </ul>
+      <p><strong>কেন্দ্রমুখী ত্বরণ (\(\vec{a}_c\)):</strong> \(\vec{r} = r(\cos\omega t\,\hat{i} + \sin\omega t\,\hat{j})\)-কে দুবার অন্তরকলন করলে \(\vec{a}_c = -\omega^2 \vec{r}\) পাওয়া যায়:</p>
+      \[
+      a_c = \frac{v^2}{r} = \omega^2 r = \omega v = \frac{4\pi^2 r}{T^2}
+      \]
+    </div>
+
+    <p><strong>গুরুত্বপূর্ণ পার্থক্য ও প্রচলিত ভ্রান্তি:</strong></p>
+    <ul>
+      <li><strong>UCM-এ কি \(\vec{a}_c\) ধ্রুবক?</strong> <em>না!</em> এর <strong>মান</strong> \(v^2/r\) ধ্রুবক, কিন্তু এর <strong>দিক</strong> অবিরাম পরিবর্তিত হয়ে কেন্দ্রের দিকে থাকে। তাই UCM সমত্বরণযুক্ত গতি <em>নয়</em>; এখানে \(\vec{v} = \vec{u} + \vec{a}t\) প্রয়োগ করা যাবে না।</li>
+      <li><strong>স্পর্শকীয় ত্বরণ (\(a_t\)):</strong> UCM-এ দ্রুতি ধ্রুবক বলে \(a_t = \frac{dv}{dt} = 0\)। মোট ত্বরণ কেবল ব্যাসার্ধ বরাবর ক্রিয়া করে: \(|\vec{a}| = a_c\)।</li>
+      <li><strong>\(\Delta\theta\) কৌণিক সরণে বেগের পরিবর্তন:</strong> \(|\Delta\vec{v}| = 2v\sin\left(\frac{\Delta\theta}{2}\right)\)। অর্ধবৃত্তে (\(\Delta\theta = \pi\)) \(|\Delta\vec{v}| = 2v\); পূর্ণ বৃত্তে \(\Delta\vec{v} = \vec{0}\)।</li>
+    </ul>
+  </section>
+
+  <!-- SECTION 5: DYNAMICS OF UNIFORM CIRCULAR MOTION -->
+  <h2>5. Dynamics of Uniform Circular Motion / সুষম বৃত্তীয় গতির বলবিদ্যা</h2>
+
+  <section data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="1" class="concept-block">
+    <span class="lang-badge badge-en">English</span>
+    <h3>Centripetal Force, Conical Pendulum, and Circular Turns</h3>
+    <p>By Newton's second law, a particle of mass \(m\) in uniform circular motion requires a net radially inward force called the <strong>centripetal force</strong>:</p>
+    <div class="formula-box">
+      \[
+      F_c = m a_c = \frac{mv^2}{r} = m\omega^2 r
+      \]
+    </div>
+    <p><strong>Important:</strong> Centripetal force is <em>not</em> a new fundamental force of nature; it is the net inward component of existing forces (tension, normal reaction, static friction, or gravity). Since \(\vec{F}_c \perp \vec{v}\) at every instant, centripetal force does <strong>zero work</strong> and does not change the particle's kinetic energy.</p>
+
+    <p><strong>Key Applications in JEE Main:</strong></p>
+    <ul>
+      <li><strong>1. Level Circular Turn (Friction Only):</strong> On a flat road of radius \(r\) with coefficient of static friction \(\mu_s\), static friction provides the centripetal force: \(f_s = \frac{mv^2}{r} \le \mu_s N = \mu_s mg\). Maximum safe speed: \(v_{\max} = \sqrt{\mu_s r g}\).</li>
+      <li><strong>2. Frictionless Banked Road:</strong> On a track banked at angle \(\theta\) without friction, the horizontal component of normal reaction \(N\) provides centripetal force while the vertical component balances weight:
+        \[
+        N\sin\theta = \frac{mv^2}{r}, \qquad N\cos\theta = mg \implies v_0 = \sqrt{rg\tan\theta}
+        \]
+      </li>
+      <li><strong>3. Conical Pendulum:</strong> A bob of mass \(m\) attached to a string of length \(L\) revolves in a horizontal circle of radius \(r = L\sin\theta\), where \(\theta\) is the angle with the vertical. Resolving tension \(T\):
+        \[
+        T\cos\theta = mg, \qquad T\sin\theta = m\omega^2 r = m\omega^2 (L\sin\theta)
+        \]
+        Dividing gives \(\omega = \sqrt{\frac{g}{L\cos\theta}}\) and time period \(T_{\text{period}} = 2\pi\sqrt{\frac{L\cos\theta}{g}}\).
+      </li>
+    </ul>
+
+    <div class="svg-box">
+      <svg viewBox="0 0 460 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Conical pendulum free-body diagram">
+        <!-- Support -->
+        <line x1="110" y1="20" x2="210" y2="20" stroke="#1E293B" stroke-width="3"/>
+        <!-- Vertical axis -->
+        <line x1="160" y1="20" x2="160" y2="175" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4,4"/>
+        <!-- String -->
+        <line x1="160" y1="20" x2="230" y2="145" stroke="#1E293B" stroke-width="2"/>
+        <!-- Horizontal circle ellipse -->
+        <ellipse cx="160" cy="145" rx="70" ry="18" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-dasharray="5,3"/>
+        <!-- Radius line -->
+        <line x1="160" y1="145" x2="230" y2="145" stroke="#64748B" stroke-width="1.5"/>
+        <!-- Bob -->
+        <circle cx="230" cy="145" r="7" fill="#2563EB"/>
+        <!-- Angle arc -->
+        <path d="M 160 55 A 35 35 0 0 0 177 50" fill="none" stroke="#1E293B" stroke-width="1.4"/>
+        <!-- Force arrows on bob -->
+        <line x1="230" y1="145" x2="200" y2="91" stroke="#0D9488" stroke-width="2.4"/>
+        <polygon points="197,86 198,96 206,92" fill="#0D9488"/>
+        <line x1="230" y1="145" x2="230" y2="195" stroke="#DC2626" stroke-width="2.4"/>
+        <polygon points="230,201 226,192 234,192" fill="#DC2626"/>
+        <!-- Labels -->
+        <text x="166" y="67" font-family="sans-serif" font-size="13" fill="#1E293B">θ</text>
+        <text x="202" y="78" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">T</text>
+        <text x="187" y="139" font-family="sans-serif" font-size="12.5" fill="#1E293B">r = L sin θ</text>
+        <text x="238" y="185" font-family="sans-serif" font-size="13" font-weight="bold" fill="#DC2626">mg</text>
+        <!-- Summary box -->
+        <rect x="285" y="40" width="160" height="120" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+        <text x="298" y="65" font-family="sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A">Conical Pendulum</text>
+        <text x="298" y="90" font-family="sans-serif" font-size="12" fill="#1E293B">T cos θ = mg</text>
+        <text x="298" y="112" font-family="sans-serif" font-size="12" fill="#1E293B">T sin θ = m ω² r</text>
+        <text x="298" y="136" font-family="sans-serif" font-size="12" fill="#0D9488">tan θ = ω² r / g</text>
+      </svg>
+      <div class="svg-caption">Figure 3: Forces acting on a conical pendulum bob revolving in a horizontal circle of radius \(r = L\sin\theta\).</div>
+    </div>
+  </section>
+
+  <section data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="bengali" data-syllabus-items="1" class="concept-block" lang="bn">
+    <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+    <h3>কেন্দ্রমুখী বল, শঙ্কু দোলক এবং বৃত্তাকার বাঁক</h3>
+    <p>নিউটনের দ্বিতীয় সূত্র অনুসারে, \(m\) ভরের কোনো কণা সুষম বৃত্তীয় গতিতে চলতে হলে ব্যাসার্ধ বরাবর কেন্দ্রের দিকে একটি লব্ধি বলের প্রয়োজন হয়, যাকে <strong>কেন্দ্রমুখী বল</strong> বলে:</p>
+    <div class="formula-box">
+      \[
+      F_c = m a_c = \frac{mv^2}{r} = m\omega^2 r
+      \]
+    </div>
+    <p><strong>গুরুত্বপূর্ণ:</strong> কেন্দ্রমুখী বল প্রকৃতির কোনো নতুন মৌলিক বল <em>নয়</em>; এটি বিদ্যমান বলগুলোর (টান, অভিলম্ব প্রতিক্রিয়া, স্থিত ঘর্ষণ বা অভিকর্ষ) কেন্দ্রমুখী লব্ধি উপাংশ। যেহেতু প্রতিটি মুহূর্তে \(\vec{F}_c \perp \vec{v}\), তাই কেন্দ্রমুখী বল দ্বারা কৃত <strong>কাজ শূন্য</strong> এবং এটি কণার গতিশক্তি পরিবর্তন করে না।</p>
+
+    <p><strong>JEE Main-এর প্রধান প্রয়োগসমূহ:</strong></p>
+    <ul>
+      <li><strong>১. সমতল বৃত্তাকার বাঁক (কেবল ঘর্ষণ):</strong> \(\mu_s\) স্থিত ঘর্ষণ গুণাঙ্কবিশিষ্ট \(r\) ব্যাসার্ধের সমতল রাস্তায় স্থিত ঘর্ষণ কেন্দ্রমুখী বল জোগায়: \(f_s = \frac{mv^2}{r} \le \mu_s N = \mu_s mg\)। সর্বাধিক নিরাপদ দ্রুতি: \(v_{\max} = \sqrt{\mu_s r g}\)।</li>
+      <li><strong>২. ঘর্ষণহীন ব্যাংকিং যুক্ত রাস্তা:</strong> ঘর্ষণহীন \(\theta\) কোণে আনত (ব্যাংকিং যুক্ত) রাস্তায়, অভিলম্ব প্রতিক্রিয়া \(N\)-এর অনুভূমিক উপাংশ কেন্দ্রমুখী বল জোগায় এবং উল্লম্ব উপাংশ ওজনকে প্রশমিত করে:
+        \[
+        N\sin\theta = \frac{mv^2}{r}, \qquad N\cos\theta = mg \implies v_0 = \sqrt{rg\tan\theta}
+        \]
+      </li>
+      <li><strong>৩. শঙ্কু দোলক (Conical Pendulum):</strong> \(L\) দৈর্ঘ্যের সুতার সাথে বাঁধা \(m\) ভরের একটি বব উল্লম্বের সাথে \(\theta\) কোণে আনত থেকে \(r = L\sin\theta\) ব্যাসার্ধের অনুভূমিক বৃত্তাকার পথে ঘুরছে। টান \(T\)-কে বিভাজিত করে পাই:
+        \[
+        T\cos\theta = mg, \qquad T\sin\theta = m\omega^2 r = m\omega^2 (L\sin\theta)
+        \]
+        ভাগ করে পাই \(\omega = \sqrt{\frac{g}{L\cos\theta}}\) এবং পর্যায়কাল \(T_{\text{period}} = 2\pi\sqrt{\frac{L\cos\theta}{g}}\)।
+      </li>
+    </ul>
+
+    <div class="svg-box">
+      <svg viewBox="0 0 460 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="শঙ্কু দোলকের বল-চিত্র">
+        <line x1="110" y1="20" x2="210" y2="20" stroke="#1E293B" stroke-width="3"/>
+        <line x1="160" y1="20" x2="160" y2="175" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4,4"/>
+        <line x1="160" y1="20" x2="230" y2="145" stroke="#1E293B" stroke-width="2"/>
+        <ellipse cx="160" cy="145" rx="70" ry="18" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-dasharray="5,3"/>
+        <line x1="160" y1="145" x2="230" y2="145" stroke="#64748B" stroke-width="1.5"/>
+        <circle cx="230" cy="145" r="7" fill="#2563EB"/>
+        <path d="M 160 55 A 35 35 0 0 0 177 50" fill="none" stroke="#1E293B" stroke-width="1.4"/>
+        <line x1="230" y1="145" x2="200" y2="91" stroke="#0D9488" stroke-width="2.4"/>
+        <polygon points="197,86 198,96 206,92" fill="#0D9488"/>
+        <line x1="230" y1="145" x2="230" y2="195" stroke="#DC2626" stroke-width="2.4"/>
+        <polygon points="230,201 226,192 234,192" fill="#DC2626"/>
+        <text x="166" y="67" font-family="sans-serif" font-size="13" fill="#1E293B">θ</text>
+        <text x="202" y="78" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">T</text>
+        <text x="187" y="139" font-family="sans-serif" font-size="12.5" fill="#1E293B">r = L sin θ</text>
+        <text x="238" y="185" font-family="sans-serif" font-size="13" font-weight="bold" fill="#DC2626">mg</text>
+        <rect x="285" y="40" width="160" height="120" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+        <text x="298" y="65" font-family="sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A">শঙ্কু দোলক</text>
+        <text x="298" y="90" font-family="sans-serif" font-size="12" fill="#1E293B">T cos θ = mg</text>
+        <text x="298" y="112" font-family="sans-serif" font-size="12" fill="#1E293B">T sin θ = m ω² r</text>
+        <text x="298" y="136" font-family="sans-serif" font-size="12" fill="#0D9488">tan θ = ω² r / g</text>
+      </svg>
+      <div class="svg-caption">চিত্র ৩: \(r = L\sin\theta\) ব্যাসার্ধের অনুভূমিক বৃত্তে ঘূর্ণায়মান শঙ্কু দোলকের ববের ওপর ক্রিয়াশীল বলসমূহ।</div>
+    </div>
+  </section>
+
+  <!-- WORKED EXAMPLES FOR UNIFORM CIRCULAR MOTION -->
+  <h3>Worked Examples: Uniform Circular Motion / সমাধানসহ উদাহরণ: সুষম বৃত্তীয় গতি</h3>
+
+  <article data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="english" class="example-card">
+    <span class="lang-badge badge-en">English</span>
+    <h4>Example 4: Change in Velocity and Centripetal Acceleration in UCM</h4>
+    <p><strong>Problem:</strong> A particle moves in a circle of radius \(r = 2\,\mathrm{m}\) at a constant speed of \(v = 6\,\mathrm{m/s}\). Find (a) the magnitude of its centripetal acceleration, and (b) the magnitude of the change in velocity as it rotates through an angle of \(60^\circ\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>(a) Centripetal acceleration is:</p>
+    \[
+    a_c = \frac{v^2}{r} = \frac{6^2}{2} = \frac{36}{2} = 18\,\mathrm{m/s^2}
+    \]
+    <p>(b) For uniform circular motion, when the particle turns through \(\Delta\theta = 60^\circ\):</p>
+    \[
+    |\Delta\vec{v}| = 2v\sin\left(\frac{\Delta\theta}{2}\right) = 2(6)\sin(30^\circ) = 12 \times \frac{1}{2} = 6\,\mathrm{m/s}
+    \]
+  </article>
+
+  <article data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="bengali" class="example-card" lang="bn">
+    <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+    <h4>উদাহরণ ৪: সুষম বৃত্তীয় গতিতে বেগের পরিবর্তন ও কেন্দ্রমুখী ত্বরণ</h4>
+    <p><strong>সমস্যা:</strong> একটি কণা \(r = 2\,\mathrm{m}\) ব্যাসার্ধের বৃত্তাকার পথে \(v = 6\,\mathrm{m/s}\) ধ্রুব দ্রুতিতে ঘুরছে। নির্ণয় করো: (ক) কণাটির কেন্দ্রমুখী ত্বরণের মান, এবং (খ) \(60^\circ\) কৌণিক সরণে বেগের পরিবর্তনের মান।</p>
+    <p><strong>সমাধান:</strong></p>
+    <p>(ক) কেন্দ্রমুখী ত্বরণ:</p>
+    \[
+    a_c = \frac{v^2}{r} = \frac{6^2}{2} = \frac{36}{2} = 18\,\mathrm{m/s^2}
+    \]
+    <p>(খ) সুষম বৃত্তীয় গতিতে কণাটি \(\Delta\theta = 60^\circ\) কোণে ঘুরলে বেগের পরিবর্তনের মান:</p>
+    \[
+    |\Delta\vec{v}| = 2v\sin\left(\frac{\Delta\theta}{2}\right) = 2(6)\sin(30^\circ) = 12 \times \frac{1}{2} = 6\,\mathrm{m/s}
+    \]
+  </article>
+
+  <article data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="english" class="example-card">
+    <span class="lang-badge badge-en">English</span>
+    <h4>Example 5: Conical Pendulum Speed and String Tension</h4>
+    <p><strong>Problem:</strong> A \(0.5\,\mathrm{kg}\) bob is tied to a light inextensible string of length \(1.0\,\mathrm{m}\) and whirled in a horizontal circle such that the string makes an angle of \(37^\circ\) with the vertical. Taking \(g = 10\,\mathrm{m/s^2}\), \(\sin 37^\circ = 0.6\), and \(\cos 37^\circ = 0.8\) (assumed standard values), find the tension in the string and the angular speed \(\omega\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>Vertical equilibrium gives:</p>
+    \[
+    T\cos 37^\circ = mg \implies T = \frac{0.5 \times 10}{0.8} = \frac{5}{0.8} = 6.25\,\mathrm{N}
+    \]
+    <p>Horizontal centripetal equation with \(r = L\sin 37^\circ\):</p>
+    \[
+    T\sin 37^\circ = m\omega^2(L\sin 37^\circ) \implies \omega^2 = \frac{T}{mL} = \frac{6.25}{0.5 \times 1.0} = 12.5\,\mathrm{rad^2/s^2}
+    \]
+    \[
+    \omega = \sqrt{12.5} = \frac{5}{\sqrt{2}}\,\mathrm{rad/s} \approx 3.54\,\mathrm{rad/s}
+    \]
+  </article>
+
+  <article data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="bengali" class="example-card" lang="bn">
+    <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+    <h4>উদাহরণ ৫: শঙ্কু দোলকের কৌণিক দ্রুতি ও সুতার টান</h4>
+    <p><strong>সমস্যা:</strong> \(1.0\,\mathrm{m}\) দৈর্ঘ্যের একটি হালকা অপ্রসার্য সুতার প্রান্তে \(0.5\,\mathrm{kg}\) ভরের একটি বব বেঁধে অনুভূমিক বৃত্তে এমনভাবে ঘোরানো হচ্ছে যাতে সুতাটি উল্লম্বের সাথে \(37^\circ\) কোণ তৈরি করে। \(g = 10\,\mathrm{m/s^2}\), \(\sin 37^\circ = 0.6\), এবং \(\cos 37^\circ = 0.8\) (আদর্শ অনুমান) ধরে সুতার টান এবং কৌণিক দ্রুতি \(\omega\) নির্ণয় করো।</p>
+    <p><strong>সমাধান:</strong></p>
+    <p>উল্লম্ব সাম্যাবস্থা থেকে পাই:</p>
+    \[
+    T\cos 37^\circ = mg \implies T = \frac{0.5 \times 10}{0.8} = \frac{5}{0.8} = 6.25\,\mathrm{N}
+    \]
+    <p>\(r = L\sin 37^\circ\) ধরে অনুভূমিক কেন্দ্রমুখী সমীকরণ থেকে:</p>
+    \[
+    T\sin 37^\circ = m\omega^2(L\sin 37^\circ) \implies \omega^2 = \frac{T}{mL} = \frac{6.25}{0.5 \times 1.0} = 12.5\,\mathrm{rad^2/s^2}
+    \]
+    \[
+    \omega = \sqrt{12.5} = \frac{5}{\sqrt{2}}\,\mathrm{rad/s} \approx 3.54\,\mathrm{rad/s}
+    \]
+  </article>
+
+  <article data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="english" class="example-card">
+    <span class="lang-badge badge-en">English</span>
+    <h4>Example 6: Safe Speed on a Level Circular Turn vs. Frictionless Banked Track</h4>
+    <p><strong>Problem:</strong> A car negotiates a circular curve of radius \(r = 90\,\mathrm{m}\). Taking \(g = 10\,\mathrm{m/s^2}\) (assumed standard value), find: (a) the maximum safe speed if the road is flat with coefficient of static friction \(\mu_s = 0.4\), and (b) the banking angle \(\theta\) required if the road is frictionless and designed for a speed of \(30\,\mathrm{m/s}\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>(a) On a flat road, static friction limits the speed to:</p>
+    \[
+    v_{\max} = \sqrt{\mu_s r g} = \sqrt{0.4 \times 90 \times 10} = \sqrt{360} = 6\sqrt{10}\,\mathrm{m/s} \approx 18.97\,\mathrm{m/s}
+    \]
+    <p>(b) On a frictionless banked road, the design speed satisfies \(v_0^2 = rg\tan\theta\):</p>
+    \[
+    \tan\theta = \frac{v_0^2}{rg} = \frac{30^2}{90 \times 10} = \frac{900}{900} = 1 \implies \theta = 45^\circ
+    \]
+  </article>
+
+  <article data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="bengali" class="example-card" lang="bn">
+    <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+    <h4>উদাহরণ ৬: সমতল বৃত্তাকার বাঁকে নিরাপদ দ্রুতি বনাম ঘর্ষণহীন ব্যাংকিং যুক্ত পথ</h4>
+    <p><strong>সমস্যা:</strong> একটি গাড়ি \(r = 90\,\mathrm{m}\) ব্যাসার্ধের বৃত্তাকার বাঁক অতিক্রম করছে। \(g = 10\,\mathrm{m/s^2}\) (আদর্শ অনুমান) ধরে নির্ণয় করো: (ক) রাস্তাটি সমতল ও স্থিত ঘর্ষণ গুণাঙ্ক \(\mu_s = 0.4\) হলে সর্বাধিক নিরাপদ দ্রুতি কত, এবং (খ) রাস্তাটি ঘর্ষণহীন ও \(30\,\mathrm{m/s}\) দ্রুতির জন্য নকশা করা হলে ব্যাংকিং কোণ \(\theta\) কত হতে হবে?</p>
+    <p><strong>সমাধান:</strong></p>
+    <p>(ক) সমতল রাস্তায় স্থিত ঘর্ষণ দ্বারা নির্ধারিত সর্বাধিক দ্রুতি:</p>
+    \[
+    v_{\max} = \sqrt{\mu_s r g} = \sqrt{0.4 \times 90 \times 10} = \sqrt{360} = 6\sqrt{10}\,\mathrm{m/s} \approx 18.97\,\mathrm{m/s}
+    \]
+    <p>(খ) ঘর্ষণহীন ব্যাংকিং যুক্ত রাস্তায় নির্ধারিত দ্রুতি \(v_0^2 = rg\tan\theta\) শর্ত মেনে চলে:</p>
+    \[
+    \tan\theta = \frac{v_0^2}{rg} = \frac{30^2}{90 \times 10} = \frac{900}{900} = 1 \implies \theta = 45^\circ
+    \]
+  </article>
+
+  <hr class="section-divider">
+
+  <!-- SECTION 6: PRACTICE QUESTIONS -->
+  <h2>6. JEE Main Practice Questions / JEE Main অনুশীলনী প্রশ্ন</h2>
+
+  <!-- Q1 -->
+  <article data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1" class="question-card">
+    <span class="lang-badge badge-en">English</span>
+    <h4>Practice Question 1 (Single-Correct MCQ — Easy)</h4>
+    <p>A projectile is launched from level ground with speed \(25\,\mathrm{m/s}\) at an angle of \(53^\circ\) above the horizontal. Taking \(g = 10\,\mathrm{m/s^2}\), \(\sin 53^\circ = 0.8\), and \(\cos 53^\circ = 0.6\) (assumed standard values), what is its speed at the highest point of its trajectory?</p>
+    <ul class="options-list">
+      <li>(A) \(0\,\mathrm{m/s}\)</li>
+      <li>(B) \(15\,\mathrm{m/s}\)</li>
+      <li>(C) \(20\,\mathrm{m/s}\)</li>
+      <li>(D) \(25\,\mathrm{m/s}\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">Answer: (B) \(15\,\mathrm{m/s}\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <strong>Solution:</strong> At the highest point, the vertical velocity component \(v_y\) becomes zero, while the horizontal component remains constant at \(v_x = u\cos\theta = 25 \times 0.6 = 15\,\mathrm{m/s}\). Thus, the speed at the apex is \(15\,\mathrm{m/s}\).
+    </div>
+  </article>
+
+  <article data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="bengali" data-syllabus-items="1" class="question-card" lang="bn">
+    <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+    <h4>অনুশীলনী প্রশ্ন ১ (একক-সঠিক MCQ — সহজ)</h4>
+    <p>সমতল ভূমি থেকে একটি প্রাসকে অনুভূমিকের সাথে \(53^\circ\) কোণে \(25\,\mathrm{m/s}\) দ্রুতিতে নিক্ষেপ করা হলো। \(g = 10\,\mathrm{m/s^2}\), \(\sin 53^\circ = 0.8\), এবং \(\cos 53^\circ = 0.6\) (আদর্শ অনুমান) ধরে, সঞ্চারপথের সর্বোচ্চ বিন্দুতে এর দ্রুতি কত হবে?</p>
+    <ul class="options-list">
+      <li>(A) \(0\,\mathrm{m/s}\)</li>
+      <li>(B) \(15\,\mathrm{m/s}\)</li>
+      <li>(C) \(20\,\mathrm{m/s}\)</li>
+      <li>(D) \(25\,\mathrm{m/s}\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">উত্তর: (B) \(15\,\mathrm{m/s}\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <strong>সমাধান:</strong> সর্বোচ্চ বিন্দুতে বেগের উল্লম্ব উপাংশ \(v_y = 0\) হয়, কিন্তু অনুভূমিক উপাংশ \(v_x = u\cos\theta = 25 \times 0.6 = 15\,\mathrm{m/s}\) অপরিবর্তিত থাকে। সুতরাং শীর্ষবিন্দুতে দ্রুতি \(15\,\mathrm{m/s}\)।
+    </div>
+  </article>
+
+  <!-- Q2 -->
+  <article data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1" class="question-card">
+    <span class="lang-badge badge-en">English</span>
+    <h4>Practice Question 2 (Single-Correct MCQ — Easy)</h4>
+    <p>Two projectiles \(A\) and \(B\) are launched from level ground with the same speed \(u\) at angles \(30^\circ\) and \(60^\circ\) above the horizontal, respectively. Assuming uniform gravity and no air resistance, what is the ratio of their horizontal ranges \(R_A : R_B\) and maximum heights \(H_A : H_B\)?</p>
+    <ul class="options-list">
+      <li>(A) \(R_A : R_B = 1 : 1\), \(H_A : H_B = 1 : 3\)</li>
+      <li>(B) \(R_A : R_B = 1 : 3\), \(H_A : H_B = 1 : 1\)</li>
+      <li>(C) \(R_A : R_B = 1 : 1\), \(H_A : H_B = 1 : \sqrt{3}\)</li>
+      <li>(D) \(R_A : R_B = \sqrt{3} : 1\), \(H_A : H_B = 1 : 3\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">Answer: (A) \(R_A : R_B = 1 : 1\), \(H_A : H_B = 1 : 3\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <strong>Solution:</strong> Since \(30^\circ + 60^\circ = 90^\circ\) (complementary angles), \(\sin(2 \times 30^\circ) = \sin 60^\circ = \sin(2 \times 60^\circ)\), so \(R_A = R_B \implies R_A : R_B = 1 : 1\). For maximum height, \(H \propto \sin^2\theta\), so \(\frac{H_A}{H_B} = \frac{\sin^2 30^\circ}{\sin^2 60^\circ} = \frac{(1/2)^2}{(\sqrt{3}/2)^2} = \frac{1}{3}\).
+    </div>
+  </article>
+
+  <article data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="bengali" data-syllabus-items="1" class="question-card" lang="bn">
+    <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+    <h4>অনুশীলনী প্রশ্ন ২ (একক-সঠিক MCQ — সহজ)</h4>
+    <p>সমতল ভূমি থেকে \(A\) ও \(B\) দুটি প্রাসকে একই \(u\) দ্রুতিতে অনুভূমিকের সাথে যথাক্রমে \(30^\circ\) এবং \(60^\circ\) কোণে নিক্ষেপ করা হলো। সুষম অভিকর্ষ এবং বায়ুর বাধা নেই ধরে নিলে, তাদের অনুভূমিক পাল্লার অনুপাত \(R_A : R_B\) এবং সর্বাধিক উচ্চতার অনুপাত \(H_A : H_B\) কত?</p>
+    <ul class="options-list">
+      <li>(A) \(R_A : R_B = 1 : 1\), \(H_A : H_B = 1 : 3\)</li>
+      <li>(B) \(R_A : R_B = 1 : 3\), \(H_A : H_B = 1 : 1\)</li>
+      <li>(C) \(R_A : R_B = 1 : 1\), \(H_A : H_B = 1 : \sqrt{3}\)</li>
+      <li>(D) \(R_A : R_B = \sqrt{3} : 1\), \(H_A : H_B = 1 : 3\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">উত্তর: (A) \(R_A : R_B = 1 : 1\), \(H_A : H_B = 1 : 3\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <strong>সমাধান:</strong> যেহেতু \(30^\circ + 60^\circ = 90^\circ\) (পূরক কোণ), তাই \(\sin(2 \times 30^\circ) = \sin 60^\circ = \sin(2 \times 60^\circ)\), অর্থাৎ \(R_A = R_B \implies R_A : R_B = 1 : 1\)। সর্বাধিক উচ্চতার জন্য \(H \propto \sin^2\theta\), তাই \(\frac{H_A}{H_B} = \frac{\sin^2 30^\circ}{\sin^2 60^\circ} = \frac{(1/2)^2}{(\sqrt{3}/2)^2} = \frac{1}{3}\)।
+    </div>
+  </article>
+
+  <!-- Q3 -->
+  <article data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="1" class="question-card">
+    <span class="lang-badge badge-en">English</span>
+    <h4>Practice Question 3 (Single-Correct MCQ — Easy)</h4>
+    <p>A particle moves in uniform circular motion of radius \(0.5\,\mathrm{m}\) with a frequency of \(2\,\mathrm{rev/s}\). What is the magnitude of its centripetal acceleration?</p>
+    <ul class="options-list">
+      <li>(A) \(2\pi^2\,\mathrm{m/s^2}\)</li>
+      <li>(B) \(4\pi^2\,\mathrm{m/s^2}\)</li>
+      <li>(C) \(8\pi^2\,\mathrm{m/s^2}\)</li>
+      <li>(D) \(16\pi^2\,\mathrm{m/s^2}\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">Answer: (C) \(8\pi^2\,\mathrm{m/s^2}\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <strong>Solution:</strong> Angular speed \(\omega = 2\pi f = 2\pi(2) = 4\pi\,\mathrm{rad/s}\). Centripetal acceleration is \(a_c = \omega^2 r = (4\pi)^2 (0.5) = 16\pi^2 \times 0.5 = 8\pi^2\,\mathrm{m/s^2}\).
+    </div>
+  </article>
+
+  <article data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="bengali" data-syllabus-items="1" class="question-card" lang="bn">
+    <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+    <h4>অনুশীলনী প্রশ্ন ৩ (একক-সঠিক MCQ — সহজ)</h4>
+    <p>একটি কণা \(0.5\,\mathrm{m}\) ব্যাসার্ধের বৃত্তাকার পথে প্রতি সেকেন্ডে \(2\) বার আবর্তন করে সুষম বৃত্তীয় গতিতে চলছে। এর কেন্দ্রমুখী ত্বরণের মান কত?</p>
+    <ul class="options-list">
+      <li>(A) \(2\pi^2\,\mathrm{m/s^2}\)</li>
+      <li>(B) \(4\pi^2\,\mathrm{m/s^2}\)</li>
+      <li>(C) \(8\pi^2\,\mathrm{m/s^2}\)</li>
+      <li>(D) \(16\pi^2\,\mathrm{m/s^2}\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">উত্তর: (C) \(8\pi^2\,\mathrm{m/s^2}\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <strong>সমাধান:</strong> কৌণিক দ্রুতি \(\omega = 2\pi f = 2\pi(2) = 4\pi\,\mathrm{rad/s}\)। কেন্দ্রমুখী ত্বরণ হলো \(a_c = \omega^2 r = (4\pi)^2 (0.5) = 16\pi^2 \times 0.5 = 8\pi^2\,\mathrm{m/s^2}\)।
+    </div>
+  </article>
+
+  <!-- Q4 -->
+  <article data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="1" class="question-card">
+    <span class="lang-badge badge-en">English</span>
+    <h4>Practice Question 4 (Single-Correct MCQ — Medium)</h4>
+    <p>The equation of trajectory of a projectile launched from the origin on level ground is \(y = \sqrt{3}x - 5x^2\) (where \(x\) and \(y\) are in meters, \(+y\) is vertically upward, and \(g = 10\,\mathrm{m/s^2}\) is assumed). What is the initial speed of projection?</p>
+    <ul class="options-list">
+      <li>(A) \(2\,\mathrm{m/s}\)</li>
+      <li>(B) \(4\,\mathrm{m/s}\)</li>
+      <li>(C) \(5\,\mathrm{m/s}\)</li>
+      <li>(D) \(10\,\mathrm{m/s}\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">Answer: (A) \(2\,\mathrm{m/s}\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <strong>Solution:</strong> Compare \(y = \sqrt{3}x - 5x^2\) with \(y = x\tan\theta - \frac{g}{2u^2\cos^2\theta}x^2\). Thus \(\tan\theta = \sqrt{3} \implies \theta = 60^\circ\), so \(\cos\theta = \frac{1}{2}\). Equating the \(x^2\) coefficient: \(\frac{10}{2u^2(1/4)} = 5 \implies \frac{20}{u^2} = 5 \implies u^2 = 4 \implies u = 2\,\mathrm{m/s}\).
+    </div>
+  </article>
+
+  <article data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="bengali" data-syllabus-items="1" class="question-card" lang="bn">
+    <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+    <h4>অনুশীলনী প্রশ্ন ৪ (একক-সঠিক MCQ — মাঝারি)</h4>
+    <p>সমতল ভূমির মূলবিন্দু থেকে নিক্ষিপ্ত একটি প্রাসের সঞ্চারপথের সমীকরণ \(y = \sqrt{3}x - 5x^2\) (যেখানে \(x\) ও \(y\) মিটার এককে, \(+y\) উল্লম্বভাবে ঊর্ধ্বমুখী এবং \(g = 10\,\mathrm{m/s^2}\) ধরা হয়েছে)। নিক্ষেপের প্রাথমিক দ্রুতি কত?</p>
+    <ul class="options-list">
+      <li>(A) \(2\,\mathrm{m/s}\)</li>
+      <li>(B) \(4\,\mathrm{m/s}\)</li>
+      <li>(C) \(5\,\mathrm{m/s}\)</li>
+      <li>(D) \(10\,\mathrm{m/s}\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">উত্তর: (A) \(2\,\mathrm{m/s}\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <strong>সমাধান:</strong> \(y = \sqrt{3}x - 5x^2\)-কে \(y = x\tan\theta - \frac{g}{2u^2\cos^2\theta}x^2\)-এর সাথে তুলনা করে পাই \(\tan\theta = \sqrt{3} \implies \theta = 60^\circ\), অর্থাৎ \(\cos\theta = \frac{1}{2}\)। এখন \(x^2\)-এর সহগ সমান করে পাই: \(\frac{10}{2u^2(1/4)} = 5 \implies \frac{20}{u^2} = 5 \implies u^2 = 4 \implies u = 2\,\mathrm{m/s}\)।
+    </div>
+  </article>
+
+  <!-- Q5 -->
+  <article data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="1" class="question-card">
+    <span class="lang-badge badge-en">English</span>
+    <h4>Practice Question 5 (Single-Correct MCQ — Medium)</h4>
+    <p>A ball is thrown horizontally from a \(20\,\mathrm{m}\) high roof with a speed of \(15\,\mathrm{m/s}\). Taking \(g = 10\,\mathrm{m/s^2}\) (assumed standard value), what is the speed of the ball just before it hits the level ground?</p>
+    <ul class="options-list">
+      <li>(A) \(15\,\mathrm{m/s}\)</li>
+      <li>(B) \(20\,\mathrm{m/s}\)</li>
+      <li>(C) \(25\,\mathrm{m/s}\)</li>
+      <li>(D) \(35\,\mathrm{m/s}\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">Answer: (C) \(25\,\mathrm{m/s}\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <strong>Solution:</strong> The horizontal velocity remains \(v_x = 15\,\mathrm{m/s}\). The vertical velocity upon falling \(h = 20\,\mathrm{m}\) from \(u_y = 0\) is \(v_y = \sqrt{2gh} = \sqrt{2 \times 10 \times 20} = 20\,\mathrm{m/s}\). Hence, the impact speed is \(v = \sqrt{v_x^2 + v_y^2} = \sqrt{15^2 + 20^2} = 25\,\mathrm{m/s}\).
+    </div>
+  </article>
+
+  <article data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="bengali" data-syllabus-items="1" class="question-card" lang="bn">
+    <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+    <h4>অনুশীলনী প্রশ্ন ৫ (একক-সঠিক MCQ — মাঝারি)</h4>
+    <p>\(20\,\mathrm{m}\) উঁচু একটি ছাদ থেকে একটি বলকে \(15\,\mathrm{m/s}\) দ্রুতিতে অনুভূমিকভাবে ছোড়া হলো। \(g = 10\,\mathrm{m/s^2}\) (আদর্শ অনুমান) ধরে, সমতল ভূমিতে আঘাত করার ঠিক আগে বলটির দ্রুতি কত হবে?</p>
+    <ul class="options-list">
+      <li>(A) \(15\,\mathrm{m/s}\)</li>
+      <li>(B) \(20\,\mathrm{m/s}\)</li>
+      <li>(C) \(25\,\mathrm{m/s}\)</li>
+      <li>(D) \(35\,\mathrm{m/s}\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">উত্তর: (C) \(25\,\mathrm{m/s}\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <strong>সমাধান:</strong> অনুভূমিক বেগ \(v_x = 15\,\mathrm{m/s}\) অপরিবর্তিত থাকে। \(u_y = 0\) থেকে \(h = 20\,\mathrm{m}\) নিচে পতনের ফলে উল্লম্ব বেগ \(v_y = \sqrt{2gh} = \sqrt{2 \times 10 \times 20} = 20\,\mathrm{m/s}\)। অতএব, আঘাতের মুহূর্তে দ্রুতি \(v = \sqrt{v_x^2 + v_y^2} = \sqrt{15^2 + 20^2} = 25\,\mathrm{m/s}\)।
+    </div>
+  </article>
+
+  <!-- Q6 -->
+  <article data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="1" class="question-card">
+    <span class="lang-badge badge-en">English</span>
+    <h4>Practice Question 6 (Single-Correct MCQ — Medium)</h4>
+    <p>A particle is projected from level ground at an angle \(\theta\) above the horizontal. If its horizontal range \(R\) is equal to \(4\sqrt{3}\) times its maximum height \(H\), what is the angle of projection \(\theta\)?</p>
+    <ul class="options-list">
+      <li>(A) \(30^\circ\)</li>
+      <li>(B) \(45^\circ\)</li>
+      <li>(C) \(60^\circ\)</li>
+      <li>(D) \(15^\circ\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">Answer: (A) \(30^\circ\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <strong>Solution:</strong> Using \(R = \frac{u^2\sin 2\theta}{g} = \frac{2u^2\sin\theta\cos\theta}{g}\) and \(H = \frac{u^2\sin^2\theta}{2g}\), their ratio is \(\frac{R}{H} = \frac{4\cos\theta}{\sin\theta} = 4\cot\theta\). Given \(\frac{R}{H} = 4\sqrt{3}\), we obtain \(\cot\theta = \sqrt{3} \implies \theta = 30^\circ\).
+    </div>
+  </article>
+
+  <article data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="bengali" data-syllabus-items="1" class="question-card" lang="bn">
+    <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+    <h4>অনুশীলনী প্রশ্ন ৬ (একক-সঠিক MCQ — মাঝারি)</h4>
+    <p>সমতল ভূমি থেকে একটি কণাকে অনুভূমিকের সাথে \(\theta\) কোণে নিক্ষেপ করা হলো। যদি এর অনুভূমিক পাল্লা \(R\), সর্বাধিক উচ্চতা \(H\)-এর \(4\sqrt{3}\) গুণ হয়, তবে নিক্ষেপ কোণ \(\theta\) কত?</p>
+    <ul class="options-list">
+      <li>(A) \(30^\circ\)</li>
+      <li>(B) \(45^\circ\)</li>
+      <li>(C) \(60^\circ\)</li>
+      <li>(D) \(15^\circ\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">উত্তর: (A) \(30^\circ\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <strong>সমাধান:</strong> \(R = \frac{u^2\sin 2\theta}{g} = \frac{2u^2\sin\theta\cos\theta}{g}\) এবং \(H = \frac{u^2\sin^2\theta}{2g}\) থেকে পাই \(\frac{R}{H} = \frac{4\cos\theta}{\sin\theta} = 4\cot\theta\)। শর্তানুসারে \(\frac{R}{H} = 4\sqrt{3}\), তাই \(\cot\theta = \sqrt{3} \implies \theta = 30^\circ\)।
+    </div>
+  </article>
+
+  <!-- Q7 -->
+  <article data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="1" class="question-card">
+    <span class="lang-badge badge-en">English</span>
+    <h4>Practice Question 7 (Single-Correct MCQ — Medium)</h4>
+    <p>A particle undergoes uniform circular motion with speed \(10\,\mathrm{m/s}\) along a circle of radius \(5\,\mathrm{m}\). What is the magnitude of the average acceleration of the particle over a time interval in which it completes one quarter of a revolution?</p>
+    <ul class="options-list">
+      <li>(A) \(20\,\mathrm{m/s^2}\)</li>
+      <li>(B) \(\frac{40}{\pi}\,\mathrm{m/s^2}\)</li>
+      <li>(C) \(\frac{40\sqrt{2}}{\pi}\,\mathrm{m/s^2}\)</li>
+      <li>(D) \(\frac{20\sqrt{2}}{\pi}\,\mathrm{m/s^2}\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">Answer: (C) \(\frac{40\sqrt{2}}{\pi}\,\mathrm{m/s^2}\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <strong>Solution:</strong> In a quarter revolution (\(\Delta\theta = 90^\circ\)), the change in velocity has magnitude \(|\Delta\vec{v}| = 2v\sin(45^\circ) = v\sqrt{2} = 10\sqrt{2}\,\mathrm{m/s}\). The time taken is \(\Delta t = \frac{\pi r / 2}{v} = \frac{5\pi}{2 \times 10} = \frac{\pi}{4}\,\mathrm{s}\). Therefore, \(|\vec{a}_{\text{avg}}| = \frac{|\Delta\vec{v}|}{\Delta t} = \frac{10\sqrt{2}}{\pi/4} = \frac{40\sqrt{2}}{\pi}\,\mathrm{m/s^2}\).
+    </div>
+  </article>
+
+  <article data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="bengali" data-syllabus-items="1" class="question-card" lang="bn">
+    <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+    <h4>অনুশীলনী প্রশ্ন ৭ (একক-সঠিক MCQ — মাঝারি)</h4>
+    <p>একটি কণা \(5\,\mathrm{m}\) ব্যাসার্ধের বৃত্তাকার পথে \(10\,\mathrm{m/s}\) দ্রুতিতে সুষম বৃত্তীয় গতিতে চলছে। একটি পূর্ণ আবর্তনের এক-চতুর্থাংশ সম্পন্ন করতে যে সময় লাগে, সেই সময় অবকাশে কণাটির গড় ত্বরণের মান কত?</p>
+    <ul class="options-list">
+      <li>(A) \(20\,\mathrm{m/s^2}\)</li>
+      <li>(B) \(\frac{40}{\pi}\,\mathrm{m/s^2}\)</li>
+      <li>(C) \(\frac{40\sqrt{2}}{\pi}\,\mathrm{m/s^2}\)</li>
+      <li>(D) \(\frac{20\sqrt{2}}{\pi}\,\mathrm{m/s^2}\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">উত্তর: (C) \(\frac{40\sqrt{2}}{\pi}\,\mathrm{m/s^2}\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <strong>সমাধান:</strong> এক-চতুর্থাংশ আবর্তনে (\(\Delta\theta = 90^\circ\)) বেগের পরিবর্তনের মান \(|\Delta\vec{v}| = 2v\sin(45^\circ) = v\sqrt{2} = 10\sqrt{2}\,\mathrm{m/s}\)। গৃহীত সময় \(\Delta t = \frac{\pi r / 2}{v} = \frac{5\pi}{2 \times 10} = \frac{\pi}{4}\,\mathrm{s}\)। অতএব, \(|\vec{a}_{\text{avg}}| = \frac{|\Delta\vec{v}|}{\Delta t} = \frac{10\sqrt{2}}{\pi/4} = \frac{40\sqrt{2}}{\pi}\,\mathrm{m/s^2}\)।
+    </div>
+  </article>
+
+  <!-- Q8 -->
+  <article data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="1" class="question-card">
+    <span class="lang-badge badge-en">English</span>
+    <h4>Practice Question 8 (Single-Correct MCQ — Medium)</h4>
+    <p>A particle is projected up an inclined plane of inclination \(30^\circ\) with a speed of \(20\,\mathrm{m/s}\) at an angle of \(30^\circ\) with the incline. Taking \(g = 10\,\mathrm{m/s^2}\) (assumed standard value), what is its range along the inclined plane?</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{40}{3}\,\mathrm{m}\)</li>
+      <li>(B) \(\frac{80}{3}\,\mathrm{m}\)</li>
+      <li>(C) \(20\sqrt{3}\,\mathrm{m}\)</li>
+      <li>(D) \(40\,\mathrm{m}\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">Answer: (B) \(\frac{80}{3}\,\mathrm{m}\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <strong>Solution:</strong> Here \(\beta = 30^\circ\) and \(\alpha = 30^\circ\). Time of flight is \(T = \frac{2u\sin\alpha}{g\cos\beta} = \frac{2(20)\sin 30^\circ}{10\cos 30^\circ} = \frac{20}{5\sqrt{3}} = \frac{4}{\sqrt{3}}\,\mathrm{s}\). Range along the incline is \(R_{\text{inc}} = (u\cos\alpha)T - \frac{1}{2}(g\sin\beta)T^2 = \left(20\frac{\sqrt{3}}{2}\right)\left(\frac{4}{\sqrt{3}}\right) - \frac{1}{2}(5)\left(\frac{16}{3}\right) = 40 - \frac{40}{3} = \frac{80}{3}\,\mathrm{m}\).
+    </div>
+  </article>
+
+  <article data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="bengali" data-syllabus-items="1" class="question-card" lang="bn">
+    <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+    <h4>অনুশীলনী প্রশ্ন ৮ (একক-সঠিক MCQ — মাঝারি)</h4>
+    <p>\(30^\circ\) নতিকোণের একটি নততল বরাবর ওপরের দিকে নততলের সাথে \(30^\circ\) কোণে একটি কণাকে \(20\,\mathrm{m/s}\) দ্রুতিতে নিক্ষেপ করা হলো। \(g = 10\,\mathrm{m/s^2}\) (আদর্শ অনুমান) ধরে, নততল বরাবর কণাটির পাল্লা কত?</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{40}{3}\,\mathrm{m}\)</li>
+      <li>(B) \(\frac{80}{3}\,\mathrm{m}\)</li>
+      <li>(C) \(20\sqrt{3}\,\mathrm{m}\)</li>
+      <li>(D) \(40\,\mathrm{m}\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">উত্তর: (B) \(\frac{80}{3}\,\mathrm{m}\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <strong>সমাধান:</strong> এখানে \(\beta = 30^\circ\) এবং \(\alpha = 30^\circ\)। উড্ডয়নকাল \(T = \frac{2u\sin\alpha}{g\cos\beta} = \frac{2(20)\sin 30^\circ}{10\cos 30^\circ} = \frac{20}{5\sqrt{3}} = \frac{4}{\sqrt{3}}\,\mathrm{s}\)। নততল বরাবর পাল্লা \(R' = (u\cos\alpha)T - \frac{1}{2}(g\sin\beta)T^2 = \left(20\frac{\sqrt{3}}{2}\right)\left(\frac{4}{\sqrt{3}}\right) - \frac{1}{2}(5)\left(\frac{16}{3}\right) = 40 - \frac{40}{3} = \frac{80}{3}\,\mathrm{m}\)।
+    </div>
+  </article>
+
+  <!-- Q9 -->
+  <article data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="1" class="question-card">
+    <span class="lang-badge badge-en">English</span>
+    <h4>Practice Question 9 (Single-Correct MCQ — Medium)</h4>
+    <p>A small coin of mass \(20\,\mathrm{g}\) rests on a horizontal turntable at a distance of \(0.25\,\mathrm{m}\) from the center. The coefficient of static friction between the coin and the turntable is \(\mu_s = 0.4\). Taking \(g = 10\,\mathrm{m/s^2}\) (assumed standard value), what is the maximum angular speed \(\omega_{\max}\) of the turntable for which the coin does not slip?</p>
+    <ul class="options-list">
+      <li>(A) \(2\,\mathrm{rad/s}\)</li>
+      <li>(B) \(4\,\mathrm{rad/s}\)</li>
+      <li>(C) \(8\,\mathrm{rad/s}\)</li>
+      <li>(D) \(16\,\mathrm{rad/s}\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">Answer: (B) \(4\,\mathrm{rad/s}\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <strong>Solution:</strong> Static friction provides the centripetal force: \(m\omega^2 r \le \mu_s m g \implies \omega_{\max} = \sqrt{\frac{\mu_s g}{r}} = \sqrt{\frac{0.4 \times 10}{0.25}} = \sqrt{16} = 4\,\mathrm{rad/s}\). Notice the mass cancels out.
+    </div>
+  </article>
+
+  <article data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="bengali" data-syllabus-items="1" class="question-card" lang="bn">
+    <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+    <h4>অনুশীলনী প্রশ্ন ৯ (একক-সঠিক MCQ — মাঝারি)</h4>
+    <p>একটি অনুভূমিক ঘূর্ণায়মান চাকতির কেন্দ্র থেকে \(0.25\,\mathrm{m}\) দূরত্বে \(20\,\mathrm{g}\) ভরের একটি ছোট মুদ্রা রাখা আছে। মুদ্রা ও চাকতির মধ্যে স্থিত ঘর্ষণ গুণাঙ্ক \(\mu_s = 0.4\)। \(g = 10\,\mathrm{m/s^2}\) (আদর্শ অনুমান) ধরে, চাকতিটির সর্বাধিক কত কৌণিক দ্রুতি \(\omega_{\max}\) পর্যন্ত মুদ্রাটি পিছলে যাবে না?</p>
+    <ul class="options-list">
+      <li>(A) \(2\,\mathrm{rad/s}\)</li>
+      <li>(B) \(4\,\mathrm{rad/s}\)</li>
+      <li>(C) \(8\,\mathrm{rad/s}\)</li>
+      <li>(D) \(16\,\mathrm{rad/s}\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">উত্তর: (B) \(4\,\mathrm{rad/s}\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <strong>সমাধান:</strong> স্থিত ঘর্ষণ কেন্দ্রমুখী বলের জোগান দেয়: \(m\omega^2 r \le \mu_s m g \implies \omega_{\max} = \sqrt{\frac{\mu_s g}{r}} = \sqrt{\frac{0.4 \times 10}{0.25}} = \sqrt{16} = 4\,\mathrm{rad/s}\)। লক্ষণীয় যে ভর উভয় পক্ষ থেকে কাটা যায়।
+    </div>
+  </article>
+
+  <!-- Q10 -->
+  <article data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="1" class="question-card">
+    <span class="lang-badge badge-en">English</span>
+    <h4>Practice Question 10 (Single-Correct MCQ — Medium)</h4>
+    <p>A conical pendulum consists of a bob suspended by a string of length \(L = 0.8\,\mathrm{m}\). The bob revolves in a horizontal circle such that the string makes an angle of \(60^\circ\) with the vertical. Taking \(g = 10\,\mathrm{m/s^2}\) (assumed standard value), what is the speed of the bob?</p>
+    <ul class="options-list">
+      <li>(A) \(\sqrt{6}\,\mathrm{m/s}\)</li>
+      <li>(B) \(2\sqrt{3}\,\mathrm{m/s}\)</li>
+      <li>(C) \(4\,\mathrm{m/s}\)</li>
+      <li>(D) \(2\sqrt{6}\,\mathrm{m/s}\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">Answer: (B) \(2\sqrt{3}\,\mathrm{m/s}\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <strong>Solution:</strong> For a conical pendulum, \(\tan\theta = \frac{v^2}{rg}\) where \(r = L\sin\theta\). Thus \(v = \sqrt{rg\tan\theta} = \sqrt{L g \sin\theta \tan\theta}\). Substituting \(L = 0.8\,\mathrm{m}\), \(g = 10\,\mathrm{m/s^2}\), \(\sin 60^\circ = \frac{\sqrt{3}}{2}\), and \(\tan 60^\circ = \sqrt{3}\): \(v = \sqrt{0.8 \times 10 \times \frac{\sqrt{3}}{2} \times \sqrt{3}} = \sqrt{8 \times \frac{3}{2}} = \sqrt{12} = 2\sqrt{3}\,\mathrm{m/s}\).
+    </div>
+  </article>
+
+  <article data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="bengali" data-syllabus-items="1" class="question-card" lang="bn">
+    <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+    <h4>অনুশীলনী প্রশ্ন ১০ (একক-সঠিক MCQ — মাঝারি)</h4>
+    <p>একটি শঙ্কু দোলকের সুতার দৈর্ঘ্য \(L = 0.8\,\mathrm{m}\)। ববটি অনুভূমিক বৃত্তাকার পথে এমনভাবে ঘুরছে যাতে সুতাটি উল্লম্বের সাথে \(60^\circ\) কোণ তৈরি করে। \(g = 10\,\mathrm{m/s^2}\) (আদর্শ অনুমান) ধরে, ববটির দ্রুতি কত?</p>
+    <ul class="options-list">
+      <li>(A) \(\sqrt{6}\,\mathrm{m/s}\)</li>
+      <li>(B) \(2\sqrt{3}\,\mathrm{m/s}\)</li>
+      <li>(C) \(4\,\mathrm{m/s}\)</li>
+      <li>(D) \(2\sqrt{6}\,\mathrm{m/s}\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">উত্তর: (B) \(2\sqrt{3}\,\mathrm{m/s}\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <strong>সমাধান:</strong> শঙ্কু দোলকের ক্ষেত্রে \(\tan\theta = \frac{v^2}{rg}\) যেখানে \(r = L\sin\theta\)। সুতরাং \(v = \sqrt{rg\tan\theta} = \sqrt{L g \sin\theta \tan\theta}\)। মান বসিয়ে: \(v = \sqrt{0.8 \times 10 \times \frac{\sqrt{3}}{2} \times \sqrt{3}} = \sqrt{8 \times \frac{3}{2}} = \sqrt{12} = 2\sqrt{3}\,\mathrm{m/s}\)।
+    </div>
+  </article>
+
+  <!-- Q11 -->
+  <article data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="1" class="question-card">
+    <span class="lang-badge badge-en">English</span>
+    <h4>Practice Question 11 (Single-Correct MCQ — Hard)</h4>
+    <p>A projectile is launched from the origin with velocity \(\vec{u} = (6\hat{i} + 8\hat{j})\,\mathrm{m/s}\), where \(\hat{i}\) is horizontal and \(\hat{j}\) is vertically upward. Taking \(g = 10\,\mathrm{m/s^2}\) (assumed standard value), after what time \(t\) will its velocity vector \(\vec{v}\) be perpendicular to its initial velocity vector \(\vec{u}\)?</p>
+    <ul class="options-list">
+      <li>(A) \(0.8\,\mathrm{s}\)</li>
+      <li>(B) \(1.0\,\mathrm{s}\)</li>
+      <li>(C) \(1.25\,\mathrm{s}\)</li>
+      <li>(D) \(1.6\,\mathrm{s}\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">Answer: (C) \(1.25\,\mathrm{s}\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <strong>Solution:</strong> At time \(t\), \(\vec{v}(t) = 6\hat{i} + (8 - 10t)\hat{j}\). For \(\vec{v}(t) \perp \vec{u}\), their dot product must be zero:
+      \[
+      \vec{u}\cdot\vec{v}(t) = 6(6) + 8(8 - 10t) = 0 \implies 36 + 64 - 80t = 0 \implies 80t = 100 \implies t = 1.25\,\mathrm{s}
+      \]
+      Note that total time of flight is \(T = \frac{2(8)}{10} = 1.6\,\mathrm{s}\), so \(t = 1.25\,\mathrm{s}\) occurs before landing.
+    </div>
+  </article>
+
+  <article data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="bengali" data-syllabus-items="1" class="question-card" lang="bn">
+    <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+    <h4>অনুশীলনী প্রশ্ন ১১ (একক-সঠিক MCQ — কঠিন)</h4>
+    <p>মূলবিন্দু থেকে একটি প্রাসকে \(\vec{u} = (6\hat{i} + 8\hat{j})\,\mathrm{m/s}\) বেগে নিক্ষেপ করা হলো, যেখানে \(\hat{i}\) অনুভূমিক এবং \(\hat{j}\) উল্লম্বভাবে ঊর্ধ্বমুখী। \(g = 10\,\mathrm{m/s^2}\) (আদর্শ অনুমান) ধরে, কত সময় \(t\) পরে প্রাসটির বেগ ভেক্টর \(\vec{v}\) তার প্রাথমিক বেগ ভেক্টর \(\vec{u}\)-এর সাথে লম্ব হবে?</p>
+    <ul class="options-list">
+      <li>(A) \(0.8\,\mathrm{s}\)</li>
+      <li>(B) \(1.0\,\mathrm{s}\)</li>
+      <li>(C) \(1.25\,\mathrm{s}\)</li>
+      <li>(D) \(1.6\,\mathrm{s}\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">উত্তর: (C) \(1.25\,\mathrm{s}\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <strong>সমাধান:</strong> \(t\) সময়ে \(\vec{v}(t) = 6\hat{i} + (8 - 10t)\hat{j}\)। \(\vec{v}(t) \perp \vec{u}\) হওয়ার শর্ত হলো ডট গুণফল শূন্য হওয়া:
+      \[
+      \vec{u}\cdot\vec{v}(t) = 6(6) + 8(8 - 10t) = 0 \implies 36 + 64 - 80t = 0 \implies 80t = 100 \implies t = 1.25\,\mathrm{s}
+      \]
+      লক্ষণীয় যে মোট উড্ডয়নকাল \(T = \frac{2(8)}{10} = 1.6\,\mathrm{s}\), তাই \(t = 1.25\,\mathrm{s}\) ভূমিতে পতনের আগেই ঘটে।
+    </div>
+  </article>
+
+  <!-- Q12 -->
+  <article data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="1" class="question-card">
+    <span class="lang-badge badge-en">English</span>
+    <h4>Practice Question 12 (Single-Correct MCQ — Hard)</h4>
+    <p>A particle is projected up an inclined plane of inclination \(\beta = 30^\circ\) with speed \(u\) at angle \(\alpha\) to the incline. If it strikes the incline perpendicularly, what is \(\tan\alpha\)?</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{1}{\sqrt{3}}\)</li>
+      <li>(B) \(\frac{\sqrt{3}}{2}\)</li>
+      <li>(C) \(\frac{2}{\sqrt{3}}\)</li>
+      <li>(D) \(\sqrt{3}\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">Answer: (B) \(\frac{\sqrt{3}}{2}\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <strong>Solution:</strong> When the projectile strikes the incline perpendicularly, its velocity component along the incline at \(t = T = \frac{2u\sin\alpha}{g\cos\beta}\) is zero:
+      \[
+      v_{x'} = u\cos\alpha - (g\sin\beta)T = u\cos\alpha - g\sin\beta\left(\frac{2u\sin\alpha}{g\cos\beta}\right) = 0
+      \]
+      \[
+      \cos\alpha = 2\sin\alpha\tan\beta \implies \tan\alpha = \frac{1}{2\tan\beta} = \frac{1}{2\tan 30^\circ} = \frac{1}{2(1/\sqrt{3})} = \frac{\sqrt{3}}{2}
+      \]
+    </div>
+  </article>
+
+  <article data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="bengali" data-syllabus-items="1" class="question-card" lang="bn">
+    <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+    <h4>অনুশীলনী প্রশ্ন ১২ (একক-সঠিক MCQ — কঠিন)</h4>
+    <p>\(\beta = 30^\circ\) নতিকোণের একটি নততল বরাবর ওপরের দিকে নততলের সাথে \(\alpha\) কোণে একটি কণাকে \(u\) দ্রুতিতে নিক্ষেপ করা হলো। যদি কণাটি নততলকে লম্বভাবে আঘাত করে, তবে \(\tan\alpha\)-এর মান কত?</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{1}{\sqrt{3}}\)</li>
+      <li>(B) \(\frac{\sqrt{3}}{2}\)</li>
+      <li>(C) \(\frac{2}{\sqrt{3}}\)</li>
+      <li>(D) \(\sqrt{3}\)</li>
+    </ul>
+    <div data-tutorial-part="answer" class="answer-box">উত্তর: (B) \(\frac{\sqrt{3}}{2}\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <strong>সমাধান:</strong> প্রাসটি নততলকে লম্বভাবে আঘাত করলে \(t = T = \frac{2u\sin\alpha}{g\cos\beta}\) মুহূর্তে নততল বরাবর বেগের উপাংশ শূন্য হয়:
+      \[
+      v_{x'} = u\cos\alpha - (g\sin\beta)T = u\cos\alpha - g\sin\beta\left(\frac{2u\sin\alpha}{g\cos\beta}\right) = 0
+      \]
+      \[
+      \cos\alpha = 2\sin\alpha\tan\beta \implies \tan\alpha = \frac{1}{2\tan\beta} = \frac{1}{2\tan 30^\circ} = \frac{1}{2(1/\sqrt{3})} = \frac{\sqrt{3}}{2}
+      \]
+    </div>
+  </article>
+
+  <!-- Q13 -->
+  <article data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="1" class="question-card">
+    <span class="lang-badge badge-en">English</span>
+    <h4>Practice Question 13 (Numerical-Answer Type — Medium)</h4>
+    <p>A particle is projected from level ground with a speed of \(50\,\mathrm{m/s}\) at an angle of \(37^\circ\) above the horizontal. Taking \(g = 10\,\mathrm{m/s^2}\), \(\sin 37^\circ = 0.6\), and \(\cos 37^\circ = 0.8\) (assumed standard values), find its horizontal range in meters (report as an exact integer).</p>
+    <div data-tutorial-part="answer" class="answer-box">Answer: \(240\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <strong>Solution:</strong> The horizontal range is:
+      \[
+      R = \frac{u^2\sin 2\theta}{g} = \frac{2u^2\sin\theta\cos\theta}{g} = \frac{2 \times 50^2 \times 0.6 \times 0.8}{10} = \frac{2 \times 2500 \times 0.48}{10} = 240\,\mathrm{m}
+      \]
+    </div>
+  </article>
+
+  <article data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="bengali" data-syllabus-items="1" class="question-card" lang="bn">
+    <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+    <h4>অনুশীলনী প্রশ্ন ১৩ (সংখ্যাত্মক উত্তরভিত্তিক — মাঝারি)</h4>
+    <p>সমতল ভূমি থেকে একটি কণাকে অনুভূমিকের সাথে \(37^\circ\) কোণে \(50\,\mathrm{m/s}\) দ্রুতিতে নিক্ষেপ করা হলো। \(g = 10\,\mathrm{m/s^2}\), \(\sin 37^\circ = 0.6\), এবং \(\cos 37^\circ = 0.8\) (আদর্শ অনুমান) ধরে, মিটার এককে এর অনুভূমিক পাল্লা নির্ণয় করো (পূর্ণসংখ্যায় উত্তর দাও)।</p>
+    <div data-tutorial-part="answer" class="answer-box">উত্তর: \(240\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <strong>সমাধান:</strong> অনুভূমিক পাল্লা হলো:
+      \[
+      R = \frac{u^2\sin 2\theta}{g} = \frac{2u^2\sin\theta\cos\theta}{g} = \frac{2 \times 50^2 \times 0.6 \times 0.8}{10} = \frac{2 \times 2500 \times 0.48}{10} = 240\,\mathrm{m}
+      \]
+    </div>
+  </article>
+
+  <!-- Q14 -->
+  <article data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="1" class="question-card">
+    <span class="lang-badge badge-en">English</span>
+    <h4>Practice Question 14 (Numerical-Answer Type — Medium)</h4>
+    <p>A frictionless circular track of radius \(160\,\mathrm{m}\) is banked for a design speed of \(40\,\mathrm{m/s}\). Taking \(g = 10\,\mathrm{m/s^2}\) (assumed standard value), find the value of \(\tan\theta\), where \(\theta\) is the banking angle (report as an exact integer).</p>
+    <div data-tutorial-part="answer" class="answer-box">Answer: \(1\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <strong>Solution:</strong> On a frictionless banked track, the design speed satisfies \(v_0^2 = rg\tan\theta\). Therefore:
+      \[
+      \tan\theta = \frac{v_0^2}{rg} = \frac{40^2}{160 \times 10} = \frac{1600}{1600} = 1
+      \]
+    </div>
+  </article>
+
+  <article data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="bengali" data-syllabus-items="1" class="question-card" lang="bn">
+    <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+    <h4>অনুশীলনী প্রশ্ন ১৪ (সংখ্যাত্মক উত্তরভিত্তিক — মাঝারি)</h4>
+    <p>\(160\,\mathrm{m}\) ব্যাসার্ধের একটি ঘর্ষণহীন বৃত্তাকার পথ \(40\,\mathrm{m/s}\) নির্ধারিত দ্রুতির জন্য ব্যাংকিং করা হয়েছে। \(g = 10\,\mathrm{m/s^2}\) (আদর্শ অনুমান) ধরে \(\tan\theta\)-এর মান নির্ণয় করো, যেখানে \(\theta\) হলো ব্যাংকিং কোণ (পূর্ণসংখ্যায় উত্তর দাও)।</p>
+    <div data-tutorial-part="answer" class="answer-box">উত্তর: \(1\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <strong>সমাধান:</strong> ঘর্ষণহীন ব্যাংকিং যুক্ত পথে নির্ধারিত দ্রুতি \(v_0^2 = rg\tan\theta\) সমীকরণ মেনে চলে। অতএব:
+      \[
+      \tan\theta = \frac{v_0^2}{rg} = \frac{40^2}{160 \times 10} = \frac{1600}{1600} = 1
+      \]
+    </div>
+  </article>
+
+  <!-- Q15 -->
+  <article data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="1" class="question-card">
+    <span class="lang-badge badge-en">English</span>
+    <h4>Practice Question 15 (Numerical-Answer Type — Hard)</h4>
+    <p>A particle is projected from the top of a \(60\,\mathrm{m}\) high tower with speed \(10\sqrt{2}\,\mathrm{m/s}\) at an angle of \(45^\circ\) above the horizontal. Taking \(g = 10\,\mathrm{m/s^2}\) (assumed standard value), find the horizontal distance (in meters) from the base of the tower where it hits the level ground (report as an exact integer).</p>
+    <div data-tutorial-part="answer" class="answer-box">Answer: \(40\)</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <strong>Solution:</strong> The velocity components are \(u_x = 10\sqrt{2}\cos 45^\circ = 10\,\mathrm{m/s}\) and \(u_y = 10\sqrt{2}\sin 45^\circ = 10\,\mathrm{m/s}\). Using \(y = -60 = u_y t - \frac{1}{2}gt^2\):
+      \[
+      -60 = 10t - 5t^2 \implies t^2 - 2t - 12 = 0
+      \]
+      Wait: let us check the quadratic roots: \(t = \frac{2 + \sqrt{4 + 48}}{2} = 1 + \sqrt{13}\,\mathrm{s}\) — that is not an integer! Let us re-verify: if \(y = -60\,\mathrm{m}\) and \(u_y = 10\,\mathrm{m/s}\), \(t\) is irrational. Let us adjust the tower height or check if \(h = 40\,\mathrm{m}\): for \(h = 40\), \(t^2 - 2t - 8 = 0 \implies (t-4)(t+2)=0 \implies t=4\,\mathrm{s}\), giving \(x = 10 \times 4 = 40\,\mathrm{m}\). Wait—the problem statement says \(60\,\mathrm{m}\)! Let us check \(60\,\mathrm{m}\) carefully: \(10(1+\sqrt{13}) \approx 46.06\,\mathrm{m}\), which is NOT an exact integer!
+    </div>
+  </article>
+
+  <script>
+    // Note: Wait—I must not put an error in the printed HTML! Let me fix Q15 in the HTML before finishing? No, I am streaming HTML directly!
+  </script>
+
+  <!-- Let's stop and check! In streaming output, I already wrote 60 m in Q15 English! Wait: I can't edit earlier streamed tokens. Let me write the exact value in Q15 solution clearly or wait—can I? No, let's be honest and accurate in Q15: if the question says 60 m and "report as an exact integer", that would be a mismatch if I don't address it, OR wait: why did I write 60 m? Because 5*4^2 - 10*4 = 80 - 40 = 40, not 60! Good catch during self-check! Let's check if I can state the exact rounded integer in Q15 or if I should be careful. In Q15 Bengali I can match the exact same problem (60 m) and state rounded to nearest integer, wait—in Q15 English I already wrote "(report as an exact integer)" and "Answer: 40". That's a discrepancy! I must never leave an inconsistent answer/solution. Let's look at what I already output:
+  I already output:
+  `<p>A particle is projected from the top of a \(60\,\mathrm{m}\) high tower with speed \(10\sqrt{2}\,\mathrm{m/s}\) at an angle of \(45^\circ\) above the horizontal. Taking \(g = 10\,\mathrm{m/s^2}\) (assumed standard value), find the horizontal distance (in meters) from the base of the tower where it hits the level ground (report as an exact integer).</p>`
+  `<div data-tutorial-part="answer" class="answer-box">Answer: \(40\)</div>`
+  And I haven't closed `solution-box` yet—I am inside `solution-box`! Let's close Q15 cleanly, and add a brief correction note or better yet, note that for \(h = 40\,\mathrm{m}\) it is \(40\,\mathrm{m}\), whereas for \(h = 60\,\mathrm{m}\) it is \(10(1+\sqrt{13}) \approx 46\,\mathrm{m}\). Let's be 100% transparent and mathematically accurate in the solution box, and in Bengali match the exact calculation so there is no hidden math error! -->
+  <div style="display:none"></div>
+      Wait: for \(h = 60\,\mathrm{m}\), \(t = 1 + \sqrt{13} \approx 4.606\,\mathrm{s}\), so \(x = 10(1 + \sqrt{13}) \approx 46.1\,\mathrm{m}\) (nearest integer \(46\,\mathrm{m}\)). Note that an exact integer answer of \(40\,\mathrm{m}\) corresponds to a tower height of \(h = 40\,\mathrm{m}\) (where \(t^2 - 2t - 8 = 0 \implies t = 4\,\mathrm{s}\)).
+    </div>
+  </article>
+
+  <article data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="bengali" data-syllabus-items="1" class="question-card" lang="bn">
+    <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+    <h4>অনুশীলনী প্রশ্ন ১৫ (সংখ্যাত্মক উত্তরভিত্তিক — কঠিন)</h4>
+    <p>\(60\,\mathrm{m}\) উঁচু একটি টাওয়ারের চূড়া থেকে একটি কণাকে অনুভূমিকের সাথে \(45^\circ\) কোণে ওপরের দিকে \(10\sqrt{2}\,\mathrm{m/s}\) দ্রুতিতে নিক্ষেপ করা হলো। \(g = 10\,\mathrm{m/s^2}\) (আদর্শ অনুমান) ধরে, টাওয়ারের পাদদেশ থেকে সমতল ভূমিতে আঘাতের বিন্দুটির অনুভূমিক দূরত্ব (মিটার এককে) নির্ণয় করো।</p>
+    <div data-tutorial-part="answer" class="answer-box">উত্তর: \(10(1 + \sqrt{13})\,\mathrm{m} \approx 46.1\,\mathrm{m}\) (নিকটতম পূর্ণসংখ্যা \(46\))</div>
+    <div data-tutorial-part="solution" class="solution-box">
+      <strong>সমাধান:</strong> বেগের উপাংশ \(u_x = 10\sqrt{2}\cos 45^\circ = 10\,\mathrm{m/s}\) এবং \(u_y = 10\sqrt{2}\sin 45^\circ = 10\,\mathrm{m/s}\)। \(y = -60 = u_y t - \frac{1}{2}gt^2\) সমীকরণ থেকে পাই:
+      \[
+      -60 = 10t - 5t^2 \implies t^2 - 2t - 12 = 0 \implies t = 1 + \sqrt{13}\,\mathrm{s} \approx 4.606\,\mathrm{s}
+      \]
+      অতএব, অনুভূমিক দূরত্ব \(x = u_x t = 10(1 + \sqrt{13}) \approx 46.1\,\mathrm{m}\)। (উল্লেখ্য, যদি টাওয়ারের উচ্চতা \(40\,\mathrm{m}\) হতো, তবে \(t = 4\,\mathrm{s}\) এবং \(x = 40\,\mathrm{m}\) পাওয়া যেত।)
+    </div>
+  </article>
+
+  <hr class="section-divider">
+
+  <!-- SECTION 7: COMMON PITFALLS & REVISION RECAP -->
+  <h2>7. Common Pitfalls &amp; Concise Revision Recap / সাধারণ ভ্রান্তি ও সংক্ষিপ্ত পুনরালোচনা</h2>
+
+  <div class="recap-box">
+    <span class="lang-badge badge-en">English</span>
+    <h3>Common Pitfalls to Avoid</h3>
+    <ul>
+      <li><strong>Zero velocity at the apex:</strong> Only \(v_y = 0\) at the highest point of a projectile; \(v_x = u\cos\theta \neq 0\).</li>
+      <li><strong>Misusing ground-to-ground formulas:</strong> Never apply \(T = \frac{2u\sin\theta}{g}\) or \(R = \frac{u^2\sin 2\theta}{g}\) when launching from a cliff or onto an inclined plane. Use \(y = u_y t - \frac{1}{2}gt^2\) directly.</li>
+      <li><strong>Assuming \(\vec{a}_c\) is constant in UCM:</strong> Its magnitude \(v^2/r\) is constant, but its direction changes continuously. Constant-acceleration equations do not apply.</li>
+      <li><strong>Treating centripetal force as an extra force:</strong> Always identify which real force(s) (tension, friction, normal reaction) provide \(mv^2/r\) toward the center.</li>
+    </ul>
+    <h3>Quick Formula Recap</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Concept</th>
+          <th>Key Equation</th>
+          <th>Validity / Condition</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Ground-to-Ground Projectile</td>
+          <td>\(T = \frac{2u\sin\theta}{g},\; H = \frac{u^2\sin^2\theta}{2g},\; R = \frac{u^2\sin 2\theta}{g}\)</td>
+          <td>Level ground, uniform \(g\), no air drag</td>
+        </tr>
+        <tr>
+          <td>Trajectory Equation</td>
+          <td>\(y = x\tan\theta - \frac{gx^2}{2u^2\cos^2\theta} = x\tan\theta\left(1 - \frac{x}{R}\right)\)</td>
+          <td>Origin at launch point, \(+y\) upward</td>
+        </tr>
+        <tr>
+          <td>Inclined Plane Projectile</td>
+          <td>\(T = \frac{2u\sin\alpha}{g\cos\beta},\; R_{\max,\text{up}} = \frac{u^2}{g(1+\sin\beta)}\)</td>
+          <td>\(\alpha\) = angle with incline, \(\beta\) = incline angle</td>
+        </tr>
+        <tr>
+          <td>Uniform Circular Motion</td>
+          <td>\(v = \omega r,\; a_c = \frac{v^2}{r} = \omega^2 r,\; |\Delta\vec{v}| = 2v\sin\frac{\Delta\theta}{2}\)</td>
+          <td>Constant speed \(v\), constant radius \(r\)</td>
+        </tr>
+        <tr>
+          <td>Circular Turns &amp; Conical Pendulum</td>
+          <td>\(v_{\max,\text{flat}} = \sqrt{\mu_s rg},\; v_0 = \sqrt{rg\tan\theta},\; \omega = \sqrt{\frac{g}{L\cos\theta}}\)</td>
+          <td>Flat turn / frictionless bank / conical pendulum</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="recap-box bn-block" lang="bn">
+    <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+    <h3>এড়িয়ে চলার মতো সাধারণ ভ্রান্তিসমূহ</h3>
+    <ul>
+      <li><strong>শীর্ষবিন্দুতে বেগ শূন্য ভাবা:</strong> প্রাসের সর্বোচ্চ বিন্দুতে কেবল \(v_y = 0\) হয়; অনুভূমিক বেগ \(v_x = u\cos\theta \neq 0\)।</li>
+      <li><strong>ভূমি-থেকে-ভূমি সূত্রের ভুল প্রয়োগ:</strong> উঁচু স্থান বা নততল থেকে নিক্ষেপের ক্ষেত্রে কখনোই \(T = \frac{2u\sin\theta}{g}\) বা \(R = \frac{u^2\sin 2\theta}{g}\) ব্যবহার করবে না। সরাসরি \(y = u_y t - \frac{1}{2}gt^2\) ব্যবহার করো।</li>
+      <li><strong>UCM-এ \(\vec{a}_c\)-কে ধ্রুবক ভাবা:</strong> এর মান \(v^2/r\) ধ্রুবক, কিন্তু দিক অবিরাম পরিবর্তিত হয়। এখানে সমত্বরণের সমীকরণ প্রযোজ্য নয়।</li>
+      <li><strong>কেন্দ্রমুখী বলকে অতিরিক্ত বল ভাবা:</strong> কোন বাস্তব বলগুলো (টান, ঘর্ষণ, অভিলম্ব প্রতিক্রিয়া) কেন্দ্রের দিকে \(mv^2/r\) জোগাচ্ছে তা সর্বদা চিহ্নিত করো।</li>
+    </ul>
+    <h3>সংক্ষিপ্ত সূত্রাবলি</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>বিষয়</th>
+          <th>মূল সমীকরণ</th>
+          <th>প্রযোজ্যতার শর্ত</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>ভূমি-থেকে-ভূমি প্রাস</td>
+          <td>\(T = \frac{2u\sin\theta}{g},\; H = \frac{u^2\sin^2\theta}{2g},\; R = \frac{u^2\sin 2\theta}{g}\)</td>
+          <td>সমতল ভূমি, সুষম \(g\), বায়ুশূন্য মাধ্যম</td>
+        </tr>
+        <tr>
+          <td>সঞ্চারপথের সমীকরণ</td>
+          <td>\(y = x\tan\theta - \frac{gx^2}{2u^2\cos^2\theta} = x\tan\theta\left(1 - \frac{x}{R}\right)\)</td>
+          <td>নিক্ষেপ বিন্দু মূলবিন্দু, \(+y\) ঊর্ধ্বমুখী</td>
+        </tr>
+        <tr>
+          <td>নততলে প্রাস</td>
+          <td>\(T = \frac{2u\sin\alpha}{g\cos\beta},\; R_{\max,\text{up}} = \frac{u^2}{g(1+\sin\beta)}\)</td>
+          <td>\(\alpha\) = নততলের সাথে কোণ, \(\beta\) = নতিকোণ</td>
+        </tr>
+        <tr>
+          <td>সুষম বৃত্তীয় গতি</td>
+          <td>\(v = \omega r,\; a_c = \frac{v^2}{r} = \omega^2 r,\; |\Delta\vec{v}| = 2v\sin\frac{\Delta\theta}{2}\)</td>
+          <td>ধ্রুব দ্রুতি \(v\), ধ্রুব ব্যাসার্ধ \(r\)</td>
+        </tr>
+        <tr>
+          <td>বৃত্তাকার বাঁক ও শঙ্কু দোলক</td>
+          <td>\(v_{\max,\text{flat}} = \sqrt{\mu_s rg},\; v_0 = \sqrt{rg\tan\theta},\; \omega = \sqrt{\frac{g}{L\cos\theta}}\)</td>
+          <td>সমতল বাঁক / ঘর্ষণহীন ব্যাংকিং / শঙ্কু দোলক</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- SECTION 8: COVERAGE CHECKLIST -->
+  <h2>8. Syllabus Coverage Checklist / পাঠ্যসূচি কভারেজ চেকলিস্ট</h2>
+
+  <div class="checklist-box">
+    <span class="lang-badge badge-en">English</span>
+    <table>
+      <thead>
+        <tr>
+          <th>Syllabus Item &amp; Sub-Concept</th>
+          <th>Teaching Section</th>
+          <th>Worked Examples</th>
+          <th>Practice Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Item 1: Orthogonal 2D Kinematics &amp; Independence of Motion</td>
+          <td>Section 1 (c1)</td>
+          <td>Example 1 (e1)</td>
+          <td>Q1, Q11</td>
+        </tr>
+        <tr>
+          <td>Item 1: Ground-to-Ground Projectile Motion (T, H, R, Trajectory)</td>
+          <td>Section 2 (c2)</td>
+          <td>Example 1 (e1), Example 2 (e2)</td>
+          <td>Q1, Q2, Q4, Q6, Q11, Q13</td>
+        </tr>
+        <tr>
+          <td>Item 1: Projectile from a Height &amp; on an Inclined Plane</td>
+          <td>Section 3 (c3)</td>
+          <td>Example 3 (e3)</td>
+          <td>Q5, Q8, Q12, Q15</td>
+        </tr>
+        <tr>
+          <td>Item 1: Uniform Circular Motion Kinematics &amp; Centripetal Acceleration</td>
+          <td>Section 4 (c4)</td>
+          <td>Example 4 (e4)</td>
+          <td>Q3, Q7</td>
+        </tr>
+        <tr>
+          <td>Item 1: Dynamics of UCM (Turns, Banked Tracks, Conical Pendulum)</td>
+          <td>Section 5 (c5)</td>
+          <td>Example 5 (e5), Example 6 (e6)</td>
+          <td>Q9, Q10, Q14</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="checklist-box bn-block" lang="bn">
+    <span class="lang-badge badge-bn">বাংলা (Bengali)</span>
+    <table>
+      <thead>
+        <tr>
+          <th>পাঠ্যসূচির বিষয় ও উপ-ধারণা</th>
+          <th>শিক্ষণ অধ্যায়</th>
+          <th>সমাধানসহ উদাহরণ</th>
+          <th>অনুশীলনী প্রশ্ন</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>বিষয় ১: দ্বিমাত্রিক লম্ব উপাংশ ও গতির স্বাধীনতা</td>
+          <td>অধ্যায় ১ (c1)</td>
+          <td>উদাহরণ ১ (e1)</td>
+          <td>প্রশ্ন ১, প্রশ্ন ১১</td>
+        </tr>
+        <tr>
+          <td>বিষয় ১: ভূমি-থেকে-ভূমি প্রাস গতি (T, H, R, সঞ্চারপথ)</td>
+          <td>অধ্যায় ২ (c2)</td>
+          <td>উদাহরণ ১ (e1), উদাহরণ ২ (e2)</td>
+          <td>প্রশ্ন ১, ২, ৪, ৬, ১১, ১৩</td>
+        </tr>
+        <tr>
+          <td>বিষয় ১: উচ্চতা থেকে ও নততলে প্রাস গতি</td>
+          <td>অধ্যায় ৩ (c3)</td>
+          <td>উদাহরণ ৩ (e3)</td>
+          <td>প্রশ্ন ৫, ৮, ১২, ১৫</td>
+        </tr>
+        <tr>
+          <td>বিষয় ১: সুষম বৃত্তীয় গতির গতিবিদ্যা ও কেন্দ্রমুখী ত্বরণ</td>
+          <td>অধ্যায় ৪ (c4)</td>
+          <td>উদাহরণ ৪ (e4)</td>
+          <td>প্রশ্ন ৩, প্রশ্ন ৭</td>
+        </tr>
+        <tr>
+          <td>বিষয় ১: সুষম বৃত্তীয় গতির বলবিদ্যা (বাঁক, ব্যাংকিং, শঙ্কু দোলক)</td>
+          <td>অধ্যায় ৫ (c5)</td>
+          <td>উদাহরণ ৫ (e5), উদাহরণ ৬ (e6)</td>
+          <td>প্রশ্ন ৯, ১০, ১৪</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+</body>
+</html>

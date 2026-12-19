@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System of Particles and Rotational Motion — JEE Main Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'svg']
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      line-height: 1.6;
+      color: #1E293B;
+      background-color: #F8FAFC;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 20px 48px 20px;
+      background-color: #FFFFFF;
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+
+    .exam-badge {
+      display: inline-block;
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      line-height: 1.25;
+      color: #0F172A;
+      margin: 4px 0 10px 0;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      color: #1E3A8A;
+      border-bottom: 2px solid #E2E8F0;
+      padding-bottom: 6px;
+      margin: 32px 0 16px 0;
+    }
+
+    h3 {
+      font-size: 1.18rem;
+      line-height: 1.35;
+      color: #0F172A;
+      margin: 0 0 10px 0;
+    }
+
+    h4 {
+      font-size: 1.02rem;
+      color: #334155;
+      margin: 14px 0 6px 0;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+      overflow-wrap: break-word;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .overview-box {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #0D9488;
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin-bottom: 24px;
+    }
+
+    .concept-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-top: 3px solid #2563EB;
+      border-radius: 6px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+    }
+
+    .formula-box {
+      background-color: #F1F5F9;
+      border-left: 4px solid #2563EB;
+      padding: 10px 14px;
+      margin: 12px 0;
+      border-radius: 0 4px 4px 0;
+      max-width: 100%;
+    }
+
+    .pitfall-box {
+      background-color: #FEF2F2;
+      border: 1px solid #FECACA;
+      border-left: 4px solid #DC2626;
+      padding: 10px 14px;
+      margin: 12px 0;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .example-card {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #0D9488;
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+    }
+
+    .example-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #0F766E;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .question-card {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+    }
+
+    .q-meta {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 6px;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 6px;
+      margin: 10px 0 12px 0;
+    }
+
+    .options-list li {
+      margin-bottom: 5px;
+    }
+
+    .answer-box {
+      background-color: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      padding: 8px 12px;
+      border-radius: 4px;
+      margin: 10px 0 8px 0;
+      font-weight: 600;
+      color: #065F46;
+    }
+
+    .solution-box {
+      background-color: #F8FAFC;
+      border-top: 1px dashed #CBD5E1;
+      padding: 10px 12px;
+      margin-top: 6px;
+      font-size: 0.96rem;
+    }
+
+    .diagram-wrap {
+      margin: 16px auto;
+      padding: 12px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .diagram-wrap svg {
+      max-width: 560px;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      font-size: 0.88rem;
+      color: #475569;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+
+    th {
+      background-color: #F1F5F9;
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    .recap-box {
+      background-color: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin: 20px 0;
+    }
+
+    mjx-container {
+      max-width: 100%;
+      white-space: normal;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm 14mm;
+    }
+
+    @media print {
+      html {
+        background-color: #FFFFFF;
+        font-size: 11pt;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .concept-card, .example-card, .question-card, .diagram-wrap, .overview-box, .recap-box {
+        break-inside: avoid;
+      }
+      h2 {
+        break-after: avoid;
+      }
+      table {
+        break-inside: auto;
+      }
+      tr {
+        break-inside: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="container">
+    <header class="doc-header">
+      <div class="exam-badge">JEE Main Physics</div>
+      <h1>System of Particles and Rotational Motion</h1>
+      <p>A complete, self-contained tutorial covering centre of mass, rotational kinematics, torque, angular momentum, moment of inertia, axes theorems, rigid body equilibrium, and rotational dynamics.</p>
+    </header>
+
+    <section class="overview-box">
+      <h3>Learning Objectives &amp; Chapter Scope</h3>
+      <p>In particle mechanics, an object is idealized as a point mass. Real objects, however, have finite size and internal structure: they can translate, rotate, or do both simultaneously. This chapter bridges point-particle mechanics and extended rigid-body mechanics.</p>
+      <ul>
+        <li>Determine the centre of mass of two-particle, discrete, continuous, and composite rigid bodies, and analyze its motion under external forces.</li>
+        <li>Describe rotational kinematics and relate linear and angular variables for particles in a rigid body.</li>
+        <li>Compute torque and angular momentum, and apply conservation of angular momentum to collisions and variable-inertia systems.</li>
+        <li>Calculate moments of inertia and radii of gyration for standard geometries using integration and the parallel and perpendicular axes theorems.</li>
+        <li>Analyze static equilibrium and dynamic rotation of rigid bodies, connecting linear and rotational equations of motion.</li>
+      </ul>
+    </section>
+
+    <h2>1. Centre of Mass of Particle Systems and Rigid Bodies</h2>
+
+    <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+      <h3>1.1 Centre of Mass of a Two-Particle and Discrete System</h3>
+      <p>The <strong>centre of mass</strong> (denoted by \(C\)) of a system of particles is the unique point that moves as though the entire mass of the system were concentrated there and all external forces were applied directly to it. It is the mass-weighted average position of all particles in the system.</p>
+
+      <h4>Two-Particle System</h4>
+      <p>Consider two particles of masses \(m_1\) and \(m_2\) located at position vectors \(\vec{r}_1\) and \(\vec{r}_2\) relative to an origin \(O\). The position vector \(\vec{r}_C\) of their centre of mass \(C\) is:</p>
+      <div class="formula-box">
+        \[\vec{r}_C = \frac{m_1 \vec{r}_1 + m_2 \vec{r}_2}{m_1 + m_2}\]
+      </div>
+      <p>If the two particles lie on the \(x\)-axis at coordinates \(x_1\) and \(x_2\), then \(x_C = \frac{m_1 x_1 + m_2 x_2}{m_1 + m_2}\). Placing the origin at \(C\) itself gives \(0 = m_1 x_1 + m_2 x_2\). Letting \(d_1\) and \(d_2\) be the distances of \(m_1\) and \(m_2\) from \(C\), we obtain the inverse-mass ratio rule:</p>
+      <div class="formula-box">
+        \[m_1 d_1 = m_2 d_2 \quad \implies \quad d_1 = \frac{m_2}{m_1 + m_2} d, \qquad d_2 = \frac{m_1}{m_1 + m_2} d\]
+      </div>
+      <p>where \(d = d_1 + d_2\) is the separation between the two particles. Thus, \(C\) always lies on the line joining the two particles and is closer to the heavier mass.</p>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 520 150" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <line x1="40" y1="90" x2="480" y2="90" stroke="#94A3B8" stroke-width="2" />
+          <line x1="60" y1="82" x2="60" y2="98" stroke="#1E293B" stroke-width="2" />
+          <text x="54" y="116" font-family="sans-serif" font-size="14" fill="#1E293B">O</text>
+
+          <circle cx="150" cy="90" r="10" fill="#2563EB" />
+          <text x="140" y="68" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">m₁</text>
+
+          <circle cx="400" cy="90" r="16" fill="#0D9488" />
+          <text x="390" y="62" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">m₂</text>
+
+          <circle cx="304" cy="90" r="5" fill="#DC2626" />
+          <line x1="304" y1="74" x2="304" y2="106" stroke="#DC2626" stroke-width="2" stroke-dasharray="3,3" />
+          <text x="298" y="64" font-family="sans-serif" font-size="14" font-weight="bold" fill="#DC2626">C</text>
+
+          <line x1="150" y1="125" x2="302" y2="125" stroke="#1E293B" stroke-width="1.5" />
+          <line x1="150" y1="119" x2="150" y2="131" stroke="#1E293B" stroke-width="1.5" />
+          <line x1="304" y1="119" x2="304" y2="131" stroke="#1E293B" stroke-width="1.5" />
+          <text x="220" y="142" font-family="sans-serif" font-size="13" fill="#1E293B">d₁</text>
+
+          <line x1="306" y1="125" x2="400" y2="125" stroke="#1E293B" stroke-width="1.5" />
+          <line x1="400" y1="119" x2="400" y2="131" stroke="#1E293B" stroke-width="1.5" />
+          <text x="348" y="142" font-family="sans-serif" font-size="13" fill="#1E293B">d₂</text>
+
+          <text x="200" y="30" font-family="sans-serif" font-size="13" fill="#475569">m₁ d₁ = m₂ d₂  (C is closer to heavier m₂)</text>
+        </svg>
+        <div class="diagram-caption">Centre of mass \(C\) of a two-particle system dividing the separation \(d\) in the inverse ratio of masses.</div>
+      </div>
+
+      <h4>General \(n\)-Particle System and Motion of \(C\)</h4>
+      <p>For \(n\) particles with total mass \(M = \sum_{i=1}^n m_i\), the position, velocity, and acceleration of \(C\) are:</p>
+      <div class="formula-box">
+        \[\vec{r}_C = \frac{1}{M} \sum_{i=1}^n m_i \vec{r}_i, \qquad \vec{v}_C = \frac{1}{M} \sum_{i=1}^n m_i \vec{v}_i, \qquad \vec{a}_C = \frac{1}{M} \sum_{i=1}^n m_i \vec{a}_i\]
+      </div>
+      <p>Since total linear momentum \(\vec{P} = \sum m_i \vec{v}_i = M \vec{v}_C\), differentiating with respect to time gives Newton's second law for the system. All internal forces occur in equal and opposite action–reaction pairs and cancel out, leaving only the net external force \(\vec{F}_e\):</p>
+      <div class="formula-box">
+        \[\vec{F}_e = M \vec{a}_C = \frac{d\vec{P}}{dt}\]
+      </div>
+      <p><strong>Conservation of Linear Momentum:</strong> If \(\vec{F}_e = \vec{0}\), then \(\vec{a}_C = \vec{0}\), meaning \(\vec{v}_C\) is constant. In particular, if the system is initially at rest (\(\vec{v}_C = \vec{0}\)) and no net external force acts along a given direction, then \(\Delta x_C = 0\), so \(\sum m_i \Delta x_i = 0\) regardless of internal explosions, springs, or people walking on planks.</p>
+    </section>
+
+    <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="1">
+      <h3>1.2 Centre of Mass of a Continuous Rigid Body and Composite Objects</h3>
+      <p>A rigid body consists of a continuous distribution of mass. Replacing discrete summation with integration over mass elements \(dm\) gives:</p>
+      <div class="formula-box">
+        \[\vec{r}_C = \frac{1}{M} \int \vec{r}\,dm, \qquad x_C = \frac{1}{M} \int x\,dm, \qquad y_C = \frac{1}{M} \int y\,dm, \qquad z_C = \frac{1}{M} \int z\,dm\]
+      </div>
+      <p>For uniform bodies, \(dm = \lambda\,d\ell\) (1D wire/rod), \(dm = \sigma\,dA\) (2D lamina), or \(dm = \rho\,dV\) (3D solid). By symmetry, if a uniform body has a plane, line, or point of symmetry, its centre of mass must lie on that symmetry element.</p>
+
+      <h4>Standard Centres of Mass of Uniform Geometries</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>Uniform Body</th>
+            <th>Location of Centre of Mass \(C\)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Thin straight rod of length \(L\)</td>
+            <td>At the midpoint, \(L/2\) from either end</td>
+          </tr>
+          <tr>
+            <td>Semicircular wire (ring) of radius \(R\)</td>
+            <td>On the symmetry axis at \(2R/\pi\) from the centre</td>
+          </tr>
+          <tr>
+            <td>Semicircular thin plate (disc) of radius \(R\)</td>
+            <td>On the symmetry axis at \(4R/(3\pi)\) from the centre</td>
+          </tr>
+          <tr>
+            <td>Hollow hemispherical shell of radius \(R\)</td>
+            <td>On the symmetry axis at \(R/2\) from the flat base centre</td>
+          </tr>
+          <tr>
+            <td>Solid hemisphere of radius \(R\)</td>
+            <td>On the symmetry axis at \(3R/8\) from the flat base centre</td>
+          </tr>
+          <tr>
+            <td>Hollow right circular cone of height \(h\)</td>
+            <td>On the symmetry axis at \(h/3\) from the base</td>
+          </tr>
+          <tr>
+            <td>Solid right circular cone of height \(h\)</td>
+            <td>On the symmetry axis at \(h/4\) from the base</td>
+          </tr>
+          <tr>
+            <td>Triangular lamina of altitude \(h\)</td>
+            <td>At the centroid, \(h/3\) from the corresponding base</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4>Composite Bodies and the Cavity (Negative-Mass) Method</h4>
+      <p>When a rigid body is formed by joining simple parts of masses \(m_1, m_2, \dots\) with individual centres of mass \(\vec{r}_1, \vec{r}_2, \dots\), we treat each part as a point mass at its own \(C\). When a portion of mass \(m_2\) (centre \(\vec{r}_2\)) is removed from a parent body of mass \(m_1\) (centre \(\vec{r}_1\)), we treat the cavity as having negative mass \(-m_2\):</p>
+      <div class="formula-box">
+        \[\vec{r}_C = \frac{m_1 \vec{r}_1 - m_2 \vec{r}_2}{m_1 - m_2}\]
+      </div>
+      <p>For a uniform lamina, mass is proportional to area (\(m \propto A\)); for a uniform 3D solid, mass is proportional to volume (\(m \propto V\)).</p>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 460 190" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="230" cy="95" r="75" fill="#E2E8F0" stroke="#1E293B" stroke-width="2" />
+          <circle cx="268" cy="95" r="32" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" stroke-dasharray="4,3" />
+          <line x1="130" y1="95" x2="335" y2="95" stroke="#94A3B8" stroke-width="1.2" />
+
+          <circle cx="230" cy="95" r="3.5" fill="#1E293B" />
+          <text x="224" y="84" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">C₁</text>
+
+          <circle cx="268" cy="95" r="3.5" fill="#2563EB" />
+          <text x="262" y="84" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">C₂</text>
+
+          <circle cx="221" cy="95" r="4" fill="#DC2626" />
+          <text x="206" y="114" font-family="sans-serif" font-size="12" font-weight="bold" fill="#DC2626">C</text>
+
+          <text x="155" y="182" font-family="sans-serif" font-size="12" fill="#475569">Removing mass at C₂ shifts C away from the cavity</text>
+        </svg>
+        <div class="diagram-caption">Cavity method: removing a circular region centred at \(C_2\) shifts the resultant centre of mass \(C\) to the opposite side of \(C_1\).</div>
+      </div>
+
+      <div class="pitfall-box">
+        <strong>Common Misconception:</strong> The centre of mass does <em>not</em> have to lie inside the physical material of the body. For a uniform circular ring, a hollow sphere, or an L-shaped plate, \(C\) lies in empty space.
+      </div>
+    </section>
+
+    <div class="example-card" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="english">
+      <div class="example-label">Worked Example 1 — Cavity Method</div>
+      <h3>Locating the Centre of Mass of a Disc with an Off-Centre Hole</h3>
+      <p>A uniform circular disc of radius \(R = 12\,\mathrm{cm}\) has a circular hole of radius \(r = 4\,\mathrm{cm}\) cut out of it. The centre of the hole is at a distance \(d = 6\,\mathrm{cm}\) from the centre of the original disc. Find the distance of the centre of mass of the remaining disc from the centre of the original disc.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Place the origin \(O\) at the centre of the original disc (\(x_1 = 0\)) and let the centre of the hole lie on the \(+x\) axis at \(x_2 = 6\,\mathrm{cm}\). Since the disc has uniform thickness and density, mass is proportional to area (\(A = \pi R^2\)).</p>
+      <p>Area of intact disc: \(A_1 = \pi (12)^2 = 144\pi\,\mathrm{cm^2}\). Area of removed hole: \(A_2 = \pi (4)^2 = 16\pi\,\mathrm{cm^2}\).</p>
+      <p>Applying the negative-mass formula:</p>
+      \[x_C = \frac{A_1 x_1 - A_2 x_2}{A_1 - A_2} = \frac{144\pi(0) - 16\pi(6)}{144\pi - 16\pi} = \frac{-96\pi}{128\pi} = -0.75\,\mathrm{cm}\]
+      <p><strong>Answer:</strong> The centre of mass is at a distance of \(0.75\,\mathrm{cm}\) from the centre of the original disc, on the side opposite to the hole.</p>
+    </div>
+
+    <div class="example-card" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="english">
+      <div class="example-label">Worked Example 2 — Motion of Centre of Mass</div>
+      <h3>Displacement Under Internal Forces</h3>
+      <p>Two blocks of masses \(m_1 = 2\,\mathrm{kg}\) and \(m_2 = 6\,\mathrm{kg}\) rest on a smooth horizontal table with a compressed massless spring between them. The system is released from rest. When the \(6\,\mathrm{kg}\) block has moved a distance of \(1.5\,\mathrm{m}\) to the right, how far has the \(2\,\mathrm{kg}\) block moved?</p>
+      <p><strong>Solution:</strong></p>
+      <p>Gravity and normal forces act vertically and balance each other. The spring force is purely internal to the two-block system. Because the table is frictionless, the net horizontal external force is zero (\(\sum F_x = 0\)).</p>
+      <p>Since the system starts from rest, the horizontal position of the centre of mass remains unchanged (\(\Delta x_C = 0\)):</p>
+      \[m_1 \Delta x_1 + m_2 \Delta x_2 = 0\]
+      <p>Taking right as positive, \(\Delta x_2 = +1.5\,\mathrm{m}\):</p>
+      \[(2\,\mathrm{kg}) \Delta x_1 + (6\,\mathrm{kg})(+1.5\,\mathrm{m}) = 0 \implies \Delta x_1 = -\frac{9}{2} = -4.5\,\mathrm{m}\]
+      <p><strong>Answer:</strong> The \(2\,\mathrm{kg}\) block has moved \(4.5\,\mathrm{m}\) to the left.</p>
+    </div>
+
+    <h2>2. Rotational Kinematics, Torque, and Angular Momentum</h2>
+
+    <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="2">
+      <h3>2.1 Basic Concepts of Rotational Motion</h3>
+      <p>A <strong>rigid body</strong> is an idealized body in which the distance between any two constituent particles remains strictly constant. In <strong>pure rotation</strong> about a fixed axis, every particle of the body moves in a circle whose centre lies on the axis and whose plane is perpendicular to the axis.</p>
+      <p>Let a reference line fixed in the body rotate by an angular displacement \(\Delta\theta\) (in radians). The instantaneous <strong>angular velocity</strong> \(\omega\) and <strong>angular acceleration</strong> \(\alpha\) are:</p>
+      <div class="formula-box">
+        \[\omega = \frac{d\theta}{dt} \quad (\mathrm{rad/s}), \qquad \alpha = \frac{d\omega}{dt} = \omega\frac{d\omega}{d\theta} \quad (\mathrm{rad/s^2})\]
+      </div>
+      <p>Both \(\vec{\omega}\) and \(\vec{\alpha}\) are axial vectors directed along the axis of rotation according to the right-hand thumb rule: curl the fingers of your right hand in the direction of rotation, and your thumb points along \(\vec{\omega}\).</p>
+
+      <h4>Relation Between Linear and Angular Quantities</h4>
+      <p>For a particle at a perpendicular distance \(r\) from the fixed axis of rotation (with position vector \(\vec{r}\) from a point on the axis):</p>
+      <div class="formula-box">
+        \[\vec{v} = \vec{\omega} \times \vec{r} \implies v = \omega r, \qquad a_t = \alpha r, \qquad a_c = \omega^2 r = \frac{v^2}{r}, \qquad a = \sqrt{a_t^2 + a_c^2}\]
+      </div>
+      <p>Here \(a_t\) is the tangential acceleration (changes speed) and \(a_c\) is the centripetal acceleration (changes direction, directed toward the axis).</p>
+      <div class="pitfall-box">
+        <strong>Key Distinction:</strong> Every particle of a rotating rigid body has the <em>same</em> angular velocity \(\omega\) and angular acceleration \(\alpha\), but particles farther from the axis have larger linear speed \(v = \omega r\) and larger linear acceleration \(a\).
+      </div>
+    </section>
+
+    <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="2">
+      <h3>2.2 Moment of a Force (Torque)</h3>
+      <p>Just as force causes linear acceleration, the turning effect of a force about a point or axis is measured by its <strong>moment of force</strong>, or <strong>torque</strong> (\(\vec{\tau}\)). If a force \(\vec{F}\) acts at a point whose position vector relative to a reference point \(O\) is \(\vec{r}\), the torque about \(O\) is:</p>
+      <div class="formula-box">
+        \[\vec{\tau} = \vec{r} \times \vec{F}, \qquad |\vec{\tau}| = r F \sin\phi = r_\perp F = r F_\perp\]
+      </div>
+      <p>where \(\phi\) is the angle between \(\vec{r}\) and \(\vec{F}\), \(r_\perp = r\sin\phi\) is the perpendicular distance from \(O\) to the line of action of \(\vec{F}\) (called the <strong>lever arm</strong> or moment arm), and \(F_\perp = F\sin\phi\) is the component of \(\vec{F}\) perpendicular to \(\vec{r}\). The SI unit of torque is \(\mathrm{N\cdot m}\) (never write Joules for torque, as torque is a vector turning moment, not energy).</p>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 460 190" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L7,3 z" fill="#2563EB" />
+            </marker>
+            <marker id="arrowDark" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L7,3 z" fill="#1E293B" />
+            </marker>
+          </defs>
+          <circle cx="90" cy="140" r="5" fill="#1E293B" />
+          <text x="72" y="155" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">O</text>
+
+          <line x1="90" y1="140" x2="290" y2="90" stroke="#1E293B" stroke-width="2" marker-end="url(#arrowDark)" />
+          <text x="180" y="105" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">r</text>
+
+          <line x1="220" y1="170" x2="360" y2="25" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,4" />
+          <line x1="295" y1="92" x2="350" y2="35" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrowBlue)" />
+          <text x="354" y="45" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2563EB">F</text>
+
+          <line x1="90" y1="140" x2="236" y2="153" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="3,3" />
+          <text x="155" y="166" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">r⊥ = r sin φ</text>
+
+          <text x="305" y="96" font-family="sans-serif" font-size="13" fill="#1E293B">φ</text>
+        </svg>
+        <div class="diagram-caption">Torque \(\vec{\tau} = \vec{r} \times \vec{F}\) about pivot \(O\), illustrating the lever arm \(r_\perp = r\sin\phi\).</div>
+      </div>
+
+      <h4>Torque About an Axis and Couples</h4>
+      <ul>
+        <li><strong>Zero Torque Cases:</strong> A force produces zero torque about an axis if its line of action intersects the axis (\(r_\perp = 0\)) or is parallel to the axis.</li>
+        <li><strong>2D Sign Convention:</strong> For planar problems, counter-clockwise (CCW) torques are conventionally taken as positive (\(+\hat{k}\)) and clockwise (CW) torques as negative (\(-\hat{k}\)).</li>
+        <li><strong>Couple:</strong> A pair of equal, opposite, parallel forces whose lines of action do not coincide. A couple produces zero net force (\(\sum \vec{F} = \vec{0}\)) and a pure torque \(\tau = F d\) (where \(d\) is the perpendicular distance between the two forces) that is <em>independent</em> of the choice of reference point.</li>
+      </ul>
+    </section>
+
+    <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="2">
+      <h3>2.3 Angular Momentum and Its Conservation</h3>
+      <p><strong>Angular momentum</strong> (\(\vec{L}\)) is the rotational analogue of linear momentum. For a particle of mass \(m\) and linear momentum \(\vec{p} = m\vec{v}\) at position \(\vec{r}\) from \(O\):</p>
+      <div class="formula-box">
+        \[\vec{L} = \vec{r} \times \vec{p} = m(\vec{r} \times \vec{v}), \qquad L = m v r \sin\phi = m v r_\perp\]
+      </div>
+      <p>For a rigid body rotating with angular velocity \(\omega\) about a fixed axis of symmetry, the component of angular momentum along that axis is:</p>
+      <div class="formula-box">
+        \[L = I\omega\]
+      </div>
+      <p>where \(I\) is the moment of inertia about that axis. Differentiating \(\vec{L} = \vec{r} \times \vec{p}\) with respect to time yields the rotational form of Newton's second law:</p>
+      <div class="formula-box">
+        \[\frac{d\vec{L}}{dt} = \vec{\tau}_e\]
+      </div>
+      <p>Internal torques between particles of a system cancel in pairs (assuming central internal forces), so only the net external torque \(\vec{\tau}_e\) can change the total angular momentum of the system.</p>
+
+      <h4>Principle of Conservation of Angular Momentum</h4>
+      <p>If the net external torque about a chosen point or axis is zero (\(\vec{\tau}_e = \vec{0}\)), then the total angular momentum about that point or axis remains constant:</p>
+      <div class="formula-box">
+        \[\vec{L} = \text{constant} \quad \implies \quad I_1 \omega_1 = I_2 \omega_2\]
+      </div>
+      <p><strong>Key JEE Main Applications:</strong></p>
+      <ul>
+        <li><strong>Variable Moment of Inertia:</strong> A skater or person on a frictionless rotating stool pulls their arms inward, decreasing \(I\); since \(\tau_e = 0\) about the vertical axis, \(\omega\) increases proportionally so \(I\omega\) stays constant. (Note: rotational kinetic energy \(K = L^2/(2I)\) increases because internal muscular work is done!)</li>
+        <li><strong>Planetary Motion (Kepler's Second Law):</strong> Gravitational force is central (\(\vec{r} \parallel \vec{F}\)), so \(\tau = 0\) about the Sun. Hence \(L = mvr_\perp\) is constant, meaning \(v\) is larger at perihelion (smaller \(r\)) and smaller at aphelion (larger \(r\)).</li>
+        <li><strong>Rotational Collisions:</strong> When a bullet strikes a pivoted rod, an impulsive hinge reaction acts at the pivot. Choosing the pivot as the reference point makes the torque of the hinge reaction zero, so angular momentum is conserved about the pivot.</li>
+      </ul>
+    </section>
+
+    <div class="example-card" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="english">
+      <div class="example-label">Worked Example 3 — Calculating Net Torque</div>
+      <h3>Net Torque on a Pivoted Uniform Rod</h3>
+      <p>A uniform rod of mass \(M = 3\,\mathrm{kg}\) and length \(L = 2\,\mathrm{m}\) is hinged at its left end \(O\) and held horizontally. In addition to gravity (\(g = 10\,\mathrm{m/s^2}\)), an upward force \(F = 25\,\mathrm{N}\) is applied at its right end at an angle of \(37^\circ\) above the horizontal (\(\sin 37^\circ = 0.6\)). Find the magnitude and sense of the net torque about \(O\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Two forces produce torque about \(O\):</p>
+      <ol>
+        <li>Weight \(W = Mg = 3 \times 10 = 30\,\mathrm{N}\) acts downward at the centre of mass (\(r_1 = L/2 = 1\,\mathrm{m}\)), tending to rotate the rod clockwise (negative):
+        \[\tau_W = -W \cdot \frac{L}{2} = -30 \times 1 = -30\,\mathrm{N\cdot m}\]</li>
+        <li>Applied force \(F = 25\,\mathrm{N}\) acts at \(r_2 = L = 2\,\mathrm{m}\) with perpendicular component \(F_\perp = F\sin 37^\circ = 25 \times 0.6 = 15\,\mathrm{N}\) upward, tending to rotate the rod counter-clockwise (positive):
+        \[\tau_F = +F_\perp \cdot L = +15 \times 2 = +30\,\mathrm{N\cdot m}\]</li>
+      </ol>
+      <p>The hinge reaction acts directly at \(O\) (\(r = 0\)) and produces zero torque. Thus, \(\tau = -30 + 30 = 0\,\mathrm{N\cdot m}\).</p>
+      <p><strong>Answer:</strong> The net torque about \(O\) is \(0\,\mathrm{N\cdot m}\).</p>
+    </div>
+
+    <div class="example-card" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="english">
+      <div class="example-label">Worked Example 4 — Conservation of Angular Momentum</div>
+      <h3>Bullet Embedding into a Pivoted Hanging Rod</h3>
+      <p>A uniform rod of mass \(M = 3\,\mathrm{kg}\) and length \(\ell = 1\,\mathrm{m}\) hangs vertically from a smooth frictionless pivot at its top end \(O\). A clay ball of mass \(m = 0.5\,\mathrm{kg}\) moving horizontally with speed \(v = 12\,\mathrm{m/s}\) strikes the bottom end of the rod and sticks to it. Find the angular speed \(\omega\) of the system immediately after the impact.</p>
+      <p><strong>Solution:</strong></p>
+      <p>During the brief impact, an unknown impulsive reaction acts at the pivot \(O\), so linear momentum is <em>not</em> conserved. However, the torque of the hinge reaction and of gravity (vertical, passing through \(O\)) about \(O\) is zero. Thus, angular momentum about \(O\) is conserved:</p>
+      \[L_i = L_f\]
+      <p>Initial angular momentum of the clay ball about \(O\): \(L_i = m v \ell = 0.5 \times 12 \times 1 = 6\,\mathrm{kg\cdot m^2/s}\).</p>
+      <p>Final moment of inertia of the rod plus clay ball about \(O\):</p>
+      \[I = \frac{1}{3} M \ell^2 + m \ell^2 = \frac{1}{3}(3)(1)^2 + 0.5(1)^2 = 1 + 0.5 = 1.5\,\mathrm{kg\cdot m^2}\]
+      <p>Setting \(L_f = I\omega = L_i\):</p>
+      \[1.5\,\omega = 6 \implies \omega = 4\,\mathrm{rad/s}\]
+      <p><strong>Answer:</strong> The angular speed immediately after impact is \(4\,\mathrm{rad/s}\).</p>
+    </div>
+
+    <h2>3. Moment of Inertia and Axes Theorems</h2>
+
+    <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="english" data-syllabus-items="3">
+      <h3>3.1 Moment of Inertia and Radius of Gyration</h3>
+      <p><strong>Moment of inertia</strong> (\(I\)) is the rotational analogue of mass: it measures a body's resistance to changes in its rotational motion about a specific axis. Unlike mass, \(I\) depends on both the total mass and how that mass is distributed relative to the axis of rotation.</p>
+      <div class="formula-box">
+        \[I = \sum_{i=1}^n m_i r_i^2 \quad \text{(discrete)}, \qquad I = \int r^2\,dm \quad \text{(continuous)}\]
+      </div>
+      <p>where \(r_i\) (or \(r\)) is the perpendicular distance of the mass element from the axis of rotation. Its SI unit is \(\mathrm{kg\cdot m^2}\).</p>
+
+      <h4>Radius of Gyration</h4>
+      <p>The <strong>radius of gyration</strong> (\(k\)) of a body about a given axis is the perpendicular distance from the axis at which the entire mass \(M\) of the body could be concentrated as a point mass to produce the same moment of inertia \(I\):</p>
+      <div class="formula-box">
+        \[I = M k^2 \quad \implies \quad k = \sqrt{\frac{I}{M}}\]
+      </div>
+      <p>Equivalently, \(k\) is the root-mean-square distance of the mass elements from the axis.</p>
+
+      <h4>Moments of Inertia of Simple Geometrical Objects (Uniform Mass \(M\))</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>Object</th>
+            <th>Axis of Rotation</th>
+            <th>Moment of Inertia \(I\)</th>
+            <th>Radius of Gyration \(k\)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Thin rod (length \(L\))</td>
+            <td>Perpendicular to rod, through centre</td>
+            <td>\(\frac{1}{12} M L^2\)</td>
+            <td>\(L/\sqrt{12}\)</td>
+          </tr>
+          <tr>
+            <td>Thin rod (length \(L\))</td>
+            <td>Perpendicular to rod, through one end</td>
+            <td>\(\frac{1}{3} M L^2\)</td>
+            <td>\(L/\sqrt{3}\)</td>
+          </tr>
+          <tr>
+            <td>Circular ring (radius \(R\))</td>
+            <td>Through centre, perpendicular to plane</td>
+            <td>\(M R^2\)</td>
+            <td>\(R\)</td>
+          </tr>
+          <tr>
+            <td>Circular ring (radius \(R\))</td>
+            <td>Along any diameter</td>
+            <td>\(\frac{1}{2} M R^2\)</td>
+            <td>\(R/\sqrt{2}\)</td>
+          </tr>
+          <tr>
+            <td>Circular disc (radius \(R\))</td>
+            <td>Through centre, perpendicular to plane</td>
+            <td>\(\frac{1}{2} M R^2\)</td>
+            <td>\(R/\sqrt{2}\)</td>
+          </tr>
+          <tr>
+            <td>Circular disc (radius \(R\))</td>
+            <td>Along any diameter</td>
+            <td>\(\frac{1}{4} M R^2\)</td>
+            <td>\(R/2\)</td>
+          </tr>
+          <tr>
+            <td>Hollow cylinder (radius \(R\))</td>
+            <td>Central symmetry axis</td>
+            <td>\(M R^2\)</td>
+            <td>\(R\)</td>
+          </tr>
+          <tr>
+            <td>Solid cylinder (radius \(R\))</td>
+            <td>Central symmetry axis</td>
+            <td>\(\frac{1}{2} M R^2\)</td>
+            <td>\(R/\sqrt{2}\)</td>
+          </tr>
+          <tr>
+            <td>Hollow spherical shell (radius \(R\))</td>
+            <td>Any diameter</td>
+            <td>\(\frac{2}{3} M R^2\)</td>
+            <td>\(\sqrt{2/3}\,R\)</td>
+          </tr>
+          <tr>
+            <td>Solid sphere (radius \(R\))</td>
+            <td>Any diameter</td>
+            <td>\(\frac{2}{5} M R^2\)</td>
+            <td>\(\sqrt{2/5}\,R\)</td>
+          </tr>
+          <tr>
+            <td>Rectangular plate (sides \(a, b\))</td>
+            <td>Through centre, perpendicular to plane</td>
+            <td>\(\frac{1}{12} M (a^2 + b^2)\)</td>
+            <td>\(\sqrt{(a^2 + b^2)/12}\)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c7" data-tutorial-language="english" data-syllabus-items="3">
+      <h3>3.2 Parallel and Perpendicular Axes Theorems</h3>
+      <p>These two theorems allow us to compute moments of inertia about new axes from standard known values without repeating integration.</p>
+
+      <h4>1. Theorem of Parallel Axes (Valid for ANY Rigid Body)</h4>
+      <p>The moment of inertia \(I\) of a body of mass \(M\) about any axis is equal to the sum of its moment of inertia \(I_C\) about a parallel axis passing through its centre of mass \(C\) and the product \(M d^2\), where \(d\) is the perpendicular distance between the two parallel axes:</p>
+      <div class="formula-box">
+        \[I = I_C + M d^2\]
+      </div>
+      <p><strong>Crucial Condition:</strong> One of the two axes <em>must</em> pass through the centre of mass \(C\). To shift between two non-COM axes, first shift to \(C\) and then shift to the target axis.</p>
+
+      <h4>2. Theorem of Perpendicular Axes (Valid ONLY for Planar Laminas)</h4>
+      <p>For a flat (2D) lamina lying in the \(x\)-\(y\) plane, the moment of inertia \(I_z\) about an axis \(z\) perpendicular to the plane is equal to the sum of the moments of inertia \(I_x\) and \(I_y\) about two mutually perpendicular axes \(x\) and \(y\) lying in the plane and intersecting on the \(z\)-axis:</p>
+      <div class="formula-box">
+        \[I_z = I_x + I_y\]
+      </div>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 540 190" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <!-- Left: Parallel Axes -->
+          <ellipse cx="125" cy="100" rx="75" ry="48" fill="#F1F5F9" stroke="#1E293B" stroke-width="2" />
+          <line x1="125" y1="22" x2="125" y2="172" stroke="#2563EB" stroke-width="2" />
+          <circle cx="125" cy="100" r="4" fill="#2563EB" />
+          <text x="131" y="96" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">C</text>
+          <text x="115" y="16" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">Ic</text>
+
+          <line x1="175" y1="22" x2="175" y2="172" stroke="#0D9488" stroke-width="2" />
+          <text x="168" y="16" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488">I</text>
+
+          <line x1="125" y1="130" x2="175" y2="130" stroke="#1E293B" stroke-width="1.5" />
+          <text x="145" y="144" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">d</text>
+          <text x="68" y="184" font-family="sans-serif" font-size="12" fill="#475569">Parallel Axes: I = Ic + Md²</text>
+
+          <!-- Divider -->
+          <line x1="270" y1="20" x2="270" y2="175" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4,4" />
+
+          <!-- Right: Perpendicular Axes -->
+          <polygon points="315,135 435,135 485,85 365,85" fill="#F1F5F9" stroke="#1E293B" stroke-width="2" />
+          <line x1="400" y1="110" x2="400" y2="30" stroke="#DC2626" stroke-width="2" />
+          <text x="406" y="38" font-family="sans-serif" font-size="13" font-weight="bold" fill="#DC2626">z (Iz)</text>
+
+          <line x1="335" y1="110" x2="475" y2="110" stroke="#2563EB" stroke-width="2" />
+          <text x="478" y="114" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">x (Ix)</text>
+
+          <line x1="365" y1="145" x2="435" y2="75" stroke="#0D9488" stroke-width="2" />
+          <text x="438" y="74" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">y (Iy)</text>
+
+          <text x="315" y="184" font-family="sans-serif" font-size="12" fill="#475569">Perpendicular Axes (2D): Iz = Ix + Iy</text>
+        </svg>
+        <div class="diagram-caption">Left: Parallel axes theorem for any 3D or 2D body. Right: Perpendicular axes theorem restricted to a planar lamina.</div>
+      </div>
+
+      <div class="pitfall-box">
+        <strong>Common Misconception:</strong> Never apply the perpendicular axes theorem (\(I_z = I_x + I_y\)) to a 3D object like a sphere or cylinder. For a solid sphere, \(I_x = I_y = I_z = \frac{2}{5}MR^2\), so clearly \(I_z \neq I_x + I_y\).
+      </div>
+    </section>
+
+    <div class="example-card" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="english">
+      <div class="example-label">Worked Example 5 — Axes Theorems</div>
+      <h3>Moment of Inertia and Radius of Gyration About a Tangent</h3>
+      <p>Find the moment of inertia \(I\) and radius of gyration \(k\) of a uniform thin circular disc of mass \(M\) and radius \(R\) about a tangent lying in the plane of the disc.</p>
+      <p><strong>Solution:</strong></p>
+      <p>First, find the moment of inertia about a diameter using the perpendicular axes theorem. For a disc in the \(x\)-\(y\) plane, \(I_z = \frac{1}{2}MR^2\). By symmetry, any two perpendicular diameters have equal moments of inertia (\(I_x = I_y = I_d\)):</p>
+      \[I_z = I_x + I_y \implies \frac{1}{2}MR^2 = 2 I_d \implies I_d = \frac{1}{4}MR^2\]
+      <p>Now, the tangent in the plane is parallel to a diameter passing through the centre of mass at a perpendicular distance \(d = R\). Applying the parallel axes theorem:</p>
+      \[I = I_d + M R^2 = \frac{1}{4}MR^2 + MR^2 = \frac{5}{4}MR^2\]
+      <p>The radius of gyration is:</p>
+      \[k = \sqrt{\frac{I}{M}} = \sqrt{\frac{5}{4}R^2} = \frac{\sqrt{5}}{2}R\]
+      <p><strong>Answer:</strong> \(I = \frac{5}{4}MR^2\) and \(k = \frac{\sqrt{5}}{2}R\).</p>
+    </div>
+
+    <div class="example-card" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="english">
+      <div class="example-label">Worked Example 6 — Composite System</div>
+      <h3>Four Uniform Spheres at the Corners of a Square</h3>
+      <p>Four identical uniform solid spheres, each of mass \(M\) and radius \(R\), are placed with their centres at the four vertices of a square of side \(a\) (\(a > 2R\)). Find the moment of inertia of the system about an axis perpendicular to the plane of the square passing through the centre of one of the spheres.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Let the axis pass through sphere \(1\):</p>
+      <ul>
+        <li>For sphere \(1\), the axis is a diameter: \(I_1 = \frac{2}{5}MR^2\).</li>
+        <li>For spheres \(2\) and \(4\) (adjacent vertices at distance \(d = a\) from sphere \(1\)), by the parallel axes theorem:
+        \[I_2 = I_4 = \frac{2}{5}MR^2 + Ma^2\]</li>
+        <li>For sphere \(3\) (diagonally opposite vertex at distance \(d = \sqrt{2}a\)):
+        \[I_3 = \frac{2}{5}MR^2 + M(\sqrt{2}a)^2 = \frac{2}{5}MR^2 + 2Ma^2\]</li>
+      </ul>
+      <p>Summing all four contributions:</p>
+      \[I = I_1 + I_2 + I_3 + I_4 = 4\left(\frac{2}{5}MR^2\right) + Ma^2 + 2Ma^2 + Ma^2 = \frac{8}{5}MR^2 + 4Ma^2\]
+      <p><strong>Answer:</strong> \(I = \frac{8}{5}MR^2 + 4Ma^2\).</p>
+    </div>
+
+    <h2>4. Equilibrium, Rigid Body Rotation, and Linear–Rotational Analogy</h2>
+
+    <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c8" data-tutorial-language="english" data-syllabus-items="4">
+      <h3>4.1 Equilibrium of Rigid Bodies</h3>
+      <p>A rigid body is in complete <strong>mechanical equilibrium</strong> when both its linear momentum and angular momentum are constant in time. In <strong>static equilibrium</strong> (body at rest), two independent vector conditions must hold:</p>
+      <div class="formula-box">
+        \[\text{1. Translational Equilibrium: } \sum \vec{F}_e = \vec{0} \qquad \text{2. Rotational Equilibrium: } \sum \vec{\tau}_e = \vec{0}\]
+      </div>
+      <p>For coplanar forces in the \(x\)-\(y\) plane, these reduce to three scalar equations: \(\sum F_x = 0\), \(\sum F_y = 0\), and \(\sum \tau_z = 0\) about any chosen point \(O\).</p>
+      <p><strong>Important Property:</strong> If \(\sum \vec{F}_e = \vec{0}\), then the net torque \(\sum \vec{\tau}_e\) is the <em>same</em> about every point in space. Therefore, in problem-solving, always choose the reference point \(O\) at the intersection of unknown forces (such as hinge reactions or normal/friction forces) so those unknowns drop out of the torque equation.</p>
+      <p><strong>Centre of Gravity vs. Centre of Mass:</strong> The <em>centre of gravity</em> is the point where the total gravitational torque on a body is zero. In a uniform gravitational field (\(g\) constant across the body), the centre of gravity coincides with the centre of mass \(C\).</p>
+    </section>
+
+    <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c9" data-tutorial-language="english" data-syllabus-items="4">
+      <h3>4.2 Rigid Body Rotation, Equations of Motion, and Linear–Rotational Analogy</h3>
+      <p>When a rigid body rotates about a fixed axis with moment of inertia \(I\), the net external torque \(\tau_e\) along the axis produces an angular acceleration \(\alpha\):</p>
+      <div class="formula-box">
+        \[\tau_e = I\alpha, \qquad K = \frac{1}{2} I \omega^2, \qquad W = \int \tau\,d\theta, \qquad P = \tau \omega\]
+      </div>
+
+      <h4>Equations of Rotational Motion (Constant Angular Acceleration \(\alpha\))</h4>
+      <div class="formula-box">
+        \[\omega = \omega_0 + \alpha t, \qquad \theta = \omega_0 t + \frac{1}{2}\alpha t^2, \qquad \omega^2 = \omega_0^2 + 2\alpha\theta, \qquad \theta_n = \omega_0 + \frac{\alpha}{2}(2n - 1)\]
+      </div>
+      <p>where \(\theta_n\) is the angular displacement during the \(n\)-th second.</p>
+
+      <h4>Combined Translation and Rotation (Rolling Without Slipping)</h4>
+      <p>In JEE Main, rigid bodies often translate and rotate simultaneously (for example, a cylinder or sphere rolling without slipping on a surface, or a massive pulley driving a falling block). For pure rolling on a stationary surface, the contact point has zero instantaneous velocity, giving the no-slip constraints:</p>
+      <div class="formula-box">
+        \[v_C = \omega R, \qquad a_C = \alpha R, \qquad K = \frac{1}{2} M v_C^2 + \frac{1}{2} I_C \omega^2\]
+      </div>
+      <p>On an incline of angle \(\theta\) without slipping, the acceleration of the centre of mass is \(a_C = \frac{g\sin\theta}{1 + I_C/(MR^2)}\).</p>
+
+      <h4>Comparison of Linear and Rotational Motions</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>Physical Concept</th>
+            <th>Linear (Translational)</th>
+            <th>Rotational (Fixed Axis)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Displacement</td>
+            <td>\(x\) (\(\mathrm{m}\))</td>
+            <td>\(\theta\) (\(\mathrm{rad}\))</td>
+          </tr>
+          <tr>
+            <td>Velocity</td>
+            <td>\(v = dx/dt\) (\(\mathrm{m/s}\))</td>
+            <td>\(\omega = d\theta/dt\) (\(\mathrm{rad/s}\))</td>
+          </tr>
+          <tr>
+            <td>Acceleration</td>
+            <td>\(a = dv/dt\) (\(\mathrm{m/s^2}\))</td>
+            <td>\(\alpha = d\omega/dt\) (\(\mathrm{rad/s^2}\))</td>
+          </tr>
+          <tr>
+            <td>Inertia</td>
+            <td>Mass \(m\) (\(\mathrm{kg}\))</td>
+            <td>Moment of inertia \(I\) (\(\mathrm{kg\cdot m^2}\))</td>
+          </tr>
+          <tr>
+            <td>Cause of motion</td>
+            <td>Force \(F = ma\) (\(\mathrm{N}\))</td>
+            <td>Torque \(\tau = I\alpha\) (\(\mathrm{N\cdot m}\))</td>
+          </tr>
+          <tr>
+            <td>Momentum</td>
+            <td>\(p = mv\) (\(\mathrm{kg\cdot m/s}\))</td>
+            <td>\(L = I\omega\) (\(\mathrm{kg\cdot m^2/s}\))</td>
+          </tr>
+          <tr>
+            <td>Kinetic energy</td>
+            <td>\(K = \frac{1}{2}mv^2 = p^2/(2m)\)</td>
+            <td>\(K = \frac{1}{2}I\omega^2 = L^2/(2I)\)</td>
+          </tr>
+          <tr>
+            <td>Work &amp; Power</td>
+            <td>\(dW = F\,dx\), \(P = Fv\)</td>
+            <td>\(dW = \tau\,d\theta\), \(P = \tau\omega\)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="example-card" data-tutorial-kind="example" data-tutorial-id="e7" data-tutorial-language="english">
+      <div class="example-label">Worked Example 7 — Static Equilibrium</div>
+      <h3>Leaning Ladder Against a Smooth Wall</h3>
+      <p>A uniform ladder of mass \(M = 15\,\mathrm{kg}\) and length \(L = 5\,\mathrm{m}\) rests against a smooth vertical wall at an angle \(\theta = 53^\circ\) with the rough horizontal floor (\(\sin 53^\circ = 0.8\), \(\cos 53^\circ = 0.6\), \(g = 10\,\mathrm{m/s^2}\)). Find the minimum coefficient of static friction \(\mu_s\) at the floor required to prevent slipping.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Weight \(W = Mg = 150\,\mathrm{N}\) acts downward at the midpoint (\(L/2 = 2.5\,\mathrm{m}\)). Let \(N_1\) be the upward normal force from the floor, \(f\) be the inward friction force at the floor, and \(N_2\) be the horizontal normal force from the smooth wall (no wall friction).</p>
+      <p>Force equilibrium:</p>
+      \[\sum F_y = 0 \implies N_1 = W = 150\,\mathrm{N}\]
+      \[\sum F_x = 0 \implies f = N_2\]
+      <p>Take torques about the base of the ladder on the floor (eliminates both \(N_1\) and \(f\)):</p>
+      \[N_2 (L \sin 53^\circ) = W \left(\frac{L}{2} \cos 53^\circ\right)\]
+      \[N_2 (0.8) = 150 \times \frac{1}{2}(0.6) = 45 \implies N_2 = \frac{45}{0.8} = 56.25\,\mathrm{N}\]
+      <p>Thus \(f = 56.25\,\mathrm{N}\). For no slipping, \(f \le \mu_s N_1\):</p>
+      \[\mu_s \ge \frac{f}{N_1} = \frac{56.25}{150} = 0.375\]
+      <p><strong>Answer:</strong> The minimum coefficient of static friction is \(0.375\) (or \(3/8\)).</p>
+    </div>
+
+    <div class="example-card" data-tutorial-kind="example" data-tutorial-id="e8" data-tutorial-language="english">
+      <div class="example-label">Worked Example 8 — Coupled Linear and Rotational Dynamics</div>
+      <h3>Hanging Block Attached to a Massive Pulley</h3>
+      <p>A block of mass \(m = 2\,\mathrm{kg}\) is attached to a light inextensible string wound around a uniform solid cylinder pulley of mass \(M = 4\,\mathrm{kg}\) and radius \(R = 0.2\,\mathrm{m}\). The pulley is free to rotate without friction about its fixed horizontal axis. If the block is released from rest, find its downward acceleration \(a\), the angular acceleration \(\alpha\) of the pulley, and the tension \(T\) in the string (\(g = 10\,\mathrm{m/s^2}\)).</p>
+      <p><strong>Solution:</strong></p>
+      <p>For the falling block of mass \(m\):</p>
+      \[mg - T = ma \implies 20 - T = 2a \quad \text{(1)}\]
+      <p>For the solid cylinder pulley, \(I = \frac{1}{2}MR^2\). The string tension \(T\) exerts torque \(\tau = TR\), so:</p>
+      \[TR = I\alpha = \left(\frac{1}{2}MR^2\right)\alpha\]
+      <p>Since the string does not slip on the pulley, \(a = \alpha R\). Substituting \(\alpha = a/R\):</p>
+      \[T = \frac{1}{2}Ma = \frac{1}{2}(4)a = 2a \quad \text{(2)}\]
+      <p>Substitute (2) into (1):</p>
+      \[20 - 2a = 2a \implies 4a = 20 \implies a = 5\,\mathrm{m/s^2}\]
+      <p>Then \(T = 2(5) = 10\,\mathrm{N}\), and \(\alpha = \frac{a}{R} = \frac{5}{0.2} = 25\,\mathrm{rad/s^2}\).</p>
+      <p><strong>Answer:</strong> \(a = 5\,\mathrm{m/s^2}\), \(\alpha = 25\,\mathrm{rad/s^2}\), and \(T = 10\,\mathrm{N}\).</p>
+    </div>
+
+    <h2>5. Practice Questions (JEE Main Standard)</h2>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">Question 1 • Single-Correct MCQ • Easy</div>
+      <p>Two particles of masses \(3\,\mathrm{kg}\) and \(5\,\mathrm{kg}\) are placed along the \(x\)-axis at \(x_1 = -2\,\mathrm{m}\) and \(x_2 = 6\,\mathrm{m}\), respectively. What is the \(x\)-coordinate of their centre of mass?</p>
+      <ul class="options-list">
+        <li>(A) \(2\,\mathrm{m}\)</li>
+        <li>(B) \(3\,\mathrm{m}\)</li>
+        <li>(C) \(3.5\,\mathrm{m}\)</li>
+        <li>(D) \(4\,\mathrm{m}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(3\,\mathrm{m}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Using \(x_C = \frac{m_1 x_1 + m_2 x_2}{m_1 + m_2}\):
+        \[x_C = \frac{3(-2) + 5(6)}{3 + 5} = \frac{-6 + 30}{8} = \frac{24}{8} = 3\,\mathrm{m}\]
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">Question 2 • Single-Correct MCQ • Medium</div>
+      <p>From a uniform square plate of side \(a\), a smaller square of side \(a/2\) is cut out from one corner. The distance of the centre of mass of the remaining portion from the centre of the original square is:</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{a}{12}\)</li>
+        <li>(B) \(\frac{a}{6\sqrt{2}}\)</li>
+        <li>(C) \(\frac{a}{4\sqrt{2}}\)</li>
+        <li>(D) \(\frac{a}{8}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\frac{a}{6\sqrt{2}}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Place the origin at the centre of the original square of area \(A_1 = a^2\) at \((0, 0)\). The removed square of side \(a/2\) has area \(A_2 = a^2/4\) with its centre at \((a/4, a/4)\). By the cavity method:
+        \[x_C = \frac{0 - (a^2/4)(a/4)}{a^2 - a^2/4} = \frac{-a^3/16}{3a^2/4} = -\frac{a}{12}\]
+        By symmetry, \(y_C = -a/12\). The distance from the origin is:
+        \[d = \sqrt{\left(-\frac{a}{12}\right)^2 + \left(-\frac{a}{12}\right)^2} = \frac{\sqrt{2}\,a}{12} = \frac{a}{6\sqrt{2}}\]
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">Question 3 • Numerical Answer • Medium</div>
+      <p>A person of mass \(60\,\mathrm{kg}\) stands at one end of a uniform plank of mass \(20\,\mathrm{kg}\) and length \(4\,\mathrm{m}\) resting on a frictionless horizontal ice surface. The person walks to the other end of the plank. Find the distance (in \(\mathrm{m}\), rounded to one decimal place) moved by the plank relative to the ice.</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(3.0\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since there is no external horizontal force, the centre of mass of the (person + plank) system does not shift horizontally (\(\Delta x_C = 0\)). Let the plank move to the left by distance \(d\) (\(\Delta x_p = -d\)). The person moves a distance \(4 - d\) to the right relative to the ice (\(\Delta x_m = 4 - d\)).
+        \[m_m \Delta x_m + m_p \Delta x_p = 0 \implies 60(4 - d) - 20d = 0 \implies 240 = 80d \implies d = 3.0\,\mathrm{m}\]
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-meta">Question 4 • Single-Correct MCQ • Easy</div>
+      <p>A particle of mass \(2\,\mathrm{kg}\) moves along the line \(y = 4\,\mathrm{m}\) in the \(x\)-\(y\) plane with a constant speed of \(5\,\mathrm{m/s}\) in the \(+x\) direction. What is the magnitude of its angular momentum about the origin?</p>
+      <ul class="options-list">
+        <li>(A) \(10\,\mathrm{kg\cdot m^2/s}\)</li>
+        <li>(B) \(20\,\mathrm{kg\cdot m^2/s}\)</li>
+        <li>(C) \(40\,\mathrm{kg\cdot m^2/s}\)</li>
+        <li>(D) \(80\,\mathrm{kg\cdot m^2/s}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(40\,\mathrm{kg\cdot m^2/s}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The perpendicular distance from the origin to the line of motion \(y = 4\,\mathrm{m}\) is \(r_\perp = 4\,\mathrm{m}\). Thus:
+        \[L = m v r_\perp = 2 \times 5 \times 4 = 40\,\mathrm{kg\cdot m^2/s}\]
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-meta">Question 5 • Single-Correct MCQ • Medium</div>
+      <p>A force \(\vec{F} = (2\hat{i} + 3\hat{j} - \hat{k})\,\mathrm{N}\) acts on a particle at position \(\vec{r} = (\hat{i} - 2\hat{j} + 2\hat{k})\,\mathrm{m}\). The torque of this force about the origin is:</p>
+      <ul class="options-list">
+        <li>(A) \((-4\hat{i} + 5\hat{j} + 7\hat{k})\,\mathrm{N\cdot m}\)</li>
+        <li>(B) \((4\hat{i} - 5\hat{j} + 7\hat{k})\,\mathrm{N\cdot m}\)</li>
+        <li>(C) \((-4\hat{i} - 5\hat{j} + 7\hat{k})\,\mathrm{N\cdot m}\)</li>
+        <li>(D) \((4\hat{i} + 5\hat{j} - 7\hat{k})\,\mathrm{N\cdot m}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \((-4\hat{i} + 5\hat{j} + 7\hat{k})\,\mathrm{N\cdot m}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Compute the cross product \(\vec{\tau} = \vec{r} \times \vec{F}\):
+        \[\vec{\tau} = \begin{vmatrix} \hat{i} & \hat{j} & \hat{k} \\ 1 & -2 & 2 \\ 2 & 3 & -1 \end{vmatrix} = \hat{i}[(-2)(-1) - (2)(3)] - \hat{j}[(1)(-1) - (2)(2)] + \hat{k}[(1)(3) - (-2)(2)]\]
+        \[\vec{\tau} = (2 - 6)\hat{i} - (-1 - 4)\hat{j} + (3 + 4)\hat{k} = (-4\hat{i} + 5\hat{j} + 7\hat{k})\,\mathrm{N\cdot m}\]
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-meta">Question 6 • Single-Correct MCQ • Medium</div>
+      <p>A uniform circular disc of mass \(4\,\mathrm{kg}\) and radius \(0.5\,\mathrm{m}\) rotates freely about its central vertical axis at \(12\,\mathrm{rad/s}\). A small lump of clay of mass \(1\,\mathrm{kg}\) is dropped gently onto the rim of the disc and sticks to it. What is the new angular speed of the system?</p>
+      <ul class="options-list">
+        <li>(A) \(6\,\mathrm{rad/s}\)</li>
+        <li>(B) \(8\,\mathrm{rad/s}\)</li>
+        <li>(C) \(9.6\,\mathrm{rad/s}\)</li>
+        <li>(D) \(10\,\mathrm{rad/s}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(8\,\mathrm{rad/s}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since no external torque acts about the vertical axis, angular momentum is conserved (\(I_1 \omega_1 = I_2 \omega_2\)).
+        \[I_1 = \frac{1}{2}MR^2 = \frac{1}{2}(4)(0.5)^2 = 0.5\,\mathrm{kg\cdot m^2}\]
+        \[I_2 = I_1 + mR^2 = 0.5 + 1(0.5)^2 = 0.75\,\mathrm{kg\cdot m^2}\]
+        \[\omega_2 = \frac{I_1 \omega_1}{I_2} = \frac{0.5 \times 12}{0.75} = 8\,\mathrm{rad/s}\]
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="2,4">
+      <div class="q-meta">Question 7 • Numerical Answer • Hard</div>
+      <p>A particle of mass \(0.5\,\mathrm{kg}\) is projected from the origin with a speed of \(10\,\mathrm{m/s}\) at an angle of \(37^\circ\) above the horizontal. Find the magnitude of the torque (in \(\mathrm{N\cdot m}\), integer) of gravity on the particle about the origin at the instant it reaches its maximum height. (Take \(g = 10\,\mathrm{m/s^2}\), \(\sin 37^\circ = 0.6\), \(\cos 37^\circ = 0.8\)).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(24\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Initial velocity components are \(v_x = 10\cos 37^\circ = 8\,\mathrm{m/s}\) and \(v_y = 10\sin 37^\circ = 6\,\mathrm{m/s}\). Time to reach maximum height is \(t = v_y/g = 6/10 = 0.6\,\mathrm{s}\).
+        The horizontal distance from the origin at maximum height is \(x = v_x t = 8 \times 0.6 = 4.8\,\mathrm{m}\).
+        The gravitational force \(mg = 0.5 \times 10 = 5\,\mathrm{N}\) acts vertically downward, so its lever arm about the origin is \(x = 4.8\,\mathrm{m}\).
+        \[\tau = (mg)x = 5 \times 4.8 = 24\,\mathrm{N\cdot m}\]
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="q-meta">Question 8 • Single-Correct MCQ • Easy</div>
+      <p>What is the ratio of the radius of gyration of a uniform solid sphere to that of a uniform hollow spherical shell of the same mass and radius, both rotating about their respective diameters?</p>
+      <ul class="options-list">
+        <li>(A) \(\sqrt{3/5}\)</li>
+        <li>(B) \(\sqrt{5/3}\)</li>
+        <li>(C) \(3/5\)</li>
+        <li>(D) \(2/5\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(\sqrt{3/5}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> For a solid sphere, \(I_1 = \frac{2}{5}MR^2 \implies k_1 = \sqrt{2/5}\,R\). For a hollow spherical shell, \(I_2 = \frac{2}{3}MR^2 \implies k_2 = \sqrt{2/3}\,R\). Thus:
+        \[\frac{k_1}{k_2} = \frac{\sqrt{2/5}}{\sqrt{2/3}} = \sqrt{\frac{3}{5}}\]
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="q-meta">Question 9 • Single-Correct MCQ • Medium</div>
+      <p>Find the moment of inertia of a uniform thin rod of mass \(M\) and length \(L\) about an axis perpendicular to the rod and passing through a point at a distance \(L/4\) from one end.</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{1}{12}ML^2\)</li>
+        <li>(B) \(\frac{7}{48}ML^2\)</li>
+        <li>(C) \(\frac{5}{24}ML^2\)</li>
+        <li>(D) \(\frac{1}{3}ML^2\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\frac{7}{48}ML^2\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The distance from the centre of mass (at \(L/2\)) to the given axis (at \(L/4\)) is \(d = L/2 - L/4 = L/4\). By the parallel axes theorem:
+        \[I = I_C + Md^2 = \frac{1}{12}ML^2 + M\left(\frac{L}{4}\right)^2 = ML^2\left(\frac{1}{12} + \frac{1}{16}\right) = \frac{7}{48}ML^2\]
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="q-meta">Question 10 • Single-Correct MCQ • Medium</div>
+      <p>Two uniform thin circular rings, each of mass \(M\) and radius \(R\), are joined in the same plane so that they touch each other externally. What is the moment of inertia of the two-ring system about an axis passing through their point of contact and perpendicular to their plane?</p>
+      <ul class="options-list">
+        <li>(A) \(2MR^2\)</li>
+        <li>(B) \(3MR^2\)</li>
+        <li>(C) \(4MR^2\)</li>
+        <li>(D) \(5MR^2\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(4MR^2\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> For each ring, the centre of mass is at distance \(d = R\) from the point of contact, and \(I_C = MR^2\) perpendicular to the plane. By the parallel axes theorem, each ring has \(I_1 = MR^2 + MR^2 = 2MR^2\) about the point of contact. For two rings:
+        \[I = 2 \times 2MR^2 = 4MR^2\]
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="q-meta">Question 11 • Single-Correct MCQ • Hard</div>
+      <p>From a uniform circular disc of radius \(R\) and mass \(M\) (before cutting), a concentric circular hole of radius \(R/2\) is cut out. What is the moment of inertia of the remaining annular portion about its central perpendicular axis?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{3}{8}MR^2\)</li>
+        <li>(B) \(\frac{7}{16}MR^2\)</li>
+        <li>(C) \(\frac{15}{32}MR^2\)</li>
+        <li>(D) \(\frac{1}{4}MR^2\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(\frac{15}{32}MR^2\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The removed disc has radius \(R/2\), so its area is \(1/4\) of the original disc and its mass is \(m = M/4\). Its moment of inertia about the central axis is:
+        \[I_{\text{hole}} = \frac{1}{2}m\left(\frac{R}{2}\right)^2 = \frac{1}{2}\left(\frac{M}{4}\right)\left(\frac{R^2}{4}\right) = \frac{1}{32}MR^2\]
+        Subtracting this from the intact disc's \(I_{\text{full}} = \frac{1}{2}MR^2\):
+        \[I = \frac{1}{2}MR^2 - \frac{1}{32}MR^2 = \frac{15}{32}MR^2\]
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="q-meta">Question 12 • Single-Correct MCQ • Easy</div>
+      <p>A flywheel starting from rest accelerates uniformly with an angular acceleration of \(4\,\mathrm{rad/s^2}\). How many revolutions does it complete in the first \(5\,\mathrm{s}\)?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{10}{\pi}\)</li>
+        <li>(B) \(\frac{25}{\pi}\)</li>
+        <li>(C) \(\frac{50}{\pi}\)</li>
+        <li>(D) \(25\pi\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\frac{25}{\pi}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Angular displacement in \(t = 5\,\mathrm{s}\) from rest (\(\omega_0 = 0\)):
+        \[\theta = \frac{1}{2}\alpha t^2 = \frac{1}{2}(4)(5)^2 = 50\,\mathrm{rad}\]
+        Since one revolution equals \(2\pi\,\mathrm{rad}\), the number of revolutions is \(N = \frac{50}{2\pi} = \frac{25}{\pi}\).
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="q-meta">Question 13 • Single-Correct MCQ • Medium</div>
+      <p>A uniform horizontal beam of length \(4\,\mathrm{m}\) and mass \(20\,\mathrm{kg}\) is supported at its left end \(A\) and at a point \(B\) located \(1\,\mathrm{m}\) from its right end. What is the upward normal force exerted by the support at \(B\)? (Take \(g = 10\,\mathrm{m/s^2}\)).</p>
+      <ul class="options-list">
+        <li>(A) \(100\,\mathrm{N}\)</li>
+        <li>(B) \(\frac{200}{3}\,\mathrm{N}\)</li>
+        <li>(C) \(\frac{400}{3}\,\mathrm{N}\)</li>
+        <li>(D) \(150\,\mathrm{N}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(\frac{400}{3}\,\mathrm{N}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The weight \(W = 20 \times 10 = 200\,\mathrm{N}\) acts at the midpoint (\(2\,\mathrm{m}\) from \(A\)). Support \(B\) is at \(4 - 1 = 3\,\mathrm{m}\) from \(A\). Taking moments about \(A\) for rotational equilibrium:
+        \[N_B \times 3\,\mathrm{m} = 200\,\mathrm{N} \times 2\,\mathrm{m} \implies N_B = \frac{400}{3}\,\mathrm{N}\]
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="q-meta">Question 14 • Numerical Answer • Medium</div>
+      <p>A wheel with moment of inertia \(0.4\,\mathrm{kg\cdot m^2}\) is rotating at \(30\,\mathrm{rad/s}\). A constant braking torque brings it to rest in \(6\,\mathrm{s}\). Find the magnitude of the braking torque (in \(\mathrm{N\cdot m}\), integer).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(2\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Angular deceleration magnitude is:
+        \[|\alpha| = \frac{|\omega - \omega_0|}{t} = \frac{|0 - 30|}{6} = 5\,\mathrm{rad/s^2}\]
+        The magnitude of the braking torque is:
+        \[|\tau| = I|\alpha| = 0.4 \times 5 = 2\,\mathrm{N\cdot m}\]
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="3,4">
+      <div class="q-meta">Question 15 • Single-Correct MCQ • Hard</div>
+      <p>A uniform solid cylinder rolls without slipping down an inclined plane of inclination \(30^\circ\) with the horizontal. What is the linear acceleration of its centre of mass? (Take \(g = 10\,\mathrm{m/s^2}\)).</p>
+      <ul class="options-list">
+        <li>(A) \(2.5\,\mathrm{m/s^2}\)</li>
+        <li>(B) \(\frac{10}{3}\,\mathrm{m/s^2}\)</li>
+        <li>(C) \(5\,\mathrm{m/s^2}\)</li>
+        <li>(D) \(\frac{25}{7}\,\mathrm{m/s^2}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\frac{10}{3}\,\mathrm{m/s^2}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> For a uniform solid cylinder, \(I_C = \frac{1}{2}MR^2\), so \(\frac{I_C}{MR^2} = \frac{1}{2}\). Using the rolling acceleration formula:
+        \[a_C = \frac{g\sin\theta}{1 + I_C/(MR^2)} = \frac{10\sin 30^\circ}{1 + 1/2} = \frac{5}{3/2} = \frac{10}{3}\,\mathrm{m/s^2}\]
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="english" data-syllabus-items="2,3,4">
+      <div class="q-meta">Question 16 • Numerical Answer • Hard</div>
+      <p>A uniform solid sphere of mass \(2\,\mathrm{kg}\) and radius \(0.5\,\mathrm{m}\) is mounted to rotate freely about a fixed horizontal diameter. A light string wrapped around its equator is pulled with a constant tangential force of \(8\,\mathrm{N}\). Starting from rest, find the rotational kinetic energy (in \(\mathrm{J}\), integer) of the sphere after \(2\,\mathrm{s}\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(160\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Moment of inertia of the solid sphere about a diameter:
+        \[I = \frac{2}{5}MR^2 = \frac{2}{5}(2)(0.5)^2 = 0.2\,\mathrm{kg\cdot m^2}\]
+        Applied torque \(\tau = F R = 8 \times 0.5 = 4\,\mathrm{N\cdot m}\). Angular acceleration \(\alpha = \tau/I = 4/0.2 = 20\,\mathrm{rad/s^2}\).
+        After \(t = 2\,\mathrm{s}\), \(\omega = \alpha t = 20 \times 2 = 40\,\mathrm{rad/s}\).
+        Rotational kinetic energy:
+        \[K = \frac{1}{2}I\omega^2 = \frac{1}{2}(0.2)(40)^2 = 0.1 \times 1600 = 160\,\mathrm{J}\]
+      </div>
+    </article>
+
+    <h2>6. Common Pitfalls &amp; Concise Revision Recap</h2>
+    <section class="recap-box">
+      <h3>Key Pitfalls to Avoid in JEE Main</h3>
+      <ul>
+        <li><strong>Using \(\vec{F} = m\vec{a}\) for individual parts:</strong> Only \(\vec{F}_e = M\vec{a}_C\) holds for the system's centre of mass; internal forces cancel in pairs.</li>
+        <li><strong>Applying perpendicular axes theorem to 3D bodies:</strong> \(I_z = I_x + I_y\) is valid <em>only</em> for flat 2D laminas.</li>
+        <li><strong>Parallel axes theorem without COM:</strong> In \(I = I_C + Md^2\), \(I_C\) must be about an axis passing through the centre of mass.</li>
+        <li><strong>Confusing hinge reaction torque:</strong> In collision problems with a pivoted rod, linear momentum is not conserved because of the impulsive hinge force, but angular momentum about the pivot <em>is</em> conserved.</li>
+      </ul>
+      <h3>Quick Formula Recap</h3>
+      <p>\(\vec{r}_C = \frac{\sum m_i \vec{r}_i}{M}\) &nbsp;|&nbsp; \(\vec{\tau} = \vec{r} \times \vec{F} = \frac{d\vec{L}}{dt}\) &nbsp;|&nbsp; \(L = I\omega\) &nbsp;|&nbsp; \(I = Mk^2\) &nbsp;|&nbsp; \(I = I_C + Md^2\) &nbsp;|&nbsp; \(I_z = I_x + I_y\) &nbsp;|&nbsp; \(\tau = I\alpha\) &nbsp;|&nbsp; \(K = \frac{1}{2}I\omega^2\)</p>
+    </section>
+
+    <h2>7. Syllabus Coverage Checklist</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Syllabus Item</th>
+          <th>Individual Concept</th>
+          <th>Teaching Section</th>
+          <th>Worked Examples</th>
+          <th>Practice Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Centre of mass of a two-particle system</td>
+          <td>1.1 (c1)</td>
+          <td>Example 2 (e2)</td>
+          <td>Q1, Q3</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>Centre of mass of a rigid body (continuous &amp; composite)</td>
+          <td>1.2 (c2)</td>
+          <td>Example 1 (e1)</td>
+          <td>Q2</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Basic concepts of rotational motion</td>
+          <td>2.1 (c3)</td>
+          <td>Example 3, 8 (e3, e8)</td>
+          <td>Q12, Q16</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Moment of a force, torque</td>
+          <td>2.2 (c4)</td>
+          <td>Example 3 (e3)</td>
+          <td>Q5, Q7, Q16</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Angular momentum</td>
+          <td>2.3 (c5)</td>
+          <td>Example 4 (e4)</td>
+          <td>Q4</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Conservation of angular momentum and its applications</td>
+          <td>2.3 (c5)</td>
+          <td>Example 4 (e4)</td>
+          <td>Q6</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Moment of inertia</td>
+          <td>3.1 (c6)</td>
+          <td>Example 5, 6 (e5, e6)</td>
+          <td>Q8, Q9, Q11, Q15, Q16</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Radius of gyration</td>
+          <td>3.1 (c6)</td>
+          <td>Example 5 (e5)</td>
+          <td>Q8</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Values of moments of inertia for simple geometrical objects</td>
+          <td>3.1 (c6)</td>
+          <td>Example 5, 6 (e5, e6)</td>
+          <td>Q8, Q9, Q10, Q11</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Parallel and perpendicular axes theorems and applications</td>
+          <td>3.2 (c7)</td>
+          <td>Example 5, 6 (e5, e6)</td>
+          <td>Q9, Q10</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Equilibrium of rigid bodies</td>
+          <td>4.1 (c8)</td>
+          <td>Example 7 (e7)</td>
+          <td>Q13</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Rigid body rotation and equations of rotational motion</td>
+          <td>4.2 (c9)</td>
+          <td>Example 8 (e8)</td>
+          <td>Q12, Q14, Q15, Q16</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Comparison of linear and rotational motions</td>
+          <td>4.2 (c9)</td>
+          <td>Example 8 (e8)</td>
+          <td>Q14, Q15, Q16</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

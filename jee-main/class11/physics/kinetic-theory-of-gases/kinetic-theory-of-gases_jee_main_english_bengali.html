@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kinetic Theory of Gases — JEE Main Tutorial (English &amp; Bengali)</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'svg']
+      }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #F8FAFC;
+      color: #1E293B;
+      font-family: 'Noto Sans Bengali', 'Hind Siliguri', 'SolaimanLipi', 'Vrinda', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 20px 48px 20px;
+      background-color: #FFFFFF;
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 18px;
+      margin-bottom: 28px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 4px;
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+    }
+
+    .badge-teal {
+      background-color: #F0FDFA;
+      color: #0F766E;
+      border-color: #99F6E4;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      line-height: 1.25;
+      margin: 8px 0 6px 0;
+      color: #0F172A;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      line-height: 1.3;
+      margin: 32px 0 12px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #E2E8F0;
+      color: #0F172A;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      line-height: 1.35;
+      margin: 20px 0 8px 0;
+      color: #1E293B;
+    }
+
+    h4 {
+      font-size: 1.02rem;
+      line-height: 1.35;
+      margin: 14px 0 6px 0;
+      color: #0F766E;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .lang-block {
+      margin: 16px 0;
+      padding: 18px 20px;
+      border-radius: 8px;
+      border: 1px solid #CBD5E1;
+      background-color: #FFFFFF;
+    }
+
+    .lang-en {
+      border-left: 5px solid #2563EB;
+    }
+
+    .lang-bn {
+      border-left: 5px solid #0D9488;
+      background-color: #FAFFFE;
+    }
+
+    .lang-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .lang-en .lang-tag {
+      background-color: #DBEAFE;
+      color: #1E40AF;
+    }
+
+    .lang-bn .lang-tag {
+      background-color: #CCFBF1;
+      color: #115E59;
+    }
+
+    .formula-box {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #2563EB;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      max-width: 100%;
+    }
+
+    .note-box {
+      background-color: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid #D97706;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+    }
+
+    .example-card {
+      margin: 18px 0;
+      padding: 18px 20px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      background-color: #F8FAFC;
+    }
+
+    .question-card {
+      margin: 18px 0;
+      padding: 18px 20px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      background-color: #FFFFFF;
+    }
+
+    .q-meta {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 8px;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 10px 0 14px 0;
+    }
+
+    .options-list li {
+      padding: 5px 10px;
+      margin-bottom: 5px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 4px;
+    }
+
+    .answer-box {
+      background-color: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-radius: 5px;
+      padding: 8px 12px;
+      margin: 10px 0;
+      font-weight: 600;
+      color: #166534;
+    }
+
+    .solution-box {
+      background-color: #F8FAFC;
+      border-top: 1px dashed #CBD5E1;
+      padding-top: 10px;
+      margin-top: 10px;
+    }
+
+    .diagram-box {
+      margin: 16px 0;
+      padding: 12px;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      background-color: #FFFFFF;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .diagram-box svg {
+      max-width: 560px;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      font-size: 0.88rem;
+      color: #475569;
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+
+    th {
+      background-color: #F1F5F9;
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    mjx-container {
+      max-width: 100%;
+      white-space: normal;
+    }
+
+    @page {
+      size: A4;
+      margin: 16mm;
+    }
+
+    @media print {
+      html, body {
+        background-color: #FFFFFF;
+        font-size: 11pt;
+      }
+
+      main {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      h2, h3, h4 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      .example-card, .question-card, .diagram-box, .formula-box, .note-box, tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .lang-block {
+        border-color: #94A3B8;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+<main>
+
+  <!-- HEADER & OVERVIEW -->
+  <header class="doc-header">
+    <div class="badge-row">
+      <span class="badge">JEE Main Physics</span>
+      <span class="badge badge-teal">English &amp; বাংলা (Bengali)</span>
+    </div>
+    <h1>Kinetic Theory of Gases</h1>
+    <p style="font-size: 1.25rem; font-weight: 600; color: #0F766E; margin-bottom: 0;">গ্যাসের গতিতত্ত্ব</p>
+  </header>
+
+  <section>
+    <div class="lang-block lang-en">
+      <span class="lang-tag">English</span>
+      <h3>Exam Context &amp; Learning Objectives</h3>
+      <p>The Kinetic Theory of Gases bridges macroscopic thermodynamics (pressure, volume, temperature, and specific heat) with the microscopic motion of molecules. In JEE Main, questions frequently test formula selection under specific constraints (constant pressure, constant volume, or isothermal conditions), energy equipartition for gas mixtures, and scaling laws for molecular speeds and mean free path.</p>
+      <p>After studying this tutorial, you will be able to:</p>
+      <ul>
+        <li>Apply the ideal gas equation of state across connected vessels, density changes, and gas mixtures, and compute work done on compressing a gas along various \(P\)-\(V\) paths.</li>
+        <li>State the kinetic theory assumptions, relate pressure to molecular momentum transfer, interpret absolute temperature microscopically, and compare \(v_{\mathrm{rms}}\), \(v_{\mathrm{avg}}\), and \(v_{\mathrm{mp}}\).</li>
+        <li>Determine degrees of freedom and apply the law of equipartition of energy to calculate \(C_V\), \(C_P\), and \(\gamma\) for pure gases and mixtures.</li>
+        <li>Analyze how mean free path depends on temperature, pressure, number density, and molecular diameter, and connect macroscopic gas constants using Avogadro's number.</li>
+      </ul>
+    </div>
+
+    <div class="lang-block lang-bn">
+      <span class="lang-tag">বাংলা (Bengali)</span>
+      <h3>পরীক্ষার প্রেক্ষাপট ও শিখন উদ্দেশ্য</h3>
+      <p>গ্যাসের গতিতত্ত্ব (Kinetic Theory of Gases) স্থূল তাপগতিবিদ্যা (চাপ, আয়তন, তাপমাত্রা ও আপেক্ষিক তাপ)-র সঙ্গে অণুগুলোর সূক্ষ্ম বা আণবিক গতির সেতুবন্ধন তৈরি করে। JEE Main পরীক্ষায় প্রায়ই নির্দিষ্ট শর্তে (স্থির চাপ, স্থির আয়তন বা সমোষ্ণ প্রক্রিয়া) সঠিক সূত্র নির্বাচন, গ্যাস মিশ্রণের ক্ষেত্রে শক্তির সমবিভাজন নীতি এবং আণবিক বেগ ও গড় মুক্ত পথের আনুপাতিক পরিবর্তন নিয়ে প্রশ্ন আসে।</p>
+      <p>এই টিউটোরিয়ালটি পড়ার পর তুমি যা যা করতে পারবে:</p>
+      <ul>
+        <li>সংযুক্ত পাত্র, ঘনত্ব পরিবর্তন এবং গ্যাস মিশ্রণের ক্ষেত্রে আদর্শ গ্যাসের অবস্থার সমীকরণ প্রয়োগ করতে পারবে এবং বিভিন্ন \(P\)-\(V\) পথে গ্যাসকে সংকুচিত করতে কৃতকার্য গণনা করতে পারবে।</li>
+        <li>গতিতত্ত্বের স্বীকার্যসমূহ বিবৃত করতে পারবে, আণবিক ভরবেগের পরিবর্তনের সঙ্গে চাপের সম্পর্ক স্থাপন করতে পারবে, পরম তাপমাত্রার গতীয় ব্যাখ্যা দিতে পারবে এবং \(v_{\mathrm{rms}}\), \(v_{\mathrm{avg}}\) ও \(v_{\mathrm{mp}}\)-এর তুলনা করতে পারবে।</li>
+        <li>স্বাধীনতার মাত্রা নির্ণয় করতে পারবে এবং শক্তির সমবিভাজন নীতি প্রয়োগ করে বিশুদ্ধ গ্যাস ও গ্যাস মিশ্রণের জন্য \(C_V\), \(C_P\) ও \(\gamma\) নির্ণয় করতে পারবে।</li>
+        <li>তাপমাত্রা, চাপ, অণুর সংখ্যা-ঘনত্ব এবং আণবিক ব্যাসের ওপর গড় মুক্ত পথ কীভাবে নির্ভর করে তা বিশ্লেষণ করতে পারবে এবং অ্যাভোগাড্রো সংখ্যার সাহায্যে স্থূল গ্যাস ধ্রুবকগুলোর সম্পর্ক স্থাপন করতে পারবে।</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SECTION 1: EQUATION OF STATE & WORK DONE -->
+  <h2>1. Equation of State of a Perfect Gas &amp; Work Done on Compressing a Gas<br><span style="font-size: 1.05rem; color: #0F766E;">১. আদর্শ গ্যাসের অবস্থার সমীকরণ এবং গ্যাস সংকোচনে কৃতকার্য</span></h2>
+
+  <div class="lang-block lang-en" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-tag">English</span>
+    <h3>1.1 Perfect (Ideal) Gas Equation of State</h3>
+    <p>A <strong>perfect gas</strong> (or ideal gas) is a theoretical model in which gas molecules behave as non-interacting point particles undergoing elastic collisions. Real gases approximate this behavior closely at <strong>low pressure</strong> and <strong>high temperature</strong>, where intermolecular spacing is large and potential energy between molecules is negligible.</p>
+    <p>Combining Boyle's law (\(P \propto 1/V\) at constant \(T, n\)), Charles's law (\(V \propto T\) at constant \(P, n\)), and Avogadro's law (\(V \propto n\) at constant \(P, T\)) yields the <strong>ideal gas equation of state</strong>:</p>
+    <div class="formula-box">
+      \[ PV = nRT = N k_B T \]
+    </div>
+    <p>Here, \(P\) is absolute pressure (\(\mathrm{Pa}\)), \(V\) is volume (\(\mathrm{m^3}\)), \(n = m/M\) is the number of moles (\(\mathrm{mol}\)), \(T\) is absolute temperature (\(\mathrm{K}\)), \(N\) is the total number of molecules, \(R = 8.314\,\mathrm{J\,mol^{-1}\,K^{-1}}\) is the universal gas constant, and \(k_B = R/N_A \approx 1.38 \times 10^{-23}\,\mathrm{J\,K^{-1}}\) is the Boltzmann constant.</p>
+    <p>Useful equivalent forms for JEE Main problems include:</p>
+    <ul>
+      <li><strong>Density form:</strong> Since \(n = m/M\) and density \(\rho = m/V\), we obtain \(P = \frac{\rho R T}{M}\). Thus, for a fixed gas, \(\frac{P}{\rho T} = \text{constant}\) (written symbolically as \(\frac{P_1}{\rho_1 T_1} = \frac{P_2}{\rho_2 T_2}\)).</li>
+      <li><strong>Dalton's Law of Partial Pressures:</strong> For a non-reacting mixture of ideal gases in volume \(V\) at temperature \(T\), total pressure is the sum of partial pressures: \(P = P_1 + P_2 + \dots = \frac{(n_1 + n_2 + \dots)RT}{V}\).</li>
+      <li><strong>Connected vessels:</strong> When two vessels at different states are connected without gas leakage, total moles remain conserved: \(n_1 + n_2 = n_1' + n_2'\).</li>
+    </ul>
+
+    <h3>1.2 Work Done on Compressing a Gas</h3>
+    <p>When an external agent compresses a gas quasi-statically (slowly enough that pressure \(P\) remains uniform throughout the gas at every instant), the gas volume decreases from \(V_i\) to \(V_f\) (\(V_f &lt; V_i\)).</p>
+    <p>In physics, we carefully distinguish two sign conventions:</p>
+    <ul>
+      <li><strong>Work done by the gas:</strong> \(W_{\mathrm{by}} = \int_{V_i}^{V_f} P\,dV\). During compression (\(dV &lt; 0\)), \(W_{\mathrm{by}} &lt; 0\).</li>
+      <li><strong>Work done on the gas:</strong> \(W_{\mathrm{on}} = -W_{\mathrm{by}} = -\int_{V_i}^{V_f} P\,dV = \int_{V_f}^{V_i} P\,dV\). During compression, \(W_{\mathrm{on}} &gt; 0\) because the external force acts in the direction of inward displacement of the piston.</li>
+    </ul>
+    <p>Geometrically, the magnitude of work done equals the <strong>area under the \(P\)-\(V\) curve</strong> projected onto the volume axis.</p>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 520 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="520" height="260" fill="#FFFFFF"/>
+        <!-- Axes -->
+        <line x1="70" y1="220" x2="480" y2="220" stroke="#1E293B" stroke-width="2"/>
+        <line x1="70" y1="220" x2="70" y2="25" stroke="#1E293B" stroke-width="2"/>
+        <polygon points="480,220 470,215 470,225" fill="#1E293B"/>
+        <polygon points="70,25 65,35 75,35" fill="#1E293B"/>
+        <text x="488" y="224" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1E293B">V</text>
+        <text x="64" y="18" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1E293B">P</text>
+
+        <!-- Shaded area under isothermal compression curve -->
+        <path d="M 150 220 L 150 75 Q 240 135 390 155 L 390 220 Z" fill="#DBEAFE" opacity="0.75"/>
+        <!-- Isobaric line (dashed) -->
+        <line x1="390" y1="155" x2="150" y2="155" stroke="#0D9488" stroke-width="2.5" stroke-dasharray="6,4"/>
+        <!-- Isothermal curve -->
+        <path d="M 390 155 Q 240 135 150 75" fill="none" stroke="#2563EB" stroke-width="3"/>
+        <!-- Arrow on isothermal curve showing compression -->
+        <polygon points="245,123 256,122 251,132" fill="#2563EB"/>
+        <!-- Arrow on isobaric line -->
+        <polygon points="260,155 271,150 271,160" fill="#0D9488"/>
+
+        <!-- Vertical dashed lines to V axis -->
+        <line x1="150" y1="75" x2="150" y2="220" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4,4"/>
+        <line x1="390" y1="155" x2="390" y2="220" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+        <!-- Points -->
+        <circle cx="390" cy="155" r="4.5" fill="#1E293B"/>
+        <circle cx="150" cy="75" r="4.5" fill="#2563EB"/>
+        <circle cx="150" cy="155" r="4.5" fill="#0D9488"/>
+
+        <!-- Labels -->
+        <text x="142" y="238" font-family="sans-serif" font-size="13" fill="#1E293B">V₂</text>
+        <text x="382" y="238" font-family="sans-serif" font-size="13" fill="#1E293B">V₁</text>
+        <text x="398" y="152" font-family="sans-serif" font-size="13" fill="#1E293B">Initial (P₁, V₁)</text>
+        <text x="82" y="72" font-family="sans-serif" font-size="12" fill="#2563EB">Isothermal</text>
+        <text x="200" y="173" font-family="sans-serif" font-size="12" fill="#0D9488">Isobaric (P = P₁)</text>
+        <text x="215" y="205" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E40AF">Area = |W|</text>
+      </svg>
+      <div class="diagram-caption">Figure 1: Compression from \(V_1\) to \(V_2\). Isothermal compression requires more work than isobaric compression at \(P_1\) because pressure rises during isothermal compression.</div>
+    </div>
+
+    <p>Key formulas for work done <strong>on</strong> \(n\) moles of an ideal gas during compression from \(V_i\) to \(V_f\) (\(V_f &lt; V_i\)):</p>
+    <ul>
+      <li><strong>Isobaric (\(P = \text{const}\)):</strong> \(W_{\mathrm{on}} = -P(V_f - V_i) = P(V_i - V_f) = nR(T_i - T_f) &gt; 0\).</li>
+      <li><strong>Isochoric (\(V = \text{const}\)):</strong> \(W_{\mathrm{on}} = 0\) (no volume change).</li>
+      <li><strong>Isothermal (\(T = \text{const}\)):</strong> \(P = nRT/V\), so \(W_{\mathrm{on}} = -nRT \ln\left(\frac{V_f}{V_i}\right) = nRT \ln\left(\frac{V_i}{V_f}\right) = nRT \ln\left(\frac{P_f}{P_i}\right) &gt; 0\).</li>
+      <li><strong>Adiabatic (\(PV^\gamma = \text{const}\)):</strong> \(W_{\mathrm{on}} = \frac{P_f V_f - P_i V_i}{\gamma - 1} = \frac{nR(T_f - T_i)}{\gamma - 1} &gt; 0\) (since temperature rises during adiabatic compression).</li>
+    </ul>
+  </div>
+
+  <div class="lang-block lang-bn" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="bengali" data-syllabus-items="1">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <h3>১.১ আদর্শ গ্যাসের অবস্থার সমীকরণ</h3>
+    <p><strong>আদর্শ গ্যাস</strong> (Perfect Gas) হলো এমন একটি তাত্ত্বিক মডেল যেখানে গ্যাসের অণুগুলোকে পরস্পরের সঙ্গে আকর্ষণ-বিকর্ষণহীন বিন্দু-ভর হিসেবে ধরা হয় এবং তারা কেবল স্থিতিস্থাপক সংঘর্ষে অংশ নেয়। বাস্তব গ্যাসগুলো <strong>নিম্ন চাপ</strong> ও <strong>উচ্চ তাপমাত্রায়</strong> প্রায় আদর্শ গ্যাসের মতো আচরণ করে, কারণ তখন অণুগুলোর মধ্যে দূরত্ব অনেক বেশি থাকে এবং আন্তঃআণবিক স্থিতিশক্তি নগণ্য হয়।</p>
+    <p>বয়েলের সূত্র (স্থির \(T, n\)-এ \(P \propto 1/V\)), চার্লসের সূত্র (স্থির \(P, n\)-এ \(V \propto T\)) এবং অ্যাভোগাড্রোর সূত্র (স্থির \(P, T\)-এ \(V \propto n\)) সমন্বয় করে <strong>আদর্শ গ্যাসের অবস্থার সমীকরণ</strong> পাওয়া যায়:</p>
+    <div class="formula-box">
+      \[ PV = nRT = N k_B T \]
+    </div>
+    <p>এখানে \(P\) হলো পরম চাপ (\(\mathrm{Pa}\)), \(V\) হলো আয়তন (\(\mathrm{m^3}\)), \(n = m/M\) হলো মোল সংখ্যা (\(\mathrm{mol}\)), \(T\) হলো পরম তাপমাত্রা (\(\mathrm{K}\)), \(N\) হলো মোট অণুর সংখ্যা, \(R = 8.314\,\mathrm{J\,mol^{-1}\,K^{-1}}\) হলো সর্বজনীন গ্যাস ধ্রুবক এবং \(k_B = R/N_A \approx 1.38 \times 10^{-23}\,\mathrm{J\,K^{-1}}\) হলো বোল্টজম্যান ধ্রুবক।</p>
+    <p>JEE Main-এর অঙ্কের জন্য প্রয়োজনীয় কয়েকটি রূপ:</p>
+    <ul>
+      <li><strong>ঘনত্বের রূপ:</strong> যেহেতু \(n = m/M\) এবং ঘনত্ব \(\rho = m/V\), তাই \(P = \frac{\rho R T}{M}\)। অর্থাৎ নির্দিষ্ট গ্যাসের জন্য \(\frac{P_1}{\rho_1 T_1} = \frac{P_2}{\rho_2 T_2}\)।</li>
+      <li><strong>ডাল্টনের আংশিক চাপের সূত্র:</strong> \(T\) তাপমাত্রায় \(V\) আয়তনে পরস্পর বিক্রিয়াহীন একাধিক আদর্শ গ্যাসের মিশ্রণের মোট চাপ হলো আংশিক চাপগুলোর সমষ্টি: \(P = P_1 + P_2 + \dots = \frac{(n_1 + n_2 + \dots)RT}{V}\)।</li>
+      <li><strong>সংযুক্ত পাত্র:</strong> গ্যাস লিক না করে দুটি পাত্র যুক্ত করা হলে মোট মোল সংখ্যা সংরক্ষিত থাকে: \(n_1 + n_2 = n_1' + n_2'\)।</li>
+    </ul>
+
+    <h3>১.২ গ্যাস সংকোচনে কৃতকার্য</h3>
+    <p>যখন কোনো বাহ্যিক বল গ্যাসকে ধীরে ধীরে (quasi-statically) সংকুচিত করে, তখন গ্যাসের আয়তন \(V_i\) থেকে কমে \(V_f\) হয় (\(V_f &lt; V_i\))।</p>
+    <p>পদার্থবিজ্ঞানে চিহ্ন-প্রথা (sign convention) ভালোভাবে মনে রাখা জরুরি:</p>
+    <ul>
+      <li><strong>গ্যাস কর্তৃক কৃতকার্য:</strong> \(W_{\mathrm{by}} = \int_{V_i}^{V_f} P\,dV\)। সংকোচনের সময় (\(dV &lt; 0\)), \(W_{\mathrm{by}} &lt; 0\) হয়।</li>
+      <li><strong>গ্যাসের ওপর কৃতকার্য:</strong> \(W_{\mathrm{on}} = -W_{\mathrm{by}} = -\int_{V_i}^{V_f} P\,dV = \int_{V_f}^{V_i} P\,dV\)। সংকোচনের সময় \(W_{\mathrm{on}} &gt; 0\) হয়, কারণ বাহ্যিক বল পিস্টনের ভেতরের দিকের সরণের অভিমুখে ক্রিয়া করে।</li>
+    </ul>
+    <p>জ্যামিতিকভাবে, কৃতকার্যের মান \(P\)-\(V\) লেখচিত্র এবং আয়তন অক্ষের মধ্যবর্তী <strong>ক্ষেত্রফলের সমান</strong>।</p>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 520 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="520" height="260" fill="#FFFFFF"/>
+        <line x1="70" y1="220" x2="480" y2="220" stroke="#1E293B" stroke-width="2"/>
+        <line x1="70" y1="220" x2="70" y2="25" stroke="#1E293B" stroke-width="2"/>
+        <polygon points="480,220 470,215 470,225" fill="#1E293B"/>
+        <polygon points="70,25 65,35 75,35" fill="#1E293B"/>
+        <text x="488" y="224" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1E293B">V</text>
+        <text x="64" y="18" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1E293B">P</text>
+
+        <path d="M 150 220 L 150 75 Q 240 135 390 155 L 390 220 Z" fill="#DBEAFE" opacity="0.75"/>
+        <line x1="390" y1="155" x2="150" y2="155" stroke="#0D9488" stroke-width="2.5" stroke-dasharray="6,4"/>
+        <path d="M 390 155 Q 240 135 150 75" fill="none" stroke="#2563EB" stroke-width="3"/>
+        <polygon points="245,123 256,122 251,132" fill="#2563EB"/>
+        <polygon points="260,155 271,150 271,160" fill="#0D9488"/>
+
+        <line x1="150" y1="75" x2="150" y2="220" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4,4"/>
+        <line x1="390" y1="155" x2="390" y2="220" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+        <circle cx="390" cy="155" r="4.5" fill="#1E293B"/>
+        <circle cx="150" cy="75" r="4.5" fill="#2563EB"/>
+        <circle cx="150" cy="155" r="4.5" fill="#0D9488"/>
+
+        <text x="142" y="238" font-family="sans-serif" font-size="13" fill="#1E293B">V₂</text>
+        <text x="382" y="238" font-family="sans-serif" font-size="13" fill="#1E293B">V₁</text>
+        <text x="396" y="152" font-family="sans-serif" font-size="12" fill="#1E293B">প্রাথমিক (P₁, V₁)</text>
+        <text x="80" y="72" font-family="sans-serif" font-size="12" fill="#2563EB">সমোষ্ণ</text>
+        <text x="200" y="173" font-family="sans-serif" font-size="12" fill="#0D9488">সমচাপ (P = P₁)</text>
+        <text x="205" y="205" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E40AF">ক্ষেত্রফল = |W|</text>
+      </svg>
+      <div class="diagram-caption">চিত্র ১: \(V_1\) থেকে \(V_2\) আয়তনে সংকোচন। সমোষ্ণ সংকোচনে চাপ বৃদ্ধি পায় বলে সমচাপ সংকোচনের তুলনায় বেশি কাজ করতে হয়।</div>
+    </div>
+
+    <p>\(V_i\) থেকে \(V_f\) (\(V_f &lt; V_i\)) সংকোচনে \(n\) মোল আদর্শ গ্যাসের <strong>ওপর</strong> কৃতকার্যের সূত্র:</p>
+    <ul>
+      <li><strong>সমচাপীয় (স্থির \(P\)):</strong> \(W_{\mathrm{on}} = P(V_i - V_f) = nR(T_i - T_f) &gt; 0\)।</li>
+      <li><strong>সমআয়তনিক (স্থির \(V\)):</strong> \(W_{\mathrm{on}} = 0\)।</li>
+      <li><strong>সমোষ্ণ (স্থির \(T\)):</strong> \(W_{\mathrm{on}} = nRT \ln\left(\frac{V_i}{V_f}\right) = nRT \ln\left(\frac{P_f}{P_i}\right) &gt; 0\)।</li>
+      <li><strong>রুদ্ধতাপীয় (\(PV^\gamma = \text{ধ্রুবক}\)):</strong> \(W_{\mathrm{on}} = \frac{P_f V_f - P_i V_i}{\gamma - 1} = \frac{nR(T_f - T_i)}{\gamma - 1} &gt; 0\)।</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 2: KTG ASSUMPTIONS, PRESSURE, TEMPERATURE, RMS SPEED -->
+  <h2>2. Kinetic Theory of Gases: Assumptions, Pressure, Temperature &amp; RMS Speed<br><span style="font-size: 1.05rem; color: #0F766E;">২. গ্যাসের গতিতত্ত্ব: স্বীকার্য, চাপ, তাপমাত্রার গতীয় ব্যাখ্যা ও RMS বেগ</span></h2>
+
+  <div class="lang-block lang-en" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-tag">English</span>
+    <h3>2.1 Fundamental Assumptions of Kinetic Theory</h3>
+    <ol>
+      <li>A gas consists of a very large number of identical, tiny molecules moving in ceaseless random motion in all directions.</li>
+      <li>The volume of the molecules themselves is negligible compared to the volume of the container.</li>
+      <li>Molecules exert no intermolecular forces on each other except during brief collisions.</li>
+      <li>All collisions (molecule-molecule and molecule-wall) are perfectly elastic, conserving kinetic energy and linear momentum.</li>
+      <li>The duration of a collision is negligible compared to the time spent moving freely between collisions.</li>
+      <li>Between collisions, molecules move in straight lines with uniform velocity (neglecting gravity).</li>
+    </ol>
+
+    <h3>2.2 Concept and Derivation of Pressure</h3>
+    <p>Consider \(N\) molecules, each of mass \(m\), inside a cubical vessel of side \(L\) and volume \(V = L^3\). A molecule moving with velocity \(\vec{v} = (v_x, v_y, v_z)\) hits the face perpendicular to the \(x\)-axis elastically. Its \(x\)-velocity reverses from \(+v_x\) to \(-v_x\), transferring momentum \(\Delta p_x = 2mv_x\) to the wall.</p>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 420 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="420" height="220" fill="#FFFFFF"/>
+        <!-- Cube back face -->
+        <rect x="145" y="30" width="150" height="120" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,4"/>
+        <!-- Cube front face -->
+        <rect x="105" y="60" width="150" height="120" fill="#F8FAFC" fill-opacity="0.5" stroke="#1E293B" stroke-width="2"/>
+        <!-- Connecting edges -->
+        <line x1="105" y1="60" x2="145" y2="30" stroke="#1E293B" stroke-width="2"/>
+        <line x1="255" y1="60" x2="295" y2="30" stroke="#1E293B" stroke-width="2"/>
+        <line x1="255" y1="180" x2="295" y2="150" stroke="#1E293B" stroke-width="2"/>
+        <line x1="105" y1="180" x2="145" y2="150" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,4"/>
+        <!-- Right shaded wall -->
+        <polygon points="255,60 295,30 295,150 255,180" fill="#DBEAFE" opacity="0.6" stroke="#2563EB" stroke-width="2"/>
+
+        <!-- Molecule & velocity vectors -->
+        <circle cx="190" cy="115" r="7" fill="#0D9488"/>
+        <line x1="197" y1="115" x2="265" y2="115" stroke="#2563EB" stroke-width="2.5"/>
+        <polygon points="268,115 258,110 258,120" fill="#2563EB"/>
+        <line x1="268" y1="105" x2="225" y2="105" stroke="#DC2626" stroke-width="2" stroke-dasharray="3,2"/>
+        <polygon points="222,105 232,100 232,110" fill="#DC2626"/>
+
+        <!-- Labels -->
+        <text x="172" y="198" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">L</text>
+        <text x="215" y="132" font-family="sans-serif" font-size="12" fill="#2563EB">+vₓ (incident)</text>
+        <text x="210" y="96" font-family="sans-serif" font-size="12" fill="#DC2626">−vₓ (rebound)</text>
+        <text x="305" y="95" font-family="sans-serif" font-size="12" fill="#1E40AF">Wall area = L²</text>
+      </svg>
+      <div class="diagram-caption">Figure 2: Elastic collision of a gas molecule with the right wall of a cubical container of side \(L\), transferring momentum \(2mv_x\) per impact.</div>
+    </div>
+
+    <p>The time between successive impacts on the same wall is \(\Delta t = \frac{2L}{v_x}\), so the average force exerted by one molecule is \(F_x = \frac{\Delta p_x}{\Delta t} = \frac{mv_x^2}{L}\). Summing over all \(N\) molecules and using isotropy (\(\overline{v_x^2} = \overline{v_y^2} = \overline{v_z^2} = \frac{1}{3}\overline{v^2} = \frac{1}{3}v_{\mathrm{rms}}^2\)):</p>
+    <div class="formula-box">
+      \[ P = \frac{1}{3} \frac{Nm}{V} v_{\mathrm{rms}}^2 = \frac{1}{3} \rho v_{\mathrm{rms}}^2 = \frac{2}{3} \frac{E_t}{V} \]
+    </div>
+    <p>Here, \(\rho = Nm/V\) is the gas density, and \(E_t = \frac{1}{2} N m v_{\mathrm{rms}}^2\) is the total translational kinetic energy of the gas. Thus, gas pressure equals two-thirds of the translational kinetic energy per unit volume.</p>
+
+    <h3>2.3 Kinetic Interpretation of Temperature</h3>
+    <p>Comparing \(PV = \frac{1}{3}Nm v_{\mathrm{rms}}^2\) with \(PV = Nk_B T = nRT\) gives:</p>
+    <div class="formula-box">
+      \[ \frac{1}{2} m v_{\mathrm{rms}}^2 = \frac{3}{2} k_B T \qquad \text{and} \qquad E_t = \frac{3}{2} n R T \]
+    </div>
+    <p><strong>Key insight:</strong> The average translational kinetic energy of a gas molecule depends <em>only</em> on the absolute temperature \(T\) and is independent of the nature (molar mass), pressure, or volume of the ideal gas. At \(T = 0\,\mathrm{K}\) (absolute zero), classical translational molecular motion ceases.</p>
+
+    <h3>2.4 Molecular Speeds: RMS, Average, and Most Probable</h3>
+    <p>Because molecules undergo continuous random collisions, they have a Maxwell–Boltzmann distribution of speeds. Three characteristic speeds are defined (where \(M = N_A m\) is molar mass in \(\mathrm{kg\,mol^{-1}}\)):</p>
+    <ul>
+      <li><strong>Root-Mean-Square (RMS) speed:</strong> \(v_{\mathrm{rms}} = \sqrt{\overline{v^2}} = \sqrt{\frac{3RT}{M}} = \sqrt{\frac{3k_B T}{m}} = \sqrt{\frac{3P}{\rho}}\).</li>
+      <li><strong>Average (mean) speed:</strong> \(v_{\mathrm{avg}} = \overline{v} = \sqrt{\frac{8RT}{\pi M}} \approx \sqrt{\frac{2.55\,RT}{M}}\).</li>
+      <li><strong>Most probable speed:</strong> \(v_{\mathrm{mp}} = \sqrt{\frac{2RT}{M}}\) (speed possessed by the maximum fraction of molecules).</li>
+    </ul>
+    <p>At any given temperature, the speed ordering and ratio are always:</p>
+    <div class="formula-box">
+      \[ v_{\mathrm{mp}} &lt; v_{\mathrm{avg}} &lt; v_{\mathrm{rms}} \qquad \text{and} \qquad v_{\mathrm{mp}} : v_{\mathrm{avg}} : v_{\mathrm{rms}} = \sqrt{2} : \sqrt{\frac{8}{\pi}} : \sqrt{3} \approx 1 : 1.128 : 1.225 \]
+    </div>
+  </div>
+
+  <div class="lang-block lang-bn" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="bengali" data-syllabus-items="2">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <h3>২.১ গ্যাসের গতিতত্ত্বের মৌলিক স্বীকার্যসমূহ</h3>
+    <ol>
+      <li>যেকোনো গ্যাস অসংখ্য অভিন্ন ও অতি ক্ষুদ্র অণু দ্বারা গঠিত, যারা সর্বদা সব দিকে এলোমেলোভাবে গতিশীল থাকে।</li>
+      <li>পাত্রের মোট আয়তনের তুলনায় গ্যাস অণুগুলোর নিজস্ব আয়তন নগণ্য।</li>
+      <li>সংঘর্ষের মুহূর্ত ছাড়া অণুগুলোর মধ্যে কোনো আন্তঃআণবিক আকর্ষণ বা বিকর্ষণ বল ক্রিয়া করে না।</li>
+      <li>অণু-অণু এবং অণু-দেয়ালের সমস্ত সংঘর্ষ সম্পূর্ণ স্থিতিস্থাপক, অর্থাৎ গতিশক্তি ও রৈখিক ভরবেগ সংরক্ষিত থাকে।</li>
+      <li>দুটি পরপর সংঘর্ষের মধ্যবর্তী সময়ের তুলনায় সংঘর্ষের স্থায়িত্বকাল নগণ্য।</li>
+      <li>দুটি সংঘর্ষের মাঝে অণুগুলো সমবেগে সরলরেখায় চলে (অভিকর্ষজ প্রভাব উপেক্ষিত)।</li>
+    </ol>
+
+    <h3>২.২ চাপের ধারণা ও সমীকরণ</h3>
+    <p>ধরা যাক \(L\) বাহুবিশিষ্ট একটি ঘনকাকৃতি পাত্রে (\(V = L^3\)) \(m\) ভরের \(N\)-টি অণু আছে। \(\vec{v} = (v_x, v_y, v_z)\) বেগে চলমান একটি অণু \(x\)-অক্ষের লম্ব দেয়ালে স্থিতিস্থাপক সংঘর্ষ করলে তার \(x\)-বেগ \(+v_x\) থেকে \(-v_x\) হয়, ফলে দেয়ালে স্থানান্তরিত ভরবেগ \(\Delta p_x = 2mv_x\)।</p>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 420 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="420" height="220" fill="#FFFFFF"/>
+        <rect x="145" y="30" width="150" height="120" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,4"/>
+        <rect x="105" y="60" width="150" height="120" fill="#F8FAFC" fill-opacity="0.5" stroke="#1E293B" stroke-width="2"/>
+        <line x1="105" y1="60" x2="145" y2="30" stroke="#1E293B" stroke-width="2"/>
+        <line x1="255" y1="60" x2="295" y2="30" stroke="#1E293B" stroke-width="2"/>
+        <line x1="255" y1="180" x2="295" y2="150" stroke="#1E293B" stroke-width="2"/>
+        <line x1="105" y1="180" x2="145" y2="150" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,4"/>
+        <polygon points="255,60 295,30 295,150 255,180" fill="#DBEAFE" opacity="0.6" stroke="#2563EB" stroke-width="2"/>
+
+        <circle cx="190" cy="115" r="7" fill="#0D9488"/>
+        <line x1="197" y1="115" x2="265" y2="115" stroke="#2563EB" stroke-width="2.5"/>
+        <polygon points="268,115 258,110 258,120" fill="#2563EB"/>
+        <line x1="268" y1="105" x2="225" y2="105" stroke="#DC2626" stroke-width="2" stroke-dasharray="3,2"/>
+        <polygon points="222,105 232,100 232,110" fill="#DC2626"/>
+
+        <text x="172" y="198" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">L</text>
+        <text x="215" y="132" font-family="sans-serif" font-size="12" fill="#2563EB">+vₓ (আপতিত)</text>
+        <text x="210" y="96" font-family="sans-serif" font-size="12" fill="#DC2626">−vₓ (প্রতিফলিত)</text>
+        <text x="303" y="95" font-family="sans-serif" font-size="12" fill="#1E40AF">দেয়াল = L²</text>
+      </svg>
+      <div class="diagram-caption">চিত্র ২: \(L\) বাহুর ঘনকাকৃতি পাত্রের ডান দেয়ালে অণুর স্থিতিস্থাপক সংঘর্ষ, যেখানে প্রতি সংঘর্ষে \(2mv_x\) ভরবেগ স্থানান্তরিত হয়।</div>
+    </div>
+
+    <p>একই দেয়ালে পরপর দুটি সংঘর্ষের মধ্যবর্তী সময় \(\Delta t = \frac{2L}{v_x}\), তাই একটি অণুর প্রযুক্ত গড় বল \(F_x = \frac{mv_x^2}{L}\)। সব \(N\)-টি অণুর জন্য যোগ করে এবং সমদিকধর্মিতা (\(\overline{v_x^2} = \overline{v_y^2} = \overline{v_z^2} = \frac{1}{3}v_{\mathrm{rms}}^2\)) ব্যবহার করে পাই:</p>
+    <div class="formula-box">
+      \[ P = \frac{1}{3} \frac{Nm}{V} v_{\mathrm{rms}}^2 = \frac{1}{3} \rho v_{\mathrm{rms}}^2 = \frac{2}{3} \frac{E_t}{V} \]
+    </div>
+    <p>এখানে \(\rho = Nm/V\) হলো গ্যাসের ঘনত্ব এবং \(E_t = \frac{1}{2} N m v_{\mathrm{rms}}^2\) হলো গ্যাসের মোট রৈখিক গতিশক্তি। অর্থাৎ গ্যাসের চাপ একক আয়তনের রৈখিক গতিশক্তির দুই-তৃতীয়াংশের সমান।</p>
+
+    <h3>২.৩ তাপমাত্রার গতীয় ব্যাখ্যা</h3>
+    <p>\(PV = \frac{1}{3}Nm v_{\mathrm{rms}}^2\) এবং \(PV = Nk_B T = nRT\) তুলনা করলে পাই:</p>
+    <div class="formula-box">
+      \[ \frac{1}{2} m v_{\mathrm{rms}}^2 = \frac{3}{2} k_B T \qquad \text{এবং} \qquad E_t = \frac{3}{2} n R T \]
+    </div>
+    <p><strong>মূল সিদ্ধান্ত:</strong> একটি গ্যাস অণুর গড় রৈখিক গতিশক্তি <em>শুধুমাত্র</em> পরম তাপমাত্রা \(T\)-এর ওপর নির্ভর করে; এটি গ্যাসের প্রকৃতি (মোলার ভর), চাপ বা আয়তনের ওপর নির্ভরশীল নয়। পরম শূন্য তাপমাত্রায় (\(T = 0\,\mathrm{K}\)) চিরায়ত আণবিক গতি স্তব্ধ হয়ে যায়।</p>
+
+    <h3>২.৪ আণবিক বেগ: RMS, গড় এবং সম্ভাব্যতম বেগ</h3>
+    <p>অবিরাম সংঘর্ষের কারণে অণুগুলোর বেগ ম্যাক্সওয়েল–বোল্টজম্যান বণ্টন মেনে চলে। তিনটি প্রধান বেগ হলো (যেখানে \(M = N_A m\) মোলার ভর, \(\mathrm{kg\,mol^{-1}}\) এককে):</p>
+    <ul>
+      <li><strong>বর্গমূল গড় বর্গ (RMS) বেগ:</strong> \(v_{\mathrm{rms}} = \sqrt{\overline{v^2}} = \sqrt{\frac{3RT}{M}} = \sqrt{\frac{3k_B T}{m}} = \sqrt{\frac{3P}{\rho}}\)।</li>
+      <li><strong>গড় বেগ:</strong> \(v_{\mathrm{avg}} = \overline{v} = \sqrt{\frac{8RT}{\pi M}}\)।</li>
+      <li><strong>সম্ভাব্যতম (Most Probable) বেগ:</strong> \(v_{\mathrm{mp}} = \sqrt{\frac{2RT}{M}}\)।</li>
+    </ul>
+    <p>যেকোনো নির্দিষ্ট তাপমাত্রায় বেগগুলোর ক্রম ও অনুপাত সর্বদা:</p>
+    <div class="formula-box">
+      \[ v_{\mathrm{mp}} &lt; v_{\mathrm{avg}} &lt; v_{\mathrm{rms}} \qquad \text{এবং} \qquad v_{\mathrm{mp}} : v_{\mathrm{avg}} : v_{\mathrm{rms}} = \sqrt{2} : \sqrt{\frac{8}{\pi}} : \sqrt{3} \approx 1 : 1.128 : 1.225 \]
+    </div>
+  </div>
+
+  <!-- SECTION 3: DEGREES OF FREEDOM, EQUIPARTITION, SPECIFIC HEATS -->
+  <h2>3. Degrees of Freedom, Equipartition of Energy &amp; Specific Heat Capacities<br><span style="font-size: 1.05rem; color: #0F766E;">৩. স্বাধীনতার মাত্রা, শক্তির সমবিভাজন নীতি ও আপেক্ষিক তাপ</span></h2>
+
+  <div class="lang-block lang-en" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-tag">English</span>
+    <h3>3.1 Degrees of Freedom (\(f\))</h3>
+    <p>The number of <strong>degrees of freedom</strong> (\(f\)) of a dynamical system is the total number of independent coordinates (or independent quadratic energy terms) required to specify its configuration and motion completely:</p>
+    <ul>
+      <li><strong>Monoatomic gas</strong> (e.g., \(\mathrm{He}\), \(\mathrm{Ne}\), \(\mathrm{Ar}\)): 3 translational degrees of freedom \(\implies f = 3\).</li>
+      <li><strong>Rigid diatomic / linear polyatomic gas</strong> (e.g., \(\mathrm{H_2}\), \(\mathrm{N_2}\), \(\mathrm{O_2}\), \(\mathrm{CO_2}\) at room temperature): 3 translational + 2 rotational (about axes perpendicular to the bond axis; rotation about the bond axis has negligible moment of inertia) \(\implies f = 5\).</li>
+      <li><strong>Non-rigid diatomic gas</strong> (at high temperatures where 1 vibrational mode is active): 1 vibrational mode contributes 2 quadratic terms (kinetic + potential), so \(f = 3 + 2 + 2 = 7\).</li>
+      <li><strong>Rigid non-linear polyatomic gas</strong> (e.g., \(\mathrm{CH_4}\), \(\mathrm{H_2O}\) vapor): 3 translational + 3 rotational \(\implies f = 6\).</li>
+    </ul>
+
+    <h3>3.2 Law of Equipartition of Energy</h3>
+    <p>For any classical system in thermal equilibrium at absolute temperature \(T\), the total energy is equally distributed among all active quadratic degrees of freedom, and each degree of freedom carries an average energy of \(\frac{1}{2}k_B T\) per molecule (or \(\frac{1}{2}RT\) per mole).</p>
+    <p>Therefore, for \(n\) moles of an ideal gas with \(f\) degrees of freedom, the total internal energy \(U\) is:</p>
+    <div class="formula-box">
+      \[ U = \frac{f}{2} n R T \]
+    </div>
+
+    <h3>3.3 Applications to Specific Heat Capacities of Gases</h3>
+    <p>At constant volume, \(dW = 0\), so from the first law of thermodynamics, \(dQ = dU = n C_V dT\). Differentiating \(U = \frac{f}{2}nRT\) with respect to \(T\) gives the molar specific heat at constant volume \(C_V\). Using <strong>Mayer's relation</strong> (\(C_P - C_V = R\)), we obtain \(C_P\) and the adiabatic index \(\gamma\):</p>
+    <div class="formula-box">
+      \[ C_V = \frac{f}{2} R, \qquad C_P = C_V + R = \left(\frac{f}{2} + 1\right) R, \qquad \gamma = \frac{C_P}{C_V} = 1 + \frac{2}{f} \]
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Gas Type (Rigid Model)</th>
+          <th>\(f\)</th>
+          <th>\(C_V\)</th>
+          <th>\(C_P\)</th>
+          <th>\(\gamma = C_P / C_V\)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Monoatomic (\(\mathrm{He, Ar}\))</td>
+          <td>\(3\)</td>
+          <td>\(\frac{3}{2}R\)</td>
+          <td>\(\frac{5}{2}R\)</td>
+          <td>\(\frac{5}{3} \approx 1.67\)</td>
+        </tr>
+        <tr>
+          <td>Diatomic / Linear (\(\mathrm{N_2, O_2}\))</td>
+          <td>\(5\)</td>
+          <td>\(\frac{5}{2}R\)</td>
+          <td>\(\frac{7}{2}R\)</td>
+          <td>\(\frac{7}{5} = 1.40\)</td>
+        </tr>
+        <tr>
+          <td>Non-linear Polyatomic (\(\mathrm{CH_4, NH_3}\))</td>
+          <td>\(6\)</td>
+          <td>\(3R\)</td>
+          <td>\(4R\)</td>
+          <td>\(\frac{4}{3} \approx 1.33\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><strong>Gas Mixtures:</strong> When \(n_1\) moles of gas 1 (\(C_{V1}\)) and \(n_2\) moles of gas 2 (\(C_{V2}\)) are mixed without chemical reaction, total internal energy is additive (\(U_{\mathrm{mix}} = U_1 + U_2\)), giving:</p>
+    <div class="formula-box">
+      \[ C_{V,\mathrm{mix}} = \frac{n_1 C_{V1} + n_2 C_{V2}}{n_1 + n_2}, \qquad C_{P,\mathrm{mix}} = C_{V,\mathrm{mix}} + R, \qquad \gamma_{\mathrm{mix}} = \frac{C_{P,\mathrm{mix}}}{C_{V,\mathrm{mix}}} \]
+    </div>
+  </div>
+
+  <div class="lang-block lang-bn" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="bengali" data-syllabus-items="3">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <h3>৩.১ স্বাধীনতার মাত্রা (\(f\))</h3>
+    <p>কোনো গতিশীল সংস্থার অবস্থান ও গতি সম্পূর্ণভাবে নির্দেশ করতে যতগুলো স্বাধীন স্থানাঙ্ক (বা স্বাধীন দ্বিঘাত শক্তি পদ) প্রয়োজন হয়, তাকে তার <strong>স্বাধীনতার মাত্রা</strong> (\(f\)) বলে:</p>
+    <ul>
+      <li><strong>একপরমাণুক গ্যাস</strong> (যেমন \(\mathrm{He}\), \(\mathrm{Ne}\), \(\mathrm{Ar}\)): ৩টি রৈখিক স্বাধীনতার মাত্রা \(\implies f = 3\)।</li>
+      <li><strong>দৃঢ় দ্বিপরমাণুক বা সরলরৈখিক বহুপরমাণুক গ্যাস</strong> (যেমন কক্ষ তাপমাত্রায় \(\mathrm{H_2}\), \(\mathrm{N_2}\), \(\mathrm{O_2}\), \(\mathrm{CO_2}\)): ৩টি রৈখিক + ২টি ঘূর্ণন (বন্ধন অক্ষের লম্ব দুটি অক্ষ সাপেক্ষে) \(\implies f = 5\)।</li>
+      <li><strong>অ-দৃঢ় দ্বিপরমাণুক গ্যাস</strong> (উচ্চ তাপমাত্রায় ১টি কম্পন মোড সক্রিয় হলে): কম্পন মোড থেকে ২টি দ্বিঘাত পদ (গতিশক্তি + স্থিতিশক্তি) যুক্ত হয়, তাই \(f = 3 + 2 + 2 = 7\)।</li>
+      <li><strong>দৃঢ় অ-রৈখিক বহুপরমাণুক গ্যাস</strong> (যেমন \(\mathrm{CH_4}\), \(\mathrm{H_2O}\) বাষ্প): ৩টি রৈখিক + ৩টি ঘূর্ণন \(\implies f = 6\)।</li>
+    </ul>
+
+    <h3>৩.২ শক্তির সমবিভাজন নীতি</h3>
+    <p>\(T\) পরম তাপমাত্রায় তাপীয় সাম্যাবস্থায় থাকা কোনো সংস্থার মোট শক্তি প্রতিটি সক্রিয় দ্বিঘাত স্বাধীনতার মাত্রায় সমানভাবে বণ্টিত হয় এবং প্রতি স্বাধীনতার মাত্রায় অণু-প্রতি গড় শক্তি \(\frac{1}{2}k_B T\) (বা মোল-প্রতি \(\frac{1}{2}RT\)) হয়।</p>
+    <p>সুতরাং, \(f\) স্বাধীনতার মাত্রাবিশিষ্ট \(n\) মোল আদর্শ গ্যাসের মোট অভ্যন্তরীণ শক্তি \(U\):</p>
+    <div class="formula-box">
+      \[ U = \frac{f}{2} n R T \]
+    </div>
+
+    <h3>৩.৩ গ্যাসের আপেক্ষিক তাপে প্রয়োগ</h3>
+    <p>স্থির আয়তনে \(dW = 0\), তাই তাপগতিবিদ্যার প্রথম সূত্র অনুযায়ী \(dQ = dU = n C_V dT\)। \(U = \frac{f}{2}nRT\)-কে \(T\)-এর সাপেক্ষে অন্তরকলন করলে \(C_V\) পাওয়া যায়। <strong>মেয়ারের সম্পর্ক</strong> (\(C_P - C_V = R\)) ব্যবহার করে \(C_P\) ও রুদ্ধতাপীয় সূচক \(\gamma\) নির্ণয় করা যায়:</p>
+    <div class="formula-box">
+      \[ C_V = \frac{f}{2} R, \qquad C_P = C_V + R = \left(\frac{f}{2} + 1\right) R, \qquad \gamma = \frac{C_P}{C_V} = 1 + \frac{2}{f} \]
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>গ্যাসের প্রকৃতি (দৃঢ় মডেল)</th>
+          <th>\(f\)</th>
+          <th>\(C_V\)</th>
+          <th>\(C_P\)</th>
+          <th>\(\gamma = C_P / C_V\)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>একপরমাণুক (\(\mathrm{He, Ar}\))</td>
+          <td>\(3\)</td>
+          <td>\(\frac{3}{2}R\)</td>
+          <td>\(\frac{5}{2}R\)</td>
+          <td>\(\frac{5}{3} \approx 1.67\)</td>
+        </tr>
+        <tr>
+          <td>দ্বিপরমাণুক / সরলরৈখিক (\(\mathrm{N_2, O_2}\))</td>
+          <td>\(5\)</td>
+          <td>\(\frac{5}{2}R\)</td>
+          <td>\(\frac{7}{2}R\)</td>
+          <td>\(\frac{7}{5} = 1.40\)</td>
+        </tr>
+        <tr>
+          <td>অ-রৈখিক বহুপরমাণুক (\(\mathrm{CH_4, NH_3}\))</td>
+          <td>\(6\)</td>
+          <td>\(3R\)</td>
+          <td>\(4R\)</td>
+          <td>\(\frac{4}{3} \approx 1.33\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><strong>গ্যাস মিশ্রণ:</strong> \(n_1\) মোল গ্যাস ১ (\(C_{V1}\)) এবং \(n_2\) মোল গ্যাস ২ (\(C_{V2}\)) রাসায়নিক বিক্রিয়া ছাড়া মেশানো হলে মোট অভ্যন্তরীণ শক্তি যোগ হয় (\(U_{\mathrm{mix}} = U_1 + U_2\)), ফলে:</p>
+    <div class="formula-box">
+      \[ C_{V,\mathrm{mix}} = \frac{n_1 C_{V1} + n_2 C_{V2}}{n_1 + n_2}, \qquad C_{P,\mathrm{mix}} = C_{V,\mathrm{mix}} + R, \qquad \gamma_{\mathrm{mix}} = \frac{C_{P,\mathrm{mix}}}{C_{V,\mathrm{mix}}} \]
+    </div>
+  </div>
+
+  <!-- SECTION 4: MEAN FREE PATH & AVOGADRO'S NUMBER -->
+  <h2>4. Mean Free Path &amp; Avogadro's Number<br><span style="font-size: 1.05rem; color: #0F766E;">৪. গড় মুক্ত পথ ও অ্যাভোগাড্রো সংখ্যা</span></h2>
+
+  <div class="lang-block lang-en" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-tag">English</span>
+    <h3>4.1 Mean Free Path (\(\lambda\))</h3>
+    <p>Although gas molecules move at hundreds of meters per second, a scent diffuses slowly across a room because each molecule undergoes billions of collisions per second. The <strong>mean free path</strong> (\(\lambda\)) is the average distance traveled by a molecule between two successive collisions.</p>
+    <p>Model each molecule as a hard sphere of diameter \(d\). A moving molecule collides with any other molecule whose center lies within a cylinder of radius \(d\) (collision cross-section \(\sigma = \pi d^2\)). In time \(t\), a molecule with average speed \(v_{\mathrm{avg}}\) sweeps a volume \(\pi d^2 v_{\mathrm{avg}} t\). Accounting for the relative motion of all other molecules (which introduces a factor of \(\sqrt{2}\)), the mean free path is:</p>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 500 180" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="500" height="180" fill="#FFFFFF"/>
+        <!-- Collision cylinder -->
+        <rect x="70" y="45" width="320" height="90" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <ellipse cx="70" cy="90" rx="12" ry="45" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+        <ellipse cx="390" cy="90" rx="12" ry="45" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+
+        <!-- Moving molecule -->
+        <circle cx="70" cy="90" r="14" fill="#0D9488"/>
+        <line x1="88" y1="90" x2="210" y2="90" stroke="#0D9488" stroke-width="2.5"/>
+        <polygon points="215,90 205,85 205,95" fill="#0D9488"/>
+
+        <!-- Target molecules inside and outside cylinder -->
+        <circle cx="240" cy="60" r="14" fill="#94A3B8" opacity="0.7" stroke="#475569" stroke-width="1.5"/>
+        <circle cx="340" cy="115" r="14" fill="#94A3B8" opacity="0.7" stroke="#475569" stroke-width="1.5"/>
+        <circle cx="170" cy="20" r="14" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5"/>
+
+        <!-- Radius d arrow -->
+        <line x1="390" y1="90" x2="390" y2="45" stroke="#DC2626" stroke-width="2"/>
+        <text x="396" y="72" font-family="sans-serif" font-size="13" font-weight="bold" fill="#DC2626">d</text>
+        <text x="125" y="108" font-family="sans-serif" font-size="12" fill="#0F766E">v_avg · t</text>
+        <text x="415" y="95" font-family="sans-serif" font-size="12" fill="#1E40AF">Area = πd²</text>
+      </svg>
+      <div class="diagram-caption">Figure 3: Collision cylinder of radius \(d\) and cross-section \(\pi d^2\) swept by a molecule of diameter \(d\).</div>
+    </div>
+
+    <div class="formula-box">
+      \[ \lambda = \frac{1}{\sqrt{2}\,\pi n_v d^2} = \frac{k_B T}{\sqrt{2}\,\pi d^2 P} = \frac{m}{\sqrt{2}\,\pi d^2 \rho} \]
+    </div>
+    <p>Here \(n_v = N/V = P/(k_B T)\) is the number density of molecules (\(\mathrm{m^{-3}}\)). Notice two crucial JEE Main results:</p>
+    <ul>
+      <li>At <strong>constant temperature</strong>, \(\lambda \propto \frac{1}{P}\).</li>
+      <li>At <strong>constant volume</strong> (fixed \(N\) and \(V\)), \(n_v\) is constant, so \(\lambda\) is <strong>independent of temperature</strong> (even though \(P\) rises with \(T\), the ratio \(T/P\) stays constant).</li>
+      <li>Collision frequency is \(\nu = \frac{v_{\mathrm{avg}}}{\lambda} = \sqrt{2}\,\pi n_v d^2 v_{\mathrm{avg}}\).</li>
+    </ul>
+
+    <h3>4.2 Avogadro's Number (\(N_A\))</h3>
+    <p><strong>Avogadro's hypothesis</strong> states that equal volumes of all ideal gases at the same temperature and pressure contain equal numbers of molecules. One mole of any substance contains exactly <strong>Avogadro's number</strong> of elementary entities:</p>
+    <div class="formula-box">
+      \[ N_A = 6.022 \times 10^{23}\,\mathrm{mol^{-1}} \]
+    </div>
+    <p>Avogadro's number bridges molar quantities and single-molecule quantities:</p>
+    <ul>
+      <li>\(R = N_A k_B\) (universal gas constant \(=\) Avogadro's number \(\times\) Boltzmann's constant).</li>
+      <li>Molar mass \(M = N_A m\) (where \(m\) is the mass of one molecule).</li>
+      <li>Number of molecules in \(n\) moles: \(N = n N_A = \frac{m_{\mathrm{sample}}}{M} N_A\).</li>
+    </ul>
+  </div>
+
+  <div class="lang-block lang-bn" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="bengali" data-syllabus-items="3">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <h3>৪.১ গড় মুক্ত পথ (\(\lambda\))</h3>
+    <p>গ্যাস অণুগুলোর বেগ সেকেন্ডে কয়েকশো মিটার হওয়া সত্ত্বেও কোনো গন্ধ ঘরের এক প্রান্ত থেকে অন্য প্রান্তে ধীরে ছড়ায়, কারণ প্রতিটি অণু প্রতি সেকেন্ডে কোটি কোটি সংঘর্ষের সম্মুখীন হয়। দুটি পরপর সংঘর্ষের মাঝে একটি অণু গড়ে যে দূরত্ব অতিক্রম করে, তাকে <strong>গড় মুক্ত পথ</strong> (\(\lambda\)) বলে।</p>
+    <p>প্রতিটি অণুকে \(d\) ব্যাসের একটি দৃঢ় গোলক ধরলে, গতিশীল অণুটি \(d\) ব্যাসার্ধের একটি সংঘর্ষ চোঙের (প্রস্থচ্ছেদ \(\sigma = \pi d^2\)) ভেতরে কেন্দ্র থাকা যেকোনো অণুর সঙ্গে ধাক্কা খায়। অন্য অণুগুলোর আপেক্ষিক গতি বিবেচনা করলে (\(\sqrt{2}\) গুণক আসে) গড় মুক্ত পথের রাশিমালা হয়:</p>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 500 180" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="500" height="180" fill="#FFFFFF"/>
+        <rect x="70" y="45" width="320" height="90" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <ellipse cx="70" cy="90" rx="12" ry="45" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+        <ellipse cx="390" cy="90" rx="12" ry="45" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+
+        <circle cx="70" cy="90" r="14" fill="#0D9488"/>
+        <line x1="88" y1="90" x2="210" y2="90" stroke="#0D9488" stroke-width="2.5"/>
+        <polygon points="215,90 205,85 205,95" fill="#0D9488"/>
+
+        <circle cx="240" cy="60" r="14" fill="#94A3B8" opacity="0.7" stroke="#475569" stroke-width="1.5"/>
+        <circle cx="340" cy="115" r="14" fill="#94A3B8" opacity="0.7" stroke="#475569" stroke-width="1.5"/>
+        <circle cx="170" cy="20" r="14" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5"/>
+
+        <line x1="390" y1="90" x2="390" y2="45" stroke="#DC2626" stroke-width="2"/>
+        <text x="396" y="72" font-family="sans-serif" font-size="13" font-weight="bold" fill="#DC2626">d</text>
+        <text x="125" y="108" font-family="sans-serif" font-size="12" fill="#0F766E">v_avg · t</text>
+        <text x="412" y="95" font-family="sans-serif" font-size="12" fill="#1E40AF">ক্ষেত্রফল = πd²</text>
+      </svg>
+      <div class="diagram-caption">চিত্র ৩: \(d\) ব্যাসের অণু দ্বারা অতিক্রান্ত \(d\) ব্যাসার্ধ ও \(\pi d^2\) প্রস্থচ্ছেদের সংঘর্ষ চোঙ।</div>
+    </div>
+
+    <div class="formula-box">
+      \[ \lambda = \frac{1}{\sqrt{2}\,\pi n_v d^2} = \frac{k_B T}{\sqrt{2}\,\pi d^2 P} = \frac{m}{\sqrt{2}\,\pi d^2 \rho} \]
+    </div>
+    <p>এখানে \(n_v = N/V = P/(k_B T)\) হলো অণুর সংখ্যা-ঘনত্ব (\(\mathrm{m^{-3}}\))। JEE Main-এর দুটি অত্যন্ত গুরুত্বপূর্ণ ফলাফল:</p>
+    <ul>
+      <li><strong>স্থির তাপমাত্রায়:</strong> \(\lambda \propto \frac{1}{P}\)।</li>
+      <li><strong>স্থির আয়তনে</strong> (নির্দিষ্ট \(N\) ও \(V\)): \(n_v\) ধ্রুবক থাকে, তাই \(\lambda\) <strong>তাপমাত্রার ওপর নির্ভর করে না</strong> (কারণ \(T\) বাড়লে \(P\)-ও সমানুপাতে বাড়ে, ফলে \(T/P\) ধ্রুবক থাকে)।</li>
+      <li>সংঘর্ষ কম্পাঙ্ক \(\nu = \frac{v_{\mathrm{avg}}}{\lambda} = \sqrt{2}\,\pi n_v d^2 v_{\mathrm{avg}}\)।</li>
+    </ul>
+
+    <h3>৪.২ অ্যাভোগাড্রো সংখ্যা (\(N_A\))</h3>
+    <p><strong>অ্যাভোগাড্রোর প্রকল্প</strong> অনুসারে, একই তাপমাত্রা ও চাপে সমআয়তন সকল আদর্শ গ্যাসে সমান সংখ্যক অণু থাকে। যেকোনো পদার্থের এক মোলে ঠিক <strong>অ্যাভোগাড্রো সংখ্যক</strong> কণা থাকে:</p>
+    <div class="formula-box">
+      \[ N_A = 6.022 \times 10^{23}\,\mathrm{mol^{-1}} \]
+    </div>
+    <p>অ্যাভোগাড্রো সংখ্যা মোল-ভিত্তিক ও একক অণু-ভিত্তিক রাশিগুলোর মধ্যে সম্পর্ক স্থাপন করে:</p>
+    <ul>
+      <li>\(R = N_A k_B\) (সর্বজনীন গ্যাস ধ্রুবক \(=\) অ্যাভোগাড্রো সংখ্যা \(\times\) বোল্টজম্যান ধ্রুবক)।</li>
+      <li>মোলার ভর \(M = N_A m\) (যেখানে \(m\) একটি অণুর ভর)।</li>
+      <li>\(n\) মোলে অণুর সংখ্যা: \(N = n N_A = \frac{m_{\mathrm{sample}}}{M} N_A\)।</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 5: WORKED EXAMPLES -->
+  <h2>5. Worked Examples<br><span style="font-size: 1.05rem; color: #0F766E;">৫. সমাধানসহ উদাহরণ</span></h2>
+
+  <!-- Example 1 -->
+  <div class="example-card lang-en" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="english">
+    <span class="lang-tag">English</span>
+    <h4>Example 1: Calculating Work Done in Isothermal and Isobaric Compression</h4>
+    <p>A cylinder contains \(2\,\mathrm{mol}\) of an ideal gas at \(300\,\mathrm{K}\). Suppose the gas is compressed from \(10\,\mathrm{L}\) to \(5\,\mathrm{L}\) (a) isothermally at \(300\,\mathrm{K}\), and (b) isobarically at a constant pressure of \(2\,\mathrm{atm}\). Calculate the work done <em>on</em> the gas in both cases. (Use \(R = 8.314\,\mathrm{J\,mol^{-1}\,K^{-1}}\), \(\ln 2 = 0.693\), \(1\,\mathrm{atm} = 1.013 \times 10^5\,\mathrm{Pa}\)).</p>
+    <p><strong>Solution:</strong></p>
+    <p>(a) For isothermal compression, \(T = 300\,\mathrm{K}\) is constant:</p>
+    <p>\[ W_{\mathrm{on}} = nRT \ln\left(\frac{V_i}{V_f}\right) = 2 \times 8.314 \times 300 \times \ln\left(\frac{10}{5}\right) = 4988.4 \times 0.693 \approx 3457\,\mathrm{J} \]</p>
+    <p>(b) For isobaric compression at \(P = 2\,\mathrm{atm} = 2.026 \times 10^5\,\mathrm{Pa}\), with \(V_i = 10 \times 10^{-3}\,\mathrm{m^3}\) and \(V_f = 5 \times 10^{-3}\,\mathrm{m^3}\):</p>
+    <p>\[ W_{\mathrm{on}} = P(V_i - V_f) = 2.026 \times 10^5 \times (10 - 5) \times 10^{-3} = 1013\,\mathrm{J} \]</p>
+    <p>Notice that both values are positive because external work is done on the gas.</p>
+  </div>
+
+  <div class="example-card lang-bn" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="bengali">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <h4>উদাহরণ ১: সমোষ্ণ ও সমচাপীয় সংকোচনে কৃতকার্য নির্ণয়</h4>
+    <p>একটি সিলিন্ডারে \(300\,\mathrm{K}\) তাপমাত্রায় \(2\,\mathrm{mol}\) আদর্শ গ্যাস আছে। গ্যাসটিকে \(10\,\mathrm{L}\) থেকে \(5\,\mathrm{L}\) আয়তনে সংকুচিত করা হলো: (ক) \(300\,\mathrm{K}\) স্থির তাপমাত্রায় সমোষ্ণভাবে, এবং (খ) \(2\,\mathrm{atm}\) স্থির চাপে সমচাপীয়ভাবে। উভয় ক্ষেত্রে গ্যাসের <em>ওপর</em> কৃতকার্য নির্ণয় করো। (\(R = 8.314\,\mathrm{J\,mol^{-1}\,K^{-1}}\), \(\ln 2 = 0.693\), \(1\,\mathrm{atm} = 1.013 \times 10^5\,\mathrm{Pa}\))।</p>
+    <p><strong>সমাধান:</strong></p>
+    <p>(ক) সমোষ্ণ সংকোচনে \(T = 300\,\mathrm{K}\) স্থির:</p>
+    <p>\[ W_{\mathrm{on}} = nRT \ln\left(\frac{V_i}{V_f}\right) = 2 \times 8.314 \times 300 \times \ln\left(\frac{10}{5}\right) = 4988.4 \times 0.693 \approx 3457\,\mathrm{J} \]</p>
+    <p>(খ) \(P = 2\,\mathrm{atm} = 2.026 \times 10^5\,\mathrm{Pa}\) স্থির চাপে, \(V_i = 10 \times 10^{-3}\,\mathrm{m^3}\) এবং \(V_f = 5 \times 10^{-3}\,\mathrm{m^3}\):</p>
+    <p>\[ W_{\mathrm{on}} = P(V_i - V_f) = 2.026 \times 10^5 \times (10 - 5) \times 10^{-3} = 1013\,\mathrm{J} \]</p>
+    <p>উভয় মানই ধনাত্মক, কারণ গ্যাসের ওপর বাহ্যিক কাজ করা হয়েছে।</p>
+  </div>
+
+  <!-- Example 2 -->
+  <div class="example-card lang-en" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="english">
+    <span class="lang-tag">English</span>
+    <h4>Example 2: Applying the Ideal Gas Equation to Connected Vessels</h4>
+    <p>Two bulbs of volumes \(V_1 = 2\,\mathrm{L}\) and \(V_2 = 3\,\mathrm{L}\), connected by a narrow tube of negligible volume, contain an ideal gas at \(P_0 = 1.5\,\mathrm{atm}\) and \(T_0 = 300\,\mathrm{K}\). Bulb 1 is maintained at \(T_1 = 300\,\mathrm{K}\) while Bulb 2 is heated to \(T_2 = 450\,\mathrm{K}\). Find the final equilibrium pressure \(P\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>Since no gas escapes, the total number of moles is conserved: \(n_{\mathrm{total}} = n_1' + n_2'\).</p>
+    <p>\[ \frac{P_0(V_1 + V_2)}{R T_0} = \frac{P V_1}{R T_1} + \frac{P V_2}{R T_2} \]</p>
+    <p>Canceling \(R\) and substituting the given values:</p>
+    <p>\[ \frac{1.5 \times (2 + 3)}{300} = P \left( \frac{2}{300} + \frac{3}{450} \right) \implies \frac{7.5}{300} = P \left( \frac{2}{300} + \frac{2}{300} \right) = \frac{4P}{300} \]</p>
+    <p>Solving gives \(P = \frac{7.5}{4} = 1.875\,\mathrm{atm}\).</p>
+  </div>
+
+  <div class="example-card lang-bn" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="bengali">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <h4>উদাহরণ ২: সংযুক্ত পাত্রে আদর্শ গ্যাসের সমীকরণের প্রয়োগ</h4>
+    <p>নগণ্য আয়তনের একটি সরু নল দ্বারা যুক্ত \(V_1 = 2\,\mathrm{L}\) এবং \(V_2 = 3\,\mathrm{L}\) আয়তনের দুটি বাল্বে \(P_0 = 1.5\,\mathrm{atm}\) চাপে ও \(T_0 = 300\,\mathrm{K}\) তাপমাত্রায় একটি আদর্শ গ্যাস আছে। প্রথম বাল্বটিকে \(T_1 = 300\,\mathrm{K}\) তাপমাত্রায় রেখে দ্বিতীয় বাল্বটিকে \(T_2 = 450\,\mathrm{K}\) তাপমাত্রায় উত্তপ্ত করা হলো। চূড়ান্ত সাম্য চাপ \(P\) নির্ণয় করো।</p>
+    <p><strong>সমাধান:</strong></p>
+    <p>কোনো গ্যাস বাইরে না যাওয়ায় মোট মোল সংখ্যা সংরক্ষিত থাকে: \(n_{\mathrm{total}} = n_1' + n_2'\)।</p>
+    <p>\[ \frac{P_0(V_1 + V_2)}{R T_0} = \frac{P V_1}{R T_1} + \frac{P V_2}{R T_2} \]</p>
+    <p>উভয় দিক থেকে \(R\) বাদ দিয়ে প্রদত্ত মান বসালে:</p>
+    <p>\[ \frac{1.5 \times (2 + 3)}{300} = P \left( \frac{2}{300} + \frac{3}{450} \right) \implies \frac{7.5}{300} = P \left( \frac{2}{300} + \frac{2}{300} \right) = \frac{4P}{300} \]</p>
+    <p>অতএব, \(P = \frac{7.5}{4} = 1.875\,\mathrm{atm}\)।</p>
+  </div>
+
+  <!-- Example 3 -->
+  <div class="example-card lang-en" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="english">
+    <span class="lang-tag">English</span>
+    <h4>Example 3: Relating RMS Speed, Pressure, and Translational Kinetic Energy</h4>
+    <p>A rigid vessel of volume \(V = 8.3\,\mathrm{L}\) holds \(16\,\mathrm{g}\) of oxygen (\(\mathrm{O_2}\), \(M = 32\,\mathrm{g\,mol^{-1}}\)) at \(T = 400\,\mathrm{K}\). Assuming ideal behavior and \(R = 8.3\,\mathrm{J\,mol^{-1}\,K^{-1}}\), find (a) the gas pressure, (b) the total translational kinetic energy, and (c) the RMS speed of the molecules.</p>
+    <p><strong>Solution:</strong></p>
+    <p>Number of moles: \(n = \frac{16\,\mathrm{g}}{32\,\mathrm{g\,mol^{-1}}} = 0.5\,\mathrm{mol}\). Volume: \(V = 8.3 \times 10^{-3}\,\mathrm{m^3}\).</p>
+    <p>(a) \(P = \frac{nRT}{V} = \frac{0.5 \times 8.3 \times 400}{8.3 \times 10^{-3}} = 2.0 \times 10^5\,\mathrm{Pa}\).</p>
+    <p>(b) \(E_t = \frac{3}{2} nRT = 1.5 \times 0.5 \times 8.3 \times 400 = 2490\,\mathrm{J}\).</p>
+    <p>(c) Using \(M = 32 \times 10^{-3}\,\mathrm{kg\,mol^{-1}}\):</p>
+    <p>\[ v_{\mathrm{rms}} = \sqrt{\frac{3RT}{M}} = \sqrt{\frac{3 \times 8.3 \times 400}{32 \times 10^{-3}}} = \sqrt{311250} \approx 557.9\,\mathrm{m\,s^{-1}} \]</p>
+  </div>
+
+  <div class="example-card lang-bn" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="bengali">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <h4>উদাহরণ ৩: RMS বেগ, চাপ এবং রৈখিক গতিশক্তির সম্পর্ক</h4>
+    <p>\(V = 8.3\,\mathrm{L}\) আয়তনের একটি দৃঢ় পাত্রে \(T = 400\,\mathrm{K}\) তাপমাত্রায় \(16\,\mathrm{g}\) অক্সিজেন (\(\mathrm{O_2}\), \(M = 32\,\mathrm{g\,mol^{-1}}\)) আছে। আদর্শ গ্যাস ধরে (\(R = 8.3\,\mathrm{J\,mol^{-1}\,K^{-1}}\)) নির্ণয় করো: (ক) গ্যাসের চাপ, (খ) মোট রৈখিক গতিশক্তি, এবং (গ) অণুগুলোর RMS বেগ।</p>
+    <p><strong>সমাধান:</strong></p>
+    <p>মোল সংখ্যা: \(n = \frac{16\,\mathrm{g}}{32\,\mathrm{g\,mol^{-1}}} = 0.5\,\mathrm{mol}\)। আয়তন: \(V = 8.3 \times 10^{-3}\,\mathrm{m^3}\)।</p>
+    <p>(ক) \(P = \frac{nRT}{V} = \frac{0.5 \times 8.3 \times 400}{8.3 \times 10^{-3}} = 2.0 \times 10^5\,\mathrm{Pa}\)।</p>
+    <p>(খ) \(E_t = \frac{3}{2} nRT = 1.5 \times 0.5 \times 8.3 \times 400 = 2490\,\mathrm{J}\)।</p>
+    <p>(গ) \(M = 32 \times 10^{-3}\,\mathrm{kg\,mol^{-1}}\) বসিয়ে:</p>
+    <p>\[ v_{\mathrm{rms}} = \sqrt{\frac{3RT}{M}} = \sqrt{\frac{3 \times 8.3 \times 400}{32 \times 10^{-3}}} = \sqrt{311250} \approx 557.9\,\mathrm{m\,s^{-1}} \]</p>
+  </div>
+
+  <!-- Example 4 -->
+  <div class="example-card lang-en" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="english">
+    <span class="lang-tag">English</span>
+    <h4>Example 4: Determining Molar Specific Heat and Adiabatic Index of a Gas Mixture</h4>
+    <p>A mixture consists of \(2\,\mathrm{mol}\) of a monoatomic gas and \(1\,\mathrm{mol}\) of a rigid diatomic gas. Calculate \(C_{V,\mathrm{mix}}\), \(C_{P,\mathrm{mix}}\), and \(\gamma_{\mathrm{mix}}\) for the mixture.</p>
+    <p><strong>Solution:</strong></p>
+    <p>For the monoatomic gas (\(f_1 = 3\)), \(C_{V1} = \frac{3}{2}R\). For the rigid diatomic gas (\(f_2 = 5\)), \(C_{V2} = \frac{5}{2}R\).</p>
+    <p>\[ C_{V,\mathrm{mix}} = \frac{n_1 C_{V1} + n_2 C_{V2}}{n_1 + n_2} = \frac{2 \left(\frac{3}{2}R\right) + 1 \left(\frac{5}{2}R\right)}{2 + 1} = \frac{3R + 2.5R}{3} = \frac{11}{6}R \]</p>
+    <p>Using Mayer's relation:</p>
+    <p>\[ C_{P,\mathrm{mix}} = C_{V,\mathrm{mix}} + R = \frac{11}{6}R + R = \frac{17}{6}R \]</p>
+    <p>\[ \gamma_{\mathrm{mix}} = \frac{C_{P,\mathrm{mix}}}{C_{V,\mathrm{mix}}} = \frac{17}{11} \approx 1.55 \]</p>
+  </div>
+
+  <div class="example-card lang-bn" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="bengali">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <h4>উদাহরণ ৪: গ্যাস মিশ্রণের মোলার আপেক্ষিক তাপ ও রুদ্ধতাপীয় সূচক নির্ণয়</h4>
+    <p>\(2\,\mathrm{mol}\) একপরমাণুক গ্যাস এবং \(1\,\mathrm{mol}\) দৃঢ় দ্বিপরমাণুক গ্যাসের একটি মিশ্রণের জন্য \(C_{V,\mathrm{mix}}\), \(C_{P,\mathrm{mix}}\) এবং \(\gamma_{\mathrm{mix}}\) নির্ণয় করো।</p>
+    <p><strong>সমাধান:</strong></p>
+    <p>একপরমাণুক গ্যাসের জন্য (\(f_1 = 3\)), \(C_{V1} = \frac{3}{2}R\) এবং দৃঢ় দ্বিপরমাণুক গ্যাসের জন্য (\(f_2 = 5\)), \(C_{V2} = \frac{5}{2}R\)।</p>
+    <p>\[ C_{V,\mathrm{mix}} = \frac{n_1 C_{V1} + n_2 C_{V2}}{n_1 + n_2} = \frac{2 \left(\frac{3}{2}R\right) + 1 \left(\frac{5}{2}R\right)}{2 + 1} = \frac{3R + 2.5R}{3} = \frac{11}{6}R \]</p>
+    <p>মেয়ারের সূত্র থেকে:</p>
+    <p>\[ C_{P,\mathrm{mix}} = C_{V,\mathrm{mix}} + R = \frac{11}{6}R + R = \frac{17}{6}R \]</p>
+    <p>\[ \gamma_{\mathrm{mix}} = \frac{C_{P,\mathrm{mix}}}{C_{V,\mathrm{mix}}} = \frac{17}{11} \approx 1.55 \]</p>
+  </div>
+
+  <!-- Example 5 -->
+  <div class="example-card lang-en" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="english">
+    <span class="lang-tag">English</span>
+    <h4>Example 5: Computing Mean Free Path Under Changing Pressure and Temperature</h4>
+    <p>At \(T_1 = 300\,\mathrm{K}\) and \(P_1 = 1.0\,\mathrm{atm}\), the mean free path of an ideal gas is \(\lambda_1 = 6.0 \times 10^{-8}\,\mathrm{m}\). What is its mean free path \(\lambda_2\) at \(T_2 = 450\,\mathrm{K}\) and \(P_2 = 0.5\,\mathrm{atm}\)?</p>
+    <p><strong>Solution:</strong></p>
+    <p>Since \(\lambda = \frac{k_B T}{\sqrt{2}\,\pi d^2 P}\), for the same gas (\(d\) constant), \(\lambda \propto \frac{T}{P}\).</p>
+    <p>\[ \frac{\lambda_2}{\lambda_1} = \left(\frac{T_2}{T_1}\right)\left(\frac{P_1}{P_2}\right) = \left(\frac{450}{300}\right)\left(\frac{1.0}{0.5}\right) = 1.5 \times 2 = 3 \]</p>
+    <p>Thus, \(\lambda_2 = 3 \times 6.0 \times 10^{-8}\,\mathrm{m} = 1.8 \times 10^{-7}\,\mathrm{m}\).</p>
+  </div>
+
+  <div class="example-card lang-bn" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="bengali">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <h4>উদাহরণ ৫: চাপ ও তাপমাত্রার পরিবর্তনে গড় মুক্ত পথ গণনা</h4>
+    <p>\(T_1 = 300\,\mathrm{K}\) এবং \(P_1 = 1.0\,\mathrm{atm}\) অবস্থায় একটি আদর্শ গ্যাসের গড় মুক্ত পথ \(\lambda_1 = 6.0 \times 10^{-8}\,\mathrm{m}\)। \(T_2 = 450\,\mathrm{K}\) এবং \(P_2 = 0.5\,\mathrm{atm}\) অবস্থায় গড় মুক্ত পথ \(\lambda_2\) কত হবে?</p>
+    <p><strong>সমাধান:</strong></p>
+    <p>যেহেতু \(\lambda = \frac{k_B T}{\sqrt{2}\,\pi d^2 P}\), তাই একই গ্যাসের জন্য (\(d\) ধ্রুবক) \(\lambda \propto \frac{T}{P}\)।</p>
+    <p>\[ \frac{\lambda_2}{\lambda_1} = \left(\frac{T_2}{T_1}\right)\left(\frac{P_1}{P_2}\right) = \left(\frac{450}{300}\right)\left(\frac{1.0}{0.5}\right) = 1.5 \times 2 = 3 \]</p>
+    <p>সুতরাং, \(\lambda_2 = 3 \times 6.0 \times 10^{-8}\,\mathrm{m} = 1.8 \times 10^{-7}\,\mathrm{m}\)।</p>
+  </div>
+
+  <!-- Example 6 -->
+  <div class="example-card lang-en" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="english">
+    <span class="lang-tag">English</span>
+    <h4>Example 6: Connecting Avogadro's Number, Boltzmann Constant, and Molecular Density</h4>
+    <p>Estimate the number of gas molecules in \(1\,\mathrm{cm^3}\) of an ideal gas at \(27^\circ\mathrm{C}\) (\(300\,\mathrm{K}\)) and \(1.01 \times 10^5\,\mathrm{Pa}\). (Take \(k_B = 1.38 \times 10^{-23}\,\mathrm{J\,K^{-1}}\)).</p>
+    <p><strong>Solution:</strong></p>
+    <p>Convert volume to SI units: \(V = 1\,\mathrm{cm^3} = 10^{-6}\,\mathrm{m^3}\). Using \(PV = N k_B T\):</p>
+    <p>\[ N = \frac{PV}{k_B T} = \frac{1.01 \times 10^5 \times 10^{-6}}{1.38 \times 10^{-23} \times 300} = \frac{0.101}{4.14 \times 10^{-21}} \approx 2.44 \times 10^{19} \]</p>
+    <p>Thus, there are approximately \(2.44 \times 10^{19}\) molecules in \(1\,\mathrm{cm^3}\).</p>
+  </div>
+
+  <div class="example-card lang-bn" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="bengali">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <h4>উদাহরণ ৬: অ্যাভোগাড্রো সংখ্যা, বোল্টজম্যান ধ্রুবক ও অণুর সংখ্যা-ঘনত্বের সম্পর্ক</h4>
+    <p>\(27^\circ\mathrm{C}\) (\(300\,\mathrm{K}\)) তাপমাত্রা এবং \(1.01 \times 10^5\,\mathrm{Pa}\) চাপে \(1\,\mathrm{cm^3}\) আদর্শ গ্যাসে অণুর সংখ্যা নির্ণয় করো। (\(k_B = 1.38 \times 10^{-23}\,\mathrm{J\,K^{-1}}\))।</p>
+    <p><strong>সমাধান:</strong></p>
+    <p>আয়তন SI এককে নিলে \(V = 1\,\mathrm{cm^3} = 10^{-6}\,\mathrm{m^3}\)। \(PV = N k_B T\) সমীকরণ থেকে:</p>
+    <p>\[ N = \frac{PV}{k_B T} = \frac{1.01 \times 10^5 \times 10^{-6}}{1.38 \times 10^{-23} \times 300} = \frac{0.101}{4.14 \times 10^{-21}} \approx 2.44 \times 10^{19} \]</p>
+    <p>অর্থাৎ, \(1\,\mathrm{cm^3}\) আয়তনে প্রায় \(2.44 \times 10^{19}\)-টি অণু আছে।</p>
+  </div>
+
+  <!-- SECTION 6: PRACTICE QUESTIONS -->
+  <h2>6. Practice Questions (JEE Main Level)<br><span style="font-size: 1.05rem; color: #0F766E;">৬. অনুশীলনী প্রশ্নাবলি (JEE Main মানের)</span></h2>
+
+  <!-- Question 1 -->
+  <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-tag">English</span>
+    <div class="q-meta">Question 1 &bull; Single-Correct MCQ &bull; Easy</div>
+    <p>An ideal gas has density \(\rho\) at pressure \(P\) and absolute temperature \(T\). If the pressure is doubled and the absolute temperature is halved, the new density of the gas becomes:</p>
+    <ul class="options-list">
+      <li>(A) \(\rho\)</li>
+      <li>(B) \(2\rho\)</li>
+      <li>(C) \(4\rho\)</li>
+      <li>(D) \(\rho/4\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(4\rho\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> From the ideal gas equation in density form, \(P = \frac{\rho R T}{M} \implies \rho = \frac{PM}{RT} \propto \frac{P}{T}\). When \(P' = 2P\) and \(T' = T/2\), we get \(\rho' = \frac{2P}{T/2} \cdot \frac{M}{R} = 4\rho\).</p>
+    </div>
+  </div>
+
+  <div class="question-card lang-bn" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="bengali" data-syllabus-items="1">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <div class="q-meta">প্রশ্ন ১ &bull; একক-সঠিক MCQ &bull; সহজ</div>
+    <p>\(P\) চাপ ও \(T\) পরম তাপমাত্রায় একটি আদর্শ গ্যাসের ঘনত্ব \(\rho\)। চাপ দ্বিগুণ এবং পরম তাপমাত্রা অর্ধেক করা হলে গ্যাসটির নতুন ঘনত্ব হবে:</p>
+    <ul class="options-list">
+      <li>(A) \(\rho\)</li>
+      <li>(B) \(2\rho\)</li>
+      <li>(C) \(4\rho\)</li>
+      <li>(D) \(\rho/4\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (C) \(4\rho\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>সমাধান:</strong> ঘনত্বের রূপে আদর্শ গ্যাসের সমীকরণ থেকে \(P = \frac{\rho R T}{M} \implies \rho = \frac{PM}{RT} \propto \frac{P}{T}\)। যখন \(P' = 2P\) এবং \(T' = T/2\), তখন \(\rho' = \frac{2P}{T/2} \cdot \frac{M}{R} = 4\rho\)।</p>
+    </div>
+  </div>
+
+  <!-- Question 2 -->
+  <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-tag">English</span>
+    <div class="q-meta">Question 2 &bull; Single-Correct MCQ &bull; Medium</div>
+    <p>One mole of an ideal gas is compressed isothermally at \(300\,\mathrm{K}\) from volume \(4V\) to \(V\). The work done <em>on</em> the gas in this process is:</p>
+    <ul class="options-list">
+      <li>(A) \(300 R \ln 2\)</li>
+      <li>(B) \(600 R \ln 2\)</li>
+      <li>(C) \(-600 R \ln 2\)</li>
+      <li>(D) \(1200 R \ln 2\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(600 R \ln 2\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> For isothermal compression from \(V_i = 4V\) to \(V_f = V\) with \(n = 1\,\mathrm{mol}\) and \(T = 300\,\mathrm{K}\):</p>
+      <p>\[ W_{\mathrm{on}} = nRT \ln\left(\frac{V_i}{V_f}\right) = 1 \times R \times 300 \times \ln 4 = 300R \times (2\ln 2) = 600 R \ln 2 \]</p>
+    </div>
+  </div>
+
+  <div class="question-card lang-bn" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="bengali" data-syllabus-items="1">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <div class="q-meta">প্রশ্ন ২ &bull; একক-সঠিক MCQ &bull; মধ্যম</div>
+    <p>\(300\,\mathrm{K}\) স্থির তাপমাত্রায় \(1\,\mathrm{mol}\) আদর্শ গ্যাসকে \(4V\) আয়তন থেকে \(V\) আয়তনে সমোষ্ণভাবে সংকুচিত করা হলো। এই প্রক্রিয়ায় গ্যাসের <em>ওপর</em> কৃতকার্য হলো:</p>
+    <ul class="options-list">
+      <li>(A) \(300 R \ln 2\)</li>
+      <li>(B) \(600 R \ln 2\)</li>
+      <li>(C) \(-600 R \ln 2\)</li>
+      <li>(D) \(1200 R \ln 2\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \(600 R \ln 2\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>সমাধান:</strong> \(V_i = 4V\) থেকে \(V_f = V\) সমোষ্ণ সংকোচনে (\(n = 1\,\mathrm{mol}\), \(T = 300\,\mathrm{K}\)):</p>
+      <p>\[ W_{\mathrm{on}} = nRT \ln\left(\frac{V_i}{V_f}\right) = 1 \times R \times 300 \times \ln 4 = 300R \times (2\ln 2) = 600 R \ln 2 \]</p>
+    </div>
+  </div>
+
+  <!-- Question 3 -->
+  <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-tag">English</span>
+    <div class="q-meta">Question 3 &bull; Numerical Answer &bull; Medium</div>
+    <p>Two identical vessels of equal volume \(V\) are connected by a thin tube with a closed valve. Vessel 1 contains an ideal gas at \(2\,\mathrm{atm}\) and \(300\,\mathrm{K}\), while Vessel 2 contains the same gas at \(4\,\mathrm{atm}\) and \(600\,\mathrm{K}\). The valve is opened and the entire system is brought to a uniform temperature of \(450\,\mathrm{K}\). Find the final pressure of the gas in \(\mathrm{atm}\) (round to the nearest integer).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(3\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Total moles are conserved: \(n_1 + n_2 = n_f\).</p>
+      <p>\[ \frac{2V}{300R} + \frac{4V}{600R} = \frac{P(2V)}{450R} \implies \frac{2}{300} + \frac{2}{300} = \frac{2P}{450} \implies \frac{4}{300} = \frac{2P}{450} \]</p>
+      <p>Solving gives \(P = \frac{4 \times 450}{600} = 3\,\mathrm{atm}\).</p>
+    </div>
+  </div>
+
+  <div class="question-card lang-bn" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="bengali" data-syllabus-items="1">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <div class="q-meta">প্রশ্ন ৩ &bull; সংখ্যাগত উত্তর &bull; মধ্যম</div>
+    <p>সমান আয়তন \(V\)-এর দুটি অভিন্ন পাত্র একটি বন্ধ ভাল্বযুক্ত সরু নল দ্বারা যুক্ত। প্রথম পাত্রে \(2\,\mathrm{atm}\) চাপে ও \(300\,\mathrm{K}\) তাপমাত্রায় এবং দ্বিতীয় পাত্রে \(4\,\mathrm{atm}\) চাপে ও \(600\,\mathrm{K}\) তাপমাত্রায় একই আদর্শ গ্যাস আছে। ভাল্বটি খুলে সমগ্র ব্যবস্থাকে \(450\,\mathrm{K}\) সুষম তাপমাত্রায় আনা হলো। \(\mathrm{atm}\) এককে গ্যাসের চূড়ান্ত চাপ নির্ণয় করো (নিকটতম পূর্ণসংখ্যায়)।</p>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: \(3\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>সমাধান:</strong> মোট মোল সংখ্যা সংরক্ষিত থাকে: \(n_1 + n_2 = n_f\)।</p>
+      <p>\[ \frac{2V}{300R} + \frac{4V}{600R} = \frac{P(2V)}{450R} \implies \frac{2}{300} + \frac{2}{300} = \frac{2P}{450} \implies \frac{4}{300} = \frac{2P}{450} \]</p>
+      <p>সমাধান করে পাই \(P = \frac{4 \times 450}{600} = 3\,\mathrm{atm}\)।</p>
+    </div>
+  </div>
+
+  <!-- Question 4 -->
+  <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-tag">English</span>
+    <div class="q-meta">Question 4 &bull; Single-Correct MCQ &bull; Hard</div>
+    <p>An ideal gas is compressed from state \(A(P_0, 3V_0)\) to state \(B(3P_0, V_0)\) along a straight line on the \(P\)-\(V\) diagram. The work done <em>on</em> the gas in this process is:</p>
+    <ul class="options-list">
+      <li>(A) \(2 P_0 V_0\)</li>
+      <li>(B) \(4 P_0 V_0\)</li>
+      <li>(C) \(6 P_0 V_0\)</li>
+      <li>(D) \(8 P_0 V_0\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(4 P_0 V_0\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> The area under a straight-line \(P\)-\(V\) path is a trapezoid of average pressure \(P_{\mathrm{avg}} = \frac{P_0 + 3P_0}{2} = 2P_0\) and volume decrease \(V_i - V_f = 3V_0 - V_0 = 2V_0\). Hence, work done on the gas is \(W_{\mathrm{on}} = P_{\mathrm{avg}}(V_i - V_f) = 2P_0 \times 2V_0 = 4 P_0 V_0\).</p>
+    </div>
+  </div>
+
+  <div class="question-card lang-bn" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="bengali" data-syllabus-items="1">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <div class="q-meta">প্রশ্ন ৪ &bull; একক-সঠিক MCQ &bull; কঠিন</div>
+    <p>একটি আদর্শ গ্যাসকে \(P\)-\(V\) লেখচিত্রে সরলরেখা বরাবর \(A(P_0, 3V_0)\) অবস্থা থেকে \(B(3P_0, V_0)\) অবস্থায় সংকুচিত করা হলো। এই প্রক্রিয়ায় গ্যাসের <em>ওপর</em> কৃতকার্য হলো:</p>
+    <ul class="options-list">
+      <li>(A) \(2 P_0 V_0\)</li>
+      <li>(B) \(4 P_0 V_0\)</li>
+      <li>(C) \(6 P_0 V_0\)</li>
+      <li>(D) \(8 P_0 V_0\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \(4 P_0 V_0\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>সমাধান:</strong> সরলরেখা বরাবর \(P\)-\(V\) লেখচিত্রের নিচের ক্ষেত্রফল একটি ট্রাপিজিয়াম, যার গড় চাপ \(P_{\mathrm{avg}} = \frac{P_0 + 3P_0}{2} = 2P_0\) এবং আয়তন হ্রাস \(V_i - V_f = 3V_0 - V_0 = 2V_0\)। অতএব, গ্যাসের ওপর কৃতকার্য \(W_{\mathrm{on}} = 2P_0 \times 2V_0 = 4 P_0 V_0\)।</p>
+    </div>
+  </div>
+
+  <!-- Question 5 -->
+  <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-tag">English</span>
+    <div class="q-meta">Question 5 &bull; Single-Correct MCQ &bull; Easy</div>
+    <p>Helium (\(\mathrm{He}\), molar mass \(4\,\mathrm{g\,mol^{-1}}\)) and oxygen (\(\mathrm{O_2}\), molar mass \(32\,\mathrm{g\,mol^{-1}}\)) are kept in separate containers at the same temperature \(T\). The ratio of the average translational kinetic energy of a \(\mathrm{He}\) molecule to that of an \(\mathrm{O_2}\) molecule is:</p>
+    <ul class="options-list">
+      <li>(A) \(1 : 1\)</li>
+      <li>(B) \(1 : 8\)</li>
+      <li>(C) \(8 : 1\)</li>
+      <li>(D) \(2\sqrt{2} : 1\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(1 : 1\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> The average translational kinetic energy per molecule is \(\frac{3}{2} k_B T\), which depends solely on the absolute temperature \(T\). Since both gases are at the same temperature, the ratio is \(1 : 1\).</p>
+    </div>
+  </div>
+
+  <div class="question-card lang-bn" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="bengali" data-syllabus-items="2">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <div class="q-meta">প্রশ্ন ৫ &bull; একক-সঠিক MCQ &bull; সহজ</div>
+    <p>একই তাপমাত্রা \(T\)-তে পৃথক পাত্রে হিলিয়াম (\(\mathrm{He}\), মোলার ভর \(4\,\mathrm{g\,mol^{-1}}\)) ও অক্সিজেন (\(\mathrm{O_2}\), মোলার ভর \(32\,\mathrm{g\,mol^{-1}}\)) রাখা আছে। একটি \(\mathrm{He}\) অণু ও একটি \(\mathrm{O_2}\) অণুর গড় রৈখিক গতিশক্তির অনুপাত হলো:</p>
+    <ul class="options-list">
+      <li>(A) \(1 : 1\)</li>
+      <li>(B) \(1 : 8\)</li>
+      <li>(C) \(8 : 1\)</li>
+      <li>(D) \(2\sqrt{2} : 1\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (A) \(1 : 1\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>সমাধান:</strong> অণু-প্রতি গড় রৈখিক গতিশক্তি \(\frac{3}{2} k_B T\), যা শুধুমাত্র পরম তাপমাত্রা \(T\)-এর ওপর নির্ভর করে। উভয় গ্যাস একই তাপমাত্রায় থাকায় অনুপাত \(1 : 1\)।</p>
+    </div>
+  </div>
+
+  <!-- Question 6 -->
+  <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-tag">English</span>
+    <div class="q-meta">Question 6 &bull; Single-Correct MCQ &bull; Medium</div>
+    <p>At what temperature will the RMS speed of oxygen (\(\mathrm{O_2}\), \(M = 32\,\mathrm{g\,mol^{-1}}\)) molecules be equal to the RMS speed of hydrogen (\(\mathrm{H_2}\), \(M = 2\,\mathrm{g\,mol^{-1}}\)) molecules at \(27^\circ\mathrm{C}\)?</p>
+    <ul class="options-list">
+      <li>(A) \(1200\,\mathrm{K}\)</li>
+      <li>(B) \(2400\,\mathrm{K}\)</li>
+      <li>(C) \(4800\,\mathrm{K}\)</li>
+      <li>(D) \(600\,\mathrm{K}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(4800\,\mathrm{K}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Convert \(27^\circ\mathrm{C}\) to Kelvin: \(T_{\mathrm{H_2}} = 27 + 273 = 300\,\mathrm{K}\). Equating \(v_{\mathrm{rms}} = \sqrt{\frac{3RT}{M}}\) for both gases:</p>
+      <p>\[ \frac{T_{\mathrm{O_2}}}{32} = \frac{300}{2} \implies T_{\mathrm{O_2}} = 16 \times 300 = 4800\,\mathrm{K} \]</p>
+    </div>
+  </div>
+
+  <div class="question-card lang-bn" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="bengali" data-syllabus-items="2">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <div class="q-meta">প্রশ্ন ৬ &bull; একক-সঠিক MCQ &bull; মধ্যম</div>
+    <p>কোন তাপমাত্রায় অক্সিজেন (\(\mathrm{O_2}\), \(M = 32\,\mathrm{g\,mol^{-1}}\)) অণুর RMS বেগ \(27^\circ\mathrm{C}\) তাপমাত্রায় হাইড্রোজেন (\(\mathrm{H_2}\), \(M = 2\,\mathrm{g\,mol^{-1}}\)) অণুর RMS বেগের সমান হবে?</p>
+    <ul class="options-list">
+      <li>(A) \(1200\,\mathrm{K}\)</li>
+      <li>(B) \(2400\,\mathrm{K}\)</li>
+      <li>(C) \(4800\,\mathrm{K}\)</li>
+      <li>(D) \(600\,\mathrm{K}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (C) \(4800\,\mathrm{K}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>সমাধান:</strong> \(27^\circ\mathrm{C} = 300\,\mathrm{K}\)। উভয় গ্যাসের \(v_{\mathrm{rms}} = \sqrt{\frac{3RT}{M}}\) সমান করলে:</p>
+      <p>\[ \frac{T_{\mathrm{O_2}}}{32} = \frac{300}{2} \implies T_{\mathrm{O_2}} = 16 \times 300 = 4800\,\mathrm{K} \]</p>
+    </div>
+  </div>
+
+  <!-- Question 7 -->
+  <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-tag">English</span>
+    <div class="q-meta">Question 7 &bull; Single-Correct MCQ &bull; Medium</div>
+    <p>In a rigid container of fixed volume, the number of gas molecules is doubled and the RMS speed of each molecule is halved. The pressure exerted by the gas becomes:</p>
+    <ul class="options-list">
+      <li>(A) \(P\)</li>
+      <li>(B) \(2P\)</li>
+      <li>(C) \(P/2\)</li>
+      <li>(D) \(P/4\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(P/2\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> From kinetic theory, \(P = \frac{1}{3} \frac{Nm}{V} v_{\mathrm{rms}}^2\). With \(N' = 2N\) and \(v'_{\mathrm{rms}} = v_{\mathrm{rms}}/2\), we have:</p>
+      <p>\[ P' = \frac{1}{3} \frac{(2N)m}{V} \left(\frac{v_{\mathrm{rms}}}{2}\right)^2 = \frac{2}{4} P = \frac{P}{2} \]</p>
+    </div>
+  </div>
+
+  <div class="question-card lang-bn" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="bengali" data-syllabus-items="2">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <div class="q-meta">প্রশ্ন ৭ &bull; একক-সঠিক MCQ &bull; মধ্যম</div>
+    <p>একটি স্থির আয়তনের দৃঢ় পাত্রে গ্যাস অণুর সংখ্যা দ্বিগুণ এবং প্রতিটি অণুর RMS বেগ অর্ধেক করা হলে গ্যাস কর্তৃক প্রযুক্ত চাপ হবে:</p>
+    <ul class="options-list">
+      <li>(A) \(P\)</li>
+      <li>(B) \(2P\)</li>
+      <li>(C) \(P/2\)</li>
+      <li>(D) \(P/4\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (C) \(P/2\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>সমাধান:</strong> গতিতত্ত্ব অনুযায়ী \(P = \frac{1}{3} \frac{Nm}{V} v_{\mathrm{rms}}^2\)। \(N' = 2N\) এবং \(v'_{\mathrm{rms}} = v_{\mathrm{rms}}/2\) হলে:</p>
+      <p>\[ P' = \frac{1}{3} \frac{(2N)m}{V} \left(\frac{v_{\mathrm{rms}}}{2}\right)^2 = \frac{2}{4} P = \frac{P}{2} \]</p>
+    </div>
+  </div>
+
+  <!-- Question 8 -->
+  <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-tag">English</span>
+    <div class="q-meta">Question 8 &bull; Numerical Answer &bull; Hard</div>
+    <p>A diatomic gas \(\mathrm{X_2}\) is in a rigid container at temperature \(T_0\), where its molecules have an RMS speed of \(400\,\mathrm{m\,s^{-1}}\). The gas is heated to \(2T_0\), at which point \(50\%\) of the \(\mathrm{X_2}\) molecules dissociate into monoatomic \(\mathrm{X}\) atoms. Find the RMS speed (in \(\mathrm{m\,s^{-1}}\)) of the \(\mathrm{X}\) atoms at \(2T_0\).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(800\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Let \(M\) be the molar mass of \(\mathrm{X_2}\). Then \(v_{\mathrm{rms}}(\mathrm{X_2}, T_0) = \sqrt{\frac{3RT_0}{M}} = 400\,\mathrm{m\,s^{-1}}\). Each dissociated \(\mathrm{X}\) atom has half the mass of an \(\mathrm{X_2}\) molecule, so its molar mass is \(M/2\). At \(T = 2T_0\):</p>
+      <p>\[ v_{\mathrm{rms}}(\mathrm{X}, 2T_0) = \sqrt{\frac{3R(2T_0)}{M/2}} = \sqrt{4 \cdot \frac{3RT_0}{M}} = 2 \times 400 = 800\,\mathrm{m\,s^{-1}} \]</p>
+    </div>
+  </div>
+
+  <div class="question-card lang-bn" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="bengali" data-syllabus-items="2">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <div class="q-meta">প্রশ্ন ৮ &bull; সংখ্যাগত উত্তর &bull; কঠিন</div>
+    <p>\(T_0\) তাপমাত্রায় একটি দৃঢ় পাত্রে রাখা \(\mathrm{X_2}\) দ্বিপরমাণুক গ্যাসের অণুগুলোর RMS বেগ \(400\,\mathrm{m\,s^{-1}}\)। গ্যাসটিকে \(2T_0\) তাপমাত্রায় উত্তপ্ত করলে \(50\%\) \(\mathrm{X_2}\) অণু বিয়োজিত হয়ে একপরমাণুক \(\mathrm{X}\) পরমাণুতে পরিণত হয়। \(2T_0\) তাপমাত্রায় \(\mathrm{X}\) পরমাণুগুলোর RMS বেগ (\(\mathrm{m\,s^{-1}}\) এককে) নির্ণয় করো।</p>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: \(800\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>সমাধান:</strong> ধরি \(\mathrm{X_2}\)-এর মোলার ভর \(M\)। তাহলে \(v_{\mathrm{rms}}(\mathrm{X_2}, T_0) = \sqrt{\frac{3RT_0}{M}} = 400\,\mathrm{m\,s^{-1}}\)। বিয়োজিত প্রতিটি \(\mathrm{X}\) পরমাণুর মোলার ভর \(M/2\)। সুতরাং \(2T_0\) তাপমাত্রায়:</p>
+      <p>\[ v_{\mathrm{rms}}(\mathrm{X}, 2T_0) = \sqrt{\frac{3R(2T_0)}{M/2}} = \sqrt{4 \cdot \frac{3RT_0}{M}} = 2 \times 400 = 800\,\mathrm{m\,s^{-1}} \]</p>
+    </div>
+  </div>
+
+  <!-- Question 9 -->
+  <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-tag">English</span>
+    <div class="q-meta">Question 9 &bull; Single-Correct MCQ &bull; Easy</div>
+    <p>For a rigid diatomic ideal gas (with no active vibrational modes), the molar specific heat at constant volume \(C_V\) and adiabatic index \(\gamma\) are respectively:</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{3}{2}R,\; 1.67\)</li>
+      <li>(B) \(\frac{5}{2}R,\; 1.40\)</li>
+      <li>(C) \(\frac{7}{2}R,\; 1.29\)</li>
+      <li>(D) \(3R,\; 1.33\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\frac{5}{2}R,\; 1.40\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> A rigid diatomic molecule has \(f = 5\) (3 translational + 2 rotational). Therefore, \(C_V = \frac{f}{2}R = \frac{5}{2}R\), \(C_P = \frac{7}{2}R\), and \(\gamma = \frac{C_P}{C_V} = \frac{7}{5} = 1.40\).</p>
+    </div>
+  </div>
+
+  <div class="question-card lang-bn" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="bengali" data-syllabus-items="3">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <div class="q-meta">প্রশ্ন ৯ &bull; একক-সঠিক MCQ &bull; সহজ</div>
+    <p>একটি দৃঢ় দ্বিপরমাণুক আদর্শ গ্যাসের (কম্পন মোড নিষ্ক্রিয়) স্থির আয়তনে মোলার আপেক্ষিক তাপ \(C_V\) এবং রুদ্ধতাপীয় সূচক \(\gamma\)-এর মান যথাক্রমে:</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{3}{2}R,\; 1.67\)</li>
+      <li>(B) \(\frac{5}{2}R,\; 1.40\)</li>
+      <li>(C) \(\frac{7}{2}R,\; 1.29\)</li>
+      <li>(D) \(3R,\; 1.33\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \(\frac{5}{2}R,\; 1.40\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>সমাধান:</strong> দৃঢ় দ্বিপরমাণুক অণুর স্বাধীনতার মাত্রা \(f = 5\) (৩টি রৈখিক + ২টি ঘূর্ণন)। তাই \(C_V = \frac{f}{2}R = \frac{5}{2}R\), \(C_P = \frac{7}{2}R\), এবং \(\gamma = \frac{7}{5} = 1.40\)।</p>
+    </div>
+  </div>
+
+  <!-- Question 10 -->
+  <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-tag">English</span>
+    <div class="q-meta">Question 10 &bull; Single-Correct MCQ &bull; Medium</div>
+    <p>Find the total internal energy of a gas mixture containing \(3\,\mathrm{mol}\) of argon (monoatomic) and \(2\,\mathrm{mol}\) of nitrogen (rigid diatomic) at absolute temperature \(T\):</p>
+    <ul class="options-list">
+      <li>(A) \(7.5 RT\)</li>
+      <li>(B) \(8.5 RT\)</li>
+      <li>(C) \(9.5 RT\)</li>
+      <li>(D) \(10.5 RT\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(9.5 RT\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> By equipartition of energy, \(U = \frac{f_1}{2}n_1 RT + \frac{f_2}{2}n_2 RT\):</p>
+      <p>\[ U = \frac{3}{2}(3)RT + \frac{5}{2}(2)RT = 4.5 RT + 5 RT = 9.5 RT \]</p>
+    </div>
+  </div>
+
+  <div class="question-card lang-bn" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="bengali" data-syllabus-items="3">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <div class="q-meta">প্রশ্ন ১০ &bull; একক-সঠিক MCQ &bull; মধ্যম</div>
+    <p>\(T\) পরম তাপমাত্রায় \(3\,\mathrm{mol}\) আর্গন (একপরমাণুক) এবং \(2\,\mathrm{mol}\) নাইট্রোজেনের (দৃঢ় দ্বিপরমাণুক) মিশ্রণের মোট অভ্যন্তরীণ শক্তি হলো:</p>
+    <ul class="options-list">
+      <li>(A) \(7.5 RT\)</li>
+      <li>(B) \(8.5 RT\)</li>
+      <li>(C) \(9.5 RT\)</li>
+      <li>(D) \(10.5 RT\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (C) \(9.5 RT\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>সমাধান:</strong> শক্তির সমবিভাজন নীতি অনুযায়ী \(U = \frac{f_1}{2}n_1 RT + \frac{f_2}{2}n_2 RT\):</p>
+      <p>\[ U = \frac{3}{2}(3)RT + \frac{5}{2}(2)RT = 4.5 RT + 5 RT = 9.5 RT \]</p>
+    </div>
+  </div>
+
+  <!-- Question 11 -->
+  <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-tag">English</span>
+    <div class="q-meta">Question 11 &bull; Single-Correct MCQ &bull; Medium</div>
+    <p>One mole of a monoatomic ideal gas is mixed with one mole of a rigid diatomic ideal gas. The adiabatic index \(\gamma\) of the mixture is:</p>
+    <ul class="options-list">
+      <li>(A) \(1.33\)</li>
+      <li>(B) \(1.40\)</li>
+      <li>(C) \(1.50\)</li>
+      <li>(D) \(1.67\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(1.50\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Here \(C_{V1} = \frac{3}{2}R\) and \(C_{V2} = \frac{5}{2}R\) with \(n_1 = n_2 = 1\,\mathrm{mol}\). Thus:</p>
+      <p>\[ C_{V,\mathrm{mix}} = \frac{\frac{3}{2}R + \frac{5}{2}R}{2} = 2R, \qquad C_{P,\mathrm{mix}} = C_{V,\mathrm{mix}} + R = 3R \implies \gamma_{\mathrm{mix}} = \frac{3R}{2R} = 1.50 \]</p>
+    </div>
+  </div>
+
+  <div class="question-card lang-bn" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="bengali" data-syllabus-items="3">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <div class="q-meta">প্রশ্ন ১১ &bull; একক-সঠিক MCQ &bull; মধ্যম</div>
+    <p>\(1\,\mathrm{mol}\) একপরমাণুক আদর্শ গ্যাসের সঙ্গে \(1\,\mathrm{mol}\) দৃঢ় দ্বিপরমাণুক আদর্শ গ্যাস মেশানো হলো। মিশ্রণটির রুদ্ধতাপীয় সূচক \(\gamma\) হবে:</p>
+    <ul class="options-list">
+      <li>(A) \(1.33\)</li>
+      <li>(B) \(1.40\)</li>
+      <li>(C) \(1.50\)</li>
+      <li>(D) \(1.67\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (C) \(1.50\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>সমাধান:</strong> \(C_{V1} = \frac{3}{2}R\), \(C_{V2} = \frac{5}{2}R\) এবং \(n_1 = n_2 = 1\,\mathrm{mol}\)। সুতরাং:</p>
+      <p>\[ C_{V,\mathrm{mix}} = \frac{\frac{3}{2}R + \frac{5}{2}R}{2} = 2R, \qquad C_{P,\mathrm{mix}} = 2R + R = 3R \implies \gamma_{\mathrm{mix}} = \frac{3R}{2R} = 1.50 \]</p>
+    </div>
+  </div>
+
+  <!-- Question 12 -->
+  <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-tag">English</span>
+    <div class="q-meta">Question 12 &bull; Single-Correct MCQ &bull; Easy</div>
+    <p>If the pressure of an ideal gas is doubled at constant temperature, the mean free path of its molecules:</p>
+    <ul class="options-list">
+      <li>(A) doubles</li>
+      <li>(B) becomes half</li>
+      <li>(C) becomes four times</li>
+      <li>(D) remains unchanged</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) becomes half</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Since \(\lambda = \frac{k_B T}{\sqrt{2}\,\pi d^2 P}\), at constant temperature \(T\), \(\lambda \propto \frac{1}{P}\). Doubling the pressure reduces the mean free path to half its initial value.</p>
+    </div>
+  </div>
+
+  <div class="question-card lang-bn" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="bengali" data-syllabus-items="3">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <div class="q-meta">প্রশ্ন ১২ &bull; একক-সঠিক MCQ &bull; সহজ</div>
+    <p>স্থির তাপমাত্রায় কোনো আদর্শ গ্যাসের চাপ দ্বিগুণ করা হলে অণুগুলোর গড় মুক্ত পথ:</p>
+    <ul class="options-list">
+      <li>(A) দ্বিগুণ হয়</li>
+      <li>(B) অর্ধেক হয়</li>
+      <li>(C) চারগুণ হয়</li>
+      <li>(D) অপরিবর্তিত থাকে</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) অর্ধেক হয়</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>সমাধান:</strong> \(\lambda = \frac{k_B T}{\sqrt{2}\,\pi d^2 P}\) সূত্র অনুযায়ী স্থির তাপমাত্রায় \(\lambda \propto \frac{1}{P}\)। চাপ দ্বিগুণ হলে গড় মুক্ত পথ অর্ধেক হয়ে যায়।</p>
+    </div>
+  </div>
+
+  <!-- Question 13 -->
+  <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-tag">English</span>
+    <div class="q-meta">Question 13 &bull; Numerical Answer &bull; Medium</div>
+    <p>An ideal gas in a rigid sealed container has a mean free path of \(80\,\mathrm{nm}\) at \(300\,\mathrm{K}\) and \(1.0\,\mathrm{atm}\). If the container is heated at constant volume to \(450\,\mathrm{K}\), find the new mean free path in \(\mathrm{nm}\).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(80\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Mean free path is \(\lambda = \frac{1}{\sqrt{2}\,\pi n_v d^2}\), where \(n_v = N/V\) is the number density. Because the container is rigid and sealed, both \(N\) and \(V\) remain constant during heating, so \(n_v\) does not change. Equivalently, \(P\) rises proportionally with \(T\), keeping \(T/P\) constant. Thus, \(\lambda = 80\,\mathrm{nm}\).</p>
+    </div>
+  </div>
+
+  <div class="question-card lang-bn" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="bengali" data-syllabus-items="3">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <div class="q-meta">প্রশ্ন ১৩ &bull; সংখ্যাগত উত্তর &bull; মধ্যম</div>
+    <p>একটি দৃঢ় বদ্ধ পাত্রে থাকা আদর্শ গ্যাসের গড় মুক্ত পথ \(300\,\mathrm{K}\) ও \(1.0\,\mathrm{atm}\) অবস্থায় \(80\,\mathrm{nm}\)। স্থির আয়তনে পাত্রটিকে \(450\,\mathrm{K}\) তাপমাত্রায় উত্তপ্ত করলে \(\mathrm{nm}\) এককে নতুন গড় মুক্ত পথ কত হবে?</p>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: \(80\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>সমাধান:</strong> গড় মুক্ত পথ \(\lambda = \frac{1}{\sqrt{2}\,\pi n_v d^2}\), যেখানে \(n_v = N/V\) হলো সংখ্যা-ঘনত্ব। পাত্রটি দৃঢ় ও বদ্ধ হওয়ায় উত্তপ্ত করলেও \(N\) ও \(V\) অপরিবর্তিত থাকে (অর্থাৎ \(T\)-এর সঙ্গে \(P\) সমানুপাতে বাড়ায় \(T/P\) ধ্রুবক থাকে)। তাই \(\lambda = 80\,\mathrm{nm}\)-ই থাকবে।</p>
+    </div>
+  </div>
+
+  <!-- Question 14 -->
+  <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-tag">English</span>
+    <div class="q-meta">Question 14 &bull; Single-Correct MCQ &bull; Easy</div>
+    <p>Which of the following relations correctly connects the universal gas constant \(R\), Avogadro's number \(N_A\), and Boltzmann's constant \(k_B\)?</p>
+    <ul class="options-list">
+      <li>(A) \(k_B = R N_A\)</li>
+      <li>(B) \(R = N_A k_B\)</li>
+      <li>(C) \(N_A = R k_B\)</li>
+      <li>(D) \(R = k_B / N_A\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(R = N_A k_B\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Since \(PV = nRT = \frac{N}{N_A} R T = N k_B T\), comparing the two expressions gives \(k_B = \frac{R}{N_A}\), or \(R = N_A k_B\).</p>
+    </div>
+  </div>
+
+  <div class="question-card lang-bn" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="bengali" data-syllabus-items="3">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <div class="q-meta">প্রশ্ন ১৪ &bull; একক-সঠিক MCQ &bull; সহজ</div>
+    <p>সর্বজনীন গ্যাস ধ্রুবক \(R\), অ্যাভোগাড্রো সংখ্যা \(N_A\) এবং বোল্টজম্যান ধ্রুবক \(k_B\)-এর মধ্যে সঠিক সম্পর্কটি হলো:</p>
+    <ul class="options-list">
+      <li>(A) \(k_B = R N_A\)</li>
+      <li>(B) \(R = N_A k_B\)</li>
+      <li>(C) \(N_A = R k_B\)</li>
+      <li>(D) \(R = k_B / N_A\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \(R = N_A k_B\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>সমাধান:</strong> যেহেতু \(PV = nRT = \frac{N}{N_A} R T = N k_B T\), তাই তুলনা করে পাই \(k_B = \frac{R}{N_A}\), অর্থাৎ \(R = N_A k_B\)।</p>
+    </div>
+  </div>
+
+  <!-- Question 15 -->
+  <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="2,3">
+    <span class="lang-tag">English</span>
+    <div class="q-meta">Question 15 &bull; Single-Correct MCQ &bull; Hard</div>
+    <p>Two moles of a rigid diatomic ideal gas are heated at constant pressure so that the temperature increases by \(\Delta T\). What fraction of the heat supplied is converted into translational kinetic energy of the molecules?</p>
+    <ul class="options-list">
+      <li>(A) \(3/5\)</li>
+      <li>(B) \(3/7\)</li>
+      <li>(C) \(5/7\)</li>
+      <li>(D) \(2/7\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(3/7\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> For a rigid diatomic gas (\(f = 5\)), \(C_P = \frac{7}{2}R\). The heat supplied at constant pressure is \(Q = n C_P \Delta T = \frac{7}{2} n R \Delta T\). The increase in translational kinetic energy (which has 3 degrees of freedom) is \(\Delta E_t = \frac{3}{2} n R \Delta T\). Therefore, the required fraction is:</p>
+      <p>\[ \frac{\Delta E_t}{Q} = \frac{\frac{3}{2} n R \Delta T}{\frac{7}{2} n R \Delta T} = \frac{3}{7} \]</p>
+    </div>
+  </div>
+
+  <div class="question-card lang-bn" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="bengali" data-syllabus-items="2,3">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <div class="q-meta">প্রশ্ন ১৫ &bull; একক-সঠিক MCQ &bull; কঠিন</div>
+    <p>স্থির চাপে \(2\,\mathrm{mol}\) দৃঢ় দ্বিপরমাণুক আদর্শ গ্যাসকে উত্তপ্ত করায় তাপমাত্রা \(\Delta T\) বৃদ্ধি পেল। প্রদত্ত তাপের কত ভগ্নাংশ অণুগুলোর রৈখিক গতিশক্তিতে রূপান্তরিত হয়?</p>
+    <ul class="options-list">
+      <li>(A) \(3/5\)</li>
+      <li>(B) \(3/7\)</li>
+      <li>(C) \(5/7\)</li>
+      <li>(D) \(2/7\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">উত্তর: (B) \(3/7\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>সমাধান:</strong> দৃঢ় দ্বিপরমাণুক গ্যাসের জন্য (\(f = 5\)), \(C_P = \frac{7}{2}R\)। স্থির চাপে প্রদত্ত তাপ \(Q = n C_P \Delta T = \frac{7}{2} n R \Delta T\)। রৈখিক গতিশক্তির বৃদ্ধি (৩টি স্বাধীনতার মাত্রা) \(\Delta E_t = \frac{3}{2} n R \Delta T\)। অতএব নির্ণেয় ভগ্নাংশ:</p>
+      <p>\[ \frac{\Delta E_t}{Q} = \frac{\frac{3}{2} n R \Delta T}{\frac{7}{2} n R \Delta T} = \frac{3}{7} \]</p>
+    </div>
+  </div>
+
+  <!-- SECTION 7: COMMON PITFALLS & REVISION RECAP -->
+  <h2>7. Common Pitfalls &amp; Concise Revision Recap<br><span style="font-size: 1.05rem; color: #0F766E;">৭. সাধারণ ভুল ও সংক্ষিপ্ত পুনরালোচনা</span></h2>
+
+  <div class="lang-block lang-en">
+    <span class="lang-tag">English</span>
+    <h3>Common Pitfalls to Avoid in JEE Main</h3>
+    <ul>
+      <li><strong>Celsius vs. Kelvin trap:</strong> Always convert \(^\circ\mathrm{C}\) to \(\mathrm{K}\) (\(T(\mathrm{K}) = t(^\circ\mathrm{C}) + 273.15\)) before using \(PV = nRT\), \(v_{\mathrm{rms}} \propto \sqrt{T}\), or \(\lambda \propto T/P\).</li>
+      <li><strong>Sign of work done:</strong> Check carefully whether the question asks for work done <em>by</em> the gas (\(W_{\mathrm{by}} &lt; 0\) in compression) or work done <em>on</em> the gas (\(W_{\mathrm{on}} &gt; 0\) in compression).</li>
+      <li><strong>Molar mass units in \(v_{\mathrm{rms}}\):</strong> In \(v_{\mathrm{rms}} = \sqrt{3RT/M}\), \(M\) must be in \(\mathrm{kg\,mol^{-1}}\) (e.g., \(32 \times 10^{-3}\,\mathrm{kg\,mol^{-1}}\) for \(\mathrm{O_2}\)), not \(\mathrm{g\,mol^{-1}}\).</li>
+      <li><strong>Mean free path at constant volume:</strong> Do not blindly apply \(\lambda \propto T\); when volume is fixed, \(P\) also increases with \(T\), so \(\lambda\) remains unchanged.</li>
+      <li><strong>Averaging \(\gamma\) directly:</strong> Never compute \(\gamma_{\mathrm{mix}} = \frac{n_1 \gamma_1 + n_2 \gamma_2}{n_1 + n_2}\). Always compute \(C_{V,\mathrm{mix}}\) first, then \(C_{P,\mathrm{mix}} = C_{V,\mathrm{mix}} + R\), and then \(\gamma_{\mathrm{mix}} = C_{P,\mathrm{mix}}/C_{V,\mathrm{mix}}\).</li>
+    </ul>
+
+    <h3>Concise Revision Recap</h3>
+    <ul>
+      <li>\(PV = nRT = Nk_BT\); \(\;P = \frac{\rho RT}{M}\); \(\;W_{\mathrm{on}} = -\int_{V_i}^{V_f} P\,dV\).</li>
+      <li>\(P = \frac{1}{3}\rho v_{\mathrm{rms}}^2 = \frac{2}{3}\frac{E_t}{V}\); \(\;\frac{1}{2}m v_{\mathrm{rms}}^2 = \frac{3}{2}k_B T\).</li>
+      <li>\(v_{\mathrm{mp}} : v_{\mathrm{avg}} : v_{\mathrm{rms}} = \sqrt{2} : \sqrt{8/\pi} : \sqrt{3} \approx 1 : 1.128 : 1.225\).</li>
+      <li>\(U = \frac{f}{2}nRT\); \(\;C_V = \frac{f}{2}R\); \(\;C_P = \left(\frac{f}{2}+1\right)R\); \(\;\gamma = 1 + \frac{2}{f}\).</li>
+      <li>\(\lambda = \frac{1}{\sqrt{2}\,\pi n_v d^2} = \frac{k_B T}{\sqrt{2}\,\pi d^2 P}\); \(\;N_A = 6.022 \times 10^{23}\,\mathrm{mol^{-1}}\); \(\;R = N_A k_B\).</li>
+    </ul>
+  </div>
+
+  <div class="lang-block lang-bn">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <h3>JEE Main-এ এড়িয়ে চলার মতো সাধারণ ভুল</h3>
+    <ul>
+      <li><strong>সেলসিয়াস বনাম কেলভিন:</strong> \(PV = nRT\), \(v_{\mathrm{rms}} \propto \sqrt{T}\), বা \(\lambda \propto T/P\) ব্যবহারের আগে সর্বদা \(^\circ\mathrm{C}\)-কে \(\mathrm{K}\)-এ রূপান্তর করো।</li>
+      <li><strong>কৃতকার্যের চিহ্ন:</strong> প্রশ্নে গ্যাস <em>কর্তৃক</em> কৃতকার্য (সংকোচনে ঋণাত্মক) নাকি গ্যাসের <em>ওপর</em> কৃতকার্য (সংকোচনে ধনাত্মক) চাওয়া হয়েছে, তা ভালোভাবে লক্ষ্য করো।</li>
+      <li><strong>\(v_{\mathrm{rms}}\)-এ মোলার ভরের একক:</strong> \(v_{\mathrm{rms}} = \sqrt{3RT/M}\) সূত্রে \(M\)-এর মান \(\mathrm{kg\,mol^{-1}}\) এককে বসাতে হবে (যেমন \(\mathrm{O_2}\)-এর জন্য \(32 \times 10^{-3}\,\mathrm{kg\,mol^{-1}}\)), \(\mathrm{g\,mol^{-1}}\)-এ নয়।</li>
+      <li><strong>স্থির আয়তনে গড় মুক্ত পথ:</strong> অন্ধভাবে \(\lambda \propto T\) প্রয়োগ কোরো না; আয়তন স্থির থাকলে \(T\)-এর সঙ্গে \(P\)-ও বাড়ে, তাই \(\lambda\) অপরিবর্তিত থাকে।</li>
+      <li><strong>\(\gamma\)-এর সরাসরি গড় করা:</strong> কখনোই \(\gamma_{\mathrm{mix}} = \frac{n_1 \gamma_1 + n_2 \gamma_2}{n_1 + n_2}\) করবে না। সর্বদা আগে \(C_{V,\mathrm{mix}}\), তারপর \(C_{P,\mathrm{mix}} = C_{V,\mathrm{mix}} + R\), এবং শেষে \(\gamma_{\mathrm{mix}} = C_{P,\mathrm{mix}}/C_{V,\mathrm{mix}}\) নির্ণয় করবে।</li>
+    </ul>
+
+    <h3>সংক্ষিপ্ত পুনরালোচনা</h3>
+    <ul>
+      <li>\(PV = nRT = Nk_BT\); \(\;P = \frac{\rho RT}{M}\); \(\;W_{\mathrm{on}} = -\int_{V_i}^{V_f} P\,dV\)।</li>
+      <li>\(P = \frac{1}{3}\rho v_{\mathrm{rms}}^2 = \frac{2}{3}\frac{E_t}{V}\); \(\;\frac{1}{2}m v_{\mathrm{rms}}^2 = \frac{3}{2}k_B T\)।</li>
+      <li>\(v_{\mathrm{mp}} : v_{\mathrm{avg}} : v_{\mathrm{rms}} = \sqrt{2} : \sqrt{8/\pi} : \sqrt{3} \approx 1 : 1.128 : 1.225\)।</li>
+      <li>\(U = \frac{f}{2}nRT\); \(\;C_V = \frac{f}{2}R\); \(\;C_P = \left(\frac{f}{2}+1\right)R\); \(\;\gamma = 1 + \frac{2}{f}\)।</li>
+      <li>\(\lambda = \frac{1}{\sqrt{2}\,\pi n_v d^2} = \frac{k_B T}{\sqrt{2}\,\pi d^2 P}\); \(\;N_A = 6.022 \times 10^{23}\,\mathrm{mol^{-1}}\); \(\;R = N_A k_B\)।</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 8: COVERAGE CHECKLIST -->
+  <h2>8. Syllabus Coverage Checklist<br><span style="font-size: 1.05rem; color: #0F766E;">৮. পাঠ্যসূচি কভারেজ চেকলিস্ট</span></h2>
+
+  <div class="lang-block lang-en">
+    <span class="lang-tag">English</span>
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Syllabus Concept</th>
+          <th>Teaching Section &amp; Examples</th>
+          <th>Practice Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Equation of state of a perfect gas</td>
+          <td>Section 1.1 (`c1`), Example 2 (`e2`)</td>
+          <td>Q1 (`q1`), Q3 (`q3`)</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>Work done on compressing a gas</td>
+          <td>Section 1.2 (`c1`), Example 1 (`e1`)</td>
+          <td>Q2 (`q2`), Q4 (`q4`)</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Assumptions of kinetic theory of gases</td>
+          <td>Section 2.1 (`c2`)</td>
+          <td>Q7 (`q7`)</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Concept of pressure</td>
+          <td>Section 2.2 (`c2`), Example 3 (`e3`)</td>
+          <td>Q7 (`q7`)</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Kinetic interpretation of temperature</td>
+          <td>Section 2.3 (`c2`), Example 3 (`e3`)</td>
+          <td>Q5 (`q5`), Q15 (`q15`)</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>RMS speed of gas molecules</td>
+          <td>Section 2.4 (`c2`), Example 3 (`e3`)</td>
+          <td>Q6 (`q6`), Q7 (`q7`), Q8 (`q8`)</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Degrees of freedom</td>
+          <td>Section 3.1 (`c3`), Example 4 (`e4`)</td>
+          <td>Q9 (`q9`), Q10 (`q10`), Q15 (`q15`)</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Law of equipartition of energy</td>
+          <td>Section 3.2 (`c3`)</td>
+          <td>Q10 (`q10`), Q15 (`q15`)</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Specific heat capacities of gases &amp; mixtures</td>
+          <td>Section 3.3 (`c3`), Example 4 (`e4`)</td>
+          <td>Q9 (`q9`), Q11 (`q11`), Q15 (`q15`)</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Mean free path</td>
+          <td>Section 4.1 (`c4`), Example 5 (`e5`)</td>
+          <td>Q12 (`q12`), Q13 (`q13`)</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Avogadro's number</td>
+          <td>Section 4.2 (`c4`), Example 6 (`e6`)</td>
+          <td>Q14 (`q14`)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="lang-block lang-bn">
+    <span class="lang-tag">বাংলা (Bengali)</span>
+    <table>
+      <thead>
+        <tr>
+          <th>আইটেম</th>
+          <th>পাঠ্যসূচির বিষয়</th>
+          <th>পাঠ্যাংশ ও উদাহরণ</th>
+          <th>অনুশীলনী প্রশ্ন</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>১</td>
+          <td>আদর্শ গ্যাসের অবস্থার সমীকরণ</td>
+          <td>অধ্যায় ১.১ (`c1`), উদাহরণ ২ (`e2`)</td>
+          <td>প্রশ্ন ১ (`q1`), প্রশ্ন ৩ (`q3`)</td>
+        </tr>
+        <tr>
+          <td>১</td>
+          <td>গ্যাস সংকোচনে কৃতকার্য</td>
+          <td>অধ্যায় ১.২ (`c1`), উদাহরণ ১ (`e1`)</td>
+          <td>প্রশ্ন ২ (`q2`), প্রশ্ন ৪ (`q4`)</td>
+        </tr>
+        <tr>
+          <td>২</td>
+          <td>গ্যাসের গতিতত্ত্বের স্বীকার্যসমূহ</td>
+          <td>অধ্যায় ২.১ (`c2`)</td>
+          <td>প্রশ্ন ৭ (`q7`)</td>
+        </tr>
+        <tr>
+          <td>২</td>
+          <td>চাপের ধারণা</td>
+          <td>অধ্যায় ২.২ (`c2`), উদাহরণ ৩ (`e3`)</td>
+          <td>প্রশ্ন ৭ (`q7`)</td>
+        </tr>
+        <tr>
+          <td>২</td>
+          <td>তাপমাত্রার গতীয় ব্যাখ্যা</td>
+          <td>অধ্যায় ২.৩ (`c2`), উদাহরণ ৩ (`e3`)</td>
+          <td>প্রশ্ন ৫ (`q5`), প্রশ্ন ১৫ (`q15`)</td>
+        </tr>
+        <tr>
+          <td>২</td>
+          <td>গ্যাস অণুর RMS বেগ</td>
+          <td>অধ্যায় ২.৪ (`c2`), উদাহরণ ৩ (`e3`)</td>
+          <td>প্রশ্ন ৬ (`q6`), প্রশ্ন ৭ (`q7`), প্রশ্ন ৮ (`q8`)</td>
+        </tr>
+        <tr>
+          <td>৩</td>
+          <td>স্বাধীনতার মাত্রা</td>
+          <td>অধ্যায় ৩.১ (`c3`), উদাহরণ ৪ (`e4`)</td>
+          <td>প্রশ্ন ৯ (`q9`), প্রশ্ন ১০ (`q10`), প্রশ্ন ১৫ (`q15`)</td>
+        </tr>
+        <tr>
+          <td>৩</td>
+          <td>শক্তির সমবিভাজন নীতি</td>
+          <td>অধ্যায় ৩.২ (`c3`)</td>
+          <td>প্রশ্ন ১০ (`q10`), প্রশ্ন ১৫ (`q15`)</td>
+        </tr>
+        <tr>
+          <td>৩</td>
+          <td>গ্যাস ও মিশ্রণের আপেক্ষিক তাপ</td>
+          <td>অধ্যায় ৩.৩ (`c3`), উদাহরণ ৪ (`e4`)</td>
+          <td>প্রশ্ন ৯ (`q9`), প্রশ্ন ১১ (`q11`), প্রশ্ন ১৫ (`q15`)</td>
+        </tr>
+        <tr>
+          <td>৩</td>
+          <td>গড় মুক্ত পথ</td>
+          <td>অধ্যায় ৪.১ (`c4`), উদাহরণ ৫ (`e5`)</td>
+          <td>প্রশ্ন ১২ (`q12`), প্রশ্ন ১৩ (`q13`)</td>
+        </tr>
+        <tr>
+          <td>৩</td>
+          <td>অ্যাভোগাড্রো সংখ্যা</td>
+          <td>অধ্যায় ৪.২ (`c4`), উদাহরণ ৬ (`e6`)</td>
+          <td>প্রশ্ন ১৪ (`q14`)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Continuity and Differentiability — JEE Main Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --ink: #1E293B;
+      --muted: #475569;
+      --primary: #2563EB;
+      --accent: #0D9488;
+      --bg-soft: #F8FAFC;
+      --bg-warn: #FFFBEB;
+      --border: #CBD5E1;
+      --border-strong: #94A3B8;
+      --warn-border: #D97706;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #FFFFFF;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    body {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 20px 48px 20px;
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 18px;
+      margin-bottom: 28px;
+    }
+
+    .exam-badge {
+      display: inline-block;
+      background-color: var(--primary);
+      color: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      margin: 0 0 10px 0;
+      color: var(--ink);
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      color: var(--primary);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 6px;
+      margin-top: 34px;
+      margin-bottom: 16px;
+    }
+
+    h3 {
+      font-size: 1.18rem;
+      line-height: 1.35;
+      color: var(--ink);
+      margin-top: 22px;
+      margin-bottom: 10px;
+    }
+
+    h4 {
+      font-size: 1.03rem;
+      line-height: 1.35;
+      color: var(--accent);
+      margin-top: 16px;
+      margin-bottom: 8px;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+      overflow-wrap: break-word;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .overview-box {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      padding: 14px 18px;
+      border-radius: 4px;
+      margin-bottom: 24px;
+    }
+
+    .concept-block {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+
+    .concept-block > h3 {
+      margin-top: 0;
+      color: var(--primary);
+    }
+
+    .formula-box {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      padding: 12px 16px;
+      margin: 14px 0;
+      border-radius: 4px;
+      max-width: 100%;
+    }
+
+    .note-box {
+      background-color: var(--bg-warn);
+      border: 1px solid #FDE68A;
+      border-left: 4px solid var(--warn-border);
+      padding: 12px 16px;
+      margin: 14px 0;
+      border-radius: 4px;
+    }
+
+    .example-block {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border-strong);
+      border-left: 5px solid var(--accent);
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      break-inside: avoid;
+    }
+
+    .example-block > h4 {
+      margin-top: 0;
+      font-size: 1.08rem;
+      color: var(--accent);
+    }
+
+    .question-block {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      break-inside: avoid;
+    }
+
+    .question-header {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+      font-size: 1.02rem;
+    }
+
+    .q-type {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background-color: #F0FDFA;
+      border: 1px solid #99F6E4;
+      padding: 2px 8px;
+      border-radius: 3px;
+      margin-left: 8px;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 4px;
+      margin: 10px 0 14px 0;
+    }
+
+    .options-list li {
+      margin-bottom: 6px;
+    }
+
+    .answer-box {
+      background-color: #F0FDFA;
+      border-left: 4px solid var(--accent);
+      padding: 8px 12px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .solution-box {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 4px;
+    }
+
+    figure.diagram {
+      margin: 18px 0;
+      padding: 12px;
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      text-align: center;
+      max-width: 100%;
+      break-inside: avoid;
+    }
+
+    figure.diagram svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    figure.diagram figcaption {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 8px;
+      text-align: left;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.94rem;
+      break-inside: avoid;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+
+    th {
+      background-color: var(--bg-soft);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .recap-grid {
+      display: block;
+    }
+
+    .mjx-container {
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+
+    @page {
+      size: A4;
+      margin: 16mm;
+    }
+
+    @media print {
+      body {
+        max-width: 100%;
+        padding: 0;
+        font-size: 11pt;
+        line-height: 1.5;
+      }
+
+      h2 {
+        break-after: avoid;
+      }
+
+      h3, h4 {
+        break-after: avoid;
+      }
+
+      .concept-block {
+        border-color: #94A3B8;
+      }
+
+      .example-block,
+      .question-block,
+      figure.diagram,
+      table,
+      .formula-box,
+      .note-box {
+        break-inside: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+
+<header class="doc-header">
+  <span class="exam-badge">JEE Main Mathematics</span>
+  <h1>Continuity and Differentiability</h1>
+  <p>A complete, self-contained tutorial covering limits, continuity, differentiability, algebraic and transcendental differentiation rules, implicit differentiation, and second-order derivatives.</p>
+</header>
+
+<section class="overview-box">
+  <h3>Learning Objectives and Chapter Scope</h3>
+  <p>By the end of this tutorial, you will be able to:</p>
+  <ul>
+    <li>Evaluate limits using algebraic manipulation, standard trigonometric and exponential limits, and one-sided analysis.</li>
+    <li>Test continuity of a function at a point and on an interval, classify discontinuities, and determine unknown parameters in piecewise functions.</li>
+    <li>Test differentiability via left-hand and right-hand derivatives, interpret differentiability geometrically, and apply the relationship between differentiability and continuity.</li>
+    <li>Apply the sum, difference, product, generalized product, quotient, and chain rules to algebraic, trigonometric, inverse trigonometric, logarithmic, exponential, and composite functions.</li>
+    <li>Perform logarithmic differentiation, implicit differentiation, parametric differentiation, and compute derivatives up to order two.</li>
+  </ul>
+</section>
+
+<main>
+
+  <!-- ==================== SECTION 1 ==================== -->
+  <h2>1. Limits, Continuity, and Differentiability</h2>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+    <h3>1.1 Limits of Functions: Intuition, Existence, and Evaluation</h3>
+    <p>A limit describes the value that a function \(f(x)\) approaches as the input \(x\) gets arbitrarily close to a target point \(a\), without necessarily reaching \(x = a\). Crucially, \(\lim_{x \to a} f(x)\) depends only on the behaviour of \(f(x)\) in a punctured neighbourhood of \(a\) (that is, for \(x \neq a\)), and not on whether \(f(a)\) is defined or what its value is.</p>
+
+    <h4>Left-Hand and Right-Hand Limits</h4>
+    <p>For a real-valued function \(f\), we define two one-sided limits at \(x = a\):</p>
+    <ul>
+      <li><strong>Left-Hand Limit (LHL):</strong> \(\lim_{x \to a^-} f(x) = \lim_{h \to 0^+} f(a - h) = L^-\).</li>
+      <li><strong>Right-Hand Limit (RHL):</strong> \(\lim_{x \to a^+} f(x) = \lim_{h \to 0^+} f(a + h) = L^+\).</li>
+    </ul>
+    <p>The two-sided limit \(\lim_{x \to a} f(x)\) exists and equals \(L\) if and only if both one-sided limits exist, are finite, and satisfy \(L^- = L^+ = L\). One-sided limits are mandatory whenever \(f(x)\) is defined piecewise, involves greatest-integer functions \([x]\), fractional-part functions \(\{x\}\), modulus expressions \(|g(x)|\), or terms such as \(e^{1/x}\).</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 640 240" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Graph showing a function approaching limit L at x equals a while f(a) has a different value">
+        <rect x="0" y="0" width="640" height="240" fill="#F8FAFC" rx="6" />
+        <!-- Axes -->
+        <line x1="70" y1="200" x2="580" y2="200" stroke="#1E293B" stroke-width="2" />
+        <line x1="100" y1="220" x2="100" y2="25" stroke="#1E293B" stroke-width="2" />
+        <polygon points="580,200 570,195 570,205" fill="#1E293B" />
+        <polygon points="100,25 95,35 105,35" fill="#1E293B" />
+        <text x="588" y="205" font-family="sans-serif" font-size="14" fill="#1E293B">x</text>
+        <text x="95" y="18" font-family="sans-serif" font-size="14" fill="#1E293B">y</text>
+
+        <!-- Dashed projections -->
+        <line x1="330" y1="200" x2="330" y2="62" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,4" />
+        <line x1="100" y1="115" x2="330" y2="115" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,4" />
+        <line x1="100" y1="62" x2="330" y2="62" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,4" />
+
+        <!-- Curve -->
+        <path d="M 130 170 Q 230 140 324 117" fill="none" stroke="#2563EB" stroke-width="3" />
+        <path d="M 336 113 Q 440 85 535 55" fill="none" stroke="#2563EB" stroke-width="3" />
+
+        <!-- Hole at (a, L) and Filled dot at (a, f(a)) -->
+        <circle cx="330" cy="115" r="6" fill="#F8FAFC" stroke="#2563EB" stroke-width="2.5" />
+        <circle cx="330" cy="62" r="5.5" fill="#0D9488" />
+
+        <!-- Arrows along x-axis -->
+        <line x1="250" y1="212" x2="312" y2="212" stroke="#0D9488" stroke-width="2" />
+        <polygon points="315,212 307,208 307,216" fill="#0D9488" />
+        <line x1="410" y1="212" x2="348" y2="212" stroke="#0D9488" stroke-width="2" />
+        <polygon points="345,212 353,208 353,216" fill="#0D9488" />
+
+        <!-- Labels -->
+        <text x="326" y="220" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">a</text>
+        <text x="238" y="228" font-family="sans-serif" font-size="12" fill="#0D9488">x → a⁻</text>
+        <text x="372" y="228" font-family="sans-serif" font-size="12" fill="#0D9488">x → a⁺</text>
+        <text x="82" y="120" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2563EB">L</text>
+        <text x="64" y="67" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0D9488">f(a)</text>
+        <text x="480" y="48" font-family="sans-serif" font-size="14" fill="#2563EB">y = f(x)</text>
+      </svg>
+      <figcaption>The limit of \(f(x)\) as \(x \to a\) equals \(L\) because both one-sided paths approach \(L\), even though the function value \(f(a)\) is different.</figcaption>
+    </figure>
+
+    <h4>Algebra of Limits and Indeterminate Forms</h4>
+    <p>If \(\lim_{x \to a} f(x) = L\) and \(\lim_{x \to a} g(x) = M\) are both finite, then:</p>
+    <ul>
+      <li>\(\lim_{x \to a} [f(x) \pm g(x)] = L \pm M\),</li>
+      <li>\(\lim_{x \to a} [f(x) g(x)] = L M\),</li>
+      <li>\(\lim_{x \to a} \frac{f(x)}{g(x)} = \frac{L}{M}\), provided \(M \neq 0\).</li>
+    </ul>
+    <p>Direct substitution fails when an expression yields one of the seven <strong>indeterminate forms</strong>: \(\frac{0}{0}, \frac{\infty}{\infty}, 0 \times \infty, \infty - \infty, 1^\infty, 0^0, \infty^0\). To resolve these, use factorization, rationalization, standard limits, or the Sandwich (Squeeze) Theorem.</p>
+
+    <div class="formula-box">
+      <p><strong>Standard Limits (Valid for \(x \to 0\) unless stated otherwise):</strong></p>
+      \[
+      \lim_{x \to 0} \frac{\sin x}{x} = 1, \qquad
+      \lim_{x \to 0} \frac{\tan x}{x} = 1, \qquad
+      \lim_{x \to 0} \frac{1 - \cos x}{x^2} = \frac{1}{2}
+      \]
+      \[
+      \lim_{x \to 0} \frac{\arcsin x}{x} = 1, \qquad
+      \lim_{x \to 0} \frac{\arctan x}{x} = 1, \qquad
+      \lim_{x \to a} \frac{x^n - a^n}{x - a} = n a^{n-1} \quad (a > 0)
+      \]
+      \[
+      \lim_{x \to 0} \frac{e^x - 1}{x} = 1, \qquad
+      \lim_{x \to 0} \frac{a^x - 1}{x} = \ln a \quad (a > 0), \qquad
+      \lim_{x \to 0} \frac{\ln(1 + x)}{x} = 1
+      \]
+      \[
+      \lim_{x \to 0} (1 + x)^{1/x} = e, \qquad
+      \lim_{x \to \infty} \left(1 + \frac{1}{x}\right)^x = e
+      \]
+    </div>
+
+    <p><strong>\(1^\infty\) Form Shortcut:</strong> If \(\lim_{x \to a} f(x) = 1\) and \(\lim_{x \to a} g(x) = \pm\infty\), then</p>
+    \[
+    \lim_{x \to a} [f(x)]^{g(x)} = \exp\!\left(\lim_{x \to a} g(x)\,[f(x) - 1]\right),
+    \]
+    <p>provided the limit inside the exponential exists.</p>
+
+    <p><strong>Sandwich (Squeeze) Theorem:</strong> If \(g(x) \le f(x) \le h(x)\) in a punctured neighbourhood of \(a\) and \(\lim_{x \to a} g(x) = \lim_{x \to a} h(x) = L\), then \(\lim_{x \to a} f(x) = L\). This is particularly effective for bounded oscillating terms such as \(\lim_{x \to 0} x \sin(1/x) = 0\).</p>
+  </section>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="english">
+    <h4>Worked Example 1: Resolving a Piecewise Limit and Parameter Matching</h4>
+    <p>Let \(f(x) = \begin{cases} ax^2 + 3x + 1, & x < 2 \\ 4x - b, & x > 2 \end{cases}\) where \(a\) and \(b\) are real constants. If \(\lim_{x \to 2} f(x) = 11\), find the values of \(a\) and \(b\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>For \(\lim_{x \to 2} f(x)\) to exist and equal \(11\), both the left-hand limit and the right-hand limit at \(x = 2\) must equal \(11\).</p>
+    <p>Left-hand limit:</p>
+    \[
+    \lim_{x \to 2^-} f(x) = \lim_{x \to 2^-} (ax^2 + 3x + 1) = a(2)^2 + 3(2) + 1 = 4a + 7.
+    \]
+    <p>Setting \(4a + 7 = 11\) gives \(4a = 4\), so \(a = 1\).</p>
+    <p>Right-hand limit:</p>
+    \[
+    \lim_{x \to 2^+} f(x) = \lim_{x \to 2^+} (4x - b) = 4(2) - b = 8 - b.
+    \]
+    <p>Setting \(8 - b = 11\) gives \(b = -3\).</p>
+    <p>Notice that \(f(2)\) does not even need to be defined for the limit at \(x = 2\) to exist. Thus, \(a = 1\) and \(b = -3\).</p>
+  </article>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="english">
+    <h4>Worked Example 2: Evaluating a Trigonometric-Algebraic Limit</h4>
+    <p>Evaluate \(L = \lim_{x \to 0} \frac{1 - \cos(4x)}{x \sin(2x)}\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>Direct substitution \(x = 0\) gives the indeterminate form \(\frac{0}{0}\). Using the half-angle identity \(1 - \cos(4x) = 2\sin^2(2x)\):</p>
+    \[
+    L = \lim_{x \to 0} \frac{2\sin^2(2x)}{x \sin(2x)} = \lim_{x \to 0} \frac{2\sin(2x)}{x}.
+    \]
+    <p>Multiply and divide by \(2\) to match the standard limit \(\lim_{u \to 0} \frac{\sin u}{u} = 1\) with \(u = 2x\):</p>
+    \[
+    L = 4 \lim_{x \to 0} \frac{\sin(2x)}{2x} = 4(1) = 4.
+    \]
+  </article>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="1">
+    <h3>1.2 Continuity at a Point and on an Interval</h3>
+    <p>Intuitively, a function is continuous at a point if its graph has no break, hole, or jump there. Formally, \(f\) is <strong>continuous at \(x = a\)</strong> if three conditions hold simultaneously:</p>
+    <ol>
+      <li>\(f(a)\) is defined (so \(a\) belongs to the domain of \(f\)).</li>
+      <li>\(\lim_{x \to a} f(x)\) exists and is finite (that is, \(\lim_{x \to a^-} f(x) = \lim_{x \to a^+} f(x)\)).</li>
+      <li>\(\lim_{x \to a} f(x) = f(a)\).</li>
+    </ol>
+
+    <h4>Continuity on an Interval</h4>
+    <ul>
+      <li>\(f\) is continuous on an <strong>open interval \((a, b)\)</strong> if it is continuous at every point \(c \in (a, b)\).</li>
+      <li>\(f\) is continuous on a <strong>closed interval \([a, b]\)</strong> if it is continuous on \((a, b)\), right-continuous at \(a\) (\(\lim_{x \to a^+} f(x) = f(a)\)), and left-continuous at \(b\) (\(\lim_{x \to b^-} f(x) = f(b)\)).</li>
+    </ul>
+
+    <h4>Algebra and Composition of Continuous Functions</h4>
+    <p>If \(f\) and \(g\) are continuous at \(x = a\), then \(f \pm g\), \(f \cdot g\), and \(cf\) (for constant \(c\)) are continuous at \(x = a\); \(\frac{f}{g}\) is continuous at \(x = a\) provided \(g(a) \neq 0\). If \(g\) is continuous at \(a\) and \(f\) is continuous at \(g(a)\), then the composite function \((f \circ g)(x) = f(g(x))\) is continuous at \(a\).</p>
+    <p>Polynomials, rational functions (on their domains), \(\sin x\), \(\cos x\), \(e^x\), and \(|x|\) are continuous everywhere on \(\mathbb{R}\) (except rational functions at zeros of the denominator). Logarithmic and inverse trigonometric functions are continuous on their respective domains.</p>
+
+    <h4>Types of Discontinuities</h4>
+    <ul>
+      <li><strong>Removable discontinuity:</strong> \(\lim_{x \to a} f(x)\) exists and is finite, but either \(f(a)\) is undefined or \(\lim_{x \to a} f(x) \neq f(a)\). It can be removed by redefining \(f(a)\).</li>
+      <li><strong>Jump discontinuity (First kind):</strong> Both LHL and RHL exist and are finite, but \(\lim_{x \to a^-} f(x) \neq \lim_{x \to a^+} f(x)\).</li>
+      <li><strong>Essential discontinuity (Second kind):</strong> At least one of LHL or RHL fails to exist finitely (for example, infinite limits like \(1/x\) at \(0\), or oscillatory limits like \(\sin(1/x)\) at \(0\)).</li>
+    </ul>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 680 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparison of removable discontinuity on the left and jump discontinuity on the right">
+        <rect x="0" y="0" width="680" height="230" fill="#F8FAFC" rx="6" />
+        <!-- Divider -->
+        <line x1="340" y1="15" x2="340" y2="215" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4,4" />
+
+        <!-- Left Panel: Removable -->
+        <text x="170" y="25" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">Removable Discontinuity</text>
+        <line x1="40" y1="185" x2="310" y2="185" stroke="#1E293B" stroke-width="1.8" />
+        <line x1="70" y1="205" x2="70" y2="40" stroke="#1E293B" stroke-width="1.8" />
+        <line x1="190" y1="185" x2="190" y2="75" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,3" />
+        <path d="M 90 155 Q 140 135 184 118" fill="none" stroke="#2563EB" stroke-width="2.8" />
+        <path d="M 196 113 Q 240 96 290 80" fill="none" stroke="#2563EB" stroke-width="2.8" />
+        <circle cx="190" cy="115" r="5.5" fill="#F8FAFC" stroke="#2563EB" stroke-width="2.5" />
+        <circle cx="190" cy="75" r="5" fill="#0D9488" />
+        <text x="186" y="202" font-family="sans-serif" font-size="13" fill="#1E293B">a</text>
+        <text x="200" y="79" font-family="sans-serif" font-size="12" fill="#0D9488">f(a) ≠ L</text>
+        <text x="115" y="220" font-family="sans-serif" font-size="12" fill="#475569">LHL = RHL = L</text>
+
+        <!-- Right Panel: Jump -->
+        <text x="510" y="25" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">Jump Discontinuity</text>
+        <line x1="370" y1="185" x2="640" y2="185" stroke="#1E293B" stroke-width="1.8" />
+        <line x1="400" y1="205" x2="400" y2="40" stroke="#1E293B" stroke-width="1.8" />
+        <line x1="520" y1="185" x2="520" y2="70" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,3" />
+        <path d="M 420 158 Q 470 148 514 138" fill="none" stroke="#2563EB" stroke-width="2.8" />
+        <path d="M 526 78 Q 570 68 620 55" fill="none" stroke="#2563EB" stroke-width="2.8" />
+        <circle cx="520" cy="137" r="5" fill="#0D9488" />
+        <circle cx="520" cy="79" r="5.5" fill="#F8FAFC" stroke="#2563EB" stroke-width="2.5" />
+        <text x="516" y="202" font-family="sans-serif" font-size="13" fill="#1E293B">a</text>
+        <text x="462" y="132" font-family="sans-serif" font-size="12" fill="#0D9488">L⁻</text>
+        <text x="532" y="92" font-family="sans-serif" font-size="12" fill="#2563EB">L⁺</text>
+        <text x="455" y="220" font-family="sans-serif" font-size="12" fill="#475569">L⁻ ≠ L⁺ (finite)</text>
+      </svg>
+      <figcaption>Left: A removable discontinuity where the limit exists but disagrees with \(f(a)\). Right: A jump discontinuity where finite left-hand and right-hand limits differ.</figcaption>
+    </figure>
+
+    <div class="note-box">
+      <strong>Intermediate Value Property:</strong> If \(f\) is continuous on \([a, b]\) and \(f(a) \cdot f(b) < 0\), then there exists at least one \(c \in (a, b)\) such that \(f(c) = 0\). More generally, \(f\) attains every value between \(f(a)\) and \(f(b)\).
+    </div>
+  </section>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="english">
+    <h4>Worked Example 3: Determining Constants for Continuity of a Piecewise Function</h4>
+    <p>Find the values of \(k\) and \(m\) so that the function</p>
+    \[
+    f(x) = \begin{cases}
+    \dfrac{\sin(3x)}{x} + k, & x < 0 \\
+    5, & x = 0 \\
+    \dfrac{\sqrt{x + 4} - 2}{x} + m, & x > 0
+    \end{cases}
+    \]
+    <p>is continuous at \(x = 0\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>For continuity at \(x = 0\), we require \(\lim_{x \to 0^-} f(x) = f(0) = \lim_{x \to 0^+} f(x)\).</p>
+    <p>1. Compute the left-hand limit:</p>
+    \[
+    \lim_{x \to 0^-} \left(\frac{\sin(3x)}{x} + k\right) = \lim_{x \to 0^-} \left(3 \cdot \frac{\sin(3x)}{3x}\right) + k = 3(1) + k = 3 + k.
+    \]
+    <p>Equating this to \(f(0) = 5\) gives \(3 + k = 5 \implies k = 2\).</p>
+    <p>2. Compute the right-hand limit by rationalizing the numerator:</p>
+    \[
+    \lim_{x \to 0^+} \left(\frac{\sqrt{x + 4} - 2}{x} + m\right) = \lim_{x \to 0^+} \frac{(x + 4) - 4}{x(\sqrt{x + 4} + 2)} + m = \lim_{x \to 0^+} \frac{1}{\sqrt{x + 4} + 2} + m = \frac{1}{4} + m.
+    \]
+    <p>Equating this to \(f(0) = 5\) gives \(\frac{1}{4} + m = 5 \implies m = \frac{19}{4}\).</p>
+    <p>Hence, \(k = 2\) and \(m = \frac{19}{4}\).</p>
+  </article>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="1">
+    <h3>1.3 Differentiability and Its Relationship with Continuity</h3>
+    <p>A function \(f\) defined in a neighbourhood of \(x = a\) is <strong>differentiable at \(x = a\)</strong> if the limit of the difference quotient exists and is finite:</p>
+    <div class="formula-box">
+      \[
+      f'(a) = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h}
+      \]
+    </div>
+    <p>Equivalently, both one-sided derivatives must exist finitely and be equal:</p>
+    <ul>
+      <li><strong>Left-Hand Derivative (LHD):</strong> \(f'_-(a) = \lim_{h \to 0^-} \frac{f(a + h) - f(a)}{h} = \lim_{h \to 0^+} \frac{f(a) - f(a - h)}{h}\).</li>
+      <li><strong>Right-Hand Derivative (RHD):</strong> \(f'_+(a) = \lim_{h \to 0^+} \frac{f(a + h) - f(a)}{h}\).</li>
+    </ul>
+    <p>Geometrically, \(f\) is differentiable at \(x = a\) if and only if the graph \(y = f(x)\) has a <strong>unique non-vertical tangent line</strong> at \((a, f(a))\). A function fails to be differentiable at \(x = a\) if it is discontinuous at \(a\), has a sharp corner or cusp (\(f'_-(a) \neq f'_+(a)\)), has a vertical tangent (infinite derivative, e.g., \(x^{1/3}\) at \(0\)), or oscillates infinitely near \(a\) without a limiting slope (e.g., \(x\sin(1/x)\) at \(0\)).</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 680 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Smooth curve with unique tangent versus sharp corner with two distinct one-sided slopes">
+        <rect x="0" y="0" width="680" height="230" fill="#F8FAFC" rx="6" />
+        <line x1="340" y1="15" x2="340" y2="215" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4,4" />
+
+        <!-- Left Panel: Differentiable -->
+        <text x="170" y="25" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">Differentiable (Unique Tangent)</text>
+        <line x1="40" y1="185" x2="310" y2="185" stroke="#1E293B" stroke-width="1.8" />
+        <line x1="70" y1="205" x2="70" y2="40" stroke="#1E293B" stroke-width="1.8" />
+        <path d="M 90 160 Q 180 80 285 95" fill="none" stroke="#2563EB" stroke-width="3" />
+        <!-- Tangent line -->
+        <line x1="115" y1="138" x2="255" y2="82" stroke="#0D9488" stroke-width="2" stroke-dasharray="6,4" />
+        <circle cx="185" cy="110" r="5" fill="#0D9488" />
+        <line x1="185" y1="185" x2="185" y2="110" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,3" />
+        <text x="181" y="202" font-family="sans-serif" font-size="13" fill="#1E293B">a</text>
+        <text x="170" y="220" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">f'₋(a) = f'₊(a)</text>
+
+        <!-- Right Panel: Sharp Corner -->
+        <text x="510" y="25" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">Non-Differentiable (Corner)</text>
+        <line x1="370" y1="185" x2="640" y2="185" stroke="#1E293B" stroke-width="1.8" />
+        <line x1="400" y1="205" x2="400" y2="40" stroke="#1E293B" stroke-width="1.8" />
+        <polyline points="425,70 520,150 615,70" fill="none" stroke="#2563EB" stroke-width="3" />
+        <circle cx="520" cy="150" r="5" fill="#0D9488" />
+        <line x1="520" y1="185" x2="520" y2="150" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,3" />
+        <text x="516" y="202" font-family="sans-serif" font-size="13" fill="#1E293B">a</text>
+        <text x="445" y="122" font-family="sans-serif" font-size="12" fill="#0D9488">slope &lt; 0</text>
+        <text x="565" y="122" font-family="sans-serif" font-size="12" fill="#0D9488">slope &gt; 0</text>
+        <text x="510" y="220" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">f'₋(a) ≠ f'₊(a)</text>
+      </svg>
+      <figcaption>Left: A smooth curve has equal left-hand and right-hand derivatives. Right: A sharp corner (such as \(|x - a|\)) is continuous but not differentiable.</figcaption>
+    </figure>
+
+    <h4>Fundamental Theorem: Differentiability Implies Continuity</h4>
+    <p>If \(f\) is differentiable at \(x = a\), then \(f\) is necessarily continuous at \(x = a\). Indeed, for \(x \neq a\):</p>
+    \[
+    \lim_{x \to a} [f(x) - f(a)] = \lim_{x \to a} \left(\frac{f(x) - f(a)}{x - a} \cdot (x - a)\right) = f'(a) \cdot 0 = 0 \implies \lim_{x \to a} f(x) = f(a).
+    \]
+    <p><strong>Converse is False:</strong> Continuity does <em>not</em> imply differentiability. Classic counterexamples are \(f(x) = |x|\) at \(x = 0\) (sharp corner: \(f'_-(0) = -1 \neq 1 = f'_+(0)\)) and \(f(x) = x^{1/3}\) at \(x = 0\) (vertical tangent). However, by the contrapositive, if \(f\) is <strong>discontinuous</strong> at \(x = a\), it is immediately <strong>non-differentiable</strong> at \(x = a\).</p>
+
+    <div class="note-box">
+      <strong>Testing \(|g(x)|\) and Products:</strong> If \(g(a) = 0\) and \(g'(a)\) exists, then \(|g(x)|\) is continuous at \(a\), and it is differentiable at \(a\) if and only if \(g'(a) = 0\). Furthermore, if \(h(x) = (x - a)\,|g(x)|\) where \(g(a) = 0\) and \(g\) is continuous at \(a\), then \(h(x)\) becomes differentiable at \(x = a\) because the factor \((x - a)\) forces \(h'_-(a) = h'_+(a) = 0\).
+    </div>
+  </section>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="english">
+    <h4>Worked Example 4: Testing Continuity and Differentiability of a Modulus-Based Function</h4>
+    <p>Examine the continuity and differentiability of \(f(x) = (x - 1)|x - 3|\) at \(x = 3\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>Rewrite \(f(x)\) without absolute value bars around \(x = 3\):</p>
+    \[
+    f(x) = \begin{cases}
+    -(x - 1)(x - 3), & x < 3 \\
+    (x - 1)(x - 3), & x \ge 3
+    \end{cases}
+    \]
+    <p><strong>1. Continuity at \(x = 3\):</strong></p>
+    <p>\(f(3) = (3 - 1)|3 - 3| = 0\). Both \(\lim_{x \to 3^-} f(x) = 0\) and \(\lim_{x \to 3^+} f(x) = 0\). Since LHL \(=\) RHL \(= f(3) = 0\), \(f\) is continuous at \(x = 3\).</p>
+    <p><strong>2. Differentiability at \(x = 3\):</strong></p>
+    \[
+    f'_-(3) = \lim_{h \to 0^-} \frac{f(3 + h) - f(3)}{h} = \lim_{h \to 0^-} \frac{(2 + h)|h| - 0}{h} = \lim_{h \to 0^-} \frac{(2 + h)(-h)}{h} = \lim_{h \to 0^-} -(2 + h) = -2.
+    \]
+    \[
+    f'_+(3) = \lim_{h \to 0^+} \frac{f(3 + h) - f(3)}{h} = \lim_{h \to 0^+} \frac{(2 + h)(h)}{h} = \lim_{h \to 0^+} (2 + h) = 2.
+    \]
+    <p>Since \(f'_-(3) = -2 \neq 2 = f'_+(3)\), \(f\) is <strong>continuous but not differentiable</strong> at \(x = 3\).</p>
+  </article>
+
+  <!-- ==================== SECTION 2 ==================== -->
+  <h2>2. Differentiation Rules for Algebraic Combinations</h2>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="2">
+    <h3>2.1 First-Principles Derivative and Sum, Difference, Product, and Quotient Rules</h3>
+    <p>When a function \(y = f(x)\) is differentiable on an interval, its derivative \(\frac{dy}{dx} = f'(x)\) measures the instantaneous rate of change of \(y\) with respect to \(x\). Rather than evaluating the limit of the difference quotient every time, we use algebraic rules derived from first principles.</p>
+
+    <p>Assume \(u(x)\) and \(v(x)\) are differentiable at \(x\), and \(c\) is any real constant:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Rule</th>
+          <th>Formula</th>
+          <th>Conditions / Remarks</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Constant &amp; Constant Multiple</td>
+          <td>\(\frac{d}{dx}(c) = 0\), \(\quad \frac{d}{dx}[c\,u(x)] = c\,u'(x)\)</td>
+          <td>Holds for all \(c \in \mathbb{R}\).</td>
+        </tr>
+        <tr>
+          <td>Sum &amp; Difference</td>
+          <td>\(\frac{d}{dx}[u(x) \pm v(x)] = u'(x) \pm v'(x)\)</td>
+          <td>Differentiation is a linear operator; extends to any finite sum.</td>
+        </tr>
+        <tr>
+          <td>Product Rule</td>
+          <td>\(\frac{d}{dx}[u(x)\,v(x)] = u'(x)v(x) + u(x)v'(x)\)</td>
+          <td>Never differentiate factors separately and multiply!</td>
+        </tr>
+        <tr>
+          <td>Quotient Rule</td>
+          <td>\(\frac{d}{dx}\left[\frac{u(x)}{v(x)}\right] = \frac{u'(x)v(x) - u(x)v'(x)}{[v(x)]^2}\)</td>
+          <td>Valid only where \(v(x) \neq 0\). Order in numerator is fixed.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h4>Generalized Product Rule</h4>
+    <p>For a product of \(n\) differentiable functions \(y = f_1(x) f_2(x) \cdots f_n(x)\), differentiate one factor at a time and sum the results. For three functions \(u, v, w\):</p>
+    \[
+    \frac{d}{dx}(uvw) = u'vw + uv'w + uvw'.
+    \]
+    <p>A powerful exam technique: if a polynomial \(p(x) = (x - a)\,q(x)\) has a factor \((x - a)\), then \(p'(a) = q(a)\) immediately, because the term \((x - a)\,q'(x)\) vanishes at \(x = a\).</p>
+
+    <div class="note-box">
+      <strong>Common Misconception:</strong> If \(u(x)\) or \(v(x)\) is individually non-differentiable at \(x = a\), the sum \(u + v\) or product \(u \cdot v\) can still be differentiable at \(a\)! For instance, \(|x|\) and \(-|x|\) are non-differentiable at \(0\), yet their sum is \(0\) (differentiable everywhere). Therefore, the rules above guarantee differentiability when <em>both</em> \(u\) and \(v\) are differentiable, but failure of one component does not automatically mean failure of the combination.
+    </div>
+  </section>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="english">
+    <h4>Worked Example 5: Applying Product and Quotient Rules to a Rational-Radical Expression</h4>
+    <p>Find \(\frac{dy}{dx}\) for \(y = \frac{(x^2 + 1)\sqrt{x}}{x + 2}\), where \(x > 0\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>Let \(u(x) = (x^2 + 1)\sqrt{x} = x^{5/2} + x^{1/2}\) and \(v(x) = x + 2\). Note that \(v(x) \neq 0\) for \(x > 0\).</p>
+    <p>First differentiate \(u(x)\) using the power and sum rules (or product rule):</p>
+    \[
+    u'(x) = \frac{5}{2}x^{3/2} + \frac{1}{2}x^{-1/2} = \frac{5x^2 + 1}{2\sqrt{x}}.
+    \]
+    <p>Also \(v'(x) = 1\). Now apply the quotient rule:</p>
+    \[
+    \frac{dy}{dx} = \frac{u'(x)v(x) - u(x)v'(x)}{[v(x)]^2} = \frac{\dfrac{5x^2 + 1}{2\sqrt{x}}(x + 2) - (x^2 + 1)\sqrt{x}}{(x + 2)^2}.
+    \]
+    <p>Clear the inner fraction by multiplying numerator and denominator by \(2\sqrt{x}\):</p>
+    \[
+    \frac{dy}{dx} = \frac{(5x^2 + 1)(x + 2) - 2x(x^2 + 1)}{2\sqrt{x}(x + 2)^2} = \frac{5x^3 + 10x^2 + x + 2 - 2x^3 - 2x}{2\sqrt{x}(x + 2)^2} = \frac{3x^3 + 10x^2 - x + 2}{2\sqrt{x}(x + 2)^2}.
+    \]
+  </article>
+
+  <!-- ==================== SECTION 3 ==================== -->
+  <h2>3. Derivatives of Standard and Composite Functions</h2>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="3">
+    <h3>3.1 Chain Rule for Composite Functions</h3>
+    <p>Most functions in JEE Main are compositions of elementary functions. If \(y = f(u)\) is differentiable at \(u = g(x)\) and \(u = g(x)\) is differentiable at \(x\), then the composite function \(y = f(g(x))\) is differentiable at \(x\) with:</p>
+    <div class="formula-box">
+      \[
+      \frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx} = f'(g(x)) \cdot g'(x).
+      \]
+    </div>
+    <p>For nested compositions \(y = f(g(h(x)))\), peel from the outermost function inward:</p>
+    \[
+    \frac{d}{dx}[f(g(h(x)))] = f'(g(h(x))) \cdot g'(h(x)) \cdot h'(x).
+    \]
+    <p><strong>Derivative of \(|g(x)|\):</strong> Since \(|u| = \sqrt{u^2}\), applying the chain rule for \(g(x) \neq 0\) gives:</p>
+    \[
+    \frac{d}{dx}|g(x)| = \frac{g(x)}{|g(x)|}\,g'(x).
+    \]
+    <p>At points where \(g(x) = 0\), you must test LHD and RHD directly.</p>
+  </section>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="english" data-syllabus-items="3">
+    <h3>3.2 Derivatives of Trigonometric and Inverse Trigonometric Functions</h3>
+    <p>All trigonometric derivatives assume angles are measured in <strong>radians</strong>. Remember that the derivatives of all "co-" functions (\(\cos, \cot, \csc, \arccos, \operatorname{arccot}, \operatorname{arccsc}\)) carry a negative sign.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Function</th>
+          <th>Derivative</th>
+          <th>Domain of Differentiability</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>\(\sin x\)</td>
+          <td>\(\cos x\)</td>
+          <td>\(x \in \mathbb{R}\)</td>
+        </tr>
+        <tr>
+          <td>\(\cos x\)</td>
+          <td>\(-\sin x\)</td>
+          <td>\(x \in \mathbb{R}\)</td>
+        </tr>
+        <tr>
+          <td>\(\tan x\)</td>
+          <td>\(\sec^2 x\)</td>
+          <td>\(x \neq (2n + 1)\frac{\pi}{2},\; n \in \mathbb{Z}\)</td>
+        </tr>
+        <tr>
+          <td>\(\cot x\)</td>
+          <td>\(-\csc^2 x\)</td>
+          <td>\(x \neq n\pi,\; n \in \mathbb{Z}\)</td>
+        </tr>
+        <tr>
+          <td>\(\sec x\)</td>
+          <td>\(\sec x \tan x\)</td>
+          <td>\(x \neq (2n + 1)\frac{\pi}{2},\; n \in \mathbb{Z}\)</td>
+        </tr>
+        <tr>
+          <td>\(\csc x\)</td>
+          <td>\(-\csc x \cot x\)</td>
+          <td>\(x \neq n\pi,\; n \in \mathbb{Z}\)</td>
+        </tr>
+        <tr>
+          <td>\(\arcsin x\)</td>
+          <td>\(\dfrac{1}{\sqrt{1 - x^2}}\)</td>
+          <td>\(-1 < x < 1\)</td>
+        </tr>
+        <tr>
+          <td>\(\arccos x\)</td>
+          <td>\(-\dfrac{1}{\sqrt{1 - x^2}}\)</td>
+          <td>\(-1 < x < 1\)</td>
+        </tr>
+        <tr>
+          <td>\(\arctan x\)</td>
+          <td>\(\dfrac{1}{1 + x^2}\)</td>
+          <td>\(x \in \mathbb{R}\)</td>
+        </tr>
+        <tr>
+          <td>\(\operatorname{arccot} x\)</td>
+          <td>\(-\dfrac{1}{1 + x^2}\)</td>
+          <td>\(x \in \mathbb{R}\)</td>
+        </tr>
+        <tr>
+          <td>\(\operatorname{arcsec} x\)</td>
+          <td>\(\dfrac{1}{|x|\sqrt{x^2 - 1}}\)</td>
+          <td>\(|x| > 1\)</td>
+        </tr>
+        <tr>
+          <td>\(\operatorname{arccsc} x\)</td>
+          <td>\(-\dfrac{1}{|x|\sqrt{x^2 - 1}}\)</td>
+          <td>\(|x| > 1\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note-box">
+      <strong>Critical JEE Main Technique — Simplify Before Differentiating:</strong> For expressions like \(\arcsin\left(\frac{2x}{1 + x^2}\right)\), \(\arccos\left(\frac{1 - x^2}{1 + x^2}\right)\), or \(\arctan\left(\frac{3x - x^3}{1 - 3x^2}\right)\), direct chain-rule differentiation is algebraically heavy and hides sign changes. Instead, substitute \(x = \tan\theta\), track the interval of \(\theta\) carefully against the principal value range of the inverse trigonometric function, simplify, and then differentiate.
+    </div>
+  </section>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="english">
+    <h4>Worked Example 6: Simplifying and Differentiating an Inverse Trigonometric Composite</h4>
+    <p>Find \(\frac{dy}{dx}\) for \(y = \arctan\left(\frac{\sqrt{1 + x^2} - 1}{x}\right)\), where \(x \neq 0\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>Substitute \(x = \tan\theta\) with \(\theta \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right) \setminus \{0\}\). Since \(\cos\theta > 0\) on this interval, \(\sqrt{1 + x^2} = \sqrt{1 + \tan^2\theta} = |\sec\theta| = \sec\theta\).</p>
+    <p>Simplify the argument inside \(\arctan\):</p>
+    \[
+    \frac{\sec\theta - 1}{\tan\theta} = \frac{1 - \cos\theta}{\sin\theta} = \frac{2\sin^2(\theta/2)}{2\sin(\theta/2)\cos(\theta/2)} = \tan\left(\frac{\theta}{2}\right).
+    \]
+    <p>Since \(\theta \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right) \setminus \{0\}\), we have \(\frac{\theta}{2} \in \left(-\frac{\pi}{4}, \frac{\pi}{4}\right) \subset \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)\), which lies strictly inside the principal branch of \(\arctan\). Therefore:</p>
+    \[
+    y = \arctan\left(\tan\frac{\theta}{2}\right) = \frac{\theta}{2} = \frac{1}{2}\arctan x.
+    \]
+    <p>Differentiating with respect to \(x\):</p>
+    \[
+    \frac{dy}{dx} = \frac{1}{2(1 + x^2)} \quad (x \neq 0).
+    \]
+  </article>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c7" data-tutorial-language="english" data-syllabus-items="3">
+    <h3>3.3 Derivatives of Exponential, Logarithmic, and Variable-Power Functions</h3>
+    <p>For exponential and logarithmic functions (with base \(a > 0, a \neq 1\)):</p>
+    <div class="formula-box">
+      \[
+      \frac{d}{dx}(e^x) = e^x, \qquad
+      \frac{d}{dx}(a^x) = a^x \ln a
+      \]
+      \[
+      \frac{d}{dx}(\ln x) = \frac{1}{x} \quad (x > 0), \qquad
+      \frac{d}{dx}(\ln |x|) = \frac{1}{x} \quad (x \neq 0), \qquad
+      \frac{d}{dx}(\log_a x) = \frac{1}{x \ln a} \quad (x > 0)
+      \]
+    </div>
+
+    <h4>Logarithmic Differentiation</h4>
+    <p>When differentiating a variable base raised to a variable exponent, \(y = [f(x)]^{g(x)}\) (assuming \(f(x) > 0\)), or a complicated product/quotient of powers and roots, take the natural logarithm of both sides first:</p>
+    \[
+    \ln y = g(x) \ln f(x) \implies \frac{1}{y}\frac{dy}{dx} = g'(x)\ln f(x) + g(x)\frac{f'(x)}{f(x)}.
+    \]
+    <p>Multiplying through by \(y = [f(x)]^{g(x)}\) yields \(\frac{dy}{dx}\). Alternatively, rewrite \([f(x)]^{g(x)} = e^{g(x)\ln f(x)}\) and apply the chain rule.</p>
+
+    <div class="note-box">
+      <strong>Common Traps:</strong>
+      <ul>
+        <li>Never apply the power rule \(\frac{d}{dx}(x^n) = n x^{n-1}\) when the exponent depends on \(x\), nor the exponential rule \(\frac{d}{dx}(a^x) = a^x \ln a\) when the base depends on \(x\).</li>
+        <li>If \(y = u(x) + v(x)\) is a <em>sum</em> of variable-power terms, you <strong>cannot</strong> take \(\ln y = \ln u + \ln v\). Differentiate \(u\) and \(v\) separately by logarithmic differentiation and add \(u' + v'\).</li>
+      </ul>
+    </div>
+  </section>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e7" data-tutorial-language="english">
+    <h4>Worked Example 7: Logarithmic Differentiation of a Variable-Exponent Function</h4>
+    <p>Find \(\frac{dy}{dx}\) for \(y = x^{\sin x} + (\sin x)^x\), where \(x \in (0, \pi)\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>On \((0, \pi)\), both \(x > 0\) and \(\sin x > 0\), so both terms are well-defined and positive. Let \(u = x^{\sin x}\) and \(v = (\sin x)^x\), so \(y = u + v\) and \(\frac{dy}{dx} = \frac{du}{dx} + \frac{dv}{dx}\).</p>
+    <p>For \(u = x^{\sin x}\), take natural logarithms:</p>
+    \[
+    \ln u = \sin x \ln x \implies \frac{1}{u}\frac{du}{dx} = \cos x \ln x + \frac{\sin x}{x} \implies \frac{du}{dx} = x^{\sin x}\left(\cos x \ln x + \frac{\sin x}{x}\right).
+    \]
+    <p>For \(v = (\sin x)^x\), take natural logarithms:</p>
+    \[
+    \ln v = x \ln(\sin x) \implies \frac{1}{v}\frac{dv}{dx} = \ln(\sin x) + x \cdot \frac{\cos x}{\sin x} \implies \frac{dv}{dx} = (\sin x)^x \left[\ln(\sin x) + x\cot x\right].
+    \]
+    <p>Combining both derivatives:</p>
+    \[
+    \frac{dy}{dx} = x^{\sin x}\left(\cos x \ln x + \frac{\sin x}{x}\right) + (\sin x)^x \left[\ln(\sin x) + x\cot x\right].
+    \]
+  </article>
+
+  <!-- ==================== SECTION 4 ==================== -->
+  <h2>4. Implicit Differentiation and Derivatives Up to Order Two</h2>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c8" data-tutorial-language="english" data-syllabus-items="4">
+    <h3>4.1 Implicit Differentiation and Parametric Forms</h3>
+    <p>An equation of the form \(F(x, y) = 0\) defines \(y\) <strong>implicitly</strong> as a function of \(x\) when solving for \(y\) explicitly is difficult or impossible (for example, \(x^3 + y^3 = 3xy\) or \(\sin(xy) = x + y\)).</p>
+    <p>To find \(\frac{dy}{dx}\) implicitly:</p>
+    <ol>
+      <li>Treat \(y\) as a locally differentiable function of \(x\) and differentiate both sides of the equation with respect to \(x\).</li>
+      <li>Apply the chain rule to every term containing \(y\): for example, \(\frac{d}{dx}(y^n) = n y^{n-1}\frac{dy}{dx}\), and \(\frac{d}{dx}(xy) = y + x\frac{dy}{dx}\).</li>
+      <li>Collect all terms containing \(\frac{dy}{dx}\) on one side and solve algebraically for \(\frac{dy}{dx}\) (valid where the resulting denominator is non-zero).</li>
+    </ol>
+
+    <h4>Parametric Differentiation</h4>
+    <p>If a curve is described parametrically by \(x = f(t)\) and \(y = g(t)\), where \(f\) and \(g\) are differentiable and \(f'(t) \neq 0\), then by the chain rule:</p>
+    <div class="formula-box">
+      \[
+      \frac{dy}{dx} = \frac{dy/dt}{dx/dt} = \frac{g'(t)}{f'(t)}.
+      \]
+    </div>
+  </section>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c9" data-tutorial-language="english" data-syllabus-items="4">
+    <h3>4.2 Derivatives Up to Order Two</h3>
+    <p>If \(y = f(x)\) is differentiable and its derivative \(f'(x)\) is itself differentiable, the <strong>second-order derivative</strong> is the derivative of \(f'(x)\):</p>
+    <div class="formula-box">
+      \[
+      \frac{d^2y}{dx^2} = \frac{d}{dx}\left(\frac{dy}{dx}\right) = f''(x) = y''.
+      \]
+    </div>
+    <p>Geometrically, \(f''(x)\) measures the rate of change of the slope of the tangent line (concavity).</p>
+
+    <h4>Computing \(\frac{d^2y}{dx^2}\) in Different Forms</h4>
+    <ul>
+      <li><strong>Explicit form:</strong> Differentiate \(f(x)\) twice using standard rules.</li>
+      <li><strong>Implicit form:</strong> Differentiate the equation \(F(x, y) = 0\) twice with respect to \(x\), or differentiate the expression for \(y'\) using the quotient rule and substitute \(y'\) back in.</li>
+      <li><strong>Parametric form:</strong> Since \(\frac{dy}{dx} = h(t)\) is a function of \(t\), differentiating with respect to \(x\) requires the chain rule with \(\frac{dt}{dx} = \frac{1}{dx/dt}\):
+        \[
+        \frac{d^2y}{dx^2} = \frac{d}{dt}\left(\frac{dy}{dx}\right) \cdot \frac{dt}{dx} = \frac{\frac{d}{dt}\left(\frac{dy}{dx}\right)}{dx/dt}.
+        \]
+      </li>
+    </ul>
+
+    <div class="note-box">
+      <strong>Critical Warning for Parametric Second Derivatives:</strong> A very common error is writing \(\frac{d^2y}{dx^2} = \frac{d^2y/dt^2}{d^2x/dt^2}\). This is <strong>false</strong>! Always differentiate \(\frac{dy}{dx}\) with respect to \(t\) and divide by \(\frac{dx}{dt}\).
+    </div>
+  </section>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e8" data-tutorial-language="english">
+    <h4>Worked Example 8: Second-Order Derivative of an Implicit Relation</h4>
+    <p>Given \(x^3 + y^3 = 3xy\), find \(\frac{dy}{dx}\) and \(\frac{d^2y}{dx^2}\) at the point \(\left(\frac{3}{2}, \frac{3}{2}\right)\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>Verify that \(\left(\frac{3}{2}, \frac{3}{2}\right)\) satisfies the curve: \(\left(\frac{3}{2}\right)^3 + \left(\frac{3}{2}\right)^3 = \frac{27}{4} = 3\left(\frac{3}{2}\right)\left(\frac{3}{2}\right)\).</p>
+    <p><strong>Step 1:</strong> Differentiate both sides with respect to \(x\):</p>
+    \[
+    3x^2 + 3y^2 y' = 3y + 3x y' \implies (y^2 - x)y' = y - x^2 \implies y' = \frac{y - x^2}{y^2 - x}.
+    \]
+    <p>Evaluate at \((x, y) = \left(\frac{3}{2}, \frac{3}{2}\right)\):</p>
+    \[
+    y' = \frac{\frac{3}{2} - \frac{9}{4}}{\frac{9}{4} - \frac{3}{2}} = \frac{-3/4}{3/4} = -1.
+    \]
+    <p><strong>Step 2:</strong> Differentiate the simplified implicit relation \((y^2 - x)y' = y - x^2\) again with respect to \(x\) (easier than applying the quotient rule):</p>
+    \[
+    (2y y' - 1)y' + (y^2 - x)y'' = y' - 2x.
+    \]
+    <p>Substitute \(x = \frac{3}{2}\), \(y = \frac{3}{2}\), and \(y' = -1\):</p>
+    \[
+    \left(2 \cdot \frac{3}{2}(-1) - 1\right)(-1) + \left(\frac{9}{4} - \frac{3}{2}\right)y'' = -1 - 2\left(\frac{3}{2}\right)
+    \]
+    \[
+    (-4)(-1) + \frac{3}{4}y'' = -4 \implies 4 + \frac{3}{4}y'' = -4 \implies \frac{3}{4}y'' = -8 \implies y'' = -\frac{32}{3}.
+    \]
+  </article>
+
+  <!-- ==================== SECTION 5 ==================== -->
+  <h2>5. Exam-Style Practice Questions</h2>
+  <p>The following practice questions are designed for JEE Main preparation and include both single-correct multiple-choice questions and numerical-value questions. Solve each problem independently before checking the answer and worked solution.</p>
+
+  <!-- Q1 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+    <div class="question-header">Question 1 <span class="q-type">Single-Correct MCQ</span></div>
+    <p>Evaluate \(\lim_{x \to 0} \frac{e^{3x} - 1 - 3x}{x^2}\).</p>
+    <ul class="options-list">
+      <li>(A) \(3\)</li>
+      <li>(B) \(\frac{9}{2}\)</li>
+      <li>(C) \(\frac{3}{2}\)</li>
+      <li>(D) \(9\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\frac{9}{2}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Using the Maclaurin expansion \(e^u = 1 + u + \frac{u^2}{2!} + \frac{u^3}{3!} + \cdots\) with \(u = 3x\):</p>
+      \[
+      \lim_{x \to 0} \frac{\left(1 + 3x + \frac{9x^2}{2} + \frac{27x^3}{6} + \cdots\right) - 1 - 3x}{x^2} = \lim_{x \to 0} \left(\frac{9}{2} + \frac{9}{2}x + \cdots\right) = \frac{9}{2}.
+      \]
+    </div>
+  </article>
+
+  <!-- Q2 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+    <div class="question-header">Question 2 <span class="q-type">Single-Correct MCQ</span></div>
+    <p>If \(\lim_{x \to 1} \frac{x^4 - 1}{x - 1} = \lim_{x \to k} \frac{x^3 - k^3}{x^2 - k^2}\), where \(k \neq 0\), then the value of \(k\) is:</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{8}{3}\)</li>
+      <li>(B) \(\frac{3}{8}\)</li>
+      <li>(C) \(\frac{4}{3}\)</li>
+      <li>(D) \(\frac{3}{2}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(\frac{8}{3}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Using the standard limit \(\lim_{x \to a} \frac{x^n - a^n}{x - a} = n a^{n-1}\):</p>
+      <p>Left-hand side: \(\lim_{x \to 1} \frac{x^4 - 1^4}{x - 1} = 4(1)^3 = 4\).</p>
+      <p>Right-hand side: factor \((x - k)\) from numerator and denominator:</p>
+      \[
+      \lim_{x \to k} \frac{(x - k)(x^2 + kx + k^2)}{(x - k)(x + k)} = \frac{3k^2}{2k} = \frac{3k}{2} \quad (k \neq 0).
+      \]
+      <p>Equating both sides: \(\frac{3k}{2} = 4 \implies k = \frac{8}{3}\).</p>
+    </div>
+  </article>
+
+  <!-- Q3 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="1">
+    <div class="question-header">Question 3 <span class="q-type">Single-Correct MCQ</span></div>
+    <p>Let \(f(x) = \frac{\ln(1 + ax) - \ln(1 - bx)}{x}\) for \(x \neq 0\), and \(f(0) = 5\). If \(f\) is continuous at \(x = 0\), then \(a + b\) equals:</p>
+    <ul class="options-list">
+      <li>(A) \(0\)</li>
+      <li>(B) \(2\)</li>
+      <li>(C) \(5\)</li>
+      <li>(D) \(10\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(5\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> For continuity at \(x = 0\), \(\lim_{x \to 0} f(x) = f(0) = 5\). Rewrite the limit using \(\lim_{u \to 0} \frac{\ln(1 + u)}{u} = 1\):</p>
+      \[
+      \lim_{x \to 0} \left[a \cdot \frac{\ln(1 + ax)}{ax} + b \cdot \frac{\ln(1 - bx)}{-bx}\right] = a(1) + b(1) = a + b.
+      \]
+      <p>Therefore, \(a + b = 5\).</p>
+    </div>
+  </article>
+
+  <!-- Q4 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="1">
+    <div class="question-header">Question 4 <span class="q-type">Numerical Value</span></div>
+    <p>Let \(f(x) = [x] + |x - 1|\), where \([x]\) denotes the greatest integer less than or equal to \(x\). Find the exact integer number of points of discontinuity of \(f(x)\) on the open interval \((0, 3)\).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: 2</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> The function \(|x - 1|\) is continuous for all \(x \in \mathbb{R}\). The greatest-integer function \([x]\) is continuous at every non-integer point and has a jump discontinuity at every integer. Inside the open interval \((0, 3)\), the integers are \(x = 1\) and \(x = 2\). Since the sum of a continuous function and a discontinuous function is discontinuous at those points, \(f(x)\) is discontinuous at \(2\) points (\(x = 1\) and \(x = 2\)).</p>
+    </div>
+  </article>
+
+  <!-- Q5 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="1">
+    <div class="question-header">Question 5 <span class="q-type">Single-Correct MCQ</span></div>
+    <p>Consider \(f(x) = |x - 1| + |x - 2| + |x - 3|\) on the interval \((0, 4)\). The number of points in \((0, 4)\) where \(f\) is continuous but not differentiable is:</p>
+    <ul class="options-list">
+      <li>(A) \(0\)</li>
+      <li>(B) \(1\)</li>
+      <li>(C) \(2\)</li>
+      <li>(D) \(3\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (D) \(3\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Each modulus term is continuous everywhere, so \(f\) is continuous on \((0, 4)\). At \(x = 1\), \(|x - 2|\) and \(|x - 3|\) are smooth (locally linear), while \(|x - 1|\) has LHD \(= -1\) and RHD \(= +1\). Thus \(f'_-(1) \neq f'_+(1)\). By the same reasoning, \(f\) fails to be differentiable at \(x = 2\) and \(x = 3\) as well, and is linear (hence differentiable) on every subinterval not containing \(1, 2, 3\). Thus there are \(3\) such points.</p>
+    </div>
+  </article>
+
+  <!-- Q6 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="1">
+    <div class="question-header">Question 6 <span class="q-type">Single-Correct MCQ</span></div>
+    <p>Let \(f(x) = \begin{cases} x^2 \sin\left(\frac{1}{x}\right), & x \neq 0 \\ 0, & x = 0 \end{cases}\). Which of the following statements is true at \(x = 0\)?</p>
+    <ul class="options-list">
+      <li>(A) \(f\) is discontinuous at \(x = 0\).</li>
+      <li>(B) \(f\) is continuous at \(x = 0\), but not differentiable at \(x = 0\).</li>
+      <li>(C) \(f\) is differentiable at \(x = 0\) with \(f'(0) = 0\).</li>
+      <li>(D) \(f\) is differentiable at \(x = 0\) with \(f'(0) = 1\).</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(f\) is differentiable at \(x = 0\) with \(f'(0) = 0\).</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Test differentiability at \(x = 0\) using the definition:</p>
+      \[
+      f'(0) = \lim_{h \to 0} \frac{f(0 + h) - f(0)}{h} = \lim_{h \to 0} \frac{h^2 \sin(1/h)}{h} = \lim_{h \to 0} h \sin\left(\frac{1}{h}\right).
+      \]
+      <p>Since \(-|h| \le h \sin(1/h) \le |h|\) and \(\lim_{h \to 0} (\pm |h|) = 0\), the Sandwich Theorem gives \(f'(0) = 0\). Because differentiability implies continuity, \(f\) is also continuous at \(x = 0\).</p>
+    </div>
+  </article>
+
+  <!-- Q7 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="2">
+    <div class="question-header">Question 7 <span class="q-type">Single-Correct MCQ</span></div>
+    <p>If \(h(x) = (2x^3 - 5x)(x^2 + 3)\), then the value of \(h'(1)\) is:</p>
+    <ul class="options-list">
+      <li>(A) \(-2\)</li>
+      <li>(B) \(2\)</li>
+      <li>(C) \(-10\)</li>
+      <li>(D) \(10\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(-2\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Let \(u(x) = 2x^3 - 5x\) and \(v(x) = x^2 + 3\). Then \(u'(x) = 6x^2 - 5\) and \(v'(x) = 2x\). By the product rule:</p>
+      \[
+      h'(1) = u'(1)v(1) + u(1)v'(1) = (6 - 5)(1 + 3) + (2 - 5)(2) = 1(4) + (-3)(2) = 4 - 6 = -2.
+      \]
+    </div>
+  </article>
+
+  <!-- Q8 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="2">
+    <div class="question-header">Question 8 <span class="q-type">Single-Correct MCQ</span></div>
+    <p>Let \(f(x) = \frac{ax + b}{x + 1}\) for \(x \neq -1\). If \(f(0) = 2\) and \(f'(0) = 1\), then \(a\) equals:</p>
+    <ul class="options-list">
+      <li>(A) \(1\)</li>
+      <li>(B) \(2\)</li>
+      <li>(C) \(3\)</li>
+      <li>(D) \(4\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(3\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> From \(f(0) = 2\), we get \(\frac{b}{1} = 2 \implies b = 2\). By the quotient rule:</p>
+      \[
+      f'(x) = \frac{a(x + 1) - (ax + b)(1)}{(x + 1)^2} = \frac{a - b}{(x + 1)^2}.
+      \]
+      <p>At \(x = 0\), \(f'(0) = a - b = 1\). Substituting \(b = 2\) gives \(a - 2 = 1 \implies a = 3\).</p>
+    </div>
+  </article>
+
+  <!-- Q9 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="2">
+    <div class="question-header">Question 9 <span class="q-type">Numerical Value</span></div>
+    <p>Let \(p(x) = (x - 1)(x - 2)(x - 3)(x - 4)\). Find the exact integer value of \(p'(2)\).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: 2</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> By the generalized product rule, \(p'(x)\) is a sum of four terms, each missing one linear factor. Three of those four terms contain \((x - 2)\) and therefore vanish at \(x = 2\). The only surviving term at \(x = 2\) is:</p>
+      \[
+      p'(2) = (2 - 1)(2 - 3)(2 - 4) = (1)(-1)(-2) = 2.
+      \]
+    </div>
+  </article>
+
+  <!-- Q10 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="3">
+    <div class="question-header">Question 10 <span class="q-type">Single-Correct MCQ</span></div>
+    <p>If \(y = \sin^2(3x) + \cos(2x)\), then \(\frac{dy}{dx}\) at \(x = \frac{\pi}{6}\) is:</p>
+    <ul class="options-list">
+      <li>(A) \(-\sqrt{3}\)</li>
+      <li>(B) \(\sqrt{3}\)</li>
+      <li>(C) \(-2\sqrt{3}\)</li>
+      <li>(D) \(0\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(-\sqrt{3}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Differentiate using the chain rule:</p>
+      \[
+      \frac{dy}{dx} = 2\sin(3x)\cos(3x) \cdot 3 - \sin(2x) \cdot 2 = 3\sin(6x) - 2\sin(2x).
+      \]
+      <p>Substitute \(x = \frac{\pi}{6}\):</p>
+      \[
+      \left.\frac{dy}{dx}\right|_{x=\pi/6} = 3\sin(\pi) - 2\sin\left(\frac{\pi}{3}\right) = 0 - 2\left(\frac{\sqrt{3}}{2}\right) = -\sqrt{3}.
+      \]
+    </div>
+  </article>
+
+  <!-- Q11 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="3">
+    <div class="question-header">Question 11 <span class="q-type">Single-Correct MCQ</span></div>
+    <p>For \(|x| < 1\), the derivative of \(y = \arcsin\left(\frac{2x}{1 + x^2}\right)\) with respect to \(x\) is:</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{1}{1 + x^2}\)</li>
+      <li>(B) \(\frac{2}{1 + x^2}\)</li>
+      <li>(C) \(-\frac{2}{1 + x^2}\)</li>
+      <li>(D) \(\frac{2}{\sqrt{1 - x^2}}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\frac{2}{1 + x^2}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Let \(x = \tan\theta\). Since \(|x| < 1\), we have \(\theta \in \left(-\frac{\pi}{4}, \frac{\pi}{4}\right)\), so \(2\theta \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)\). Then:</p>
+      \[
+      y = \arcsin\left(\frac{2\tan\theta}{1 + \tan^2\theta}\right) = \arcsin(\sin 2\theta) = 2\theta = 2\arctan x.
+      \]
+      <p>Differentiating gives \(\frac{dy}{dx} = \frac{2}{1 + x^2}\).</p>
+    </div>
+  </article>
+
+  <!-- Q12 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="3">
+    <div class="question-header">Question 12 <span class="q-type">Single-Correct MCQ</span></div>
+    <p>For \(x > 1\), \(\frac{d}{dx}\left[\arccos\left(\frac{1 - x^2}{1 + x^2}\right)\right]\) equals:</p>
+    <ul class="options-list">
+      <li>(A) \(-\frac{2}{1 + x^2}\)</li>
+      <li>(B) \(\frac{2}{1 + x^2}\)</li>
+      <li>(C) \(\frac{1}{1 + x^2}\)</li>
+      <li>(D) \(-\frac{1}{1 + x^2}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\frac{2}{1 + x^2}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Put \(x = \tan\theta\). Since \(x > 1\), \(\theta \in \left(\frac{\pi}{4}, \frac{\pi}{2}\right)\), which implies \(2\theta \in \left(\frac{\pi}{2}, \pi\right) \subset [0, \pi]\). Because \([0, \pi]\) is the principal range of \(\arccos\):</p>
+      \[
+      \arccos\left(\frac{1 - \tan^2\theta}{1 + \tan^2\theta}\right) = \arccos(\cos 2\theta) = 2\theta = 2\arctan x.
+      \]
+      <p>Differentiating with respect to \(x\) gives \(\frac{2}{1 + x^2}\).</p>
+    </div>
+  </article>
+
+  <!-- Q13 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="3">
+    <div class="question-header">Question 13 <span class="q-type">Single-Correct MCQ</span></div>
+    <p>If \(y = \ln\left(x + \sqrt{x^2 + a^2}\right)\) where \(a > 0\), then \(\frac{dy}{dx}\) is:</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{1}{x + \sqrt{x^2 + a^2}}\)</li>
+      <li>(B) \(\frac{1}{\sqrt{x^2 + a^2}}\)</li>
+      <li>(C) \(\frac{x}{\sqrt{x^2 + a^2}}\)</li>
+      <li>(D) \(\frac{2}{\sqrt{x^2 + a^2}}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\frac{1}{\sqrt{x^2 + a^2}}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Apply the chain rule:</p>
+      \[
+      \frac{dy}{dx} = \frac{1}{x + \sqrt{x^2 + a^2}} \cdot \left(1 + \frac{2x}{2\sqrt{x^2 + a^2}}\right) = \frac{1}{x + \sqrt{x^2 + a^2}} \cdot \frac{\sqrt{x^2 + a^2} + x}{\sqrt{x^2 + a^2}} = \frac{1}{\sqrt{x^2 + a^2}}.
+      \]
+    </div>
+  </article>
+
+  <!-- Q14 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="3">
+    <div class="question-header">Question 14 <span class="q-type">Numerical Value</span></div>
+    <p>If \(y = x^{x^2}\) for \(x > 0\), find the exact integer value of \(\frac{dy}{dx}\) at \(x = 1\).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: 1</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Take natural logarithms of both sides: \(\ln y = x^2 \ln x\). Differentiate with respect to \(x\):</p>
+      \[
+      \frac{1}{y}\frac{dy}{dx} = 2x\ln x + x^2\left(\frac{1}{x}\right) = 2x\ln x + x.
+      \]
+      <p>At \(x = 1\), we have \(y(1) = 1^{1^2} = 1\) and \(\ln 1 = 0\), so:</p>
+      \[
+      \left.\frac{dy}{dx}\right|_{x=1} = 1 \cdot (2(1)(0) + 1) = 1.
+      \]
+    </div>
+  </article>
+
+  <!-- Q15 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="3">
+    <div class="question-header">Question 15 <span class="q-type">Numerical Value</span></div>
+    <p>Suppose \(f\) and \(g\) are differentiable functions on \(\mathbb{R}\) with \(g(1) = 3\), \(g'(1) = 4\), \(f(3) = 5\), and \(f'(3) = -2\). If \(h(x) = f(g(x))\), find the exact integer value of \(h'(1)\).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: -8</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> By the chain rule, \(h'(x) = f'(g(x))\,g'(x)\). Evaluating at \(x = 1\):</p>
+      \[
+      h'(1) = f'(g(1))\,g'(1) = f'(3) \cdot 4 = (-2)(4) = -8.
+      \]
+    </div>
+  </article>
+
+  <!-- Q16 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="english" data-syllabus-items="3,4">
+    <div class="question-header">Question 16 <span class="q-type">Single-Correct MCQ</span></div>
+    <p>If \(x^y = e^{x - y}\) for \(x > 0\) and \(y > 0\), then \(\frac{dy}{dx}\) equals:</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{\ln x}{(1 + \ln x)^2}\)</li>
+      <li>(B) \(\frac{1 + \ln x}{(\ln x)^2}\)</li>
+      <li>(C) \(\frac{\ln x}{1 + \ln x}\)</li>
+      <li>(D) \(\frac{1 - \ln x}{(1 + \ln x)^2}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(\frac{\ln x}{(1 + \ln x)^2}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Take the natural logarithm of both sides: \(y \ln x = x - y\). Rearranging gives \(y(1 + \ln x) = x\), so \(y = \frac{x}{1 + \ln x}\). Differentiate using the quotient rule:</p>
+      \[
+      \frac{dy}{dx} = \frac{(1 + \ln x)(1) - x\left(\frac{1}{x}\right)}{(1 + \ln x)^2} = \frac{1 + \ln x - 1}{(1 + \ln x)^2} = \frac{\ln x}{(1 + \ln x)^2}.
+      \]
+    </div>
+  </article>
+
+  <!-- Q17 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q17" data-tutorial-language="english" data-syllabus-items="4">
+    <div class="question-header">Question 17 <span class="q-type">Single-Correct MCQ</span></div>
+    <p>A curve is given parametrically by \(x = a(\theta - \sin\theta)\) and \(y = a(1 - \cos\theta)\), where \(a > 0\) and \(\theta \in (0, 2\pi)\). The value of \(\frac{d^2y}{dx^2}\) at \(\theta = \frac{\pi}{2}\) is:</p>
+    <ul class="options-list">
+      <li>(A) \(-\frac{1}{a}\)</li>
+      <li>(B) \(\frac{1}{a}\)</li>
+      <li>(C) \(-\frac{1}{2a}\)</li>
+      <li>(D) \(-\frac{2}{a}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(-\frac{1}{a}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> First compute \(\frac{dx}{d\theta} = a(1 - \cos\theta)\) and \(\frac{dy}{d\theta} = a\sin\theta\). Then:</p>
+      \[
+      \frac{dy}{dx} = \frac{a\sin\theta}{a(1 - \cos\theta)} = \frac{2\sin(\theta/2)\cos(\theta/2)}{2\sin^2(\theta/2)} = \cot\left(\frac{\theta}{2}\right).
+      \]
+      <p>Differentiating with respect to \(x\) using the chain rule:</p>
+      \[
+      \frac{d^2y}{dx^2} = \frac{d}{d\theta}\left(\cot\frac{\theta}{2}\right) \cdot \frac{1}{dx/d\theta} = \frac{-\frac{1}{2}\csc^2(\theta/2)}{a(1 - \cos\theta)}.
+      \]
+      <p>At \(\theta = \frac{\pi}{2}\), we have \(\csc^2(\pi/4) = 2\) and \(1 - \cos(\pi/2) = 1\), so:</p>
+      \[
+      \left.\frac{d^2y}{dx^2}\right|_{\theta=\pi/2} = \frac{-\frac{1}{2}(2)}{a(1)} = -\frac{1}{a}.
+      \]
+    </div>
+  </article>
+
+  <!-- Q18 -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q18" data-tutorial-language="english" data-syllabus-items="3,4">
+    <div class="question-header">Question 18 <span class="q-type">Single-Correct MCQ</span></div>
+    <p>If \(y = (\arcsin x)^2\) for \(|x| < 1\), which of the following differential equations is satisfied?</p>
+    <ul class="options-list">
+      <li>(A) \((1 - x^2)\frac{d^2y}{dx^2} - x\frac{dy}{dx} = 2\)</li>
+      <li>(B) \((1 - x^2)\frac{d^2y}{dx^2} + x\frac{dy}{dx} = 2\)</li>
+      <li>(C) \((1 + x^2)\frac{d^2y}{dx^2} - x\frac{dy}{dx} = 2\)</li>
+      <li>(D) \((1 - x^2)\frac{d^2y}{dx^2} - 2x\frac{dy}{dx} = 2\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A) \((1 - x^2)\frac{d^2y}{dx^2} - x\frac{dy}{dx} = 2\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Differentiate \(y = (\arcsin x)^2\) with respect to \(x\):</p>
+      \[
+      y' = \frac{2\arcsin x}{\sqrt{1 - x^2}} \implies \sqrt{1 - x^2}\,y' = 2\arcsin x.
+      \]
+      <p>Square both sides to eliminate the square root and replace \((\arcsin x)^2\) by \(y\):</p>
+      \[
+      (1 - x^2)(y')^2 = 4y.
+      \]
+      <p>Differentiate again with respect to \(x\):</p>
+      \[
+      -2x(y')^2 + (1 - x^2)(2y' y'') = 4y'.
+      \]
+      <p>Dividing by \(2y'\) (for \(x \neq 0\), and extending to \(x = 0\) by continuity since \(y''(0) = 2\) and \(y'(0) = 0\)) yields:</p>
+      \[
+      (1 - x^2)\frac{d^2y}{dx^2} - x\frac{dy}{dx} = 2.
+      \]
+    </div>
+  </article>
+
+  <!-- ==================== SECTION 6 ==================== -->
+  <h2>6. Common Pitfalls and Concise Revision Recap</h2>
+  <div class="recap-grid">
+    <ul>
+      <li><strong>One-sided checks are non-negotiable</strong> for piecewise definitions, modulus functions, greatest-integer functions \([x]\), and \(e^{1/x}\) near \(x = 0\).</li>
+      <li><strong>Differentiability \(\implies\) Continuity</strong>, never the reverse. Discontinuity at \(a\) immediately rules out differentiability at \(a\).</li>
+      <li><strong>Quotient rule numerator sign:</strong> Always \(\frac{u'v - uv'}{v^2}\), never \(uv' - u'v\).</li>
+      <li><strong>Inverse trig simplifications:</strong> Track the domain of \(x\) carefully when converting \(\arcsin(\sin\alpha)\) or \(\arccos(\cos\alpha)\)—the sign of the derivative can flip across intervals.</li>
+      <li><strong>Logarithmic differentiation of sums:</strong> Never take \(\ln(u + v) = \ln u + \ln v\). Differentiate each variable-power term separately.</li>
+      <li><strong>Parametric second derivative:</strong> Use \(\frac{d^2y}{dx^2} = \frac{\frac{d}{dt}(dy/dx)}{dx/dt}\), never \(\frac{d^2y/dt^2}{d^2x/dt^2}\).</li>
+    </ul>
+  </div>
+
+  <!-- ==================== SECTION 7 ==================== -->
+  <h2>7. Syllabus Coverage Checklist</h2>
+  <p>Use this checklist to verify that every individual concept in the syllabus has been studied and practiced.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Syllabus Item &amp; Individual Concept</th>
+        <th>Teaching Section</th>
+        <th>Practice Questions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1a. Limits of functions (one-sided limits, standard limits, Sandwich theorem)</td>
+        <td>Section 1.1 (Worked Examples 1, 2)</td>
+        <td>Q1, Q2, Q6</td>
+      </tr>
+      <tr>
+        <td>1b. Continuity of functions (at a point, on an interval, discontinuities)</td>
+        <td>Section 1.2 (Worked Example 3)</td>
+        <td>Q3, Q4, Q5, Q6</td>
+      </tr>
+      <tr>
+        <td>1c. Differentiability of functions &amp; link with continuity</td>
+        <td>Section 1.3 (Worked Example 4)</td>
+        <td>Q5, Q6</td>
+      </tr>
+      <tr>
+        <td>2a. Differentiation rules for sums and differences</td>
+        <td>Section 2.1 (Worked Example 5)</td>
+        <td>Q7, Q10</td>
+      </tr>
+      <tr>
+        <td>2b. Differentiation rules for products (including generalized product rule)</td>
+        <td>Section 2.1 (Worked Example 5)</td>
+        <td>Q7, Q9</td>
+      </tr>
+      <tr>
+        <td>2c. Differentiation rule for quotients</td>
+        <td>Section 2.1 (Worked Example 5)</td>
+        <td>Q8, Q16</td>
+      </tr>
+      <tr>
+        <td>3a. Derivatives of composite functions (chain rule)</td>
+        <td>Section 3.1</td>
+        <td>Q10, Q13, Q15</td>
+      </tr>
+      <tr>
+        <td>3b. Derivatives of trigonometric functions</td>
+        <td>Section 3.2</td>
+        <td>Q10</td>
+      </tr>
+      <tr>
+        <td>3c. Derivatives of inverse trigonometric functions</td>
+        <td>Section 3.2 (Worked Example 6)</td>
+        <td>Q11, Q12, Q18</td>
+      </tr>
+      <tr>
+        <td>3d. Derivatives of logarithmic and exponential functions (including logarithmic differentiation)</td>
+        <td>Section 3.3 (Worked Example 7)</td>
+        <td>Q13, Q14, Q16</td>
+      </tr>
+      <tr>
+        <td>4a. Implicit differentiation (and parametric first derivatives)</td>
+        <td>Section 4.1 (Worked Example 8)</td>
+        <td>Q16, Q17</td>
+      </tr>
+      <tr>
+        <td>4b. Derivatives up to order two</td>
+        <td>Section 4.2 (Worked Example 8)</td>
+        <td>Q17, Q18</td>
+      </tr>
+    </tbody>
+  </table>
+
+</main>
+</body>
+</html>

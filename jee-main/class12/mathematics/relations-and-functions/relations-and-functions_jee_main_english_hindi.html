@@ -1,0 +1,1981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relations and Functions — JEE Main Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      line-height: 1.65;
+      color: #1E293B;
+      background-color: #FFFFFF;
+      font-family: "Noto Sans", "Noto Sans Devanagari", "Kohinoor Devanagari", "Mangal", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0 auto;
+      padding: 20px 18px 40px 18px;
+      max-width: 920px;
+      background-color: #FFFFFF;
+    }
+
+    h1, h2, h3, h4 {
+      color: #0F172A;
+      line-height: 1.3;
+      margin-top: 1.5em;
+      margin-bottom: 0.55em;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 8px;
+      margin-top: 0;
+    }
+
+    h2 {
+      font-size: 1.42rem;
+      border-left: 4px solid #2563EB;
+      padding-left: 10px;
+      margin-top: 2em;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      color: #1E3A8A;
+    }
+
+    h4 {
+      font-size: 1.04rem;
+      color: #0D9488;
+    }
+
+    p {
+      margin: 0.6em 0 0.9em 0;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    ul, ol {
+      margin: 0.5em 0 1em 0;
+      padding-left: 1.5em;
+    }
+
+    li {
+      margin-bottom: 0.45em;
+    }
+
+    .lang-block {
+      margin-bottom: 1.4em;
+      padding: 14px 16px;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      background-color: #F8FAFC;
+    }
+
+    .lang-block.lang-hi {
+      border-left: 4px solid #0D9488;
+      background-color: #F0FDFA;
+    }
+
+    .lang-block.lang-en {
+      border-left: 4px solid #2563EB;
+      background-color: #F8FAFC;
+    }
+
+    .lang-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .lang-en .lang-tag {
+      background-color: #DBEAFE;
+      color: #1E40AF;
+    }
+
+    .lang-hi .lang-tag {
+      background-color: #CCFBF1;
+      color: #115E59;
+    }
+
+    .formula-box {
+      background-color: #FFFFFF;
+      border: 1px solid #93C5FD;
+      border-left: 4px solid #2563EB;
+      border-radius: 5px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      max-width: 100%;
+    }
+
+    .note-box {
+      background-color: #FFFBEB;
+      border: 1px solid #FCD34D;
+      border-left: 4px solid #D97706;
+      border-radius: 5px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      max-width: 100%;
+    }
+
+    .diagram-box {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 12px;
+      margin: 14px 0;
+      text-align: center;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      max-width: 100%;
+    }
+
+    .diagram-caption {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.94rem;
+      background-color: #FFFFFF;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    th {
+      background-color: #E2E8F0;
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    .example-card, .question-card {
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin: 16px 0;
+      background-color: #FFFFFF;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      max-width: 100%;
+    }
+
+    .example-card.lang-en, .question-card.lang-en {
+      border-left: 4px solid #2563EB;
+    }
+
+    .example-card.lang-hi, .question-card.lang-hi {
+      border-left: 4px solid #0D9488;
+      background-color: #FAFFFE;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 8px 0 12px 0;
+    }
+
+    .options-list li {
+      padding: 5px 10px;
+      margin-bottom: 5px;
+      border-radius: 4px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+    }
+
+    .answer-box {
+      background-color: #ECFDF5;
+      border: 1px solid #6EE7B7;
+      border-radius: 4px;
+      padding: 7px 12px;
+      margin: 10px 0 8px 0;
+      font-weight: 700;
+      color: #065F46;
+    }
+
+    .solution-box {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 4px;
+      padding: 10px 12px;
+      margin-top: 6px;
+    }
+
+    .meta-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #334155;
+      background-color: #E2E8F0;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-left: 8px;
+    }
+
+    .section-divider {
+      border: 0;
+      border-top: 2px solid #E2E8F0;
+      margin: 26px 0;
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        max-width: 100%;
+      }
+      .lang-block, .example-card, .question-card, .formula-box, .note-box, .diagram-box, table {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      a {
+        text-decoration: none;
+        color: #1E293B;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+
+  <header>
+    <div class="lang-block lang-en">
+      <span class="lang-tag">English</span>
+      <h1>Relations and Functions: Classification, Composition, and Inverse</h1>
+      <p><strong>Exam Focus:</strong> JEE Main (Mathematics) &nbsp;|&nbsp; <strong>Scope:</strong> One-one, into, and onto functions; Composition and inverse of functions.</p>
+      <p><strong>Learning Objectives:</strong> After completing this tutorial, you will be able to classify functions as one-one (injective), many-one, onto (surjective), into, or bijective using algebraic, graphical, and calculus methods; count functions between finite sets; construct and determine domains of composite functions; and test invertibility, compute inverse functions, and solve equations of the form \(f(x) = f^{-1}(x)\).</p>
+      <p><strong>Prerequisite Recall:</strong> A relation \(f\) from a non-empty set \(A\) to a non-empty set \(B\) is a <em>function</em> (written \(f: A \to B\)) if every element \(x \in A\) is associated with a <em>unique</em> element \(y \in B\), denoted \(y = f(x)\). Here, \(A\) is the <strong>domain</strong>, \(B\) is the <strong>codomain</strong>, and the set of all actual outputs \(\{f(x) : x \in A\} \subseteq B\) is the <strong>range</strong>. Graphically, a curve represents a function of \(x\) if and only if every vertical line intersects it at most once (Vertical Line Test).</p>
+    </div>
+
+    <div class="lang-block lang-hi">
+      <span class="lang-tag">हिन्दी (Hindi)</span>
+      <h1>संबंध एवं फलन: वर्गीकरण, संयोजन और व्युत्क्रम</h1>
+      <p><strong>परीक्षा स्तर:</strong> JEE Main (गणित) &nbsp;|&nbsp; <strong>पाठ्यक्रम क्षेत्र:</strong> एकैकी, अंतःक्षेपी और आच्छादक फलन; फलनों का संयोजन और व्युत्क्रम।</p>
+      <p><strong>अधिगम उद्देश्य:</strong> इस ट्यूटोरियल को पूरा करने के बाद आप बीजगणितीय, आलेखीय और कलन विधियों का उपयोग करके फलनों को एकैकी, बहु-एक, आच्छादक, अंतःक्षेपी या एकैकी आच्छादक के रूप में वर्गीकृत कर सकेंगे; परिमित समुच्चयों के बीच फलनों की संख्या की गणना कर सकेंगे; संयुक्त फलनों का निर्माण कर सकेंगे और उनका प्रांत ज्ञात कर सकेंगे; तथा व्युत्क्रमणीयता की जाँच करके व्युत्क्रम फलन ज्ञात करने के साथ-साथ \(f(x) = f^{-1}(x)\) प्रकार के समीकरणों को हल कर सकेंगे।</p>
+      <p><strong>पूर्व-आवश्यक स्मरण:</strong> किसी अरिक्त समुच्चय \(A\) से अरिक्त समुच्चय \(B\) में एक संबंध \(f\) एक <em>फलन</em> (जिसे \(f: A \to B\) लिखा जाता है) कहलाता है यदि \(A\) का प्रत्येक अवयव \(x\), समुच्चय \(B\) के एक <em>अद्वितीय</em> अवयव \(y\) से संबद्ध हो, जिसे \(y = f(x)\) से दर्शाया जाता है। यहाँ \(A\) को <strong>प्रांत</strong>, \(B\) को <strong>सह-प्रांत</strong>, तथा सभी वास्तविक प्रतिबिंबों के समुच्चय \(\{f(x) : x \in A\} \subseteq B\) को <strong>परिसर</strong> कहते हैं। आलेखीय रूप से, कोई वक्र \(x\) का फलन तभी होता है जब प्रत्येक ऊर्ध्वाधर रेखा उसे अधिकतम एक बिंदु पर काटती है (ऊर्ध्वाधर रेखा परीक्षण)।</p>
+    </div>
+  </header>
+
+  <hr class="section-divider">
+
+  <!-- ==================== SECTION 1: CONCEPT 1 ==================== -->
+  <section id="sec-concept-1">
+    <h2>1. One-One (Injective) and Many-One Functions &nbsp;|&nbsp; एकैकी और बहु-एक फलन</h2>
+
+    <article class="lang-block lang-en" data-tutorial-kind="concept" data-tutorial-id="concept-1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag">English</span>
+      <h3>Core Intuition and Definitions</h3>
+      <p>A function \(f: A \to B\) is called <strong>one-one</strong> (or <strong>injective</strong>) if distinct elements in the domain \(A\) always map to distinct elements in the codomain \(B\). In other words, no two different inputs share the same output.</p>
+      <div class="formula-box">
+        <p><strong>Injectivity Criterion:</strong> \(f: A \to B\) is one-one if and only if for all \(x_1, x_2 \in A\):</p>
+        \[x_1 \neq x_2 \implies f(x_1) \neq f(x_2)\]
+        <p>Equivalently (contrapositive form):</p>
+        \[f(x_1) = f(x_2) \implies x_1 = x_2\]
+      </div>
+      <p>If \(f: A \to B\) is <em>not</em> one-one, it is called a <strong>many-one</strong> function. That is, there exist at least two distinct elements \(x_1, x_2 \in A\) with \(x_1 \neq x_2\) such that \(f(x_1) = f(x_2)\).</p>
+
+      <h3>Methods to Test Injectivity</h3>
+      <ol>
+        <li><strong>Algebraic Method:</strong> Assume \(f(x_1) = f(x_2)\) for \(x_1, x_2 \in A\) and simplify. If \(x_1 = x_2\) is the <em>only</em> possible conclusion, then \(f\) is one-one. If any solution with \(x_1 \neq x_2\) exists inside \(A\), then \(f\) is many-one.</li>
+        <li><strong>Graphical Method (Horizontal Line Test):</strong> A function \(f\) is one-one if and only if every horizontal line \(y = c\) (where \(c \in \mathbb{R}\)) intersects the graph of \(y = f(x)\) at <em>most once</em>. If any horizontal line cuts the graph at two or more points, \(f\) is many-one.</li>
+        <li><strong>Calculus Method (Monotonicity):</strong> If \(f\) is continuous on an interval \(I\) and differentiable on the interior of \(I\), then:
+          <ul>
+            <li>If \(f'(x) > 0\) for all \(x\) in the interior (or \(f'(x) \ge 0\) with \(f'(x) = 0\) only at isolated points), then \(f\) is strictly increasing and hence <strong>one-one</strong> on \(I\).</li>
+            <li>If \(f'(x) < 0\) for all \(x\) in the interior (or \(f'(x) \le 0\) with \(f'(x) = 0\) only at isolated points), then \(f\) is strictly decreasing and hence <strong>one-one</strong> on \(I\).</li>
+          </ul>
+        </li>
+      </ol>
+
+      <div class="note-box">
+        <strong>Common Pitfall:</strong> Monotonicity is a <em>sufficient</em> condition on an interval, not a necessary condition in general. A discontinuous function can be one-one without being monotonic on its entire domain (for example, \(f(x) = 1/x\) on \(\mathbb{R} \setminus \{0\}\) satisfies \(f'(x) < 0\) at every point of its domain yet is not strictly decreasing across the gap at \(0\), though it is still one-one). Conversely, if \(f\) is continuous on an interval and \(f'(x)\) changes sign (producing a local extremum), it cannot be one-one.
+      </div>
+
+      <h3>Counting One-One Functions Between Finite Sets</h3>
+      <p>Let \(A\) and \(B\) be finite sets with \(|A| = m\) and \(|B| = n\). The total number of functions from \(A\) to \(B\) is \(n^m\), because each of the \(m\) elements of \(A\) has \(n\) independent choices in \(B\).</p>
+      <p>For a one-one function, the first element of \(A\) has \(n\) choices, the second has \(n - 1\) choices, and so on, up to the \(m\)-th element having \(n - m + 1\) choices. Therefore, if \(m \le n\), the number of one-one functions is:</p>
+      <div class="formula-box">
+        \[N_1 = {}^nP_m = \frac{n!}{(n - m)!}\]
+      </div>
+      <p>Here \(N_1\) denotes the count of one-one functions for \(m \le n\). If \(m > n\), then \(N_1 = 0\) (by the Pigeonhole Principle). Consequently, the number of many-one functions is \(n^m - N_1\).</p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 620 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <text x="145" y="22" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B" text-anchor="middle">One-One (Injective)</text>
+          <ellipse cx="75" cy="112" rx="42" ry="72" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+          <ellipse cx="215" cy="112" rx="42" ry="72" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+          <text x="75" y="198" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB" text-anchor="middle">A</text>
+          <text x="215" y="198" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488" text-anchor="middle">B</text>
+          <circle cx="75" cy="70" r="4" fill="#1E293B"/><text x="58" y="75" font-family="sans-serif" font-size="12" fill="#1E293B">1</text>
+          <circle cx="75" cy="112" r="4" fill="#1E293B"/><text x="58" y="117" font-family="sans-serif" font-size="12" fill="#1E293B">2</text>
+          <circle cx="75" cy="154" r="4" fill="#1E293B"/><text x="58" y="159" font-family="sans-serif" font-size="12" fill="#1E293B">3</text>
+          <circle cx="215" cy="65" r="4" fill="#1E293B"/><text x="226" y="70" font-family="sans-serif" font-size="12" fill="#1E293B">a</text>
+          <circle cx="215" cy="97" r="4" fill="#1E293B"/><text x="226" y="102" font-family="sans-serif" font-size="12" fill="#1E293B">b</text>
+          <circle cx="215" cy="129" r="4" fill="#1E293B"/><text x="226" y="134" font-family="sans-serif" font-size="12" fill="#1E293B">c</text>
+          <circle cx="215" cy="161" r="4" fill="#1E293B"/><text x="226" y="166" font-family="sans-serif" font-size="12" fill="#1E293B">d</text>
+          <line x1="79" y1="70" x2="207" y2="65" stroke="#2563EB" stroke-width="2"/>
+          <polygon points="211,65 203,61 203,69" fill="#2563EB"/>
+          <line x1="79" y1="112" x2="207" y2="129" stroke="#2563EB" stroke-width="2"/>
+          <polygon points="211,129 203,124 202,132" fill="#2563EB"/>
+          <line x1="79" y1="154" x2="207" y2="161" stroke="#2563EB" stroke-width="2"/>
+          <polygon points="211,161 203,157 203,165" fill="#2563EB"/>
+
+          <line x1="310" y1="15" x2="310" y2="195" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+          <text x="465" y="22" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B" text-anchor="middle">Many-One</text>
+          <ellipse cx="395" cy="112" rx="42" ry="72" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+          <ellipse cx="535" cy="112" rx="42" ry="72" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+          <text x="395" y="198" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB" text-anchor="middle">A</text>
+          <text x="535" y="198" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488" text-anchor="middle">B</text>
+          <circle cx="395" cy="70" r="4" fill="#1E293B"/><text x="378" y="75" font-family="sans-serif" font-size="12" fill="#1E293B">1</text>
+          <circle cx="395" cy="112" r="4" fill="#1E293B"/><text x="378" y="117" font-family="sans-serif" font-size="12" fill="#1E293B">2</text>
+          <circle cx="395" cy="154" r="4" fill="#1E293B"/><text x="378" y="159" font-family="sans-serif" font-size="12" fill="#1E293B">3</text>
+          <circle cx="535" cy="80" r="4" fill="#1E293B"/><text x="546" y="85" font-family="sans-serif" font-size="12" fill="#1E293B">a</text>
+          <circle cx="535" cy="120" r="4" fill="#1E293B"/><text x="546" y="125" font-family="sans-serif" font-size="12" fill="#1E293B">b</text>
+          <circle cx="535" cy="155" r="4" fill="#1E293B"/><text x="546" y="160" font-family="sans-serif" font-size="12" fill="#1E293B">c</text>
+          <line x1="399" y1="70" x2="527" y2="80" stroke="#D97706" stroke-width="2"/>
+          <polygon points="531,80 523,76 523,84" fill="#D97706"/>
+          <line x1="399" y1="112" x2="527" y2="82" stroke="#D97706" stroke-width="2"/>
+          <polygon points="531,81 522,79 524,87" fill="#D97706"/>
+          <line x1="399" y1="154" x2="527" y2="122" stroke="#2563EB" stroke-width="2"/>
+          <polygon points="531,121 522,119 524,127" fill="#2563EB"/>
+        </svg>
+        <div class="diagram-caption">Comparison of a One-One function (distinct inputs map to distinct outputs) and a Many-One function (inputs 1 and 2 share output a).</div>
+      </div>
+    </article>
+
+    <article class="lang-block lang-hi" data-tutorial-kind="concept" data-tutorial-id="concept-1" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-tag">हिन्दी (Hindi)</span>
+      <h3>मूल अंतर्दृष्टि और परिभाषाएँ</h3>
+      <p>एक फलन \(f: A \to B\) को <strong>एकैकी फलन</strong> (one-one या injective) कहा जाता है यदि प्रांत \(A\) के भिन्न-भिन्न अवयवों के सह-प्रांत \(B\) में प्रतिबिंब भी भिन्न-भिन्न हों। अर्थात, कोई भी दो अलग-अलग निवेश समान निर्गत नहीं देते।</p>
+      <div class="formula-box">
+        <p><strong>एकैकी होने की कसौटी:</strong> \(f: A \to B\) एकैकी है यदि और केवल यदि सभी \(x_1, x_2 \in A\) के लिए:</p>
+        \[x_1 \neq x_2 \implies f(x_1) \neq f(x_2)\]
+        <p>समतुल्य प्रतिधनात्मक रूप:</p>
+        \[f(x_1) = f(x_2) \implies x_1 = x_2\]
+      </div>
+      <p>यदि \(f: A \to B\) एकैकी <em>नहीं</em> है, तो इसे <strong>बहु-एक</strong> (many-one) फलन कहते हैं। अर्थात, \(A\) में कम से कम दो भिन्न अवयव \(x_1, x_2 \in A\) (\(x_1 \neq x_2\)) ऐसे विद्यमान हैं कि \(f(x_1) = f(x_2)\) हो।</p>
+
+      <h3>एकैकी परीक्षण की विधियाँ</h3>
+      <ol>
+        <li><strong>बीजगणितीय विधि:</strong> \(x_1, x_2 \in A\) के लिए \(f(x_1) = f(x_2)\) मानकर सरल करें। यदि \(x_1 = x_2\) ही <em>एकमात्र</em> संभावित निष्कर्ष प्राप्त होता है, तो \(f\) एकैकी है। यदि \(A\) में \(x_1 \neq x_2\) वाला कोई हल मिलता है, तो \(f\) बहु-एक है।</li>
+        <li><strong>आलेखीय विधि (क्षैतिज रेखा परीक्षण):</strong> कोई फलन \(f\) एकैकी होता है यदि और केवल यदि प्रत्येक क्षैतिज रेखा \(y = c\) (जहाँ \(c \in \mathbb{R}\)) फलन \(y = f(x)\) के आलेख को <em>अधिकतम एक बार</em> काटती है। यदि कोई क्षैतिज रेखा आलेख को दो या अधिक बिंदुओं पर काटती है, तो \(f\) बहु-एक है।</li>
+        <li><strong>कलन विधि (एकदिष्टता):</strong> यदि \(f\) किसी अंतराल \(I\) पर संतत है और \(I\) के अभ्यंतर में अवकलनीय है, तो:
+          <ul>
+            <li>यदि पूरे अभ्यंतर में \(f'(x) > 0\) हो (या केवल विलग बिंदुओं पर \(f'(x) = 0\) के साथ \(f'(x) \ge 0\) हो), तो \(f\) निरंतर वर्धमान है और अतः \(I\) पर <strong>एकैकी</strong> है।</li>
+            <li>यदि पूरे अभ्यंतर में \(f'(x) < 0\) हो (या केवल विलग बिंदुओं पर \(f'(x) = 0\) के साथ \(f'(x) \le 0\) हो), तो \(f\) निरंतर ह्रासमान है और अतः \(I\) पर <strong>एकैकी</strong> है।</li>
+          </ul>
+        </li>
+      </ol>
+
+      <div class="note-box">
+        <strong>सामान्य त्रुटि से बचाव:</strong> किसी अंतराल पर एकदिष्टता एक <em>पर्याप्त</em> प्रतिबंध है, सामान्य रूप से आवश्यक प्रतिबंध नहीं। एक असंतत फलन अपने संपूर्ण प्रांत पर एकदिष्ट हुए बिना भी एकैकी हो सकता है (उदाहरण के लिए, \(\mathbb{R} \setminus \{0\}\) पर \(f(x) = 1/x\) अपने प्रांत के प्रत्येक बिंदु पर \(f'(x) < 0\) रखता है, फिर भी \(0\) के अंतराल के पार निरंतर ह्रासमान नहीं है, यद्यपि यह एकैकी है)। इसके विपरीत, यदि \(f\) किसी अंतराल पर संतत है और \(f'(x)\) का चिह्न बदलता है (स्थानीय चरम मान बनता है), तो वह एकैकी नहीं हो सकता।
+      </div>
+
+      <h3>परिमित समुच्चयों के बीच एकैकी फलनों की संख्या</h3>
+      <p>मान लीजिए \(A\) और \(B\) परिमित समुच्चय हैं जहाँ \(|A| = m\) तथा \(|B| = n\) है। \(A\) से \(B\) में कुल फलनों की संख्या \(n^m\) होती है, क्योंकि \(A\) के प्रत्येक \(m\) अवयव के पास \(B\) में \(n\) स्वतंत्र विकल्प होते हैं।</p>
+      <p>एकैकी फलन के लिए, \(A\) के पहले अवयव के पास \(n\) विकल्प, दूसरे के पास \(n - 1\) विकल्प, और इसी प्रकार \(m\)-वें अवयव के पास \(n - m + 1\) विकल्प होते हैं। अतः यदि \(m \le n\), तो एकैकी फलनों की संख्या है:</p>
+      <div class="formula-box">
+        \[N_1 = {}^nP_m = \frac{n!}{(n - m)!}\]
+      </div>
+      <p>यहाँ \(N_1\) से तात्पर्य \(m \le n\) के लिए एकैकी फलनों की संख्या से है। यदि \(m > n\), तो कपोतगृह सिद्धांत के अनुसार \(N_1 = 0\) होता है। फलस्वरूप, बहु-एक फलनों की संख्या \(n^m - N_1\) होती है।</p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 620 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <text x="145" y="22" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B" text-anchor="middle">एकैकी फलन</text>
+          <ellipse cx="75" cy="112" rx="42" ry="72" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+          <ellipse cx="215" cy="112" rx="42" ry="72" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+          <text x="75" y="198" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB" text-anchor="middle">A</text>
+          <text x="215" y="198" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488" text-anchor="middle">B</text>
+          <circle cx="75" cy="70" r="4" fill="#1E293B"/><text x="58" y="75" font-family="sans-serif" font-size="12" fill="#1E293B">1</text>
+          <circle cx="75" cy="112" r="4" fill="#1E293B"/><text x="58" y="117" font-family="sans-serif" font-size="12" fill="#1E293B">2</text>
+          <circle cx="75" cy="154" r="4" fill="#1E293B"/><text x="58" y="159" font-family="sans-serif" font-size="12" fill="#1E293B">3</text>
+          <circle cx="215" cy="65" r="4" fill="#1E293B"/><text x="226" y="70" font-family="sans-serif" font-size="12" fill="#1E293B">a</text>
+          <circle cx="215" cy="97" r="4" fill="#1E293B"/><text x="226" y="102" font-family="sans-serif" font-size="12" fill="#1E293B">b</text>
+          <circle cx="215" cy="129" r="4" fill="#1E293B"/><text x="226" y="134" font-family="sans-serif" font-size="12" fill="#1E293B">c</text>
+          <circle cx="215" cy="161" r="4" fill="#1E293B"/><text x="226" y="166" font-family="sans-serif" font-size="12" fill="#1E293B">d</text>
+          <line x1="79" y1="70" x2="207" y2="65" stroke="#2563EB" stroke-width="2"/>
+          <polygon points="211,65 203,61 203,69" fill="#2563EB"/>
+          <line x1="79" y1="112" x2="207" y2="129" stroke="#2563EB" stroke-width="2"/>
+          <polygon points="211,129 203,124 202,132" fill="#2563EB"/>
+          <line x1="79" y1="154" x2="207" y2="161" stroke="#2563EB" stroke-width="2"/>
+          <polygon points="211,161 203,157 203,165" fill="#2563EB"/>
+
+          <line x1="310" y1="15" x2="310" y2="195" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+          <text x="465" y="22" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B" text-anchor="middle">बहु-एक फलन</text>
+          <ellipse cx="395" cy="112" rx="42" ry="72" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+          <ellipse cx="535" cy="112" rx="42" ry="72" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+          <text x="395" y="198" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB" text-anchor="middle">A</text>
+          <text x="535" y="198" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488" text-anchor="middle">B</text>
+          <circle cx="395" cy="70" r="4" fill="#1E293B"/><text x="378" y="75" font-family="sans-serif" font-size="12" fill="#1E293B">1</text>
+          <circle cx="395" cy="112" r="4" fill="#1E293B"/><text x="378" y="117" font-family="sans-serif" font-size="12" fill="#1E293B">2</text>
+          <circle cx="395" cy="154" r="4" fill="#1E293B"/><text x="378" y="159" font-family="sans-serif" font-size="12" fill="#1E293B">3</text>
+          <circle cx="535" cy="80" r="4" fill="#1E293B"/><text x="546" y="85" font-family="sans-serif" font-size="12" fill="#1E293B">a</text>
+          <circle cx="535" cy="120" r="4" fill="#1E293B"/><text x="546" y="125" font-family="sans-serif" font-size="12" fill="#1E293B">b</text>
+          <circle cx="535" cy="155" r="4" fill="#1E293B"/><text x="546" y="160" font-family="sans-serif" font-size="12" fill="#1E293B">c</text>
+          <line x1="399" y1="70" x2="527" y2="80" stroke="#D97706" stroke-width="2"/>
+          <polygon points="531,80 523,76 523,84" fill="#D97706"/>
+          <line x1="399" y1="112" x2="527" y2="82" stroke="#D97706" stroke-width="2"/>
+          <polygon points="531,81 522,79 524,87" fill="#D97706"/>
+          <line x1="399" y1="154" x2="527" y2="122" stroke="#2563EB" stroke-width="2"/>
+          <polygon points="531,121 522,119 524,127" fill="#2563EB"/>
+        </svg>
+        <div class="diagram-caption">एकैकी फलन (भिन्न निवेश भिन्न निर्गत देते हैं) और बहु-एक फलन (निवेश 1 और 2 समान निर्गत a देते हैं) की तुलना।</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ==================== SECTION 2: CONCEPT 2 ==================== -->
+  <section id="sec-concept-2">
+    <h2>2. Onto (Surjective), Into, and Bijective Functions &nbsp;|&nbsp; आच्छादक, अंतःक्षेपी और एकैकी आच्छादक फलन</h2>
+
+    <article class="lang-block lang-en" data-tutorial-kind="concept" data-tutorial-id="concept-2" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag">English</span>
+      <h3>Definitions and Relationship Between Range and Codomain</h3>
+      <p>While injectivity depends on how inputs pair up, surjectivity depends on whether the entire codomain \(B\) is covered by the outputs of \(f\):</p>
+      <ul>
+        <li><strong>Onto (Surjective) Function:</strong> A function \(f: A \to B\) is <strong>onto</strong> if every element \(y \in B\) is the image of at least one element \(x \in A\). Equivalently, the range of \(f\) equals its codomain \(B\):
+          \[f(A) = B\]
+        </li>
+        <li><strong>Into Function:</strong> A function \(f: A \to B\) is <strong>into</strong> if it is not onto; that is, there exists at least one element in \(B\) that has no pre-image in \(A\), so \(f(A) \subsetneq B\).</li>
+        <li><strong>Bijective (One-One and Onto) Function:</strong> A function \(f: A \to B\) is <strong>bijective</strong> if it is both one-one and onto. Every element of \(B\) corresponds to a <em>unique</em> element of \(A\).</li>
+      </ul>
+
+      <h3>Methods to Test Surjectivity</h3>
+      <ol>
+        <li><strong>Range Comparison:</strong> Compute the exact range \(f(A)\) using algebraic bounds, the AM-GM inequality, or calculus (minima, maxima, and limits), and check whether \(f(A) = B\).</li>
+        <li><strong>Pre-image Existence:</strong> Set \(y = f(x)\) and solve for \(x\) in terms of \(y\). Check whether every \(y \in B\) yields at least one valid \(x \in A\).</li>
+        <li><strong>Polynomial Rule on \(\mathbb{R} \to \mathbb{R}\):</strong> Every odd-degree polynomial function \(P: \mathbb{R} \to \mathbb{R}\) has range \(\mathbb{R}\) (since \(\lim_{x \to \infty} P(x)\) and \(\lim_{x \to -\infty} P(x)\) have opposite signs) and is therefore always <strong>onto</strong>. Every non-constant even-degree polynomial from \(\mathbb{R} \to \mathbb{R}\) is bounded either above or below, so its range is a proper subset of \(\mathbb{R}\) and it is always <strong>into</strong>.</li>
+      </ol>
+
+      <h3>Counting Onto, Into, and Bijective Functions</h3>
+      <p>Let \(|A| = m\) and \(|B| = n\), and let \(N_2\) denote the number of onto functions from \(A\) to \(B\).</p>
+      <div class="formula-box">
+        <p><strong>Number of onto functions</strong> (by the Principle of Inclusion–Exclusion):</p>
+        <p>If \(m < n\), then \(N_2 = 0\) (at most \(m\) elements of \(B\) can be covered). If \(m \ge n\):</p>
+        \[N_2 = \sum_{r=0}^{n} (-1)^r \binom{n}{r} (n - r)^m = n^m - \binom{n}{1}(n - 1)^m + \binom{n}{2}(n - 2)^m - \cdots\]
+      </div>
+      <p>Consequently, the number of <strong>into</strong> functions is \(n^m - N_2\). For a <strong>bijection</strong> to exist between finite sets \(A\) and \(B\), we must have \(m = n\), and the number of bijections is \(n!\).</p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 620 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <text x="145" y="22" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B" text-anchor="middle">Onto (Surjective)</text>
+          <ellipse cx="75" cy="112" rx="42" ry="72" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+          <ellipse cx="215" cy="112" rx="42" ry="72" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+          <text x="75" y="198" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB" text-anchor="middle">A</text>
+          <text x="215" y="198" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488" text-anchor="middle">B</text>
+          <circle cx="75" cy="65" r="4" fill="#1E293B"/><text x="58" y="70" font-family="sans-serif" font-size="12" fill="#1E293B">1</text>
+          <circle cx="75" cy="97" r="4" fill="#1E293B"/><text x="58" y="102" font-family="sans-serif" font-size="12" fill="#1E293B">2</text>
+          <circle cx="75" cy="129" r="4" fill="#1E293B"/><text x="58" y="134" font-family="sans-serif" font-size="12" fill="#1E293B">3</text>
+          <circle cx="75" cy="161" r="4" fill="#1E293B"/><text x="58" y="166" font-family="sans-serif" font-size="12" fill="#1E293B">4</text>
+          <circle cx="215" cy="80" r="4" fill="#1E293B"/><text x="226" y="85" font-family="sans-serif" font-size="12" fill="#1E293B">a</text>
+          <circle cx="215" cy="115" r="4" fill="#1E293B"/><text x="226" y="120" font-family="sans-serif" font-size="12" fill="#1E293B">b</text>
+          <circle cx="215" cy="150" r="4" fill="#1E293B"/><text x="226" y="155" font-family="sans-serif" font-size="12" fill="#1E293B">c</text>
+          <line x1="79" y1="65" x2="207" y2="80" stroke="#0D9488" stroke-width="2"/><polygon points="211,80 203,75 202,83" fill="#0D9488"/>
+          <line x1="79" y1="97" x2="207" y2="81" stroke="#0D9488" stroke-width="2"/><polygon points="211,80 202,77 203,85" fill="#0D9488"/>
+          <line x1="79" y1="129" x2="207" y2="115" stroke="#0D9488" stroke-width="2"/><polygon points="211,115 202,112 203,120" fill="#0D9488"/>
+          <line x1="79" y1="161" x2="207" y2="150" stroke="#0D9488" stroke-width="2"/><polygon points="211,150 202,147 203,155" fill="#0D9488"/>
+
+          <line x1="310" y1="15" x2="310" y2="195" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+          <text x="465" y="22" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B" text-anchor="middle">Into (Not Onto)</text>
+          <ellipse cx="395" cy="112" rx="42" ry="72" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+          <ellipse cx="535" cy="112" rx="42" ry="72" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+          <text x="395" y="198" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB" text-anchor="middle">A</text>
+          <text x="535" y="198" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488" text-anchor="middle">B</text>
+          <circle cx="395" cy="70" r="4" fill="#1E293B"/><text x="378" y="75" font-family="sans-serif" font-size="12" fill="#1E293B">1</text>
+          <circle cx="395" cy="112" r="4" fill="#1E293B"/><text x="378" y="117" font-family="sans-serif" font-size="12" fill="#1E293B">2</text>
+          <circle cx="395" cy="154" r="4" fill="#1E293B"/><text x="378" y="159" font-family="sans-serif" font-size="12" fill="#1E293B">3</text>
+          <circle cx="535" cy="70" r="4" fill="#1E293B"/><text x="546" y="75" font-family="sans-serif" font-size="12" fill="#1E293B">a</text>
+          <circle cx="535" cy="112" r="4" fill="#1E293B"/><text x="546" y="117" font-family="sans-serif" font-size="12" fill="#1E293B">b</text>
+          <circle cx="535" cy="154" r="4" fill="#DC2626"/><text x="546" y="159" font-family="sans-serif" font-size="12" fill="#DC2626">c (unused)</text>
+          <line x1="399" y1="70" x2="527" y2="70" stroke="#2563EB" stroke-width="2"/><polygon points="531,70 523,66 523,74" fill="#2563EB"/>
+          <line x1="399" y1="112" x2="527" y2="112" stroke="#2563EB" stroke-width="2"/><polygon points="531,112 523,108 523,116" fill="#2563EB"/>
+          <line x1="399" y1="154" x2="527" y2="114" stroke="#2563EB" stroke-width="2"/><polygon points="531,113 522,111 524,119" fill="#2563EB"/>
+        </svg>
+        <div class="diagram-caption">In an Onto function every element of B has a pre-image; in an Into function at least one element of B (here c) has no pre-image.</div>
+      </div>
+    </article>
+
+    <article class="lang-block lang-hi" data-tutorial-kind="concept" data-tutorial-id="concept-2" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-tag">हिन्दी (Hindi)</span>
+      <h3>परिभाषाएँ तथा परिसर और सह-प्रांत के बीच संबंध</h3>
+      <p>जहाँ एकैकीपन इस बात पर निर्भर करता है कि निवेश कैसे जुड़ते हैं, वहीं आच्छादकता इस बात पर निर्भर करती है कि क्या संपूर्ण सह-प्रांत \(B\), फलन \(f\) के निर्गतों द्वारा आच्छादित होता है:</p>
+      <ul>
+        <li><strong>आच्छादक फलन (Onto / Surjective):</strong> कोई फलन \(f: A \to B\) <strong>आच्छादक</strong> कहलाता है यदि सह-प्रांत \(B\) का प्रत्येक अवयव \(y\), प्रांत \(A\) के कम से कम एक अवयव \(x\) का प्रतिबिंब हो। समतुल्य रूप से, \(f\) का परिसर इसके सह-प्रांत \(B\) के बराबर होता है:
+          \[f(A) = B\]
+        </li>
+        <li><strong>अंतःक्षेपी फलन (Into):</strong> कोई फलन \(f: A \to B\) <strong>अंतःक्षेपी</strong> कहलाता है यदि वह आच्छादक न हो; अर्थात \(B\) में कम से कम एक ऐसा अवयव विद्यमान हो जिसका \(A\) में कोई पूर्व-प्रतिबिंब न हो, जिससे \(f(A) \subsetneq B\) हो।</li>
+        <li><strong>एकैकी आच्छादक फलन (Bijective):</strong> कोई फलन \(f: A \to B\) <strong>एकैकी आच्छादक</strong> कहलाता है यदि वह एकैकी और आच्छादक दोनों हो। इसमें \(B\) का प्रत्येक अवयव \(A\) के एक <em>अद्वितीय</em> अवयव के संगत होता है।</li>
+      </ul>
+
+      <h3>आच्छादकता परीक्षण की विधियाँ</h3>
+      <ol>
+        <li><strong>परिसर तुलना विधि:</strong> बीजगणितीय सीमाओं, AM-GM असमिका, या कलन (न्यूनतम, उच्चतम मान और सीमाओं) की सहायता से सटीक परिसर \(f(A)\) ज्ञात करें और जाँचें कि \(f(A) = B\) है या नहीं।</li>
+        <li><strong>पूर्व-प्रतिबिंब अस्तित्व विधि:</strong> \(y = f(x)\) रखकर \(x\) को \(y\) के पदों में हल करें। जाँचें कि क्या प्रत्येक \(y \in B\) के लिए कम से कम एक वैध \(x \in A\) प्राप्त होता है।</li>
+        <li><strong>\(\mathbb{R} \to \mathbb{R}\) पर बहुपद नियम:</strong> प्रत्येक विषम-घात वाला बहुपद फलन \(P: \mathbb{R} \to \mathbb{R}\) परिसर \(\mathbb{R}\) रखता है (क्योंकि \(\lim_{x \to \infty} P(x)\) और \(\lim_{x \to -\infty} P(x)\) के चिह्न विपरीत होते हैं) और अतः सदैव <strong>आच्छादक</strong> होता है। \(\mathbb{R} \to \mathbb{R}\) पर प्रत्येक अचर-भिन्न सम-घात वाला बहुपद या तो ऊपर से या नीचे से परिबद्ध होता है, इसलिए उसका परिसर \(\mathbb{R}\) का उचित उपसमुच्चय होता है और वह सदैव <strong>अंतःक्षेपी</strong> होता है।</li>
+      </ol>
+
+      <h3>आच्छादक, अंतःक्षेपी और एकैकी आच्छादक फलनों की संख्या</h3>
+      <p>मान लीजिए \(|A| = m\) और \(|B| = n\) है, तथा \(N_2\) से \(A\) से \(B\) में आच्छादक फलनों की संख्या निरूपित होती है।</p>
+      <div class="formula-box">
+        <p><strong>आच्छादक फलनों की संख्या</strong> (समावेशन-अपवर्जन सिद्धांत द्वारा):</p>
+        <p>यदि \(m < n\) हो, तो \(N_2 = 0\) (\(B\) के अधिकतम \(m\) अवयव ही आच्छादित हो सकते हैं)। यदि \(m \ge n\) हो, तो:</p>
+        \[N_2 = \sum_{r=0}^{n} (-1)^r \binom{n}{r} (n - r)^m = n^m - \binom{n}{1}(n - 1)^m + \binom{n}{2}(n - 2)^m - \cdots\]
+      </div>
+      <p>फलस्वरूप, <strong>अंतःक्षेपी</strong> फलनों की संख्या \(n^m - N_2\) होती है। परिमित समुच्चयों \(A\) और \(B\) के बीच <strong>एकैकी आच्छादक</strong> फलन के अस्तित्व के लिए \(m = n\) होना आवश्यक है, और ऐसे फलनों की संख्या \(n!\) होती है।</p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 620 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <text x="145" y="22" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B" text-anchor="middle">आच्छादक फलन</text>
+          <ellipse cx="75" cy="112" rx="42" ry="72" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+          <ellipse cx="215" cy="112" rx="42" ry="72" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+          <text x="75" y="198" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB" text-anchor="middle">A</text>
+          <text x="215" y="198" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488" text-anchor="middle">B</text>
+          <circle cx="75" cy="65" r="4" fill="#1E293B"/><text x="58" y="70" font-family="sans-serif" font-size="12" fill="#1E293B">1</text>
+          <circle cx="75" cy="97" r="4" fill="#1E293B"/><text x="58" y="102" font-family="sans-serif" font-size="12" fill="#1E293B">2</text>
+          <circle cx="75" cy="129" r="4" fill="#1E293B"/><text x="58" y="134" font-family="sans-serif" font-size="12" fill="#1E293B">3</text>
+          <circle cx="75" cy="161" r="4" fill="#1E293B"/><text x="58" y="166" font-family="sans-serif" font-size="12" fill="#1E293B">4</text>
+          <circle cx="215" cy="80" r="4" fill="#1E293B"/><text x="226" y="85" font-family="sans-serif" font-size="12" fill="#1E293B">a</text>
+          <circle cx="215" cy="115" r="4" fill="#1E293B"/><text x="226" y="120" font-family="sans-serif" font-size="12" fill="#1E293B">b</text>
+          <circle cx="215" cy="150" r="4" fill="#1E293B"/><text x="226" y="155" font-family="sans-serif" font-size="12" fill="#1E293B">c</text>
+          <line x1="79" y1="65" x2="207" y2="80" stroke="#0D9488" stroke-width="2"/><polygon points="211,80 203,75 202,83" fill="#0D9488"/>
+          <line x1="79" y1="97" x2="207" y2="81" stroke="#0D9488" stroke-width="2"/><polygon points="211,80 202,77 203,85" fill="#0D9488"/>
+          <line x1="79" y1="129" x2="207" y2="115" stroke="#0D9488" stroke-width="2"/><polygon points="211,115 202,112 203,120" fill="#0D9488"/>
+          <line x1="79" y1="161" x2="207" y2="150" stroke="#0D9488" stroke-width="2"/><polygon points="211,150 202,147 203,155" fill="#0D9488"/>
+
+          <line x1="310" y1="15" x2="310" y2="195" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+          <text x="465" y="22" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B" text-anchor="middle">अंतःक्षेपी फलन</text>
+          <ellipse cx="395" cy="112" rx="42" ry="72" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+          <ellipse cx="535" cy="112" rx="42" ry="72" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+          <text x="395" y="198" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB" text-anchor="middle">A</text>
+          <text x="535" y="198" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488" text-anchor="middle">B</text>
+          <circle cx="395" cy="70" r="4" fill="#1E293B"/><text x="378" y="75" font-family="sans-serif" font-size="12" fill="#1E293B">1</text>
+          <circle cx="395" cy="112" r="4" fill="#1E293B"/><text x="378" y="117" font-family="sans-serif" font-size="12" fill="#1E293B">2</text>
+          <circle cx="395" cy="154" r="4" fill="#1E293B"/><text x="378" y="159" font-family="sans-serif" font-size="12" fill="#1E293B">3</text>
+          <circle cx="535" cy="70" r="4" fill="#1E293B"/><text x="546" y="75" font-family="sans-serif" font-size="12" fill="#1E293B">a</text>
+          <circle cx="535" cy="112" r="4" fill="#1E293B"/><text x="546" y="117" font-family="sans-serif" font-size="12" fill="#1E293B">b</text>
+          <circle cx="535" cy="154" r="4" fill="#DC2626"/><text x="546" y="159" font-family="sans-serif" font-size="12" fill="#DC2626">c (रिक्त)</text>
+          <line x1="399" y1="70" x2="527" y2="70" stroke="#2563EB" stroke-width="2"/><polygon points="531,70 523,66 523,74" fill="#2563EB"/>
+          <line x1="399" y1="112" x2="527" y2="112" stroke="#2563EB" stroke-width="2"/><polygon points="531,112 523,108 523,116" fill="#2563EB"/>
+          <line x1="399" y1="154" x2="527" y2="114" stroke="#2563EB" stroke-width="2"/><polygon points="531,113 522,111 524,119" fill="#2563EB"/>
+        </svg>
+        <div class="diagram-caption">आच्छादक फलन में B के प्रत्येक अवयव का पूर्व-प्रतिबिंब होता है; अंतःक्षेपी फलन में B का कम से कम एक अवयव (यहाँ c) बिना पूर्व-प्रतिबिंब के रहता है।</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ==================== SECTION 3: CONCEPT 3 ==================== -->
+  <section id="sec-concept-3">
+    <h2>3. Composition of Functions &nbsp;|&nbsp; फलनों का संयोजन</h2>
+
+    <article class="lang-block lang-en" data-tutorial-kind="concept" data-tutorial-id="concept-3" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-tag">English</span>
+      <h3>Definition and Domain Condition</h3>
+      <p>Let \(f: A \to B\) and \(g: B \to C\) be two functions. The <strong>composition</strong> of \(f\) and \(g\), denoted by \(g \circ f\) (read as "\(g\) of \(f\)"), is a function from \(A\) to \(C\) defined by:</p>
+      <div class="formula-box">
+        \[(g \circ f)(x) = g(f(x)), \quad \forall x \in A\]
+      </div>
+      <p><strong>Existence and Domain:</strong> For \(g(f(x))\) to be well-defined, the output \(f(x)\) must belong to the domain of \(g\). More generally, if \(f: D_f \to \mathbb{R}\) and \(g: D_g \to \mathbb{R}\), then \(g \circ f\) is defined on the subset:</p>
+      \[D_{g \circ f} = \{x \in D_f : f(x) \in D_g\}\]
+      <p>In particular, if \(f(A) \subseteq D_g\), then the entire set \(A\) serves as the domain of \(g \circ f\).</p>
+
+      <h3>Key Properties of Composition</h3>
+      <ul>
+        <li><strong>Non-commutativity:</strong> In general, \(g \circ f \neq f \circ g\) (one may even be defined while the other is not).</li>
+        <li><strong>Associativity:</strong> Whenever defined, \(h \circ (g \circ f) = (h \circ g) \circ f\).</li>
+        <li><strong>Preservation of Injectivity and Surjectivity:</strong>
+          <ul>
+            <li>If both \(f\) and \(g\) are one-one, then \(g \circ f\) is one-one.</li>
+            <li>If both \(f\) and \(g\) are onto, then \(g \circ f\) is onto.</li>
+            <li>If both \(f\) and \(g\) are bijections, then \(g \circ f\) is a bijection.</li>
+          </ul>
+        </li>
+        <li><strong>Converse Rules (Frequently Tested in JEE Main):</strong>
+          <ul>
+            <li>If \(g \circ f\) is <strong>one-one</strong>, then the inner function \(f\) <em>must</em> be one-one (however, \(g\) need not be one-one).</li>
+            <li>If \(g \circ f\) is <strong>onto</strong>, then the outer function \(g\) <em>must</em> be onto (however, \(f\) need not be onto).</li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 600 175" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="90" cy="80" rx="45" ry="58" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+          <ellipse cx="300" cy="80" rx="45" ry="58" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+          <ellipse cx="510" cy="80" rx="45" ry="58" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+          <text x="90" y="156" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB" text-anchor="middle">A</text>
+          <text x="300" y="156" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488" text-anchor="middle">B</text>
+          <text x="510" y="156" font-family="sans-serif" font-size="13" font-weight="bold" fill="#D97706" text-anchor="middle">C</text>
+
+          <circle cx="90" cy="70" r="4.5" fill="#1E293B"/>
+          <text x="90" y="56" font-family="sans-serif" font-size="13" fill="#1E293B" text-anchor="middle">x</text>
+          <circle cx="300" cy="70" r="4.5" fill="#1E293B"/>
+          <text x="300" y="56" font-family="sans-serif" font-size="13" fill="#1E293B" text-anchor="middle">f(x)</text>
+          <circle cx="510" cy="70" r="4.5" fill="#1E293B"/>
+          <text x="510" y="56" font-family="sans-serif" font-size="13" fill="#1E293B" text-anchor="middle">g(f(x))</text>
+
+          <line x1="95" y1="70" x2="291" y2="70" stroke="#2563EB" stroke-width="2"/>
+          <polygon points="295,70 287,66 287,74" fill="#2563EB"/>
+          <text x="195" y="61" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB" text-anchor="middle">f</text>
+
+          <line x1="305" y1="70" x2="501" y2="70" stroke="#0D9488" stroke-width="2"/>
+          <polygon points="505,70 497,66 497,74" fill="#0D9488"/>
+          <text x="405" y="61" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488" text-anchor="middle">g</text>
+
+          <path d="M 94 76 Q 300 135 504 77" fill="none" stroke="#1E293B" stroke-width="2" stroke-dasharray="5,3"/>
+          <polygon points="508,75 499,74 502,82" fill="#1E293B"/>
+          <text x="300" y="122" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="middle">g o f</text>
+        </svg>
+        <div class="diagram-caption">Composition (g o f)(x) = g(f(x)) maps x from A through f(x) in B to g(f(x)) in C.</div>
+      </div>
+    </article>
+
+    <article class="lang-block lang-hi" data-tutorial-kind="concept" data-tutorial-id="concept-3" data-tutorial-language="hindi" data-syllabus-items="2">
+      <span class="lang-tag">हिन्दी (Hindi)</span>
+      <h3>परिभाषा और प्रांत का प्रतिबंध</h3>
+      <p>मान लीजिए \(f: A \to B\) और \(g: B \to C\) दो फलन हैं। \(f\) और \(g\) का <strong>संयोजन</strong>, जिसे \(g \circ f\) द्वारा निरूपित किया जाता है, समुच्चय \(A\) से \(C\) में एक फलन है जिसे इस प्रकार परिभाषित किया जाता है:</p>
+      <div class="formula-box">
+        \[(g \circ f)(x) = g(f(x)), \quad \forall x \in A\]
+      </div>
+      <p><strong>अस्तित्व और प्रांत:</strong> \(g(f(x))\) के सुपरिभाषित होने के लिए, निर्गत \(f(x)\) का \(g\) के प्रांत में होना आवश्यक है। व्यापक रूप से, यदि \(f: D_f \to \mathbb{R}\) और \(g: D_g \to \mathbb{R}\) हों, तो \(g \circ f\) निम्नलिखित उपसमुच्चय पर परिभाषित होता है:</p>
+      \[D_{g \circ f} = \{x \in D_f : f(x) \in D_g\}\]
+      <p>विशेष रूप से, यदि \(f(A) \subseteq D_g\) हो, तो संपूर्ण समुच्चय \(A\) ही \(g \circ f\) का प्रांत होता है।</p>
+
+      <h3>संयोजन के प्रमुख गुणधर्म</h3>
+      <ul>
+        <li><strong>क्रम-विनिमेयता का अभाव:</strong> सामान्यतः \(g \circ f \neq f \circ g\) (संभव है कि एक परिभाषित हो और दूसरा नहीं)।</li>
+        <li><strong>साहचर्यता:</strong> जब भी परिभाषित हो, \(h \circ (g \circ f) = (h \circ g) \circ f\)।</li>
+        <li><strong>एकैकी और आच्छादक गुणों का संरक्षण:</strong>
+          <ul>
+            <li>यदि \(f\) और \(g\) दोनों एकैकी हैं, तो \(g \circ f\) भी एकैकी होता है।</li>
+            <li>यदि \(f\) और \(g\) दोनों आच्छादक हैं, तो \(g \circ f\) भी आच्छादक होता है।</li>
+            <li>यदि \(f\) और \(g\) दोनों एकैकी आच्छादक हैं, तो \(g \circ f\) भी एकैकी आच्छादक होता है।</li>
+          </ul>
+        </li>
+        <li><strong>विलोम नियम (JEE Main में प्रायः परीक्षित):</strong>
+          <ul>
+            <li>यदि \(g \circ f\) <strong>एकैकी</strong> है, तो आंतरिक फलन \(f\) का एकैकी होना <em>अनिवार्य</em> है (परंतु \(g\) का एकैकी होना आवश्यक नहीं है)।</li>
+            <li>यदि \(g \circ f\) <strong>आच्छादक</strong> है, तो बाह्य फलन \(g\) का आच्छादक होना <em>अनिवार्य</em> है (परंतु \(f\) का आच्छादक होना आवश्यक नहीं है)।</li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 600 175" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="90" cy="80" rx="45" ry="58" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+          <ellipse cx="300" cy="80" rx="45" ry="58" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+          <ellipse cx="510" cy="80" rx="45" ry="58" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+          <text x="90" y="156" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB" text-anchor="middle">A</text>
+          <text x="300" y="156" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488" text-anchor="middle">B</text>
+          <text x="510" y="156" font-family="sans-serif" font-size="13" font-weight="bold" fill="#D97706" text-anchor="middle">C</text>
+
+          <circle cx="90" cy="70" r="4.5" fill="#1E293B"/>
+          <text x="90" y="56" font-family="sans-serif" font-size="13" fill="#1E293B" text-anchor="middle">x</text>
+          <circle cx="300" cy="70" r="4.5" fill="#1E293B"/>
+          <text x="300" y="56" font-family="sans-serif" font-size="13" fill="#1E293B" text-anchor="middle">f(x)</text>
+          <circle cx="510" cy="70" r="4.5" fill="#1E293B"/>
+          <text x="510" y="56" font-family="sans-serif" font-size="13" fill="#1E293B" text-anchor="middle">g(f(x))</text>
+
+          <line x1="95" y1="70" x2="291" y2="70" stroke="#2563EB" stroke-width="2"/>
+          <polygon points="295,70 287,66 287,74" fill="#2563EB"/>
+          <text x="195" y="61" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB" text-anchor="middle">f</text>
+
+          <line x1="305" y1="70" x2="501" y2="70" stroke="#0D9488" stroke-width="2"/>
+          <polygon points="505,70 497,66 497,74" fill="#0D9488"/>
+          <text x="405" y="61" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488" text-anchor="middle">g</text>
+
+          <path d="M 94 76 Q 300 135 504 77" fill="none" stroke="#1E293B" stroke-width="2" stroke-dasharray="5,3"/>
+          <polygon points="508,75 499,74 502,82" fill="#1E293B"/>
+          <text x="300" y="122" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="middle">g o f</text>
+        </svg>
+        <div class="diagram-caption">संयोजन (g o f)(x) = g(f(x)) अवयव x (A से) को B में f(x) से होते हुए C में g(f(x)) पर प्रतिचित्रित करता है।</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ==================== SECTION 4: CONCEPT 4 ==================== -->
+  <section id="sec-concept-4">
+    <h2>4. Inverse of a Function &nbsp;|&nbsp; फलन का व्युत्क्रम</h2>
+
+    <article class="lang-block lang-en" data-tutorial-kind="concept" data-tutorial-id="concept-4" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-tag">English</span>
+      <h3>Invertibility Criterion and Identities</h3>
+      <p>A function \(f: A \to B\) is <strong>invertible</strong> if there exists a function \(g: B \to A\) such that \(g \circ f = I_A\) and \(f \circ g = I_B\), where \(I_A\) and \(I_B\) are the identity functions on \(A\) and \(B\). When such a function \(g\) exists, it is unique and is called the <strong>inverse</strong> of \(f\), denoted by \(f^{-1}: B \to A\).</p>
+      <div class="formula-box">
+        <p><strong>Fundamental Theorem of Invertibility:</strong> A function \(f: A \to B\) is invertible if and only if \(f\) is <strong>bijective</strong> (both one-one and onto).</p>
+        \[f^{-1}(y) = x \iff f(x) = y, \quad (x \in A, \, y \in B)\]
+        \[(f^{-1} \circ f)(x) = x \quad (\forall x \in A), \qquad (f \circ f^{-1})(y) = y \quad (\forall y \in B)\]
+      </div>
+
+      <h3>Steps to Find \(f^{-1}(x)\)</h3>
+      <ol>
+        <li>Verify that \(f: A \to B\) is one-one and onto (bijective).</li>
+        <li>Write \(y = f(x)\) and solve algebraically for \(x\) in terms of \(y\).</li>
+        <li>If multiple branches arise (such as \(\pm\sqrt{\phantom{x}}\)), select the unique branch consistent with the domain \(A\).</li>
+        <li>Interchange \(x\) and \(y\) to express the inverse as \(y = f^{-1}(x)\), with domain \(B\) and codomain \(A\).</li>
+      </ol>
+
+      <h3>Graphical Symmetry and Solving \(f(x) = f^{-1}(x)\)</h3>
+      <p>Since \((a, b)\) lies on \(y = f(x)\) if and only if \((b, a)\) lies on \(y = f^{-1}(x)\), the graph of \(y = f^{-1}(x)\) is the exact <strong>reflection</strong> of the graph of \(y = f(x)\) across the line \(y = x\).</p>
+      <ul>
+        <li><strong>Case 1 (\(f\) is strictly increasing):</strong> Any intersection of \(y = f(x)\) and \(y = f^{-1}(x)\) <em>must</em> lie on the line \(y = x\). Therefore, \(f(x) = f^{-1}(x)\) has the exact same solutions as \(f(x) = x\).</li>
+        <li><strong>Case 2 (\(f\) is strictly decreasing):</strong> Solutions of \(f(x) = f^{-1}(x)\) can lie on \(y = x\) <em>and</em> can also occur in symmetric off-diagonal pairs \((a, b)\) and \((b, a)\) where \(f(a) = b\) and \(f(b) = a\) with \(a \neq b\). Never assume \(f(x) = x\) gives all solutions when \(f\) is decreasing!</li>
+      </ul>
+
+      <h3>Additional Properties of Inverse</h3>
+      <ul>
+        <li>\((f^{-1})^{-1} = f\).</li>
+        <li><strong>Reversal Law:</strong> If \(f: A \to B\) and \(g: B \to C\) are both bijections, then \(g \circ f\) is a bijection and \((g \circ f)^{-1} = f^{-1} \circ g^{-1}\).</li>
+        <li>If \(f\) is differentiable at \(x_0\) with \(f'(x_0) \neq 0\) and \(y_0 = f(x_0)\), then \((f^{-1})'(y_0) = \dfrac{1}{f'(x_0)}\).</li>
+      </ul>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 360 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <line x1="40" y1="220" x2="330" y2="220" stroke="#475569" stroke-width="1.5"/>
+          <line x1="60" y1="240" x2="60" y2="20" stroke="#475569" stroke-width="1.5"/>
+          <text x="334" y="224" font-family="sans-serif" font-size="12" fill="#475569">x</text>
+          <text x="55" y="16" font-family="sans-serif" font-size="12" fill="#475569">y</text>
+
+          <line x1="45" y1="235" x2="275" y2="5" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6,4"/>
+          <text x="278" y="18" font-family="sans-serif" font-size="12" font-weight="bold" fill="#64748B">y = x</text>
+
+          <path d="M 70 205 Q 145 190 215 45" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <text x="220" y="42" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">y = f(x)</text>
+
+          <path d="M 75 210 Q 90 135 235 65" fill="none" stroke="#0D9488" stroke-width="2.5"/>
+          <text x="242" y="72" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">y = f⁻¹(x)</text>
+
+          <circle cx="176" cy="116" r="4" fill="#2563EB"/>
+          <text x="184" y="128" font-family="sans-serif" font-size="12" fill="#2563EB">(a, b)</text>
+          <circle cx="164" cy="104" r="4" fill="#0D9488"/>
+          <text x="122" y="96" font-family="sans-serif" font-size="12" fill="#0D9488">(b, a)</text>
+          <line x1="164" y1="104" x2="176" y2="116" stroke="#D97706" stroke-width="1.5" stroke-dasharray="2,2"/>
+        </svg>
+        <div class="diagram-caption">The graph of y = f⁻¹(x) is the mirror reflection of y = f(x) across the line y = x.</div>
+      </div>
+    </article>
+
+    <article class="lang-block lang-hi" data-tutorial-kind="concept" data-tutorial-id="concept-4" data-tutorial-language="hindi" data-syllabus-items="2">
+      <span class="lang-tag">हिन्दी (Hindi)</span>
+      <h3>व्युत्क्रमणीयता की कसौटी और सर्वसमिकाएँ</h3>
+      <p>कोई फलन \(f: A \to B\) <strong>व्युत्क्रमणीय</strong> कहलाता है यदि एक ऐसा फलन \(g: B \to A\) विद्यमान हो कि \(g \circ f = I_A\) और \(f \circ g = I_B\) हो, जहाँ \(I_A\) और \(I_B\) क्रमशः \(A\) और \(B\) पर तत्समक फलन हैं। जब ऐसा फलन \(g\) विद्यमान होता है, तो वह अद्वितीय होता है और उसे \(f\) का <strong>व्युत्क्रम</strong> कहा जाता है तथा \(f^{-1}: B \to A\) से दर्शाया जाता है।</p>
+      <div class="formula-box">
+        <p><strong>व्युत्क्रमणीयता का मूल प्रमेय:</strong> कोई फलन \(f: A \to B\) व्युत्क्रमणीय होता है यदि और केवल यदि \(f\) <strong>एकैकी आच्छादक</strong> (एकैकी और आच्छादक दोनों) हो।</p>
+        \[f^{-1}(y) = x \iff f(x) = y, \quad (x \in A, \, y \in B)\]
+        \[(f^{-1} \circ f)(x) = x \quad (\forall x \in A), \qquad (f \circ f^{-1})(y) = y \quad (\forall y \in B)\]
+      </div>
+
+      <h3>\(f^{-1}(x)\) ज्ञात करने के चरण</h3>
+      <ol>
+        <li>सुनिश्चित करें कि \(f: A \to B\) एकैकी और आच्छादक (एकैकी आच्छादक) है।</li>
+        <li>\(y = f(x)\) लिखें और बीजगणितीय रूप से \(x\) को \(y\) के पदों में हल करें।</li>
+        <li>यदि एक से अधिक शाखाएँ उत्पन्न हों (जैसे \(\pm\sqrt{\phantom{x}}\)), तो प्रांत \(A\) के अनुरूप अद्वितीय शाखा चुनें।</li>
+        <li>\(x\) और \(y\) को परस्पर बदलकर व्युत्क्रम को \(y = f^{-1}(x)\) के रूप में लिखें, जिसका प्रांत \(B\) और सह-प्रांत \(A\) होगा।</li>
+      </ol>
+
+      <h3>आलेखीय सममिति और \(f(x) = f^{-1}(x)\) को हल करना</h3>
+      <p>चूँकि \((a, b)\) वक्र \(y = f(x)\) पर स्थित होता है यदि और केवल यदि \((b, a)\) वक्र \(y = f^{-1}(x)\) पर स्थित हो, इसलिए \(y = f^{-1}(x)\) का आलेख, रेखा \(y = x\) के सापेक्ष \(y = f(x)\) के आलेख का ठीक <strong>दर्पण प्रतिबिंब</strong> होता है।</p>
+      <ul>
+        <li><strong>स्थिति 1 (\(f\) निरंतर वर्धमान है):</strong> \(y = f(x)\) और \(y = f^{-1}(x)\) का कोई भी प्रतिच्छेदन बिंदु <em>अनिवार्यतः</em> रेखा \(y = x\) पर स्थित होता है। अतः \(f(x) = f^{-1}(x)\) के हल वही होते हैं जो \(f(x) = x\) के होते हैं।</li>
+        <li><strong>स्थिति 2 (\(f\) निरंतर ह्रासमान है):</strong> \(f(x) = f^{-1}(x)\) के हल रेखा \(y = x\) पर स्थित हो सकते हैं <em>तथा</em> सममित युग्मों \((a, b)\) और \((b, a)\) के रूप में विकर्ण के बाहर भी हो सकते हैं जहाँ \(f(a) = b\) और \(f(b) = a\) (\(a \neq b\)) हो। जब \(f\) ह्रासमान हो, तो कभी भी यह न मानें कि \(f(x) = x\) से सभी हल प्राप्त हो जाते हैं!</li>
+      </ul>
+
+      <h3>व्युत्क्रम के अतिरिक्त गुणधर्म</h3>
+      <ul>
+        <li>\((f^{-1})^{-1} = f\)।</li>
+        <li><strong>उत्क्रमण नियम:</strong> यदि \(f: A \to B\) और \(g: B \to C\) दोनों एकैकी आच्छादक हैं, तो \(g \circ f\) भी एकैकी आच्छादक होता है और \((g \circ f)^{-1} = f^{-1} \circ g^{-1}\)।</li>
+        <li>यदि \(f\), \(x_0\) पर अवकलनीय है जहाँ \(f'(x_0) \neq 0\) और \(y_0 = f(x_0)\) है, तो \((f^{-1})'(y_0) = \dfrac{1}{f'(x_0)}\)।</li>
+      </ul>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 360 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <line x1="40" y1="220" x2="330" y2="220" stroke="#475569" stroke-width="1.5"/>
+          <line x1="60" y1="240" x2="60" y2="20" stroke="#475569" stroke-width="1.5"/>
+          <text x="334" y="224" font-family="sans-serif" font-size="12" fill="#475569">x</text>
+          <text x="55" y="16" font-family="sans-serif" font-size="12" fill="#475569">y</text>
+
+          <line x1="45" y1="235" x2="275" y2="5" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6,4"/>
+          <text x="278" y="18" font-family="sans-serif" font-size="12" font-weight="bold" fill="#64748B">y = x</text>
+
+          <path d="M 70 205 Q 145 190 215 45" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <text x="220" y="42" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">y = f(x)</text>
+
+          <path d="M 75 210 Q 90 135 235 65" fill="none" stroke="#0D9488" stroke-width="2.5"/>
+          <text x="242" y="72" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">y = f⁻¹(x)</text>
+
+          <circle cx="176" cy="116" r="4" fill="#2563EB"/>
+          <text x="184" y="128" font-family="sans-serif" font-size="12" fill="#2563EB">(a, b)</text>
+          <circle cx="164" cy="104" r="4" fill="#0D9488"/>
+          <text x="122" y="96" font-family="sans-serif" font-size="12" fill="#0D9488">(b, a)</text>
+          <line x1="164" y1="104" x2="176" y2="116" stroke="#D97706" stroke-width="1.5" stroke-dasharray="2,2"/>
+        </svg>
+        <div class="diagram-caption">y = f⁻¹(x) का आलेख, रेखा y = x के सापेक्ष y = f(x) का दर्पण प्रतिबिंब होता है।</div>
+      </div>
+    </article>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- ==================== SECTION 5: WORKED EXAMPLES ==================== -->
+  <section id="sec-worked-examples">
+    <h2>Worked Examples &nbsp;|&nbsp; हल किए गए उदाहरण</h2>
+
+    <!-- Example 1 -->
+    <div class="example-card lang-en" data-tutorial-kind="example" data-tutorial-id="example-1" data-tutorial-language="english">
+      <span class="lang-tag">English</span>
+      <h3>Example 1: Testing Injectivity and Surjectivity of a Cubic Function</h3>
+      <p><strong>Problem:</strong> Determine whether the function \(f: \mathbb{R} \to \mathbb{R}\) defined by \(f(x) = x^3 + 3x^2 + 6x - 5\) is one-one and onto.</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li><em>Injectivity:</em> Since \(f\) is a polynomial, it is continuous and differentiable on \(\mathbb{R}\). Differentiating with respect to \(x\):
+          \[f'(x) = 3x^2 + 6x + 6 = 3(x^2 + 2x + 1) + 3 = 3(x + 1)^2 + 3\]
+          Since \((x + 1)^2 \ge 0\) for all \(x \in \mathbb{R}\), we have \(f'(x) \ge 3 > 0\) for all \(x \in \mathbb{R}\). Thus \(f\) is strictly increasing on \(\mathbb{R}\), which implies \(f\) is <strong>one-one</strong>.
+        </li>
+        <li><em>Surjectivity:</em> \(f(x)\) is an odd-degree polynomial (degree \(3\)) defined on \(\mathbb{R}\). As \(x \to \infty\), \(f(x) \to \infty\), and as \(x \to -\infty\), \(f(x) \to -\infty\). By continuity, the range of \(f\) is \((-\infty, \infty) = \mathbb{R}\), which equals the codomain. Therefore, \(f\) is <strong>onto</strong>.</li>
+      </ol>
+      <p><strong>Conclusion:</strong> \(f\) is both one-one and onto (bijective).</p>
+    </div>
+
+    <div class="example-card lang-hi" data-tutorial-kind="example" data-tutorial-id="example-1" data-tutorial-language="hindi">
+      <span class="lang-tag">हिन्दी (Hindi)</span>
+      <h3>उदाहरण 1: त्रिघात फलन के एकैकी और आच्छादक होने का परीक्षण</h3>
+      <p><strong>प्रश्न:</strong> निर्धारित कीजिए कि \(f(x) = x^3 + 3x^2 + 6x - 5\) द्वारा परिभाषित फलन \(f: \mathbb{R} \to \mathbb{R}\) एकैकी और आच्छादक है या नहीं।</p>
+      <p><strong>हल:</strong></p>
+      <ol>
+        <li><em>एकैकी परीक्षण:</em> चूँकि \(f\) एक बहुपद है, यह \(\mathbb{R}\) पर संतत और अवकलनीय है। \(x\) के सापेक्ष अवकलन करने पर:
+          \[f'(x) = 3x^2 + 6x + 6 = 3(x^2 + 2x + 1) + 3 = 3(x + 1)^2 + 3\]
+          चूँकि सभी \(x \in \mathbb{R}\) के लिए \((x + 1)^2 \ge 0\) है, अतः सभी \(x \in \mathbb{R}\) के लिए \(f'(x) \ge 3 > 0\) है। इस प्रकार \(f\), \(\mathbb{R}\) पर निरंतर वर्धमान है, जिससे यह सिद्ध होता है कि \(f\) <strong>एकैकी</strong> है।
+        </li>
+        <li><em>आच्छादक परीक्षण:</em> \(f(x)\), \(\mathbb{R}\) पर परिभाषित एक विषम-घात (घात \(3\)) वाला बहुपद है। जैसे-जैसे \(x \to \infty\), \(f(x) \to \infty\), और जैसे-जैसे \(x \to -\infty\), \(f(x) \to -\infty\)। सांतत्य के कारण \(f\) का परिसर \((-\infty, \infty) = \mathbb{R}\) है, जो सह-प्रांत के बराबर है। अतः \(f\) <strong>आच्छादक</strong> है।</li>
+      </ol>
+      <p><strong>निष्कर्ष:</strong> \(f\) एकैकी और आच्छादक दोनों (एकैकी आच्छादक) है।</p>
+    </div>
+
+    <!-- Example 2 -->
+    <div class="example-card lang-en" data-tutorial-kind="example" data-tutorial-id="example-2" data-tutorial-language="english">
+      <span class="lang-tag">English</span>
+      <h3>Example 2: Classifying a Rational Function Using Range and Algebra</h3>
+      <p><strong>Problem:</strong> Let \(f: \mathbb{R} \to [0, 1]\) be defined by \(f(x) = \dfrac{x^2}{x^2 + 4}\). Check whether \(f\) is one-one and onto.</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li><em>Injectivity:</em> Notice that \(f(-1) = \dfrac{1}{5}\) and \(f(1) = \dfrac{1}{5}\), while \(-1 \neq 1\). Hence \(f\) is <strong>many-one</strong> (not one-one).</li>
+        <li><em>Surjectivity:</em> Rewrite \(f(x)\) as:
+          \[f(x) = \frac{x^2 + 4 - 4}{x^2 + 4} = 1 - \frac{4}{x^2 + 4}\]
+          Since \(x^2 \ge 0\), we have \(x^2 + 4 \ge 4\), so \(0 < \dfrac{4}{x^2 + 4} \le 1\). Therefore:
+          \[0 \le 1 - \frac{4}{x^2 + 4} < 1\]
+          Thus the range of \(f\) is \([0, 1)\). Since \(1\) belongs to the codomain \([0, 1]\) but has no pre-image (as \(f(x) = 1\) gives \(x^2 = x^2 + 4\), which is impossible), the range \([0, 1)\) is a proper subset of the codomain \([0, 1]\). Hence \(f\) is <strong>into</strong> (not onto).
+        </li>
+      </ol>
+    </div>
+
+    <div class="example-card lang-hi" data-tutorial-kind="example" data-tutorial-id="example-2" data-tutorial-language="hindi">
+      <span class="lang-tag">हिन्दी (Hindi)</span>
+      <h3>उदाहरण 2: परिसर और बीजगणित द्वारा परिमेय फलन का वर्गीकरण</h3>
+      <p><strong>प्रश्न:</strong> मान लीजिए \(f: \mathbb{R} \to [0, 1]\), \(f(x) = \dfrac{x^2}{x^2 + 4}\) द्वारा परिभाषित है। जाँचिए कि \(f\) एकैकी और आच्छादक है या नहीं।</p>
+      <p><strong>हल:</strong></p>
+      <ol>
+        <li><em>एकैकी परीक्षण:</em> ध्यान दें कि \(f(-1) = \dfrac{1}{5}\) और \(f(1) = \dfrac{1}{5}\), जबकि \(-1 \neq 1\)। अतः \(f\) <strong>बहु-एक</strong> है (एकैकी नहीं)।</li>
+        <li><em>आच्छादक परीक्षण:</em> \(f(x)\) को इस प्रकार लिखें:
+          \[f(x) = \frac{x^2 + 4 - 4}{x^2 + 4} = 1 - \frac{4}{x^2 + 4}\]
+          चूँकि \(x^2 \ge 0\), इसलिए \(x^2 + 4 \ge 4\), जिससे \(0 < \dfrac{4}{x^2 + 4} \le 1\) प्राप्त होता है। अतः:
+          \[0 \le 1 - \frac{4}{x^2 + 4} < 1\]
+          इस प्रकार \(f\) का परिसर \([0, 1)\) है। चूँकि \(1\) सह-प्रांत \([0, 1]\) में है परंतु इसका कोई पूर्व-प्रतिबिंब नहीं है (क्योंकि \(f(x) = 1\) से \(x^2 = x^2 + 4\) मिलता है, जो असंभव है), इसलिए परिसर \([0, 1)\) सह-प्रांत \([0, 1]\) का उचित उपसमुच्चय है। अतः \(f\) <strong>अंतःक्षेपी</strong> है (आच्छादक नहीं)।
+        </li>
+      </ol>
+    </div>
+
+    <!-- Example 3 -->
+    <div class="example-card lang-en" data-tutorial-kind="example" data-tutorial-id="example-3" data-tutorial-language="english">
+      <span class="lang-tag">English</span>
+      <h3>Example 3: Counting Onto and Into Functions Between Finite Sets</h3>
+      <p><strong>Problem:</strong> Let \(A = \{1, 2, 3, 4\}\) and \(B = \{p, q\}\). Find the number of (a) total functions, (b) one-one functions, (c) onto functions, and (d) into functions from \(A\) to \(B\).</p>
+      <p><strong>Solution:</strong> Here \(|A| = m = 4\) and \(|B| = n = 2\).</p>
+      <ul>
+        <li>(a) Total number of functions \(= n^m = 2^4 = 16\).</li>
+        <li>(b) Since \(m = 4 > n = 2\), no one-one function is possible. Number of one-one functions \(= 0\).</li>
+        <li>(c) Using the inclusion-exclusion formula for \(m = 4, n = 2\):
+          \[N_2 = 2^4 - \binom{2}{1}(2 - 1)^4 + \binom{2}{2}(2 - 2)^4 = 16 - 2(1) + 0 = 14\]
+          (Equivalently, out of the \(16\) total functions, only \(2\) constant functions—all elements mapping to \(p\), or all mapping to \(q\)—fail to be onto.)
+        </li>
+        <li>(d) Number of into functions \(= 16 - 14 = 2\).</li>
+      </ul>
+    </div>
+
+    <div class="example-card lang-hi" data-tutorial-kind="example" data-tutorial-id="example-3" data-tutorial-language="hindi">
+      <span class="lang-tag">हिन्दी (Hindi)</span>
+      <h3>उदाहरण 3: परिमित समुच्चयों के बीच आच्छादक और अंतःक्षेपी फलनों की गणना</h3>
+      <p><strong>प्रश्न:</strong> मान लीजिए \(A = \{1, 2, 3, 4\}\) और \(B = \{p, q\}\) है। \(A\) से \(B\) में (a) कुल फलनों, (b) एकैकी फलनों, (c) आच्छादक फलनों, और (d) अंतःक्षेपी फलनों की संख्या ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong> यहाँ \(|A| = m = 4\) और \(|B| = n = 2\) है।</p>
+      <ul>
+        <li>(a) कुल फलनों की संख्या \(= n^m = 2^4 = 16\)।</li>
+        <li>(b) चूँकि \(m = 4 > n = 2\), इसलिए कोई एकैकी फलन संभव नहीं है। एकैकी फलनों की संख्या \(= 0\)।</li>
+        <li>(c) \(m = 4, n = 2\) के लिए समावेशन-अपवर्जन सूत्र का उपयोग करने पर:
+          \[N_2 = 2^4 - \binom{2}{1}(2 - 1)^4 + \binom{2}{2}(2 - 2)^4 = 16 - 2(1) + 0 = 14\]
+          (वैकल्पिक रूप से, कुल \(16\) फलनों में से केवल \(2\) अचर फलन—सभी अवयव \(p\) पर या सभी \(q\) पर प्रतिचित्रित हों—आच्छादक नहीं होते।)
+        </li>
+        <li>(d) अंतःक्षेपी फलनों की संख्या \(= 16 - 14 = 2\)।</li>
+      </ul>
+    </div>
+
+    <!-- Example 4 -->
+    <div class="example-card lang-en" data-tutorial-kind="example" data-tutorial-id="example-4" data-tutorial-language="english">
+      <span class="lang-tag">English</span>
+      <h3>Example 4: Finding the Domain and Formula of a Composite Function</h3>
+      <p><strong>Problem:</strong> Given \(f(x) = \sqrt{x - 2}\) and \(g(x) = \dfrac{1}{x^2 - 9}\), find the domain and expression for \((g \circ f)(x)\).</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li>First identify the individual domains:
+          \[D_f = [2, \infty), \qquad D_g = \mathbb{R} \setminus \{-3, 3\}\]
+        </li>
+        <li>The domain of \(g \circ f\) is \(D_{g \circ f} = \{x \in D_f : f(x) \in D_g\}\). Thus we require \(x \ge 2\) and \(\sqrt{x - 2} \notin \{-3, 3\}\). Since \(\sqrt{x - 2} \ge 0\), it can never equal \(-3\); hence we only need \(\sqrt{x - 2} \neq 3\), which gives \(x - 2 \neq 9\), or \(x \neq 11\).</li>
+        <li>Therefore, \(D_{g \circ f} = [2, \infty) \setminus \{11\}\).</li>
+        <li>On this domain, the formula is:
+          \[(g \circ f)(x) = g(\sqrt{x - 2}) = \frac{1}{(\sqrt{x - 2})^2 - 9} = \frac{1}{x - 11}\]
+        </li>
+      </ol>
+      <div class="note-box">
+        <strong>Caution:</strong> If you simplify \(\dfrac{1}{x - 11}\) first and then find its domain, you would mistakenly get \(\mathbb{R} \setminus \{11\}\). Always compute \(D_{g \circ f}\) <em>before</em> algebraic simplification!
+      </div>
+    </div>
+
+    <div class="example-card lang-hi" data-tutorial-kind="example" data-tutorial-id="example-4" data-tutorial-language="hindi">
+      <span class="lang-tag">हिन्दी (Hindi)</span>
+      <h3>उदाहरण 4: संयुक्त फलन का प्रांत और सूत्र ज्ञात करना</h3>
+      <p><strong>प्रश्न:</strong> दिया है \(f(x) = \sqrt{x - 2}\) और \(g(x) = \dfrac{1}{x^2 - 9}\), तो \((g \circ f)(x)\) का प्रांत और व्यंजक ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <ol>
+        <li>पहले अलग-अलग प्रांत ज्ञात करें:
+          \[D_f = [2, \infty), \qquad D_g = \mathbb{R} \setminus \{-3, 3\}\]
+        </li>
+        <li>\(g \circ f\) का प्रांत \(D_{g \circ f} = \{x \in D_f : f(x) \in D_g\}\) है। अतः हमें \(x \ge 2\) और \(\sqrt{x - 2} \notin \{-3, 3\}\) की आवश्यकता है। चूँकि \(\sqrt{x - 2} \ge 0\) है, इसलिए यह कभी \(-3\) के बराबर नहीं हो सकता; अतः केवल \(\sqrt{x - 2} \neq 3\) आवश्यक है, जिससे \(x - 2 \neq 9\) या \(x \neq 11\) प्राप्त होता है।</li>
+        <li>अतः, \(D_{g \circ f} = [2, \infty) \setminus \{11\}\) है।</li>
+        <li>इस प्रांत पर सूत्र निम्नलिखित है:
+          \[(g \circ f)(x) = g(\sqrt{x - 2}) = \frac{1}{(\sqrt{x - 2})^2 - 9} = \frac{1}{x - 11}\]
+        </li>
+      </ol>
+      <div class="note-box">
+        <strong>सावधानी:</strong> यदि आप पहले \(\dfrac{1}{x - 11}\) को सरल करें और फिर उसका प्रांत निकालें, तो आपको त्रुटिवश \(\mathbb{R} \setminus \{11\}\) मिल जाएगा। बीजगणितीय सरलीकरण से <em>पहले</em> हमेशा \(D_{g \circ f}\) ज्ञात करें!
+      </div>
+    </div>
+
+    <!-- Example 5 -->
+    <div class="example-card lang-en" data-tutorial-kind="example" data-tutorial-id="example-5" data-tutorial-language="english">
+      <span class="lang-tag">English</span>
+      <h3>Example 5: Composition of Piecewise-Defined Functions</h3>
+      <p><strong>Problem:</strong> Let \(f(x) = \begin{cases} x + 1, & x \le 1 \\ 2x - 1, & x > 1 \end{cases}\) and \(g(x) = \begin{cases} x^2, & x < 0 \\ x + 2, & x \ge 0 \end{cases}\). Find \((f \circ g)(x)\) for all \(x \in \mathbb{R}\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>We need \(f(g(x))\), where \(f\) switches its rule at \(g(x) = 1\):</p>
+      <ul>
+        <li><strong>Case 1 (\(x < 0\)):</strong> Here \(g(x) = x^2\). We check when \(x^2 \le 1\) versus \(x^2 > 1\):
+          <ul>
+            <li>For \(-1 \le x < 0\), we have \(g(x) = x^2 \le 1\), so \(f(g(x)) = x^2 + 1\).</li>
+            <li>For \(x < -1\), we have \(g(x) = x^2 > 1\), so \(f(g(x)) = 2x^2 - 1\).</li>
+          </ul>
+        </li>
+        <li><strong>Case 2 (\(x \ge 0\)):</strong> Here \(g(x) = x + 2\). Since \(x \ge 0\), we always have \(g(x) = x + 2 \ge 2 > 1\). Thus \(f(g(x)) = 2(x + 2) - 1 = 2x + 3\).</li>
+      </ul>
+      <p>Combining all intervals:</p>
+      \[(f \circ g)(x) = \begin{cases} 2x^2 - 1, & x < -1 \\ x^2 + 1, & -1 \le x < 0 \\ 2x + 3, & x \ge 0 \end{cases}\]
+    </div>
+
+    <div class="example-card lang-hi" data-tutorial-kind="example" data-tutorial-id="example-5" data-tutorial-language="hindi">
+      <span class="lang-tag">हिन्दी (Hindi)</span>
+      <h3>उदाहरण 5: खंडशः परिभाषित फलनों का संयोजन</h3>
+      <p><strong>प्रश्न:</strong> मान लीजिए \(f(x) = \begin{cases} x + 1, & x \le 1 \\ 2x - 1, & x > 1 \end{cases}\) और \(g(x) = \begin{cases} x^2, & x < 0 \\ x + 2, & x \ge 0 \end{cases}\) है। सभी \(x \in \mathbb{R}\) के लिए \((f \circ g)(x)\) ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>हमें \(f(g(x))\) ज्ञात करना है, जहाँ \(f\) अपना नियम \(g(x) = 1\) पर बदलता है:</p>
+      <ul>
+        <li><strong>स्थिति 1 (\(x < 0\)):</strong> यहाँ \(g(x) = x^2\) है। हम जाँचते हैं कि कब \(x^2 \le 1\) है और कब \(x^2 > 1\) है:
+          <ul>
+            <li>\(-1 \le x < 0\) के लिए, \(g(x) = x^2 \le 1\) है, अतः \(f(g(x)) = x^2 + 1\)।</li>
+            <li>\(x < -1\) के लिए, \(g(x) = x^2 > 1\) है, अतः \(f(g(x)) = 2x^2 - 1\)।</li>
+          </ul>
+        </li>
+        <li><strong>स्थिति 2 (\(x \ge 0\)):</strong> यहाँ \(g(x) = x + 2\) है। चूँकि \(x \ge 0\), अतः सदैव \(g(x) = x + 2 \ge 2 > 1\) है। इसलिए \(f(g(x)) = 2(x + 2) - 1 = 2x + 3\)।</li>
+      </ul>
+      <p>सभी अंतरालों को संयोजित करने पर:</p>
+      \[(f \circ g)(x) = \begin{cases} 2x^2 - 1, & x < -1 \\ x^2 + 1, & -1 \le x < 0 \\ 2x + 3, & x \ge 0 \end{cases}\]
+    </div>
+
+    <!-- Example 6 -->
+    <div class="example-card lang-en" data-tutorial-kind="example" data-tutorial-id="example-6" data-tutorial-language="english">
+      <span class="lang-tag">English</span>
+      <h3>Example 6: Finding the Inverse of a Quadratic Function on a Restricted Domain</h3>
+      <p><strong>Problem:</strong> Let \(f: (-\infty, 3] \to [2, \infty)\) be defined by \(f(x) = x^2 - 6x + 11\). Show that \(f\) is invertible and find \(f^{-1}(x)\).</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li>Complete the square: \(f(x) = (x - 3)^2 + 2\).</li>
+        <li>On the domain \((-\infty, 3]\), \(x - 3 \le 0\), and \(f'(x) = 2(x - 3) \le 0\) (with \(f'(x) = 0\) only at \(x = 3\)). Thus \(f\) is strictly decreasing on \((-\infty, 3]\), so it is <strong>one-one</strong>.</li>
+        <li>As \(x\) varies over \((-\infty, 3]\), \((x - 3)^2\) varies over \([0, \infty)\), so \(f(x)\) takes all values in \([2, \infty)\). Thus range equals codomain, and \(f\) is <strong>onto</strong>. Hence \(f\) is bijective and invertible.</li>
+        <li>Set \(y = (x - 3)^2 + 2\), where \(y \ge 2\):
+          \[(x - 3)^2 = y - 2 \implies x - 3 = \pm\sqrt{y - 2}\]
+          Since \(x \in (-\infty, 3]\), we must have \(x - 3 \le 0\), so we choose the negative sign:
+          \[x = 3 - \sqrt{y - 2}\]
+        </li>
+        <li>Interchanging \(x\) and \(y\), we obtain:
+          \[f^{-1}(x) = 3 - \sqrt{x - 2}, \quad x \in [2, \infty)\]
+        </li>
+      </ol>
+    </div>
+
+    <div class="example-card lang-hi" data-tutorial-kind="example" data-tutorial-id="example-6" data-tutorial-language="hindi">
+      <span class="lang-tag">हिन्दी (Hindi)</span>
+      <h3>उदाहरण 6: प्रतिबंधित प्रांत पर द्विघात फलन का व्युत्क्रम ज्ञात करना</h3>
+      <p><strong>प्रश्न:</strong> मान लीजिए \(f: (-\infty, 3] \to [2, \infty)\), \(f(x) = x^2 - 6x + 11\) द्वारा परिभाषित है। दर्शाइए कि \(f\) व्युत्क्रमणीय है और \(f^{-1}(x)\) ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <ol>
+        <li>पूर्ण वर्ग बनाने पर: \(f(x) = (x - 3)^2 + 2\)।</li>
+        <li>प्रांत \((-\infty, 3]\) पर, \(x - 3 \le 0\) है, और \(f'(x) = 2(x - 3) \le 0\) है (जहाँ केवल \(x = 3\) पर \(f'(x) = 0\) है)। अतः \(f\), \((-\infty, 3]\) पर निरंतर ह्रासमान है, इसलिए यह <strong>एकैकी</strong> है।</li>
+        <li>जैसे-जैसे \(x\), \((-\infty, 3]\) में विचरण करता है, \((x - 3)^2\) का मान \([0, \infty)\) में विचरण करता है, अतः \(f(x)\), \([2, \infty)\) के सभी मान ग्रहण करता है। इस प्रकार परिसर सह-प्रांत के बराबर है, और \(f\) <strong>आच्छादक</strong> है। अतः \(f\) एकैकी आच्छादक और व्युत्क्रमणीय है।</li>
+        <li>\(y = (x - 3)^2 + 2\) रखने पर (जहाँ \(y \ge 2\)):
+          \[(x - 3)^2 = y - 2 \implies x - 3 = \pm\sqrt{y - 2}\]
+          चूँकि \(x \in (-\infty, 3]\), इसलिए \(x - 3 \le 0\) होना चाहिए, अतः हम ऋणात्मक चिह्न चुनते हैं:
+          \[x = 3 - \sqrt{y - 2}\]
+        </li>
+        <li>\(x\) और \(y\) को परस्पर बदलने पर प्राप्त होता है:
+          \[f^{-1}(x) = 3 - \sqrt{x - 2}, \quad x \in [2, \infty)\]
+        </li>
+      </ol>
+    </div>
+
+    <!-- Example 7 -->
+    <div class="example-card lang-en" data-tutorial-kind="example" data-tutorial-id="example-7" data-tutorial-language="english">
+      <span class="lang-tag">English</span>
+      <h3>Example 7: Solving \(f(x) = f^{-1}(x)\) for a Strictly Increasing Function</h3>
+      <p><strong>Problem:</strong> Let \(f: [0, \infty) \to [0, \infty)\) be defined by \(f(x) = \dfrac{x^2}{2}\). Find all real solutions of \(f(x) = f^{-1}(x)\).</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li>On \([0, \infty)\), \(f'(x) = x \ge 0\) (with \(f'(x) = 0\) only at \(x = 0\)), so \(f\) is strictly increasing and its range is \([0, \infty)\). Thus \(f\) is bijective and invertible.</li>
+        <li>Because \(f\) is strictly increasing, every solution of \(f(x) = f^{-1}(x)\) must lie on the line \(y = x\). Therefore, solving \(f(x) = f^{-1}(x)\) is equivalent to solving \(f(x) = x\):
+          \[\frac{x^2}{2} = x \implies x^2 - 2x = 0 \implies x(x - 2) = 0\]
+        </li>
+        <li>This gives \(x = 0\) and \(x = 2\), both of which lie in the domain \([0, \infty)\). (Check: \(f^{-1}(x) = \sqrt{2x}\), and indeed \(\frac{0^2}{2} = \sqrt{0} = 0\) and \(\frac{2^2}{2} = \sqrt{4} = 2\).)</li>
+      </ol>
+      <p><strong>Conclusion:</strong> The real solutions are \(x = 0\) and \(x = 2\).</p>
+    </div>
+
+    <div class="example-card lang-hi" data-tutorial-kind="example" data-tutorial-id="example-7" data-tutorial-language="hindi">
+      <span class="lang-tag">हिन्दी (Hindi)</span>
+      <h3>उदाहरण 7: निरंतर वर्धमान फलन के लिए \(f(x) = f^{-1}(x)\) को हल करना</h3>
+      <p><strong>प्रश्न:</strong> मान लीजिए \(f: [0, \infty) \to [0, \infty)\), \(f(x) = \dfrac{x^2}{2}\) द्वारा परिभाषित है। \(f(x) = f^{-1}(x)\) के सभी वास्तविक हल ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <ol>
+        <li>\([0, \infty)\) पर \(f'(x) = x \ge 0\) है (जहाँ केवल \(x = 0\) पर \(f'(x) = 0\) है), अतः \(f\) निरंतर वर्धमान है और इसका परिसर \([0, \infty)\) है। इसलिए \(f\) एकैकी आच्छादक और व्युत्क्रमणीय है।</li>
+        <li>चूँकि \(f\) निरंतर वर्धमान है, इसलिए \(f(x) = f^{-1}(x)\) का प्रत्येक हल रेखा \(y = x\) पर स्थित होना चाहिए। अतः \(f(x) = f^{-1}(x)\) को हल करना \(f(x) = x\) को हल करने के समतुल्य है:
+          \[\frac{x^2}{2} = x \implies x^2 - 2x = 0 \implies x(x - 2) = 0\]
+        </li>
+        <li>इससे \(x = 0\) और \(x = 2\) प्राप्त होते हैं, जो दोनों प्रांत \([0, \infty)\) में स्थित हैं। (जाँच: \(f^{-1}(x) = \sqrt{2x}\), और वास्तव में \(\frac{0^2}{2} = \sqrt{0} = 0\) तथा \(\frac{2^2}{2} = \sqrt{4} = 2\)।)</li>
+      </ol>
+      <p><strong>निष्कर्ष:</strong> वास्तविक हल \(x = 0\) और \(x = 2\) हैं।</p>
+    </div>
+
+    <!-- Example 8 -->
+    <div class="example-card lang-en" data-tutorial-kind="example" data-tutorial-id="example-8" data-tutorial-language="english">
+      <span class="lang-tag">English</span>
+      <h3>Example 8: Applying the Reversal Law for Inverse of a Composition</h3>
+      <p><strong>Problem:</strong> Let \(f: \mathbb{R} \to \mathbb{R}\) and \(g: \mathbb{R} \to \mathbb{R}\) be bijections defined by \(f(x) = 2x + 1\) and \(g(x) = x^3 - 2\). Find \((g \circ f)^{-1}(x)\) in two ways: first by using the reversal law \(f^{-1} \circ g^{-1}\), and second by inverting \(g \circ f\) directly.</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li><em>Method 1 (Reversal Law):</em>
+          <ul>
+            <li>For \(y = 2x + 1\), solving for \(x\) gives \(x = \dfrac{y - 1}{2}\), so \(f^{-1}(x) = \dfrac{x - 1}{2}\).</li>
+            <li>For \(y = x^3 - 2\), solving for \(x\) gives \(x = (y + 2)^{1/3}\), so \(g^{-1}(x) = (x + 2)^{1/3}\).</li>
+            <li>By the reversal law, \((g \circ f)^{-1}(x) = f^{-1}(g^{-1}(x)) = \dfrac{(x + 2)^{1/3} - 1}{2}\).</li>
+          </ul>
+        </li>
+        <li><em>Method 2 (Direct Inversion):</em>
+          \[(g \circ f)(x) = g(2x + 1) = (2x + 1)^3 - 2\]
+          Set \(y = (2x + 1)^3 - 2 \implies (2x + 1)^3 = y + 2 \implies 2x + 1 = (y + 2)^{1/3} \implies x = \dfrac{(y + 2)^{1/3} - 1}{2}\).
+          Interchanging \(x\) and \(y\) gives \((g \circ f)^{-1}(x) = \dfrac{(x + 2)^{1/3} - 1}{2}\), confirming both methods agree.
+        </li>
+      </ol>
+    </div>
+
+    <div class="example-card lang-hi" data-tutorial-kind="example" data-tutorial-id="example-8" data-tutorial-language="hindi">
+      <span class="lang-tag">हिन्दी (Hindi)</span>
+      <h3>उदाहरण 8: संयोजन के व्युत्क्रम के लिए उत्क्रमण नियम का अनुप्रयोग</h3>
+      <p><strong>प्रश्न:</strong> मान लीजिए \(f: \mathbb{R} \to \mathbb{R}\) और \(g: \mathbb{R} \to \mathbb{R}\) दो एकैकी आच्छादक फलन हैं जो \(f(x) = 2x + 1\) और \(g(x) = x^3 - 2\) द्वारा परिभाषित हैं। \((g \circ f)^{-1}(x)\) को दो विधियों से ज्ञात कीजिए: पहले उत्क्रमण नियम \(f^{-1} \circ g^{-1}\) का उपयोग करके, और दूसरे सीधे \(g \circ f\) का व्युत्क्रम निकालकर।</p>
+      <p><strong>हल:</strong></p>
+      <ol>
+        <li><em>विधि 1 (उत्क्रमण नियम):</em>
+          <ul>
+            <li>\(y = 2x + 1\) से \(x\) के लिए हल करने पर \(x = \dfrac{y - 1}{2}\) प्राप्त होता है, अतः \(f^{-1}(x) = \dfrac{x - 1}{2}\)।</li>
+            <li>\(y = x^3 - 2\) से \(x\) के लिए हल करने पर \(x = (y + 2)^{1/3}\) प्राप्त होता है, अतः \(g^{-1}(x) = (x + 2)^{1/3}\)।</li>
+            <li>उत्क्रमण नियम द्वारा, \((g \circ f)^{-1}(x) = f^{-1}(g^{-1}(x)) = \dfrac{(x + 2)^{1/3} - 1}{2}\)।</li>
+          </ul>
+        </li>
+        <li><em>विधि 2 (प्रत्यक्ष व्युत्क्रमण):</em>
+          \[(g \circ f)(x) = g(2x + 1) = (2x + 1)^3 - 2\]
+          \(y = (2x + 1)^3 - 2\) रखने पर \((2x + 1)^3 = y + 2 \implies 2x + 1 = (y + 2)^{1/3} \implies x = \dfrac{(y + 2)^{1/3} - 1}{2}\)।
+          \(x\) और \(y\) को परस्पर बदलने पर \((g \circ f)^{-1}(x) = \dfrac{(x + 2)^{1/3} - 1}{2}\) प्राप्त होता है, जो दोनों विधियों की समानता की पुष्टि करता है।
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- ==================== SECTION 6: PRACTICE QUESTIONS ==================== -->
+  <section id="sec-practice-questions">
+    <h2>Practice Questions &nbsp;|&nbsp; अभ्यास प्रश्न</h2>
+    <p><em>Instructions:</em> Questions 1–16 are original JEE Main-level practice problems covering single-correct multiple-choice questions (MCQs) and numerical-answer questions. For numerical-answer questions, give the exact integer or decimal value as specified.</p>
+    <p><em>निर्देश:</em> प्रश्न 1–16 JEE Main स्तर के मौलिक अभ्यास प्रश्न हैं जिनमें एकल-सही बहुविकल्पीय प्रश्न (MCQ) और संख्यात्मक-उत्तर प्रश्न शामिल हैं। संख्यात्मक-उत्तर प्रश्नों के लिए निर्देशानुसार सटीक पूर्णांक या दशमलव मान लिखें।</p>
+
+    <!-- Question 1 -->
+    <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="question-1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag">English</span><span class="meta-badge">Easy &bull; Single-Correct MCQ</span>
+      <p><strong>Q1.</strong> Let \(f: \mathbb{R} \to \mathbb{R}\) be defined by \(f(x) = x^3 - 3x\). Which of the following correctly describes \(f\)?</p>
+      <ul class="options-list">
+        <li>(A) One-one and onto</li>
+        <li>(B) One-one and into</li>
+        <li>(C) Many-one and onto</li>
+        <li>(D) Many-one and into</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) Many-one and onto</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Notice that \(f(0) = 0\) and \(f(\sqrt{3}) = (\sqrt{3})^3 - 3\sqrt{3} = 0\). Since two distinct inputs \(0\) and \(\sqrt{3}\) give the same output \(0\), \(f\) is <strong>many-one</strong>. Further, \(f(x)\) is an odd-degree polynomial (degree \(3\)) defined from \(\mathbb{R} \to \mathbb{R}\), so \(\lim_{x \to \infty} f(x) = \infty\) and \(\lim_{x \to -\infty} f(x) = -\infty\). By continuity, its range is \(\mathbb{R}\), which equals the codomain. Hence \(f\) is <strong>onto</strong>.
+      </div>
+    </div>
+
+    <div class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="question-1" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-tag">हिन्दी (Hindi)</span><span class="meta-badge">सरल &bull; एकल-सही MCQ</span>
+      <p><strong>प्र1.</strong> मान लीजिए \(f: \mathbb{R} \to \mathbb{R}\), \(f(x) = x^3 - 3x\) द्वारा परिभाषित है। निम्नलिखित में से कौन-सा विकल्प \(f\) का सही वर्णन करता है?</p>
+      <ul class="options-list">
+        <li>(A) एकैकी और आच्छादक</li>
+        <li>(B) एकैकी और अंतःक्षेपी</li>
+        <li>(C) बहु-एक और आच्छादक</li>
+        <li>(D) बहु-एक और अंतःक्षेपी</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (C) बहु-एक और आच्छादक</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> ध्यान दें कि \(f(0) = 0\) और \(f(\sqrt{3}) = (\sqrt{3})^3 - 3\sqrt{3} = 0\)। चूँकि दो भिन्न निवेश \(0\) और \(\sqrt{3}\) समान निर्गत \(0\) देते हैं, इसलिए \(f\) <strong>बहु-एक</strong> है। इसके अतिरिक्त, \(f(x)\), \(\mathbb{R} \to \mathbb{R}\) पर परिभाषित एक विषम-घात (घात \(3\)) का बहुपद है, अतः \(\lim_{x \to \infty} f(x) = \infty\) और \(\lim_{x \to -\infty} f(x) = -\infty\)। सांतत्य के कारण इसका परिसर \(\mathbb{R}\) है, जो सह-प्रांत के बराबर है। अतः \(f\) <strong>आच्छादक</strong> है।
+      </div>
+    </div>
+
+    <!-- Question 2 -->
+    <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="question-2" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag">English</span><span class="meta-badge">Easy &bull; Numerical Answer</span>
+      <p><strong>Q2.</strong> If \(A = \{1, 2, 3\}\) and \(B = \{a, b, c, d, e\}\), find the total number of one-one functions from \(A\) to \(B\). (Give an exact integer.)</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 60</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Here \(|A| = m = 3\) and \(|B| = n = 5\). Since \(m \le n\), the number of one-one functions from \(A\) to \(B\) is:
+        \[{}^5P_3 = \frac{5!}{(5 - 3)!} = 5 \times 4 \times 3 = 60\]
+      </div>
+    </div>
+
+    <div class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="question-2" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-tag">हिन्दी (Hindi)</span><span class="meta-badge">सरल &bull; संख्यात्मक उत्तर</span>
+      <p><strong>प्र2.</strong> यदि \(A = \{1, 2, 3\}\) और \(B = \{a, b, c, d, e\}\) है, तो \(A\) से \(B\) में कुल एकैकी फलनों की संख्या ज्ञात कीजिए। (सटीक पूर्णांक लिखें।)</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: 60</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> यहाँ \(|A| = m = 3\) और \(|B| = n = 5\) है। चूँकि \(m \le n\), अतः \(A\) से \(B\) में एकैकी फलनों की संख्या है:
+        \[{}^5P_3 = \frac{5!}{(5 - 3)!} = 5 \times 4 \times 3 = 60\]
+      </div>
+    </div>
+
+    <!-- Question 3 -->
+    <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="question-3" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag">English</span><span class="meta-badge">Medium &bull; Single-Correct MCQ</span>
+      <p><strong>Q3.</strong> The set of all real values of \(a\) for which the function \(f: \mathbb{R} \to \mathbb{R}\) defined by \(f(x) = x^3 + ax^2 + 3x + 10\) is one-one is:</p>
+      <ul class="options-list">
+        <li>(A) \((-3, 3)\)</li>
+        <li>(B) \([-3, 3]\)</li>
+        <li>(C) \((-\infty, -3] \cup [3, \infty)\)</li>
+        <li>(D) \([-\sqrt{3}, \sqrt{3}]\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \([-3, 3]\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since \(f\) is a cubic polynomial on \(\mathbb{R}\) with positive leading coefficient, it is one-one if and only if it is monotonically non-decreasing on \(\mathbb{R}\) (with \(f'(x) = 0\) at most at isolated points), i.e., \(f'(x) \ge 0\) for all \(x \in \mathbb{R}\). Differentiating:
+        \[f'(x) = 3x^2 + 2ax + 3 \ge 0, \quad \forall x \in \mathbb{R}\]
+        For a quadratic with positive leading coefficient \(3 > 0\) to be \(\ge 0\) for all \(x \in \mathbb{R}\), its discriminant must satisfy \(\Delta \le 0\):
+        \[(2a)^2 - 4(3)(3) \le 0 \implies 4a^2 - 36 \le 0 \implies a^2 \le 9 \implies a \in [-3, 3]\]
+        Note that when \(a = \pm 3\), \(f'(x) = 3(x \pm 1)^2\) vanishes only at a single isolated point \(x = \mp 1\), so \(f\) remains strictly increasing and one-one.
+      </div>
+    </div>
+
+    <div class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="question-3" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-tag">हिन्दी (Hindi)</span><span class="meta-badge">मध्यम &bull; एकल-सही MCQ</span>
+      <p><strong>प्र3.</strong> \(a\) के उन सभी वास्तविक मानों का समुच्चय, जिनके लिए \(f(x) = x^3 + ax^2 + 3x + 10\) द्वारा परिभाषित फलन \(f: \mathbb{R} \to \mathbb{R}\) एकैकी है, है:</p>
+      <ul class="options-list">
+        <li>(A) \((-3, 3)\)</li>
+        <li>(B) \([-3, 3]\)</li>
+        <li>(C) \((-\infty, -3] \cup [3, \infty)\)</li>
+        <li>(D) \([-\sqrt{3}, \sqrt{3}]\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \([-3, 3]\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> चूँकि \(f\), \(\mathbb{R}\) पर धनात्मक अग्र गुणांक वाला त्रिघात बहुपद है, यह एकैकी होगा यदि और केवल यदि यह \(\mathbb{R}\) पर एकदिष्टतः वर्धमान हो (जहाँ \(f'(x) = 0\) अधिकतम विलग बिंदुओं पर हो), अर्थात सभी \(x \in \mathbb{R}\) के लिए \(f'(x) \ge 0\) हो। अवकलन करने पर:
+        \[f'(x) = 3x^2 + 2ax + 3 \ge 0, \quad \forall x \in \mathbb{R}\]
+        धनात्मक अग्र गुणांक \(3 > 0\) वाले द्विघात व्यंजक के सभी \(x \in \mathbb{R}\) के लिए \(\ge 0\) होने हेतु इसका विविक्तकर \(\Delta \le 0\) होना चाहिए:
+        \[(2a)^2 - 4(3)(3) \le 0 \implies 4a^2 - 36 \le 0 \implies a^2 \le 9 \implies a \in [-3, 3]\]
+        ध्यान दें कि जब \(a = \pm 3\) होता है, तब \(f'(x) = 3(x \pm 1)^2\) केवल एक विलग बिंदु \(x = \mp 1\) पर शून्य होता है, अतः \(f\) निरंतर वर्धमान और एकैकी बना रहता है।
+      </div>
+    </div>
+
+    <!-- Question 4 -->
+    <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="question-4" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag">English</span><span class="meta-badge">Medium &bull; Numerical Answer</span>
+      <p><strong>Q4.</strong> Find the number of onto functions from a set \(A\) containing \(4\) elements to a set \(B\) containing \(3\) elements. (Give an exact integer.)</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 36</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Using the inclusion-exclusion formula for \(m = 4\) and \(n = 3\):
+        \[N_2 = \sum_{r=0}^{3} (-1)^r \binom{3}{r} (3 - r)^4 = 3^4 - \binom{3}{1} 2^4 + \binom{3}{2} 1^4 - \binom{3}{3} 0^4\]
+        \[N_2 = 81 - 3(16) + 3(1) - 0 = 81 - 48 + 3 = 36\]
+      </div>
+    </div>
+
+    <div class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="question-4" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-tag">हिन्दी (Hindi)</span><span class="meta-badge">मध्यम &bull; संख्यात्मक उत्तर</span>
+      <p><strong>प्र4.</strong> \(4\) अवयवों वाले समुच्चय \(A\) से \(3\) अवयवों वाले समुच्चय \(B\) में आच्छादक फलनों की संख्या ज्ञात कीजिए। (सटीक पूर्णांक लिखें।)</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: 36</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(m = 4\) और \(n = 3\) के लिए समावेशन-अपवर्जन सूत्र का उपयोग करने पर:
+        \[N_2 = \sum_{r=0}^{3} (-1)^r \binom{3}{r} (3 - r)^4 = 3^4 - \binom{3}{1} 2^4 + \binom{3}{2} 1^4 - \binom{3}{3} 0^4\]
+        \[N_2 = 81 - 3(16) + 3(1) - 0 = 81 - 48 + 3 = 36\]
+      </div>
+    </div>
+
+    <!-- Question 5 -->
+    <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="question-5" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag">English</span><span class="meta-badge">Medium &bull; Single-Correct MCQ</span>
+      <p><strong>Q5.</strong> Let \(f: \mathbb{R} \to B\) be defined by \(f(x) = \dfrac{x^2 + 2x + 3}{x^2 + 2x + 2}\). For \(f\) to be an onto function, the codomain \(B\) must be:</p>
+      <ul class="options-list">
+        <li>(A) \((1, 2]\)</li>
+        <li>(B) \([1, 2]\)</li>
+        <li>(C) \((1, \infty)\)</li>
+        <li>(D) \([2, \infty)\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \((1, 2]\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> For \(f\) to be onto, the codomain \(B\) must equal the range of \(f\). Rewrite \(f(x)\) by completing the square in the denominator:
+        \[f(x) = 1 + \frac{1}{x^2 + 2x + 2} = 1 + \frac{1}{(x + 1)^2 + 1}\]
+        Since \((x + 1)^2 \ge 0\) for all \(x \in \mathbb{R}\), we have \((x + 1)^2 + 1 \in [1, \infty)\). Taking reciprocals:
+        \[0 < \frac{1}{(x + 1)^2 + 1} \le 1 \implies 1 < 1 + \frac{1}{(x + 1)^2 + 1} \le 2\]
+        Thus the range of \(f\) is \((1, 2]\), so \(B = (1, 2]\).
+      </div>
+    </div>
+
+    <div class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="question-5" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-tag">हिन्दी (Hindi)</span><span class="meta-badge">मध्यम &bull; एकल-सही MCQ</span>
+      <p><strong>प्र5.</strong> मान लीजिए \(f: \mathbb{R} \to B\), \(f(x) = \dfrac{x^2 + 2x + 3}{x^2 + 2x + 2}\) द्वारा परिभाषित है। \(f\) के आच्छादक फलन होने के लिए सह-प्रांत \(B\) होना चाहिए:</p>
+      <ul class="options-list">
+        <li>(A) \((1, 2]\)</li>
+        <li>(B) \([1, 2]\)</li>
+        <li>(C) \((1, \infty)\)</li>
+        <li>(D) \([2, \infty)\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A) \((1, 2]\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(f\) के आच्छादक होने के लिए सह-प्रांत \(B\), फलन \(f\) के परिसर के बराबर होना चाहिए। हर में पूर्ण वर्ग बनाकर \(f(x)\) को पुनः लिखने पर:
+        \[f(x) = 1 + \frac{1}{x^2 + 2x + 2} = 1 + \frac{1}{(x + 1)^2 + 1}\]
+        चूँकि सभी \(x \in \mathbb{R}\) के लिए \((x + 1)^2 \ge 0\) है, इसलिए \((x + 1)^2 + 1 \in [1, \infty)\)। व्युत्क्रम लेने पर:
+        \[0 < \frac{1}{(x + 1)^2 + 1} \le 1 \implies 1 < 1 + \frac{1}{(x + 1)^2 + 1} \le 2\]
+        अतः \(f\) का परिसर \((1, 2]\) है, इसलिए \(B = (1, 2]\)।
+      </div>
+    </div>
+
+    <!-- Question 6 -->
+    <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="question-6" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag">English</span><span class="meta-badge">Hard &bull; Single-Correct MCQ</span>
+      <p><strong>Q6.</strong> Let \(f: \mathbb{Z} \to \mathbb{Z}\) be defined by \(f(n) = \begin{cases} \dfrac{n}{2}, & n = 2k \ (k \in \mathbb{Z}) \\ -\dfrac{n + 1}{2}, & n = 2k + 1 \ (k \in \mathbb{Z}) \end{cases}\). Then \(f\) is:</p>
+      <ul class="options-list">
+        <li>(A) One-one and onto</li>
+        <li>(B) One-one and into</li>
+        <li>(C) Many-one and onto</li>
+        <li>(D) Many-one and into</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) Many-one and onto</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let us test specific integers:
+        <ul>
+          <li>For \(n = 2\) (even): \(f(2) = \dfrac{2}{2} = 1\).</li>
+          <li>For \(n = -3\) (odd): \(f(-3) = -\dfrac{-3 + 1}{2} = 1\).</li>
+        </ul>
+        Since \(f(2) = f(-3) = 1\) while \(2 \neq -3\), the function \(f\) is <strong>many-one</strong>.
+        <br>For surjectivity, let \(m \in \mathbb{Z}\) be any target integer. Taking \(n = 2m\) (which is an even integer), we get \(f(2m) = \dfrac{2m}{2} = m\). Thus every integer \(m \in \mathbb{Z}\) has a pre-image in \(\mathbb{Z}\), so \(f\) is <strong>onto</strong>.
+      </div>
+    </div>
+
+    <div class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="question-6" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-tag">हिन्दी (Hindi)</span><span class="meta-badge">कठिन &bull; एकल-सही MCQ</span>
+      <p><strong>प्र6.</strong> मान लीजिए \(f: \mathbb{Z} \to \mathbb{Z}\), \(f(n) = \begin{cases} \dfrac{n}{2}, & n = 2k \ (k \in \mathbb{Z}) \\ -\dfrac{n + 1}{2}, & n = 2k + 1 \ (k \in \mathbb{Z}) \end{cases}\) द्वारा परिभाषित है। तब \(f\) है:</p>
+      <ul class="options-list">
+        <li>(A) एकैकी और आच्छादक</li>
+        <li>(B) एकैकी और अंतःक्षेपी</li>
+        <li>(C) बहु-एक और आच्छादक</li>
+        <li>(D) बहु-एक और अंतःक्षेपी</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (C) बहु-एक और आच्छादक</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> विशिष्ट पूर्णांकों पर परीक्षण करने पर:
+        <ul>
+          <li>\(n = 2\) (सम) के लिए: \(f(2) = \dfrac{2}{2} = 1\)।</li>
+          <li>\(n = -3\) (विषम) के लिए: \(f(-3) = -\dfrac{-3 + 1}{2} = 1\)।</li>
+        </ul>
+        चूँकि \(f(2) = f(-3) = 1\) जबकि \(2 \neq -3\), इसलिए फलन \(f\) <strong>बहु-एक</strong> है।
+        <br>आच्छादकता के लिए, मान लीजिए \(m \in \mathbb{Z}\) कोई भी लक्ष्य पूर्णांक है। \(n = 2m\) (जो एक सम पूर्णांक है) लेने पर \(f(2m) = \dfrac{2m}{2} = m\) प्राप्त होता है। इस प्रकार प्रत्येक पूर्णांक \(m \in \mathbb{Z}\) का \(\mathbb{Z}\) में एक पूर्व-प्रतिबिंब विद्यमान है, अतः \(f\) <strong>आच्छादक</strong> है।
+      </div>
+    </div>
+
+    <!-- Question 7 -->
+    <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="question-7" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-tag">English</span><span class="meta-badge">Easy &bull; Single-Correct MCQ</span>
+      <p><strong>Q7.</strong> If \(f(x) = x^2 - 1\) and \(g(x) = 3x + 2\) for all \(x \in \mathbb{R}\), then the value of \((f \circ g)(2) - (g \circ f)(2)\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(52\)</li>
+        <li>(B) \(54\)</li>
+        <li>(C) \(63\)</li>
+        <li>(D) \(74\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(52\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Compute each composition at \(x = 2\):
+        <ul>
+          <li>\(g(2) = 3(2) + 2 = 8 \implies (f \circ g)(2) = f(8) = 8^2 - 1 = 63\).</li>
+          <li>\(f(2) = 2^2 - 1 = 3 \implies (g \circ f)(2) = g(3) = 3(3) + 2 = 11\).</li>
+        </ul>
+        Therefore, \((f \circ g)(2) - (g \circ f)(2) = 63 - 11 = 52\).
+      </div>
+    </div>
+
+    <div class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="question-7" data-tutorial-language="hindi" data-syllabus-items="2">
+      <span class="lang-tag">हिन्दी (Hindi)</span><span class="meta-badge">सरल &bull; एकल-सही MCQ</span>
+      <p><strong>प्र7.</strong> यदि सभी \(x \in \mathbb{R}\) के लिए \(f(x) = x^2 - 1\) और \(g(x) = 3x + 2\) है, तो \((f \circ g)(2) - (g \circ f)(2)\) का मान है:</p>
+      <ul class="options-list">
+        <li>(A) \(52\)</li>
+        <li>(B) \(54\)</li>
+        <li>(C) \(63\)</li>
+        <li>(D) \(74\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A) \(52\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(x = 2\) पर प्रत्येक संयोजन की गणना करने पर:
+        <ul>
+          <li>\(g(2) = 3(2) + 2 = 8 \implies (f \circ g)(2) = f(8) = 8^2 - 1 = 63\)।</li>
+          <li>\(f(2) = 2^2 - 1 = 3 \implies (g \circ f)(2) = g(3) = 3(3) + 2 = 11\)।</li>
+        </ul>
+        अतः, \((f \circ g)(2) - (g \circ f)(2) = 63 - 11 = 52\)।
+      </div>
+    </div>
+
+    <!-- Question 8 -->
+    <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="question-8" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-tag">English</span><span class="meta-badge">Easy &bull; Single-Correct MCQ</span>
+      <p><strong>Q8.</strong> Let \(f: \mathbb{R} \setminus \{-1\} \to \mathbb{R} \setminus \{2\}\) be defined by \(f(x) = \dfrac{2x - 3}{x + 1}\). Then \(f^{-1}(x)\) is given by:</p>
+      <ul class="options-list">
+        <li>(A) \(\dfrac{x + 3}{2 - x}\)</li>
+        <li>(B) \(\dfrac{x - 3}{2 + x}\)</li>
+        <li>(C) \(\dfrac{x + 3}{x - 2}\)</li>
+        <li>(D) \(\dfrac{3 - x}{2 - x}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(\dfrac{x + 3}{2 - x}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Set \(y = \dfrac{2x - 3}{x + 1}\) for \(x \neq -1, y \neq 2\). Cross-multiplying:
+        \[y(x + 1) = 2x - 3 \implies xy + y = 2x - 3 \implies y + 3 = x(2 - y) \implies x = \frac{y + 3}{2 - y}\]
+        Interchanging \(x\) and \(y\), we get \(f^{-1}(x) = \dfrac{x + 3}{2 - x}\) for \(x \in \mathbb{R} \setminus \{2\}\).
+      </div>
+    </div>
+
+    <div class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="question-8" data-tutorial-language="hindi" data-syllabus-items="2">
+      <span class="lang-tag">हिन्दी (Hindi)</span><span class="meta-badge">सरल &bull; एकल-सही MCQ</span>
+      <p><strong>प्र8.</strong> मान लीजिए \(f: \mathbb{R} \setminus \{-1\} \to \mathbb{R} \setminus \{2\}\), \(f(x) = \dfrac{2x - 3}{x + 1}\) द्वारा परिभाषित है। तब \(f^{-1}(x)\) होगा:</p>
+      <ul class="options-list">
+        <li>(A) \(\dfrac{x + 3}{2 - x}\)</li>
+        <li>(B) \(\dfrac{x - 3}{2 + x}\)</li>
+        <li>(C) \(\dfrac{x + 3}{x - 2}\)</li>
+        <li>(D) \(\dfrac{3 - x}{2 - x}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A) \(\dfrac{x + 3}{2 - x}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(x \neq -1, y \neq 2\) के लिए \(y = \dfrac{2x - 3}{x + 1}\) रखने पर। वज्र-गुणन करने पर:
+        \[y(x + 1) = 2x - 3 \implies xy + y = 2x - 3 \implies y + 3 = x(2 - y) \implies x = \frac{y + 3}{2 - y}\]
+        \(x\) और \(y\) को परस्पर बदलने पर \(x \in \mathbb{R} \setminus \{2\}\) के लिए \(f^{-1}(x) = \dfrac{x + 3}{2 - x}\) प्राप्त होता है।
+      </div>
+    </div>
+
+    <!-- Question 9 -->
+    <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="question-9" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-tag">English</span><span class="meta-badge">Medium &bull; Single-Correct MCQ</span>
+      <p><strong>Q9.</strong> Let \(f(x) = \ln(x - 1)\) and \(g(x) = \sqrt{9 - x^2}\). The domain of the composite function \((f \circ g)(x)\) is:</p>
+      <ul class="options-list">
+        <li>(A) \([-3, 3]\)</li>
+        <li>(B) \((-2\sqrt{2}, 2\sqrt{2})\)</li>
+        <li>(C) \([-2\sqrt{2}, 2\sqrt{2}]\)</li>
+        <li>(D) \((1, 3]\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \((-2\sqrt{2}, 2\sqrt{2})\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Here \(D_g = [-3, 3]\) (since \(9 - x^2 \ge 0\)) and \(D_f = (1, \infty)\) (since \(x - 1 > 0\)). For \(x \in D_{f \circ g}\), we require \(x \in [-3, 3]\) and \(\sqrt{9 - x^2} > 1\). Squaring both sides of \(\sqrt{9 - x^2} > 1\) gives \(9 - x^2 > 1 \implies x^2 < 8 \implies -2\sqrt{2} < x < 2\sqrt{2}\). Since \((-2\sqrt{2}, 2\sqrt{2}) \subset [-3, 3]\), the domain is \((-2\sqrt{2}, 2\sqrt{2})\).
+      </div>
+    </div>
+
+    <div class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="question-9" data-tutorial-language="hindi" data-syllabus-items="2">
+      <span class="lang-tag">हिन्दी (Hindi)</span><span class="meta-badge">मध्यम &bull; एकल-सही MCQ</span>
+      <p><strong>प्र9.</strong> मान लीजिए \(f(x) = \ln(x - 1)\) और \(g(x) = \sqrt{9 - x^2}\) है। संयुक्त फलन \((f \circ g)(x)\) का प्रांत है:</p>
+      <ul class="options-list">
+        <li>(A) \([-3, 3]\)</li>
+        <li>(B) \((-2\sqrt{2}, 2\sqrt{2})\)</li>
+        <li>(C) \([-2\sqrt{2}, 2\sqrt{2}]\)</li>
+        <li>(D) \((1, 3]\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \((-2\sqrt{2}, 2\sqrt{2})\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> यहाँ \(D_g = [-3, 3]\) (क्योंकि \(9 - x^2 \ge 0\)) तथा \(D_f = (1, \infty)\) (क्योंकि \(x - 1 > 0\)) है। \(x \in D_{f \circ g}\) के लिए आवश्यक है कि \(x \in [-3, 3]\) तथा \(\sqrt{9 - x^2} > 1\) हो। \(\sqrt{9 - x^2} > 1\) का दोनों पक्षों में वर्ग करने पर \(9 - x^2 > 1 \implies x^2 < 8 \implies -2\sqrt{2} < x < 2\sqrt{2}\) प्राप्त होता है। चूँकि \((-2\sqrt{2}, 2\sqrt{2}) \subset [-3, 3]\) है, अतः प्रांत \((-2\sqrt{2}, 2\sqrt{2})\) है।
+      </div>
+    </div>
+
+    <!-- Question 10 -->
+    <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="question-10" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-tag">English</span><span class="meta-badge">Medium &bull; Numerical Answer</span>
+      <p><strong>Q10.</strong> Let \(f: \mathbb{R} \to \mathbb{R}\) be defined by \(f(x) = \begin{cases} (x - 2)^2, & x \ge 2 \\ 2 - x, & x < 2 \end{cases}\). Find the sum of all real values of \(x\) satisfying \(f(f(x)) = 4\). (Give an exact integer.)</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 2</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(t = f(x)\), so we first solve \(f(t) = 4\):
+        <ul>
+          <li>If \(t \ge 2\): \((t - 2)^2 = 4 \implies t - 2 = 2 \implies t = 4\) (since \(t \ge 2\)).</li>
+          <li>If \(t < 2\): \(2 - t = 4 \implies t = -2\) (valid since \(-2 < 2\)).</li>
+        </ul>
+        Thus \(f(x) = 4\) or \(f(x) = -2\). Notice that \(f(x) \ge 0\) for all \(x \in \mathbb{R}\), so \(f(x) = -2\) has no real solution. Solving \(f(x) = 4\) gives \(x = 4\) and \(x = -2\). Their sum is \(4 + (-2) = 2\).
+      </div>
+    </div>
+
+    <div class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="question-10" data-tutorial-language="hindi" data-syllabus-items="2">
+      <span class="lang-tag">हिन्दी (Hindi)</span><span class="meta-badge">मध्यम &bull; संख्यात्मक उत्तर</span>
+      <p><strong>प्र10.</strong> मान लीजिए \(f: \mathbb{R} \to \mathbb{R}\), \(f(x) = \begin{cases} (x - 2)^2, & x \ge 2 \\ 2 - x, & x < 2 \end{cases}\) द्वारा परिभाषित है। \(f(f(x)) = 4\) को संतुष्ट करने वाले \(x\) के सभी वास्तविक मानों का योगफल ज्ञात कीजिए। (सटीक पूर्णांक लिखें।)</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: 2</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> मान लीजिए \(t = f(x)\), अतः पहले \(f(t) = 4\) को हल करते हैं:
+        <ul>
+          <li>यदि \(t \ge 2\): \((t - 2)^2 = 4 \implies t - 2 = 2 \implies t = 4\) (चूँकि \(t \ge 2\))।</li>
+          <li>यदि \(t < 2\): \(2 - t = 4 \implies t = -2\) (वैध क्योंकि \(-2 < 2\))।</li>
+        </ul>
+        इस प्रकार \(f(x) = 4\) या \(f(x) = -2\)। ध्यान दें कि सभी \(x \in \mathbb{R}\) के लिए \(f(x) \ge 0\) है, इसलिए \(f(x) = -2\) का कोई वास्तविक हल नहीं है। \(f(x) = 4\) को हल करने पर \(x = 4\) और \(x = -2\) प्राप्त होते हैं। इनका योगफल \(4 + (-2) = 2\) है।
+      </div>
+    </div>
+
+    <!-- Question 11 -->
+    <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="question-11" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-tag">English</span><span class="meta-badge">Medium &bull; Single-Correct MCQ</span>
+      <p><strong>Q11.</strong> The function \(f: \mathbb{R} \to \mathbb{R}\) defined by \(f(x) = e^x - e^{-x}\) is invertible. Its inverse \(f^{-1}(x)\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(\ln\left(\dfrac{x + \sqrt{x^2 + 4}}{2}\right)\)</li>
+        <li>(B) \(\ln\left(\dfrac{x - \sqrt{x^2 + 4}}{2}\right)\)</li>
+        <li>(C) \(\ln\left(x + \sqrt{x^2 + 1}\right)\)</li>
+        <li>(D) \(\dfrac{1}{2}\ln\left(\dfrac{x + 2}{x - 2}\right)\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(\ln\left(\dfrac{x + \sqrt{x^2 + 4}}{2}\right)\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Set \(y = e^x - e^{-x} = e^x - \dfrac{1}{e^x}\). Multiplying by \(e^x > 0\):
+        \[(e^x)^2 - y(e^x) - 1 = 0\]
+        By the quadratic formula:
+        \[e^x = \frac{y \pm \sqrt{y^2 + 4}}{2}\]
+        Since \(e^x > 0\) and \(\sqrt{y^2 + 4} > |y|\), we must take the positive sign: \(e^x = \dfrac{y + \sqrt{y^2 + 4}}{2}\). Taking the natural logarithm and interchanging \(x\) and \(y\) gives \(f^{-1}(x) = \ln\left(\dfrac{x + \sqrt{x^2 + 4}}{2}\right)\).
+      </div>
+    </div>
+
+    <div class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="question-11" data-tutorial-language="hindi" data-syllabus-items="2">
+      <span class="lang-tag">हिन्दी (Hindi)</span><span class="meta-badge">मध्यम &bull; एकल-सही MCQ</span>
+      <p><strong>प्र11.</strong> \(f(x) = e^x - e^{-x}\) द्वारा परिभाषित फलन \(f: \mathbb{R} \to \mathbb{R}\) व्युत्क्रमणीय है। इसका व्युत्क्रम \(f^{-1}(x)\) है:</p>
+      <ul class="options-list">
+        <li>(A) \(\ln\left(\dfrac{x + \sqrt{x^2 + 4}}{2}\right)\)</li>
+        <li>(B) \(\ln\left(\dfrac{x - \sqrt{x^2 + 4}}{2}\right)\)</li>
+        <li>(C) \(\ln\left(x + \sqrt{x^2 + 1}\right)\)</li>
+        <li>(D) \(\dfrac{1}{2}\ln\left(\dfrac{x + 2}{x - 2}\right)\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A) \(\ln\left(\dfrac{x + \sqrt{x^2 + 4}}{2}\right)\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(y = e^x - e^{-x} = e^x - \dfrac{1}{e^x}\) रखने पर। \(e^x > 0\) से गुणा करने पर:
+        \[(e^x)^2 - y(e^x) - 1 = 0\]
+        द्विघात सूत्र से:
+        \[e^x = \frac{y \pm \sqrt{y^2 + 4}}{2}\]
+        चूँकि \(e^x > 0\) और \(\sqrt{y^2 + 4} > |y|\), इसलिए हमें धनात्मक चिह्न लेना होगा: \(e^x = \dfrac{y + \sqrt{y^2 + 4}}{2}\)। प्राकृतिक लघुगणक लेने तथा \(x\) और \(y\) को परस्पर बदलने पर \(f^{-1}(x) = \ln\left(\dfrac{x + \sqrt{x^2 + 4}}{2}\right)\) प्राप्त होता है।
+      </div>
+    </div>
+
+    <!-- Question 12 -->
+    <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="question-12" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-tag">English</span><span class="meta-badge">Hard &bull; Numerical Answer</span>
+      <p><strong>Q12.</strong> Let \(f: [0, \infty) \to (-\infty, 1]\) be defined by \(f(x) = 1 - x^2\). Find the number of real solutions of the equation \(f(x) = f^{-1}(x)\). (Give an exact integer.)</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 3</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Here \(f\) is strictly decreasing and bijective, with \(f^{-1}(x) = \sqrt{1 - x}\) for \(x \in (-\infty, 1]\). For \(f(x) = f^{-1}(x)\) to hold, \(x\) must belong to the common domain \([0, \infty) \cap (-\infty, 1] = [0, 1]\). Thus we solve:
+        \[1 - x^2 = \sqrt{1 - x}, \quad x \in [0, 1]\]
+        Substitute \(t = \sqrt{1 - x} \in [0, 1]\), so \(1 - x = t^2\) and \(x = 1 - t^2\). Then \(1 - x^2 = (1 - x)(1 + x) = t^2(2 - t^2)\). The equation becomes:
+        \[t^2(2 - t^2) = t \implies t(t^3 - 2t + 1) = 0 \implies t(t - 1)(t^2 + t - 1) = 0\]
+        Checking roots in \([0, 1]\):
+        <ol>
+          <li>\(t = 0 \implies x = 1\).</li>
+          <li>\(t = 1 \implies x = 0\).</li>
+          <li>\(t^2 + t - 1 = 0 \implies t = \dfrac{\sqrt{5} - 1}{2} \in (0, 1)\), giving \(x = 1 - t^2 = \dfrac{\sqrt{5} - 1}{2}\) (the fixed point \(f(x) = x\)), while \(t = \dfrac{-\sqrt{5} - 1}{2} < 0\) is rejected.</li>
+        </ol>
+        Hence there are exactly \(3\) real solutions. (Notice that solving only \(f(x) = x\) would miss the symmetric pair \(x = 0\) and \(x = 1\)!)
+      </div>
+    </div>
+
+    <div class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="question-12" data-tutorial-language="hindi" data-syllabus-items="2">
+      <span class="lang-tag">हिन्दी (Hindi)</span><span class="meta-badge">कठिन &bull; संख्यात्मक उत्तर</span>
+      <p><strong>प्र12.</strong> मान लीजिए \(f: [0, \infty) \to (-\infty, 1]\), \(f(x) = 1 - x^2\) द्वारा परिभाषित है। समीकरण \(f(x) = f^{-1}(x)\) के वास्तविक हलों की संख्या ज्ञात कीजिए। (सटीक पूर्णांक लिखें।)</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: 3</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> यहाँ \(f\) निरंतर ह्रासमान और एकैकी आच्छादक है, जहाँ \(x \in (-\infty, 1]\) के लिए \(f^{-1}(x) = \sqrt{1 - x}\) है। \(f(x) = f^{-1}(x)\) के लिए \(x\) का उभयनिष्ठ प्रांत \([0, \infty) \cap (-\infty, 1] = [0, 1]\) में होना आवश्यक है। अतः हम हल करते हैं:
+        \[1 - x^2 = \sqrt{1 - x}, \quad x \in [0, 1]\]
+        \(t = \sqrt{1 - x} \in [0, 1]\) प्रतिस्थापित करने पर \(1 - x = t^2\) और \(x = 1 - t^2\) मिलता है। तब \(1 - x^2 = (1 - x)(1 + x) = t^2(2 - t^2)\)। समीकरण बन जाता है:
+        \[t^2(2 - t^2) = t \implies t(t^3 - 2t + 1) = 0 \implies t(t - 1)(t^2 + t - 1) = 0\]
+        \([0, 1]\) में मूलों की जाँच करने पर:
+        <ol>
+          <li>\(t = 0 \implies x = 1\)।</li>
+          <li>\(t = 1 \implies x = 0\)।</li>
+          <li>\(t^2 + t - 1 = 0 \implies t = \dfrac{\sqrt{5} - 1}{2} \in (0, 1)\), जिससे \(x = 1 - t^2 = \dfrac{\sqrt{5} - 1}{2}\) (नियत बिंदु \(f(x) = x\)) प्राप्त होता है, जबकि \(t = \dfrac{-\sqrt{5} - 1}{2} < 0\) अमान्य है।</li>
+        </ol>
+        अतः ठीक \(3\) वास्तविक हल हैं। (ध्यान दें कि केवल \(f(x) = x\) हल करने पर सममित युग्म \(x = 0\) और \(x = 1\) छूट जाते!)
+      </div>
+    </div>
+
+    <!-- Question 13 -->
+    <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="question-13" data-tutorial-language="english" data-syllabus-items="1,2">
+      <span class="lang-tag">English</span><span class="meta-badge">Medium &bull; Single-Correct MCQ</span>
+      <p><strong>Q13.</strong> Let \(f: [2, \infty) \to [1, \infty)\) be defined by \(f(x) = x^2 - 4x + 5\). Which of the following is true?</p>
+      <ul class="options-list">
+        <li>(A) \(f\) is not invertible on \([2, \infty)\)</li>
+        <li>(B) \(f\) is invertible and \(f^{-1}(x) = 2 + \sqrt{x - 1}\)</li>
+        <li>(C) \(f\) is invertible and \(f^{-1}(x) = 2 - \sqrt{x - 1}\)</li>
+        <li>(D) \(f\) is one-one but not onto</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(f\) is invertible and \(f^{-1}(x) = 2 + \sqrt{x - 1}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Complete the square: \(f(x) = (x - 2)^2 + 1\). On \([2, \infty)\), \(x - 2 \ge 0\) and \(f'(x) = 2(x - 2) \ge 0\) (zero only at \(x = 2\)), so \(f\) is strictly increasing (one-one) and maps \([2, \infty)\) onto \([1, \infty)\). Hence \(f\) is bijective and invertible. Setting \(y = (x - 2)^2 + 1\) gives \(x - 2 = \sqrt{y - 1}\) (taking the positive root since \(x \ge 2\)), so \(f^{-1}(x) = 2 + \sqrt{x - 1}\).
+      </div>
+    </div>
+
+    <div class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="question-13" data-tutorial-language="hindi" data-syllabus-items="1,2">
+      <span class="lang-tag">हिन्दी (Hindi)</span><span class="meta-badge">मध्यम &bull; एकल-सही MCQ</span>
+      <p><strong>प्र13.</strong> मान लीजिए \(f: [2, \infty) \to [1, \infty)\), \(f(x) = x^2 - 4x + 5\) द्वारा परिभाषित है। निम्नलिखित में से कौन-सा कथन सत्य है?</p>
+      <ul class="options-list">
+        <li>(A) \(f\), \([2, \infty)\) पर व्युत्क्रमणीय नहीं है</li>
+        <li>(B) \(f\) व्युत्क्रमणीय है और \(f^{-1}(x) = 2 + \sqrt{x - 1}\)</li>
+        <li>(C) \(f\) व्युत्क्रमणीय है और \(f^{-1}(x) = 2 - \sqrt{x - 1}\)</li>
+        <li>(D) \(f\) एकैकी है परंतु आच्छादक नहीं</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(f\) व्युत्क्रमणीय है और \(f^{-1}(x) = 2 + \sqrt{x - 1}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> पूर्ण वर्ग बनाने पर \(f(x) = (x - 2)^2 + 1\)। \([2, \infty)\) पर \(x - 2 \ge 0\) और \(f'(x) = 2(x - 2) \ge 0\) (केवल \(x = 2\) पर शून्य), अतः \(f\) निरंतर वर्धमान (एकैकी) है और \([2, \infty)\) को \([1, \infty)\) पर आच्छादित करता है। इसलिए \(f\) एकैकी आच्छादक और व्युत्क्रमणीय है। \(y = (x - 2)^2 + 1\) रखने पर \(x - 2 = \sqrt{y - 1}\) (चूँकि \(x \ge 2\), धनात्मक वर्गमूल लेने पर), अतः \(f^{-1}(x) = 2 + \sqrt{x - 1}\)।
+      </div>
+    </div>
+
+    <!-- Question 14 -->
+    <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="question-14" data-tutorial-language="english" data-syllabus-items="1,2">
+      <span class="lang-tag">English</span><span class="meta-badge">Hard &bull; Single-Correct MCQ</span>
+      <p><strong>Q14.</strong> Let \(f: A \to B\) and \(g: B \to C\) be two functions. Which of the following statements is ALWAYS true?</p>
+      <ul class="options-list">
+        <li>(A) If \(g \circ f\) is one-one, then \(g\) must be one-one</li>
+        <li>(B) If \(g \circ f\) is onto, then \(f\) must be onto</li>
+        <li>(C) If \(g \circ f\) is one-one, then \(f\) must be one-one</li>
+        <li>(D) If \(g \circ f\) is onto, then \(g\) must be one-one</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) If \(g \circ f\) is one-one, then \(f\) must be one-one</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Suppose \(g \circ f\) is one-one. To show \(f\) is one-one, let \(f(x_1) = f(x_2)\) for \(x_1, x_2 \in A\). Applying \(g\) to both sides gives \(g(f(x_1)) = g(f(x_2))\), i.e., \((g \circ f)(x_1) = (g \circ f)(x_2)\). Since \(g \circ f\) is one-one, this forces \(x_1 = x_2\). Thus \(f\) must be one-one, proving (C). Options (A) and (B) fail in general: for example, let \(A = \{1\}\), \(B = \{1, 2\}\), \(C = \{1\}\) with \(f(1) = 1\) and \(g(1) = g(2) = 1\); then \(g \circ f\) is both one-one and onto, yet \(g\) is not one-one and \(f\) is not onto.
+      </div>
+    </div>
+
+    <div class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="question-14" data-tutorial-language="hindi" data-syllabus-items="1,2">
+      <span class="lang-tag">हिन्दी (Hindi)</span><span class="meta-badge">कठिन &bull; एकल-सही MCQ</span>
+      <p><strong>प्र14.</strong> मान लीजिए \(f: A \to B\) और \(g: B \to C\) दो फलन हैं। निम्नलिखित में से कौन-सा कथन सदैव सत्य है?</p>
+      <ul class="options-list">
+        <li>(A) यदि \(g \circ f\) एकैकी है, तो \(g\) का एकैकी होना आवश्यक है</li>
+        <li>(B) यदि \(g \circ f\) आच्छादक है, तो \(f\) का आच्छादक होना आवश्यक है</li>
+        <li>(C) यदि \(g \circ f\) एकैकी है, तो \(f\) का एकैकी होना आवश्यक है</li>
+        <li>(D) यदि \(g \circ f\) आच्छादक है, तो \(g\) का एकैकी होना आवश्यक है</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (C) यदि \(g \circ f\) एकैकी है, तो \(f\) का एकैकी होना आवश्यक है</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> मान लीजिए \(g \circ f\) एकैकी है। \(f\) को एकैकी सिद्ध करने के लिए, मान लें \(x_1, x_2 \in A\) के लिए \(f(x_1) = f(x_2)\) है। दोनों पक्षों पर \(g\) लगाने पर \(g(f(x_1)) = g(f(x_2))\), अर्थात \((g \circ f)(x_1) = (g \circ f)(x_2)\) प्राप्त होता है। चूँकि \(g \circ f\) एकैकी है, इसलिए \(x_1 = x_2\) होना आवश्यक है। अतः \(f\) एकैकी है, जिससे (C) सत्य सिद्ध होता है। विकल्प (A) और (B) सामान्यतः असत्य हैं: उदाहरण के लिए, \(A = \{1\}\), \(B = \{1, 2\}\), \(C = \{1\}\) लें जहाँ \(f(1) = 1\) और \(g(1) = g(2) = 1\); यहाँ \(g \circ f\) एकैकी और आच्छादक दोनों है, फिर भी \(g\) एकैकी नहीं है और \(f\) आच्छादक नहीं है।
+      </div>
+    </div>
+
+    <!-- Question 15 -->
+    <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="question-15" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-tag">English</span><span class="meta-badge">Hard &bull; Numerical Answer</span>
+      <p><strong>Q15.</strong> Let \(f(x) = \dfrac{x - 1}{x + 1}\) for \(x \notin \{-1, 0, 1\}\). Define \(f^1(x) = f(x)\) and \(f^{k+1}(x) = f(f^k(x))\) for integers \(k \ge 1\). Find the value of \(f^{103}(2)\). (Give an exact integer.)</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: -3</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Compute the first few iterates starting at \(x = 2\):
+        <ul>
+          <li>\(f^1(2) = \dfrac{2 - 1}{2 + 1} = \dfrac{1}{3}\)</li>
+          <li>\(f^2(2) = f\left(\dfrac{1}{3}\right) = \dfrac{\frac{1}{3} - 1}{\frac{1}{3} + 1} = \dfrac{-2/3}{4/3} = -\dfrac{1}{2}\)</li>
+          <li>\(f^3(2) = f\left(-\dfrac{1}{2}\right) = \dfrac{-\frac{1}{2} - 1}{-\frac{1}{2} + 1} = \dfrac{-3/2}{1/2} = -3\)</li>
+          <li>\(f^4(2) = f(-3) = \dfrac{-3 - 1}{-3 + 1} = \dfrac{-4}{-2} = 2\)</li>
+        </ul>
+        Thus the sequence repeats with period \(4\). Since \(103 = 4 \times 25 + 3\), we have \(f^{103}(2) = f^3(2) = -3\).
+      </div>
+    </div>
+
+    <div class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="question-15" data-tutorial-language="hindi" data-syllabus-items="2">
+      <span class="lang-tag">हिन्दी (Hindi)</span><span class="meta-badge">कठिन &bull; संख्यात्मक उत्तर</span>
+      <p><strong>प्र15.</strong> मान लीजिए \(x \notin \{-1, 0, 1\}\) के लिए \(f(x) = \dfrac{x - 1}{x + 1}\) है। पूर्णांकों \(k \ge 1\) के लिए \(f^1(x) = f(x)\) और \(f^{k+1}(x) = f(f^k(x))\) परिभाषित करें। \(f^{103}(2)\) का मान ज्ञात कीजिए। (सटीक पूर्णांक लिखें।)</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: -3</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(x = 2\) से प्रारंभ करके प्रथम कुछ पुनरावृत्तियों की गणना करने पर:
+        <ul>
+          <li>\(f^1(2) = \dfrac{2 - 1}{2 + 1} = \dfrac{1}{3}\)</li>
+          <li>\(f^2(2) = f\left(\dfrac{1}{3}\right) = \dfrac{\frac{1}{3} - 1}{\frac{1}{3} + 1} = \dfrac{-2/3}{4/3} = -\dfrac{1}{2}\)</li>
+          <li>\(f^3(2) = f\left(-\dfrac{1}{2}\right) = \dfrac{-\frac{1}{2} - 1}{-\frac{1}{2} + 1} = \dfrac{-3/2}{1/2} = -3\)</li>
+          <li>\(f^4(2) = f(-3) = \dfrac{-3 - 1}{-3 + 1} = \dfrac{-4}{-2} = 2\)</li>
+        </ul>
+        इस प्रकार अनुक्रम \(4\) के आवर्त से दोहराया जाता है। चूँकि \(103 = 4 \times 25 + 3\), अतः \(f^{103}(2) = f^3(2) = -3\)।
+      </div>
+    </div>
+
+    <!-- Question 16 -->
+    <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="question-16" data-tutorial-language="english" data-syllabus-items="1,2">
+      <span class="lang-tag">English</span><span class="meta-badge">Medium &bull; Numerical Answer</span>
+      <p><strong>Q16.</strong> Let \(f: \mathbb{R} \setminus \{2\} \to \mathbb{R} \setminus \{2\}\) be defined by \(f(x) = \dfrac{ax + 3}{2x - 4}\). If \(f\) is invertible and satisfies \(f^{-1}(x) = f(x)\) for all \(x \in \mathbb{R} \setminus \{2\}\), find the value of \(a\). (Give an exact integer.)</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 4</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Set \(y = \dfrac{ax + 3}{2x - 4}\) and solve for \(x\):
+        \[2xy - 4y = ax + 3 \implies x(2y - a) = 4y + 3 \implies x = \frac{4y + 3}{2y - a}\]
+        Thus \(f^{-1}(x) = \dfrac{4x + 3}{2x - a}\). For \(f^{-1}(x) = f(x)\) to hold identically on \(\mathbb{R} \setminus \{2\}\), comparing coefficients gives \(a = 4\). (Also check \(ad - bc = 4(-4) - 3(2) = -22 \neq 0\), so \(f\) is non-constant and bijective on \(\mathbb{R} \setminus \{2\}\).)
+      </div>
+    </div>
+
+    <div class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="question-16" data-tutorial-language="hindi" data-syllabus-items="1,2">
+      <span class="lang-tag">हिन्दी (Hindi)</span><span class="meta-badge">मध्यम &bull; संख्यात्मक उत्तर</span>
+      <p><strong>प्र16.</strong> मान लीजिए \(f: \mathbb{R} \setminus \{2\} \to \mathbb{R} \setminus \{2\}\), \(f(x) = \dfrac{ax + 3}{2x - 4}\) द्वारा परिभाषित है। यदि \(f\) व्युत्क्रमणीय है और सभी \(x \in \mathbb{R} \setminus \{2\}\) के लिए \(f^{-1}(x) = f(x)\) को संतुष्ट करता है, तो \(a\) का मान ज्ञात कीजिए। (सटीक पूर्णांक लिखें।)</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: 4</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(y = \dfrac{ax + 3}{2x - 4}\) रखकर \(x\) के लिए हल करने पर:
+        \[2xy - 4y = ax + 3 \implies x(2y - a) = 4y + 3 \implies x = \frac{4y + 3}{2y - a}\]
+        अतः \(f^{-1}(x) = \dfrac{4x + 3}{2x - a}\)। \(\mathbb{R} \setminus \{2\}\) पर सर्वसम रूप से \(f^{-1}(x) = f(x)\) होने के लिए गुणांकों की तुलना करने पर \(a = 4\) प्राप्त होता है। (यह भी जाँच लें कि \(ad - bc = 4(-4) - 3(2) = -22 \neq 0\), अतः \(f\) अचर नहीं है और \(\mathbb{R} \setminus \{2\}\) पर एकैकी आच्छादक है।)
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- ==================== SECTION 7: PITFALLS AND REVISION RECAP ==================== -->
+  <section id="sec-recap">
+    <h2>Common Pitfalls and Revision Recap &nbsp;|&nbsp; सामान्य त्रुटियाँ और संक्षिप्त पुनरावृत्ति</h2>
+
+    <div class="lang-block lang-en">
+      <span class="lang-tag">English</span>
+      <h3>Common Pitfalls to Avoid in JEE Main</h3>
+      <ul>
+        <li><strong>Ignoring Domain and Codomain:</strong> Changing the domain or codomain changes whether a function is one-one or onto. For instance, \(f(x) = x^2\) is many-one and into on \(\mathbb{R} \to \mathbb{R}\), but bijective on \([0, \infty) \to [0, \infty)\).</li>
+        <li><strong>Simplifying Before Finding \(D_{g \circ f}\):</strong> Always enforce \(x \in D_f\) and \(f(x) \in D_g\) <em>before</em> simplifying \((g \circ f)(x)\) algebraically.</li>
+        <li><strong>Assuming \(f(x) = x\) Gives All Solutions of \(f(x) = f^{-1}(x)\):</strong> This holds only when \(f\) is strictly increasing. When \(f\) is strictly decreasing, also look for off-diagonal symmetric pairs \((a, b)\) with \(f(a) = b\) and \(f(b) = a\).</li>
+        <li><strong>Confusing Inner and Outer Function Conditions:</strong> Remember: \(g \circ f\) one-one \(\implies\) \(f\) (inner) is one-one; \(g \circ f\) onto \(\implies\) \(g\) (outer) is onto.</li>
+      </ul>
+
+      <h3>Quick Formula Recap</h3>
+      <ul>
+        <li>Total functions (\(A \to B\), \(|A| = m, |B| = n\)): \(n^m\).</li>
+        <li>One-one functions: \({}^nP_m\) if \(m \le n\), and \(0\) if \(m > n\).</li>
+        <li>Onto functions: \(\sum_{r=0}^{n} (-1)^r \binom{n}{r} (n - r)^m\) if \(m \ge n\), and \(0\) if \(m < n\).</li>
+        <li>Bijections (when \(m = n\)): \(n!\).</li>
+        <li>Invertibility: \(f\) is invertible \(\iff\) \(f\) is bijective; \((g \circ f)^{-1} = f^{-1} \circ g^{-1}\).</li>
+      </ul>
+    </div>
+
+    <div class="lang-block lang-hi">
+      <span class="lang-tag">हिन्दी (Hindi)</span>
+      <h3>JEE Main में बचने योग्य सामान्य त्रुटियाँ</h3>
+      <ul>
+        <li><strong>प्रांत और सह-प्रांत की उपेक्षा करना:</strong> प्रांत या सह-प्रांत बदलने से फलन के एकैकी या आच्छादक होने की प्रकृति बदल जाती है। उदाहरण के लिए, \(f(x) = x^2\), \(\mathbb{R} \to \mathbb{R}\) पर बहु-एक और अंतःक्षेपी है, परंतु \([0, \infty) \to [0, \infty)\) पर एकैकी आच्छादक है।</li>
+        <li><strong>\(D_{g \circ f}\) ज्ञात करने से पहले सरलीकरण करना:</strong> \((g \circ f)(x)\) को बीजगणितीय रूप से सरल करने से <em>पहले</em> सदैव \(x \in D_f\) और \(f(x) \in D_g\) की शर्तें लागू करें।</li>
+        <li><strong>यह मान लेना कि \(f(x) = x\) से \(f(x) = f^{-1}(x)\) के सभी हल मिलते हैं:</strong> यह केवल तभी सत्य है जब \(f\) निरंतर वर्धमान हो। जब \(f\) निरंतर ह्रासमान हो, तो विकर्ण के बाहर सममित युग्मों \((a, b)\) जहाँ \(f(a) = b\) और \(f(b) = a\) हो, की भी जाँच करें।</li>
+        <li><strong>आंतरिक और बाह्य फलन के प्रतिबंधों में भ्रम:</strong> याद रखें: \(g \circ f\) एकैकी \(\implies\) \(f\) (आंतरिक) एकैकी है; \(g \circ f\) आच्छादक \(\implies\) \(g\) (बाह्य) आच्छादक है।</li>
+      </ul>
+
+      <h3>त्वरित सूत्र पुनरावृत्ति</h3>
+      <ul>
+        <li>कुल फलन (\(A \to B\), \(|A| = m, |B| = n\)): \(n^m\)।</li>
+        <li>एकैकी फलन: यदि \(m \le n\) तो \({}^nP_m\), और यदि \(m > n\) तो \(0\)।</li>
+        <li>आच्छादक फलन: यदि \(m \ge n\) तो \(\sum_{r=0}^{n} (-1)^r \binom{n}{r} (n - r)^m\), और यदि \(m < n\) तो \(0\)।</li>
+        <li>एकैकी आच्छादक फलन (जब \(m = n\)): \(n!\)।</li>
+        <li>व्युत्क्रमणीयता: \(f\) व्युत्क्रमणीय \(\iff\) \(f\) एकैकी आच्छादक; \((g \circ f)^{-1} = f^{-1} \circ g^{-1}\)।</li>
+      </ul>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- ==================== SECTION 8: COVERAGE CHECKLIST ==================== -->
+  <section id="sec-coverage-checklist">
+    <h2>Syllabus Coverage Checklist &nbsp;|&nbsp; पाठ्यक्रम आवरण जाँच-सूची</h2>
+
+    <div class="lang-block lang-en">
+      <span class="lang-tag">English</span>
+      <table>
+        <thead>
+          <tr>
+            <th>Syllabus Concept</th>
+            <th>Teaching Section</th>
+            <th>Worked Examples</th>
+            <th>Practice Questions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>One-one (injective) and many-one functions (algebraic, graphical, calculus tests &amp; counting)</td>
+            <td>Section 1 (concept-1)</td>
+            <td>Examples 1, 2, 3</td>
+            <td>Q1, Q2, Q3, Q6, Q13, Q14</td>
+          </tr>
+          <tr>
+            <td>Into and onto (surjective) functions &amp; bijections (range comparison, polynomials &amp; counting)</td>
+            <td>Section 2 (concept-2)</td>
+            <td>Examples 1, 2, 3</td>
+            <td>Q1, Q4, Q5, Q6, Q13, Q14</td>
+          </tr>
+          <tr>
+            <td>Composition of functions (definition, domain, piecewise composition &amp; properties)</td>
+            <td>Section 3 (concept-3)</td>
+            <td>Examples 4, 5, 8</td>
+            <td>Q7, Q9, Q10, Q14, Q15</td>
+          </tr>
+          <tr>
+            <td>Inverse of functions (bijection criterion, finding \(f^{-1}\), symmetry, \(f(x) = f^{-1}(x)\), reversal law)</td>
+            <td>Section 4 (concept-4)</td>
+            <td>Examples 6, 7, 8</td>
+            <td>Q8, Q11, Q12, Q13, Q16</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="lang-block lang-hi">
+      <span class="lang-tag">हिन्दी (Hindi)</span>
+      <table>
+        <thead>
+          <tr>
+            <th>पाठ्यक्रम अवधारणा</th>
+            <th>शिक्षण अनुभाग</th>
+            <th>हल किए गए उदाहरण</th>
+            <th>अभ्यास प्रश्न</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>एकैकी और बहु-एक फलन (बीजगणितीय, आलेखीय, कलन परीक्षण और गणना)</td>
+            <td>अनुभाग 1 (concept-1)</td>
+            <td>उदाहरण 1, 2, 3</td>
+            <td>प्र1, प्र2, प्र3, प्र6, प्र13, प्र14</td>
+          </tr>
+          <tr>
+            <td>अंतःक्षेपी और आच्छादक फलन तथा एकैकी आच्छादक फलन (परिसर तुलना, बहुपद और गणना)</td>
+            <td>अनुभाग 2 (concept-2)</td>
+            <td>उदाहरण 1, 2, 3</td>
+            <td>प्र1, प्र4, प्र5, प्र6, प्र13, प्र14</td>
+          </tr>
+          <tr>
+            <td>फलनों का संयोजन (परिभाषा, प्रांत, खंडशः संयोजन और गुणधर्म)</td>
+            <td>अनुभाग 3 (concept-3)</td>
+            <td>उदाहरण 4, 5, 8</td>
+            <td>प्र7, प्र9, प्र10, प्र14, प्र15</td>
+          </tr>
+          <tr>
+            <td>फलनों का व्युत्क्रम (एकैकी आच्छादक कसौटी, \(f^{-1}\) ज्ञात करना, सममिति, \(f(x) = f^{-1}(x)\), उत्क्रमण नियम)</td>
+            <td>अनुभाग 4 (concept-4)</td>
+            <td>उदाहरण 6, 7, 8</td>
+            <td>प्र8, प्र11, प्र12, प्र13, प्र16</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</body>
+</html>

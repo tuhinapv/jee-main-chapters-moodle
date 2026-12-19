@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vector Algebra — JEE Main Tutorial (English &amp; Bengali)</title>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; padding: 14px 12px; font-family: "Noto Sans Bengali", "Hind Siliguri", "Kohinoor Bangla", "Vrinda", "Segoe UI", system-ui, sans-serif; font-size: 15px; line-height: 1.55; color: #1E293B; background: #FFF; }
+    .tutorial-container { max-width: 900px; margin: 0 auto; }
+    header.doc-header { border-bottom: 3px solid #2563EB; padding-bottom: 10px; margin-bottom: 16px; }
+    h1 { font-size: 1.65rem; color: #0F172A; margin: 0 0 4px 0; }
+    h2 { font-size: 1.25rem; color: #1E3A8A; border-bottom: 2px solid #CBD5E1; padding-bottom: 4px; margin: 20px 0 10px 0; }
+    h3 { font-size: 1.05rem; color: #0F172A; margin: 0 0 6px 0; }
+    h4 { font-size: 0.95rem; color: #0D9488; margin: 8px 0 4px 0; }
+    p { margin: 0 0 7px 0; }
+    ul { margin: 0 0 8px 0; padding-left: 18px; }
+    li { margin-bottom: 3px; }
+    .lang-badge { display: inline-block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; padding: 1px 6px; border-radius: 4px; margin-bottom: 4px; }
+    .lang-en { background: #DBEAFE; color: #1E40AF; border: 1px solid #93C5FD; }
+    .lang-bn { background: #CCFBF1; color: #115E59; border: 1px solid #5EEAD4; }
+    .overview-box, .concept-card, .example-card, .question-card, .recap-box { border: 1px solid #CBD5E1; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; background: #F8FAFC; max-width: 100%; }
+    .concept-card { border-left: 4px solid #2563EB; background: #FFF; }
+    .example-card { border-left: 4px solid #0D9488; background: #F8FAFC; break-inside: avoid; }
+    .question-card { border-left: 4px solid #475569; background: #FFF; break-inside: avoid; }
+    .formula-box { background: #F1F5F9; border: 1px solid #CBD5E1; border-radius: 5px; padding: 6px 10px; margin: 6px 0; max-width: 100%; }
+    .diagram-wrap { margin: 8px auto; padding: 6px; background: #FFF; border: 1px solid #E2E8F0; border-radius: 5px; max-width: 440px; text-align: center; break-inside: avoid; }
+    .diagram-caption { font-size: 0.82rem; color: #475569; margin: 4px 0 0 0; }
+    svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+    .options-list { list-style: none; padding-left: 0; margin: 5px 0; }
+    .options-list li { padding: 2px 0; }
+    .answer-block { background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 4px; padding: 4px 9px; margin: 5px 0; font-weight: 600; color: #065F46; }
+    .solution-block { background: #F8FAFC; border-top: 1px dashed #CBD5E1; padding-top: 5px; margin-top: 5px; }
+    table { width: 100%; max-width: 100%; border-collapse: collapse; margin: 8px 0 12px 0; font-size: 0.86rem; }
+    th, td { border: 1px solid #CBD5E1; padding: 5px 7px; text-align: left; vertical-align: top; word-wrap: break-word; }
+    th { background: #E2E8F0; color: #0F172A; font-weight: 700; }
+    .q-meta { font-size: 0.8rem; color: #475569; font-weight: 600; margin-bottom: 4px; }
+    @media print {
+      @page { size: A4; margin: 14mm; }
+      body { padding: 0; font-size: 10.5pt; line-height: 1.45; color: #000; }
+      .tutorial-container { max-width: 100%; }
+      h2 { break-after: avoid; }
+      .example-card, .question-card, .diagram-wrap, .formula-box { break-inside: avoid; }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+<div class="tutorial-container">
+  <header class="doc-header">
+    <h1>Vector Algebra &amp; ভেক্টর বীজগণিত</h1>
+    <p><strong>Exam Standard:</strong> JEE Main &nbsp;|&nbsp; <strong>Languages:</strong> English &amp; Bengali (বাংলা)</p>
+  </header>
+
+  <section class="overview-box" lang="en">
+    <span class="lang-badge lang-en">English</span>
+    <h2>Exam Context, Learning Objectives &amp; Prerequisites</h2>
+    <p>Vector Algebra is a core JEE Main chapter connecting geometry and algebra for 3D geometry and mechanics.</p>
+    <h4>Learning Objectives</h4>
+    <ul>
+      <li>Classify scalars and vectors (zero, unit, equal, collinear, coplanar) and use position vectors.</li>
+      <li>Add, subtract, and scale vectors via geometric laws and 2D/3D Cartesian components, direction cosines, and the section formula.</li>
+      <li>Apply scalar (dot) product (angles, orthogonality, projections, work) and vector (cross) product (unit normals, areas, Lagrange's identity).</li>
+    </ul>
+    <h4>Prerequisites</h4>
+    <p>Basic trigonometry, 2D/3D coordinates, distance formula, and \(2 \times 2\) and \(3 \times 3\) determinants.</p>
+  </section>
+
+  <section class="overview-box" lang="bn">
+    <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+    <h2>পরীক্ষার প্রেক্ষাপট, শিখন উদ্দেশ্য ও পূর্বজ্ঞান</h2>
+    <p>ভেক্টর বীজগণিত JEE Main গণিতের একটি মৌলিক অধ্যায়, যা ত্রিমাত্রিক জ্যামিতি ও বলবিদ্যার জন্য জ্যামিতি ও বীজগণিতের সমন্বয় ঘটায়।</p>
+    <h4>শিখন উদ্দেশ্য</h4>
+    <ul>
+      <li>স্কেলার ও ভেক্টরের শ্রেণিবিভাগ (শূন্য, একক, সমান, সমরেখ, সমতলীয়) এবং অবস্থান ভেক্টর ব্যবহার।</li>
+      <li>জ্যামিতিক সূত্র, 2D/3D উপাংশ, দিক কোসাইন ও বিভাজন সূত্র প্রয়োগ।</li>
+      <li>স্কেলার (ডট) গুণফল (কোণ, লম্বত্ব, অভিক্ষেপ, কৃতকার্য) ও ভেক্টর (ক্রস) গুণফল (লম্ব একক ভেক্টর, ক্ষেত্রফল, ল্যাগ্রেঞ্জের অভেদ) প্রয়োগ।</li>
+    </ul>
+    <h4>প্রয়োজনীয় পূর্বজ্ঞান</h4>
+    <p>মৌলিক ত্রিকোণমিতি, 2D/3D স্থানাঙ্ক, দূরত্ব সূত্র এবং \(2 \times 2\) ও \(3 \times 3\) নির্ণায়ক।</p>
+  </section>
+
+  <h2>1. Vectors, Scalars, Addition, and Components in 2D and 3D &amp; ভেক্টর, স্কেলার, যোগ এবং 2D ও 3D উপাংশ</h2>
+
+  <section class="concept-card" lang="en" data-tutorial-kind="concept" data-tutorial-id="concept-1" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English</span>
+    <h3>1.1 Scalars, Vectors, Types of Vectors, and Position Vectors</h3>
+    <p>A <strong>scalar</strong> has only magnitude (real number with units, e.g., mass, speed). A <strong>vector</strong> \(\vec{a} = \overrightarrow{AB}\) has magnitude \(|\vec{a}| \ge 0\) and direction, and obeys vector addition laws.</p>
+    <ul>
+      <li><strong>Zero Vector (\(\vec{0}\)):</strong> Magnitude \(0\), indeterminate direction. <strong>Unit Vector (\(\hat{a}\)):</strong> \(\hat{a} = \dfrac{\vec{a}}{|\vec{a}|}\) (\(\vec{a} \neq \vec{0}\)).</li>
+      <li><strong>Equal &amp; Negative Vectors:</strong> \(\vec{a} = \vec{b}\) if equal in magnitude and direction (free vectors); \(-\vec{a}\) has opposite direction.</li>
+      <li><strong>Collinear &amp; Coplanar Vectors:</strong> Collinear nonzero vectors satisfy \(\vec{b} = \lambda \vec{a}\) (\(\lambda \neq 0\)). Any two vectors are coplanar; three are coplanar if one is a linear combination of the other two (when those two are non-collinear).</li>
+      <li><strong>Position Vector:</strong> \(\overrightarrow{OP} = \vec{r}\); for \(A(\vec{a})\) and \(B(\vec{b})\), \(\overrightarrow{AB} = \vec{b} - \vec{a}\).</li>
+    </ul>
+    <p><strong>Misconception:</strong> Magnitude and direction alone do not define a vector; finite 3D rotations do not commute and are not vectors.</p>
+  </section>
+
+  <section class="concept-card" lang="bn" data-tutorial-kind="concept" data-tutorial-id="concept-1" data-tutorial-language="bengali" data-syllabus-items="1">
+    <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+    <h3>১.১ স্কেলার, ভেক্টর, ভেক্টরের প্রকারভেদ ও অবস্থান ভেক্টর</h3>
+    <p><strong>স্কেলার</strong> রাশির কেবল মান আছে (যেমন ভর, দ্রুতি)। <strong>ভেক্টর</strong> \(\vec{a} = \overrightarrow{AB}\)-এর মান \(|\vec{a}| \ge 0\) ও দিক আছে এবং তা ভেক্টর যোগের সূত্র মেনে চলে।</p>
+    <ul>
+      <li><strong>শূন্য ভেক্টর (\(\vec{0}\)):</strong> মান \(0\), দিক অনির্দিষ্ট। <strong>একক ভেক্টর (\(\hat{a}\)):</strong> \(\hat{a} = \dfrac{\vec{a}}{|\vec{a}|}\) (\(\vec{a} \neq \vec{0}\))।</li>
+      <li><strong>সমান ও বিপরীত ভেক্টর:</strong> মান ও দিক অভিন্ন হলে \(\vec{a} = \vec{b}\) (মুক্ত ভেক্টর); \(-\vec{a}\)-এর দিক বিপরীত।</li>
+      <li><strong>সমরেখ ও সমতলীয় ভেক্টর:</strong> সমরেখ হলে \(\vec{b} = \lambda \vec{a}\) (\(\lambda \neq 0\))। যেকোনো দুটি ভেক্টর সমতলীয়; তিনটি ভেক্টর সমতলীয় হয় যদি একটিকে অপর দুটির রৈখিক সমাবেশ রূপে লেখা যায় (যখন অপর দুটি অসমরেখ)।</li>
+      <li><strong>অবস্থান ভেক্টর:</strong> \(\overrightarrow{OP} = \vec{r}\); \(A(\vec{a})\) ও \(B(\vec{b})\)-এর জন্য \(\overrightarrow{AB} = \vec{b} - \vec{a}\)।</li>
+    </ul>
+    <p><strong>ভ্রান্ত ধারণা:</strong> কেবল মান ও দিক থাকলেই ভেক্টর হয় না; ত্রিমাত্রিক সসীম ঘূর্ণন বিনিময়যোগ্য নয়, তাই তা ভেক্টর নয়।</p>
+  </section>
+
+  <section class="concept-card" lang="en" data-tutorial-kind="concept" data-tutorial-id="concept-2" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English</span>
+    <h3>1.2 Vector Addition, Subtraction, and Scalar Multiplication</h3>
+    <p><strong>Triangle Law:</strong> Tail of \(\vec{b}\) at head of \(\vec{a}\) gives \(\vec{a} + \vec{b}\) from tail of \(\vec{a}\) to head of \(\vec{b}\). <strong>Parallelogram Law:</strong> With \(\vec{a}, \vec{b}\) tail-to-tail at \(O\), the diagonal from \(O\) is \(\vec{a}+\vec{b}\) and the other is \(\vec{a}-\vec{b}\). <strong>Polygon Law:</strong> Closed head-to-tail vectors sum to \(\vec{0}\).</p>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 420 165" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="aB1" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#2563EB"/></marker>
+          <marker id="aT1" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#0D9488"/></marker>
+          <marker id="aD1" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#1E293B"/></marker>
+        </defs>
+        <line x1="105" y1="40" x2="295" y2="40" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <line x1="245" y1="130" x2="295" y2="40" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <line x1="55" y1="130" x2="240" y2="130" stroke="#2563EB" stroke-width="2.3" marker-end="url(#aB1)"/>
+        <line x1="55" y1="130" x2="103" y2="44" stroke="#0D9488" stroke-width="2.3" marker-end="url(#aT1)"/>
+        <line x1="55" y1="130" x2="290" y2="42" stroke="#1E293B" stroke-width="2.5" marker-end="url(#aD1)"/>
+        <text x="42" y="142" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">O</text>
+        <text x="145" y="150" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">a</text>
+        <text x="66" y="82" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488">b</text>
+        <text x="180" y="75" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">R = a + b</text>
+        <text x="95" y="115" font-family="sans-serif" font-size="11" fill="#475569">θ</text>
+      </svg>
+      <p class="diagram-caption">Parallelogram law: vectors a and b at angle θ give resultant R = a + b.</p>
+    </div>
+    <div class="formula-box">
+      \[
+        |\vec{a} + \vec{b}| = \sqrt{a^2 + b^2 + 2ab\cos\theta}, \qquad \tan\alpha = \frac{b\sin\theta}{a + b\cos\theta}, \qquad |\vec{a} - \vec{b}| = \sqrt{a^2 + b^2 - 2ab\cos\theta}
+      \]
+      <p>Triangle inequalities: \(\big||\vec{a}| - |\vec{b}|\big| \le |\vec{a} + \vec{b}| \le |\vec{a}| + |\vec{b}|\). Scalar multiple: \(|k\vec{a}| = |k||\vec{a}|\).</p>
+    </div>
+  </section>
+
+  <section class="concept-card" lang="bn" data-tutorial-kind="concept" data-tutorial-id="concept-2" data-tutorial-language="bengali" data-syllabus-items="1">
+    <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+    <h3>১.২ ভেক্টরের যোগ, বিয়োগ এবং স্কেলার গুণ</h3>
+    <p><strong>ত্রিভুজ সূত্র:</strong> \(\vec{a}\)-এর প্রান্তে \(\vec{b}\)-এর প্রারম্ভ বসালে সমাপনী ভেক্টর \(\vec{a} + \vec{b}\)। <strong>সামান্তরিক সূত্র:</strong> \(O\) বিন্দু থেকে \(\vec{a}, \vec{b}\) অঙ্কন করলে \(O\)-গামী কর্ণ \(\vec{a}+\vec{b}\) এবং অপর কর্ণ \(\vec{a}-\vec{b}\)। <strong>বহুভুজ সূত্র:</strong> বদ্ধ বহুভুজ গঠনকারী ভেক্টরের যোগফল \(\vec{0}\)।</p>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 420 165" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="aB2" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#2563EB"/></marker>
+          <marker id="aT2" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#0D9488"/></marker>
+          <marker id="aD2" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#1E293B"/></marker>
+        </defs>
+        <line x1="105" y1="40" x2="295" y2="40" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <line x1="245" y1="130" x2="295" y2="40" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <line x1="55" y1="130" x2="240" y2="130" stroke="#2563EB" stroke-width="2.3" marker-end="url(#aB2)"/>
+        <line x1="55" y1="130" x2="103" y2="44" stroke="#0D9488" stroke-width="2.3" marker-end="url(#aT2)"/>
+        <line x1="55" y1="130" x2="290" y2="42" stroke="#1E293B" stroke-width="2.5" marker-end="url(#aD2)"/>
+        <text x="42" y="142" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">O</text>
+        <text x="145" y="150" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">a</text>
+        <text x="66" y="82" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488">b</text>
+        <text x="180" y="75" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">R = a + b</text>
+        <text x="95" y="115" font-family="sans-serif" font-size="11" fill="#475569">θ</text>
+      </svg>
+      <p class="diagram-caption">সামান্তরিক সূত্র: θ কোণে অবস্থিত a ও b ভেক্টরের লব্ধি R = a + b।</p>
+    </div>
+    <div class="formula-box">
+      \[
+        |\vec{a} + \vec{b}| = \sqrt{a^2 + b^2 + 2ab\cos\theta}, \qquad \tan\alpha = \frac{b\sin\theta}{a + b\cos\theta}, \qquad |\vec{a} - \vec{b}| = \sqrt{a^2 + b^2 - 2ab\cos\theta}
+      \]
+      <p>ত্রিভুজ অসমতা: \(\big||\vec{a}| - |\vec{b}|\big| \le |\vec{a} + \vec{b}| \le |\vec{a}| + |\vec{b}|\)। স্কেলার গুণ: \(|k\vec{a}| = |k||\vec{a}|\)।</p>
+    </div>
+  </section>
+
+  <section class="concept-card" lang="en" data-tutorial-kind="concept" data-tutorial-id="concept-3" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English</span>
+    <h3>1.3 Components in 2D and 3D, Direction Cosines, and Section Formula</h3>
+    <p>With orthogonal unit vectors \(\hat{i}, \hat{j}, \hat{k}\) along the \(x\)-, \(y\)-, and \(z\)-axes, \(\vec{r} = \overrightarrow{OP} = x\hat{i} + y\hat{j} + z\hat{k}\) has magnitude \(|\vec{r}| = \sqrt{x^2 + y^2 + z^2}\) (in 2D, \(z = 0\)). For \(P_1(x_1,y_1,z_1)\) and \(P_2(x_2,y_2,z_2)\), \(\overrightarrow{P_1 P_2} = (x_2-x_1)\hat{i} + (y_2-y_1)\hat{j} + (z_2-z_1)\hat{k}\).</p>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 380 180" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="aAx1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#475569"/></marker>
+          <marker id="aV1" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#2563EB"/></marker>
+        </defs>
+        <line x1="95" y1="125" x2="95" y2="18" stroke="#475569" stroke-width="1.5" marker-end="url(#aAx1)"/>
+        <line x1="95" y1="125" x2="290" y2="125" stroke="#475569" stroke-width="1.5" marker-end="url(#aAx1)"/>
+        <line x1="95" y1="125" x2="35" y2="168" stroke="#475569" stroke-width="1.5" marker-end="url(#aAx1)"/>
+        <line x1="65" y1="147" x2="215" y2="147" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="4,3"/>
+        <line x1="245" y1="125" x2="215" y2="147" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="4,3"/>
+        <line x1="215" y1="147" x2="215" y2="55" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="4,3"/>
+        <line x1="95" y1="125" x2="211" y2="58" stroke="#2563EB" stroke-width="2.4" marker-end="url(#aV1)"/>
+        <circle cx="215" cy="55" r="3.5" fill="#0D9488"/>
+        <text x="101" y="20" font-family="sans-serif" font-size="11" font-weight="bold" fill="#475569">z</text>
+        <text x="296" y="129" font-family="sans-serif" font-size="11" font-weight="bold" fill="#475569">y</text>
+        <text x="24" y="174" font-family="sans-serif" font-size="11" font-weight="bold" fill="#475569">x</text>
+        <text x="82" y="122" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1E293B">O</text>
+        <text x="222" y="54" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0D9488">P(x, y, z)</text>
+        <text x="155" y="84" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">r</text>
+        <text x="108" y="98" font-family="sans-serif" font-size="10" fill="#1E293B">γ</text>
+        <text x="135" y="120" font-family="sans-serif" font-size="10" fill="#1E293B">β</text>
+        <text x="90" y="144" font-family="sans-serif" font-size="10" fill="#1E293B">α</text>
+      </svg>
+      <p class="diagram-caption">3D vector r = xi + yj + zk with direction angles α, β, γ.</p>
+    </div>
+    <div class="formula-box">
+      <p><strong>Direction Cosines &amp; Ratios:</strong> \(l = \cos\alpha = \dfrac{x}{|\vec{r}|}\), \(m = \cos\beta = \dfrac{y}{|\vec{r}|}\), \(n = \cos\gamma = \dfrac{z}{|\vec{r}|}\), with \(l^2 + m^2 + n^2 = 1\) and \(\hat{r} = l\hat{i} + m\hat{j} + n\hat{k}\). Any triple \((a,b,c) = k(l,m,n)\) (\(k \neq 0\)) is a set of direction ratios.</p>
+      <p><strong>Section Formula:</strong> Point \(P\) dividing \(AB\) in ratio \(m:n\) has position vector \(\vec{r} = \dfrac{m\vec{b} + n\vec{a}}{m + n}\) (internal) or \(\vec{r} = \dfrac{m\vec{b} - n\vec{a}}{m - n}\) (external, \(m \neq n\)).</p>
+    </div>
+  </section>
+
+  <section class="concept-card" lang="bn" data-tutorial-kind="concept" data-tutorial-id="concept-3" data-tutorial-language="bengali" data-syllabus-items="1">
+    <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+    <h3>১.৩ 2D ও 3D উপাংশ, দিক কোসাইন এবং বিভাজন সূত্র</h3>
+    <p>\(x\)-, \(y\)- ও \(z\)-অক্ষ বরাবর লম্ব একক ভেক্টর \(\hat{i}, \hat{j}, \hat{k}\) হলে, \(\vec{r} = \overrightarrow{OP} = x\hat{i} + y\hat{j} + z\hat{k}\) এবং \(|\vec{r}| = \sqrt{x^2 + y^2 + z^2}\) (2D-তে \(z = 0\))। \(P_1, P_2\)-এর জন্য \(\overrightarrow{P_1 P_2} = (x_2-x_1)\hat{i} + (y_2-y_1)\hat{j} + (z_2-z_1)\hat{k}\)।</p>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 380 180" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="aAx2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#475569"/></marker>
+          <marker id="aV2" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#2563EB"/></marker>
+        </defs>
+        <line x1="95" y1="125" x2="95" y2="18" stroke="#475569" stroke-width="1.5" marker-end="url(#aAx2)"/>
+        <line x1="95" y1="125" x2="290" y2="125" stroke="#475569" stroke-width="1.5" marker-end="url(#aAx2)"/>
+        <line x1="95" y1="125" x2="35" y2="168" stroke="#475569" stroke-width="1.5" marker-end="url(#aAx2)"/>
+        <line x1="65" y1="147" x2="215" y2="147" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="4,3"/>
+        <line x1="245" y1="125" x2="215" y2="147" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="4,3"/>
+        <line x1="215" y1="147" x2="215" y2="55" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="4,3"/>
+        <line x1="95" y1="125" x2="211" y2="58" stroke="#2563EB" stroke-width="2.4" marker-end="url(#aV2)"/>
+        <circle cx="215" cy="55" r="3.5" fill="#0D9488"/>
+        <text x="101" y="20" font-family="sans-serif" font-size="11" font-weight="bold" fill="#475569">z</text>
+        <text x="296" y="129" font-family="sans-serif" font-size="11" font-weight="bold" fill="#475569">y</text>
+        <text x="24" y="174" font-family="sans-serif" font-size="11" font-weight="bold" fill="#475569">x</text>
+        <text x="82" y="122" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1E293B">O</text>
+        <text x="222" y="54" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0D9488">P(x, y, z)</text>
+        <text x="155" y="84" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">r</text>
+        <text x="108" y="98" font-family="sans-serif" font-size="10" fill="#1E293B">γ</text>
+        <text x="135" y="120" font-family="sans-serif" font-size="10" fill="#1E293B">β</text>
+        <text x="90" y="144" font-family="sans-serif" font-size="10" fill="#1E293B">α</text>
+      </svg>
+      <p class="diagram-caption">ত্রিমাত্রিক ভেক্টর r = xi + yj + zk-এর দিক কোণ α, β, γ।</p>
+    </div>
+    <div class="formula-box">
+      <p><strong>দিক কোসাইন ও অনুপাত:</strong> \(l = \cos\alpha = \dfrac{x}{|\vec{r}|}\), \(m = \cos\beta = \dfrac{y}{|\vec{r}|}\), \(n = \cos\gamma = \dfrac{z}{|\vec{r}|}\), যেখানে \(l^2 + m^2 + n^2 = 1\) এবং \(\hat{r} = l\hat{i} + m\hat{j} + n\hat{k}\)। \((a,b,c) = k(l,m,n)\) (\(k \neq 0\)) হলো দিক অনুপাত।</p>
+      <p><strong>বিভাজন সূত্র:</strong> \(AB\)-কে \(m:n\) অনুপাতে বিভক্তকারী \(P\)-এর অবস্থান ভেক্টর \(\vec{r} = \dfrac{m\vec{b} + n\vec{a}}{m + n}\) (অন্তর্বিভাজন) বা \(\vec{r} = \dfrac{m\vec{b} - n\vec{a}}{m - n}\) (বহির্বিভাজন, \(m \neq n\))।</p>
+    </div>
+  </section>
+
+  <h2>2. Scalar (Dot) Product and Vector (Cross) Product &amp; স্কেলার (ডট) গুণফল ও ভেক্টর (ক্রস) গুণফল</h2>
+
+  <section class="concept-card" lang="en" data-tutorial-kind="concept" data-tutorial-id="concept-4" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge lang-en">English</span>
+    <h3>2.1 Scalar (Dot) Product, Angle, Orthogonality, and Projection</h3>
+    <p>For \(\vec{a}, \vec{b}\) at tail-to-tail angle \(\theta \in [0, \pi]\), \(\vec{a} \cdot \vec{b} = |\vec{a}|\,|\vec{b}|\cos\theta = a_1 b_1 + a_2 b_2 + a_3 b_3\). It is commutative and distributive, with \(\vec{a}\cdot\vec{a} = |\vec{a}|^2\) and \(|\vec{a} \pm \vec{b}|^2 = |\vec{a}|^2 + |\vec{b}|^2 \pm 2(\vec{a}\cdot\vec{b})\).</p>
+    <ul>
+      <li><strong>Orthogonality &amp; Angle:</strong> \(\cos\theta = \dfrac{\vec{a}\cdot\vec{b}}{|\vec{a}|\,|\vec{b}|}\); \(\vec{a} \perp \vec{b} \iff \vec{a}\cdot\vec{b} = 0\).</li>
+      <li><strong>Cauchy–Schwarz &amp; Work:</strong> \(|\vec{a}\cdot\vec{b}| \le |\vec{a}|\,|\vec{b}|\); work done by \(\vec{F}\) over \(\vec{d}\) is \(W = \vec{F}\cdot\vec{d}\).</li>
+    </ul>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 400 145" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="aB3" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#2563EB"/></marker>
+          <marker id="aT3" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#0D9488"/></marker>
+          <marker id="aD3" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#1E293B"/></marker>
+        </defs>
+        <line x1="50" y1="110" x2="345" y2="110" stroke="#2563EB" stroke-width="2.1" marker-end="url(#aB3)"/>
+        <line x1="50" y1="110" x2="215" y2="30" stroke="#0D9488" stroke-width="2.2" marker-end="url(#aT3)"/>
+        <line x1="218" y1="29" x2="218" y2="110" stroke="#64748B" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <line x1="50" y1="110" x2="214" y2="110" stroke="#1E293B" stroke-width="2.6" marker-end="url(#aD3)"/>
+        <text x="38" y="118" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">O</text>
+        <text x="350" y="114" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">a</text>
+        <text x="120" y="64" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488">b</text>
+        <text x="95" y="102" font-family="sans-serif" font-size="11" fill="#475569">θ</text>
+        <text x="115" y="132" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1E293B">|b| cos θ</text>
+      </svg>
+      <p class="diagram-caption">Scalar projection of b onto a is |b| cos θ = (a · b)/|a|.</p>
+    </div>
+    <div class="formula-box">
+      <p><strong>Projections of \(\vec{b}\) onto \(\vec{a}\) (\(\vec{a} \neq \vec{0}\)):</strong> Scalar \(= \dfrac{\vec{a}\cdot\vec{b}}{|\vec{a}|}\); vector \(\vec{b}_{\parallel} = \left(\dfrac{\vec{a}\cdot\vec{b}}{|\vec{a}|^2}\right)\vec{a}\); perpendicular component \(\vec{b}_{\perp} = \vec{b} - \vec{b}_{\parallel}\).</p>
+    </div>
+  </section>
+
+  <section class="concept-card" lang="bn" data-tutorial-kind="concept" data-tutorial-id="concept-4" data-tutorial-language="bengali" data-syllabus-items="2">
+    <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+    <h3>২.১ স্কেলার (ডট) গুণফল, মধ্যবর্তী কোণ, লম্বত্ব ও অভিক্ষেপ</h3>
+    <p>\(\theta \in [0, \pi]\) কোণে \(\vec{a}, \vec{b}\)-এর ডট গুণফল \(\vec{a} \cdot \vec{b} = |\vec{a}|\,|\vec{b}|\cos\theta = a_1 b_1 + a_2 b_2 + a_3 b_3\)। এটি বিনিময় ও বণ্টন নিয়ম মানে এবং \(\vec{a}\cdot\vec{a} = |\vec{a}|^2\), \(|\vec{a} \pm \vec{b}|^2 = |\vec{a}|^2 + |\vec{b}|^2 \pm 2(\vec{a}\cdot\vec{b})\)।</p>
+    <ul>
+      <li><strong>লম্বত্ব ও কোণ:</strong> \(\cos\theta = \dfrac{\vec{a}\cdot\vec{b}}{|\vec{a}|\,|\vec{b}|}\); \(\vec{a} \perp \vec{b} \iff \vec{a}\cdot\vec{b} = 0\)।</li>
+      <li><strong>কশি–শোয়ার্জ ও কৃতকার্য:</strong> \(|\vec{a}\cdot\vec{b}| \le |\vec{a}|\,|\vec{b}|\); \(\vec{F}\) বল দ্বারা \(\vec{d}\) সরণে কৃতকার্য \(W = \vec{F}\cdot\vec{d}\)।</li>
+    </ul>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 400 145" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="aB4" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#2563EB"/></marker>
+          <marker id="aT4" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#0D9488"/></marker>
+          <marker id="aD4" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#1E293B"/></marker>
+        </defs>
+        <line x1="50" y1="110" x2="345" y2="110" stroke="#2563EB" stroke-width="2.1" marker-end="url(#aB4)"/>
+        <line x1="50" y1="110" x2="215" y2="30" stroke="#0D9488" stroke-width="2.2" marker-end="url(#aT4)"/>
+        <line x1="218" y1="29" x2="218" y2="110" stroke="#64748B" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <line x1="50" y1="110" x2="214" y2="110" stroke="#1E293B" stroke-width="2.6" marker-end="url(#aD4)"/>
+        <text x="38" y="118" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">O</text>
+        <text x="350" y="114" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">a</text>
+        <text x="120" y="64" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488">b</text>
+        <text x="95" y="102" font-family="sans-serif" font-size="11" fill="#475569">θ</text>
+        <text x="115" y="132" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1E293B">|b| cos θ</text>
+      </svg>
+      <p class="diagram-caption">a-এর ওপর b-এর স্কেলার অভিক্ষেপ হলো |b| cos θ = (a · b)/|a|।</p>
+    </div>
+    <div class="formula-box">
+      <p><strong>\(\vec{a}\)-এর ওপর \(\vec{b}\)-এর অভিক্ষেপ (\(\vec{a} \neq \vec{0}\)):</strong> স্কেলার \(= \dfrac{\vec{a}\cdot\vec{b}}{|\vec{a}|}\); ভেক্টর \(\vec{b}_{\parallel} = \left(\dfrac{\vec{a}\cdot\vec{b}}{|\vec{a}|^2}\right)\vec{a}\); লম্ব উপাংশ \(\vec{b}_{\perp} = \vec{b} - \vec{b}_{\parallel}\)।</p>
+    </div>
+  </section>
+
+  <section class="concept-card" lang="en" data-tutorial-kind="concept" data-tutorial-id="concept-5" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge lang-en">English</span>
+    <h3>2.2 Vector (Cross) Product, Geometric Area, and Lagrange's Identity</h3>
+    <p>The <strong>cross product</strong> \(\vec{a} \times \vec{b} = \big(|\vec{a}|\,|\vec{b}|\sin\theta\big)\hat{n}\), where \(\hat{n}\) is the right-handed unit normal to \(\vec{a}\) and \(\vec{b}\). It is anti-commutative (\(\vec{a}\times\vec{b} = -\vec{b}\times\vec{a}\)), and \(\vec{a}\times\vec{b} = \vec{0}\) if collinear.</p>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 400 175" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="aB5" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#2563EB"/></marker>
+          <marker id="aT5" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#0D9488"/></marker>
+          <marker id="aD5" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#1E293B"/></marker>
+        </defs>
+        <polygon points="85,140 250,140 320,92 155,92" fill="#EFF6FF" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="4,3"/>
+        <line x1="85" y1="140" x2="245" y2="140" stroke="#2563EB" stroke-width="2.3" marker-end="url(#aB5)"/>
+        <line x1="85" y1="140" x2="151" y2="95" stroke="#0D9488" stroke-width="2.3" marker-end="url(#aT5)"/>
+        <line x1="85" y1="140" x2="85" y2="25" stroke="#1E293B" stroke-width="2.5" marker-end="url(#aD5)"/>
+        <text x="72" y="152" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1E293B">O</text>
+        <text x="170" y="157" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">a</text>
+        <text x="103" y="112" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488">b</text>
+        <text x="93" y="38" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">a × b</text>
+        <text x="195" y="122" font-family="sans-serif" font-size="11" fill="#475569">Area = |a × b|</text>
+      </svg>
+      <p class="diagram-caption">Cross product a × b is perpendicular to a and b with magnitude equal to parallelogram area.</p>
+    </div>
+    <div class="formula-box">
+      \[
+        \vec{a} \times \vec{b} = \begin{vmatrix} \hat{i} &amp; \hat{j} &amp; \hat{k} \\ a_1 &amp; a_2 &amp; a_3 \\ b_1 &amp; b_2 &amp; b_3 \end{vmatrix}, \qquad |\vec{a} \times \vec{b}|^2 + (\vec{a} \cdot \vec{b})^2 = |\vec{a}|^2 |\vec{b}|^2
+      \]
+      <p>Unit normals: \(\pm\dfrac{\vec{a}\times\vec{b}}{|\vec{a}\times\vec{b}|}\); parallelogram area \(|\vec{a}\times\vec{b}|\) (sides) or \(\dfrac{1}{2}|\vec{d}_1\times\vec{d}_2|\) (diagonals); \(\triangle ABC\) area \(\dfrac{1}{2}|\overrightarrow{AB}\times\overrightarrow{AC}|\).</p>
+    </div>
+  </section>
+
+  <section class="concept-card" lang="bn" data-tutorial-kind="concept" data-tutorial-id="concept-5" data-tutorial-language="bengali" data-syllabus-items="2">
+    <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+    <h3>২.২ ভেক্টর (ক্রস) গুণফল, জ্যামিতিক ক্ষেত্রফল ও ল্যাগ্রেঞ্জের অভেদ</h3>
+    <p><strong>ক্রস গুণফল</strong> \(\vec{a} \times \vec{b} = \big(|\vec{a}|\,|\vec{b}|\sin\theta\big)\hat{n}\), যেখানে \(\hat{n}\) হলো \(\vec{a}, \vec{b}\)-এর ওপর লম্ব ডান-হাতি একক ভেক্টর। এটি বিপরীত-বিনিময়যোগ্য (\(\vec{a}\times\vec{b} = -\vec{b}\times\vec{a}\)) এবং সমরেখ হলে \(\vec{a}\times\vec{b} = \vec{0}\)।</p>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 400 175" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="aB6" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#2563EB"/></marker>
+          <marker id="aT6" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#0D9488"/></marker>
+          <marker id="aD6" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#1E293B"/></marker>
+        </defs>
+        <polygon points="85,140 250,140 320,92 155,92" fill="#EFF6FF" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="4,3"/>
+        <line x1="85" y1="140" x2="245" y2="140" stroke="#2563EB" stroke-width="2.3" marker-end="url(#aB6)"/>
+        <line x1="85" y1="140" x2="151" y2="95" stroke="#0D9488" stroke-width="2.3" marker-end="url(#aT6)"/>
+        <line x1="85" y1="140" x2="85" y2="25" stroke="#1E293B" stroke-width="2.5" marker-end="url(#aD6)"/>
+        <text x="72" y="152" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1E293B">O</text>
+        <text x="170" y="157" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">a</text>
+        <text x="103" y="112" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488">b</text>
+        <text x="93" y="38" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">a × b</text>
+        <text x="188" y="122" font-family="sans-serif" font-size="11" fill="#475569">ক্ষেত্রফল = |a × b|</text>
+      </svg>
+      <p class="diagram-caption">ক্রস গুণফল a × b হলো a ও b-এর ওপর লম্ব এবং এর মান সামান্তরিকের ক্ষেত্রফলের সমান।</p>
+    </div>
+    <div class="formula-box">
+      \[
+        \vec{a} \times \vec{b} = \begin{vmatrix} \hat{i} &amp; \hat{j} &amp; \hat{k} \\ a_1 &amp; a_2 &amp; a_3 \\ b_1 &amp; b_2 &amp; b_3 \end{vmatrix}, \qquad |\vec{a} \times \vec{b}|^2 + (\vec{a} \cdot \vec{b})^2 = |\vec{a}|^2 |\vec{b}|^2
+      \]
+      <p>লম্ব একক ভেক্টর: \(\pm\dfrac{\vec{a}\times\vec{b}}{|\vec{a}\times\vec{b}|}\); সামান্তরিকের ক্ষেত্রফল \(|\vec{a}\times\vec{b}|\) (বাহু) বা \(\dfrac{1}{2}|\vec{d}_1\times\vec{d}_2|\) (কর্ণ); \(\triangle ABC\)-এর ক্ষেত্রফল \(\dfrac{1}{2}|\overrightarrow{AB}\times\overrightarrow{AC}|\)।</p>
+    </div>
+  </section>
+
+  <h2>3. Worked Examples &amp; সমাধানকৃত উদাহরণ</h2>
+
+  <article class="example-card" lang="en" data-tutorial-kind="example" data-tutorial-id="example-1" data-tutorial-language="english">
+    <span class="lang-badge lang-en">English</span>
+    <h3>Example 1: Resultant of Two Forces Using the Parallelogram Law</h3>
+    <p><strong>Problem:</strong> Suppose two forces of magnitudes \(6\,\mathrm{N}\) and \(10\,\mathrm{N}\) act at \(60^\circ\) to each other. Find their resultant magnitude and its angle with the \(6\,\mathrm{N}\) force.</p>
+    <p><strong>Solution:</strong> \(R = \sqrt{6^2 + 10^2 + 2(6)(10)\cos 60^\circ} = \sqrt{36 + 100 + 60} = 14\,\mathrm{N}\), and \(\tan\alpha = \dfrac{10\sin 60^\circ}{6 + 10\cos 60^\circ} = \dfrac{5\sqrt{3}}{11}\), so \(\alpha = \tan^{-1}\!\left(\dfrac{5\sqrt{3}}{11}\right)\).</p>
+  </article>
+
+  <article class="example-card" lang="bn" data-tutorial-kind="example" data-tutorial-id="example-1" data-tutorial-language="bengali">
+    <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+    <h3>উদাহরণ ১: সামান্তরিক সূত্রের সাহায্যে দুটি বলের লব্ধি নির্ণয়</h3>
+    <p><strong>সমস্যা:</strong> \(6\,\mathrm{N}\) ও \(10\,\mathrm{N}\) মানের দুটি বল \(60^\circ\) কোণে ক্রিয়া করলে লব্ধির মান ও \(6\,\mathrm{N}\) বলের সাথে এর কোণ নির্ণয় করো।</p>
+    <p><strong>সমাধান:</strong> \(R = \sqrt{6^2 + 10^2 + 2(6)(10)\cos 60^\circ} = \sqrt{196} = 14\,\mathrm{N}\), এবং \(\tan\alpha = \dfrac{10\sin 60^\circ}{6 + 10\cos 60^\circ} = \dfrac{5\sqrt{3}}{11}\), অর্থাৎ \(\alpha = \tan^{-1}\!\left(\dfrac{5\sqrt{3}}{11}\right)\)।</p>
+  </article>
+
+  <article class="example-card" lang="en" data-tutorial-kind="example" data-tutorial-id="example-2" data-tutorial-language="english">
+    <span class="lang-badge lang-en">English</span>
+    <h3>Example 2: Reconstructing 3D Components from Direction Angles</h3>
+    <p><strong>Problem:</strong> A vector \(\vec{v}\) of magnitude \(8\) makes angles \(60^\circ\) and \(45^\circ\) with the positive \(x\)- and \(y\)-axes, and an acute angle \(\gamma\) with the positive \(z\)-axis. Find \(\gamma\) and \(\vec{v}\).</p>
+    <p><strong>Solution:</strong> From \(l^2+m^2+n^2=1\), \(\frac{1}{4}+\frac{1}{2}+\cos^2\gamma=1 \implies \cos\gamma=\frac{1}{2}\) (acute), so \(\gamma=60^\circ\) and \(\vec{v} = 8\left(\frac{1}{2}\hat{i}+\frac{1}{\sqrt{2}}\hat{j}+\frac{1}{2}\hat{k}\right) = 4\hat{i}+4\sqrt{2}\hat{j}+4\hat{k}\).</p>
+  </article>
+
+  <article class="example-card" lang="bn" data-tutorial-kind="example" data-tutorial-id="example-2" data-tutorial-language="bengali">
+    <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+    <h3>উদাহরণ ২: দিক কোণ থেকে 3D ভেক্টরের উপাংশ নির্ণয়</h3>
+    <p><strong>সমস্যা:</strong> \(8\) মানের \(\vec{v}\) ধনাত্মক \(x\)- ও \(y\)-অক্ষের সাথে \(60^\circ\) ও \(45^\circ\) এবং \(z\)-অক্ষের সাথে সূক্ষ্মকোণ \(\gamma\) উৎপন্ন করে। \(\gamma\) ও \(\vec{v}\) নির্ণয় করো।</p>
+    <p><strong>সমাধান:</strong> \(l^2+m^2+n^2=1\) থেকে \(\frac{1}{4}+\frac{1}{2}+\cos^2\gamma=1 \implies \cos\gamma=\frac{1}{2}\), তাই \(\gamma=60^\circ\) এবং \(\vec{v} = 4\hat{i}+4\sqrt{2}\hat{j}+4\hat{k}\)।</p>
+  </article>
+
+  <article class="example-card" lang="en" data-tutorial-kind="example" data-tutorial-id="example-3" data-tutorial-language="english">
+    <span class="lang-badge lang-en">English</span>
+    <h3>Example 3: Section Formula and Collinearity in 3D</h3>
+    <p><strong>Problem:</strong> Given \(A(1,-2,3)\) and \(B(4,1,-3)\), find \(P\) dividing \(AB\) internally in ratio \(2:1\), and check if \(C(7,4,-9)\) is collinear with \(A\) and \(B\).</p>
+    <p><strong>Solution:</strong> \(\vec{p} = \dfrac{2(4,1,-3)+(1,-2,3)}{3} = (3,0,-1)\). Also \(\overrightarrow{AB}=(3,3,-6)\) and \(\overrightarrow{AC}=(6,6,-12)=2\overrightarrow{AB}\), so \(A,B,C\) are collinear.</p>
+  </article>
+
+  <article class="example-card" lang="bn" data-tutorial-kind="example" data-tutorial-id="example-3" data-tutorial-language="bengali">
+    <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+    <h3>উদাহরণ ৩: বিভাজন সূত্র ও 3D-তে সমরেখতা যাচাই</h3>
+    <p><strong>সমস্যা:</strong> \(A(1,-2,3)\) ও \(B(4,1,-3)\) হলে \(AB\)-কে \(2:1\) অনুপাতে অন্তর্বিভক্তকারী \(P\) নির্ণয় করো এবং \(C(7,4,-9)\) সমরেখ কি না যাচাই করো।</p>
+    <p><strong>সমাধান:</strong> \(\vec{p} = \dfrac{2(4,1,-3)+(1,-2,3)}{3} = (3,0,-1)\)। এছাড়া \(\overrightarrow{AB}=(3,3,-6)\) ও \(\overrightarrow{AC}=(6,6,-12)=2\overrightarrow{AB}\), তাই \(A,B,C\) সমরেখ।</p>
+  </article>
+
+  <article class="example-card" lang="en" data-tutorial-kind="example" data-tutorial-id="example-4" data-tutorial-language="english">
+    <span class="lang-badge lang-en">English</span>
+    <h3>Example 4: Finding an Unknown Parameter Using Orthogonality</h3>
+    <p><strong>Problem:</strong> Let \(\vec{a}=\hat{i}-2\hat{j}+3\hat{k}\), \(\vec{b}=2\hat{i}+\hat{j}-\hat{k}\), \(\vec{c}=\hat{i}+\hat{j}+\hat{k}\). Find \(\lambda\) so that \(\vec{a}+\lambda\vec{b} \perp \vec{c}\).</p>
+    <p><strong>Solution:</strong> \((\vec{a}+\lambda\vec{b})\cdot\vec{c}=0 \implies \vec{a}\cdot\vec{c}+\lambda(\vec{b}\cdot\vec{c})=0\). Since \(\vec{a}\cdot\vec{c}=2\) and \(\vec{b}\cdot\vec{c}=2\), \(2+2\lambda=0 \implies \lambda=-1\).</p>
+  </article>
+
+  <article class="example-card" lang="bn" data-tutorial-kind="example" data-tutorial-id="example-4" data-tutorial-language="bengali">
+    <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+    <h3>উদাহরণ ৪: লম্বত্ব ব্যবহার করে অজানা ধ্রুবক নির্ণয়</h3>
+    <p><strong>সমস্যা:</strong> \(\vec{a}=\hat{i}-2\hat{j}+3\hat{k}\), \(\vec{b}=2\hat{i}+\hat{j}-\hat{k}\), \(\vec{c}=\hat{i}+\hat{j}+\hat{k}\)। \(\vec{a}+\lambda\vec{b} \perp \vec{c}\) হলে \(\lambda\) কত?</p>
+    <p><strong>সমাধান:</strong> \(\vec{a}\cdot\vec{c}+\lambda(\vec{b}\cdot\vec{c})=0\)। এখানে \(\vec{a}\cdot\vec{c}=2\) এবং \(\vec{b}\cdot\vec{c}=2\), তাই \(2+2\lambda=0 \implies \lambda=-1\)।</p>
+  </article>
+
+  <article class="example-card" lang="en" data-tutorial-kind="example" data-tutorial-id="example-5" data-tutorial-language="english">
+    <span class="lang-badge lang-en">English</span>
+    <h3>Example 5: Vector Projection and Orthogonal Decomposition</h3>
+    <p><strong>Problem:</strong> Decompose \(\vec{a}=2\hat{i}+3\hat{j}-6\hat{k}\) into \(\vec{a}_{\parallel}+\vec{a}_{\perp}\) relative to \(\vec{b}=\hat{i}-2\hat{j}+2\hat{k}\).</p>
+    <p><strong>Solution:</strong> \(\vec{a}\cdot\vec{b}=-16\) and \(|\vec{b}|^2=9\), so \(\vec{a}_{\parallel}=-\frac{16}{9}(\hat{i}-2\hat{j}+2\hat{k})\) and \(\vec{a}_{\perp}=\vec{a}-\vec{a}_{\parallel}=\frac{34}{9}\hat{i}-\frac{5}{9}\hat{j}-\frac{22}{9}\hat{k}\).</p>
+  </article>
+
+  <article class="example-card" lang="bn" data-tutorial-kind="example" data-tutorial-id="example-5" data-tutorial-language="bengali">
+    <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+    <h3>উদাহরণ ৫: ভেক্টর অভিক্ষেপ ও লম্ব উপাংশে বিভাজন</h3>
+    <p><strong>সমস্যা:</strong> \(\vec{b}=\hat{i}-2\hat{j}+2\hat{k}\)-এর সাপেক্ষে \(\vec{a}=2\hat{i}+3\hat{j}-6\hat{k}\)-কে \(\vec{a}_{\parallel}+\vec{a}_{\perp}\) আকারে প্রকাশ করো।</p>
+    <p><strong>সমাধান:</strong> \(\vec{a}\cdot\vec{b}=-16\) ও \(|\vec{b}|^2=9\), তাই \(\vec{a}_{\parallel}=-\frac{16}{9}(\hat{i}-2\hat{j}+2\hat{k})\) এবং \(\vec{a}_{\perp}=\frac{34}{9}\hat{i}-\frac{5}{9}\hat{j}-\frac{22}{9}\hat{k}\)।</p>
+  </article>
+
+  <article class="example-card" lang="en" data-tutorial-kind="example" data-tutorial-id="example-6" data-tutorial-language="english">
+    <span class="lang-badge lang-en">English</span>
+    <h3>Example 6: Area of a Triangle and Unit Normal via Cross Product</h3>
+    <p><strong>Problem:</strong> Find the area of \(\triangle ABC\) with \(A(1,1,2)\), \(B(2,3,5)\), \(C(1,5,5)\) and a unit normal to its plane.</p>
+    <p><strong>Solution:</strong> \(\overrightarrow{AB}=(1,2,3)\), \(\overrightarrow{AC}=(0,4,3)\), so \(\overrightarrow{AB}\times\overrightarrow{AC}=-6\hat{i}-3\hat{j}+4\hat{k}\) with magnitude \(\sqrt{61}\). Area \(=\dfrac{\sqrt{61}}{2}\), unit normal \(\hat{n}=\dfrac{-6\hat{i}-3\hat{j}+4\hat{k}}{\sqrt{61}}\).</p>
+  </article>
+
+  <article class="example-card" lang="bn" data-tutorial-kind="example" data-tutorial-id="example-6" data-tutorial-language="bengali">
+    <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+    <h3>উদাহরণ ৬: ক্রস গুণফলে ত্রিভুজের ক্ষেত্রফল ও লম্ব একক ভেক্টর</h3>
+    <p><strong>সমস্যা:</strong> \(A(1,1,2)\), \(B(2,3,5)\), \(C(1,5,5)\) শীর্ষবিশিষ্ট \(\triangle ABC\)-এর ক্ষেত্রফল ও সমতলের লম্ব একক ভেক্টর নির্ণয় করো।</p>
+    <p><strong>সমাধান:</strong> \(\overrightarrow{AB}=(1,2,3)\), \(\overrightarrow{AC}=(0,4,3) \implies \overrightarrow{AB}\times\overrightarrow{AC}=-6\hat{i}-3\hat{j}+4\hat{k}\), মান \(\sqrt{61}\)। ক্ষেত্রফল \(=\dfrac{\sqrt{61}}{2}\), লম্ব একক ভেক্টর \(\hat{n}=\dfrac{-6\hat{i}-3\hat{j}+4\hat{k}}{\sqrt{61}}\)।</p>
+  </article>
+
+  <article class="example-card" lang="en" data-tutorial-kind="example" data-tutorial-id="example-7" data-tutorial-language="english">
+    <span class="lang-badge lang-en">English</span>
+    <h3>Example 7: Magnitude Relations Using Dot Product Identities</h3>
+    <p><strong>Problem:</strong> If \(|\vec{a}|=3\), \(|\vec{b}|=4\), \(|\vec{c}|=5\) and each is perpendicular to the sum of the other two, find \(|\vec{a}+\vec{b}+\vec{c}|\).</p>
+    <p><strong>Solution:</strong> Adding \(\vec{a}\cdot(\vec{b}+\vec{c})=0\) and its cyclic counterparts gives \(2(\vec{a}\cdot\vec{b}+\vec{b}\cdot\vec{c}+\vec{c}\cdot\vec{a})=0\). Hence \(|\vec{a}+\vec{b}+\vec{c}|^2 = 9+16+25+0=50 \implies |\vec{a}+\vec{b}+\vec{c}|=5\sqrt{2}\).</p>
+  </article>
+
+  <article class="example-card" lang="bn" data-tutorial-kind="example" data-tutorial-id="example-7" data-tutorial-language="bengali">
+    <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+    <h3>উদাহরণ ৭: ডট গুণফল অভেদে মান নির্ণয়</h3>
+    <p><strong>সমস্যা:</strong> \(|\vec{a}|=3, |\vec{b}|=4, |\vec{c}|=5\) এবং প্রতিটি ভেক্টর অপর দুটির যোগফলের লম্ব হলে \(|\vec{a}+\vec{b}+\vec{c}|\) কত?</p>
+    <p><strong>সমাধান:</strong> প্রদত্ত শর্ত থেকে \(2(\vec{a}\cdot\vec{b}+\vec{b}\cdot\vec{c}+\vec{c}\cdot\vec{a})=0\)। তাই \(|\vec{a}+\vec{b}+\vec{c}|^2 = 9+16+25=50 \implies |\vec{a}+\vec{b}+\vec{c}|=5\sqrt{2}\)।</p>
+  </article>
+
+  <article class="example-card" lang="en" data-tutorial-kind="example" data-tutorial-id="example-8" data-tutorial-language="english">
+    <span class="lang-badge lang-en">English</span>
+    <h3>Example 8: Relating Dot and Cross Products via Lagrange's Identity</h3>
+    <p><strong>Problem:</strong> If \(|\vec{a}|=5\), \(|\vec{b}|=4\), \(|\vec{a}\times\vec{b}|=12\) and the angle between \(\vec{a}\) and \(\vec{b}\) is acute, find \(|\vec{a}-\vec{b}|\).</p>
+    <p><strong>Solution:</strong> \(12^2+(\vec{a}\cdot\vec{b})^2 = 25\cdot 16 = 400 \implies \vec{a}\cdot\vec{b}=16\) (acute). Thus \(|\vec{a}-\vec{b}|^2 = 25+16-32=9 \implies |\vec{a}-\vec{b}|=3\).</p>
+  </article>
+
+  <article class="example-card" lang="bn" data-tutorial-kind="example" data-tutorial-id="example-8" data-tutorial-language="bengali">
+    <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+    <h3>উদাহরণ ৮: ল্যাগ্রেঞ্জের অভেদে ডট ও ক্রস গুণফলের সম্পর্ক</h3>
+    <p><strong>সমস্যা:</strong> \(|\vec{a}|=5, |\vec{b}|=4, |\vec{a}\times\vec{b}|=12\) এবং মধ্যবর্তী কোণ সূক্ষ্মকোণ হলে \(|\vec{a}-\vec{b}|\) নির্ণয় করো।</p>
+    <p><strong>সমাধান:</strong> \(12^2+(\vec{a}\cdot\vec{b})^2=400 \implies \vec{a}\cdot\vec{b}=16\)। সুতরাং \(|\vec{a}-\vec{b}|^2 = 25+16-32=9 \implies |\vec{a}-\vec{b}|=3\)।</p>
+  </article>
+
+  <h2>4. Practice Questions (JEE Main Style) &amp; অনুশীলনী প্রশ্নাবলী (JEE Main মানের)</h2>
+
+  <article class="question-card" lang="en" data-tutorial-kind="question" data-tutorial-id="question-1" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English</span>
+    <div class="q-meta">Practice Question 1 &bull; Single-Correct MCQ &bull; Easy</div>
+    <p>Let \(\vec{a} = 3\hat{i} - 2\hat{j} + 5\hat{k}\) and \(\vec{b} = \hat{i} + 5\hat{j} + 7\hat{k}\). Find the unit vector along \(\vec{a} + \vec{b}\).</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{1}{13}(4\hat{i} + 3\hat{j} + 12\hat{k})\) &nbsp; (B) \(\frac{1}{13}(2\hat{i} - 7\hat{j} - 2\hat{k})\) &nbsp; (C) \(\frac{1}{19}(4\hat{i} + 3\hat{j} + 12\hat{k})\) &nbsp; (D) \(\frac{1}{13}(4\hat{i} - 3\hat{j} + 12\hat{k})\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (A)</div>
+    <div class="solution-block" data-tutorial-part="solution"><p><strong>Solution:</strong> \(\vec{s} = \vec{a}+\vec{b} = 4\hat{i}+3\hat{j}+12\hat{k}\), \(|\vec{s}| = \sqrt{16+9+144} = 13\), so \(\hat{s} = \frac{1}{13}(4\hat{i}+3\hat{j}+12\hat{k})\).</p></div>
+  </article>
+
+  <article class="question-card" lang="bn" data-tutorial-kind="question" data-tutorial-id="question-1" data-tutorial-language="bengali" data-syllabus-items="1">
+    <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+    <div class="q-meta">অনুশীলনী প্রশ্ন ১ &bull; একক-সঠিক MCQ &bull; সহজ</div>
+    <p>\(\vec{a} = 3\hat{i} - 2\hat{j} + 5\hat{k}\) এবং \(\vec{b} = \hat{i} + 5\hat{j} + 7\hat{k}\) হলে \(\vec{a} + \vec{b}\)-এর দিকে একক ভেক্টর কোনটি?</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{1}{13}(4\hat{i} + 3\hat{j} + 12\hat{k})\) &nbsp; (B) \(\frac{1}{13}(2\hat{i} - 7\hat{j} - 2\hat{k})\) &nbsp; (C) \(\frac{1}{19}(4\hat{i} + 3\hat{j} + 12\hat{k})\) &nbsp; (D) \(\frac{1}{13}(4\hat{i} - 3\hat{j} + 12\hat{k})\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">উত্তর: (A)</div>
+    <div class="solution-block" data-tutorial-part="solution"><p><strong>সমাধান:</strong> \(\vec{s} = 4\hat{i}+3\hat{j}+12\hat{k}\), \(|\vec{s}| = \sqrt{16+9+144} = 13\), তাই \(\hat{s} = \frac{1}{13}(4\hat{i}+3\hat{j}+12\hat{k})\)।</p></div>
+  </article>
+
+  <article class="question-card" lang="en" data-tutorial-kind="question" data-tutorial-id="question-2" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English</span>
+    <div class="q-meta">Practice Question 2 &bull; Single-Correct MCQ &bull; Easy</div>
+    <p>What are the direction cosines of \(\vec{r} = 2\hat{i} - 3\hat{j} + 6\hat{k}\)?</p>
+    <ul class="options-list">
+      <li>(A) \(\left(\frac{2}{7},\frac{3}{7},\frac{6}{7}\right)\) &nbsp; (B) \(\left(\frac{2}{7},-\frac{3}{7},\frac{6}{7}\right)\) &nbsp; (C) \(\left(\frac{2}{\sqrt{11}},-\frac{3}{\sqrt{11}},\frac{6}{\sqrt{11}}\right)\) &nbsp; (D) \(\left(-\frac{2}{7},\frac{3}{7},\frac{6}{7}\right)\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (B)</div>
+    <div class="solution-block" data-tutorial-part="solution"><p><strong>Solution:</strong> \(|\vec{r}| = \sqrt{4+9+36} = 7\), giving direction cosines \(\left(\frac{2}{7}, -\frac{3}{7}, \frac{6}{7}\right)\).</p></div>
+  </article>
+
+  <article class="question-card" lang="bn" data-tutorial-kind="question" data-tutorial-id="question-2" data-tutorial-language="bengali" data-syllabus-items="1">
+    <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+    <div class="q-meta">অনুশীলনী প্রশ্ন ২ &bull; একক-সঠিক MCQ &bull; সহজ</div>
+    <p>\(\vec{r} = 2\hat{i} - 3\hat{j} + 6\hat{k}\) ভেক্টরের দিক কোসাইনগুলি কী কী?</p>
+    <ul class="options-list">
+      <li>(A) \(\left(\frac{2}{7},\frac{3}{7},\frac{6}{7}\right)\) &nbsp; (B) \(\left(\frac{2}{7},-\frac{3}{7},\frac{6}{7}\right)\) &nbsp; (C) \(\left(\frac{2}{\sqrt{11}},-\frac{3}{\sqrt{11}},\frac{6}{\sqrt{11}}\right)\) &nbsp; (D) \(\left(-\frac{2}{7},\frac{3}{7},\frac{6}{7}\right)\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">উত্তর: (B)</div>
+    <div class="solution-block" data-tutorial-part="solution"><p><strong>সমাধান:</strong> \(|\vec{r}| = \sqrt{4+9+36} = 7\), সুতরাং দিক কোসাইন \(\left(\frac{2}{7}, -\frac{3}{7}, \frac{6}{7}\right)\)।</p></div>
+  </article>
+
+  <article class="question-card" lang="en" data-tutorial-kind="question" data-tutorial-id="question-3" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English</span>
+    <div class="q-meta">Practice Question 3 &bull; Single-Correct MCQ &bull; Medium</div>
+    <p>If \(A\) and \(B\) have position vectors \(3\vec{a} - 2\vec{b}\) and \(\vec{a} + 4\vec{b}\), find the position vector of \(P\) dividing \(AB\) externally in the ratio \(3 : 2\).</p>
+    <ul class="options-list">
+      <li>(A) \(-3\vec{a} + 16\vec{b}\) &nbsp; (B) \(3\vec{a} - 16\vec{b}\) &nbsp; (C) \(\frac{9\vec{a}+8\vec{b}}{5}\) &nbsp; (D) \(-\vec{a} + 10\vec{b}\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (A)</div>
+    <div class="solution-block" data-tutorial-part="solution"><p><strong>Solution:</strong> \(\overrightarrow{OP} = \dfrac{3(\vec{a}+4\vec{b}) - 2(3\vec{a}-2\vec{b})}{3-2} = -3\vec{a} + 16\vec{b}\).</p></div>
+  </article>
+
+  <article class="question-card" lang="bn" data-tutorial-kind="question" data-tutorial-id="question-3" data-tutorial-language="bengali" data-syllabus-items="1">
+    <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+    <div class="q-meta">অনুশীলনী প্রশ্ন ৩ &bull; একক-সঠিক MCQ &bull; মাঝারি</div>
+    <p>\(A\) ও \(B\)-এর অবস্থান ভেক্টর যথাক্রমে \(3\vec{a} - 2\vec{b}\) ও \(\vec{a} + 4\vec{b}\) হলে \(AB\)-কে \(3 : 2\) অনুপাতে বহির্বিভক্তকারী \(P\)-এর অবস্থান ভেক্টর কত?</p>
+    <ul class="options-list">
+      <li>(A) \(-3\vec{a} + 16\vec{b}\) &nbsp; (B) \(3\vec{a} - 16\vec{b}\) &nbsp; (C) \(\frac{9\vec{a}+8\vec{b}}{5}\) &nbsp; (D) \(-\vec{a} + 10\vec{b}\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">উত্তর: (A)</div>
+    <div class="solution-block" data-tutorial-part="solution"><p><strong>সমাধান:</strong> \(\overrightarrow{OP} = \dfrac{3(\vec{a}+4\vec{b}) - 2(3\vec{a}-2\vec{b})}{3-2} = -3\vec{a} + 16\vec{b}\)।</p></div>
+  </article>
+
+  <article class="question-card" lang="en" data-tutorial-kind="question" data-tutorial-id="question-4" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English</span>
+    <div class="q-meta">Practice Question 4 &bull; Single-Correct MCQ &bull; Medium</div>
+    <p>If \(A(1, 2, -1)\), \(B(3, 6, 3)\), and \(C(k, 10, 7)\) are collinear, find \(k\).</p>
+    <ul class="options-list">
+      <li>(A) \(4\) &nbsp; (B) \(5\) &nbsp; (C) \(6\) &nbsp; (D) \(7\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (B)</div>
+    <div class="solution-block" data-tutorial-part="solution"><p><strong>Solution:</strong> \(\overrightarrow{AB}=(2,4,4)\) and \(\overrightarrow{AC}=(k-1,8,8) = \lambda\overrightarrow{AB} \implies \lambda=2 \implies k-1=4 \implies k=5\).</p></div>
+  </article>
+
+  <article class="question-card" lang="bn" data-tutorial-kind="question" data-tutorial-id="question-4" data-tutorial-language="bengali" data-syllabus-items="1">
+    <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+    <div class="q-meta">অনুশীলনী প্রশ্ন ৪ &bull; একক-সঠিক MCQ &bull; মাঝারি</div>
+    <p>\(A(1, 2, -1)\), \(B(3, 6, 3)\) এবং \(C(k, 10, 7)\) সমরেখ হলে \(k\)-এর মান কত?</p>
+    <ul class="options-list">
+      <li>(A) \(4\) &nbsp; (B) \(5\) &nbsp; (C) \(6\) &nbsp; (D) \(7\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">উত্তর: (B)</div>
+    <div class="solution-block" data-tutorial-part="solution"><p><strong>সমাধান:</strong> \(\overrightarrow{AB}=(2,4,4)\) ও \(\overrightarrow{AC}=(k-1,8,8) = \lambda\overrightarrow{AB} \implies \lambda=2 \implies k-1=4 \implies k=5\)।</p></div>
+  </article>
+
+  <article class="question-card" lang="en" data-tutorial-kind="question" data-tutorial-id="question-5" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English</span>
+    <div class="q-meta">Practice Question 5 &bull; Single-Correct MCQ &bull; Medium</div>
+    <p>In a regular hexagon \(ABCDEF\) in order, let \(\overrightarrow{AB} = \vec{p}\) and \(\overrightarrow{BC} = \vec{q}\). Then \(\overrightarrow{AB} + \overrightarrow{AC} + \overrightarrow{AD} + \overrightarrow{AE} + \overrightarrow{AF}\) equals:</p>
+    <ul class="options-list">
+      <li>(A) \(3\vec{q}\) &nbsp; (B) \(4\vec{q}\) &nbsp; (C) \(6\vec{q}\) &nbsp; (D) \(3(\vec{p}+\vec{q})\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (C)</div>
+    <div class="solution-block" data-tutorial-part="solution"><p><strong>Solution:</strong> Since \(\overrightarrow{AB}=\overrightarrow{ED}\) and \(\overrightarrow{AF}=\overrightarrow{CD}\), \(\overrightarrow{AB}+\overrightarrow{AE}=\overrightarrow{AD}\) and \(\overrightarrow{AC}+\overrightarrow{AF}=\overrightarrow{AD}\). Also \(\overrightarrow{AD}=2\overrightarrow{BC}=2\vec{q}\), so the sum is \(3\overrightarrow{AD} = 6\vec{q}\).</p></div>
+  </article>
+
+  <article class="question-card" lang="bn" data-tutorial-kind="question" data-tutorial-id="question-5" data-tutorial-language="bengali" data-syllabus-items="1">
+    <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+    <div class="q-meta">অনুশীলনী প্রশ্ন ৫ &bull; একক-সঠিক MCQ &bull; মাঝারি</div>
+    <p>ক্রমানুসারে সুষম ষড়ভুজ \(ABCDEF\)-এ \(\overrightarrow{AB} = \vec{p}\) ও \(\overrightarrow{BC} = \vec{q}\) হলে \(\overrightarrow{AB} + \overrightarrow{AC} + \overrightarrow{AD} + \overrightarrow{AE} + \overrightarrow{AF}\) কত?</p>
+    <ul class="options-list">
+      <li>(A) \(3\vec{q}\) &nbsp; (B) \(4\vec{q}\) &nbsp; (C) \(6\vec{q}\) &nbsp; (D) \(3(\vec{p}+\vec{q})\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">উত্তর: (C)</div>
+    <div class="solution-block" data-tutorial-part="solution"><p><strong>সমাধান:</strong> যেহেতু \(\overrightarrow{AB}=\overrightarrow{ED}\) ও \(\overrightarrow{AF}=\overrightarrow{CD}\), তাই \(\overrightarrow{AB}+\overrightarrow{AE}=\overrightarrow{AD}\) ও \(\overrightarrow{AC}+\overrightarrow{AF}=\overrightarrow{AD}\)। আবার \(\overrightarrow{AD}=2\vec{q}\), ফলে যোগফল \(3\overrightarrow{AD} = 6\vec{q}\)।</p></div>
+  </article>
+
+  <article class="question-card" lang="en" data-tutorial-kind="question" data-tutorial-id="question-6" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge lang-en">English</span>
+    <div class="q-meta">Practice Question 6 &bull; Single-Correct MCQ &bull; Easy</div>
+    <p>What is the angle between \(\vec{a} = \hat{i} + \hat{j}\) and \(\vec{b} = \hat{j} + \hat{k}\)?</p>
+    <ul class="options-list">
+      <li>(A) \(30^\circ\) &nbsp; (B) \(45^\circ\) &nbsp; (C) \(60^\circ\) &nbsp; (D) \(90^\circ\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (C)</div>
+    <div class="solution-block" data-tutorial-part="solution"><p><strong>Solution:</strong> \(\cos\theta = \dfrac{\vec{a}\cdot\vec{b}}{|\vec{a}||\vec{b}|} = \dfrac{1}{\sqrt{2}\cdot\sqrt{2}} = \dfrac{1}{2} \implies \theta = 60^\circ\).</p></div>
+  </article>
+
+  <article class="question-card" lang="bn" data-tutorial-kind="question" data-tutorial-id="question-6" data-tutorial-language="bengali" data-syllabus-items="2">
+    <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+    <div class="q-meta">অনুশীলনী প্রশ্ন ৬ &bull; একক-সঠিক MCQ &bull; সহজ</div>
+    <p>\(\vec{a} = \hat{i} + \hat{j}\) এবং \(\vec{b} = \hat{j} + \hat{k}\)-এর মধ্যবর্তী কোণ কত?</p>
+    <ul class="options-list">
+      <li>(A) \(30^\circ\) &nbsp; (B) \(45^\circ\) &nbsp; (C) \(60^\circ\) &nbsp; (D) \(90^\circ\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">উত্তর: (C)</div>
+    <div class="solution-block" data-tutorial-part="solution"><p><strong>সমাধান:</strong> \(\cos\theta = \dfrac{1}{\sqrt{2}\cdot\sqrt{2}} = \dfrac{1}{2} \implies \theta = 60^\circ\)।</p></div>
+  </article>
+
+  <article class="question-card" lang="en" data-tutorial-kind="question" data-tutorial-id="question-7" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge lang-en">English</span>
+    <div class="q-meta">Practice Question 7 &bull; Single-Correct MCQ &bull; Medium</div>
+    <p>If \(\hat{a}, \hat{b}\) are unit vectors with \(|\hat{a}+\hat{b}| = \sqrt{3}\), find \((2\hat{a}-5\hat{b})\cdot(3\hat{a}+\hat{b})\).</p>
+    <ul class="options-list">
+      <li>(A) \(-\frac{11}{2}\) &nbsp; (B) \(\frac{11}{2}\) &nbsp; (C) \(-\frac{13}{2}\) &nbsp; (D) \(-4\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (A)</div>
+    <div class="solution-block" data-tutorial-part="solution"><p><strong>Solution:</strong> \(1+1+2(\hat{a}\cdot\hat{b})=3 \implies \hat{a}\cdot\hat{b}=\frac{1}{2}\). Expanding gives \(6(1)-13\left(\frac{1}{2}\right)-5(1) = -\frac{11}{2}\).</p></div>
+  </article>
+
+  <article class="question-card" lang="bn" data-tutorial-kind="question" data-tutorial-id="question-7" data-tutorial-language="bengali" data-syllabus-items="2">
+    <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+    <div class="q-meta">অনুশীলনী প্রশ্ন ৭ &bull; একক-সঠিক MCQ &bull; মাঝারি</div>
+    <p>\(\hat{a}, \hat{b}\) একক ভেক্টর এবং \(|\hat{a}+\hat{b}| = \sqrt{3}\) হলে \((2\hat{a}-5\hat{b})\cdot(3\hat{a}+\hat{b})\)-এর মান কত?</p>
+    <ul class="options-list">
+      <li>(A) \(-\frac{11}{2}\) &nbsp; (B) \(\frac{11}{2}\) &nbsp; (C) \(-\frac{13}{2}\) &nbsp; (D) \(-4\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">উত্তর: (A)</div>
+    <div class="solution-block" data-tutorial-part="solution"><p><strong>সমাধান:</strong> \(1+1+2(\hat{a}\cdot\hat{b})=3 \implies \hat{a}\cdot\hat{b}=\frac{1}{2}\)। বিস্তৃত করে পাই \(6-13\left(\frac{1}{2}\right)-5 = -\frac{11}{2}\)।</p></div>
+  </article>
+
+  <article class="question-card" lang="en" data-tutorial-kind="question" data-tutorial-id="question-8" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge lang-en">English</span>
+    <div class="q-meta">Practice Question 8 &bull; Single-Correct MCQ &bull; Medium</div>
+    <p>If the scalar projection of \(\lambda\hat{i}+\hat{j}+4\hat{k}\) onto \(2\hat{i}+6\hat{j}+3\hat{k}\) is \(4\), find \(\lambda\).</p>
+    <ul class="options-list">
+      <li>(A) \(3\) &nbsp; (B) \(4\) &nbsp; (C) \(5\) &nbsp; (D) \(6\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (C)</div>
+    <div class="solution-block" data-tutorial-part="solution"><p><strong>Solution:</strong> \(\dfrac{2\lambda+6+12}{\sqrt{4+36+9}} = 4 \implies \dfrac{2\lambda+18}{7}=4 \implies 2\lambda=10 \implies \lambda=5\).</p></div>
+  </article>
+
+  <article class="question-card" lang="bn" data-tutorial-kind="question" data-tutorial-id="question-8" data-tutorial-language="bengali" data-syllabus-items="2">
+    <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+    <div class="q-meta">অনুশীলনী প্রশ্ন ৮ &bull; একক-সঠিক MCQ &bull; মাঝারি</div>
+    <p>\(2\hat{i}+6\hat{j}+3\hat{k}\)-এর ওপর \(\lambda\hat{i}+\hat{j}+4\hat{k}\)-এর স্কেলার অভিক্ষেপ \(4\) হলে \(\lambda\) কত?</p>
+    <ul class="options-list">
+      <li>(A) \(3\) &nbsp; (B) \(4\) &nbsp; (C) \(5\) &nbsp; (D) \(6\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">উত্তর: (C)</div>
+    <div class="solution-block" data-tutorial-part="solution"><p><strong>সমাধান:</strong> \(\dfrac{2\lambda+6+12}{7}=4 \implies 2\lambda+18=28 \implies \lambda=5\)।</p></div>
+  </article>
+
+  <article class="question-card" lang="en" data-tutorial-kind="question" data-tutorial-id="question-9" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge lang-en">English</span>
+    <div class="q-meta">Practice Question 9 &bull; Single-Correct MCQ &bull; Medium</div>
+    <p>Find the area of a parallelogram with diagonals \(\vec{d}_1 = 3\hat{i}+\hat{j}-2\hat{k}\) and \(\vec{d}_2 = \hat{i}-3\hat{j}+4\hat{k}\).</p>
+    <ul class="options-list">
+      <li>(A) \(10\sqrt{3}\) &nbsp; (B) \(5\sqrt{3}\) &nbsp; (C) \(5\sqrt{6}\) &nbsp; (D) \(\sqrt{300}\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (B)</div>
+    <div class="solution-block" data-tutorial-part="solution"><p><strong>Solution:</strong> \(\vec{d}_1\times\vec{d}_2 = -2\hat{i}-14\hat{j}-10\hat{k}\), magnitude \(\sqrt{4+196+100}=10\sqrt{3}\). Area \(= \frac{1}{2}|\vec{d}_1\times\vec{d}_2| = 5\sqrt{3}\).</p></div>
+  </article>
+
+  <article class="question-card" lang="bn" data-tutorial-kind="question" data-tutorial-id="question-9" data-tutorial-language="bengali" data-syllabus-items="2">
+    <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+    <div class="q-meta">অনুশীলনী প্রশ্ন ৯ &bull; একক-সঠিক MCQ &bull; মাঝারি</div>
+    <p>\(\vec{d}_1 = 3\hat{i}+\hat{j}-2\hat{k}\) ও \(\vec{d}_2 = \hat{i}-3\hat{j}+4\hat{k}\) কর্ণ বিশিষ্ট সামান্তরিকের ক্ষেত্রফল কত?</p>
+    <ul class="options-list">
+      <li>(A) \(10\sqrt{3}\) &nbsp; (B) \(5\sqrt{3}\) &nbsp; (C) \(5\sqrt{6}\) &nbsp; (D) \(\sqrt{300}\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">উত্তর: (B)</div>
+    <div class="solution-block" data-tutorial-part="solution"><p><strong>সমাধান:</strong> \(\vec{d}_1\times\vec{d}_2 = -2\hat{i}-14\hat{j}-10\hat{k}\), মান \(10\sqrt{3}\)। ক্ষেত্রফল \(= \frac{1}{2}(10\sqrt{3}) = 5\sqrt{3}\)।</p></div>
+  </article>
+
+  <article class="question-card" lang="en" data-tutorial-kind="question" data-tutorial-id="question-10" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge lang-en">English</span>
+    <div class="q-meta">Practice Question 10 &bull; Single-Correct MCQ &bull; Hard</div>
+    <p>Which is a unit vector perpendicular to both \(\vec{a}=\hat{i}+\hat{j}+\hat{k}\) and \(\vec{b}=2\hat{i}+3\hat{j}-\hat{k}\)?</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{1}{\sqrt{26}}(-4\hat{i}+3\hat{j}+\hat{k})\) &nbsp; (B) \(\frac{1}{\sqrt{26}}(4\hat{i}+3\hat{j}-\hat{k})\) &nbsp; (C) \(\frac{1}{\sqrt{14}}(-2\hat{i}+3\hat{j}-\hat{k})\) &nbsp; (D) \(\frac{1}{\sqrt{26}}(-4\hat{i}-3\hat{j}+\hat{k})\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (A)</div>
+    <div class="solution-block" data-tutorial-part="solution"><p><strong>Solution:</strong> \(\vec{a}\times\vec{b} = (-1-3)\hat{i}-(-1-2)\hat{j}+(3-2)\hat{k} = -4\hat{i}+3\hat{j}+\hat{k}\), magnitude \(\sqrt{26}\), giving \(\frac{1}{\sqrt{26}}(-4\hat{i}+3\hat{j}+\hat{k})\).</p></div>
+  </article>
+
+  <article class="question-card" lang="bn" data-tutorial-kind="question" data-tutorial-id="question-10" data-tutorial-language="bengali" data-syllabus-items="2">
+    <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+    <div class="q-meta">অনুশীলনী প্রশ্ন ১০ &bull; একক-সঠিক MCQ &bull; কঠিন</div>
+    <p>\(\vec{a}=\hat{i}+\hat{j}+\hat{k}\) ও \(\vec{b}=2\hat{i}+3\hat{j}-\hat{k}\) উভয়ের ওপর লম্ব একক ভেক্টর কোনটি?</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{1}{\sqrt{26}}(-4\hat{i}+3\hat{j}+\hat{k})\) &nbsp; (B) \(\frac{1}{\sqrt{26}}(4\hat{i}+3\hat{j}-\hat{k})\) &nbsp; (C) \(\frac{1}{\sqrt{14}}(-2\hat{i}+3\hat{j}-\hat{k})\) &nbsp; (D) \(\frac{1}{\sqrt{26}}(-4\hat{i}-3\hat{j}+\hat{k})\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">উত্তর: (A)</div>
+    <div class="solution-block" data-tutorial-part="solution"><p><strong>সমাধান:</strong> \(\vec{a}\times\vec{b} = -4\hat{i}+3\hat{j}+\hat{k}\), মান \(\sqrt{26}\), তাই \(\frac{1}{\sqrt{26}}(-4\hat{i}+3\hat{j}+\hat{k})\)।</p></div>
+  </article>
+
+  <article class="question-card" lang="en" data-tutorial-kind="question" data-tutorial-id="question-11" data-tutorial-language="english" data-syllabus-items="1,2">
+    <span class="lang-badge lang-en">English</span>
+    <div class="q-meta">Practice Question 11 &bull; Single-Correct MCQ &bull; Hard</div>
+    <p>If \(|\vec{a}|=|\vec{b}|=|\vec{c}|=2\) and \(\vec{a}+\vec{b}+\vec{c}=\vec{0}\), find \(|\vec{a}-\vec{b}|^2+|\vec{b}-\vec{c}|^2+|\vec{c}-\vec{a}|^2\).</p>
+    <ul class="options-list">
+      <li>(A) \(18\) &nbsp; (B) \(24\) &nbsp; (C) \(36\) &nbsp; (D) \(48\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (C)</div>
+    <div class="solution-block" data-tutorial-part="solution"><p><strong>Solution:</strong> \(|\vec{a}+\vec{b}+\vec{c}|^2=0 \implies 12+2\sum\vec{a}\cdot\vec{b}=0 \implies \sum\vec{a}\cdot\vec{b}=-6\). Target \(= 2(12)-2(-6)=36\).</p></div>
+  </article>
+
+  <article class="question-card" lang="bn" data-tutorial-kind="question" data-tutorial-id="question-11" data-tutorial-language="bengali" data-syllabus-items="1,2">
+    <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+    <div class="q-meta">অনুশীলনী প্রশ্ন ১১ &bull; একক-সঠিক MCQ &bull; কঠিন</div>
+    <p>\(|\vec{a}|=|\vec{b}|=|\vec{c}|=2\) এবং \(\vec{a}+\vec{b}+\vec{c}=\vec{0}\) হলে \(|\vec{a}-\vec{b}|^2+|\vec{b}-\vec{c}|^2+|\vec{c}-\vec{a}|^2\) কত?</p>
+    <ul class="options-list">
+      <li>(A) \(18\) &nbsp; (B) \(24\) &nbsp; (C) \(36\) &nbsp; (D) \(48\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">উত্তর: (C)</div>
+    <div class="solution-block" data-tutorial-part="solution"><p><strong>সমাধান:</strong> \(|\vec{a}+\vec{b}+\vec{c}|^2=0 \implies \sum\vec{a}\cdot\vec{b}=-6\)। নির্ণেয় মান \(= 2(12)-2(-6)=36\)।</p></div>
+  </article>
+
+  <article class="question-card" lang="en" data-tutorial-kind="question" data-tutorial-id="question-12" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English</span>
+    <div class="q-meta">Practice Question 12 &bull; Numerical-Answer (Exact Integer) &bull; Medium</div>
+    <p>A vector \(\vec{r}=a\hat{i}+b\hat{j}+c\hat{k}\) of magnitude \(5\sqrt{3}\) makes equal acute angles with the positive axes. Find \(a+b+c\).</p>
+    <div class="answer-block" data-tutorial-part="answer">Answer: 15</div>
+    <div class="solution-block" data-tutorial-part="solution"><p><strong>Solution:</strong> \(3l^2=1 \implies l=m=n=\frac{1}{\sqrt{3}}\), so \(\vec{r}=5\hat{i}+5\hat{j}+5\hat{k}\) and \(a+b+c=15\).</p></div>
+  </article>
+
+  <article class="question-card" lang="bn" data-tutorial-kind="question" data-tutorial-id="question-12" data-tutorial-language="bengali" data-syllabus-items="1">
+    <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+    <div class="q-meta">অনুশীলনী প্রশ্ন ১২ &bull; সংখ্যাসূচক উত্তর (সঠিক পূর্ণসংখ্যা) &bull; মাঝারি</div>
+    <p>\(5\sqrt{3}\) মানের \(\vec{r}=a\hat{i}+b\hat{j}+c\hat{k}\) ধনাত্মক অক্ষগুলির সাথে সমান সূক্ষ্মকোণ উৎপন্ন করলে \(a+b+c\) কত?</p>
+    <div class="answer-block" data-tutorial-part="answer">উত্তর: 15</div>
+    <div class="solution-block" data-tutorial-part="solution"><p><strong>সমাধান:</strong> \(l=m=n=\frac{1}{\sqrt{3}}\), তাই \(\vec{r}=5\hat{i}+5\hat{j}+5\hat{k}\) এবং \(a+b+c=15\)।</p></div>
+  </article>
+
+  <article class="question-card" lang="en" data-tutorial-kind="question" data-tutorial-id="question-13" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge lang-en">English</span>
+    <div class="q-meta">Practice Question 13 &bull; Numerical-Answer (Exact Integer) &bull; Medium</div>
+    <p>Force \(\vec{F}=(4\hat{i}-3\hat{j}+2\hat{k})\,\mathrm{N}\) moves a particle from \(A(1,2,-1)\) to \(B(4,0,3)\) (in \(\mathrm{m}\)). Find work done in \(\mathrm{J}\).</p>
+    <div class="answer-block" data-tutorial-part="answer">Answer: 26</div>
+    <div class="solution-block" data-tutorial-part="solution"><p><strong>Solution:</strong> \(\vec{d}=(3,-2,4)\,\mathrm{m}\), so \(W = \vec{F}\cdot\vec{d} = 12+6+8 = 26\,\mathrm{J}\).</p></div>
+  </article>
+
+  <article class="question-card" lang="bn" data-tutorial-kind="question" data-tutorial-id="question-13" data-tutorial-language="bengali" data-syllabus-items="2">
+    <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+    <div class="q-meta">অনুশীলনী প্রশ্ন ১৩ &bull; সংখ্যাসূচক উত্তর (সঠিক পূর্ণসংখ্যা) &bull; মাঝারি</div>
+    <p>\(\vec{F}=(4\hat{i}-3\hat{j}+2\hat{k})\,\mathrm{N}\) বল একটি কণাকে \(A(1,2,-1)\) থেকে \(B(4,0,3)\)-এ (\(\mathrm{m}\) এককে) সরালে কৃতকার্য (\(\mathrm{J}\) এককে) কত?</p>
+    <div class="answer-block" data-tutorial-part="answer">উত্তর: 26</div>
+    <div class="solution-block" data-tutorial-part="solution"><p><strong>সমাধান:</strong> \(\vec{d}=(3,-2,4)\,\mathrm{m}\), তাই \(W = 12+6+8 = 26\,\mathrm{J}\)।</p></div>
+  </article>
+
+  <article class="question-card" lang="en" data-tutorial-kind="question" data-tutorial-id="question-14" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge lang-en">English</span>
+    <div class="q-meta">Practice Question 14 &bull; Numerical-Answer (Exact Integer) &bull; Hard</div>
+    <p>Let \(|\vec{a}|=3\), \(|\vec{b}|=5\), \(|\vec{a}\times\vec{b}|=12\). If the angle between \(\vec{a}\) and \(\vec{b}\) is obtuse, find \(|\vec{a}+\vec{b}|^2\).</p>
+    <div class="answer-block" data-tutorial-part="answer">Answer: 16</div>
+    <div class="solution-block" data-tutorial-part="solution"><p><strong>Solution:</strong> \(12^2+(\vec{a}\cdot\vec{b})^2=225 \implies \vec{a}\cdot\vec{b}=-9\) (obtuse). Thus \(|\vec{a}+\vec{b}|^2 = 9+25-18 = 16\).</p></div>
+  </article>
+
+  <article class="question-card" lang="bn" data-tutorial-kind="question" data-tutorial-id="question-14" data-tutorial-language="bengali" data-syllabus-items="2">
+    <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+    <div class="q-meta">অনুশীলনী প্রশ্ন ১৪ &bull; সংখ্যাসূচক উত্তর (সঠিক পূর্ণসংখ্যা) &bull; কঠিন</div>
+    <p>\(|\vec{a}|=3, |\vec{b}|=5, |\vec{a}\times\vec{b}|=12\) এবং মধ্যবর্তী কোণ স্থূলকোণ হলে \(|\vec{a}+\vec{b}|^2\) কত?</p>
+    <div class="answer-block" data-tutorial-part="answer">উত্তর: 16</div>
+    <div class="solution-block" data-tutorial-part="solution"><p><strong>সমাধান:</strong> \(12^2+(\vec{a}\cdot\vec{b})^2=225 \implies \vec{a}\cdot\vec{b}=-9\)। তাই \(|\vec{a}+\vec{b}|^2 = 9+25-18 = 16\)।</p></div>
+  </article>
+
+  <article class="question-card" lang="en" data-tutorial-kind="question" data-tutorial-id="question-15" data-tutorial-language="english" data-syllabus-items="1,2">
+    <span class="lang-badge lang-en">English</span>
+    <div class="q-meta">Practice Question 15 &bull; Numerical-Answer (Exact Integer) &bull; Hard</div>
+    <p>Let \(\vec{a}=\hat{i}+\hat{j}+\hat{k}\) and \(\vec{b}=-\hat{j}+\hat{k}\). If \(\vec{a}\times\vec{c}=\vec{b}\) and \(\vec{a}\cdot\vec{c}=5\), find \(|\vec{c}|\).</p>
+    <div class="answer-block" data-tutorial-part="answer">Answer: 3</div>
+    <div class="solution-block" data-tutorial-part="solution"><p><strong>Solution:</strong> With \(\vec{c}=(x,y,z)\), \(\vec{a}\times\vec{c}=(z-y, x-z, y-x)=(0,-1,1) \implies y=z, x=y-1\). Then \(x+y+z=5 \implies 3y-1=5 \implies y=2\), giving \(\vec{c}=(1,2,2)\) and \(|\vec{c}|=3\).</p></div>
+  </article>
+
+  <article class="question-card" lang="bn" data-tutorial-kind="question" data-tutorial-id="question-15" data-tutorial-language="bengali" data-syllabus-items="1,2">
+    <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+    <div class="q-meta">অনুশীলনী প্রশ্ন ১৫ &bull; সংখ্যাসূচক উত্তর (সঠিক পূর্ণসংখ্যা) &bull; কঠিন</div>
+    <p>\(\vec{a}=\hat{i}+\hat{j}+\hat{k}\) ও \(\vec{b}=-\hat{j}+\hat{k}\)। যদি \(\vec{a}\times\vec{c}=\vec{b}\) এবং \(\vec{a}\cdot\vec{c}=5\) হয়, তবে \(|\vec{c}|\) কত?</p>
+    <div class="answer-block" data-tutorial-part="answer">উত্তর: 3</div>
+    <div class="solution-block" data-tutorial-part="solution"><p><strong>সমাধান:</strong> \(\vec{c}=(x,y,z)\) ধরে \((z-y, x-z, y-x)=(0,-1,1) \implies y=z, x=y-1\)। আবার \(x+y+z=5 \implies 3y-1=5 \implies y=2\), অর্থাৎ \(\vec{c}=(1,2,2)\) এবং \(|\vec{c}|=3\)।</p></div>
+  </article>
+
+  <h2>5. Common Pitfalls &amp; Concise Revision Recap &amp; সাধারণ ভুলত্রুটি ও সংক্ষিপ্ত পুনরালোচনা</h2>
+
+  <section class="recap-box" lang="en">
+    <span class="lang-badge lang-en">English</span>
+    <h3>Pitfalls &amp; Revision Recap</h3>
+    <ul>
+      <li>Always measure \(\theta\) tail-to-tail in \(\vec{a}\cdot\vec{b}\) and \(\vec{a}\times\vec{b}\); never swap cross product order without a minus sign.</li>
+      <li>Scalar projection is \(\dfrac{\vec{a}\cdot\vec{b}}{|\vec{a}|}\); vector projection is \(\left(\dfrac{\vec{a}\cdot\vec{b}}{|\vec{a}|^2}\right)\vec{a}\).</li>
+      <li>Parallelogram area is \(|\vec{a}\times\vec{b}|\) (adjacent sides) or \(\dfrac{1}{2}|\vec{d}_1\times\vec{d}_2|\) (diagonals).</li>
+      <li>Direction cosines satisfy \(l^2+m^2+n^2=1\); Lagrange's identity: \(|\vec{a}\times\vec{b}|^2+(\vec{a}\cdot\vec{b})^2=|\vec{a}|^2|\vec{b}|^2\).</li>
+    </ul>
+  </section>
+
+  <section class="recap-box" lang="bn">
+    <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+    <h3>ভুলত্রুটি ও সংক্ষিপ্ত পুনরালোচনা</h3>
+    <ul>
+      <li>\(\vec{a}\cdot\vec{b}\) ও \(\vec{a}\times\vec{b}\)-এ \(\theta\) সর্বদা tail-to-tail মাপুন; ক্রস গুণফলে ক্রম বদলালে মাইনাস চিহ্ন দিন।</li>
+      <li>স্কেলার অভিক্ষেপ \(\dfrac{\vec{a}\cdot\vec{b}}{|\vec{a}|}\); ভেক্টর অভিক্ষেপ \(\left(\dfrac{\vec{a}\cdot\vec{b}}{|\vec{a}|^2}\right)\vec{a}\)।</li>
+      <li>সামান্তরিকের ক্ষেত্রফল \(|\vec{a}\times\vec{b}|\) (বাহু) বা \(\dfrac{1}{2}|\vec{d}_1\times\vec{d}_2|\) (কর্ণ)।</li>
+      <li>দিক কোসাইনের ক্ষেত্রে \(l^2+m^2+n^2=1\); ল্যাগ্রেঞ্জের অভেদ: \(|\vec{a}\times\vec{b}|^2+(\vec{a}\cdot\vec{b})^2=|\vec{a}|^2|\vec{b}|^2\)।</li>
+    </ul>
+  </section>
+
+  <h2>6. Syllabus Coverage Checklist &amp; পাঠ্যসূচি কভারেজ চেকলিস্ট</h2>
+
+  <section lang="en">
+    <span class="lang-badge lang-en">English</span>
+    <table>
+      <thead><tr><th>Item</th><th>Concept</th><th>Teaching &amp; Examples</th><th>Questions</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Scalars, vectors, types, position vectors</td><td>1.1 (concept-1)</td><td>Q1, Q5</td></tr>
+        <tr><td>1</td><td>Addition, subtraction, scalar multiplication</td><td>1.2 (concept-2), Ex 1</td><td>Q1, Q5, Q11</td></tr>
+        <tr><td>1</td><td>2D/3D components, direction cosines/ratios, section formula</td><td>1.3 (concept-3), Ex 2, 3</td><td>Q2, Q3, Q4, Q12, Q15</td></tr>
+        <tr><td>2</td><td>Dot product, angle, orthogonality, projections, work</td><td>2.1 (concept-4), Ex 4, 5, 7</td><td>Q6, Q7, Q8, Q11, Q13</td></tr>
+        <tr><td>2</td><td>Cross product, normals, areas, Lagrange's identity</td><td>2.2 (concept-5), Ex 6, 8</td><td>Q9, Q10, Q14, Q15</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section lang="bn">
+    <span class="lang-badge lang-bn">বাংলা (Bengali)</span>
+    <table>
+      <thead><tr><th>অংশ</th><th>ধারণা</th><th>পাঠদান ও উদাহরণ</th><th>প্রশ্ন</th></tr></thead>
+      <tbody>
+        <tr><td>১</td><td>স্কেলার, ভেক্টর, প্রকারভেদ, অবস্থান ভেক্টর</td><td>১.১ (concept-1)</td><td>প্রশ্ন ১, ৫</td></tr>
+        <tr><td>১</td><td>যোগ, বিয়োগ, স্কেলার গুণ</td><td>১.২ (concept-2), উদাহরণ ১</td><td>প্রশ্ন ১, ৫, ১১</td></tr>
+        <tr><td>১</td><td>2D/3D উপাংশ, দিক কোসাইন/অনুপাত, বিভাজন সূত্র</td><td>১.৩ (concept-3), উদাহরণ ২, ৩</td><td>প্রশ্ন ২, ৩, ৪, ১২, ১৫</td></tr>
+        <tr><td>২</td><td>ডট গুণফল, কোণ, লম্বত্ব, অভিক্ষেপ, কৃতকার্য</td><td>২.১ (concept-4), উদাহরণ ৪, ৫, ৭</td><td>প্রশ্ন ৬, ৭, ৮, ১১, ১৩</td></tr>
+        <tr><td>২</td><td>ক্রস গুণফল, লম্ব একক ভেক্টর, ক্ষেত্রফল, ল্যাগ্রেঞ্জের অভেদ</td><td>২.২ (concept-5), উদাহরণ ৬, ৮</td><td>প্রশ্ন ৯, ১০, ১৪, ১৫</td></tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+</body>
+</html>

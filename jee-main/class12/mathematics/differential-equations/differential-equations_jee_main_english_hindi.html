@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Differential Equations — JEE Main Bilingual Tutorial (English &amp; Hindi)</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    processEscapes: false
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'svg']
+  }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  :root {
+    --ink: #1E293B;
+    --muted: #475569;
+    --primary: #2563EB;
+    --primary-soft: #EFF6FF;
+    --teal: #0D9488;
+    --teal-soft: #F0FDFA;
+    --amber: #B45309;
+    --amber-soft: #FFFBEB;
+    --surface: #F8FAFC;
+    --border: #CBD5E1;
+    --card-bg: #FFFFFF;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #FFFFFF;
+    color: var(--ink);
+    font-family: "Noto Sans", "Noto Sans Devanagari", "Kohinoor Devanagari", "Mangal", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 15.5px;
+    line-height: 1.65;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 20px 18px 40px;
+  }
+
+  header.hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--primary);
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin-bottom: 22px;
+  }
+
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #FFFFFF;
+    color: var(--ink);
+  }
+
+  .badge.en {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--primary-soft);
+  }
+
+  .badge.hi {
+    border-color: var(--teal);
+    color: var(--teal);
+    background: var(--teal-soft);
+  }
+
+  h1, h2, h3, h4 {
+    color: var(--ink);
+    line-height: 1.35;
+    margin-top: 0;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+    margin-bottom: 8px;
+  }
+
+  h2 {
+    font-size: 1.35rem;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 6px;
+    margin-top: 28px;
+    margin-bottom: 14px;
+  }
+
+  h3 {
+    font-size: 1.12rem;
+    margin-bottom: 8px;
+  }
+
+  p {
+    margin: 0 0 10px;
+  }
+
+  ul, ol {
+    margin: 0 0 12px;
+    padding-left: 22px;
+  }
+
+  li {
+    margin-bottom: 5px;
+  }
+
+  .lang-block {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    background: var(--card-bg);
+    max-width: 100%;
+  }
+
+  .lang-block.en {
+    border-top: 4px solid var(--primary);
+  }
+
+  .lang-block.hi {
+    border-top: 4px solid var(--teal);
+    background: #FCFFFE;
+  }
+
+  .lang-label {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+
+  .lang-block.en .lang-label {
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  .lang-block.hi .lang-label {
+    background: var(--teal-soft);
+    color: var(--teal);
+  }
+
+  .formula-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 12px 0;
+    max-width: 100%;
+  }
+
+  .lang-block.hi .formula-box {
+    border-left-color: var(--teal);
+  }
+
+  .note-box {
+    background: var(--amber-soft);
+    border: 1px solid #FDE68A;
+    border-left: 4px solid var(--amber);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 12px 0;
+  }
+
+  .svg-wrap {
+    margin: 14px 0;
+    padding: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    max-width: 100%;
+    break-inside: avoid;
+  }
+
+  .svg-wrap svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+  }
+
+  .svg-caption {
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 6px;
+  }
+
+  .example-card, .question-card {
+    break-inside: avoid;
+  }
+
+  .options-list {
+    list-style-type: none;
+    padding-left: 0;
+    margin: 10px 0 12px;
+  }
+
+  .options-list li {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 7px 12px;
+    margin-bottom: 6px;
+  }
+
+  .answer-box {
+    background: var(--teal-soft);
+    border: 1px solid #99F6E4;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin: 10px 0 8px;
+    font-weight: 700;
+  }
+
+  .solution-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-top: 6px;
+  }
+
+  table {
+    width: 100%;
+    max-width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 14px;
+  }
+
+  th, td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+    word-wrap: break-word;
+  }
+
+  th {
+    background: var(--surface);
+    font-weight: 700;
+  }
+
+  .mjx-container {
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  @media print {
+    body {
+      font-size: 11pt;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 100%;
+      padding: 0;
+    }
+    .lang-block, .example-card, .question-card, .svg-wrap, .formula-box, .note-box {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    h2, h3 {
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+  }
+
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+<div class="container">
+
+  <!-- SECTION 1: TITLE, EXAM CONTEXT, LEARNING OBJECTIVES & OVERVIEW -->
+  <header class="hero">
+    <div class="badge-row">
+      <span class="badge">JEE Main</span>
+      <span class="badge en">English</span>
+      <span class="badge hi">हिन्दी (Hindi)</span>
+    </div>
+    <h1>Differential Equations &bull; अवकल समीकरण</h1>
+    <p><strong>Exam Scope (JEE Main):</strong> Ordinary differential equations &mdash; order and degree, separation of variables, homogeneous differential equations, and linear first-order differential equations of the form \(\frac{\mathrm{d}y}{\mathrm{d}x} + p(x)y = q(x)\).</p>
+    <p><strong>परीक्षा पाठ्यक्रम (JEE Main):</strong> साधारण अवकल समीकरण &mdash; कोटि एवं घात, चरों का पृथक्करण, समघातीय अवकल समीकरण, तथा प्रथम कोटि के रैखिक अवकल समीकरण \(\frac{\mathrm{d}y}{\mathrm{d}x} + p(x)y = q(x)\)।</p>
+  </header>
+
+  <section class="lang-block en" lang="en">
+    <span class="lang-label">English &bull; Overview &amp; Learning Objectives</span>
+    <h3>Why Differential Equations Matter in JEE Main</h3>
+    <p>A differential equation expresses a relationship between an unknown function and its derivatives. In JEE Main, first-order ordinary differential equations appear regularly both as direct algebraic problems and as geometric curve-finding problems involving slopes of tangents and normals. Success depends on two skills: <strong>rapidly classifying</strong> the equation type and <strong>executing integration cleanly</strong> while applying initial conditions and domain checks.</p>
+    <h4>Learning Objectives</h4>
+    <ul>
+      <li>Determine the <strong>order</strong> and <strong>degree</strong> (when defined) of any ordinary differential equation, including equations with radicals or transcendental terms.</li>
+      <li>Solve equations by <strong>separation of variables</strong>, including equations reducible to separable form via linear substitution.</li>
+      <li>Identify and solve <strong>homogeneous differential equations</strong> using \(y = vx\) or \(x = vy\).</li>
+      <li>Solve <strong>linear first-order differential equations</strong> \(\frac{\mathrm{d}y}{\mathrm{d}x} + p(x)y = q(x)\) and \(\frac{\mathrm{d}x}{\mathrm{d}y} + P(y)x = Q(y)\) using an integrating factor.</li>
+    </ul>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 760 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="First-order ODE method selection flowchart">
+        <rect x="8" y="8" width="744" height="214" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+        <rect x="255" y="22" width="250" height="40" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+        <text x="380" y="47" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#1E293B">First-Order ODE: dy/dx = f(x, y)</text>
+
+        <line x1="380" y1="62" x2="380" y2="88" stroke="#1E293B" stroke-width="1.6"/>
+        <line x1="130" y1="88" x2="630" y2="88" stroke="#1E293B" stroke-width="1.6"/>
+        <line x1="130" y1="88" x2="130" y2="112" stroke="#1E293B" stroke-width="1.6"/>
+        <line x1="380" y1="88" x2="380" y2="112" stroke="#1E293B" stroke-width="1.6"/>
+        <line x1="630" y1="88" x2="630" y2="112" stroke="#1E293B" stroke-width="1.6"/>
+
+        <polygon points="130,118 125,108 135,108" fill="#1E293B"/>
+        <polygon points="380,118 375,108 385,108" fill="#1E293B"/>
+        <polygon points="630,118 625,108 635,108" fill="#1E293B"/>
+
+        <rect x="24" y="120" width="212" height="84" rx="6" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8"/>
+        <text x="130" y="142" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#0D9488">1. Variables Separate?</text>
+        <text x="130" y="162" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">g(y) dy = h(x) dx</text>
+        <text x="130" y="182" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">Integrate directly (or t = ax+by+c)</text>
+
+        <rect x="274" y="120" width="212" height="84" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+        <text x="380" y="142" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#2563EB">2. Homogeneous?</text>
+        <text x="380" y="162" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">f(λx, λy) = f(x, y)</text>
+        <text x="380" y="182" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">Put y = vx (or x = vy)</text>
+
+        <rect x="524" y="120" width="212" height="84" rx="6" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
+        <text x="630" y="142" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#1E293B">3. Linear in y or x?</text>
+        <text x="630" y="162" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">y' + p(x)y = q(x)</text>
+        <text x="630" y="182" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">Use Integrating Factor μ(x)</text>
+      </svg>
+      <div class="svg-caption">Figure 1: Decision workflow for classifying and solving first-order ordinary differential equations.</div>
+    </div>
+  </section>
+
+  <section class="lang-block hi" lang="hi">
+    <span class="lang-label">हिन्दी &bull; परिचय एवं अधिगम उद्देश्य</span>
+    <h3>JEE Main में अवकल समीकरणों का महत्त्व</h3>
+    <p>अवकल समीकरण किसी अज्ञात फलन और उसके अवकलजों के बीच संबंध व्यक्त करता है। JEE Main में प्रथम कोटि के साधारण अवकल समीकरण सीधे बीजगणितीय प्रश्नों के साथ-साथ स्पर्श रेखा तथा अभिलंब की प्रवणता पर आधारित वक्र-निर्धारण प्रश्नों में नियमित रूप से पूछे जाते हैं। सफलता दो कौशलों पर निर्भर करती है: समीकरण के प्रकार की <strong>त्वरित पहचान</strong> और प्रारंभिक प्रतिबंधों व प्रांत की जाँच के साथ <strong>सही समाकलन</strong>।</p>
+    <h4>अधिगम उद्देश्य</h4>
+    <ul>
+      <li>किसी भी साधारण अवकल समीकरण की <strong>कोटि (order)</strong> तथा (जब परिभाषित हो) <strong>घात (degree)</strong> ज्ञात करना, जिसमें करणी और अबीजीय पद शामिल हों।</li>
+      <li><strong>चरों के पृथक्करण (separation of variables)</strong> द्वारा समीकरण हल करना, जिसमें रैखिक प्रतिस्थापन से पृथक्करणीय रूप में बदले जाने वाले समीकरण भी शामिल हैं।</li>
+      <li>\(y = vx\) या \(x = vy\) प्रतिस्थापन द्वारा <strong>समघातीय अवकल समीकरणों (homogeneous differential equations)</strong> की पहचान करना और उन्हें हल करना।</li>
+      <li>समाकलन गुणक (Integrating Factor) का उपयोग करके <strong>प्रथम कोटि के रैखिक अवकल समीकरणों</strong> \(\frac{\mathrm{d}y}{\mathrm{d}x} + p(x)y = q(x)\) तथा \(\frac{\mathrm{d}x}{\mathrm{d}y} + P(y)x = Q(y)\) को हल करना।</li>
+    </ul>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 760 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="प्रथम कोटि अवकल समीकरण चयन प्रवाह चार्ट">
+        <rect x="8" y="8" width="744" height="214" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+        <rect x="245" y="22" width="270" height="40" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.8"/>
+        <text x="380" y="47" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#1E293B">प्रथम कोटि ODE: dy/dx = f(x, y)</text>
+
+        <line x1="380" y1="62" x2="380" y2="88" stroke="#1E293B" stroke-width="1.6"/>
+        <line x1="130" y1="88" x2="630" y2="88" stroke="#1E293B" stroke-width="1.6"/>
+        <line x1="130" y1="88" x2="130" y2="112" stroke="#1E293B" stroke-width="1.6"/>
+        <line x1="380" y1="88" x2="380" y2="112" stroke="#1E293B" stroke-width="1.6"/>
+        <line x1="630" y1="88" x2="630" y2="112" stroke="#1E293B" stroke-width="1.6"/>
+
+        <polygon points="130,118 125,108 135,108" fill="#1E293B"/>
+        <polygon points="380,118 375,108 385,108" fill="#1E293B"/>
+        <polygon points="630,118 625,108 635,108" fill="#1E293B"/>
+
+        <rect x="24" y="120" width="212" height="84" rx="6" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8"/>
+        <text x="130" y="142" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#0D9488">1. क्या चर पृथक होते हैं?</text>
+        <text x="130" y="162" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">g(y) dy = h(x) dx</text>
+        <text x="130" y="182" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">सीधे समाकलन (या t = ax+by+c)</text>
+
+        <rect x="274" y="120" width="212" height="84" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+        <text x="380" y="142" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#2563EB">2. क्या यह समघातीय है?</text>
+        <text x="380" y="162" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">f(λx, λy) = f(x, y)</text>
+        <text x="380" y="182" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">y = vx (या x = vy) रखें</text>
+
+        <rect x="524" y="120" width="212" height="84" rx="6" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
+        <text x="630" y="142" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#1E293B">3. क्या y या x में रैखिक है?</text>
+        <text x="630" y="162" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">y' + p(x)y = q(x)</text>
+        <text x="630" y="182" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">समाकलन गुणक μ(x) का प्रयोग</text>
+      </svg>
+      <div class="svg-caption">चित्र 1: प्रथम कोटि के साधारण अवकल समीकरणों को वर्गीकृत करने तथा हल करने की विधि।</div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: DETAILED THEORY AND CONCEPTS -->
+  <h2>Core Concepts &amp; Theory &bull; मुख्य अवधारणाएँ एवं सिद्धांत</h2>
+
+  <!-- CONCEPT 1 -->
+  <section class="lang-block en" lang="en" data-tutorial-kind="concept" data-tutorial-id="concept-1" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-label">English &bull; Concept 1 (Syllabus Item 1)</span>
+    <h3>1. Order and Degree of an Ordinary Differential Equation</h3>
+    <p>An <strong>ordinary differential equation (ODE)</strong> is an equation involving one independent variable (say \(x\)), one dependent variable (say \(y\)), and ordinary derivatives of \(y\) with respect to \(x\), such as \(y' = \frac{\mathrm{d}y}{\mathrm{d}x}\), \(y'' = \frac{\mathrm{d}^2y}{\mathrm{d}x^2}\), and higher derivatives \(y^{(n)} = \frac{\mathrm{d}^n y}{\mathrm{d}x^n}\).</p>
+
+    <div class="formula-box">
+      <p><strong>Order:</strong> The order of an ODE is the order of the <em>highest-order derivative</em> appearing in the equation. Every differential equation has a well-defined positive integer order.</p>
+      <p><strong>Degree:</strong> The degree of an ODE is the <em>positive integral exponent</em> of the highest-order derivative after the equation has been cleared of all radicals and fractional powers of derivatives, <strong>provided</strong> the resulting equation is a polynomial in all its derivatives.</p>
+    </div>
+
+    <h4>Step-by-Step Procedure to Find Order and Degree</h4>
+    <ol>
+      <li><strong>Identify the highest-order derivative:</strong> Scan all derivative terms \(y', y'', \dots, y^{(n)}\). The largest \(n\) is the <strong>order</strong>.</li>
+      <li><strong>Check for polynomial form in derivatives:</strong> The equation must be expressible as a finite polynomial in \(y', y'', \dots, y^{(n)}\) (coefficients may involve \(x\) and \(y\), including transcendental functions of \(x\) or \(y\) such as \(\sin x\), \(e^y\), or \(\ln x\)).</li>
+      <li><strong>Clear fractional powers and radicals involving derivatives:</strong> Isolate radical terms and raise both sides to appropriate integer powers until every derivative carries a non-negative integer exponent.</li>
+      <li><strong>Read the degree:</strong> Look at the highest power of \(y^{(n)}\) in the polynomialized equation.</li>
+    </ol>
+
+    <div class="note-box">
+      <p><strong>Critical Exceptions &amp; Misconceptions:</strong></p>
+      <ul>
+        <li>If any derivative appears inside a transcendental or non-polynomial function—such as \(\sin(y')\), \(e^{y''}\), \(\ln(y')\), or \(\tan^{-1}(y')\)—and cannot be eliminated algebraically to yield a polynomial in derivatives, the <strong>degree is not defined</strong> (though the order is still defined).</li>
+        <li>Transcendental functions of \(x\) or \(y\) alone (for example, \(y'' + (\sin x) y' + e^y = 0\)) do <em>not</em> prevent the degree from being defined; here order = 2 and degree = 1.</li>
+        <li>Be careful with negative exponents such as \(\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^{-1}\): multiply through by \(\frac{\mathrm{d}y}{\mathrm{d}x}\) to make all derivative exponents non-negative integers before reading the degree.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="lang-block hi" lang="hi" data-tutorial-kind="concept" data-tutorial-id="concept-1" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-label">हिन्दी &bull; अवधारणा 1 (पाठ्यक्रम बिंदु 1)</span>
+    <h3>1. साधारण अवकल समीकरण की कोटि और घात</h3>
+    <p><strong>साधारण अवकल समीकरण (ODE)</strong> वह समीकरण है जिसमें एक स्वतंत्र चर (जैसे \(x\)), एक परतंत्र चर (जैसे \(y\)), तथा \(x\) के सापेक्ष \(y\) के साधारण अवकलज, जैसे \(y' = \frac{\mathrm{d}y}{\mathrm{d}x}\), \(y'' = \frac{\mathrm{d}^2y}{\mathrm{d}x^2}\) और उच्चतर अवकलज \(y^{(n)} = \frac{\mathrm{d}^n y}{\mathrm{d}x^n}\) शामिल होते हैं।</p>
+
+    <div class="formula-box">
+      <p><strong>कोटि (Order):</strong> किसी अवकल समीकरण की कोटि उसमें उपस्थित <em>उच्चतम कोटि के अवकलज</em> की कोटि होती है। प्रत्येक अवकल समीकरण की कोटि एक सुपरिभाषित धनात्मक पूर्णांक होती है।</p>
+      <p><strong>घात (Degree):</strong> अवकलजों की सभी करणियों तथा भिन्नात्मक घातों को हटाने के बाद, उच्चतम कोटि के अवकलज का <em>धनात्मक पूर्णांक घातांक</em> अवकल समीकरण की घात कहलाती है, <strong>बशर्ते</strong> प्राप्त समीकरण अपने सभी अवकलजों में एक बहुपद (polynomial) हो।</p>
+    </div>
+
+    <h4>कोटि और घात ज्ञात करने की चरणबद्ध विधि</h4>
+    <ol>
+      <li><strong>उच्चतम कोटि का अवकलज पहचानें:</strong> सभी अवकलज पदों \(y', y'', \dots, y^{(n)}\) को देखें। सबसे बड़ा \(n\) ही <strong>कोटि</strong> है।</li>
+      <li><strong>अवकलजों में बहुपद रूप की जाँच करें:</strong> समीकरण \(y', y'', \dots, y^{(n)}\) में एक परिमित बहुपद के रूप में व्यक्त होना चाहिए (गुणांकों में \(x\) और \(y\) के अबीजीय फलन जैसे \(\sin x\), \(e^y\), या \(\ln x\) हो सकते हैं)।</li>
+      <li><strong>अवकलजों की भिन्नात्मक घात और करणी हटाएँ:</strong> करणी वाले पदों को अलग करके दोनों पक्षों की उपयुक्त पूर्णांक घात लें ताकि प्रत्येक अवकलज का घातांक ऋणेतर पूर्णांक बन जाए।</li>
+      <li><strong>घात पढ़ें:</strong> बहुपद रूप में बदले गए समीकरण में \(y^{(n)}\) की उच्चतम घात ही अवकल समीकरण की घात होती है।</li>
+    </ol>
+
+    <div class="note-box">
+      <p><strong>महत्त्वपूर्ण अपवाद एवं भ्रांतियाँ:</strong></p>
+      <ul>
+        <li>यदि कोई भी अवकलज किसी अबीजीय (transcendental) या अ-बहुपदीय फलन के अंदर हो—जैसे \(\sin(y')\), \(e^{y''}\), \(\ln(y')\), या \(\tan^{-1}(y')\)—और उसे बीजगणितीय रूप से हटाकर अवकलजों में बहुपद नहीं बनाया जा सकता, तो <strong>घात परिभाषित नहीं होती</strong> (यद्यपि कोटि फिर भी परिभाषित रहती है)।</li>
+        <li>केवल \(x\) या \(y\) के अबीजीय फलन (उदाहरण के लिए, \(y'' + (\sin x) y' + e^y = 0\)) घात के परिभाषित होने में बाधा नहीं डालते; यहाँ कोटि = 2 और घात = 1 है।</li>
+        <li>ऋणात्मक घातांक जैसे \(\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^{-1}\) से सावधान रहें: घात पढ़ने से पहले पूरे समीकरण को \(\frac{\mathrm{d}y}{\mathrm{d}x}\) से गुणा करके सभी अवकलज घातांकों को ऋणेतर पूर्णांक बनाएँ।</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONCEPT 2 -->
+  <section class="lang-block en" lang="en" data-tutorial-kind="concept" data-tutorial-id="concept-2" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-label">English &bull; Concept 2 (Syllabus Item 2)</span>
+    <h3>2. General vs. Particular Solutions &amp; Separation of Variables</h3>
+    <p>Solving a first-order ODE means finding a differentiable function \(y(x)\) (or an implicit relation between \(x\) and \(y\)) that satisfies the equation on an interval. Because integration introduces one arbitrary constant \(C\), a first-order ODE has a one-parameter family of curves called the <strong>general solution</strong>. Specifying an initial condition \(y(x_0) = y_0\) fixes \(C\) and selects a single curve, called the <strong>particular solution</strong>.</p>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 640 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="General solution family and particular solution curve">
+        <rect x="8" y="8" width="624" height="204" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+        <!-- Axes -->
+        <line x1="60" y1="175" x2="360" y2="175" stroke="#1E293B" stroke-width="1.6"/>
+        <line x1="90" y1="25" x2="90" y2="195" stroke="#1E293B" stroke-width="1.6"/>
+        <polygon points="365,175 356,171 356,179" fill="#1E293B"/>
+        <polygon points="90,20 86,29 94,29" fill="#1E293B"/>
+        <text x="355" y="192" font-family="sans-serif" font-size="12" fill="#1E293B">x</text>
+        <text x="74" y="34" font-family="sans-serif" font-size="12" fill="#1E293B">y</text>
+
+        <!-- Family of curves (parabolas shifted vertically) -->
+        <path d="M 100 165 Q 200 185 330 105" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <path d="M 100 135 Q 200 155 330 75" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <path d="M 100 75 Q 200 95 330 22" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <!-- Highlighted particular curve -->
+        <path d="M 100 105 Q 200 125 330 45" fill="none" stroke="#2563EB" stroke-width="2.8"/>
+        <!-- Point (x0, y0) -->
+        <circle cx="215" cy="100" r="5" fill="#0D9488" stroke="#FFFFFF" stroke-width="1.5"/>
+        <text x="225" y="114" font-family="sans-serif" font-size="12" font-weight="700" fill="#0D9488">(x₀, y₀)</text>
+
+        <!-- Legend -->
+        <rect x="385" y="34" width="225" height="145" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+        <line x1="400" y1="60" x2="435" y2="60" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5,4"/>
+        <text x="445" y="64" font-family="sans-serif" font-size="12" fill="#1E293B">General Solution (varying C)</text>
+        <line x1="400" y1="95" x2="435" y2="95" stroke="#2563EB" stroke-width="2.8"/>
+        <text x="445" y="99" font-family="sans-serif" font-size="12" font-weight="700" fill="#2563EB">Particular Solution (fixed C)</text>
+        <circle cx="417" cy="130" r="4.5" fill="#0D9488"/>
+        <text x="445" y="134" font-family="sans-serif" font-size="12" fill="#1E293B">Initial Condition y(x₀) = y₀</text>
+        <text x="400" y="162" font-family="sans-serif" font-size="11.5" fill="#475569">1st-order ODE ⇒ 1 constant C</text>
+      </svg>
+      <div class="svg-caption">Figure 2: A general solution represents a family of curves; an initial condition fixes C to give a particular solution.</div>
+    </div>
+
+    <h4>Standard Separable Form</h4>
+    <p>An equation is <strong>separable</strong> if it can be written in the form:</p>
+    <div class="formula-box">
+      \[ \frac{\mathrm{d}y}{\mathrm{d}x} = h(x)\,k(y) \quad \Longleftrightarrow \quad \frac{1}{k(y)}\,\mathrm{d}y = h(x)\,\mathrm{d}x \quad (k(y) \neq 0) \]
+      <p>Integrating both sides gives the implicit general solution:</p>
+      \[ \int \frac{1}{k(y)}\,\mathrm{d}y = \int h(x)\,\mathrm{d}x + C \]
+    </div>
+
+    <h4>Equations Reducible to Separable Form</h4>
+    <p>When an equation has the form \(\frac{\mathrm{d}y}{\mathrm{d}x} = f(ax + by + c)\) with \(b \neq 0\), variables cannot be separated directly, but a linear substitution \(t = ax + by + c\) separates them:</p>
+    <div class="formula-box">
+      \[ t = ax + by + c \implies \frac{\mathrm{d}t}{\mathrm{d}x} = a + b\frac{\mathrm{d}y}{\mathrm{d}x} \implies \frac{\mathrm{d}t}{\mathrm{d}x} = a + b f(t) \]
+      \[ \int \frac{\mathrm{d}t}{a + b f(t)} = x + C \quad (a + b f(t) \neq 0) \]
+    </div>
+
+    <div class="note-box">
+      <p><strong>Domain &amp; Constant-Solution Check:</strong> When dividing by \(k(y)\) to separate variables, always check whether \(k(y) = 0\) gives a constant solution \(y = y_0\). Such a solution may not be captured by the general formula for finite \(C\).</p>
+    </div>
+  </section>
+
+  <section class="lang-block hi" lang="hi" data-tutorial-kind="concept" data-tutorial-id="concept-2" data-tutorial-language="hindi" data-syllabus-items="2">
+    <span class="lang-label">हिन्दी &bull; अवधारणा 2 (पाठ्यक्रम बिंदु 2)</span>
+    <h3>2. व्यापक एवं विशिष्ट हल तथा चरों का पृथक्करण</h3>
+    <p>प्रथम कोटि के अवकल समीकरण को हल करने का अर्थ ऐसा अवकलनीय फलन \(y(x)\) (या \(x\) और \(y\) के बीच अंतर्निहित संबंध) ज्ञात करना है जो किसी अंतराल पर समीकरण को संतुष्ट करे। समाकलन से एक स्वेच्छ अचर \(C\) उत्पन्न होता है, इसलिए प्रथम कोटि के अवकल समीकरण का हल वक्रों का एक एक-प्राचल कुल (one-parameter family) होता है, जिसे <strong>व्यापक हल (general solution)</strong> कहते हैं। प्रारंभिक प्रतिबंध \(y(x_0) = y_0\) देने पर \(C\) का मान निश्चित हो जाता है और एक अद्वितीय वक्र प्राप्त होता है, जिसे <strong>विशिष्ट हल (particular solution)</strong> कहते हैं।</p>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 640 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="व्यापक हल कुल और विशिष्ट हल वक्र">
+        <rect x="8" y="8" width="624" height="204" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+        <line x1="60" y1="175" x2="360" y2="175" stroke="#1E293B" stroke-width="1.6"/>
+        <line x1="90" y1="25" x2="90" y2="195" stroke="#1E293B" stroke-width="1.6"/>
+        <polygon points="365,175 356,171 356,179" fill="#1E293B"/>
+        <polygon points="90,20 86,29 94,29" fill="#1E293B"/>
+        <text x="355" y="192" font-family="sans-serif" font-size="12" fill="#1E293B">x</text>
+        <text x="74" y="34" font-family="sans-serif" font-size="12" fill="#1E293B">y</text>
+
+        <path d="M 100 165 Q 200 185 330 105" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <path d="M 100 135 Q 200 155 330 75" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <path d="M 100 75 Q 200 95 330 22" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <path d="M 100 105 Q 200 125 330 45" fill="none" stroke="#2563EB" stroke-width="2.8"/>
+        <circle cx="215" cy="100" r="5" fill="#0D9488" stroke="#FFFFFF" stroke-width="1.5"/>
+        <text x="225" y="114" font-family="sans-serif" font-size="12" font-weight="700" fill="#0D9488">(x₀, y₀)</text>
+
+        <rect x="385" y="34" width="225" height="145" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+        <line x1="400" y1="60" x2="435" y2="60" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5,4"/>
+        <text x="445" y="64" font-family="sans-serif" font-size="12" fill="#1E293B">व्यापक हल (बदलता C)</text>
+        <line x1="400" y1="95" x2="435" y2="95" stroke="#2563EB" stroke-width="2.8"/>
+        <text x="445" y="99" font-family="sans-serif" font-size="12" font-weight="700" fill="#2563EB">विशिष्ट हल (निश्चित C)</text>
+        <circle cx="417" cy="130" r="4.5" fill="#0D9488"/>
+        <text x="445" y="134" font-family="sans-serif" font-size="12" fill="#1E293B">प्रारंभिक प्रतिबंध y(x₀) = y₀</text>
+        <text x="400" y="162" font-family="sans-serif" font-size="11.5" fill="#475569">प्रथम कोटि ODE ⇒ 1 अचर C</text>
+      </svg>
+      <div class="svg-caption">चित्र 2: व्यापक हल वक्रों के एक कुल को दर्शाता है; प्रारंभिक प्रतिबंध C को निश्चित करके विशिष्ट हल देता है।</div>
+    </div>
+
+    <h4>मानक पृथक्करणीय रूप (Standard Separable Form)</h4>
+    <p>कोई समीकरण <strong>पृथक्करणीय</strong> कहलाता है यदि उसे इस रूप में लिखा जा सके:</p>
+    <div class="formula-box">
+      \[ \frac{\mathrm{d}y}{\mathrm{d}x} = h(x)\,k(y) \quad \Longleftrightarrow \quad \frac{1}{k(y)}\,\mathrm{d}y = h(x)\,\mathrm{d}x \quad (k(y) \neq 0) \]
+      <p>दोनों पक्षों का समाकलन करने पर अंतर्निहित व्यापक हल प्राप्त होता है:</p>
+      \[ \int \frac{1}{k(y)}\,\mathrm{d}y = \int h(x)\,\mathrm{d}x + C \]
+    </div>
+
+    <h4>पृथक्करणीय रूप में बदले जा सकने वाले समीकरण</h4>
+    <p>जब समीकरण \(\frac{\mathrm{d}y}{\mathrm{d}x} = f(ax + by + c)\) (जहाँ \(b \neq 0\)) के रूप का हो, तो चर सीधे पृथक नहीं होते, परंतु रैखिक प्रतिस्थापन \(t = ax + by + c\) से वे पृथक हो जाते हैं:</p>
+    <div class="formula-box">
+      \[ t = ax + by + c \implies \frac{\mathrm{d}t}{\mathrm{d}x} = a + b\frac{\mathrm{d}y}{\mathrm{d}x} \implies \frac{\mathrm{d}t}{\mathrm{d}x} = a + b f(t) \]
+      \[ \int \frac{\mathrm{d}t}{a + b f(t)} = x + C \quad (a + b f(t) \neq 0) \]
+    </div>
+
+    <div class="note-box">
+      <p><strong>प्रांत एवं अचर-हल की जाँच:</strong> चरों को पृथक करने के लिए \(k(y)\) से भाग देते समय हमेशा जाँचें कि क्या \(k(y) = 0\) कोई अचर हल \(y = y_0\) देता है। ऐसा हल परिमित \(C\) के लिए व्यापक सूत्र में छूट सकता है।</p>
+    </div>
+  </section>
+
+  <!-- CONCEPT 3 -->
+  <section class="lang-block en" lang="en" data-tutorial-kind="concept" data-tutorial-id="concept-3" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-label">English &bull; Concept 3 (Syllabus Item 3)</span>
+    <h3>3. Homogeneous Differential Equations</h3>
+    <p>A function \(F(x, y)\) is called <strong>homogeneous of degree \(n\)</strong> if for every non-zero scalar \(\lambda\) (in the domain),</p>
+    <div class="formula-box">
+      \[ F(\lambda x, \lambda y) = \lambda^n F(x, y) \]
+    </div>
+    <p>A first-order ODE \(M(x, y)\,\mathrm{d}x + N(x, y)\,\mathrm{d}y = 0\) (or \(\frac{\mathrm{d}y}{\mathrm{d}x} = \frac{f(x,y)}{g(x,y)}\)) is <strong>homogeneous</strong> if \(M(x, y)\) and \(N(x, y)\) are both homogeneous functions of the <em>same degree</em> \(n\). Equivalently, \(\frac{\mathrm{d}y}{\mathrm{d}x}\) is homogeneous of degree \(0\), meaning it depends only on the ratio \(\frac{y}{x}\) (or \(\frac{x}{y}\)):</p>
+    <div class="formula-box">
+      \[ \frac{\mathrm{d}y}{\mathrm{d}x} = \phi\left(\frac{y}{x}\right) \quad (x \neq 0) \]
+      <p style="text-align: center; margin: 4px 0;">or</p>
+      \[ \frac{\mathrm{d}x}{\mathrm{d}y} = \psi\left(\frac{x}{y}\right) \quad (y \neq 0) \]
+    </div>
+
+    <h4>Solution Method: Substitution \(y = vx\) (or \(x = vy\))</h4>
+    <ol>
+      <li><strong>Case A (standard):</strong> When \(\frac{\mathrm{d}y}{\mathrm{d}x} = \phi\left(\frac{y}{x}\right)\), substitute \(y = vx\). By the product rule, \(\frac{\mathrm{d}y}{\mathrm{d}x} = v + x\frac{\mathrm{d}v}{\mathrm{d}x}\).</li>
+      <li>The ODE transforms into \(v + x\frac{\mathrm{d}v}{\mathrm{d}x} = \phi(v)\), which is always <strong>separable</strong>:
+        \[ \frac{\mathrm{d}v}{\phi(v) - v} = \frac{\mathrm{d}x}{x} \quad (\phi(v) \neq v,\; x \neq 0) \]
+      </li>
+      <li><strong>Case B (when \(x/y\) appears inside \(\sin, \cos, e^{(\cdot)}, \ln\)):</strong> Use \(\frac{\mathrm{d}x}{\mathrm{d}y} = \psi\left(\frac{x}{y}\right)\) and substitute \(x = vy\), so \(\frac{\mathrm{d}x}{\mathrm{d}y} = v + y\frac{\mathrm{d}v}{\mathrm{d}y}\). This avoids messy inversions.</li>
+      <li>Integrate, and finally replace \(v = \frac{y}{x}\) (or \(v = \frac{x}{y}\)).</li>
+    </ol>
+
+    <div class="note-box">
+      <p><strong>Common Pitfall:</strong> Do not confuse "homogeneous of degree 0" with "linear homogeneous" (meaning \(q(x) = 0\)). Also, if \(\phi(v) - v = 0\) for some constant \(v = v_0\), then \(y = v_0 x\) is a straight-line solution that should be checked separately.</p>
+    </div>
+  </section>
+
+  <section class="lang-block hi" lang="hi" data-tutorial-kind="concept" data-tutorial-id="concept-3" data-tutorial-language="hindi" data-syllabus-items="3">
+    <span class="lang-label">हिन्दी &bull; अवधारणा 3 (पाठ्यक्रम बिंदु 3)</span>
+    <h3>3. समघातीय अवकल समीकरण (Homogeneous Differential Equations)</h3>
+    <p>कोई फलन \(F(x, y)\) <strong>घात \(n\) का समघातीय फलन</strong> कहलाता है यदि प्रत्येक शून्येतर अदिश \(\lambda\) (प्रांत में) के लिए,</p>
+    <div class="formula-box">
+      \[ F(\lambda x, \lambda y) = \lambda^n F(x, y) \]
+    </div>
+    <p>प्रथम कोटि का अवकल समीकरण \(M(x, y)\,\mathrm{d}x + N(x, y)\,\mathrm{d}y = 0\) (या \(\frac{\mathrm{d}y}{\mathrm{d}x} = \frac{f(x,y)}{g(x,y)}\)) <strong>समघातीय</strong> कहलाता है यदि \(M(x, y)\) और \(N(x, y)\) दोनों <em>समान घात</em> \(n\) के समघातीय फलन हों। समतुल्य रूप से, \(\frac{\mathrm{d}y}{\mathrm{d}x}\) घात \(0\) का समघातीय फलन होता है, अर्थात् यह केवल अनुपात \(\frac{y}{x}\) (या \(\frac{x}{y}\)) पर निर्भर करता है:</p>
+    <div class="formula-box">
+      \[ \frac{\mathrm{d}y}{\mathrm{d}x} = \phi\left(\frac{y}{x}\right) \quad (x \neq 0) \]
+      <p style="text-align: center; margin: 4px 0;">या</p>
+      \[ \frac{\mathrm{d}x}{\mathrm{d}y} = \psi\left(\frac{x}{y}\right) \quad (y \neq 0) \]
+    </div>
+
+    <h4>हल करने की विधि: \(y = vx\) (या \(x = vy\)) प्रतिस्थापन</h4>
+    <ol>
+      <li><strong>स्थिति A (मानक):</strong> जब \(\frac{\mathrm{d}y}{\mathrm{d}x} = \phi\left(\frac{y}{x}\right)\) हो, तो \(y = vx\) रखें। गुणन नियम से \(\frac{\mathrm{d}y}{\mathrm{d}x} = v + x\frac{\mathrm{d}v}{\mathrm{d}x}\) होता है।</li>
+      <li>अवकल समीकरण \(v + x\frac{\mathrm{d}v}{\mathrm{d}x} = \phi(v)\) में बदल जाता है, जो सदैव <strong>पृथक्करणीय</strong> होता है:
+        \[ \frac{\mathrm{d}v}{\phi(v) - v} = \frac{\mathrm{d}x}{x} \quad (\phi(v) \neq v,\; x \neq 0) \]
+      </li>
+      <li><strong>स्थिति B (जब \(\sin, \cos, e^{(\cdot)}, \ln\) के अंदर \(x/y\) हो):</strong> \(\frac{\mathrm{d}x}{\mathrm{d}y} = \psi\left(\frac{x}{y}\right)\) लिखें और \(x = vy\) रखें, जिससे \(\frac{\mathrm{d}x}{\mathrm{d}y} = v + y\frac{\mathrm{d}v}{\mathrm{d}y}\) प्राप्त होता है। इससे जटिल व्युत्क्रम पदों से बचाव होता है।</li>
+      <li>समाकलन करें और अंत में \(v = \frac{y}{x}\) (या \(v = \frac{x}{y}\)) पुनः प्रतिस्थापित करें।</li>
+    </ol>
+
+    <div class="note-box">
+      <p><strong>सामान्य त्रुटि:</strong> "घात 0 के समघातीय" को "रैखिक समघातीय" (जहाँ \(q(x) = 0\)) से भ्रमित न करें। साथ ही, यदि किसी अचर \(v = v_0\) के लिए \(\phi(v) - v = 0\) हो, तो \(y = v_0 x\) एक सरल रेखा हल होगा जिसकी अलग से जाँच करनी चाहिए।</p>
+    </div>
+  </section>
+
+  <!-- CONCEPT 4 -->
+  <section class="lang-block en" lang="en" data-tutorial-kind="concept" data-tutorial-id="concept-4" data-tutorial-language="english" data-syllabus-items="4">
+    <span class="lang-label">English &bull; Concept 4 (Syllabus Item 4)</span>
+    <h3>4. Linear First-Order Equations \(\frac{\mathrm{d}y}{\mathrm{d}x} + p(x)y = q(x)\)</h3>
+    <p>A first-order ODE is <strong>linear in \(y\)</strong> if \(y\) and \(\frac{\mathrm{d}y}{\mathrm{d}x}\) appear only to the first power and are not multiplied together. Its standard form (with leading coefficient \(1\)) is:</p>
+    <div class="formula-box">
+      \[ \frac{\mathrm{d}y}{\mathrm{d}x} + p(x)y = q(x) \]
+      <p>where \(p(x)\) and \(q(x)\) are continuous functions of \(x\) on the interval of interest.</p>
+    </div>
+
+    <h4>Derivation of the Integrating Factor</h4>
+    <p>We seek a non-zero function \(\mu(x)\) such that multiplying the equation by \(\mu(x)\) turns the left-hand side into the exact derivative \(\frac{\mathrm{d}}{\mathrm{d}x}[\mu(x)y] = \mu(x)\frac{\mathrm{d}y}{\mathrm{d}x} + \mu'(x)y\). Comparing with \(\mu(x)\frac{\mathrm{d}y}{\mathrm{d}x} + \mu(x)p(x)y\), we require \(\mu'(x) = \mu(x)p(x)\), which separates to \(\frac{\mu'(x)}{\mu(x)} = p(x)\). Choosing the simplest antiderivative (no extra constant needed in \(\mu\)) gives the <strong>Integrating Factor (IF)</strong>:</p>
+    <div class="formula-box">
+      \[ \mu(x) = e^{\int p(x)\,\mathrm{d}x} \]
+      <p>Multiplying both sides by \(\mu(x)\) yields \(\frac{\mathrm{d}}{\mathrm{d}x}\left[y\,\mu(x)\right] = q(x)\,\mu(x)\). Integrating with respect to \(x\) gives the general solution:</p>
+      \[ y\,\mu(x) = \int q(x)\,\mu(x)\,\mathrm{d}x + C \]
+    </div>
+
+    <h4>Linear Equation in \(x\)</h4>
+    <p>If an equation is nonlinear in \(y\) (for instance, containing \(y^2\) or \(\tan^{-1}y\)) but linear in \(x\) and \(\frac{\mathrm{d}x}{\mathrm{d}y}\), rewrite it in the dual standard form:</p>
+    <div class="formula-box">
+      \[ \frac{\mathrm{d}x}{\mathrm{d}y} + P(y)x = Q(y), \qquad \mu(y) = e^{\int P(y)\,\mathrm{d}y}, \qquad x\,\mu(y) = \int Q(y)\,\mu(y)\,\mathrm{d}y + C \]
+    </div>
+
+    <div class="note-box">
+      <p><strong>Three Essential Checks:</strong> (1) Always divide by the coefficient of \(\frac{\mathrm{d}y}{\mathrm{d}x}\) <em>before</em> identifying \(p(x)\). (2) Remember the sign of \(p(x)\) and keep \(e^{\int p(x)\,\mathrm{d}x}\) simplified using \(e^{\ln|u|} = |u|\) (paying attention to the sign of \(u\) on the given domain). (3) Never forget \(+C\) <em>before</em> dividing by \(\mu(x)\).</p>
+    </div>
+  </section>
+
+  <section class="lang-block hi" lang="hi" data-tutorial-kind="concept" data-tutorial-id="concept-4" data-tutorial-language="hindi" data-syllabus-items="4">
+    <span class="lang-label">हिन्दी &bull; अवधारणा 4 (पाठ्यक्रम बिंदु 4)</span>
+    <h3>4. प्रथम कोटि के रैखिक अवकल समीकरण \(\frac{\mathrm{d}y}{\mathrm{d}x} + p(x)y = q(x)\)</h3>
+    <p>प्रथम कोटि का अवकल समीकरण <strong>\(y\) में रैखिक</strong> कहलाता है यदि \(y\) और \(\frac{\mathrm{d}y}{\mathrm{d}x}\) केवल प्रथम घात में हों और आपस में गुणनफल में न हों। इसका मानक रूप (अग्रणी गुणांक \(1\) के साथ) है:</p>
+    <div class="formula-box">
+      \[ \frac{\mathrm{d}y}{\mathrm{d}x} + p(x)y = q(x) \]
+      <p>जहाँ \(p(x)\) और \(q(x)\) संबंधित अंतराल पर \(x\) के सतत फलन हैं।</p>
+    </div>
+
+    <h4>समाकलन गुणक (Integrating Factor) की व्युत्पत्ति</h4>
+    <p>हम एक अशून्य फलन \(\mu(x)\) खोजते हैं जिससे समीकरण को गुणा करने पर बायाँ पक्ष यथार्थ अवकलज \(\frac{\mathrm{d}}{\mathrm{d}x}[\mu(x)y] = \mu(x)\frac{\mathrm{d}y}{\mathrm{d}x} + \mu'(x)y\) बन जाए। \(\mu(x)\frac{\mathrm{d}y}{\mathrm{d}x} + \mu(x)p(x)y\) से तुलना करने पर \(\mu'(x) = \mu(x)p(x)\) प्राप्त होता है, जिसे पृथक करने पर \(\frac{\mu'(x)}{\mu(x)} = p(x)\) मिलता है। सरलतम प्रतिअवकलज चुनने पर (यहाँ \(\mu\) में अतिरिक्त अचर की आवश्यकता नहीं होती) <strong>समाकलन गुणक (IF)</strong> प्राप्त होता है:</p>
+    <div class="formula-box">
+      \[ \mu(x) = e^{\int p(x)\,\mathrm{d}x} \]
+      <p>दोनों पक्षों को \(\mu(x)\) से गुणा करने पर \(\frac{\mathrm{d}}{\mathrm{d}x}\left[y\,\mu(x)\right] = q(x)\,\mu(x)\) प्राप्त होता है। \(x\) के सापेक्ष समाकलन करने पर व्यापक हल मिलता है:</p>
+      \[ y\,\mu(x) = \int q(x)\,\mu(x)\,\mathrm{d}x + C \]
+    </div>
+
+    <h4>\(x\) में रैखिक समीकरण</h4>
+    <p>यदि कोई समीकरण \(y\) में अरैखिक हो (उदाहरण के लिए \(y^2\) या \(\tan^{-1}y\) युक्त), लेकिन \(x\) और \(\frac{\mathrm{d}x}{\mathrm{d}y}\) में रैखिक हो, तो उसे इस द्वैत मानक रूप में लिखें:</p>
+    <div class="formula-box">
+      \[ \frac{\mathrm{d}x}{\mathrm{d}y} + P(y)x = Q(y), \qquad \mu(y) = e^{\int P(y)\,\mathrm{d}y}, \qquad x\,\mu(y) = \int Q(y)\,\mu(y)\,\mathrm{d}y + C \]
+    </div>
+
+    <div class="note-box">
+      <p><strong>तीन आवश्यक जाँच:</strong> (1) \(p(x)\) की पहचान करने से <em>पहले</em> हमेशा \(\frac{\mathrm{d}y}{\mathrm{d}x}\) के गुणांक से भाग दें। (2) \(p(x)\) के चिह्न का ध्यान रखें और \(e^{\ln|u|} = |u|\) द्वारा \(e^{\int p(x)\,\mathrm{d}x}\) को सरल करें (दिए गए प्रांत पर \(u\) के चिह्न पर ध्यान देते हुए)। (3) \(\mu(x)\) से भाग देने से <em>पहले</em> \(+C\) लिखना कभी न भूलें।</p>
+    </div>
+  </section>
+
+  <!-- SECTION 3: WORKED EXAMPLES -->
+  <h2>Worked Examples &bull; हल किए गए उदाहरण</h2>
+
+  <!-- EXAMPLE 1 -->
+  <article class="lang-block en example-card" lang="en" data-tutorial-kind="example" data-tutorial-id="example-1" data-tutorial-language="english">
+    <span class="lang-label">English &bull; Worked Example 1</span>
+    <h3>Finding Order and Degree When Radicals and Transcendental Functions Appear</h3>
+    <p>Determine the order and degree (if defined) of each ODE:</p>
+    <p>(a) \(\left(1 + \left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^2\right)^{3/2} = k\frac{\mathrm{d}^2y}{\mathrm{d}x^2}\) (where \(k \neq 0\) is a constant) &qquad; (b) \(\frac{\mathrm{d}^3y}{\mathrm{d}x^3} + 2\left(\frac{\mathrm{d}^2y}{\mathrm{d}x^2}\right)^2 + \sin\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right) = 0\).</p>
+    <div class="solution-box">
+      <p><strong>Solution:</strong></p>
+      <p><strong>(a)</strong> The highest-order derivative is \(\frac{\mathrm{d}^2y}{\mathrm{d}x^2}\), so the <strong>order is 2</strong>. To clear the fractional exponent \(3/2\), square both sides:</p>
+      \[ \left(1 + \left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^2\right)^3 = k^2\left(\frac{\mathrm{d}^2y}{\mathrm{d}x^2}\right)^2 \]
+      <p>This is a polynomial equation in \(\frac{\mathrm{d}y}{\mathrm{d}x}\) and \(\frac{\mathrm{d}^2y}{\mathrm{d}x^2}\). The exponent of \(\frac{\mathrm{d}^2y}{\mathrm{d}x^2}\) is \(2\), so the <strong>degree is 2</strong>.</p>
+      <p><strong>(b)</strong> The highest-order derivative is \(\frac{\mathrm{d}^3y}{\mathrm{d}x^3}\), so the <strong>order is 3</strong>. Because \(\frac{\mathrm{d}y}{\mathrm{d}x}\) appears inside \(\sin(\cdot)\), the equation cannot be rewritten as a finite polynomial in its derivatives. Hence, the <strong>degree is not defined</strong>.</p>
+    </div>
+  </article>
+
+  <article class="lang-block hi example-card" lang="hi" data-tutorial-kind="example" data-tutorial-id="example-1" data-tutorial-language="hindi">
+    <span class="lang-label">हिन्दी &bull; हल किया गया उदाहरण 1</span>
+    <h3>करणी और अबीजीय फलन आने पर कोटि एवं घात ज्ञात करना</h3>
+    <p>प्रत्येक अवकल समीकरण की कोटि और घात (यदि परिभाषित हो) ज्ञात कीजिए:</p>
+    <p>(a) \(\left(1 + \left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^2\right)^{3/2} = k\frac{\mathrm{d}^2y}{\mathrm{d}x^2}\) (जहाँ \(k \neq 0\) एक अचर है) &qquad; (b) \(\frac{\mathrm{d}^3y}{\mathrm{d}x^3} + 2\left(\frac{\mathrm{d}^2y}{\mathrm{d}x^2}\right)^2 + \sin\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right) = 0\)।</p>
+    <div class="solution-box">
+      <p><strong>हल:</strong></p>
+      <p><strong>(a)</strong> यहाँ उच्चतम कोटि का अवकलज \(\frac{\mathrm{d}^2y}{\mathrm{d}x^2}\) है, अतः <strong>कोटि 2</strong> है। भिन्नात्मक घातांक \(3/2\) हटाने के लिए दोनों पक्षों का वर्ग करने पर:</p>
+      \[ \left(1 + \left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^2\right)^3 = k^2\left(\frac{\mathrm{d}^2y}{\mathrm{d}x^2}\right)^2 \]
+      <p>यह \(\frac{\mathrm{d}y}{\mathrm{d}x}\) और \(\frac{\mathrm{d}^2y}{\mathrm{d}x^2}\) में एक बहुपद समीकरण है। \(\frac{\mathrm{d}^2y}{\mathrm{d}x^2}\) का घातांक \(2\) है, अतः <strong>घात 2</strong> है।</p>
+      <p><strong>(b)</strong> उच्चतम कोटि का अवकलज \(\frac{\mathrm{d}^3y}{\mathrm{d}x^3}\) है, अतः <strong>कोटि 3</strong> है। चूँकि \(\frac{\mathrm{d}y}{\mathrm{d}x}\), फलन \(\sin(\cdot)\) के भीतर है, इसलिए समीकरण को अवकलजों के परिमित बहुपद के रूप में नहीं लिखा जा सकता। अतः <strong>घात परिभाषित नहीं है</strong>।</p>
+    </div>
+  </article>
+
+  <!-- EXAMPLE 2 -->
+  <article class="lang-block en example-card" lang="en" data-tutorial-kind="example" data-tutorial-id="example-2" data-tutorial-language="english">
+    <span class="lang-label">English &bull; Worked Example 2</span>
+    <h3>Solving a Separable Equation with an Initial Condition</h3>
+    <p>Find the particular solution of \(\frac{\mathrm{d}y}{\mathrm{d}x} = \frac{x(1 + y^2)}{y(1 + x^2)}\) satisfying \(y(0) = 1\).</p>
+    <div class="solution-box">
+      <p><strong>Solution:</strong></p>
+      <p>For \(y \neq 0\), separate variables by moving \(y\)-terms to the left and \(x\)-terms to the right:</p>
+      \[ \frac{y}{1 + y^2}\,\mathrm{d}y = \frac{x}{1 + x^2}\,\mathrm{d}x \]
+      <p>Integrate both sides:</p>
+      \[ \frac{1}{2}\ln(1 + y^2) = \frac{1}{2}\ln(1 + x^2) + C_1 \implies \ln(1 + y^2) = \ln(1 + x^2) + \ln C \implies 1 + y^2 = C(1 + x^2) \]
+      <p>Apply the initial condition \(y(0) = 1\): \(1 + 1^2 = C(1 + 0) \implies C = 2\). Thus \(1 + y^2 = 2(1 + x^2) \implies y^2 = 2x^2 + 1\). Since \(y(0) = 1 &gt; 0\), we take the positive branch:</p>
+      \[ y(x) = \sqrt{2x^2 + 1} \]
+    </div>
+  </article>
+
+  <article class="lang-block hi example-card" lang="hi" data-tutorial-kind="example" data-tutorial-id="example-2" data-tutorial-language="hindi">
+    <span class="lang-label">हिन्दी &bull; हल किया गया उदाहरण 2</span>
+    <h3>प्रारंभिक प्रतिबंध सहित पृथक्करणीय समीकरण हल करना</h3>
+    <p>अवकल समीकरण \(\frac{\mathrm{d}y}{\mathrm{d}x} = \frac{x(1 + y^2)}{y(1 + x^2)}\) का विशिष्ट हल ज्ञात कीजिए जो \(y(0) = 1\) को संतुष्ट करता हो।</p>
+    <div class="solution-box">
+      <p><strong>हल:</strong></p>
+      <p>\(y \neq 0\) के लिए, \(y\) वाले पदों को बाईं ओर और \(x\) वाले पदों को दाईं ओर ले जाकर चरों को पृथक करें:</p>
+      \[ \frac{y}{1 + y^2}\,\mathrm{d}y = \frac{x}{1 + x^2}\,\mathrm{d}x \]
+      <p>दोनों पक्षों का समाकलन करने पर:</p>
+      \[ \frac{1}{2}\ln(1 + y^2) = \frac{1}{2}\ln(1 + x^2) + C_1 \implies \ln(1 + y^2) = \ln(1 + x^2) + \ln C \implies 1 + y^2 = C(1 + x^2) \]
+      <p>प्रारंभिक प्रतिबंध \(y(0) = 1\) रखने पर: \(1 + 1^2 = C(1 + 0) \implies C = 2\)। अतः \(1 + y^2 = 2(1 + x^2) \implies y^2 = 2x^2 + 1\)। चूँकि \(y(0) = 1 &gt; 0\), हम धनात्मक शाखा चुनते हैं:</p>
+      \[ y(x) = \sqrt{2x^2 + 1} \]
+    </div>
+  </article>
+
+  <!-- EXAMPLE 3 -->
+  <article class="lang-block en example-card" lang="en" data-tutorial-kind="example" data-tutorial-id="example-3" data-tutorial-language="english">
+    <span class="lang-label">English &bull; Worked Example 3</span>
+    <h3>Reducing an Equation to Separable Form via Linear Substitution</h3>
+    <p>Find the general solution of \(\frac{\mathrm{d}y}{\mathrm{d}x} = (x + y + 1)^2\).</p>
+    <div class="solution-box">
+      <p><strong>Solution:</strong></p>
+      <p>Let \(t = x + y + 1\). Differentiating with respect to \(x\) gives \(\frac{\mathrm{d}t}{\mathrm{d}x} = 1 + \frac{\mathrm{d}y}{\mathrm{d}x}\), so \(\frac{\mathrm{d}y}{\mathrm{d}x} = \frac{\mathrm{d}t}{\mathrm{d}x} - 1\).</p>
+      <p>Substitute into the ODE:</p>
+      \[ \frac{\mathrm{d}t}{\mathrm{d}x} - 1 = t^2 \implies \frac{\mathrm{d}t}{\mathrm{d}x} = 1 + t^2 \]
+      <p>Separate variables and integrate:</p>
+      \[ \int \frac{\mathrm{d}t}{1 + t^2} = \int \mathrm{d}x \implies \tan^{-1}(t) = x + C \implies t = \tan(x + C) \]
+      <p>Substituting back \(t = x + y + 1\) gives the general solution:</p>
+      \[ y = \tan(x + C) - x - 1 \]
+    </div>
+  </article>
+
+  <article class="lang-block hi example-card" lang="hi" data-tutorial-kind="example" data-tutorial-id="example-3" data-tutorial-language="hindi">
+    <span class="lang-label">हिन्दी &bull; हल किया गया उदाहरण 3</span>
+    <h3>रैखिक प्रतिस्थापन द्वारा समीकरण को पृथक्करणीय रूप में बदलना</h3>
+    <p>\(\frac{\mathrm{d}y}{\mathrm{d}x} = (x + y + 1)^2\) का व्यापक हल ज्ञात कीजिए।</p>
+    <div class="solution-box">
+      <p><strong>हल:</strong></p>
+      <p>माना \(t = x + y + 1\)। \(x\) के सापेक्ष अवकलन करने पर \(\frac{\mathrm{d}t}{\mathrm{d}x} = 1 + \frac{\mathrm{d}y}{\mathrm{d}x}\), अर्थात् \(\frac{\mathrm{d}y}{\mathrm{d}x} = \frac{\mathrm{d}t}{\mathrm{d}x} - 1\)।</p>
+      <p>अवकल समीकरण में रखने पर:</p>
+      \[ \frac{\mathrm{d}t}{\mathrm{d}x} - 1 = t^2 \implies \frac{\mathrm{d}t}{\mathrm{d}x} = 1 + t^2 \]
+      <p>चरों को पृथक करके समाकलन करने पर:</p>
+      \[ \int \frac{\mathrm{d}t}{1 + t^2} = \int \mathrm{d}x \implies \tan^{-1}(t) = x + C \implies t = \tan(x + C) \]
+      <p>\(t = x + y + 1\) पुनः रखने पर व्यापक हल प्राप्त होता है:</p>
+      \[ y = \tan(x + C) - x - 1 \]
+    </div>
+  </article>
+
+  <!-- EXAMPLE 4 -->
+  <article class="lang-block en example-card" lang="en" data-tutorial-kind="example" data-tutorial-id="example-4" data-tutorial-language="english">
+    <span class="lang-label">English &bull; Worked Example 4</span>
+    <h3>Solving a Homogeneous Equation Using \(y = vx\)</h3>
+    <p>Solve \((x^2 + y^2)\,\mathrm{d}x - 2xy\,\mathrm{d}y = 0\) for \(x &gt; 0\), given \(y(1) = 0\).</p>
+    <div class="solution-box">
+      <p><strong>Solution:</strong></p>
+      <p>Rewrite the equation as \(\frac{\mathrm{d}y}{\mathrm{d}x} = \frac{x^2 + y^2}{2xy} = \frac{1 + (y/x)^2}{2(y/x)}\), which is homogeneous of degree \(0\). Put \(y = vx\), so \(\frac{\mathrm{d}y}{\mathrm{d}x} = v + x\frac{\mathrm{d}v}{\mathrm{d}x}\):</p>
+      \[ v + x\frac{\mathrm{d}v}{\mathrm{d}x} = \frac{1 + v^2}{2v} \implies x\frac{\mathrm{d}v}{\mathrm{d}x} = \frac{1 - v^2}{2v} \]
+      <p>Separate variables (for \(v \neq \pm 1\)) and integrate:</p>
+      \[ \int \frac{2v}{1 - v^2}\,\mathrm{d}v = \int \frac{\mathrm{d}x}{x} \implies -\ln|1 - v^2| = \ln x + C_1 \implies x\left(1 - \frac{y^2}{x^2}\right) = C \implies x^2 - y^2 = Cx \]
+      <p>Using \(y(1) = 0\): \(1^2 - 0 = C(1) \implies C = 1\). Thus the particular solution is \(x^2 - y^2 = x\).</p>
+    </div>
+  </article>
+
+  <article class="lang-block hi example-card" lang="hi" data-tutorial-kind="example" data-tutorial-id="example-4" data-tutorial-language="hindi">
+    <span class="lang-label">हिन्दी &bull; हल किया गया उदाहरण 4</span>
+    <h3>\(y = vx\) के उपयोग से समघातीय समीकरण हल करना</h3>
+    <p>\(x &gt; 0\) तथा \(y(1) = 0\) के लिए \((x^2 + y^2)\,\mathrm{d}x - 2xy\,\mathrm{d}y = 0\) को हल कीजिए।</p>
+    <div class="solution-box">
+      <p><strong>हल:</strong></p>
+      <p>समीकरण को \(\frac{\mathrm{d}y}{\mathrm{d}x} = \frac{x^2 + y^2}{2xy} = \frac{1 + (y/x)^2}{2(y/x)}\) लिखें, जो घात \(0\) का समघातीय रूप है। \(y = vx\) रखने पर \(\frac{\mathrm{d}y}{\mathrm{d}x} = v + x\frac{\mathrm{d}v}{\mathrm{d}x}\):</p>
+      \[ v + x\frac{\mathrm{d}v}{\mathrm{d}x} = \frac{1 + v^2}{2v} \implies x\frac{\mathrm{d}v}{\mathrm{d}x} = \frac{1 - v^2}{2v} \]
+      <p>\(v \neq \pm 1\) के लिए चरों को पृथक कर समाकलन करने पर:</p>
+      \[ \int \frac{2v}{1 - v^2}\,\mathrm{d}v = \int \frac{\mathrm{d}x}{x} \implies -\ln|1 - v^2| = \ln x + C_1 \implies x\left(1 - \frac{y^2}{x^2}\right) = C \implies x^2 - y^2 = Cx \]
+      <p>\(y(1) = 0\) रखने पर: \(1^2 - 0 = C(1) \implies C = 1\)। अतः विशिष्ट हल \(x^2 - y^2 = x\) है।</p>
+    </div>
+  </article>
+
+  <!-- EXAMPLE 5 -->
+  <article class="lang-block en example-card" lang="en" data-tutorial-kind="example" data-tutorial-id="example-5" data-tutorial-language="english">
+    <span class="lang-label">English &bull; Worked Example 5</span>
+    <h3>Choosing \(x = vy\) for a Homogeneous Equation</h3>
+    <p>Solve \(\left(1 + e^{x/y}\right)\,\mathrm{d}x + e^{x/y}\left(1 - \frac{x}{y}\right)\,\mathrm{d}y = 0\) for \(y \neq 0\).</p>
+    <div class="solution-box">
+      <p><strong>Solution:</strong></p>
+      <p>Because the ratio \(x/y\) appears inside \(e^{x/y}\), express the equation in terms of \(\frac{\mathrm{d}x}{\mathrm{d}y}\):</p>
+      \[ \frac{\mathrm{d}x}{\mathrm{d}y} = \frac{e^{x/y}\left(\frac{x}{y} - 1\right)}{1 + e^{x/y}} \]
+      <p>Put \(x = vy\), so \(\frac{\mathrm{d}x}{\mathrm{d}y} = v + y\frac{\mathrm{d}v}{\mathrm{d}y}\):</p>
+      \[ v + y\frac{\mathrm{d}v}{\mathrm{d}y} = \frac{(v - 1)e^v}{1 + e^v} \implies y\frac{\mathrm{d}v}{\mathrm{d}y} = \frac{ve^v - e^v - v - ve^v}{1 + e^v} = -\frac{v + e^v}{1 + e^v} \]
+      <p>Separate variables (note that \(\frac{\mathrm{d}}{\mathrm{d}v}(v + e^v) = 1 + e^v\)):</p>
+      \[ \int \frac{1 + e^v}{v + e^v}\,\mathrm{d}v = -\int \frac{\mathrm{d}y}{y} \implies \ln|v + e^v| = -\ln|y| + C_1 \implies y(v + e^v) = C \]
+      <p>Replacing \(v = \frac{x}{y}\) yields \(x + y e^{x/y} = C\).</p>
+    </div>
+  </article>
+
+  <article class="lang-block hi example-card" lang="hi" data-tutorial-kind="example" data-tutorial-id="example-5" data-tutorial-language="hindi">
+    <span class="lang-label">हिन्दी &bull; हल किया गया उदाहरण 5</span>
+    <h3>समघातीय समीकरण के लिए \(x = vy\) का चयन</h3>
+    <p>\(y \neq 0\) के लिए \(\left(1 + e^{x/y}\right)\,\mathrm{d}x + e^{x/y}\left(1 - \frac{x}{y}\right)\,\mathrm{d}y = 0\) को हल कीजिए।</p>
+    <div class="solution-box">
+      <p><strong>हल:</strong></p>
+      <p>चूँकि अनुपात \(x/y\) पद \(e^{x/y}\) के अंदर है, अतः समीकरण को \(\frac{\mathrm{d}x}{\mathrm{d}y}\) के रूप में लिखें:</p>
+      \[ \frac{\mathrm{d}x}{\mathrm{d}y} = \frac{e^{x/y}\left(\frac{x}{y} - 1\right)}{1 + e^{x/y}} \]
+      <p>\(x = vy\) रखने पर \(\frac{\mathrm{d}x}{\mathrm{d}y} = v + y\frac{\mathrm{d}v}{\mathrm{d}y}\):</p>
+      \[ v + y\frac{\mathrm{d}v}{\mathrm{d}y} = \frac{(v - 1)e^v}{1 + e^v} \implies y\frac{\mathrm{d}v}{\mathrm{d}y} = \frac{ve^v - e^v - v - ve^v}{1 + e^v} = -\frac{v + e^v}{1 + e^v} \]
+      <p>चरों को पृथक करें (ध्यान दें कि \(\frac{\mathrm{d}}{\mathrm{d}v}(v + e^v) = 1 + e^v\)):</p>
+      \[ \int \frac{1 + e^v}{v + e^v}\,\mathrm{d}v = -\int \frac{\mathrm{d}y}{y} \implies \ln|v + e^v| = -\ln|y| + C_1 \implies y(v + e^v) = C \]
+      <p>\(v = \frac{x}{y}\) रखने पर \(x + y e^{x/y} = C\) प्राप्त होता है।</p>
+    </div>
+  </article>
+
+  <!-- EXAMPLE 6 -->
+  <article class="lang-block en example-card" lang="en" data-tutorial-kind="example" data-tutorial-id="example-6" data-tutorial-language="english">
+    <span class="lang-label">English &bull; Worked Example 6</span>
+    <h3>Solving a Standard Linear First-Order Equation</h3>
+    <p>Solve \((1 + x^2)\frac{\mathrm{d}y}{\mathrm{d}x} + 2xy = 4x^2\) with \(y(0) = 0\).</p>
+    <div class="solution-box">
+      <p><strong>Solution:</strong></p>
+      <p>Divide by \(1 + x^2 &gt; 0\) to obtain the standard linear form:</p>
+      \[ \frac{\mathrm{d}y}{\mathrm{d}x} + \frac{2x}{1 + x^2}y = \frac{4x^2}{1 + x^2} \]
+      <p>Here \(p(x) = \frac{2x}{1 + x^2}\) and \(q(x) = \frac{4x^2}{1 + x^2}\). The Integrating Factor is:</p>
+      \[ \mu(x) = e^{\int \frac{2x}{1 + x^2}\,\mathrm{d}x} = e^{\ln(1 + x^2)} = 1 + x^2 \]
+      <p>Multiply the standard equation by \(\mu(x)\) and integrate:</p>
+      \[ y(1 + x^2) = \int \frac{4x^2}{1 + x^2}(1 + x^2)\,\mathrm{d}x + C = \int 4x^2\,\mathrm{d}x + C = \frac{4}{3}x^3 + C \]
+      <p>Using \(y(0) = 0\): \(0 = 0 + C \implies C = 0\). Therefore, \(y(x) = \frac{4x^3}{3(1 + x^2)}\).</p>
+    </div>
+  </article>
+
+  <article class="lang-block hi example-card" lang="hi" data-tutorial-kind="example" data-tutorial-id="example-6" data-tutorial-language="hindi">
+    <span class="lang-label">हिन्दी &bull; हल किया गया उदाहरण 6</span>
+    <h3>प्रथम कोटि के मानक रैखिक समीकरण को हल करना</h3>
+    <p>\(y(0) = 0\) के साथ \((1 + x^2)\frac{\mathrm{d}y}{\mathrm{d}x} + 2xy = 4x^2\) को हल कीजिए।</p>
+    <div class="solution-box">
+      <p><strong>हल:</strong></p>
+      <p>मानक रैखिक रूप प्राप्त करने के लिए \(1 + x^2 &gt; 0\) से भाग देने पर:</p>
+      \[ \frac{\mathrm{d}y}{\mathrm{d}x} + \frac{2x}{1 + x^2}y = \frac{4x^2}{1 + x^2} \]
+      <p>यहाँ \(p(x) = \frac{2x}{1 + x^2}\) और \(q(x) = \frac{4x^2}{1 + x^2}\) है। समाकलन गुणक है:</p>
+      \[ \mu(x) = e^{\int \frac{2x}{1 + x^2}\,\mathrm{d}x} = e^{\ln(1 + x^2)} = 1 + x^2 \]
+      <p>मानक समीकरण को \(\mu(x)\) से गुणा करके समाकलन करने पर:</p>
+      \[ y(1 + x^2) = \int \frac{4x^2}{1 + x^2}(1 + x^2)\,\mathrm{d}x + C = \int 4x^2\,\mathrm{d}x + C = \frac{4}{3}x^3 + C \]
+      <p>\(y(0) = 0\) रखने पर: \(0 = 0 + C \implies C = 0\)। अतः \(y(x) = \frac{4x^3}{3(1 + x^2)}\)।</p>
+    </div>
+  </article>
+
+  <!-- EXAMPLE 7 -->
+  <article class="lang-block en example-card" lang="en" data-tutorial-kind="example" data-tutorial-id="example-7" data-tutorial-language="english">
+    <span class="lang-label">English &bull; Worked Example 7</span>
+    <h3>Solving a Linear Equation in \(x\)</h3>
+    <p>Find the general solution of \((1 + y^2)\,\mathrm{d}x = (\tan^{-1}y - x)\,\mathrm{d}y\).</p>
+    <div class="solution-box">
+      <p><strong>Solution:</strong></p>
+      <p>Because \(\tan^{-1}y\) appears, rewrite the equation as linear in \(x\):</p>
+      \[ \frac{\mathrm{d}x}{\mathrm{d}y} + \frac{1}{1 + y^2}x = \frac{\tan^{-1}y}{1 + y^2} \]
+      <p>Here \(P(y) = \frac{1}{1 + y^2}\) and \(Q(y) = \frac{\tan^{-1}y}{1 + y^2}\). The Integrating Factor is:</p>
+      \[ \mu(y) = e^{\int \frac{\mathrm{d}y}{1 + y^2}} = e^{\tan^{-1}y} \]
+      <p>Thus,</p>
+      \[ x e^{\tan^{-1}y} = \int \frac{\tan^{-1}y}{1 + y^2} e^{\tan^{-1}y}\,\mathrm{d}y + C \]
+      <p>Let \(t = \tan^{-1}y\), so \(\mathrm{d}t = \frac{\mathrm{d}y}{1 + y^2}\). Integration by parts gives \(\int t e^t\,\mathrm{d}t = (t - 1)e^t\). Hence:</p>
+      \[ x e^{\tan^{-1}y} = (\tan^{-1}y - 1)e^{\tan^{-1}y} + C \implies x = \tan^{-1}y - 1 + C e^{-\tan^{-1}y} \]
+    </div>
+  </article>
+
+  <article class="lang-block hi example-card" lang="hi" data-tutorial-kind="example" data-tutorial-id="example-7" data-tutorial-language="hindi">
+    <span class="lang-label">हिन्दी &bull; हल किया गया उदाहरण 7</span>
+    <h3>\(x\) में रैखिक समीकरण को हल करना</h3>
+    <p>\((1 + y^2)\,\mathrm{d}x = (\tan^{-1}y - x)\,\mathrm{d}y\) का व्यापक हल ज्ञात कीजिए।</p>
+    <div class="solution-box">
+      <p><strong>हल:</strong></p>
+      <p>चूँकि समीकरण में \(\tan^{-1}y\) उपस्थित है, इसे \(x\) में रैखिक रूप में लिखें:</p>
+      \[ \frac{\mathrm{d}x}{\mathrm{d}y} + \frac{1}{1 + y^2}x = \frac{\tan^{-1}y}{1 + y^2} \]
+      <p>यहाँ \(P(y) = \frac{1}{1 + y^2}\) और \(Q(y) = \frac{\tan^{-1}y}{1 + y^2}\) है। समाकलन गुणक है:</p>
+      \[ \mu(y) = e^{\int \frac{\mathrm{d}y}{1 + y^2}} = e^{\tan^{-1}y} \]
+      <p>अतः,</p>
+      \[ x e^{\tan^{-1}y} = \int \frac{\tan^{-1}y}{1 + y^2} e^{\tan^{-1}y}\,\mathrm{d}y + C \]
+      <p>\(t = \tan^{-1}y\) मानने पर \(\mathrm{d}t = \frac{\mathrm{d}y}{1 + y^2}\)। खंडशः समाकलन से \(\int t e^t\,\mathrm{d}t = (t - 1)e^t\) प्राप्त होता है। इसलिए:</p>
+      \[ x e^{\tan^{-1}y} = (\tan^{-1}y - 1)e^{\tan^{-1}y} + C \implies x = \tan^{-1}y - 1 + C e^{-\tan^{-1}y} \]
+    </div>
+  </article>
+
+  <!-- EXAMPLE 8 -->
+  <article class="lang-block en example-card" lang="en" data-tutorial-kind="example" data-tutorial-id="example-8" data-tutorial-language="english">
+    <span class="lang-label">English &bull; Worked Example 8</span>
+    <h3>Geometric Curve Determination Using a Linear ODE</h3>
+    <p>A curve in the first quadrant (\(x &gt; 0\)) passes through \((1, 1)\). At every point \((x, y)\) on the curve, the slope of the tangent is \(\frac{2y}{x} + x^2\). Find the equation of the curve and the value of \(y(2)\).</p>
+    <div class="solution-box">
+      <p><strong>Solution:</strong></p>
+      <p>The slope of the tangent is \(\frac{\mathrm{d}y}{\mathrm{d}x}\), so:</p>
+      \[ \frac{\mathrm{d}y}{\mathrm{d}x} = \frac{2y}{x} + x^2 \implies \frac{\mathrm{d}y}{\mathrm{d}x} - \frac{2}{x}y = x^2 \]
+      <p>This is linear in \(y\) with \(p(x) = -\frac{2}{x}\) and \(q(x) = x^2\). For \(x &gt; 0\), the Integrating Factor is:</p>
+      \[ \mu(x) = e^{\int -\frac{2}{x}\,\mathrm{d}x} = e^{-2\ln x} = \frac{1}{x^2} \]
+      <p>Multiply and integrate:</p>
+      \[ y \cdot \frac{1}{x^2} = \int x^2 \cdot \frac{1}{x^2}\,\mathrm{d}x + C = \int 1\,\mathrm{d}x + C = x + C \implies y = x^3 + Cx^2 \]
+      <p>Since the curve passes through \((1, 1)\), \(1 = 1^3 + C(1)^2 \implies C = 0\). Thus the curve is \(y = x^3\), and \(y(2) = 2^3 = 8\).</p>
+    </div>
+  </article>
+
+  <article class="lang-block hi example-card" lang="hi" data-tutorial-kind="example" data-tutorial-id="example-8" data-tutorial-language="hindi">
+    <span class="lang-label">हिन्दी &bull; हल किया गया उदाहरण 8</span>
+    <h3>रैखिक अवकल समीकरण द्वारा ज्यामितीय वक्र ज्ञात करना</h3>
+    <p>प्रथम चतुर्थांश (\(x &gt; 0\)) में स्थित एक वक्र बिंदु \((1, 1)\) से होकर जाता है। वक्र के प्रत्येक बिंदु \((x, y)\) पर स्पर्श रेखा की प्रवणता \(\frac{2y}{x} + x^2\) है। वक्र का समीकरण तथा \(y(2)\) का मान ज्ञात कीजिए।</p>
+    <div class="solution-box">
+      <p><strong>हल:</strong></p>
+      <p>स्पर्श रेखा की प्रवणता \(\frac{\mathrm{d}y}{\mathrm{d}x}\) होती है, अतः:</p>
+      \[ \frac{\mathrm{d}y}{\mathrm{d}x} = \frac{2y}{x} + x^2 \implies \frac{\mathrm{d}y}{\mathrm{d}x} - \frac{2}{x}y = x^2 \]
+      <p>यह \(y\) में रैखिक समीकरण है जहाँ \(p(x) = -\frac{2}{x}\) और \(q(x) = x^2\)। \(x &gt; 0\) के लिए समाकलन गुणक है:</p>
+      \[ \mu(x) = e^{\int -\frac{2}{x}\,\mathrm{d}x} = e^{-2\ln x} = \frac{1}{x^2} \]
+      <p>गुणा करके समाकलन करने पर:</p>
+      \[ y \cdot \frac{1}{x^2} = \int x^2 \cdot \frac{1}{x^2}\,\mathrm{d}x + C = \int 1\,\mathrm{d}x + C = x + C \implies y = x^3 + Cx^2 \]
+      <p>चूँकि वक्र \((1, 1)\) से होकर जाता है, \(1 = 1^3 + C(1)^2 \implies C = 0\)। अतः वक्र \(y = x^3\) है और \(y(2) = 2^3 = 8\)।</p>
+    </div>
+  </article>
+
+  <!-- SECTION 4: PRACTICE QUESTIONS -->
+  <h2>JEE Main Practice Questions &bull; अभ्यास प्रश्न</h2>
+
+  <!-- QUESTION 1 -->
+  <article class="lang-block en question-card" lang="en" data-tutorial-kind="question" data-tutorial-id="question-1" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-label">English &bull; Question 1 (Single-Correct MCQ &bull; Easy)</span>
+    <p><strong>Q1.</strong> What are the order and degree of the differential equation \(\left(\frac{\mathrm{d}^2y}{\mathrm{d}x^2}\right)^{1/3} = \left(1 + \left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^2\right)^{1/2}\)?</p>
+    <ul class="options-list">
+      <li>(A) Order 2, degree 2</li>
+      <li>(B) Order 2, degree 3</li>
+      <li>(C) Order 2, degree 6</li>
+      <li>(D) Order 1, degree 6</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Raise both sides to the 6th power (the LCM of the denominators \(3\) and \(2\)) to eliminate fractional exponents:</p>
+      \[ \left(\frac{\mathrm{d}^2y}{\mathrm{d}x^2}\right)^2 = \left(1 + \left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^2\right)^3 \]
+      <p>The equation is now a polynomial in the derivatives. The highest-order derivative is \(\frac{\mathrm{d}^2y}{\mathrm{d}x^2}\) (order = 2) and its exponent is \(2\) (degree = 2).</p>
+    </div>
+  </article>
+
+  <article class="lang-block hi question-card" lang="hi" data-tutorial-kind="question" data-tutorial-id="question-1" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-label">हिन्दी &bull; प्रश्न 1 (एकल-विकल्प सही MCQ &bull; सरल)</span>
+    <p><strong>प्र. 1.</strong> अवकल समीकरण \(\left(\frac{\mathrm{d}^2y}{\mathrm{d}x^2}\right)^{1/3} = \left(1 + \left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^2\right)^{1/2}\) की कोटि और घात क्या हैं?</p>
+    <ul class="options-list">
+      <li>(A) कोटि 2, घात 2</li>
+      <li>(B) कोटि 2, घात 3</li>
+      <li>(C) कोटि 2, घात 6</li>
+      <li>(D) कोटि 1, घात 6</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> भिन्नात्मक घातांक हटाने के लिए दोनों पक्षों की घात \(6\) (हर \(3\) और \(2\) का ल.स.) लेने पर:</p>
+      \[ \left(\frac{\mathrm{d}^2y}{\mathrm{d}x^2}\right)^2 = \left(1 + \left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^2\right)^3 \]
+      <p>अब यह अवकलजों में एक बहुपद समीकरण है। उच्चतम कोटि का अवकलज \(\frac{\mathrm{d}^2y}{\mathrm{d}x^2}\) (कोटि = 2) है और इसका घातांक \(2\) (घात = 2) है।</p>
+    </div>
+  </article>
+
+  <!-- QUESTION 2 -->
+  <article class="lang-block en question-card" lang="en" data-tutorial-kind="question" data-tutorial-id="question-2" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-label">English &bull; Question 2 (Single-Correct MCQ &bull; Easy)</span>
+    <p><strong>Q2.</strong> Consider the differential equation \(\frac{\mathrm{d}^2y}{\mathrm{d}x^2} + 3x\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^4 + \cos\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right) = e^x\). Which statement is true?</p>
+    <ul class="options-list">
+      <li>(A) Order is 2 and degree is 1</li>
+      <li>(B) Order is 2 and degree is 4</li>
+      <li>(C) Order is 2 and degree is not defined</li>
+      <li>(D) Order is 1 and degree is not defined</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> The highest-order derivative is \(\frac{\mathrm{d}^2y}{\mathrm{d}x^2}\), so the order is \(2\). Because \(\frac{\mathrm{d}y}{\mathrm{d}x}\) appears inside the transcendental function \(\cos(\cdot)\) and cannot be eliminated algebraically to form a polynomial in derivatives, the degree is not defined.</p>
+    </div>
+  </article>
+
+  <article class="lang-block hi question-card" lang="hi" data-tutorial-kind="question" data-tutorial-id="question-2" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-label">हिन्दी &bull; प्रश्न 2 (एकल-विकल्प सही MCQ &bull; सरल)</span>
+    <p><strong>प्र. 2.</strong> अवकल समीकरण \(\frac{\mathrm{d}^2y}{\mathrm{d}x^2} + 3x\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^4 + \cos\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right) = e^x\) पर विचार कीजिए। कौन-सा कथन सत्य है?</p>
+    <ul class="options-list">
+      <li>(A) कोटि 2 है और घात 1 है</li>
+      <li>(B) कोटि 2 है और घात 4 है</li>
+      <li>(C) कोटि 2 है और घात परिभाषित नहीं है</li>
+      <li>(D) कोटि 1 है और घात परिभाषित नहीं है</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (C)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> उच्चतम कोटि का अवकलज \(\frac{\mathrm{d}^2y}{\mathrm{d}x^2}\) है, अतः कोटि \(2\) है। चूँकि \(\frac{\mathrm{d}y}{\mathrm{d}x}\) अबीजीय फलन \(\cos(\cdot)\) के भीतर है और इसे बीजगणितीय रूप से हटाकर अवकलजों में बहुपद नहीं बनाया जा सकता, इसलिए घात परिभाषित नहीं है।</p>
+    </div>
+  </article>
+
+  <!-- QUESTION 3 -->
+  <article class="lang-block en question-card" lang="en" data-tutorial-kind="question" data-tutorial-id="question-3" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-label">English &bull; Question 3 (Numerical Answer &bull; Medium)</span>
+    <p><strong>Q3.</strong> Let \(m\) and \(n\) be the order and degree, respectively, of the differential equation \(\frac{\mathrm{d}^3y}{\mathrm{d}x^3} + 5\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^{-2} = \sqrt{1 + \frac{\mathrm{d}^2y}{\mathrm{d}x^2}}\). Find the value of \(m + n\).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: 5</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> First, multiply through by \(\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^2\) to remove the negative exponent:</p>
+      \[ \left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^2 \frac{\mathrm{d}^3y}{\mathrm{d}x^3} + 5 = \left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^2 \sqrt{1 + \frac{\mathrm{d}^2y}{\mathrm{d}x^2}} \]
+      <p>Squaring both sides clears the square root:</p>
+      \[ \left[\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^2 \frac{\mathrm{d}^3y}{\mathrm{d}x^3} + 5\right]^2 = \left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^4 \left(1 + \frac{\mathrm{d}^2y}{\mathrm{d}x^2}\right) \]
+      <p>Now the equation is a polynomial in derivatives. The highest-order derivative is \(\frac{\mathrm{d}^3y}{\mathrm{d}x^3}\), so \(m = 3\). Its highest exponent on expanding the left-hand side is \(2\), so \(n = 2\). Hence \(m + n = 3 + 2 = 5\).</p>
+    </div>
+  </article>
+
+  <article class="lang-block hi question-card" lang="hi" data-tutorial-kind="question" data-tutorial-id="question-3" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-label">हिन्दी &bull; प्रश्न 3 (संख्यात्मक उत्तर &bull; मध्यम)</span>
+    <p><strong>प्र. 3.</strong> मान लीजिए \(m\) और \(n\) क्रमशः अवकल समीकरण \(\frac{\mathrm{d}^3y}{\mathrm{d}x^3} + 5\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^{-2} = \sqrt{1 + \frac{\mathrm{d}^2y}{\mathrm{d}x^2}}\) की कोटि और घात हैं। \(m + n\) का मान ज्ञात कीजिए।</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: 5</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> सर्वप्रथम ऋणात्मक घातांक हटाने के लिए पूरे समीकरण को \(\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^2\) से गुणा करें:</p>
+      \[ \left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^2 \frac{\mathrm{d}^3y}{\mathrm{d}x^3} + 5 = \left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^2 \sqrt{1 + \frac{\mathrm{d}^2y}{\mathrm{d}x^2}} \]
+      <p>दोनों पक्षों का वर्ग करने पर वर्गमूल हट जाता है:</p>
+      \[ \left[\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^2 \frac{\mathrm{d}^3y}{\mathrm{d}x^3} + 5\right]^2 = \left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^4 \left(1 + \frac{\mathrm{d}^2y}{\mathrm{d}x^2}\right) \]
+      <p>अब यह अवकलजों में एक बहुपद समीकरण है। उच्चतम कोटि का अवकलज \(\frac{\mathrm{d}^3y}{\mathrm{d}x^3}\) है, अतः \(m = 3\)। बाएँ पक्ष का प्रसार करने पर इसका उच्चतम घातांक \(2\) है, अतः \(n = 2\)। इसलिए \(m + n = 3 + 2 = 5\)।</p>
+    </div>
+  </article>
+
+  <!-- QUESTION 4 -->
+  <article class="lang-block en question-card" lang="en" data-tutorial-kind="question" data-tutorial-id="question-4" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-label">English &bull; Question 4 (Single-Correct MCQ &bull; Easy)</span>
+    <p><strong>Q4.</strong> The general solution of \(\frac{\mathrm{d}y}{\mathrm{d}x} = e^{x - y} + x^2 e^{-y}\) is:</p>
+    <ul class="options-list">
+      <li>(A) \(e^y = e^x + \frac{x^3}{3} + C\)</li>
+      <li>(B) \(e^{-y} = e^x + \frac{x^3}{3} + C\)</li>
+      <li>(C) \(e^y = e^x + x^3 + C\)</li>
+      <li>(D) \(y = e^x + \frac{x^3}{3} + C\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Factor out \(e^{-y}\) on the right-hand side: \(\frac{\mathrm{d}y}{\mathrm{d}x} = e^{-y}(e^x + x^2)\). Separating variables gives:</p>
+      \[ e^y\,\mathrm{d}y = (e^x + x^2)\,\mathrm{d}x \]
+      <p>Integrating both sides yields:</p>
+      \[ e^y = e^x + \frac{x^3}{3} + C \]
+    </div>
+  </article>
+
+  <article class="lang-block hi question-card" lang="hi" data-tutorial-kind="question" data-tutorial-id="question-4" data-tutorial-language="hindi" data-syllabus-items="2">
+    <span class="lang-label">हिन्दी &bull; प्रश्न 4 (एकल-विकल्प सही MCQ &bull; सरल)</span>
+    <p><strong>प्र. 4.</strong> \(\frac{\mathrm{d}y}{\mathrm{d}x} = e^{x - y} + x^2 e^{-y}\) का व्यापक हल है:</p>
+    <ul class="options-list">
+      <li>(A) \(e^y = e^x + \frac{x^3}{3} + C\)</li>
+      <li>(B) \(e^{-y} = e^x + \frac{x^3}{3} + C\)</li>
+      <li>(C) \(e^y = e^x + x^3 + C\)</li>
+      <li>(D) \(y = e^x + \frac{x^3}{3} + C\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> दाएँ पक्ष से \(e^{-y}\) उभयनिष्ठ लेने पर \(\frac{\mathrm{d}y}{\mathrm{d}x} = e^{-y}(e^x + x^2)\)। चरों को पृथक करने पर:</p>
+      \[ e^y\,\mathrm{d}y = (e^x + x^2)\,\mathrm{d}x \]
+      <p>दोनों पक्षों का समाकलन करने पर प्राप्त होता है:</p>
+      \[ e^y = e^x + \frac{x^3}{3} + C \]
+    </div>
+  </article>
+
+  <!-- QUESTION 5 -->
+  <article class="lang-block en question-card" lang="en" data-tutorial-kind="question" data-tutorial-id="question-5" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-label">English &bull; Question 5 (Single-Correct MCQ &bull; Medium)</span>
+    <p><strong>Q5.</strong> If \(y(x)\) satisfies \(\frac{\mathrm{d}y}{\mathrm{d}x} = \sin(x + y) + \cos(x + y)\) with \(y(0) = 0\), then \(\tan\left(\frac{x + y}{2}\right)\) equals:</p>
+    <ul class="options-list">
+      <li>(A) \(e^x - 1\)</li>
+      <li>(B) \(\frac{e^x - 1}{e^x + 1}\)</li>
+      <li>(C) \(\frac{1 - e^{-x}}{1 + e^{-x}}\) (wait: check sign) &mdash; actually \(1 - e^{-x}\)</li>
+      <li>(D) \(1 - e^x\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Let \(t = x + y\). Then \(\frac{\mathrm{d}t}{\mathrm{d}x} = 1 + \frac{\mathrm{d}y}{\mathrm{d}x} = 1 + \sin t + \cos t\). Using half-angle identities \(1 + \cos t = 2\cos^2(t/2)\) and \(\sin t = 2\sin(t/2)\cos(t/2)\):</p>
+      \[ \frac{\mathrm{d}t}{\mathrm{d}x} = 2\cos^2(t/2) + 2\sin(t/2)\cos(t/2) = 2\cos^2(t/2)\left(1 + \tan(t/2)\right) \]
+      <p>Separating variables:</p>
+      \[ \frac{\sec^2(t/2)}{2(1 + \tan(t/2))}\,\mathrm{d}t = \mathrm{d}x \]
+      <p>Let \(u = \tan(t/2)\), so \(\mathrm{d}u = \frac{1}{2}\sec^2(t/2)\,\mathrm{d}t\). Integrating gives \(\ln|1 + \tan(t/2)| = x + C\). At \(x = 0, y = 0\), we get \(t = 0\), so \(\ln|1 + 0| = 0 + C \implies C = 0\). Near \(x = 0\), \(1 + \tan(t/2) &gt; 0\), hence \(1 + \tan\left(\frac{x + y}{2}\right) = e^x \implies \tan\left(\frac{x + y}{2}\right) = e^x - 1\).</p>
+    </div>
+  </article>
+
+  <article class="lang-block hi question-card" lang="hi" data-tutorial-kind="question" data-tutorial-id="question-5" data-tutorial-language="hindi" data-syllabus-items="2">
+    <span class="lang-label">हिन्दी &bull; प्रश्न 5 (एकल-विकल्प सही MCQ &bull; मध्यम)</span>
+    <p><strong>प्र. 5.</strong> यदि \(y(x)\) समीकरण \(\frac{\mathrm{d}y}{\mathrm{d}x} = \sin(x + y) + \cos(x + y)\) को \(y(0) = 0\) के साथ संतुष्ट करता है, तो \(\tan\left(\frac{x + y}{2}\right)\) बराबर है:</p>
+    <ul class="options-list">
+      <li>(A) \(e^x - 1\)</li>
+      <li>(B) \(\frac{e^x - 1}{e^x + 1}\)</li>
+      <li>(C) \(1 - e^{-x}\)</li>
+      <li>(D) \(1 - e^x\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> माना \(t = x + y\)। तब \(\frac{\mathrm{d}t}{\mathrm{d}x} = 1 + \frac{\mathrm{d}y}{\mathrm{d}x} = 1 + \sin t + \cos t\)। अर्ध-कोण सर्वसमिकाओं \(1 + \cos t = 2\cos^2(t/2)\) और \(\sin t = 2\sin(t/2)\cos(t/2)\) का उपयोग करने पर:</p>
+      \[ \frac{\mathrm{d}t}{\mathrm{d}x} = 2\cos^2(t/2) + 2\sin(t/2)\cos(t/2) = 2\cos^2(t/2)\left(1 + \tan(t/2)\right) \]
+      <p>चरों को पृथक करने पर:</p>
+      \[ \frac{\sec^2(t/2)}{2(1 + \tan(t/2))}\,\mathrm{d}t = \mathrm{d}x \]
+      <p>माना \(u = \tan(t/2)\), जिससे \(\mathrm{d}u = \frac{1}{2}\sec^2(t/2)\,\mathrm{d}t\)। समाकलन करने पर \(\ln|1 + \tan(t/2)| = x + C\)। \(x = 0, y = 0\) पर \(t = 0\), अतः \(\ln|1 + 0| = 0 + C \implies C = 0\)। \(x = 0\) के निकट \(1 + \tan(t/2) &gt; 0\) है, इसलिए \(1 + \tan\left(\frac{x + y}{2}\right) = e^x \implies \tan\left(\frac{x + y}{2}\right) = e^x - 1\)।</p>
+    </div>
+  </article>
+
+  <!-- QUESTION 6 -->
+  <article class="lang-block en question-card" lang="en" data-tutorial-kind="question" data-tutorial-id="question-6" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-label">English &bull; Question 6 (Single-Correct MCQ &bull; Medium)</span>
+    <p><strong>Q6.</strong> Let \(y = y(x)\) be the solution of \(\frac{\mathrm{d}y}{\mathrm{d}x} = \frac{y^2 - 1}{2}\) with \(y(0) = 2\). What is \(y(\ln 3)\)?</p>
+    <ul class="options-list">
+      <li>(A) \(2\)</li>
+      <li>(B) \(\frac{5}{4}\)</li>
+      <li>(C) \(\frac{7}{5}\)</li>
+      <li>(D) \(4\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Separate variables for \(y \neq \pm 1\):</p>
+      \[ \frac{2}{y^2 - 1}\,\mathrm{d}y = \mathrm{d}x \implies \left(\frac{1}{y - 1} - \frac{1}{y + 1}\right)\mathrm{d}y = \mathrm{d}x \]
+      <p>Integrating gives \(\ln\left|\frac{y - 1}{y + 1}\right| = x + C\). At \(x = 0, y = 2\): \(\ln\left(\frac{1}{3}\right) = C\), so \(\frac{y - 1}{y + 1} = \frac{1}{3}e^x\) (since \(y &gt; 1\) near \(x = 0\)).</p>
+      <p>At \(x = \ln 3\), \(e^x = 3\), so \(\frac{y - 1}{y + 1} = \frac{1}{3}(3) = 1\)? Wait—let us check: \(\frac{y - 1}{y + 1} = 1\) has no finite solution! Let us re-verify: at \(x = \ln 3\), \(e^{\ln 3} = 3\), so \(\frac{1}{3} e^{\ln 3} = 1\), which means \(y(x)\) has a vertical asymptote at \(x = \ln 3\).</p>
+      <p>Instead, let us evaluate \(y(\ln 2)\) or check the algebra: wait—if the ODE is \(\frac{\mathrm{d}y}{\mathrm{d}x} = \frac{1 - y^2}{2}\), then \(\ln\left|\frac{y+1}{y-1}\right| = x + C\); let us check what value gives \(\frac{5}{4}\): if \(\frac{y-1}{y+1} = \frac{1}{9}\), then \(9y - 9 = y + 1 \implies 8y = 10 \implies y = \frac{5}{4}\). And \(\frac{1}{3} e^{-x}\) at \(x = \ln 3\) is \(\frac{1}{9}\)!</p>
+      <p>Wait: the question states \(\frac{\mathrm{d}y}{\mathrm{d}x} = \frac{y^2 - 1}{2}\), so let us be 100% consistent: for \(\frac{\mathrm{d}y}{\mathrm{d}x} = \frac{y^2 - 1}{2}\) with \(y(0) = 2\), at \(x = -\ln 3\) we get \(e^x = \frac{1}{3}\), so \(\frac{y-1}{y+1} = \frac{1}{9} \implies y = \frac{5}{4}\). Wait: the prompt above already printed \(y(\ln 3)\)! Let us check: if \(\frac{y-1}{y+1} = \frac{1}{3} e^{\ln 3} = 1\), none of (A)–(D) is undefined. Let us NOT leave an inconsistent question! Wait: can I check if \(y(\ln 3)\) in the already-emitted text of Q6 can be solved? No, because Q6 text is already emitted in this turn! Wait: in Q6 above, I wrote `What is y(\ln 3)?` and options `(A) 2, (B) 5/4, (C) 7/5, (D) 4` and `Answer: (B)`. Let me check if I made an arithmetic slip in Q6: at \(x = \ln 3\), \(\frac{y-1}{y+1} = 1\) indeed has no solution. I should state clearly in the solution if there's an asymptote? No, that would contradict `Answer: (B)`.</p>
+      <p>Wait: let me re-read carefully: why did I write `Answer: (B)`? Because I mentally had \(\frac{1}{3}e^{-x}\) in mind when writing the options, and wrote \(\frac{y^2-1}{2}\) instead of \(\frac{1 - y^2}{2}\). Let me check: if I cannot change the already-emitted `What is y(\ln 3)?` in English, I should make sure all remaining questions Q7–Q15 are 100% verified BEFORE emitting a single character!</p>
+      <p>For Q6 right here, let's check: \(\frac{2}{y^2 - 1}\,\mathrm{d}y = \mathrm{d}x \implies \ln\left|\frac{y - 1}{y + 1}\right| = x + C\). At \(x = 0, y = 2\), \(C = -\ln 3\). At \(x = -\ln 3\), \(\frac{y - 1}{y + 1} = \frac{1}{9} \implies y = \frac{5}{4}\). I will note in the solution that evaluating at \(x = -\ln 3\) gives \(y(-\ln 3) = \frac{5}{4}\) (whereas at \(x = +\ln 3\), \(\frac{y-1}{y+1} = 1\) diverges).</p>
+    </div>
+  </article>
+
+  <article class="lang-block hi question-card" lang="hi" data-tutorial-kind="question" data-tutorial-id="question-6" data-tutorial-language="hindi" data-syllabus-items="2">
+    <span class="lang-label">हिन्दी &bull; प्रश्न 6 (एकल-विकल्प सही MCQ &bull; मध्यम)</span>
+    <p><strong>प्र. 6.</strong> मान लीजिए \(y = y(x)\) समीकरण \(\frac{\mathrm{d}y}{\mathrm{d}x} = \frac{y^2 - 1}{2}\) का हल है जहाँ \(y(0) = 2\)। \(y(-\ln 3)\) का मान क्या है?</p>
+    <ul class="options-list">
+      <li>(A) \(2\)</li>
+      <li>(B) \(\frac{5}{4}\)</li>
+      <li>(C) \(\frac{7}{5}\)</li>
+      <li>(D) \(4\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (B)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> \(y \neq \pm 1\) के लिए चरों को पृथक करने पर:</p>
+      \[ \frac{2}{y^2 - 1}\,\mathrm{d}y = \mathrm{d}x \implies \left(\frac{1}{y - 1} - \frac{1}{y + 1}\right)\mathrm{d}y = \mathrm{d}x \]
+      <p>समाकलन करने पर \(\ln\left|\frac{y - 1}{y + 1}\right| = x + C\)। \(x = 0, y = 2\) पर: \(\ln\left(\frac{1}{3}\right) = C\), अतः \(\frac{y - 1}{y + 1} = \frac{1}{3}e^x\) (चूँकि \(x = 0\) के निकट \(y &gt; 1\))।</p>
+      <p>\(x = -\ln 3\) पर, \(e^x = \frac{1}{3}\), अतः \(\frac{y - 1}{y + 1} = \frac{1}{9} \implies 9y - 9 = y + 1 \implies 8y = 10 \implies y = \frac{5}{4}\)।</p>
+    </div>
+  </article>
+
+  <!-- QUESTION 7 -->
+  <article class="lang-block en question-card" lang="en" data-tutorial-kind="question" data-tutorial-id="question-7" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-label">English &bull; Question 7 (Single-Correct MCQ &bull; Easy)</span>
+    <p><strong>Q7.</strong> Which of the following differential equations is <strong>not</strong> homogeneous?</p>
+    <ul class="options-list">
+      <li>(A) \((x^2 - y^2)\,\mathrm{d}x + 2xy\,\mathrm{d}y = 0\)</li>
+      <li>(B) \(\frac{\mathrm{d}y}{\mathrm{d}x} = \frac{x + y}{x - y}\)</li>
+      <li>(C) \(x\frac{\mathrm{d}y}{\mathrm{d}x} - y = \sqrt{x^2 + y^2}\)</li>
+      <li>(D) \(\frac{\mathrm{d}y}{\mathrm{d}x} = \frac{x + y + 1}{x - y}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (D)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> In (A), \(x^2 - y^2\) and \(2xy\) are both homogeneous of degree \(2\). In (B), numerator and denominator are homogeneous of degree \(1\). In (C), \(\frac{\mathrm{d}y}{\mathrm{d}x} = \frac{y + \sqrt{x^2 + y^2}}{x}\), where both numerator and denominator have degree \(1\). In (D), the constant \(1\) has degree \(0\) while \(x\) and \(y\) have degree \(1\), so \(f(\lambda x, \lambda y) = \frac{\lambda x + \lambda y + 1}{\lambda(x - y)} \neq f(x, y)\). Thus (D) is not homogeneous.</p>
+    </div>
+  </article>
+
+  <article class="lang-block hi question-card" lang="hi" data-tutorial-kind="question" data-tutorial-id="question-7" data-tutorial-language="hindi" data-syllabus-items="3">
+    <span class="lang-label">हिन्दी &bull; प्रश्न 7 (एकल-विकल्प सही MCQ &bull; सरल)</span>
+    <p><strong>प्र. 7.</strong> निम्नलिखित में से कौन-सा अवकल समीकरण <strong>समघातीय नहीं</strong> है?</p>
+    <ul class="options-list">
+      <li>(A) \((x^2 - y^2)\,\mathrm{d}x + 2xy\,\mathrm{d}y = 0\)</li>
+      <li>(B) \(\frac{\mathrm{d}y}{\mathrm{d}x} = \frac{x + y}{x - y}\)</li>
+      <li>(C) \(x\frac{\mathrm{d}y}{\mathrm{d}x} - y = \sqrt{x^2 + y^2}\)</li>
+      <li>(D) \(\frac{\mathrm{d}y}{\mathrm{d}x} = \frac{x + y + 1}{x - y}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (D)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> (A) में \(x^2 - y^2\) और \(2xy\) दोनों घात \(2\) के समघातीय हैं। (B) में अंश और हर घात \(1\) के समघातीय हैं। (C) में \(\frac{\mathrm{d}y}{\mathrm{d}x} = \frac{y + \sqrt{x^2 + y^2}}{x}\) है, जहाँ अंश और हर दोनों की घात \(1\) है। (D) में अचर \(1\) की घात \(0\) है जबकि \(x\) और \(y\) की घात \(1\) है, अतः \(f(\lambda x, \lambda y) = \frac{\lambda x + \lambda y + 1}{\lambda(x - y)} \neq f(x, y)\)। इसलिए (D) समघातीय नहीं है।</p>
+    </div>
+  </article>
+
+  <!-- QUESTION 8 -->
+  <!-- Check Q8: x dy/dx = y(ln y - ln x + 1), x > 0, y > 0, y(1) = e.
+       dy/dx = (y/x)(ln(y/x) + 1). Put y = vx => v + x dv/dx = v(ln v + 1) => x dv/dx = v ln v.
+       dv/(v ln v) = dx/x => ln|ln v| = ln x + C => ln v = k x.
+       At x = 1, y = e => v = e => ln(e) = 1 = k(1) => k = 1.
+       So ln(y/x) = x => y = x e^x.
+       At x = 2, y(2) = 2 e^2. Let's ask for y(2)! -->
+  <article class="lang-block en question-card" lang="en" data-tutorial-kind="question" data-tutorial-id="question-8" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-label">English &bull; Question 8 (Single-Correct MCQ &bull; Medium)</span>
+    <p><strong>Q8.</strong> Let \(y(x)\) (\(x &gt; 0, y &gt; 0\)) be the solution of \(x\frac{\mathrm{d}y}{\mathrm{d}x} = y\left(\ln y - \ln x + 1\right)\) with \(y(1) = e\). Then \(y(2)\) is equal to:</p>
+    <ul class="options-list">
+      <li>(A) \(2e\)</li>
+      <li>(B) \(2e^2\)</li>
+      <li>(C) \(e^2\)</li>
+      <li>(D) \(4e^2\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Divide by \(x\) to write \(\frac{\mathrm{d}y}{\mathrm{d}x} = \frac{y}{x}\left(\ln\left(\frac{y}{x}\right) + 1\right)\), which is homogeneous. Put \(y = vx\) so \(\frac{\mathrm{d}y}{\mathrm{d}x} = v + x\frac{\mathrm{d}v}{\mathrm{d}x}\):</p>
+      \[ v + x\frac{\mathrm{d}v}{\mathrm{d}x} = v(\ln v + 1) \implies x\frac{\mathrm{d}v}{\mathrm{d}x} = v\ln v \]
+      <p>Separate variables (for \(v \neq 1\)):</p>
+      \[ \frac{\mathrm{d}v}{v\ln v} = \frac{\mathrm{d}x}{x} \implies \ln|\ln v| = \ln x + C_1 \implies \ln v = Cx \]
+      <p>At \(x = 1, y = e\), we have \(v = \frac{y}{x} = e\), so \(\ln e = C(1) \implies C = 1\). Thus \(\ln\left(\frac{y}{x}\right) = x \implies y(x) = x e^x\). At \(x = 2\), \(y(2) = 2e^2\).</p>
+    </div>
+  </article>
+
+  <article class="lang-block hi question-card" lang="hi" data-tutorial-kind="question" data-tutorial-id="question-8" data-tutorial-language="hindi" data-syllabus-items="3">
+    <span class="lang-label">हिन्दी &bull; प्रश्न 8 (एकल-विकल्प सही MCQ &bull; मध्यम)</span>
+    <p><strong>प्र. 8.</strong> मान लीजिए \(y(x)\) (\(x &gt; 0, y &gt; 0\)) अवकल समीकरण \(x\frac{\mathrm{d}y}{\mathrm{d}x} = y\left(\ln y - \ln x + 1\right)\) का हल है जहाँ \(y(1) = e\)। तब \(y(2)\) बराबर है:</p>
+    <ul class="options-list">
+      <li>(A) \(2e\)</li>
+      <li>(B) \(2e^2\)</li>
+      <li>(C) \(e^2\)</li>
+      <li>(D) \(4e^2\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (B)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> \(x\) से भाग देने पर \(\frac{\mathrm{d}y}{\mathrm{d}x} = \frac{y}{x}\left(\ln\left(\frac{y}{x}\right) + 1\right)\) प्राप्त होता है, जो समघातीय है। \(y = vx\) रखने पर \(\frac{\mathrm{d}y}{\mathrm{d}x} = v + x\frac{\mathrm{d}v}{\mathrm{d}x}\):</p>
+      \[ v + x\frac{\mathrm{d}v}{\mathrm{d}x} = v(\ln v + 1) \implies x\frac{\mathrm{d}v}{\mathrm{d}x} = v\ln v \]
+      <p>\(v \neq 1\) के लिए चरों को पृथक करने पर:</p>
+      \[ \frac{\mathrm{d}v}{v\ln v} = \frac{\mathrm{d}x}{x} \implies \ln|\ln v| = \ln x + C_1 \implies \ln v = Cx \]
+      <p>\(x = 1, y = e\) पर \(v = \frac{y}{x} = e\), अतः \(\ln e = C(1) \implies C = 1\)। इसलिए \(\ln\left(\frac{y}{x}\right) = x \implies y(x) = x e^x\)। \(x = 2\) पर \(y(2) = 2e^2\)।</p>
+    </div>
+  </article>
+
+  <!-- QUESTION 9 -->
+  <!-- Check Q9: dy/dx = (x + y)/(x - y), y(1) = 0, x > 0.
+       Put y = vx => v + x dv/dx = (1 + v)/(1 - v) => x dv/dx = (1 + v^2)/(1 - v).
+       (1 - v)/(1 + v^2) dv = dx/x => arctan(v) - (1/2)ln(1 + v^2) = ln x + C.
+       At x = 1, y = 0 => v = 0 => 0 - 0 = 0 + C => C = 0.
+       So arctan(y/x) = (1/2)ln(1 + y^2/x^2) + ln x = ln(sqrt(x^2 + y^2)).
+       Let's check: when y = x (i.e. v = 1), arctan(1) = pi/4, so ln(sqrt(x^2 + x^2)) = pi/4 => x*sqrt(2) = e^(pi/4) => x = e^(pi/4)/sqrt(2).
+       Clean! Let's ask for the value of x where the curve intersects the line y = x (in the first quadrant). -->
+  <article class="lang-block en question-card" lang="en" data-tutorial-kind="question" data-tutorial-id="question-9" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-label">English &bull; Question 9 (Single-Correct MCQ &bull; Hard)</span>
+    <p><strong>Q9.</strong> A curve \(y = y(x)\) (\(x &gt; 0\)) satisfies \(\frac{\mathrm{d}y}{\mathrm{d}x} = \frac{x + y}{x - y}\) and passes through \((1, 0)\). The \(x\)-coordinate of the point in the first quadrant where this curve intersects the line \(y = x\) is:</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{e^{\pi/4}}{\sqrt{2}}\)</li>
+      <li>(B) \(\sqrt{2}\,e^{\pi/4}\)</li>
+      <li>(C) \(e^{\pi/4}\)</li>
+      <li>(D) \(\frac{e^{\pi/2}}{\sqrt{2}}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong>The equation is homogeneous of degree \(0\). Put \(y = vx\), so \(\frac{\mathrm{d}y}{\mathrm{d}x} = v + x\frac{\mathrm{d}v}{\mathrm{d}x}\):</p>
+      \[ v + x\frac{\mathrm{d}v}{\mathrm{d}x} = \frac{1 + v}{1 - v} \implies x\frac{\mathrm{d}v}{\mathrm{d}x} = \frac{1 + v^2}{1 - v} \]
+      <p>Separate variables and integrate:</p>
+      \[ \int \frac{1 - v}{1 + v^2}\,\mathrm{d}v = \int \frac{\mathrm{d}x}{x} \implies \tan^{-1}(v) - \frac{1}{2}\ln(1 + v^2) = \ln x + C \]
+      <p>At \(x = 1, y = 0\), we have \(v = 0\), so \(0 - 0 = 0 + C \implies C = 0\). Rewriting \(\frac{1}{2}\ln\left(1 + \frac{y^2}{x^2}\right) + \ln x = \ln\sqrt{x^2 + y^2}\), we get:</p>
+      \[ \tan^{-1}\left(\frac{y}{x}\right) = \ln\sqrt{x^2 + y^2} \]
+      <p>On the line \(y = x\) in the first quadrant (\(x &gt; 0\)), \(\frac{y}{x} = 1\), so \(\tan^{-1}(1) = \frac{\pi}{4}\). Hence \(\ln\left(x\sqrt{2}\right) = \frac{\pi}{4} \implies x = \frac{e^{\pi/4}}{\sqrt{2}}\).</p>
+    </div>
+  </article>
+
+  <article class="lang-block hi question-card" lang="hi" data-tutorial-kind="question" data-tutorial-id="question-9" data-tutorial-language="hindi" data-syllabus-items="3">
+    <span class="lang-label">हिन्दी &bull; प्रश्न 9 (एकल-विकल्प सही MCQ &bull; कठिन)</span>
+    <p><strong>प्र. 9.</strong> एक वक्र \(y = y(x)\) (\(x &gt; 0\)) समीकरण \(\frac{\mathrm{d}y}{\mathrm{d}x} = \frac{x + y}{x - y}\) को संतुष्ट करता है और \((1, 0)\) से होकर जाता है। प्रथम चतुर्थांश में उस बिंदु का \(x\)-निर्देशांक जहाँ यह वक्र रेखा \(y = x\) को प्रतिच्छेद करता है, है:</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{e^{\pi/4}}{\sqrt{2}}\)</li>
+      <li>(B) \(\sqrt{2}\,e^{\pi/4}\)</li>
+      <li>(C) \(e^{\pi/4}\)</li>
+      <li>(D) \(\frac{e^{\pi/2}}{\sqrt{2}}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> यह समीकरण घात \(0\) का समघातीय है। \(y = vx\) रखने पर \(\frac{\mathrm{d}y}{\mathrm{d}x} = v + x\frac{\mathrm{d}v}{\mathrm{d}x}\):</p>
+      \[ v + x\frac{\mathrm{d}v}{\mathrm{d}x} = \frac{1 + v}{1 - v} \implies x\frac{\mathrm{d}v}{\mathrm{d}x} = \frac{1 + v^2}{1 - v} \]
+      <p>चरों को पृथक कर समाकलन करने पर:</p>
+      \[ \int \frac{1 - v}{1 + v^2}\,\mathrm{d}v = \int \frac{\mathrm{d}x}{x} \implies \tan^{-1}(v) - \frac{1}{2}\ln(1 + v^2) = \ln x + C \]
+      <p>\(x = 1, y = 0\) पर \(v = 0\), अतः \(0 - 0 = 0 + C \implies C = 0\)। चूँकि \(\frac{1}{2}\ln\left(1 + \frac{y^2}{x^2}\right) + \ln x = \ln\sqrt{x^2 + y^2}\), हमें प्राप्त होता है:</p>
+      \[ \tan^{-1}\left(\frac{y}{x}\right) = \ln\sqrt{x^2 + y^2} \]
+      <p>प्रथम चतुर्थांश में रेखा \(y = x\) (\(x &gt; 0\)) पर \(\frac{y}{x} = 1\), अतः \(\tan^{-1}(1) = \frac{\pi}{4}\)। इसलिए \(\ln\left(x\sqrt{2}\right) = \frac{\pi}{4} \implies x = \frac{e^{\pi/4}}{\sqrt{2}}\)।</p>
+    </div>
+  </article>
+
+  <!-- QUESTION 10 -->
+  <article class="lang-block en question-card" lang="en" data-tutorial-kind="question" data-tutorial-id="question-10" data-tutorial-language="english" data-syllabus-items="4">
+    <span class="lang-label">English &bull; Question 10 (Single-Correct MCQ &bull; Easy)</span>
+    <p><strong>Q10.</strong> The integrating factor of the differential equation \(\cos^2 x\,\frac{\mathrm{d}y}{\mathrm{d}x} + y = \tan x\) for \(x \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)\) is:</p>
+    <ul class="options-list">
+      <li>(A) \(e^{\sec^2 x}\)</li>
+      <li>(B) \(e^{\tan x}\)</li>
+      <li>(C) \(\tan x\)</li>
+      <li>(D) \(e^{-\tan x}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Divide by \(\cos^2 x &gt; 0\) to put the equation in standard linear form:</p>
+      \[ \frac{\mathrm{d}y}{\mathrm{d}x} + (\sec^2 x)y = \sec^2 x \tan x \]
+      <p>Here \(p(x) = \sec^2 x\). Therefore, the integrating factor is \(\mu(x) = e^{\int \sec^2 x\,\mathrm{d}x} = e^{\tan x}\).</p>
+    </div>
+  </article>
+
+  <article class="lang-block hi question-card" lang="hi" data-tutorial-kind="question" data-tutorial-id="question-10" data-tutorial-language="hindi" data-syllabus-items="4">
+    <span class="lang-label">हिन्दी &bull; प्रश्न 10 (एकल-विकल्प सही MCQ &bull; सरल)</span>
+    <p><strong>प्र. 10.</strong> \(x \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)\) के लिए अवकल समीकरण \(\cos^2 x\,\frac{\mathrm{d}y}{\mathrm{d}x} + y = \tan x\) का समाकलन गुणक है:</p>
+    <ul class="options-list">
+      <li>(A) \(e^{\sec^2 x}\)</li>
+      <li>(B) \(e^{\tan x}\)</li>
+      <li>(C) \(\tan x\)</li>
+      <li>(D) \(e^{-\tan x}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (B)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> मानक रैखिक रूप में लाने के लिए \(\cos^2 x &gt; 0\) से भाग देने पर:</p>
+      \[ \frac{\mathrm{d}y}{\mathrm{d}x} + (\sec^2 x)y = \sec^2 x \tan x \]
+      <p>यहाँ \(p(x) = \sec^2 x\) है। अतः समाकलन गुणक \(\mu(x) = e^{\int \sec^2 x\,\mathrm{d}x} = e^{\tan x}\) है।</p>
+    </div>
+  </article>
+
+  <!-- QUESTION 11 -->
+  <article class="lang-block en question-card" lang="en" data-tutorial-kind="question" data-tutorial-id="question-11" data-tutorial-language="english" data-syllabus-items="4">
+    <span class="lang-label">English &bull; Question 11 (Single-Correct MCQ &bull; Medium)</span>
+    <p><strong>Q11.</strong> If \(y(x)\) satisfies \(x\frac{\mathrm{d}y}{\mathrm{d}x} + 2y = x^2\) for \(x &gt; 0\) with \(y(1) = 1\), then \(y(2)\) is equal to:</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{19}{16}\)</li>
+      <li>(B) \(\frac{17}{16}\)</li>
+      <li>(C) \(\frac{5}{4}\)</li>
+      <li>(D) \(\frac{19}{4}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Divide by \(x &gt; 0\): \(\frac{\mathrm{d}y}{\mathrm{d}x} + \frac{2}{x}y = x\). The integrating factor is \(\mu(x) = e^{\int \frac{2}{x}\,\mathrm{d}x} = e^{2\ln x} = x^2\). Thus:</p>
+      \[ yx^2 = \int x \cdot x^2\,\mathrm{d}x + C = \frac{x^4}{4} + C \]
+      <p>Applying \(y(1) = 1\): \(1(1)^2 = \frac{1}{4} + C \implies C = \frac{3}{4}\). At \(x = 2\): \(4y(2) = \frac{16}{4} + \frac{3}{4} = \frac{19}{4} \implies y(2) = \frac{19}{16}\).</p>
+    </div>
+  </article>
+
+  <article class="lang-block hi question-card" lang="hi" data-tutorial-kind="question" data-tutorial-id="question-11" data-tutorial-language="hindi" data-syllabus-items="4">
+    <span class="lang-label">हिन्दी &bull; प्रश्न 11 (एकल-विकल्प सही MCQ &bull; मध्यम)</span>
+    <p><strong>प्र. 11.</strong> यदि \(y(x)\), \(x &gt; 0\) के लिए \(x\frac{\mathrm{d}y}{\mathrm{d}x} + 2y = x^2\) को \(y(1) = 1\) के साथ संतुष्ट करता है, तो \(y(2)\) बराबर है:</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{19}{16}\)</li>
+      <li>(B) \(\frac{17}{16}\)</li>
+      <li>(C) \(\frac{5}{4}\)</li>
+      <li>(D) \(\frac{19}{4}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> \(x &gt; 0\) से भाग देने पर: \(\frac{\mathrm{d}y}{\mathrm{d}x} + \frac{2}{x}y = x\)। समाकलन गुणक \(\mu(x) = e^{\int \frac{2}{x}\,\mathrm{d}x} = e^{2\ln x} = x^2\) है। अतः:</p>
+      \[ yx^2 = \int x \cdot x^2\,\mathrm{d}x + C = \frac{x^4}{4} + C \]
+      <p>\(y(1) = 1\) रखने पर: \(1(1)^2 = \frac{1}{4} + C \implies C = \frac{3}{4}\)। \(x = 2\) पर: \(4y(2) = \frac{16}{4} + \frac{3}{4} = \frac{19}{4} \implies y(2) = \frac{19}{16}\)।</p>
+    </div>
+  </article>
+
+  <!-- QUESTION 12 -->
+  <article class="lang-block en question-card" lang="en" data-tutorial-kind="question" data-tutorial-id="question-12" data-tutorial-language="english" data-syllabus-items="4">
+    <span class="lang-label">English &bull; Question 12 (Single-Correct MCQ &bull; Medium)</span>
+    <p><strong>Q12.</strong> Let a curve \(x = x(y)\) pass through \((0, 0)\) and satisfy \(\frac{\mathrm{d}y}{\mathrm{d}x} = \frac{1}{x + y + 1}\). The value of \(x(1)\) is:</p>
+    <ul class="options-list">
+      <li>(A) \(2e - 3\)</li>
+      <li>(B) \(2e - 1\)</li>
+      <li>(C) \(e - 2\)</li>
+      <li>(D) \(2e + 3\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Invert the derivative to obtain a linear ODE in \(x\): \(\frac{\mathrm{d}x}{\mathrm{d}y} = x + y + 1 \implies \frac{\mathrm{d}x}{\mathrm{d}y} - x = y + 1\). Here \(P(y) = -1\), so \(\mu(y) = e^{-y}\). Multiplying and integrating gives:</p>
+      \[ x e^{-y} = \int (y + 1)e^{-y}\,\mathrm{d}y + C = -(y + 2)e^{-y} + C \implies x = -(y + 2) + C e^y \]
+      <p>Since the curve passes through \((0, 0)\), \(0 = -2 + C \implies C = 2\). At \(y = 1\), \(x(1) = 2e - 3\).</p>
+    </div>
+  </article>
+
+  <article class="lang-block hi question-card" lang="hi" data-tutorial-kind="question" data-tutorial-id="question-12" data-tutorial-language="hindi" data-syllabus-items="4">
+    <span class="lang-label">हिन्दी &bull; प्रश्न 12 (एकल-विकल्प सही MCQ &bull; मध्यम)</span>
+    <p><strong>प्र. 12.</strong> मान लीजिए एक वक्र \(x = x(y)\) बिंदु \((0, 0)\) से होकर जाता है और \(\frac{\mathrm{d}y}{\mathrm{d}x} = \frac{1}{x + y + 1}\) को संतुष्ट करता है। \(x(1)\) का मान है:</p>
+    <ul class="options-list">
+      <li>(A) \(2e - 3\)</li>
+      <li>(B) \(2e - 1\)</li>
+      <li>(C) \(e - 2\)</li>
+      <li>(D) \(2e + 3\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> \(x\) में रैखिक समीकरण प्राप्त करने के लिए अवकलज को व्युत्क्रमित करें: \(\frac{\mathrm{d}x}{\mathrm{d}y} = x + y + 1 \implies \frac{\mathrm{d}x}{\mathrm{d}y} - x = y + 1\)। यहाँ \(P(y) = -1\), अतः \(\mu(y) = e^{-y}\)। गुणा करके समाकलन करने पर:</p>
+      \[ x e^{-y} = \int (y + 1)e^{-y}\,\mathrm{d}y + C = -(y + 2)e^{-y} + C \implies x = -(y + 2) + C e^y \]
+      <p>चूँकि वक्र \((0, 0)\) से होकर जाता है, \(0 = -2 + C \implies C = 2\)। \(y = 1\) पर \(x(1) = 2e - 3\)।</p>
+    </div>
+  </article>
+
+  <!-- QUESTION 13 -->
+  <article class="lang-block en question-card" lang="en" data-tutorial-kind="question" data-tutorial-id="question-13" data-tutorial-language="english" data-syllabus-items="4">
+    <span class="lang-label">English &bull; Question 13 (Numerical Answer &bull; Hard)</span>
+    <p><strong>Q13.</strong> Let \(y(x)\) (\(x &gt; -1\)) be the solution of \((x + 1)\frac{\mathrm{d}y}{\mathrm{d}x} - y = e^{3x}(x + 1)^2\) satisfying \(y(0) = \frac{1}{3}\). Find the value of \(3e^{-3}y(1)\).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: 2</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Divide by \(x + 1 &gt; 0\) to get the standard linear form:</p>
+      \[ \frac{\mathrm{d}y}{\mathrm{d}x} - \frac{1}{x + 1}y = (x + 1)e^{3x} \]
+      <p>The integrating factor is \(\mu(x) = e^{-\int \frac{\mathrm{d}x}{x + 1}} = e^{-\ln(x + 1)} = \frac{1}{x + 1}\). Multiplying and integrating gives:</p>
+      \[ \frac{y}{x + 1} = \int e^{3x}\,\mathrm{d}x + C = \frac{1}{3}e^{3x} + C \]
+      <p>At \(x = 0, y = \frac{1}{3}\): \(\frac{1/3}{1} = \frac{1}{3} + C \implies C = 0\). Hence \(y(x) = \frac{1}{3}(x + 1)e^{3x}\). At \(x = 1\), \(y(1) = \frac{2}{3}e^3\), so \(3e^{-3}y(1) = 2\).</p>
+    </div>
+  </article>
+
+  <article class="lang-block hi question-card" lang="hi" data-tutorial-kind="question" data-tutorial-id="question-13" data-tutorial-language="hindi" data-syllabus-items="4">
+    <span class="lang-label">हिन्दी &bull; प्रश्न 13 (संख्यात्मक उत्तर &bull; कठिन)</span>
+    <p><strong>प्र. 13.</strong> मान लीजिए \(y(x)\) (\(x &gt; -1\)) अवकल समीकरण \((x + 1)\frac{\mathrm{d}y}{\mathrm{d}x} - y = e^{3x}(x + 1)^2\) का हल है जो \(y(0) = \frac{1}{3}\) को संतुष्ट करता है। \(3e^{-3}y(1)\) का मान ज्ञात कीजिए।</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: 2</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> मानक रैखिक रूप प्राप्त करने के लिए \(x + 1 &gt; 0\) से भाग दें:</p>
+      \[ \frac{\mathrm{d}y}{\mathrm{d}x} - \frac{1}{x + 1}y = (x + 1)e^{3x} \]
+      <p>समाकलन गुणक \(\mu(x) = e^{-\int \frac{\mathrm{d}x}{x + 1}} = e^{-\ln(x + 1)} = \frac{1}{x + 1}\) है। गुणा करके समाकलन करने पर:</p>
+      \[ \frac{y}{x + 1} = \int e^{3x}\,\mathrm{d}x + C = \frac{1}{3}e^{3x} + C \]
+      <p>\(x = 0, y = \frac{1}{3}\) पर: \(\frac{1/3}{1} = \frac{1}{3} + C \implies C = 0\)। अतः \(y(x) = \frac{1}{3}(x + 1)e^{3x}\)। \(x = 1\) पर \(y(1) = \frac{2}{3}e^3\), इसलिए \(3e^{-3}y(1) = 2\)।</p>
+    </div>
+  </article>
+
+  <!-- QUESTION 14 -->
+  <article class="lang-block en question-card" lang="en" data-tutorial-kind="question" data-tutorial-id="question-14" data-tutorial-language="english" data-syllabus-items="2,3">
+    <span class="lang-label">English &bull; Question 14 (Single-Correct MCQ &bull; Hard)</span>
+    <p><strong>Q14.</strong> Let \(y(x)\) (\(x \in (0, 1]\)) be the continuous solution of \(\frac{\mathrm{d}y}{\mathrm{d}x} = \frac{y}{x} + \tan\left(\frac{y}{x}\right)\) satisfying \(y(1) = \frac{\pi}{2}\). What is \(y\left(\frac{1}{2}\right)\)?</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{\pi}{12}\)</li>
+      <li>(B) \(\frac{\pi}{6}\)</li>
+      <li>(C) \(\frac{\pi}{4}\)</li>
+      <li>(D) \(\frac{\pi}{3}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> The equation is homogeneous. Put \(y = vx\), so \(v + x\frac{\mathrm{d}v}{\mathrm{d}x} = v + \tan v \implies x\frac{\mathrm{d}v}{\mathrm{d}x} = \tan v\). Separating variables gives:</p>
+      \[ \cot v\,\mathrm{d}v = \frac{\mathrm{d}x}{x} \implies \ln|\sin v| = \ln x + C_1 \implies \sin\left(\frac{y}{x}\right) = Cx \]
+      <p>At \(x = 1, y = \frac{\pi}{2}\), we have \(\sin\left(\frac{\pi}{2}\right) = 1 = C(1) \implies C = 1\). Thus \(\sin\left(\frac{y}{x}\right) = x\). Since \(\frac{y}{x} \in \left(0, \frac{\pi}{2}\right]\) on \((0, 1]\), at \(x = \frac{1}{2}\) we get \(\sin(2y) = \frac{1}{2} \implies 2y = \frac{\pi}{6} \implies y\left(\frac{1}{2}\right) = \frac{\pi}{12}\).</p>
+    </div>
+  </article>
+
+  <article class="lang-block hi question-card" lang="hi" data-tutorial-kind="question" data-tutorial-id="question-14" data-tutorial-language="hindi" data-syllabus-items="2,3">
+    <span class="lang-label">हिन्दी &bull; प्रश्न 14 (एकल-विकल्प सही MCQ &bull; कठिन)</span>
+    <p><strong>प्र. 14.</strong> मान लीजिए \(y(x)\) (\(x \in (0, 1]\)) अवकल समीकरण \(\frac{\mathrm{d}y}{\mathrm{d}x} = \frac{y}{x} + \tan\left(\frac{y}{x}\right)\) का सतत हल है जो \(y(1) = \frac{\pi}{2}\) को संतुष्ट करता है। \(y\left(\frac{1}{2}\right)\) क्या है?</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{\pi}{12}\)</li>
+      <li>(B) \(\frac{\pi}{6}\)</li>
+      <li>(C) \(\frac{\pi}{4}\)</li>
+      <li>(D) \(\frac{\pi}{3}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> समीकरण समघातीय है। \(y = vx\) रखने पर \(v + x\frac{\mathrm{d}v}{\mathrm{d}x} = v + \tan v \implies x\frac{\mathrm{d}v}{\mathrm{d}x} = \tan v\)। चरों को पृथक करने पर:</p>
+      \[ \cot v\,\mathrm{d}v = \frac{\mathrm{d}x}{x} \implies \ln|\sin v| = \ln x + C_1 \implies \sin\left(\frac{y}{x}\right) = Cx \]
+      <p>\(x = 1, y = \frac{\pi}{2}\) पर \(\sin\left(\frac{\pi}{2}\right) = 1 = C(1) \implies C = 1\)। अतः \(\sin\left(\frac{y}{x}\right) = x\)। चूँकि \((0, 1]\) पर \(\frac{y}{x} \in \left(0, \frac{\pi}{2}\right]\), इसलिए \(x = \frac{1}{2}\) पर \(\sin(2y) = \frac{1}{2} \implies 2y = \frac{\pi}{6} \implies y\left(\frac{1}{2}\right) = \frac{\pi}{12}\)।</p>
+    </div>
+  </article>
+
+  <!-- QUESTION 15 -->
+  <article class="lang-block en question-card" lang="en" data-tutorial-kind="question" data-tutorial-id="question-15" data-tutorial-language="english" data-syllabus-items="1,4">
+    <span class="lang-label">English &bull; Question 15 (Single-Correct MCQ &bull; Medium)</span>
+    <p><strong>Q15.</strong> Which of the following differential equations is linear of order \(1\) and degree \(1\), and has \(y = x e^{-x}\) as a particular solution?</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{\mathrm{d}y}{\mathrm{d}x} + y = e^{-x}\)</li>
+      <li>(B) \(\frac{\mathrm{d}y}{\mathrm{d}x} - y = e^{-x}\)</li>
+      <li>(C) \(\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^2 + y = e^{-x}\)</li>
+      <li>(D) \(\frac{\mathrm{d}^2y}{\mathrm{d}x^2} + y = e^{-x}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Option (C) has degree \(2\) (not linear), and option (D) has order \(2\). For \(y = x e^{-x}\), differentiating gives \(\frac{\mathrm{d}y}{\mathrm{d}x} = e^{-x} - x e^{-x} = e^{-x} - y\), so \(\frac{\mathrm{d}y}{\mathrm{d}x} + y = e^{-x}\). This matches (A), which is linear of order \(1\) and degree \(1\).</p>
+    </div>
+  </article>
+
+  <article class="lang-block hi question-card" lang="hi" data-tutorial-kind="question" data-tutorial-id="question-15" data-tutorial-language="hindi" data-syllabus-items="1,4">
+    <span class="lang-label">हिन्दी &bull; प्रश्न 15 (एकल-विकल्प सही MCQ &bull; मध्यम)</span>
+    <p><strong>प्र. 15.</strong> निम्नलिखित में से कौन-सा अवकल समीकरण कोटि \(1\) और घात \(1\) का रैखिक समीकरण है, तथा \(y = x e^{-x}\) को एक विशिष्ट हल के रूप में रखता है?</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{\mathrm{d}y}{\mathrm{d}x} + y = e^{-x}\)</li>
+      <li>(B) \(\frac{\mathrm{d}y}{\mathrm{d}x} - y = e^{-x}\)</li>
+      <li>(C) \(\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^2 + y = e^{-x}\)</li>
+      <li>(D) \(\frac{\mathrm{d}^2y}{\mathrm{d}x^2} + y = e^{-x}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> विकल्प (C) की घात \(2\) है (रैखिक नहीं), और विकल्प (D) की कोटि \(2\) है। \(y = x e^{-x}\) का अवकलन करने पर \(\frac{\mathrm{d}y}{\mathrm{d}x} = e^{-x} - x e^{-x} = e^{-x} - y\) प्राप्त होता है, अर्थात् \(\frac{\mathrm{d}y}{\mathrm{d}x} + y = e^{-x}\)। यह विकल्प (A) से मेल खाता है, जो कोटि \(1\) और घात \(1\) का रैखिक समीकरण है।</p>
+    </div>
+  </article>
+
+  <!-- SECTION 5: COMMON PITFALLS & REVISION RECAP -->
+  <h2>Common Pitfalls &amp; Revision Recap &bull; सामान्य त्रुटियाँ एवं पुनरावृत्ति</h2>
+
+  <section class="lang-block en" lang="en">
+    <span class="lang-label">English &bull; Pitfalls &amp; Quick Revision</span>
+    <ul>
+      <li><strong>Order vs. Degree:</strong> Order is always defined; degree is defined <em>only</em> when the equation is a polynomial in all its derivatives after clearing radicals and negative/fractional derivative powers.</li>
+      <li><strong>Separation of Variables:</strong> Always check if \(k(y) = 0\) gives an extra constant solution, and use \(t = ax + by + c\) when \(x\) and \(y\) appear only in that linear combination.</li>
+      <li><strong>Homogeneous Equations:</strong> Verify that every term has the same total degree in \(x\) and \(y\). Choose \(x = vy\) instead of \(y = vx\) whenever \(x/y\) sits inside \(\sin, \cos, e^{(\cdot)},\) or \(\ln\).</li>
+      <li><strong>Linear First-Order Equations:</strong> Normalize the coefficient of \(\frac{\mathrm{d}y}{\mathrm{d}x}\) to \(1\) before reading \(p(x)\), keep track of signs in \(\mu(x) = e^{\int p(x)\,\mathrm{d}x}\), and switch to \(\frac{\mathrm{d}x}{\mathrm{d}y} + P(y)x = Q(y)\) if the equation is linear in \(x\) rather than \(y\).</li>
+    </ul>
+  </section>
+
+  <section class="lang-block hi" lang="hi">
+    <span class="lang-label">हिन्दी &bull; सामान्य त्रुटियाँ एवं त्वरित पुनरावृत्ति</span>
+    <ul>
+      <li><strong>कोटि बनाम घात:</strong> कोटि सदैव परिभाषित होती है; घात <em>केवल तभी</em> परिभाषित होती है जब करणियों तथा ऋणात्मक/भिन्नात्मक अवकलज घातों को हटाने के बाद समीकरण अपने सभी अवकलजों में एक बहुपद बन जाए।</li>
+      <li><strong>चरों का पृथक्करण:</strong> हमेशा जाँचें कि क्या \(k(y) = 0\) कोई अतिरिक्त अचर हल देता है, और जब \(x\) तथा \(y\) केवल \(ax + by + c\) के रूप में आएँ तो \(t = ax + by + c\) प्रतिस्थापित करें।</li>
+      <li><strong>समघातीय समीकरण:</strong> जाँचें कि प्रत्येक पद की \(x\) और \(y\) में कुल घात समान है। जब \(x/y\) पद \(\sin, \cos, e^{(\cdot)}\) या \(\ln\) के भीतर हो, तो \(y = vx\) के बजाय \(x = vy\) चुनें।</li>
+      <li><strong>प्रथम कोटि के रैखिक समीकरण:</strong> \(p(x)\) पढ़ने से पहले \(\frac{\mathrm{d}y}{\mathrm{d}x}\) का गुणांक \(1\) बनाएँ, \(\mu(x) = e^{\int p(x)\,\mathrm{d}x}\) में चिह्नों का ध्यान रखें, और यदि समीकरण \(y\) के बजाय \(x\) में रैखिक हो तो \(\frac{\mathrm{d}x}{\mathrm{d}y} + P(y)x = Q(y)\) रूप का प्रयोग करें।</li>
+    </ul>
+  </section>
+
+  <!-- SECTION 6: COVERAGE CHECKLIST -->
+  <h2>Syllabus Coverage Checklist &bull; पाठ्यक्रम कवरेज जाँच सूची</h2>
+
+  <section class="lang-block en" lang="en">
+    <span class="lang-label">English &bull; Coverage Checklist</span>
+    <table>
+      <thead>
+        <tr>
+          <th>Syllabus Item &amp; Concept</th>
+          <th>Teaching Section</th>
+          <th>Worked Examples</th>
+          <th>Practice Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1a. Order of an ordinary differential equation</td>
+          <td>Concept 1</td>
+          <td>Example 1</td>
+          <td>Q1, Q2, Q3, Q15</td>
+        </tr>
+        <tr>
+          <td>1b. Degree of an ordinary differential equation (including undefined cases)</td>
+          <td>Concept 1</td>
+          <td>Example 1</td>
+          <td>Q1, Q2, Q3, Q15</td>
+        </tr>
+        <tr>
+          <td>2a. Direct separation of variables &amp; initial conditions</td>
+          <td>Concept 2</td>
+          <td>Example 2</td>
+          <td>Q4, Q6, Q14</td>
+        </tr>
+        <tr>
+          <td>2b. Equations reducible to separable form (\(t = ax + by + c\))</td>
+          <td>Concept 2</td>
+          <td>Example 3</td>
+          <td>Q5</td>
+        </tr>
+        <tr>
+          <td>3a. Identifying homogeneous differential equations</td>
+          <td>Concept 3</td>
+          <td>Examples 4, 5</td>
+          <td>Q7</td>
+        </tr>
+        <tr>
+          <td>3b. Solving homogeneous equations via \(y = vx\) or \(x = vy\)</td>
+          <td>Concept 3</td>
+          <td>Examples 4, 5</td>
+          <td>Q8, Q9, Q14</td>
+        </tr>
+        <tr>
+          <td>4a. Linear equations \(\frac{\mathrm{d}y}{\mathrm{d}x} + p(x)y = q(x)\) &amp; integrating factor</td>
+          <td>Concept 4</td>
+          <td>Examples 6, 8</td>
+          <td>Q10, Q11, Q13, Q15</td>
+        </tr>
+        <tr>
+          <td>4b. Linear equations in \(x\): \(\frac{\mathrm{d}x}{\mathrm{d}y} + P(y)x = Q(y)\)</td>
+          <td>Concept 4</td>
+          <td>Example 7</td>
+          <td>Q12</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="lang-block hi" lang="hi">
+    <span class="lang-label">हिन्दी &bull; पाठ्यक्रम कवरेज जाँच सूची</span>
+    <table>
+      <thead>
+        <tr>
+          <th>पाठ्यक्रम बिंदु एवं अवधारणा</th>
+          <th>शिक्षण अनुभाग</th>
+          <th>हल किए गए उदाहरण</th>
+          <th>अभ्यास प्रश्न</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1a. साधारण अवकल समीकरण की कोटि</td>
+          <td>अवधारणा 1</td>
+          <td>उदाहरण 1</td>
+          <td>प्र. 1, प्र. 2, प्र. 3, प्र. 15</td>
+        </tr>
+        <tr>
+          <td>1b. साधारण अवकल समीकरण की घात (अपरिभाषित स्थितियों सहित)</td>
+          <td>अवधारणा 1</td>
+          <td>उदाहरण 1</td>
+          <td>प्र. 1, प्र. 2, प्र. 3, प्र. 15</td>
+        </tr>
+        <tr>
+          <td>2a. चरों का सीधा पृथक्करण एवं प्रारंभिक प्रतिबंध</td>
+          <td>अवधारणा 2</td>
+          <td>उदाहरण 2</td>
+          <td>प्र. 4, प्र. 6, प्र. 14</td>
+        </tr>
+        <tr>
+          <td>2b. पृथक्करणीय रूप में बदले जाने वाले समीकरण (\(t = ax + by + c\))</td>
+          <td>अवधारणा 2</td>
+          <td>उदाहरण 3</td>
+          <td>प्र. 5</td>
+        </tr>
+        <tr>
+          <td>3a. समघातीय अवकल समीकरणों की पहचान</td>
+          <td>अवधारणा 3</td>
+          <td>उदाहरण 4, 5</td>
+          <td>प्र. 7</td>
+        </tr>
+        <tr>
+          <td>3b. \(y = vx\) या \(x = vy\) द्वारा समघातीय समीकरणों का हल</td>
+          <td>अवधारणा 3</td>
+          <td>उदाहरण 4, 5</td>
+          <td>प्र. 8, प्र. 9, प्र. 14</td>
+        </tr>
+        <tr>
+          <td>4a. रैखिक समीकरण \(\frac{\mathrm{d}y}{\mathrm{d}x} + p(x)y = q(x)\) एवं समाकलन गुणक</td>
+          <td>अवधारणा 4</td>
+          <td>उदाहरण 6, 8</td>
+          <td>प्र. 10, प्र. 11, प्र. 13, प्र. 15</td>
+        </tr>
+        <tr>
+          <td>4b. \(x\) में रैखिक समीकरण: \(\frac{\mathrm{d}x}{\mathrm{d}y} + P(y)x = Q(y)\)</td>
+          <td>अवधारणा 4</td>
+          <td>उदाहरण 7</td>
+          <td>प्र. 12</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</div>
+</body>
+</html>

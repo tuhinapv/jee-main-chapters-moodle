@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statistics — JEE Main Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: #1E293B;
+      background-color: #FFFFFF;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    header.tutorial-header {
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 18px;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      margin: 0 0 8px 0;
+      color: #0F172A;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: #475569;
+      margin: 0 0 14px 0;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      color: #1E293B;
+      border-left: 4px solid #2563EB;
+      padding-left: 12px;
+      margin: 34px 0 16px 0;
+    }
+
+    h3 {
+      font-size: 1.18rem;
+      line-height: 1.35;
+      color: #0F172A;
+      margin: 20px 0 10px 0;
+    }
+
+    h4 {
+      font-size: 1.04rem;
+      line-height: 1.35;
+      color: #1E293B;
+      margin: 16px 0 8px 0;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+      overflow-wrap: break-word;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .meta-box, .concept-block, .example-block, .question-block, .recap-box {
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      background-color: #FFFFFF;
+      max-width: 100%;
+    }
+
+    .meta-box {
+      background-color: #F8FAFC;
+      border-color: #BFDBFE;
+    }
+
+    .concept-block {
+      border-top: 3px solid #2563EB;
+    }
+
+    .example-block {
+      background-color: #F8FAFC;
+      border-left: 4px solid #0D9488;
+      break-inside: avoid;
+    }
+
+    .question-block {
+      border-left: 4px solid #2563EB;
+      break-inside: avoid;
+    }
+
+    .recap-box {
+      background-color: #F8FAFC;
+      border-top: 3px solid #0D9488;
+    }
+
+    .formula-box {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-left: 3px solid #2563EB;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      max-width: 100%;
+    }
+
+    .note-box {
+      background-color: #F0FDFA;
+      border: 1px solid #99F6E4;
+      border-left: 3px solid #0D9488;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-right: 6px;
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+    }
+
+    .badge-teal {
+      background-color: #F0FDFA;
+      color: #0F766E;
+      border-color: #99F6E4;
+    }
+
+    .svg-card {
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 14px;
+      margin: 16px 0;
+      background-color: #F8FAFC;
+      text-align: center;
+      break-inside: avoid;
+      max-width: 100%;
+    }
+
+    .svg-card svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .svg-caption {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.93rem;
+      break-inside: avoid;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+
+    th {
+      background-color: #F1F5F9;
+      color: #0F172A;
+      font-weight: 600;
+    }
+
+    .options-list {
+      list-style-type: upper-alpha;
+      padding-left: 22px;
+      margin: 10px 0 14px 0;
+    }
+
+    .answer-box {
+      background-color: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin: 10px 0;
+      font-weight: 600;
+      color: #1E3A8A;
+    }
+
+    .solution-box {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin-top: 8px;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 15mm;
+      }
+
+      body {
+        padding: 0;
+        font-size: 10.5pt;
+        line-height: 1.5;
+        color: #000000;
+      }
+
+      .container {
+        max-width: 100%;
+      }
+
+      .concept-block, .example-block, .question-block, .recap-box, .meta-box {
+        border-color: #94A3B8;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      h2, h3, h4 {
+        page-break-after: avoid;
+        break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="container">
+    <header class="tutorial-header">
+      <h1>Statistics</h1>
+      <p class="subtitle">JEE Main Mathematics Tutorial: Measures of Central Tendency and Measures of Dispersion</p>
+      <div class="meta-box">
+        <p><strong>Exam Context &amp; Scope:</strong> Statistics is a high-yield, scoring topic in JEE Main. Questions typically test algebraic manipulation of mean and variance, linear transformations (change of origin and scale), correction of misread observations, combined mean and variance, and comparison of variability using the coefficient of variation.</p>
+        <p><strong>Learning Objectives:</strong> By the end of this tutorial, you will be able to:</p>
+        <ul>
+          <li>Compute and interpret the arithmetic mean, median, and mode for ungrouped, discrete, and continuous grouped datasets.</li>
+          <li>Apply the empirical relationship connecting mean, median, and mode for moderately skewed distributions.</li>
+          <li>Compute range, quartile deviation, mean deviation (about mean and median), variance, standard deviation, and coefficient of variation.</li>
+          <li>Use change of origin and scale, combined variance formulas, and error-correction techniques efficiently under exam conditions.</li>
+        </ul>
+      </div>
+    </header>
+
+    <main>
+      <h2>1. Measures of Central Tendency</h2>
+
+      <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+        <span class="badge">Concept 1</span><span class="badge badge-teal">Syllabus Item 1</span>
+        <h3>Arithmetic Mean for Ungrouped and Grouped Data</h3>
+        <p>A <strong>measure of central tendency</strong> is a single representative value that summarizes the center of a numerical dataset. The <strong>arithmetic mean</strong> (commonly called the mean), denoted by \(\bar{x}\), balances the total sum of deviations on both sides of the center.</p>
+
+        <h4>1.1 Ungrouped and Discrete Frequency Data</h4>
+        <p>For \(n\) raw observations \(x_1, x_2, \dots, x_n\), the arithmetic mean is:</p>
+        <div class="formula-box">
+          \[
+          \bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i
+          \]
+        </div>
+        <p>If distinct values \(x_1, x_2, \dots, x_k\) occur with frequencies \(f_1, f_2, \dots, f_k\) respectively, where \(N = \sum_{i=1}^{k} f_i\) is the total frequency, then:</p>
+        <div class="formula-box">
+          \[
+          \bar{x} = \frac{1}{N}\sum_{i=1}^{k} f_i x_i
+          \]
+        </div>
+
+        <h4>1.2 Continuous Grouped Data (Three Computational Methods)</h4>
+        <p>When data are grouped into class intervals, individual values are lost, so we assume that the observations in each class are uniformly distributed or concentrated at the <strong>class mark</strong> (midpoint):</p>
+        \[
+        x_i = \frac{L_i + U_i}{2}
+        \]
+        <p>where \(L_i\) and \(U_i\) are the lower and upper limits of the \(i\)-th class.</p>
+        <ul>
+          <li><strong>Direct Method:</strong> \(\bar{x} = \frac{1}{N}\sum_{i=1}^{k} f_i x_i\). Best when frequencies and class marks are small.</li>
+          <li><strong>Assumed Mean Method:</strong> Choose a convenient central value \(A\) and define deviations \(d_i = x_i - A\). Then:
+            \[
+            \bar{x} = A + \frac{1}{N}\sum_{i=1}^{k} f_i d_i
+            \]
+          </li>
+          <li><strong>Step-Deviation Method:</strong> When all class intervals have equal width \(h\), define \(u_i = \frac{x_i - A}{h}\). Then:
+            \[
+            \bar{x} = A + h \left(\frac{1}{N}\sum_{i=1}^{k} f_i u_i\right)
+            \]
+            <em>Condition:</em> The step-deviation formula works even if \(h\) is any non-zero common factor of \(x_i - A\), though it is most convenient for equal-width classes.
+          </li>
+        </ul>
+
+        <h4>1.3 Essential Algebraic Properties of the Mean</h4>
+        <ul>
+          <li><strong>Zero Sum of Deviations:</strong> \(\sum_{i=1}^{n} (x_i - \bar{x}) = 0\), or \(\sum_{i=1}^{k} f_i (x_i - \bar{x}) = 0\).</li>
+          <li><strong>Change of Origin and Scale:</strong> If each observation \(x_i\) is transformed to \(y_i = a x_i + b\) (where \(a, b\) are constants), then:
+            \[
+            \bar{y} = a\bar{x} + b
+            \]
+          </li>
+          <li><strong>Combined Mean:</strong> If two datasets of sizes \(n_1\) and \(n_2\) have means \(\bar{x}_1\) and \(\bar{x}_2\), the mean of the combined dataset of size \(n_1 + n_2\) is:
+            \[
+            \bar{x}_{12} = \frac{n_1 \bar{x}_1 + n_2 \bar{x}_2}{n_1 + n_2}
+            \]
+          </li>
+          <li><strong>Sensitivity to Outliers:</strong> Because the mean uses every observation's exact magnitude, extreme values (outliers) pull \(\bar{x}\) strongly toward them.</li>
+        </ul>
+      </section>
+
+      <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex1" data-tutorial-language="english">
+        <span class="badge badge-teal">Worked Example 1</span>
+        <h4>Finding a Missing Frequency and Combined Mean</h4>
+        <p><strong>Problem:</strong> The mean score of a group of students in a test is \(26\). The frequency distribution of scores is given below, where one frequency \(p\) is missing:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Score Interval</th>
+              <th>\(0\text{–}10\)</th>
+              <th>\(10\text{–}20\)</th>
+              <th>\(20\text{–}30\)</th>
+              <th>\(30\text{–}40\)</th>
+              <th>\(40\text{–}50\)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Frequency (\(f_i\))</td>
+              <td>\(4\)</td>
+              <td>\(7\)</td>
+              <td>\(p\)</td>
+              <td>\(10\)</td>
+              <td>\(5\)</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>(a) Find the missing frequency \(p\). (b) If a second group of \(30\) students has a mean score of \(34\), find the combined mean score of both groups.</p>
+        <p><strong>Solution:</strong></p>
+        <p>(a) Compute the class marks \(x_i\): \(5, 15, 25, 35, 45\). Use the assumed mean \(A = 25\) with class width \(h = 10\), so \(u_i = \frac{x_i - 25}{10}\) takes values \(-2, -1, 0, 1, 2\).</p>
+        <ul>
+          <li>Total frequency: \(N = 4 + 7 + p + 10 + 5 = 26 + p\).</li>
+          <li>\(\sum f_i u_i = 4(-2) + 7(-1) + p(0) + 10(1) + 5(2) = -8 - 7 + 0 + 10 + 10 = 5\).</li>
+        </ul>
+        <p>Applying the step-deviation formula \(\bar{x} = A + h\frac{\sum f_i u_i}{N}\):</p>
+        \[
+        26 = 25 + 10\left(\frac{5}{26 + p}\right) \implies 1 = \frac{50}{26 + p} \implies 26 + p = 50 \implies p = 24
+        \]
+        <p>Thus, the missing frequency is \(p = 24\), and the first group has \(n_1 = 26 + 24 = 50\) students.</p>
+        <p>(b) For the combined dataset with \(n_1 = 50, \bar{x}_1 = 26\) and \(n_2 = 30, \bar{x}_2 = 34\):</p>
+        \[
+        \bar{x}_{12} = \frac{50(26) + 30(34)}{50 + 30} = \frac{1300 + 1020}{80} = \frac{2320}{80} = 29
+        \]
+        <p><strong>Answer:</strong> (a) \(p = 24\); (b) Combined mean \(= 29\).</p>
+      </article>
+
+      <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="1">
+        <span class="badge">Concept 2</span><span class="badge badge-teal">Syllabus Item 1</span>
+        <h3>Median and Quartiles for Ungrouped and Grouped Data</h3>
+        <p>The <strong>median</strong>, denoted by \(M\), is the positional middle value of a dataset when the observations are arranged in ascending (or descending) order. Unlike the mean, the median is unaffected by extreme outliers.</p>
+
+        <h4>2.1 Ungrouped and Discrete Frequency Data</h4>
+        <p>Let \(n\) observations be sorted in ascending order: \(x_{(1)} \le x_{(2)} \le \dots \le x_{(n)}\).</p>
+        <ul>
+          <li>If \(n\) is odd, \(M = x_{\left(\frac{n+1}{2}\right)}\) (the single middle observation).</li>
+          <li>If \(n\) is even, \(M = \frac{1}{2}\left[x_{\left(\frac{n}{2}\right)} + x_{\left(\frac{n}{2} + 1\right)}\right]\) (the average of the two middle observations).</li>
+        </ul>
+        <p>For a <strong>discrete frequency distribution</strong> (with \(x_i\) arranged in ascending order and total frequency \(N = \sum f_i\)), compute the cumulative frequencies \(cf_i\). Locate the smallest \(x_i\) whose cumulative frequency is greater than or equal to \(\frac{N}{2}\) (or use the average of the \(\frac{N}{2}\)-th and \((\frac{N}{2}+1)\)-th items when \(N\) is even).</p>
+
+        <h4>2.2 Continuous Grouped Data (Linear Interpolation &amp; Ogive)</h4>
+        <p>First, ensure the class intervals are <strong>continuous (exclusive)</strong>. If the intervals are inclusive (e.g., \(1\text{–}5, 6\text{–}10\)), convert them to continuous boundaries (\(0.5\text{–}5.5, 5.5\text{–}10.5\)) by subtracting half the gap from each lower limit and adding half the gap to each upper limit.</p>
+        <p>Find the cumulative frequencies and locate the <strong>median class</strong>: the first class whose cumulative frequency is \(\ge \frac{N}{2}\). Assuming observations are uniformly spread across the median class of width \(h\), linear interpolation on the less-than cumulative frequency curve (ogive) gives:</p>
+        <div class="formula-box">
+          \[
+          M = l + \left(\frac{\frac{N}{2} - cf}{f}\right)h
+          \]
+        </div>
+        <p>where:</p>
+        <ul>
+          <li>\(l\) = lower boundary of the median class,</li>
+          <li>\(N = \sum f_i\) = total frequency,</li>
+          <li>\(cf\) = cumulative frequency of the class immediately preceding the median class,</li>
+          <li>\(f\) = frequency of the median class,</li>
+          <li>\(h\) = width of the median class.</li>
+        </ul>
+
+        <h4>2.3 Quartiles (\(Q_1\) and \(Q_3\)) and Linear Transformation</h4>
+        <p>Quartiles divide sorted data into four equal parts: \(Q_1\) (lower quartile, \(25\%\) mark), \(Q_2 = M\) (median, \(50\%\) mark), and \(Q_3\) (upper quartile, \(75\%\) mark). For continuous grouped data, replace \(\frac{N}{2}\) by \(\frac{N}{4}\) for \(Q_1\) and by \(\frac{3N}{4}\) for \(Q_3\) in the median formula.</p>
+        <p>If each observation undergoes a linear transformation \(y_i = ax_i + b\), the median transforms as:</p>
+        \[
+        M_y = a M_x + b
+        \]
+        <p>(Notice that when \(a &lt; 0\), the order reverses, but the middle value still maps to \(aM_x + b\).)</p>
+
+        <div class="svg-card">
+          <svg viewBox="0 0 640 280" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Less-than Ogive illustrating Median and Quartiles">
+            <!-- Axes -->
+            <line x1="70" y1="230" x2="590" y2="230" stroke="#1E293B" stroke-width="2"/>
+            <line x1="70" y1="230" x2="70" y2="25" stroke="#1E293B" stroke-width="2"/>
+            <!-- Grid lines for N/4, N/2, 3N/4, N -->
+            <line x1="70" y1="185" x2="580" y2="185" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 4"/>
+            <line x1="70" y1="140" x2="580" y2="140" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 4"/>
+            <line x1="70" y1="95" x2="580" y2="95" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 4"/>
+            <line x1="70" y1="50" x2="580" y2="50" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 4"/>
+            <!-- Ogive Curve (piecewise linear / smooth) -->
+            <polyline points="90,230 165,210 245,175 335,120 430,75 530,50" fill="none" stroke="#2563EB" stroke-width="3"/>
+            <!-- Data points on ogive -->
+            <circle cx="90" cy="230" r="4" fill="#2563EB"/>
+            <circle cx="165" cy="210" r="4" fill="#2563EB"/>
+            <circle cx="245" cy="175" r="4" fill="#2563EB"/>
+            <circle cx="335" cy="120" r="4" fill="#2563EB"/>
+            <circle cx="430" cy="75" r="4" fill="#2563EB"/>
+            <circle cx="530" cy="50" r="4" fill="#2563EB"/>
+            <!-- Projection lines for Q1, M, Q3 -->
+            <line x1="70" y1="185" x2="222" y2="185" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="5 3"/>
+            <line x1="222" y1="185" x2="222" y2="230" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="5 3"/>
+            <circle cx="222" cy="185" r="4.5" fill="#0D9488"/>
+
+            <line x1="70" y1="140" x2="302" y2="140" stroke="#DC2626" stroke-width="2" stroke-dasharray="5 3"/>
+            <line x1="302" y1="140" x2="302" y2="230" stroke="#DC2626" stroke-width="2" stroke-dasharray="5 3"/>
+            <circle cx="302" cy="140" r="5" fill="#DC2626"/>
+
+            <line x1="70" y1="95" x2="388" y2="95" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="5 3"/>
+            <line x1="388" y1="95" x2="388" y2="230" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="5 3"/>
+            <circle cx="388" cy="95" r="4.5" fill="#0D9488"/>
+
+            <!-- Y-axis labels -->
+            <text x="62" y="234" font-family="sans-serif" font-size="12" fill="#1E293B" text-anchor="end">0</text>
+            <text x="62" y="189" font-family="sans-serif" font-size="12" fill="#0D9488" text-anchor="end">N/4</text>
+            <text x="62" y="144" font-family="sans-serif" font-size="12" font-weight="bold" fill="#DC2626" text-anchor="end">N/2</text>
+            <text x="62" y="99" font-family="sans-serif" font-size="12" fill="#0D9488" text-anchor="end">3N/4</text>
+            <text x="62" y="54" font-family="sans-serif" font-size="12" fill="#1E293B" text-anchor="end">N</text>
+            <text x="20" y="130" font-family="sans-serif" font-size="13" fill="#1E293B" transform="rotate(-90 20 130)" text-anchor="middle">Cumulative Frequency</text>
+
+            <!-- X-axis labels -->
+            <text x="222" y="248" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488" text-anchor="middle">Q₁</text>
+            <text x="302" y="248" font-family="sans-serif" font-size="13" font-weight="bold" fill="#DC2626" text-anchor="middle">M</text>
+            <text x="388" y="248" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488" text-anchor="middle">Q₃</text>
+            <text x="330" y="270" font-family="sans-serif" font-size="13" fill="#1E293B" text-anchor="middle">Class Upper Boundaries</text>
+          </svg>
+          <div class="svg-caption">Figure 1: Less-than Cumulative Frequency Curve (Ogive) showing linear interpolation for \(Q_1\), Median (\(M\)), and \(Q_3\).</div>
+        </div>
+      </section>
+
+      <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex2" data-tutorial-language="english">
+        <span class="badge badge-teal">Worked Example 2</span>
+        <h4>Computing the Median of Grouped Data with Unknown Frequencies</h4>
+        <p><strong>Problem:</strong> The median of the following frequency distribution is \(34\) and the total frequency is \(N = 50\). Find the missing frequencies \(x\) and \(y\).</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Class Interval</th>
+              <th>\(10\text{–}20\)</th>
+              <th>\(20\text{–}30\)</th>
+              <th>\(30\text{–}40\)</th>
+              <th>\(40\text{–}50\)</th>
+              <th>\(50\text{–}60\)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Frequency</td>
+              <td>\(6\)</td>
+              <td>\(x\)</td>
+              <td>\(15\)</td>
+              <td>\(y\)</td>
+              <td>\(5\)</td>
+            </tr>
+          </tbody>
+        </table>
+        <p><strong>Solution:</strong></p>
+        <p>First, use the total frequency condition:</p>
+        \[
+        6 + x + 15 + y + 5 = 50 \implies x + y = 24
+        \]
+        <p>Since the median is \(34\), it lies in the class \(30\text{–}40\). Thus, \(30\text{–}40\) is the median class with \(l = 30\), \(h = 10\), \(f = 15\), and \(\frac{N}{2} = \frac{50}{2} = 25\). The cumulative frequency preceding \(30\text{–}40\) is \(cf = 6 + x\).</p>
+        <p>Substituting into the median formula:</p>
+        \[
+        34 = 30 +\left(\frac{25 - (6 + x)}{15}\right)10
+        \]
+        \[
+        4 = \frac{(19 - x) \times 2}{3} \implies 12 = 38 - 2x \implies 2x = 26 \implies x = 13
+        \]
+        <p>Using \(x + y = 24\), we get \(y = 24 - 13 = 11\). Check: \(cf = 6 + 13 = 19 &lt; 25\) and \(19 + 15 = 34 \ge 25\), confirming \(30\text{–}40\) is indeed the median class.</p>
+        <p><strong>Answer:</strong> \(x = 13\) and \(y = 11\).</p>
+      </article>
+
+      <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="1">
+        <span class="badge">Concept 3</span><span class="badge badge-teal">Syllabus Item 1</span>
+        <h3>Mode and the Empirical Relation</h3>
+        <p>The <strong>mode</strong>, denoted by \(M_0\), is the value that occurs most frequently in a dataset. A dataset can have no mode (if all values appear equally often), one mode (unimodal), or multiple modes (bimodal, multimodal).</p>
+
+        <h4>3.1 Ungrouped and Discrete Frequency Data</h4>
+        <p>For ungrouped or discrete frequency data, the mode is simply the observation with the highest frequency.</p>
+
+        <h4>3.2 Continuous Grouped Data</h4>
+        <p>For continuous grouped data (with equal class widths \(h\)), identify the <strong>modal class</strong>, which is the class with the maximum frequency \(f_1\). Let \(f_0\) be the frequency of the class immediately preceding the modal class, and \(f_2\) be the frequency of the class immediately succeeding it. The mode is:</p>
+        <div class="formula-box">
+          \[
+          M_0 = l + \left(\frac{f_1 - f_0}{2f_1 - f_0 - f_2}\right)h
+          \]
+        </div>
+        <p>where \(l\) is the lower boundary of the modal class. Notice the geometric origin of this formula in a histogram: if you draw diagonals from the top corners of the modal bar to the adjacent bars, their intersection projects onto the horizontal axis at \(M_0\), dividing \(h\) in the ratio \((f_1 - f_0) : (f_1 - f_2)\).</p>
+
+        <div class="svg-card">
+          <svg viewBox="0 0 600 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Histogram illustrating the Mode of grouped data">
+            <!-- Axes -->
+            <line x1="70" y1="215" x2="550" y2="215" stroke="#1E293B" stroke-width="2"/>
+            <line x1="70" y1="215" x2="70" y2="25" stroke="#1E293B" stroke-width="2"/>
+            <!-- Bars -->
+            <!-- Preceding bar f0 -->
+            <rect x="130" y="115" width="110" height="100" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+            <!-- Modal bar f1 -->
+            <rect x="240" y="55" width="110" height="160" fill="#93C5FD" stroke="#2563EB" stroke-width="2"/>
+            <!-- Succeeding bar f2 -->
+            <rect x="350" y="135" width="110" height="80" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+            <!-- Diagonals for geometric mode -->
+            <line x1="240" y1="55" x2="350" y2="135" stroke="#0D9488" stroke-width="2" stroke-dasharray="5 3"/>
+            <line x1="350" y1="55" x2="240" y2="115" stroke="#0D9488" stroke-width="2" stroke-dasharray="5 3"/>
+            <!-- Intersection at x = 240 + 110 * (60 / (60 + 80)) = 240 + 110*(3/7) = 287.14, y = 55 + 80*(3/7) = 89.29 -->
+            <line x1="287" y1="89" x2="287" y2="215" stroke="#DC2626" stroke-width="2" stroke-dasharray="4 3"/>
+            <circle cx="287" cy="89" r="4.5" fill="#DC2626"/>
+            <!-- Labels -->
+            <text x="185" y="105" font-family="sans-serif" font-size="13" fill="#1E293B" text-anchor="middle">f₀</text>
+            <text x="295" y="45" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="middle">f₁ (Modal Class)</text>
+            <text x="405" y="125" font-family="sans-serif" font-size="13" fill="#1E293B" text-anchor="middle">f₂</text>
+            <text x="240" y="234" font-family="sans-serif" font-size="13" fill="#1E293B" text-anchor="middle">l</text>
+            <text x="287" y="236" font-family="sans-serif" font-size="13" font-weight="bold" fill="#DC2626" text-anchor="middle">M₀</text>
+            <text x="350" y="234" font-family="sans-serif" font-size="13" fill="#1E293B" text-anchor="middle">l + h</text>
+            <text x="30" y="120" font-family="sans-serif" font-size="13" fill="#1E293B" transform="rotate(-90 30 120)" text-anchor="middle">Frequency</text>
+          </svg>
+          <div class="svg-caption">Figure 2: Geometric determination of the Mode (\(M_0\)) inside the modal class of a histogram.</div>
+        </div>
+
+        <div class="note-box">
+          <strong>Important Conditions &amp; Edge Cases:</strong>
+          <ul>
+            <li>Class intervals must be <strong>continuous</strong> and of <strong>equal width</strong> before applying the formula.</li>
+            <li>If the modal class is the first class, take \(f_0 = 0\); if it is the last class, take \(f_2 = 0\).</li>
+            <li>For a linear transformation \(y_i = a x_i + b\) (\(a \neq 0\)), the mode transforms as \(M_{0,y} = a M_{0,x} + b\).</li>
+          </ul>
+        </div>
+
+        <h4>3.3 Karl Pearson's Empirical Relation</h4>
+        <p>For a moderately skewed (asymmetric) unimodal distribution, the mean, median, and mode are approximately related by:</p>
+        <div class="formula-box">
+          \[
+          M_0 \approx 3M - 2\bar{x}
+          \]
+        </div>
+        <p>Equivalently, \(\bar{x} - M_0 \approx 3(\bar{x} - M)\). For a perfectly symmetric distribution, \(\bar{x} = M = M_0\).</p>
+      </section>
+
+      <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex3" data-tutorial-language="english">
+        <span class="badge badge-teal">Worked Example 3</span>
+        <h4>Determining the Mode of Grouped Data and Applying the Empirical Relation</h4>
+        <p><strong>Problem:</strong> Consider the following grouped distribution of marks obtained by \(60\) students:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Marks</th>
+              <th>\(0\text{–}20\)</th>
+              <th>\(20\text{–}40\)</th>
+              <th>\(40\text{–}60\)</th>
+              <th>\(60\text{–}80\)</th>
+              <th>\(80\text{–}100\)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Students (\(f_i\))</td>
+              <td>\(8\)</td>
+              <td>\(14\)</td>
+              <td>\(22\)</td>
+              <td>\(12\)</td>
+              <td>\(4\)</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>(a) Find the mode of the distribution. (b) Compute the mean and estimate the median using the empirical relation.</p>
+        <p><strong>Solution:</strong></p>
+        <p>(a) The maximum frequency is \(22\), so the modal class is \(40\text{–}60\). Here \(l = 40\), \(h = 20\), \(f_1 = 22\), \(f_0 = 14\), and \(f_2 = 12\).</p>
+        \[
+        M_0 = 40 + \left(\frac{22 - 14}{2(22) - 14 - 12}\right) \times 20 = 40 + \left(\frac{8}{18}\right) \times 20 = 40 + \frac{80}{9} = \frac{440}{9} \approx 48.89
+        \]
+        <p>(b) Class marks \(x_i\) are \(10, 30, 50, 70, 90\).</p>
+        \[
+        \sum f_i x_i = 8(10) + 14(30) + 22(50) + 12(70) + 4(90) = 80 + 420 + 1100 + 840 + 360 = 2800
+        \]
+        \[
+        \bar{x} = \frac{2800}{60} = \frac{140}{3} \approx 46.67
+        \]
+        <p>Using the empirical relation \(M_0 \approx 3M - 2\bar{x}\):</p>
+        \[
+        3M \approx M_0 + 2\bar{x} = \frac{440}{9} + \frac{280}{3} = \frac{440 + 840}{9} = \frac{1280}{9} \implies M \approx \frac{1280}{27} \approx 47.41
+        \]
+        <p><strong>Answer:</strong> (a) Mode \(= \frac{440}{9} \approx 48.89\); (b) Mean \(= \frac{140}{3} \approx 46.67\), Empirical Median \(\approx \frac{1280}{27} \approx 47.41\).</p>
+      </article>
+
+      <h2>2. Measures of Dispersion: Range, Quartile Deviation, and Mean Deviation</h2>
+
+      <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="3">
+        <span class="badge">Concept 4</span><span class="badge badge-teal">Syllabus Item 3</span>
+        <h3>Measures of Dispersion: Range and Quartile Deviation</h3>
+        <p>Central tendency alone cannot distinguish between datasets that share the same average but differ in spread. <strong>Dispersion</strong> (or variability) measures how scattered the observations are around a central value.</p>
+
+        <div class="svg-card">
+          <svg viewBox="0 0 620 190" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparison of two datasets with equal mean and different dispersion">
+            <!-- Top dataset: Low dispersion -->
+            <text x="20" y="45" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">Dataset A (Low Spread)</text>
+            <line x1="60" y1="70" x2="560" y2="70" stroke="#94A3B8" stroke-width="2"/>
+            <line x1="310" y1="30" x2="310" y2="165" stroke="#DC2626" stroke-width="2" stroke-dasharray="4 4"/>
+            <circle cx="275" cy="70" r="6" fill="#0D9488"/>
+            <circle cx="295" cy="70" r="6" fill="#0D9488"/>
+            <circle cx="310" cy="70" r="6" fill="#0D9488"/>
+            <circle cx="325" cy="70" r="6" fill="#0D9488"/>
+            <circle cx="345" cy="70" r="6" fill="#0D9488"/>
+
+            <!-- Bottom dataset: High dispersion -->
+            <text x="20" y="120" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">Dataset B (High Spread)</text>
+            <line x1="60" y1="145" x2="560" y2="145" stroke="#94A3B8" stroke-width="2"/>
+            <circle cx="110" cy="145" r="6" fill="#2563EB"/>
+            <circle cx="195" cy="145" r="6" fill="#2563EB"/>
+            <circle cx="310" cy="145" r="6" fill="#2563EB"/>
+            <circle cx="425" cy="145" r="6" fill="#2563EB"/>
+            <circle cx="510" cy="145" r="6" fill="#2563EB"/>
+
+            <text x="310" y="180" font-family="sans-serif" font-size="13" font-weight="bold" fill="#DC2626" text-anchor="middle">Common Mean = 50</text>
+          </svg>
+          <div class="svg-caption">Figure 3: Two datasets with the same mean (\(50\)) can exhibit vastly different dispersion.</div>
+        </div>
+
+        <p>Measures of dispersion are classified into two categories:</p>
+        <ul>
+          <li><strong>Absolute Measures:</strong> Expressed in the same units as the data (or squared units for variance). Examples: Range, Quartile Deviation, Mean Deviation, Standard Deviation, Variance.</li>
+          <li><strong>Relative Measures:</strong> Dimensionless ratios or percentages used to compare variability across datasets with different units or widely differing means. Examples: Coefficient of Range, Coefficient of Quartile Deviation, Coefficient of Mean Deviation, Coefficient of Variation.</li>
+        </ul>
+
+        <h4>4.1 Range and Coefficient of Range</h4>
+        <p>The <strong>Range</strong> (\(R\)) is the simplest measure of dispersion, defined as the difference between the largest and smallest observations:</p>
+        <div class="formula-box">
+          \[
+          R = x_{\max} - x_{\min}, \qquad \mathrm{Coefficient\ of\ Range} = \frac{x_{\max} - x_{\min}}{x_{\max} + x_{\min}}
+          \]
+        </div>
+        <p><em>Limitation:</em> Range depends solely on the two extreme values and ignores the distribution of all intermediate observations.</p>
+
+        <h4>4.2 Interquartile Range and Quartile Deviation</h4>
+        <p>To eliminate sensitivity to extreme outliers, we measure the spread of the middle \(50\%\) of the data using the first quartile \(Q_1\) and third quartile \(Q_3\):</p>
+        <div class="formula-box">
+          \[
+          \mathrm{IQR} = Q_3 - Q_1, \qquad \mathrm{QD} = \frac{Q_3 - Q_1}{2}, \qquad \mathrm{Coefficient\ of\ QD} = \frac{Q_3 - Q_1}{Q_3 + Q_1}
+          \]
+        </div>
+        <p>Here \(\mathrm{IQR}\) is the <strong>Interquartile Range</strong> and \(\mathrm{QD}\) is the <strong>Quartile Deviation</strong> (semi-interquartile range). Under a linear transformation \(y_i = a x_i + b\), both Range and Quartile Deviation are independent of the shift \(b\) and scale by \(|a|\):</p>
+        \[
+        R_y = |a| R_x, \qquad \mathrm{QD}_y = |a|\,\mathrm{QD}_x
+        \]
+      </section>
+
+      <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="2,3">
+        <span class="badge">Concept 5</span><span class="badge badge-teal">Syllabus Items 2, 3</span>
+        <h3>Mean Deviation (Mean Absolute Deviation)</h3>
+        <p>Because the algebraic sum of deviations from the mean is always zero (\(\sum (x_i - \bar{x}) = 0\)), positive and negative deviations cancel out. Taking the absolute value of each deviation gives the <strong>Mean Deviation</strong> (MD) about a central value \(A\) (typically the mean \(\bar{x}\) or the median \(M\)).</p>
+
+        <h4>5.1 Formulas for Ungrouped and Grouped Data</h4>
+        <p>For ungrouped data \(x_1, x_2, \dots, x_n\):</p>
+        <div class="formula-box">
+          \[
+          \mathrm{MD}(A) = \frac{1}{n}\sum_{i=1}^{n} |x_i - A|
+          \]
+        </div>
+        <p>For discrete or continuous grouped data (where \(x_i\) are values or class marks with frequencies \(f_i\) and \(N = \sum f_i\)):</p>
+        <div class="formula-box">
+          \[
+          \mathrm{MD}(A) = \frac{1}{N}\sum_{i=1}^{k} f_i |x_i - A|
+          \]
+        </div>
+        <p>The corresponding relative measure is the <strong>Coefficient of Mean Deviation</strong> about \(A\): \(\frac{\mathrm{MD}(A)}{A}\).</p>
+
+        <h4>5.2 Key Properties of Mean Deviation</h4>
+        <ul>
+          <li><strong>Minimality Property:</strong> The sum of absolute deviations \(\sum |x_i - A|\) (and hence \(\mathrm{MD}(A)\)) is <strong>minimum when \(A\) is the Median \(M\)</strong>. That is, \(\mathrm{MD}(M) \le \mathrm{MD}(\bar{x})\) always holds.</li>
+          <li><strong>Change of Origin and Scale:</strong> If \(y_i = ax_i + b\), then:
+            \[
+            \mathrm{MD}_y = |a|\,\mathrm{MD}_x
+            \]
+            Adding or subtracting a constant \(b\) shifts every observation and the central value by the same amount, leaving all distances \(|x_i - A|\) unchanged.</li>
+          <li><strong>Limitation:</strong> Absolute values are non-differentiable at zero, making mean deviation inconvenient for advanced algebraic derivations compared to variance.</li>
+        </ul>
+      </section>
+
+      <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex4" data-tutorial-language="english">
+        <span class="badge badge-teal">Worked Example 4</span>
+        <h4>Mean Deviation About the Median for Grouped Data</h4>
+        <p><strong>Problem:</strong> Calculate the mean deviation about the median for the following frequency distribution:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Class</th>
+              <th>\(0\text{–}10\)</th>
+              <th>\(10\text{–}20\)</th>
+              <th>\(20\text{–}30\)</th>
+              <th>\(30\text{–}40\)</th>
+              <th>\(40\text{–}50\)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Frequency (\(f_i\))</td>
+              <td>\(4\)</td>
+              <td>\(6\)</td>
+              <td>\(10\)</td>
+              <td>\(6\)</td>
+              <td>\(4\)</td>
+            </tr>
+          </tbody>
+        </table>
+        <p><strong>Solution:</strong></p>
+        <p>First, compute cumulative frequencies to find the median \(M\). Here \(N = 4 + 6 + 10 + 6 + 4 = 30\), so \(\frac{N}{2} = 15\).</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Class</th>
+              <th>Midpoint (\(x_i\))</th>
+              <th>\(f_i\)</th>
+              <th>\(cf_i\)</th>
+              <th>\(|x_i - 25|\)</th>
+              <th>\(f_i |x_i - 25|\)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>\(0\text{–}10\)</td><td>\(5\)</td><td>\(4\)</td><td>\(4\)</td><td>\(20\)</td><td>\(80\)</td></tr>
+            <tr><td>\(10\text{–}20\)</td><td>\(15\)</td><td>\(6\)</td><td>\(10\)</td><td>\(10\)</td><td>\(60\)</td></tr>
+            <tr><td>\(20\text{–}30\)</td><td>\(25\)</td><td>\(10\)</td><td>\(20\)</td><td>\(0\)</td><td>\(0\)</td></tr>
+            <tr><td>\(30\text{–}40\)</td><td>\(35\)</td><td>\(6\)</td><td>\(26\)</td><td>\(10\)</td><td>\(60\)</td></tr>
+            <tr><td>\(40\text{–}50\)</td><td>\(45\)</td><td>\(4\)</td><td>\(30\)</td><td>\(20\)</td><td>\(80\)</td></tr>
+          </tbody>
+        </table>
+        <p>The cumulative frequency \(\ge 15\) first occurs in \(20\text{–}30\), so the median class is \(20\text{–}30\) with \(l = 20\), \(h = 10\), \(f = 10\), and \(cf = 10\):</p>
+        \[
+        M = 20 + \left(\frac{15 - 10}{10}\right) \times 10 = 25
+        \]
+        <p>Summing the last column gives \(\sum f_i |x_i - 25| = 80 + 60 + 0 + 60 + 80 = 280\).</p>
+        \[
+        \mathrm{MD}(M) = \frac{280}{30} = \frac{28}{3} \approx 9.33
+        \]
+        <p><strong>Answer:</strong> Median \(M = 25\) and Mean Deviation about Median \(= \frac{28}{3} \approx 9.33\).</p>
+      </article>
+
+      <h2>3. Variance, Standard Deviation, and Coefficient of Variation</h2>
+
+      <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="english" data-syllabus-items="2,3">
+        <span class="badge">Concept 6</span><span class="badge badge-teal">Syllabus Items 2, 3</span>
+        <h3>Variance and Standard Deviation: Definitions and Computational Formulas</h3>
+        <p>Instead of taking absolute values, squaring the deviations from the mean produces a smooth, algebraically tractable measure of dispersion called <strong>variance</strong>, denoted by \(\sigma^2\) (or \(\mathrm{Var}(X)\)). Its non-negative square root is the <strong>standard deviation</strong>, denoted by \(\sigma\).</p>
+
+        <div class="note-box">
+          <strong>Exam Convention (JEE Main):</strong> In JEE Main Statistics, variance and standard deviation of a dataset of size \(N\) are always computed with denominator \(N\) (population variance convention), not \(N - 1\).
+        </div>
+
+        <h4>6.1 Definitional and Computational Formulas</h4>
+        <p>For ungrouped data \(x_1, x_2, \dots, x_n\) with mean \(\bar{x}\):</p>
+        <div class="formula-box">
+          \[
+          \sigma^2 = \frac{1}{n}\sum_{i=1}^{n} (x_i - \bar{x})^2 = \frac{1}{n}\sum_{i=1}^{n} x_i^2 - \bar{x}^2
+          \]
+        </div>
+        <p>Why are these two forms identical? Expanding \((x_i - \bar{x})^2 = x_i^2 - 2\bar{x}x_i + \bar{x}^2\) and averaging over \(n\) gives:</p>
+        \[
+        \frac{1}{n}\sum x_i^2 - 2\bar{x}\left(\frac{1}{n}\sum x_i\right) + \bar{x}^2 = \frac{1}{n}\sum x_i^2 - 2\bar{x}^2 + \bar{x}^2 = \frac{1}{n}\sum x_i^2 - \bar{x}^2
+        \]
+        <p>For discrete or continuous grouped data with frequencies \(f_i\) and total frequency \(N = \sum f_i\):</p>
+        <div class="formula-box">
+          \[
+          \sigma^2 = \frac{1}{N}\sum_{i=1}^{k} f_i (x_i - \bar{x})^2 = \frac{1}{N}\sum_{i=1}^{k} f_i x_i^2 - \bar{x}^2, \qquad \sigma = \sqrt{\sigma^2}
+          \]
+        </div>
+
+        <h4>6.2 Step-Deviation Formula for Grouped Data</h4>
+        <p>When class marks \(x_i\) are large, define \(u_i = \frac{x_i - A}{h}\) for an assumed mean \(A\) and constant \(h \neq 0\). Since \(x_i = A + h u_i\), variance is unaffected by shifting by \(A\) and scales by \(h^2\):</p>
+        <div class="formula-box">
+          \[
+          \sigma^2 = h^2 \left[\frac{1}{N}\sum_{i=1}^{k} f_i u_i^2 - \left(\frac{1}{N}\sum_{i=1}^{k} f_i u_i\right)^2\right]
+          \]
+        </div>
+
+        <h4>6.3 Special Results</h4>
+        <ul>
+          <li><strong>Minimum Squared Deviation Property:</strong> The sum \(\sum_{i=1}^{n} (x_i - A)^2\) is minimum when \(A = \bar{x}\).</li>
+          <li><strong>Variance of First \(n\) Natural Numbers:</strong> For \(1, 2, \dots, n\), \(\bar{x} = \frac{n+1}{2}\) and \(\frac{1}{n}\sum k^2 = \frac{(n+1)(2n+1)}{6}\), giving:
+            \[
+            \sigma^2 = \frac{n^2 - 1}{12}
+            \]
+          </li>
+          <li><strong>Variance of an Arithmetic Progression:</strong> For \(n\) terms in AP with common difference \(d\) (i.e., \(a, a+d, \dots, a+(n-1)d\)), scaling the first \(n\) natural numbers by \(d\) and shifting by \(a - d\) gives:
+            \[
+            \sigma^2 = d^2 \left(\frac{n^2 - 1}{12}\right)
+            \]
+          </li>
+        </ul>
+      </section>
+
+      <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c7" data-tutorial-language="english" data-syllabus-items="2,3">
+        <span class="badge">Concept 7</span><span class="badge badge-teal">Syllabus Items 2, 3</span>
+        <h3>Properties of Variance, Combined Variance, and Coefficient of Variation</h3>
+
+        <h4>7.1 Change of Origin and Scale</h4>
+        <p>If each observation \(x_i\) is transformed to \(y_i = a x_i + b\) (where \(a, b\) are constants), then \(\bar{y} = a\bar{x} + b\), so \(y_i - \bar{y} = a(x_i - \bar{x})\). Therefore:</p>
+        <div class="formula-box">
+          \[
+          \sigma_y^2 = a^2 \sigma_x^2, \qquad \sigma_y = |a| \sigma_x
+          \]
+        </div>
+        <p><em>Key takeaway:</em> Variance and standard deviation are <strong>independent of change of origin</strong> (\(b\)), but <strong>depend on change of scale</strong> (\(a\)). Never forget the absolute value \(|a|\) when \(a &lt; 0\), because standard deviation is always non-negative (\(\sigma \ge 0\)).</p>
+
+        <h4>7.2 Combined Variance of Two Datasets</h4>
+        <p>Suppose two datasets have sizes \(n_1, n_2\), means \(\bar{x}_1, \bar{x}_2\), and variances \(\sigma_1^2, \sigma_2^2\). Let \(\bar{x}\) be the combined mean, and define \(d_1 = \bar{x}_1 - \bar{x}\) and \(d_2 = \bar{x}_2 - \bar{x}\). Then the combined variance \(\sigma^2\) is:</p>
+        <div class="formula-box">
+          \[
+          \sigma^2 = \frac{n_1(\sigma_1^2 + d_1^2) + n_2(\sigma_2^2 + d_2^2)}{n_1 + n_2}
+          \]
+        </div>
+        <p><em>Special case:</em> When \(\bar{x}_1 = \bar{x}_2\), we have \(d_1 = d_2 = 0\), so \(\sigma^2\) reduces to the weighted average \(\frac{n_1\sigma_1^2 + n_2\sigma_2^2}{n_1 + n_2}\). When \(\bar{x}_1 \neq \bar{x}_2\), the extra \(d_1^2, d_2^2\) terms account for the spread between the two group means.</p>
+
+        <h4>7.3 Coefficient of Variation (CV)</h4>
+        <p>To compare the relative variability (or consistency) of two series that have different means or different units, we use the <strong>Coefficient of Variation</strong>, defined (for \(\bar{x} \neq 0\)) as:</p>
+        <div class="formula-box">
+          \[
+          \mathrm{CV} = \frac{\sigma}{\bar{x}} \times 100
+          \]
+        </div>
+        <p>It is expressed as a percentage (%). A dataset with a <strong>smaller CV</strong> is more consistent (less relatively variable), whereas a dataset with a <strong>larger CV</strong> is more variable.</p>
+      </section>
+
+      <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex5" data-tutorial-language="english">
+        <span class="badge badge-teal">Worked Example 5</span>
+        <h4>Step-Deviation Method for Variance and Standard Deviation</h4>
+        <p><strong>Problem:</strong> Find the variance and standard deviation (correct to two decimal places) of the following grouped data:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Class Interval</th>
+              <th>\(10\text{–}20\)</th>
+              <th>\(20\text{–}30\)</th>
+              <th>\(30\text{–}40\)</th>
+              <th>\(40\text{–}50\)</th>
+              <th>\(50\text{–}60\)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Frequency (\(f_i\))</td>
+              <td>\(3\)</td>
+              <td>\(7\)</td>
+              <td>\(12\)</td>
+              <td>\(5\)</td>
+              <td>\(3\)</td>
+            </tr>
+          </tbody>
+        </table>
+        <p><strong>Solution:</strong></p>
+        <p>Choose \(A = 35\) and \(h = 10\), so \(u_i = \frac{x_i - 35}{10}\). Construct the computation table:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Class</th>
+              <th>\(x_i\)</th>
+              <th>\(f_i\)</th>
+              <th>\(u_i\)</th>
+              <th>\(f_i u_i\)</th>
+              <th>\(f_i u_i^2\)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>\(10\text{–}20\)</td><td>\(15\)</td><td>\(3\)</td><td>\(-2\)</td><td>\(-6\)</td><td>\(12\)</td></tr>
+            <tr><td>\(20\text{–}30\)</td><td>\(25\)</td><td>\(7\)</td><td>\(-1\)</td><td>\(-7\)</td><td>\(7\)</td></tr>
+            <tr><td>\(30\text{–}40\)</td><td>\(35\)</td><td>\(12\)</td><td>\(0\)</td><td>\(0\)</td><td>\(0\)</td></tr>
+            <tr><td>\(40\text{–}50\)</td><td>\(45\)</td><td>\(5\)</td><td>\(1\)</td><td>\(5\)</td><td>\(5\)</td></tr>
+            <tr><td>\(50\text{–}60\)</td><td>\(55\)</td><td>\(3\)</td><td>\(2\)</td><td>\(6\)</td><td>\(12\)</td></tr>
+          </tbody>
+        </table>
+        <p>Here \(N = 30\), \(\sum f_i u_i = -6 - 7 + 0 + 5 + 6 = -2\), and \(\sum f_i u_i^2 = 12 + 7 + 0 + 5 + 12 = 36\).</p>
+        \[
+        \sigma^2 = 10^2 \left[\frac{36}{30} - \left(\frac{-2}{30}\right)^2\right] = 100 \left[\frac{6}{5} - \frac{1}{225}\right] = 100 \left(\frac{270 - 1}{225}\right) = \frac{100 \times 269}{225} = \frac{1076}{9} \approx 119.56
+        \]
+        \[
+        \sigma = \sqrt{\frac{1076}{9}} = \frac{2\sqrt{269}}{3} \approx 10.93
+        \]
+        <p><strong>Answer:</strong> Variance \(\sigma^2 = \frac{1076}{9} \approx 119.56\); Standard Deviation \(\sigma \approx 10.93\).</p>
+      </article>
+
+      <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex6" data-tutorial-language="english">
+        <span class="badge badge-teal">Worked Example 6</span>
+        <h4>Correcting Mean and Variance After a Misread Observation</h4>
+        <p><strong>Problem:</strong> The mean and standard deviation of \(20\) observations were calculated as \(10\) and \(2\) respectively. Later, it was discovered that one observation \(8\) was wrongly recorded as \(12\). Find the correct mean and correct variance.</p>
+        <p><strong>Solution:</strong></p>
+        <p>From the incorrect values (\(n = 20\), \(\bar{x}_{\text{old}} = 10\), \(\sigma_{\text{old}} = 2 \implies \sigma_{\text{old}}^2 = 4\)):</p>
+        <ul>
+          <li>Incorrect sum: \(\sum x_{\text{old}} = 20 \times 10 = 200\).</li>
+          <li>Incorrect sum of squares: using \(\sigma^2 = \frac{\sum x^2}{n} - \bar{x}^2\), we get \(\sum x_{\text{old}}^2 = 20(4 + 10^2) = 20 \times 104 = 2080\).</li>
+        </ul>
+        <p>Now subtract the wrong value \(12\) and add the true value \(8\):</p>
+        \[
+        \sum x_{\text{new}} = 200 - 12 + 8 = 196 \implies \bar{x}_{\text{new}} = \frac{196}{20} = 9.8
+        \]
+        \[
+        \sum x_{\text{new}}^2 = 2080 - 12^2 + 8^2 = 2080 - 144 + 64 = 2000
+        \]
+        <p>Compute the correct variance:</p>
+        \[
+        \sigma_{\text{new}}^2 = \frac{2000}{20} - (9.8)^2 = 100 - 96.04 = 3.96
+        \]
+        <p><strong>Answer:</strong> Correct mean \(= 9.8\); Correct variance \(= 3.96\).</p>
+      </article>
+
+      <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex7" data-tutorial-language="english">
+        <span class="badge badge-teal">Worked Example 7</span>
+        <h4>Combined Variance and Coefficient of Variation</h4>
+        <p><strong>Problem:</strong> Two automated machines produce bolts of the following length statistics: Machine A has \(n_1 = 40\) bolts with mean \(\bar{x}_1 = 50\,\mathrm{mm}\) and standard deviation \(\sigma_1 = 6\,\mathrm{mm}\); Machine B has \(n_2 = 60\) bolts with mean \(\bar{x}_2 = 60\,\mathrm{mm}\) and standard deviation \(\sigma_2 = 8\,\mathrm{mm}\). (a) Which machine is more consistent? (b) Find the combined variance of all \(100\) bolts.</p>
+        <p><strong>Solution:</strong></p>
+        <p>(a) Compute the Coefficient of Variation for each machine:</p>
+        \[
+        \mathrm{CV}_A = \frac{6}{50} \times 100 = 12\%, \qquad \mathrm{CV}_B = \frac{8}{60} \times 100 = 13.33\%
+        \]
+        <p>Since \(\mathrm{CV}_A &lt; \mathrm{CV}_B\), Machine A is more consistent.</p>
+        <p>(b) First find the combined mean \(\bar{x}\):</p>
+        \[
+        \bar{x} = \frac{40(50) + 60(60)}{40 + 60} = \frac{2000 + 3600}{100} = 56\,\mathrm{mm}
+        \]
+        <p>Next compute \(d_1 = 50 - 56 = -6\) and \(d_2 = 60 - 56 = 4\). Using the combined variance formula:</p>
+        \[
+        \sigma^2 = \frac{40(6^2 + (-6)^2) + 60(8^2 + 4^2)}{100} = \frac{40(36 + 36) + 60(64 + 16)}{100} = \frac{2880 + 4800}{100} = 76.8\,\mathrm{mm}^2
+        \]
+        <p><strong>Answer:</strong> (a) Machine A is more consistent; (b) Combined variance \(= 76.8\,\mathrm{mm}^2\).</p>
+      </article>
+
+      <h2>4. Practice Questions (JEE Main Standard)</h2>
+
+      <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+        <span class="badge">Question 1</span><span class="badge badge-teal">MCQ · Easy</span>
+        <p>The arithmetic mean of \(10\) observations is \(15\). If each observation is multiplied by \(3\) and then \(5\) is added to each result, what is the arithmetic mean of the new dataset?</p>
+        <ol class="options-list">
+          <li>\(20\)</li>
+          <li>\(45\)</li>
+          <li>\(50\)</li>
+          <li>\(60\)</li>
+        </ol>
+        <div class="answer-box" data-tutorial-part="answer">Answer: C (\(50\))</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Under the linear transformation \(y_i = a x_i + b\), the mean transforms as \(\bar{y} = a\bar{x} + b\). Here \(a = 3\), \(b = 5\), and \(\bar{x} = 15\). Therefore:
+          \[
+          \bar{y} = 3(15) + 5 = 45 + 5 = 50
+          \]
+        </div>
+      </article>
+
+      <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+        <span class="badge">Question 2</span><span class="badge badge-teal">MCQ · Medium</span>
+        <p>The following \(6\) observations are arranged in ascending order: \(12, 15, x + 2, x + 4, 28, 32\). If the median of the data is \(21\), what is the value of \(x\)?</p>
+        <ol class="options-list">
+          <li>\(16\)</li>
+          <li>\(18\)</li>
+          <li>\(19\)</li>
+          <li>\(20\)</li>
+        </ol>
+        <div class="answer-box" data-tutorial-part="answer">Answer: B (\(18\))</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Since there are \(n = 6\) (even) observations in ascending order, the median is the average of the \(3\)-rd and \(4\)-th observations:
+          \[
+          M = \frac{(x + 2) + (x + 4)}{2} = \frac{2x + 6}{2} = x + 3
+          \]
+          Setting \(x + 3 = 21\) gives \(x = 18\). (Check: the middle terms are \(20\) and \(22\), which lie strictly between \(15\) and \(28\), preserving ascending order.)
+        </div>
+      </article>
+
+      <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="1">
+        <span class="badge">Question 3</span><span class="badge badge-teal">MCQ · Medium</span>
+        <p>Find the mode of the following frequency distribution:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Class</th>
+              <th>\(1\text{–}5\)</th>
+              <th>\(6\text{–}10\)</th>
+              <th>\(11\text{–}15\)</th>
+              <th>\(16\text{–}20\)</th>
+              <th>\(21\text{–}25\)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Frequency</td>
+              <td>\(4\)</td>
+              <td>\(9\)</td>
+              <td>\(16\)</td>
+              <td>\(11\)</td>
+              <td>\(5\)</td>
+            </tr>
+          </tbody>
+        </table>
+        <ol class="options-list">
+          <li>\(\frac{161}{12}\)</li>
+          <li>\(\frac{167}{12}\)</li>
+          <li>\(\frac{41}{3}\)</li>
+          <li>\(\frac{83}{6}\)</li>
+        </ol>
+        <div class="answer-box" data-tutorial-part="answer">Answer: A (\(\frac{161}{12}\))</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> The given class intervals are inclusive (gap of \(1\) between \(5\) and \(6\)). Convert them to continuous boundaries by subtracting \(0.5\) from each lower limit and adding \(0.5\) to each upper limit: \(0.5\text{–}5.5, 5.5\text{–}10.5, 10.5\text{–}15.5, 15.5\text{–}20.5, 20.5\text{–}25.5\).
+          <br>The modal class is \(10.5\text{–}15.5\) with \(l = 10.5 = \frac{21}{2}\), \(h = 5\), \(f_1 = 16\), \(f_0 = 9\), and \(f_2 = 11\):
+          \[
+          M_0 = 10.5 + \left(\frac{16 - 9}{2(16) - 9 - 11}\right) \times 5 = \frac{21}{2} + \frac{7}{12} \times 5 = \frac{126 + 35}{12} = \frac{161}{12}
+          \]
+        </div>
+      </article>
+
+      <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="1">
+        <span class="badge">Question 4</span><span class="badge badge-teal">MCQ · Easy</span>
+        <p>For a moderately skewed distribution, the arithmetic mean is \(28.4\) and the mode is \(32.6\). Using the empirical relation, what is the estimated median?</p>
+        <ol class="options-list">
+          <li>\(29.2\)</li>
+          <li>\(29.8\)</li>
+          <li>\(30.5\)</li>
+          <li>\(31.2\)</li>
+        </ol>
+        <div class="answer-box" data-tutorial-part="answer">Answer: B (\(29.8\))</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Using Karl Pearson's empirical relation \(M_0 \approx 3M - 2\bar{x}\):
+          \[
+          3M \approx M_0 + 2\bar{x} = 32.6 + 2(28.4) = 32.6 + 56.8 = 89.4 \implies M \approx \frac{89.4}{3} = 29.8
+          \]
+        </div>
+      </article>
+
+      <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="2">
+        <span class="badge">Question 5</span><span class="badge badge-teal">MCQ · Medium</span>
+        <p>If the arithmetic mean of the observations \(3, 7, x, 15, 19\) is \(11\), what is the mean deviation about the mean?</p>
+        <ol class="options-list">
+          <li>\(4.2\)</li>
+          <li>\(4.8\)</li>
+          <li>\(5.0\)</li>
+          <li>\(5.4\)</li>
+        </ol>
+        <div class="answer-box" data-tutorial-part="answer">Answer: B (\(4.8\))</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> First find \(x\) using \(\bar{x} = 11\):
+          \[
+          \frac{3 + 7 + x + 15 + 19}{5} = 11 \implies 44 + x = 55 \implies x = 11
+          \]
+          The absolute deviations \(|x_i - 11|\) are \(|3 - 11| = 8\), \(|7 - 11| = 4\), \(|11 - 11| = 0\), \(|15 - 11| = 4\), and \(|19 - 11| = 8\). Thus:
+          \[
+          \mathrm{MD}(\bar{x}) = \frac{8 + 4 + 0 + 4 + 8}{5} = \frac{24}{5} = 4.8
+          \]
+        </div>
+      </article>
+
+      <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="1,2">
+        <span class="badge">Question 6</span><span class="badge badge-teal">MCQ · Medium</span>
+        <p>What is the mean deviation about the median for the following discrete frequency distribution?</p>
+        <table>
+          <thead>
+            <tr>
+              <th>\(x_i\)</th>
+              <th>\(5\)</th>
+              <th>\(10\)</th>
+              <th>\(15\)</th>
+              <th>\(20\)</th>
+              <th>\(25\)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>\(f_i\)</td>
+              <td>\(3\)</td>
+              <td>\(5\)</td>
+              <td>\(7\)</td>
+              <td>\(3\)</td>
+              <td>\(2\)</td>
+            </tr>
+          </tbody>
+        </table>
+        <ol class="options-list">
+          <li>\(4.0\)</li>
+          <li>\(4.25\)</li>
+          <li>\(4.5\)</li>
+          <li>\(5.0\)</li>
+        </ol>
+        <div class="answer-box" data-tutorial-part="answer">Answer: C (\(4.5\))</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> The cumulative frequencies are \(3, 8, 15, 18, 20\), so \(N = 20\). Both the \(10\)-th and \(11\)-th observations lie in \(x_i = 15\), hence the median is \(M = 15\).
+          <br>Compute \(\sum f_i |x_i - 15|\):
+          \[
+          3|5 - 15| + 5|10 - 15| + 7|15 - 15| + 3|20 - 15| + 2|25 - 15| = 3(10) + 5(5) + 0 + 3(5) + 2(10) = 30 + 25 + 15 + 20 = 90
+          \]
+          Therefore, \(\mathrm{MD}(M) = \frac{90}{20} = 4.5\).
+        </div>
+      </article>
+
+      <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="2,3">
+        <span class="badge">Question 7</span><span class="badge badge-teal">MCQ · Easy</span>
+        <p>The variance of \(n\) observations \(x_1, x_2, \dots, x_n\) is \(16\). If \(y_i = -3x_i + 7\) for each \(i = 1, 2, \dots, n\), what is the standard deviation of \(y_1, y_2, \dots, y_n\)?</p>
+        <ol class="options-list">
+          <li>\(-12\)</li>
+          <li>\(12\)</li>
+          <li>\(19\)</li>
+          <li>\(144\)</li>
+        </ol>
+        <div class="answer-box" data-tutorial-part="answer">Answer: B (\(12\))</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Given \(\sigma_x^2 = 16\), the standard deviation of \(x\) is \(\sigma_x = \sqrt{16} = 4\). Under \(y_i = a x_i + b\) with \(a = -3\) and \(b = 7\):
+          \[
+          \sigma_y = |a|\sigma_x = |-3| \times 4 = 12
+          \]
+          (Note: \(-12\) is impossible because standard deviation is non-negative, and \(144\) is the variance \(\sigma_y^2\), not the standard deviation.)
+        </div>
+      </article>
+
+      <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="2">
+        <span class="badge">Question 8</span><span class="badge badge-teal">MCQ · Hard</span>
+        <p>The mean and variance of \(5\) observations are \(4.4\) and \(8.24\), respectively. If three of the observations are \(1, 2\), and \(6\), what is the absolute difference between the remaining two observations?</p>
+        <ol class="options-list">
+          <li>\(3\)</li>
+          <li>\(4\)</li>
+          <li>\(5\)</li>
+          <li>\(6\)</li>
+        </ol>
+        <div class="answer-box" data-tutorial-part="answer">Answer: C (\(5\))</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Let the remaining two observations be \(a\) and \(b\). From the mean:
+          \[
+          \frac{1 + 2 + 6 + a + b}{5} = 4.4 \implies 9 + a + b = 22 \implies a + b = 13
+          \]
+          From the variance formula \(\sigma^2 = \frac{1}{5}\sum x_i^2 - \bar{x}^2\):
+          \[
+          8.24 = \frac{1^2 + 2^2 + 6^2 + a^2 + b^2}{5} - (4.4)^2 \implies 8.24 + 19.36 = \frac{41 + a^2 + b^2}{5}
+          \]
+          \[
+          27.6 \times 5 = 41 + a^2 + b^2 \implies 138 - 41 = a^2 + b^2 \implies a^2 + b^2 = 97
+          \]
+          Now use \((a + b)^2 = a^2 + b^2 + 2ab\):
+          \[
+          169 = 97 + 2ab \implies 2ab = 72 \implies ab = 36
+          \]
+          Therefore, \((a - b)^2 = (a + b)^2 - 4ab = 169 - 144 = 25\), so \(|a - b| = 5\) (the two observations are \(4\) and \(9\)).
+        </div>
+      </article>
+
+      <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="2">
+        <span class="badge">Question 9</span><span class="badge badge-teal">Numerical · Medium</span>
+        <p>Find the variance of the first \(11\) odd natural numbers: \(1, 3, 5, \dots, 21\). (Enter an exact integer.)</p>
+        <div class="answer-box" data-tutorial-part="answer">Answer: \(40\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> The sequence \(1, 3, 5, \dots, 21\) is an arithmetic progression of \(n = 11\) terms with common difference \(d = 2\). Using the variance formula for an AP:
+          \[
+          \sigma^2 = d^2\left(\frac{n^2 - 1}{12}\right) = 2^2 \left(\frac{11^2 - 1}{12}\right) = 4 \times \frac{120}{12} = 40
+          \]
+        </div>
+      </article>
+
+      <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="2">
+        <span class="badge">Question 10</span><span class="badge badge-teal">MCQ · Hard</span>
+        <p>The mean and standard deviation of \(10\) observations are \(20\) and \(4\), respectively. If one observation equal to \(29\) is removed from the dataset, what is the variance of the remaining \(9\) observations?</p>
+        <ol class="options-list">
+          <li>\(\frac{64}{9}\)</li>
+          <li>\(\frac{70}{9}\)</li>
+          <li>\(\frac{76}{9}\)</li>
+          <li>\(\frac{80}{9}\)</li>
+        </ol>
+        <div class="answer-box" data-tutorial-part="answer">Answer: B (\(\frac{70}{9}\))</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> For the original \(10\) observations:
+          \[
+          \sum x_{\text{old}} = 10 \times 20 = 200, \qquad \sum x_{\text{old}}^2 = 10(4^2 + 20^2) = 10(16 + 400) = 4160
+          \]
+          Removing the observation \(29\) leaves \(n_{\text{new}} = 9\) observations with:
+          \[
+          \sum x_{\text{new}} = 200 - 29 = 171 \implies \bar{x}_{\text{new}} = \frac{171}{9} = 19
+          \]
+          \[
+          \sum x_{\text{new}}^2 = 4160 - 29^2 = 4160 - 841 = 3319
+          \]
+          Hence, the new variance is:
+          \[
+          \sigma_{\text{new}}^2 = \frac{3319}{9} - 19^2 = \frac{3319}{9} - 361 = \frac{3319 - 3249}{9} = \frac{70}{9}
+          \]
+        </div>
+      </article>
+
+      <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="3">
+        <span class="badge">Question 11</span><span class="badge badge-teal">MCQ · Easy</span>
+        <p>For the observations \(18, 25, 12, 34, 29, 42, 15, 38\), what are the Range and the Coefficient of Range, respectively?</p>
+        <ol class="options-list">
+          <li>\(30\) and \(\frac{5}{9}\)</li>
+          <li>\(30\) and \(\frac{4}{9}\)</li>
+          <li>\(27\) and \(\frac{5}{9}\)</li>
+          <li>\(27\) and \(\frac{1}{2}\)</li>
+        </ol>
+        <div class="answer-box" data-tutorial-part="answer">Answer: A (\(30\) and \(\frac{5}{9}\))</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Here \(x_{\max} = 42\) and \(x_{\min} = 12\).
+          \[
+          R = 42 - 12 = 30
+          \]
+          \[
+          \text{Coefficient of Range} = \frac{42 - 12}{42 + 12} = \frac{30}{54} = \frac{5}{9}
+          \]
+        </div>
+      </article>
+
+      <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="1,3">
+        <span class="badge">Question 12</span><span class="badge badge-teal">MCQ · Medium</span>
+        <p>For the dataset \(10, 14, 18, 22, 26, 30, 34\), find the Quartile Deviation and the Coefficient of Quartile Deviation, respectively.</p>
+        <ol class="options-list">
+          <li>\(6\) and \(\frac{3}{11}\)</li>
+          <li>\(8\) and \(\frac{4}{11}\)</li>
+          <li>\(8\) and \(\frac{8}{11}\)</li>
+          <li>\(16\) and \(\frac{4}{11}\)</li>
+        </ol>
+        <div class="answer-box" data-tutorial-part="answer">Answer: B (\(8\) and \(\frac{4}{11}\))</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> The \(n = 7\) observations are already in ascending order.
+          <ul>
+            <li>\(Q_1\) is the \(\left(\frac{7 + 1}{4}\right)\)-th \(= 2\)-nd observation, so \(Q_1 = 14\).</li>
+            <li>\(Q_3\) is the \(\left(\frac{3(7 + 1)}{4}\right)\)-th \(= 6\)-th observation, so \(Q_3 = 30\).</li>
+          </ul>
+          Therefore:
+          \[
+          \mathrm{QD} = \frac{Q_3 - Q_1}{2} = \frac{30 - 14}{2} = 8, \qquad \text{Coefficient of QD} = \frac{30 - 14}{30 + 14} = \frac{16}{44} = \frac{4}{11}
+          \]
+        </div>
+      </article>
+
+      <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="3">
+        <span class="badge">Question 13</span><span class="badge badge-teal">MCQ · Medium</span>
+        <p>Two data series \(X\) and \(Y\) have the following statistics: Series \(X\) has mean \(40\) and standard deviation \(5\); Series \(Y\) has mean \(60\) and standard deviation \(6\). Which of the following statements is true?</p>
+        <ol class="options-list">
+          <li>\(\mathrm{CV}_X = 12.5\%\), \(\mathrm{CV}_Y = 10\%\), and Series \(X\) is more consistent.</li>
+          <li>\(\mathrm{CV}_X = 12.5\%\), \(\mathrm{CV}_Y = 10\%\), and Series \(Y\) is more consistent.</li>
+          <li>\(\mathrm{CV}_X = 10\%\), \(\mathrm{CV}_Y = 12.5\%\), and Series \(X\) is more consistent.</li>
+          <li>Both series have the same relative variability because \(\sigma_Y - \sigma_X = 1\).</li>
+        </ol>
+        <div class="answer-box" data-tutorial-part="answer">Answer: B (\(\mathrm{CV}_X = 12.5\%\), \(\mathrm{CV}_Y = 10\%\), and Series \(Y\) is more consistent.)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Compute the Coefficient of Variation \(\mathrm{CV} = \frac{\sigma}{\bar{x}} \times 100\) for each series:
+          \[
+          \mathrm{CV}_X = \frac{5}{40} \times 100 = 12.5\%, \qquad \mathrm{CV}_Y = \frac{6}{60} \times 100 = 10\%
+          \]
+          Because a smaller coefficient of variation indicates lower relative variability, Series \(Y\) is more consistent.
+        </div>
+      </article>
+
+      <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="2,3">
+        <span class="badge">Question 14</span><span class="badge badge-teal">Numerical · Hard</span>
+        <p>Dataset A consists of \(10\) observations with mean \(15\) and variance \(4\). Dataset B consists of \(15\) observations with mean \(20\) and variance \(9\). Find the variance of the combined dataset of \(25\) observations. (Enter an exact integer.)</p>
+        <div class="answer-box" data-tutorial-part="answer">Answer: \(13\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> First compute the combined mean \(\bar{x}\):
+          \[
+          \bar{x} = \frac{10(15) + 15(20)}{10 + 15} = \frac{150 + 300}{25} = \frac{450}{25} = 18
+          \]
+          Now compute \(d_1 = 15 - 18 = -3\) and \(d_2 = 20 - 18 = 2\). Applying the combined variance formula:
+          \[
+          \sigma^2 = \frac{10(4 + (-3)^2) + 15(9 + 2^2)}{25} = \frac{10(13) + 15(13)}{25} = \frac{25 \times 13}{25} = 13
+          \]
+        </div>
+      </article>
+
+      <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="1,2">
+        <span class="badge">Question 15</span><span class="badge badge-teal">Numerical · Hard</span>
+        <p>Calculate the variance of the following grouped frequency distribution. (Enter an exact integer.)</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Class Interval</th>
+              <th>\(0\text{–}10\)</th>
+              <th>\(10\text{–}20\)</th>
+              <th>\(20\text{–}30\)</th>
+              <th>\(30\text{–}40\)</th>
+              <th>\(40\text{–}50\)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Frequency (\(f_i\))</td>
+              <td>\(2\)</td>
+              <td>\(4\)</td>
+              <td>\(8\)</td>
+              <td>\(4\)</td>
+              <td>\(2\)</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="answer-box" data-tutorial-part="answer">Answer: \(120\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> The class marks are \(5, 15, 25, 35, 45\), and \(N = 2 + 4 + 8 + 4 + 2 = 20\). Because the frequencies are symmetric around \(A = 25\), let \(u_i = \frac{x_i - 25}{10}\) (so \(h = 10\)):
+          <ul>
+            <li>\(u_i\) values: \(-2, -1, 0, 1, 2\).</li>
+            <li>\(\sum f_i u_i = 2(-2) + 4(-1) + 8(0) + 4(1) + 2(2) = 0\).</li>
+            <li>\(\sum f_i u_i^2 = 2(4) + 4(1) + 8(0) + 4(1) + 2(4) = 8 + 4 + 0 + 4 + 8 = 24\).</li>
+          </ul>
+          Using the step-deviation variance formula:
+          \[
+          \sigma^2 = 10^2 \left[\frac{24}{20} - 0^2\right] = 100 \times 1.2 = 120
+          \]
+        </div>
+      </article>
+
+      <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="english" data-syllabus-items="1,2,3">
+        <span class="badge">Question 16</span><span class="badge badge-teal">Numerical · Hard</span>
+        <p>For a moderately skewed distribution, the arithmetic mean is \(40\), the mode is \(34\), and the Coefficient of Variation is \(15\%\). Using Karl Pearson's empirical relation for the median, find the sum of the Median and the Variance of the distribution. (Enter an exact integer.)</p>
+        <div class="answer-box" data-tutorial-part="answer">Answer: \(74\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong>
+          <br>1. Find the Median \(M\) using \(M_0 \approx 3M - 2\bar{x}\):
+          \[
+          3M = 34 + 2(40) = 114 \implies M = \frac{114}{3} = 38
+          \]
+          2. Find the Standard Deviation \(\sigma\) and Variance \(\sigma^2\) from \(\mathrm{CV} = \frac{\sigma}{\bar{x}} \times 100\):
+          \[
+          15 = \frac{\sigma}{40} \times 100 \implies \sigma = \frac{15 \times 40}{100} = 6 \implies \sigma^2 = 36
+          \]
+          3. Compute the required sum:
+          \[
+          M + \sigma^2 = 38 + 36 = 74
+          \]
+        </div>
+      </article>
+
+      <h2>5. Common Pitfalls and Concise Revision Recap</h2>
+      <div class="recap-box">
+        <h3>Common Exam Pitfalls to Avoid</h3>
+        <ul>
+          <li><strong>Non-continuous class intervals:</strong> Always convert inclusive intervals (like \(1\text{–}5, 6\text{–}10\)) into continuous boundaries (\(0.5\text{–}5.5, 5.5\text{–}10.5\)) before finding the lower limit \(l\) for Median or Mode.</li>
+          <li><strong>Negative scale factor in SD and MD:</strong> If \(y_i = a x_i + b\) with \(a &lt; 0\), then \(\sigma_y = |a|\sigma_x\) and \(\mathrm{MD}_y = |a|\mathrm{MD}_x\), never negative.</li>
+          <li><strong>Confusing Variance with Standard Deviation:</strong> Read the question carefully! Variance scales by \(a^2\) (and \(h^2\) in step-deviation), whereas standard deviation scales by \(|a|\) (and \(h\)).</li>
+          <li><strong>Forgetting \(d_1^2\) and \(d_2^2\) in Combined Variance:</strong> Combined variance is NOT simply the weighted average \(\frac{n_1\sigma_1^2 + n_2\sigma_2^2}{n_1 + n_2}\) unless \(\bar{x}_1 = \bar{x}_2\). Always include \(d_i^2 = (\bar{x}_i - \bar{x})^2\).</li>
+          <li><strong>Denominator in JEE Main Variance:</strong> Always divide by \(N\) (total observations), not \(N - 1\).</li>
+        </ul>
+
+        <h3>Effect of Linear Transformation \(y_i = ax_i + b\) (\(a \neq 0\))</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Measure</th>
+              <th>Transformed Value</th>
+              <th>Depends on Origin (\(b\))?</th>
+              <th>Depends on Scale (\(a\))?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Mean, Median, Mode</td><td>\(a(\text{Original}) + b\)</td><td>Yes</td><td>Yes (by \(a\))</td></tr>
+            <tr><td>Range, Quartile Deviation, Mean Deviation</td><td>\(|a|(\text{Original})\)</td><td>No</td><td>Yes (by \(|a|\))</td></tr>
+            <tr><td>Standard Deviation (\(\sigma\))</td><td>\(|a|\sigma_x\)</td><td>No</td><td>Yes (by \(|a|\))</td></tr>
+            <tr><td>Variance (\(\sigma^2\))</td><td>\(a^2\sigma_x^2\)</td><td>No</td><td>Yes (by \(a^2\))</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>6. Syllabus Coverage Checklist</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Syllabus Item</th>
+            <th>Individual Concept</th>
+            <th>Teaching Block(s)</th>
+            <th>Worked Example(s)</th>
+            <th>Practice Question(s)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Item 1</td>
+            <td>Arithmetic Mean (ungrouped &amp; grouped, properties, combined mean)</td>
+            <td>c1</td>
+            <td>ex1, ex3</td>
+            <td>q1, q4, q15, q16</td>
+          </tr>
+          <tr>
+            <td>Item 1</td>
+            <td>Median (ungrouped, discrete, continuous grouped, quartiles)</td>
+            <td>c2</td>
+            <td>ex2, ex4</td>
+            <td>q2, q4, q6, q12, q16</td>
+          </tr>
+          <tr>
+            <td>Item 1</td>
+            <td>Mode (ungrouped, grouped) &amp; Empirical Relation</td>
+            <td>c3</td>
+            <td>ex3</td>
+            <td>q3, q4, q16</td>
+          </tr>
+          <tr>
+            <td>Item 2</td>
+            <td>Mean Deviation (about mean &amp; median, ungrouped &amp; grouped)</td>
+            <td>c5</td>
+            <td>ex4</td>
+            <td>q5, q6</td>
+          </tr>
+          <tr>
+            <td>Item 2</td>
+            <td>Variance &amp; Standard Deviation (ungrouped &amp; grouped, step-deviation, error correction)</td>
+            <td>c6, c7</td>
+            <td>ex5, ex6, ex7</td>
+            <td>q7, q8, q9, q10, q14, q15, q16</td>
+          </tr>
+          <tr>
+            <td>Item 3</td>
+            <td>Measures of Dispersion (Range, IQR, QD, Coefficient of Variation, Combined Variance, Transformations)</td>
+            <td>c4, c5, c6, c7</td>
+            <td>ex4, ex5, ex7</td>
+            <td>q7, q11, q12, q13, q14, q16</td>
+          </tr>
+        </tbody>
+      </table>
+    </main>
+  </div>
+</body>
+</html>
